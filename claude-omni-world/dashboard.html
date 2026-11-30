@@ -1,0 +1,29 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMNI WORLD — Command Center</title>
+<style>
+:root{--bg:#07080e;--card:#121524;--ink:#eaf0ff;--mut:#95a0c0;--blue:#4c8dff;--vio:#9a6bff;--ok:#39d98a;--bad:#ff5c5c;--line:#1f2336}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+.bar{background:linear-gradient(90deg,var(--blue),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;font-size:20px}
+.ban{background:#1d2440;border:1px solid var(--line);color:var(--mut);padding:8px 12px;border-radius:10px;margin:10px 0;font-size:13px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 6px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.big{font-size:26px;font-weight:800}.mut{color:var(--mut)}
+.stop{width:100%;padding:13px;border:0;border-radius:12px;background:var(--bad);color:#fff;font-weight:700;margin-top:12px}
+</style></head><body><div class="wrap">
+<div class="bar">CLAUDE OMNI WORLD — Command Center</div>
+<div class="ban" id="src">Lade echten DB-State…</div>
+<div class="grid" id="g"></div>
+<button class="stop" onclick="alert('PROTOTYP: Emergency-Stop setzt settings.stop=1 und blockiert mutierende Modi. Keine Live-Aktion hier.')">■ EMERGENCY STOP</button>
+<p class="mut" style="font-size:12px;margin-top:12px">Zahlen aus echter SQLite-DB (<code>state.json</code>). Kein echter Umsatz/keine Live-Posts. 3D-Stadt folgt (Low-Poly, kein GPU).</p>
+<script>
+fetch('state.json').then(r=>r.json()).then(s=>{
+ document.getElementById('src').textContent='Quelle: '+s.source+' · Stand '+s.updated+' · Emergency-Stop: '+(s.emergency_stop?'AN':'aus');
+ const tasks=Object.entries(s.tasks||{}).map(([k,v])=>k+':'+v).join(' ')||'—';
+ const cells=[['Mitarbeiter aktiv',s.employees_active],['Archiviert',s.employees_archived],['Abteilungen',s.departments],
+  ['Operative Modi',s.modes],['Tech-Registry',s.tech_records],['Inventionen',s.inventions],
+  ['Tasks',tasks],['Umsatz','CHF '+s.revenue_chf],['Routing','Kimi→Claude'],['Betriebskosten','CHF 0']];
+ document.getElementById('g').innerHTML=cells.map(([t,v])=>`<div class="card"><h3>${t}</h3><div class="big">${v}</div></div>`).join('');
+}).catch(e=>{document.getElementById('src').textContent='state.json nicht gefunden — NOT CONNECTED';});
+</script></div></body></html>

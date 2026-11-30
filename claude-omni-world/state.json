@@ -1,0 +1,21 @@
+{
+  "updated": "2026-11-30",
+  "source": "real DB snapshot (deterministic)",
+  "revenue_chf": 0,
+  "employees_active": 100,
+  "employees_archived": 9900,
+  "departments": 60,
+  "modes": 18,
+  "tasks": {
+    "done": 1
+  },
+  "tech_records": 2,
+  "inventions": 0,
+  "emergency_stop": false,
+  "routing": {
+    "routine": "kimi(free)",
+    "complex": "claude",
+    "deterministic": "scripts"
+  },
+  "note": "Zahlen stammen aus echter SQLite-DB. Kein echter Umsatz, keine Live-Social-Posts."
+}

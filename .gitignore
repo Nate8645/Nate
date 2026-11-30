@@ -3,3 +3,4 @@
 __pycache__/
 *.pyc
 social-empire-ai/*.db
+claude-omni-world/*.db

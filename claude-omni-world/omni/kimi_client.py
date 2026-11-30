@@ -11,7 +11,7 @@ logged or persisted here.
 """
 
 from __future__ import annotations
-import os, json, urllib.request, urllib.error
+import os, json, time, urllib.request, urllib.error
 
 BASE = "https://integrate.api.nvidia.com/v1/chat/completions"
 MODEL = "moonshotai/kimi-k3.1-pro"
@@ -49,6 +49,8 @@ def chat(
     temperature: float = 0.0,
     timeout: int = 120,
     base_url: str = BASE,
+    retries: int = 2,
+    backoff: float = 3.0,
 ) -> dict:
     """One Kimi completion. Returns {ok, content, finish, usage, error}.
 
@@ -77,17 +79,32 @@ def chat(
             "Authorization": f"Bearer {_key()}",
         },
     )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            d = json.loads(r.read().decode())
-    except urllib.error.HTTPError as e:
-        return {
-            "ok": False,
-            "error": f"http_{e.code}",
-            "detail": e.read()[:300].decode("utf-8", "replace"),
-        }
-    except Exception as e:  # network/TLS/timeout
-        return {"ok": False, "error": "network", "detail": str(e)[:200]}
+    # Bounded automatic retry: ONLY for transient network/TLS/timeout errors.
+    # HTTP errors (e.g. 429 rate-limit) are returned immediately so the supervisor
+    # can pause cleanly. No paid fallback ever; same NVIDIA endpoint on every try.
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                d = json.loads(r.read().decode())
+            break
+        except urllib.error.HTTPError as e:
+            return {
+                "ok": False,
+                "error": f"http_{e.code}",
+                "detail": e.read()[:300].decode("utf-8", "replace"),
+            }
+        except Exception as e:  # network/TLS/timeout -> retry with backoff
+            last = str(e)[:200]
+            if attempt < retries:
+                time.sleep(backoff * (attempt + 1))
+                continue
+            return {
+                "ok": False,
+                "error": "network",
+                "detail": last,
+                "attempts": attempt + 1,
+            }
     ch = (d.get("choices") or [{}])[0]
     content = ((ch.get("message") or {}).get("content") or "").strip()
     return {

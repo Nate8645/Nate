@@ -6,11 +6,13 @@
   "departments": 60,
   "modes": 18,
   "tasks": {
-    "in_progress": 5
+    "in_progress": 1,
+    "queued": 4
   },
   "tech_records": 0,
   "inventions": 0,
   "emergency_stop": false,
   "revenue_chf": 0,
-  "cooperation": "Kimi+Claude verified (slugify PASS)"
+  "cooperation": "Kimi+Claude verified (slugify PASS)",
+  "operator": "kimi"
 }

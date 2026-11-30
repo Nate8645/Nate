@@ -1,7 +1,7 @@
 {
   "project": "claude-omni-world",
   "updated": "2026-11-30",
-  "phase": "OMNI CORE tested + Three.js city (verified screenshot)",
+  "phase": "OMNI CORE + orchestration + verified Kimi/Claude cooperation + 3D<->DB",
   "primary_mission": "CLAUDE OMNI WORLD (SOCIAL EMPIRE AI suspended, files preserved)",
   "kimi": {
     "model": "moonshotai/kimi-k3.1-pro",
@@ -53,5 +53,17 @@
     "engine": "three.js r128",
     "webgl": "headless swiftshader OK",
     "screenshot": "omni-city-day.png"
-  }
+  },
+  "verified": [
+    "core 8/8",
+    "orchestration 3/3",
+    "kimi+claude cooperation (slugify PASS)",
+    "3d city reads live DB (HUD counts)"
+  ],
+  "open": [
+    "night-mode headless capture",
+    "employee pathing between home/work",
+    "geo OSM import",
+    "tech discovery fill"
+  ]
 }

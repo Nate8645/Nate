@@ -6,3 +6,6 @@ social-empire-ai/*.db
 claude-omni-world/*.db
 claude-omni-world/HANDOVER.json
 claude-omni-world/omni.db
+claude-omni-world/HANDBACK.json
+claude-omni-world/CLAUDE_UNAVAILABLE
+claude-omni-world/CLAUDE_AVAILABLE

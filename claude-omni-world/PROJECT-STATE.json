@@ -71,6 +71,46 @@
     "paid_fallback": false,
     "remaining_gate": "24/7 cadence needs Windows package or an approved trigger (CHF)"
   },
+  "priority_override_2027": {
+    "saved": true,
+    "order": [
+      "auto_handover",
+      "24_7_execution",
+      "iphone_command_center",
+      "token_optimization",
+      "nvidia_supreme",
+      "original_mission"
+    ],
+    "supervisor": {
+      "module": "omni/supervisor.py",
+      "status": "built+tested",
+      "signals": ["db_status", "sentinel_file", "error_classification"],
+      "features": [
+        "operator_flip",
+        "worker_lease_dup_prevention",
+        "transition_log",
+        "heartbeat",
+        "restart_recovery",
+        "manual_handback"
+      ],
+      "auto_claude_reactivation": false,
+      "tests": "tests/test_supervisor.py (11 pass + 1 live)"
+    },
+    "acceptance": {
+      "kimi_without_claude": "PASS (live)",
+      "handover_recovery": "PASS",
+      "restart_survival": "PASS",
+      "task_state_intact": "PASS",
+      "duplicate_prevention": "PASS",
+      "emergency_stop": "PASS",
+      "no_unauthorized_cost": "PASS (CHF 0)",
+      "existing_tests": "PASS (31 pass / 2 live-skip)",
+      "mobile_dashboard": "NOT TESTED (P3 next)",
+      "owner_commands_trigger_tasks": "NOT TESTED (P3 next)",
+      "guaranteed_24_7_hosting": "BLOCKED (no verified free persistent host yet; P2)"
+    },
+    "nvidia_models_verified": "NVIDIA-MODELS.json (30 live; kimi + nemotron chat/reason + embeddings; no rerank/qwen/deepseek)"
+  },
   "open": [
     "night-mode headless capture",
     "employee pathing between home/work",

@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from omni import omni as core  # noqa: E402
 from omni import continuation as cont  # noqa: E402
+from omni import supervisor as sup  # noqa: E402
 
 STATE = os.path.join(HERE, "state.json")
 
@@ -64,9 +65,49 @@ def main():
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--max", type=int, default=5)
     ap.add_argument("--status", action="store_true")
+    ap.add_argument(
+        "--supervise",
+        action="store_true",
+        help="run one supervised cycle (auto Claude->Kimi handover)",
+    )
+    ap.add_argument(
+        "--set-claude-status",
+        dest="claude_status",
+        choices=["available", "rate_limited", "unavailable", "terminated"],
+        help="inject a verified Claude availability signal",
+    )
+    ap.add_argument("--handback-prepare", action="store_true")
+    ap.add_argument("--handback-confirm", action="store_true")
     a = ap.parse_args()
 
     conn = ensure_db(a.db)
+    sup.init_supervisor(conn)
+
+    if a.claude_status:
+        out = sup.set_claude_status(conn, a.claude_status, evidence="cli-signal")
+        print(json.dumps({"claude_status": a.claude_status, **out}, indent=2))
+        return
+    if a.handback_prepare:
+        print(json.dumps(sup.prepare_handback(conn), indent=2))
+        return
+    if a.handback_confirm:
+        print(json.dumps(sup.confirm_handback(conn), indent=2))
+        return
+    if a.supervise:
+        r = sup.supervise_once(conn, live=a.live, max_tasks=a.max)
+        refresh_state(conn)
+        print(
+            json.dumps(
+                {
+                    "supervise": r,
+                    "operator": cont.operator(conn),
+                    "claude_status": sup.claude_status(conn),
+                    "transitions": sup.transitions(conn)[-5:],
+                },
+                indent=2,
+            )
+        )
+        return
 
     if a.status:
         cp = cont.load_checkpoint()

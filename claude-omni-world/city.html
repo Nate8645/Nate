@@ -1,0 +1,40 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMNI WORLD — Rapperswil (Low-Poly)</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#9fd4ff}#hud{position:fixed;top:8px;left:8px;font:12px system-ui;color:#063;background:#fff8;padding:4px 8px;border-radius:8px}</style></head>
+<body><div id="hud">OMNI WORLD · Rapperswil-Jona (Low-Poly Prototyp)</div><canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const cv=document.getElementById('c');
+const rnd=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+rnd.setSize(innerWidth,innerHeight); rnd.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x9fd4ff); scene.fog=new THREE.Fog(0x9fd4ff,60,160);
+const cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,500); 
+const sun=new THREE.DirectionalLight(0xfff2d0,1.1); sun.position.set(30,50,20); scene.add(sun);
+scene.add(new THREE.AmbientLight(0x88aacc,0.6));
+// ground + lake
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshLambertMaterial({color:0x6fae57}));
+ground.rotation.x=-Math.PI/2; scene.add(ground);
+const lake=new THREE.Mesh(new THREE.PlaneGeometry(90,70,20,20),new THREE.MeshPhongMaterial({color:0x2b7fd4,shininess:90,transparent:true,opacity:0.9}));
+lake.rotation.x=-Math.PI/2; lake.position.set(-30,0.1,10); scene.add(lake);
+const lp=lake.geometry.attributes.position, base=lp.array.slice();
+// buildings
+function bldg(x,z,w,h,d,col,roof){const g=new THREE.Group();
+ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:col}));b.position.y=h/2;g.add(b);
+ if(roof){const r=new THREE.Mesh(new THREE.ConeGeometry(Math.max(w,d)*0.75,h*0.35,4),new THREE.MeshLambertMaterial({color:0x8a3b2b}));r.position.y=h+h*0.17;r.rotation.y=Math.PI/4;g.add(r);} 
+ g.position.set(x,0,z);scene.add(g);return g;}
+for(let i=0;i<40;i++){const a=Math.random()*6.28,r=14+Math.random()*34;bldg(Math.cos(a)*r+20,Math.sin(a)*r,2+Math.random()*2,2+Math.random()*5,2+Math.random()*2,[0xd9cbb2,0xcfd6dd,0xe3d2b0][i%3],true);}
+// HQ tower (Supreme Intelligence Tower)
+bldg(22,2,6,26,6,0x3b5bdb,false);
+bldg(22,2,2,30,2,0x9a6bff,false);
+// castle stub + trees + boat
+bldg(-6,-28,5,8,5,0xbfa06a,true);
+for(let i=0;i<30;i++){const t=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.3,1.2),new THREE.MeshLambertMaterial({color:0x6b4a2b}));tr.position.y=0.6;const lf=new THREE.Mesh(new THREE.ConeGeometry(1,2,6),new THREE.MeshLambertMaterial({color:0x2f7d32}));lf.position.y=2;t.add(tr,lf);t.position.set((Math.random()-0.5)*120,0,(Math.random()-0.5)*120);scene.add(t);}
+const boat=new THREE.Mesh(new THREE.BoxGeometry(3,0.8,1.4),new THREE.MeshLambertMaterial({color:0xffffff}));boat.position.set(-30,0.6,10);scene.add(boat);
+let t=0;
+function loop(){t+=0.016;
+ for(let i=0;i<lp.count;i++){lp.array[i*3+2]=base[i*3+2]+Math.sin(t*2+i)*0.25;}lp.needsUpdate=true;
+ boat.position.x=-45+Math.sin(t*0.3)*15;
+ cam.position.set(Math.cos(t*0.08)*70+10,38,Math.sin(t*0.08)*70);cam.lookAt(12,4,4);
+ rnd.render(scene,cam);requestAnimationFrame(loop);}
+addEventListener('resize',()=>{rnd.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();});
+loop();
+</script></body></html>

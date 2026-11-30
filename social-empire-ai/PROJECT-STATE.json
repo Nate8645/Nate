@@ -1,0 +1,11 @@
+{
+  "project": "social-empire-ai",
+  "updated": "2026-11-30",
+  "phase": "M0->M1",
+  "branch": "claude/autonomous-business-discovery-15odif",
+  "mvp_core": {"status": "tested", "tests_passed": 5, "tests_failed": 0, "runner": "python3 unittest"},
+  "routing": {"routine": "nvidia_kimi/moonshotai/kimi-k3.1-pro(free)", "complex": "claude", "paid_fallback": false},
+  "next_tasks": ["T005","T006","T007","T008"],
+  "blockers": ["Stripe keys","platform API review","deploy/publish approval","scheduled trigger cost"],
+  "autonomy": "session-bounded (not 24/7); unattended loop requires approved scheduled trigger"
+}

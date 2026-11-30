@@ -1,0 +1,10 @@
+{
+  "additional_budget_chf": 0,
+  "updated": "2026-11-30",
+  "anthropic": "session tokens (plattform-abgerechnet, kein Zusatzkauf)",
+  "nvidia_kimi_free_calls": 3,
+  "higgsfield_paid_credits": 0,
+  "deployments": 0,
+  "third_party_purchases": 0,
+  "note": "Keine bezahlten Dienste aktiviert. Kein Paid-API-Fallback."
+}

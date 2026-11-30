@@ -5,13 +5,7 @@
   "primary_mission": "CLAUDE OMNI WORLD (SOCIAL EMPIRE AI suspended, files preserved)",
   "kimi": {
     "model": "moonshotai/kimi-k3.1-pro",
-    "verified": [
-      "auth",
-      "coding",
-      "json",
-      "tool_calls",
-      "streaming"
-    ],
+    "verified": ["auth", "coding", "json", "tool_calls", "streaming"],
     "paid_fallback": false
   },
   "feasible": [
@@ -58,8 +52,25 @@
     "core 8/8",
     "orchestration 3/3",
     "kimi+claude cooperation (slugify PASS)",
-    "3d city reads live DB (HUD counts)"
+    "3d city reads live DB (HUD counts)",
+    "independent kimi continuation: 20 dry pass + live smoke (kimi completes task, no Claude, CHF 0)"
   ],
+  "independent_continuation": {
+    "status": "built+tested",
+    "entrypoint": "kimi_continue.py",
+    "modules": ["omni/kimi_client.py", "omni/continuation.py"],
+    "doc": "KIMI-CONTINUATION.md",
+    "authorized_task_types": ["research", "document", "content", "learn"],
+    "reserved_for_claude": [
+      "build",
+      "design",
+      "decision",
+      "deploy",
+      "security"
+    ],
+    "paid_fallback": false,
+    "remaining_gate": "24/7 cadence needs Windows package or an approved trigger (CHF)"
+  },
   "open": [
     "night-mode headless capture",
     "employee pathing between home/work",

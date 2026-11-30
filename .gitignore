@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 social-empire-ai/*.db
 claude-omni-world/*.db
+claude-omni-world/HANDOVER.json
+claude-omni-world/omni.db

@@ -105,9 +105,11 @@
       "emergency_stop": "PASS",
       "no_unauthorized_cost": "PASS (CHF 0)",
       "existing_tests": "PASS (31 pass / 2 live-skip)",
-      "mobile_dashboard": "NOT TESTED (P3 next)",
-      "owner_commands_trigger_tasks": "NOT TESTED (P3 next)",
-      "guaranteed_24_7_hosting": "BLOCKED (no verified free persistent host yet; P2)"
+      "mobile_dashboard": "PASS (Playwright iPhone viewport screenshot; PWA manifest+sw)",
+      "owner_commands_trigger_tasks": "PASS (POST /api/command -> 5 real DB tasks, verified)",
+      "kimi_timeout_retries": "PASS (bounded retries, 3 tests)",
+      "free_hosting": "BEST-ALTERNATIVE (GitHub Actions worker prepared; true 24/7 needs owner approval)",
+      "guaranteed_24_7_hosting": "BLOCKED (no verified free persistent host without owner account/approval)"
     },
     "nvidia_models_verified": "NVIDIA-MODELS.json (30 live; kimi + nemotron chat/reason + embeddings; no rerank/qwen/deepseek)"
   },

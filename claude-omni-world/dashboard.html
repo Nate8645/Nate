@@ -1,29 +1,98 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OMNI WORLD — Command Center</title>
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07080e">
+<link rel="manifest" href="manifest.json">
+<title>OMNI Command Center</title>
 <style>
 :root{--bg:#07080e;--card:#121524;--ink:#eaf0ff;--mut:#95a0c0;--blue:#4c8dff;--vio:#9a6bff;--ok:#39d98a;--bad:#ff5c5c;--line:#1f2336}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:1000px;margin:0 auto;padding:16px}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
 .bar{background:linear-gradient(90deg,var(--blue),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;font-size:20px}
 .ban{background:#1d2440;border:1px solid var(--line);color:var(--mut);padding:8px 12px;border-radius:10px;margin:10px 0;font-size:13px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.card h3{margin:0 0 6px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-.big{font-size:26px;font-weight:800}.mut{color:var(--mut)}
-.stop{width:100%;padding:13px;border:0;border-radius:12px;background:var(--bad);color:#fff;font-weight:700;margin-top:12px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card h3{margin:0 0 4px;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.big{font-size:22px;font-weight:800}.mut{color:var(--mut)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+input,button,select{font:inherit}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0c0f1c;color:var(--ink);margin:6px 0}
+button{padding:12px 14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;width:100%;margin:6px 0}
+button.v{background:var(--vio)}button.stop{background:var(--bad)}button.gh{background:#263052}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.sec{margin-top:16px}.sec h2{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+ul{list-style:none;padding:0;margin:0}li{padding:8px 10px;background:#0c0f1c;border:1px solid var(--line);border-radius:10px;margin:5px 0;font-size:13px}
+.hide{display:none}
 </style></head><body><div class="wrap">
 <div class="bar">CLAUDE OMNI WORLD — Command Center</div>
-<div class="ban" id="src">Lade echten DB-State…</div>
-<div class="grid" id="g"></div>
-<button class="stop" onclick="alert('PROTOTYP: Emergency-Stop setzt settings.stop=1 und blockiert mutierende Modi. Keine Live-Aktion hier.')">■ EMERGENCY STOP</button>
-<p class="mut" style="font-size:12px;margin-top:12px">Zahlen aus echter SQLite-DB (<code>state.json</code>). Kein echter Umsatz/keine Live-Posts. 3D-Stadt folgt (Low-Poly, kein GPU).</p>
+
+<div id="login" class="sec">
+  <div class="ban">Owner-Login (PIN nur lokal im Browser; echte Transport-Sicherheit = HTTPS-Hosting).</div>
+  <input id="pin" type="password" placeholder="Owner-PIN" autocomplete="current-password">
+  <button onclick="savePin()">Anmelden</button>
+</div>
+
+<div id="app" class="hide">
+  <div class="ban" id="src">lade…</div>
+  <div class="grid" id="g"></div>
+
+  <div class="sec"><h2>Owner-Befehl → echte Task</h2>
+    <input id="goal" placeholder="z.B. Marktanalyse Schweizer KMU erstellen">
+    <button onclick="send()">An Master Brain delegieren</button>
+  </div>
+
+  <div class="sec"><h2>Modell / Worker</h2>
+    <div class="row">
+      <button onclick="model('claude')">→ Claude</button>
+      <button class="v" onclick="model('kimi')">→ Kimi</button>
+    </div>
+    <button class="gh" onclick="runWorker()">Kimi-Worker 1 Zyklus (dry)</button>
+  </div>
+
+  <div class="sec"><h2>Letzte Tasks</h2><ul id="tasks"></ul></div>
+  <div class="sec"><h2>Modell-Übergänge</h2><ul id="tr"></ul></div>
+
+  <button class="stop" onclick="estop()">■ EMERGENCY STOP (toggle)</button>
+  <p class="mut" style="font-size:12px">Nur echte DB-Daten. CHF 0 · kein Paid-Fallback · kein Live-Deploy.</p>
+</div>
+</div>
 <script>
-fetch('state.json').then(r=>r.json()).then(s=>{
- document.getElementById('src').textContent='Quelle: '+s.source+' · Stand '+s.updated+' · Emergency-Stop: '+(s.emergency_stop?'AN':'aus');
- const tasks=Object.entries(s.tasks||{}).map(([k,v])=>k+':'+v).join(' ')||'—';
- const cells=[['Mitarbeiter aktiv',s.employees_active],['Archiviert',s.employees_archived],['Abteilungen',s.departments],
-  ['Operative Modi',s.modes],['Tech-Registry',s.tech_records],['Inventionen',s.inventions],
-  ['Tasks',tasks],['Umsatz','CHF '+s.revenue_chf],['Routing','Kimi→Claude'],['Betriebskosten','CHF 0']];
- document.getElementById('g').innerHTML=cells.map(([t,v])=>`<div class="card"><h3>${t}</h3><div class="big">${v}</div></div>`).join('');
-}).catch(e=>{document.getElementById('src').textContent='state.json nicht gefunden — NOT CONNECTED';});
-</script></div></body></html>
+const $=s=>document.querySelector(s); let PIN=localStorage.getItem('omni_pin')||'';
+function savePin(){PIN=$('#pin').value.trim();localStorage.setItem('omni_pin',PIN);boot();}
+async function api(path,method='GET',body){
+  const h={'X-Owner-Pin':PIN}; if(body)h['Content-Type']='application/json';
+  const r=await fetch(path,{method,headers:h,body:body?JSON.stringify(body):undefined});
+  if(r.status===401){$('#app').classList.add('hide');$('#login').classList.remove('hide');throw new Error('401');}
+  return r.json();
+}
+async function boot(){
+  try{const s=await api('/api/state');
+    $('#login').classList.add('hide');$('#app').classList.remove('hide');render(s);
+  }catch(e){
+    try{const s=await fetch('state.json').then(r=>r.json());
+      $('#login').classList.add('hide');$('#app').classList.remove('hide');
+      $('#src').textContent='Nur-Lese-Modus (kein Backend) · '+s.source;
+      $('#g').innerHTML=card('Operator',s.operator||'—')+card('Mitarbeiter',s.employees_active)+card('Depts',s.departments)+card('Kosten','CHF 0');
+    }catch(_){}
+  }
+}
+function card(t,v,cls=''){return `<div class="card"><h3>${t}</h3><div class="big ${cls}">${v}</div></div>`}
+function render(s){
+  const t=Object.entries(s.counts.tasks||{}).map(([k,v])=>k+':'+v).join(' ')||'—';
+  $('#src').textContent='operator: '+s.operator+' · claude: '+s.claude_status+' · kimi: '+s.kimi_status+(s.emergency_stop?' · STOP AN':'');
+  $('#g').innerHTML=card('Aktiver Operator',s.operator,s.operator==='claude'?'ok':'')+
+    card('Mitarbeiter aktiv',s.counts.active)+card('Archiviert',s.counts.archived)+
+    card('Abteilungen',s.counts.departments)+card('Tasks',t)+
+    card('Emergency-Stop',s.emergency_stop?'AN':'aus',s.emergency_stop?'bad':'ok')+
+    card('Betriebskosten','CHF 0','ok')+card('Kimi',s.kimi_status,'ok');
+  $('#tasks').innerHTML=(s.recent_tasks||[]).map(x=>`<li>#${x.id} [${x.status}] ${x.title}</li>`).join('')||'<li class="mut">—</li>';
+  $('#tr').innerHTML=(s.transitions||[]).map(x=>`<li>${x.from_op} → ${x.to_op} · ${x.reason}</li>`).join('')||'<li class="mut">keine</li>';
+}
+async function send(){const g=$('#goal').value.trim();if(!g)return;const r=await api('/api/command','POST',{goal:g});if(r.ok){$('#goal').value='';alert('Tasks erstellt: '+r.task_ids.join(', '));boot();}}
+async function model(op){await api('/api/model','POST',{operator:op});boot();}
+async function runWorker(){const r=await api('/api/worker/run','POST',{live:false,max:3});alert('Worker: '+JSON.stringify(r.result));boot();}
+async function estop(){const s=await api('/api/state');await api('/api/estop','POST',{on:!s.emergency_stop});boot();}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+if(PIN)boot();else{$('#login').classList.remove('hide');}
+</script></body></html>

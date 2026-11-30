@@ -1,0 +1,11 @@
+{
+  "name": "CLAUDE OMNI WORLD — Command Center",
+  "short_name": "OMNI",
+  "start_url": "dashboard.html",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07080e",
+  "theme_color": "#07080e",
+  "description": "Owner Command Center fuer CLAUDE OMNI WORLD (iPhone, PWA)."
+}

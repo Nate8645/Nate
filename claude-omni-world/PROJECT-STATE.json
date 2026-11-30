@@ -1,0 +1,6 @@
+{ "project":"claude-omni-world","updated":"2026-11-30","phase":"scaffold/recovery-ready",
+  "primary_mission":"CLAUDE OMNI WORLD (SOCIAL EMPIRE AI suspended, files preserved)",
+  "kimi":{"model":"moonshotai/kimi-k3.1-pro","verified":["auth","coding","json","tool_calls","streaming"],"paid_fallback":false},
+  "feasible":["backend-os","employee-records(100)","departments(60)","task-queue","tech-registry-schema","18-modes","mobile-dashboard","tests"],
+  "blocked":["cinematic-3d","blender-mcp","gpu-render","1M-filled-records","24-7-inference","100-live-agents"],
+  "next":"Stufe1 OMNI CORE","cost_added_chf":0 }

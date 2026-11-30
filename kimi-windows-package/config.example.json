@@ -1,0 +1,22 @@
+{
+  "_comment": "claude-code-router Konfiguration fuer NVIDIA Build / Kimi K3.1 Pro. NIEMALS den echten Key committen. Dieser Platzhalter wird lokal durch setup.ps1 ersetzt (oder von Hand).",
+  "LOG": false,
+  "API_TIMEOUT_MS": 600000,
+  "Providers": [
+    {
+      "name": "nvidia-kimi",
+      "api_base_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "api_key": "PASTE_YOUR_KEY_LOCALLY",
+      "models": ["moonshotai/kimi-k3.1-pro"],
+      "transformer": {
+        "use": ["openai"]
+      }
+    }
+  ],
+  "Router": {
+    "default": "nvidia-kimi,moonshotai/kimi-k3.1-pro",
+    "background": "nvidia-kimi,moonshotai/kimi-k3.1-pro",
+    "think": "nvidia-kimi,moonshotai/kimi-k3.1-pro",
+    "longContext": "nvidia-kimi,moonshotai/kimi-k3.1-pro"
+  }
+}

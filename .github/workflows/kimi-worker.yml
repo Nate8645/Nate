@@ -1,0 +1,55 @@
+# CLAUDE OMNI WORLD — unabhaengiger Kimi-Worker (GitHub Actions, CHF 0)
+#
+# ZWECK: Kimi K3.1 Pro (NVIDIA Build, free) arbeitet autorisierte Routine-Tasks
+# ab, OHNE aktive Claude-Session. Naechste beste Alternative zu echtem 24/7
+# (GitHub-Scheduler-Takt, keine Dauer-Session) — ehrlich, nicht als 24/7 ausgegeben.
+#
+# SICHERHEIT / KEIN UNAUTORISIERTES DEPLOY:
+#  - `schedule`-Workflows laufen bei GitHub NUR auf dem Default-Branch. Solange
+#    diese Datei nur auf dem Feature-Branch liegt, laeuft sie NICHT automatisch.
+#  - Aktivierung = bewusste Owner-Freigabe: (1) auf den Default-Branch mergen,
+#    (2) Repo-Secret `NVIDIA_API_KEY` hinterlegen (Settings -> Secrets -> Actions).
+#    Ohne Secret bricht der Lauf sauber ab (kein Fake, keine Kosten).
+#  - Kein Secret wird je in Git committet. CHF 0, kein Paid-Fallback.
+name: kimi-worker
+on:
+  workflow_dispatch: {} # manuell vom iPhone (GitHub App) ausloesbar
+  schedule:
+    - cron: "*/15 * * * *" # ~alle 15 Min (GitHub-Minimum 5 Min; 15 spart Minuten)
+permissions:
+  contents: write # erlaubt Zurueckschreiben des State
+concurrency:
+  group: kimi-worker # verhindert parallele Doppellaeufe (Dup-Schutz)
+  cancel-in-progress: false
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Guard — ohne Secret sauber abbrechen (keine Fabrikation)
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          if [ -z "$NVIDIA_API_KEY" ]; then
+            echo "NVIDIA_API_KEY fehlt -> Worker pausiert (kein Lauf, CHF 0)."; exit 0
+          fi
+      - name: Kimi-Worker (supervise, live, begrenzt)
+        if: ${{ env.NVIDIA_API_KEY != '' }}
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        working-directory: claude-omni-world
+        run: |
+          python3 kimi_continue.py --set-claude-status unavailable || true
+          python3 kimi_continue.py --supervise --live --max 3 || true
+          python3 kimi_continue.py --status || true
+      - name: State zuruecksichern (Checkpoint)
+        working-directory: claude-omni-world
+        run: |
+          git config user.name "omni-kimi-worker"
+          git config user.email "noreply@anthropic.com"
+          git add -A state.json RECOVERY-CHECKPOINT.md 2>/dev/null || true
+          git commit -m "kimi-worker: state checkpoint [skip ci]" || echo "nichts zu committen"
+          git push || echo "push uebersprungen"

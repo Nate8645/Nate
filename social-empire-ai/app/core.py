@@ -33,7 +33,7 @@ def _hash(pw, salt):
 
 def register(conn, email, pw):
     email = (email or "").strip().lower()
-    if not re.match(r"[^@]+@[^@]+\.[^@]+", email): return {"ok": False, "error": "invalid_email"}
+    if not re.match(r"^[^@\s;\'\"]+@[^@\s;\'\"]+\.[^@\s;\'\"]+$", email): return {"ok": False, "error": "invalid_email"}
     if len(pw or "") < 8: return {"ok": False, "error": "weak_password"}
     salt = secrets.token_hex(16)
     try:

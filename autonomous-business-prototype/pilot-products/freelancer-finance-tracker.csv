@@ -1,0 +1,7 @@
+# Freelancer Einnahmen- & MwSt-Tracker (Starter-Vorlage) — CHF
+# Nutzung: in Google Sheets/Excel importieren. Summen-/MwSt-Spalten per SUM()/Formel ergaenzen.
+Datum,Kunde,Rechnung-Nr,Kategorie,Betrag_netto_CHF,MwSt_%,MwSt_CHF,Brutto_CHF,Status,Bezahlt_am,Notiz
+2027-01-05,Beispiel GmbH,2027-001,Beratung,1200.00,8.1,97.20,1297.20,offen,,Projekt A
+2027-01-12,Muster AG,2027-002,Design,800.00,8.1,64.80,864.80,bezahlt,2027-01-20,Logo
+2027-01-18,Demo SA,2027-003,Entwicklung,2500.00,8.1,202.50,2702.50,offen,,Website
+# TIPP: Spalte 'Status' per Filter; Monats-/Jahres-Summen via Pivot. VAT-Satz CH 2027 = 8.1% Standard.

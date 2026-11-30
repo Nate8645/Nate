@@ -1,0 +1,39 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Command Center</title>
+<style>
+:root{--bg:#0b0f1a;--card:#141a2b;--ink:#e8edf6;--mut:#8a94ad;--acc:#5b8cff;--warn:#ffb020;--bad:#ff5c5c;--ok:#39d98a;--line:#222a40}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f5f7fb;--card:#fff;--ink:#121726;--mut:#5b647a;--line:#e5e9f2}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.banner{background:var(--warn);color:#201500;padding:10px 14px;border-radius:10px;font-weight:600;margin-bottom:14px}
+h1{font-size:20px;margin:6px 0 2px}.sub{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 8px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:26px;font-weight:700}.na{color:var(--mut)}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.stop{width:100%;padding:14px;border:0;border-radius:12px;background:var(--bad);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.dot{height:8px;width:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.g{background:var(--ok)}.y{background:var(--warn)}.r{background:var(--bad)}
+small{color:var(--mut)}
+</style></head><body><div class="wrap">
+<div class="banner">PROTOTYP — Platzhalter-UI. Keine echten Geschäfts-, Umsatz- oder Agentendaten. Nichts verbunden.</div>
+<h1>AI Command Center</h1><p class="sub">AUTONOMOUS AI EMPIRE 2027 · Status: Prototyp / nicht aktiv</p>
+<div class="grid">
+<div class="card"><h3>CEO Command Center</h3><div class="big na">Standby</div><small>Orchestrator nicht gestartet</small></div>
+<div class="card"><h3>Agent-Aktivität</h3><div class="row"><span>Aktive Agenten</span><b class="na">0</b></div><div class="row"><span>Warteschlange</span><b class="na">—</b></div></div>
+<div class="card"><h3>Business-Performance</h3><div class="big na">—</div><small>keine echten Daten</small></div>
+<div class="card"><h3>Produkt-Pipeline</h3><div class="row"><span>Entwürfe (lokal)</span><b>3</b></div><div class="row"><span>Veröffentlicht</span><b class="na">0</b></div><small>Pilotprodukte lokal, nicht publiziert</small></div>
+<div class="card"><h3>Modell-Routing</h3><div class="row"><span>Routine</span><span class="pill">Kimi K3.1 (free)</span></div><div class="row"><span>Komplex</span><span class="pill">Claude Sonnet</span></div><div class="row"><span>Entscheidung</span><span class="pill">Claude Opus</span></div></div>
+<div class="card"><h3>Token-Verbrauch</h3><div class="big na">—</div><small>Messung erst im Live-Betrieb</small></div>
+<div class="card"><h3>Betriebskosten</h3><div class="big">CHF 0</div><small>keine bezahlten Dienste aktiviert</small></div>
+<div class="card"><h3>Umsatz-Tracking</h3><div class="big na">CHF —</div><small>kein echter Umsatz · Shopify nicht verbunden</small></div>
+<div class="card"><h3>Freigabe-Center</h3><div class="row"><span>Offen</span><b class="na">6</b></div><small>Nische, Credits, Store, Publish, Plugins, Kimi-Test</small></div>
+<div class="card"><h3>Fehler-Monitoring</h3><div class="row"><span><span class="dot y"></span>Shopify MCP</span><small>Re-Auth nötig</small></div><div class="row"><span><span class="dot r"></span>mem0</span><small>401</small></div><div class="row"><span><span class="dot g"></span>claude-mem</span><small>aktiv</small></div></div>
+<div class="card"><h3>Persistentes Gedächtnis</h3><div class="row"><span>claude-mem</span><b style="color:var(--ok)">online</b></div><small>localhost:37700 (HTTP 200)</small></div>
+<div class="card"><h3>Not-Aus</h3><button class="stop" onclick="alert('PROTOTYP: Not-Aus wuerde alle Agenten/Workflows stoppen. Keine echte Aktion.')">■ EMERGENCY STOP</button></div>
+</div>
+<p style="margin-top:16px"><small>Erstellt 2026-11-30 · Werte sind Platzhalter bis echte Quellen freigegeben/verbunden sind.</small></p>
+</div></body></html>

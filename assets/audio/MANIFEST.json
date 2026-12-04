@@ -106,6 +106,62 @@
       "channels": 1,
       "durationSeconds": 4.0,
       "sizeBytes": 352844
+    },
+    {
+      "file": "assets/audio/ui_tab.wav",
+      "key": "ui_tab",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.06,
+      "sizeBytes": 5336
+    },
+    {
+      "file": "assets/audio/craft_success.wav",
+      "key": "craft_success",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.62,
+      "sizeBytes": 54728
+    },
+    {
+      "file": "assets/audio/clan_fanfare.wav",
+      "key": "clan_fanfare",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.66,
+      "sizeBytes": 58256
+    },
+    {
+      "file": "assets/audio/portal_whoosh.wav",
+      "key": "portal_whoosh",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.52,
+      "sizeBytes": 45908
+    },
+    {
+      "file": "assets/audio/weather_shift.wav",
+      "key": "weather_shift",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.65,
+      "sizeBytes": 57374
+    },
+    {
+      "file": "assets/audio/boss_phase.wav",
+      "key": "boss_phase",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.65,
+      "sizeBytes": 57374
+    },
+    {
+      "file": "assets/audio/pvp_duel.wav",
+      "key": "pvp_duel",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.48,
+      "sizeBytes": 42380
     }
   ]
 }

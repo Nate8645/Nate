@@ -128,6 +128,41 @@ local function buildStateSnapshot(player: Player): Types.ClientStateSnapshot?
 	local hypeActive = QuestService.IsServerHypeActive()
 	local season = Seasons.GetCurrent()
 	local clan = ClanService.GetClanForUser(player.UserId)
+	local paidCooldown, paidUsed = MonetizationService.GetPaidEventStatus(player.UserId)
+	local activeTrials = MonetizationService.GetActiveTrials(player.UserId)
+	local pvpCount = 0
+	for _, p in ipairs(Players:GetPlayers()) do
+		local pd = DataService.GetData(p.UserId)
+		if pd and pd.Settings and pd.Settings.PvpOptIn then
+			pvpCount += 1
+		end
+	end
+	local topClansRaw = ClanService.GetTopClans(8)
+	local topClans = {}
+	for _, c in ipairs(topClansRaw) do
+		table.insert(topClans, {
+			ClanId = c.ClanId,
+			Name = c.Name,
+			Tag = c.Tag,
+			MemberCount = #c.MemberUserIds,
+			Score = c.TournamentScore,
+		})
+	end
+	local activeClanSnap = nil
+	if clan then
+		activeClanSnap = {
+			ClanId = clan.ClanId,
+			Name = clan.Name,
+			Tag = clan.Tag,
+			LeaderUserId = clan.LeaderUserId,
+			MemberCount = #clan.MemberUserIds,
+			MaxMembers = Constants.CLAN_MAX_MEMBERS,
+			TournamentScore = clan.TournamentScore,
+		}
+	end
+	local goalTotal = CrossServerService.GetCommunityGoalTotal("global_creatures_s1")
+	local sysHealth = BudgetTracker.GetSystemHealth()
+	local shardPolicy = CrossServerService.GetActivePolicy()
 
 	return {
 		Energy = math.floor(data.Energy),
@@ -181,6 +216,17 @@ local function buildStateSnapshot(player: Player): Types.ClientStateSnapshot?
 		ActiveEvent = activeEvt,
 		ActiveWeather = activeWeather,
 		ServerRegion = serverIdentity.Region,
+		ActivePassTrials = activeTrials,
+		PaidEventCooldownRemaining = paidCooldown,
+		PaidEventHourlyUsed = paidUsed,
+		PvpOptInCount = pvpCount,
+		ActiveClan = activeClanSnap,
+		TopClans = topClans,
+		CommunityGoalProgress = goalTotal,
+		CommunityGoalTarget = 100000,
+		ServerHealthGrade = sysHealth.Grade,
+		ActiveShardTier = shardPolicy.TierName,
+		InventorySortMode = data.InventorySortMode or "income",
 	}
 end
 
@@ -294,6 +340,7 @@ BaseService.Init({
 			if ok then
 				QuestService.RecordProgress(player, "CollectCreature", 1)
 				QuestService.ContributeServerMission("ServerCreatures", 1)
+				CrossServerService.QueueCommunityGoalDelta("global_creatures_s1", 1)
 				QuestService.CompleteTutorialStep(player, 2)
 			end
 			sendToast(
@@ -377,8 +424,18 @@ EventService.Init({
 	OnVisualEffectAll = function(effectType: string, payload: any)
 		evVfx:FireAllClients(effectType, payload)
 	end,
+	OnBossPhaseChanged = function(eventId: string, phase: number, label: string)
+		local evBossPhase = Remotes.GetServerEvent(Remotes.Names.BossPhaseUpdate)
+		evBossPhase:FireAllClients({ EventId = eventId, Phase = phase, Label = label })
+		evSound:FireAllClients("boss_phase")
+	end,
 	OnStateChanged = pushStateToUser,
 })
+
+CrossServerService.SetOnGlobalEventSync(function(payload)
+	local evSync = Remotes.GetServerEvent(Remotes.Names.GlobalEventSync)
+	evSync:FireAllClients(payload)
+end)
 
 MonetizationService.Init({
 	OnStateChanged = pushStateToUser,
@@ -800,6 +857,7 @@ bindRemote(Remotes.Names.CraftItem, function(player: Player, rawRecipeId: any)
 	sendToast(player.UserId, if ok then "Crafted!" else "Crafting", msg, if ok then "gold" else "warning")
 	if ok then
 		ClanService.AddTournamentScore(player.UserId, 25)
+		sendSound(player.UserId, "craft_success")
 		pushStateToUser(player.UserId)
 	end
 end)
@@ -829,6 +887,7 @@ bindRemote(Remotes.Names.ClanAction, function(player: Player, rawAction: any, ra
 		if ok and type(res) == "table" then
 			data.Energy = math.max(0, data.Energy - cost)
 			data.ClanId = res.ClanId
+			sendSound(player.UserId, "clan_fanfare")
 			sendToast(player.UserId, "Clan Founded!", `Welcome to [{res.Tag}] {res.Name}!`, "gold")
 		else
 			sendToast(player.UserId, "Clans", tostring(res), "warning")
@@ -952,6 +1011,174 @@ bindRemote(Remotes.Names.TogglePvpOptIn, function(player: Player, rawEnabled: an
 	pushStateToUser(player.UserId)
 end)
 
+-- v2.0.0-rc2: Professional Inventory Management (Favorites, Bulk-Lock, Sort)
+bindRemote(Remotes.Names.ToggleCreatureFavorite, function(player: Player, rawUid: any)
+	local uid = Sanitizer.ExpectString(rawUid, 80, 3)
+	if not uid then
+		return
+	end
+	local ok, msg = CreatureService.ToggleFavorite(player, uid)
+	sendToast(player.UserId, "Inventory", msg, if ok then "gold" else "warning")
+	pushStateToUser(player.UserId)
+end)
+
+bindRemote(Remotes.Names.BulkLockRarity, function(player: Player, rawMinOrder: any)
+	local minOrder = Sanitizer.ExpectNumber(rawMinOrder, 1, 10)
+	if not minOrder then
+		return
+	end
+	local ok, _cnt, msg = CreatureService.BulkLockByMinRarity(player, minOrder)
+	sendToast(player.UserId, "Vault-Lock", msg, if ok then "success" else "warning")
+	pushStateToUser(player.UserId)
+end)
+
+bindRemote(Remotes.Names.SetInventorySort, function(player: Player, rawMode: any)
+	local mode = Sanitizer.ExpectEnum(rawMode, { "income", "rarity", "stage", "name", "newest" })
+	local data = DataService.GetData(player.UserId)
+	if mode and data then
+		data.InventorySortMode = mode
+		pushStateToUser(player.UserId)
+	end
+end)
+
+-- v2.0.0-rc2: Purchase Restoration & Entitlement Recovery
+bindRemote(Remotes.Names.RestorePurchases, function(player: Player)
+	local count, msg = MonetizationService.RestorePlayerPurchases(player)
+	sendToast(player.UserId, "Restore Purchases", msg, if count > 0 then "gold" else "info")
+	sendSound(player.UserId, "ui_click")
+	pushStateToUser(player.UserId)
+end)
+
+-- v2.0.0-rc2: Safe Start-Place Biome & Arena Fast Travel
+bindRemote(Remotes.Names.FastTravelBiome, function(player: Player, rawWorldId: any)
+	local worldId = Sanitizer.ExpectString(rawWorldId, 48, 2)
+	if not worldId then
+		return
+	end
+	local destCF = WorldBuilder.GetBiomeFastTravelCFrame(worldId)
+	if not destCF then
+		sendToast(player.UserId, "World Travel", "That realm opens as a dedicated Sub-Place!", "info")
+		return
+	end
+	if RaidService.IsCarryingLoot(player.UserId) or CreatureService.IsCarrying(player.UserId) then
+		sendToast(
+			player.UserId,
+			"Carrying Loot",
+			"Deposit what you're carrying before fast-traveling!",
+			"warning"
+		)
+		return
+	end
+	local char = player.Character
+	if char and char.PrimaryPart then
+		SecurityService.GrantTeleportGrace(player.UserId, 2.5)
+		char:PivotTo(destCF)
+		sendSound(player.UserId, "portal_whoosh")
+		sendToast(player.UserId, "Portal Jump!", `Arrived at {worldId}!`, "success")
+		local data = DataService.GetData(player.UserId)
+		if data then
+			data.LastVisitedWorld = worldId
+		end
+	end
+end)
+
+-- v2.0.0-rc2: Fair Mutual-Consent Opt-In PvP Friendly Duel (zero item/currency loss!)
+local lastDuelAt: { [number]: number } = {}
+bindRemote(Remotes.Names.ChallengePvpDuel, function(player: Player, rawTargetUserId: any)
+	if not LiveOpsService.IsFlagEnabled("PvpArenaEnabled", player.UserId) then
+		sendToast(player.UserId, "PvP Arena", "Optional PvP Arena is temporarily paused.", "info")
+		return
+	end
+	local myData = DataService.GetData(player.UserId)
+	if not myData or not myData.Settings.PvpOptIn then
+		sendToast(player.UserId, "PvP Opt-In Required", "Enable PvP Arena Opt-In first!", "warning")
+		return
+	end
+	local now = os.clock()
+	if (now - (lastDuelAt[player.UserId] or 0)) < 20 then
+		sendToast(player.UserId, "Duel Cooldown", "Wait a few seconds between friendly duels.", "info")
+		return
+	end
+	local target: Player? = nil
+	local requestedUid = tonumber(rawTargetUserId)
+	if requestedUid and requestedUid ~= player.UserId then
+		local cand = Players:GetPlayerByUserId(math.floor(requestedUid))
+		local cd = if cand then DataService.GetData(cand.UserId) else nil
+		if cand and cd and cd.Settings.PvpOptIn then
+			target = cand
+		end
+	else
+		-- Auto-match any other opted-in player on the server
+		for _, p in ipairs(Players:GetPlayers()) do
+			if p.UserId ~= player.UserId then
+				local pd = DataService.GetData(p.UserId)
+				if pd and pd.Settings.PvpOptIn then
+					target = p
+					break
+				end
+			end
+		end
+	end
+	if not target then
+		sendToast(
+			player.UserId,
+			"Friendly Duel",
+			"No other PvP Opt-In rival online right now. Invite a friend!",
+			"info"
+		)
+		return
+	end
+	local tData = DataService.GetData(target.UserId)
+	if not tData then
+		return
+	end
+	lastDuelAt[player.UserId] = now
+	-- Pure fair power-score spar (zero P2W, zero lost Energy/creatures — winner gets small free Shards & pride!)
+	local function countTrue(tbl: { [string]: boolean }): number
+		local cnt = 0
+		for _, flag in pairs(tbl) do
+			if flag then
+				cnt += 1
+			end
+		end
+		return cnt
+	end
+	local myPower = math.max(10, countTrue(myData.Codex) * 2)
+		+ EconomyCalc.ComputeTotalIncomePerSecond(myData, nil, 0, false) * 0.01
+	local rivalPower = math.max(10, countTrue(tData.Codex) * 2)
+		+ EconomyCalc.ComputeTotalIncomePerSecond(tData, nil, 0, false) * 0.01
+	local myRoll = myPower * (0.85 + math.random() * 0.30)
+	local rivalRoll = rivalPower * (0.85 + math.random() * 0.30)
+	local iWon = myRoll >= rivalRoll
+	local winner = if iWon then player else target
+	local loser = if iWon then target else player
+	local wData = if iWon then myData else tData
+	local lData = if iWon then tData else myData
+	wData.Stats.TotalPvpWins += 1
+	wData.Shards = MathUtil.SafeAdd(wData.Shards, 3)
+	lData.Stats.TotalPvpLosses = (lData.Stats.TotalPvpLosses or 0) + 1
+	lData.Shards = MathUtil.SafeAdd(lData.Shards, 1) -- friendly participation shard!
+	ClanService.AddTournamentScore(winner.UserId, 15)
+	sendSound(winner.UserId, "pvp_duel")
+	sendSound(loser.UserId, "pvp_duel")
+	sendToast(
+		winner.UserId,
+		"Friendly Duel WON!",
+		`Outscored {loser.DisplayName or loser.Name}! +3 Shards!`,
+		"gold"
+	)
+	sendToast(
+		loser.UserId,
+		"Good Match!",
+		`{winner.DisplayName or winner.Name} edged you out! +1 Shard!`,
+		"info"
+	)
+	pushStateToUser(winner.UserId)
+	pushStateToUser(loser.UserId)
+end)
+
+-- Cleanup duel cooldown on disconnect via PlayerRemoving hook below
+
 -- 4. Player Lifecycle
 local function onPlayerAdded(player: Player)
 	local profile, loadErr = DataService.LoadPlayerProfile(player)
@@ -1026,6 +1253,7 @@ local function onPlayerRemoving(player: Player)
 	local uid = player.UserId
 	dashCooldownUntil[uid] = nil
 	dashBoostUntil[uid] = nil
+	lastDuelAt[uid] = nil
 	RaidService.CleanupPlayer(uid)
 	CreatureService.CleanupPlayer(uid)
 	BaseService.ReleasePlot(uid)
@@ -1076,9 +1304,11 @@ task.spawn(function()
 		end
 
 		flushTick += 1
-		if flushTick >= Constants.CROSS_SERVER_FLUSH_INTERVAL then
+		local dynamicFlush = CrossServerService.GetEffectiveFlushInterval()
+		if flushTick >= dynamicFlush then
 			flushTick = 0
 			CrossServerService.FlushCommunityGoalDeltas()
+			DataService.RetryEmergencySnapshots()
 		end
 
 		weatherTick += 1

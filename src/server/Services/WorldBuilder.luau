@@ -915,6 +915,134 @@ local function buildEasterEggs(parent: Folder, onFound: ((Player, string, number
 	end
 end
 
+local function buildAnimatedWorldPortalsAndPvpRing(root: Folder)
+	local folder = Instance.new("Folder")
+	folder.Name = "WorldPortalsAndArena"
+	folder.Parent = root
+
+	-- 4 Animated World Gateway Portals arranged around the outer Nexus plaza
+	local portals = {
+		{
+			Id = "solar_kingdom",
+			Label = "SOLAR KINGDOM",
+			Pos = Vector3.new(44, 0, -44),
+			Color = Color3.fromRGB(255, 186, 46),
+		},
+		{
+			Id = "frozen_empire",
+			Label = "FROZEN EMPIRE",
+			Pos = Vector3.new(-44, 0, -44),
+			Color = Color3.fromRGB(126, 238, 255),
+		},
+		{
+			Id = "crystal_forest",
+			Label = "CRYSTAL FOREST",
+			Pos = Vector3.new(44, 0, 44),
+			Color = Color3.fromRGB(74, 244, 168),
+		},
+		{
+			Id = "secret_void_dimension",
+			Label = "VOID & WORLDS",
+			Pos = Vector3.new(-44, 0, 44),
+			Color = Color3.fromRGB(188, 68, 255),
+		},
+	}
+	for _, p in ipairs(portals) do
+		local frame = Instance.new("Part")
+		frame.Name = `WorldPortalFrame_{p.Id}`
+		frame.Anchored = true
+		frame.CanCollide = false
+		frame.Shape = Enum.PartType.Cylinder
+		frame.Size = Vector3.new(1.2, 13.5, 13.5)
+		frame.CFrame = CFrame.lookAt(p.Pos + Vector3.new(0, 7.2, 0), Vector3.new(0, 7.2, 0))
+			* CFrame.Angles(0, math.rad(90), 0)
+		frame.Material = Enum.Material.Neon
+		frame.Color = p.Color
+		frame.Transparency = 0.25
+		frame:SetAttribute("WorldId", p.Id)
+		CollectionService:AddTag(frame, Constants.TAG_WORLD_PORTAL)
+		frame.Parent = folder
+
+		local vortex = Instance.new("Part")
+		vortex.Name = `WorldPortalVortex_{p.Id}`
+		vortex.Anchored = true
+		vortex.CanCollide = false
+		vortex.Shape = Enum.PartType.Cylinder
+		vortex.Size = Vector3.new(0.4, 10.6, 10.6)
+		vortex.CFrame = frame.CFrame
+		vortex.Material = Enum.Material.ForceField
+		vortex.Color = p.Color
+		vortex.Transparency = 0.15
+		vortex.Parent = folder
+
+		local bb = Instance.new("BillboardGui")
+		bb.Name = "PortalSign"
+		bb.Size = UDim2.fromOffset(180, 38)
+		bb.StudsOffset = Vector3.new(0, 8.5, 0)
+		bb.MaxDistance = 95
+		bb.Parent = frame
+		local lbl = Instance.new("TextLabel")
+		lbl.BackgroundTransparency = 1
+		lbl.Size = UDim2.fromScale(1, 1)
+		lbl.Font = Enum.Font.FredokaOne
+		lbl.TextScaled = true
+		lbl.Text = `🌀 {p.Label}`
+		lbl.TextColor3 = p.Color
+		lbl.TextStrokeTransparency = 0.2
+		lbl.Parent = bb
+	end
+
+	-- Optional Opt-In PvP Neon Duel Ring (north-east terrace — ZERO forced combat!)
+	local arenaCenter = Vector3.new(0, 1.2, -96)
+	local ring = Instance.new("Part")
+	ring.Name = "OptInPvpDuelRing"
+	ring.Anchored = true
+	ring.CanCollide = true
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Size = Vector3.new(1.2, 34, 34)
+	ring.CFrame = CFrame.new(arenaCenter) * CFrame.Angles(0, 0, math.rad(90))
+	ring.Material = Enum.Material.SmoothPlastic
+	ring.Color = Color3.fromRGB(22, 28, 52)
+	ring.Parent = folder
+
+	local trim = Instance.new("Part")
+	trim.Name = "OptInPvpRingTrim"
+	trim.Anchored = true
+	trim.CanCollide = false
+	trim.Shape = Enum.PartType.Cylinder
+	trim.Size = Vector3.new(0.5, 36.2, 36.2)
+	trim.CFrame = CFrame.new(arenaCenter + Vector3.new(0, 0.35, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	trim.Material = Enum.Material.Neon
+	trim.Color = Color3.fromRGB(255, 92, 138)
+	trim.Transparency = 0.3
+	trim.Parent = folder
+
+	for i = 1, 6 do
+		local ang = (i / 6) * math.pi * 2
+		local post = Instance.new("Part")
+		post.Name = `ArenaPylon_{i}`
+		post.Anchored = true
+		post.Size = Vector3.new(1.4, 8, 1.4)
+		post.CFrame = CFrame.new(arenaCenter + Vector3.new(math.cos(ang) * 17.5, 4.2, math.sin(ang) * 17.5))
+		post.Material = Enum.Material.Neon
+		post.Color = Color3.fromRGB(82, 232, 255)
+		post.Parent = folder
+	end
+end
+
+function WorldBuilder.GetBiomeFastTravelCFrame(worldId: string): CFrame?
+	local map: { [string]: CFrame } = {
+		nexus_city = CFrame.new(0, 5.5, 22),
+		solar_kingdom = CFrame.new(76, 5.5, -76),
+		frozen_empire = CFrame.new(-76, 5.5, -76),
+		crystal_forest = CFrame.new(76, 5.5, 76),
+		verdant_dome = CFrame.new(76, 5.5, 76),
+		void_caldera = CFrame.new(-76, 5.5, 76),
+		pvp_arena = CFrame.new(0, 5.5, -88),
+	}
+	return map[worldId]
+end
+
 function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) -> ())?): Folder
 	local existing = workspace:FindFirstChild("SS27_World")
 	if existing then
@@ -938,6 +1066,7 @@ function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) 
 	buildPlotSpeedwaysAndAnchors(root)
 	buildSecretSkyIsland(root)
 	buildEasterEggs(root, onEasterEggFound)
+	buildAnimatedWorldPortalsAndPvpRing(root)
 
 	return root
 end

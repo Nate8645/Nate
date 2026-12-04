@@ -744,6 +744,55 @@ function CreatureService.ApplySkin(player: Player, creatureUid: string, skinId: 
 	return false, "Creature not found."
 end
 
+function CreatureService.ToggleFavorite(player: Player, creatureUid: string): (boolean, string)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+	for _, c in ipairs(data.Creatures) do
+		if c.Uid == creatureUid then
+			c.Favorite = not (c.Favorite == true)
+			if c.Favorite then
+				c.Locked = true -- Favorited creatures are auto-protected by Vault-Lock!
+			end
+			if callbacks.OnStateChanged then
+				callbacks.OnStateChanged(player.UserId)
+			end
+			return true, if c.Favorite then "Starred & Vault-Locked!" else "Removed favorite star."
+		end
+	end
+	return false, "Creature not found."
+end
+
+--- Bulk-locks every creature whose rarity order >= minRarityOrder (e.g. 3 = Rare+, 5 = Legendary+).
+function CreatureService.BulkLockByMinRarity(
+	player: Player,
+	minRarityOrder: number
+): (boolean, number, string)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, 0, "Profile not loaded."
+	end
+	local threshold = math.clamp(math.floor(minRarityOrder), 1, 10)
+	local newlyLocked = 0
+	for _, c in ipairs(data.Creatures) do
+		local def = Creatures.Get(c.SpeciesId)
+		local rCfg = if def then Rarities.ById[def.Rarity] else nil
+		if rCfg and rCfg.Order >= threshold and not c.Locked then
+			c.Locked = true
+			newlyLocked += 1
+		end
+	end
+	if newlyLocked > 0 and callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	return true,
+		newlyLocked,
+		if newlyLocked > 0
+			then `Vault-Locked {newlyLocked} creature(s)!`
+			else "All matching creatures are already locked."
+end
+
 --[[
 	Deterministic 3-to-1 Creature Fusion (100% fair, ZERO RNG failure, ZERO paid gambling!).
 	Consumes 3 UNLOCKED copies of the same SpeciesId & Stage (1 or 2) + Shards

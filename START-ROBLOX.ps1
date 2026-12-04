@@ -8,7 +8,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet("Menu", "OpenPlace", "RojoServe", "Build", "Test", "Install", "ReleaseCheck", "StudioQA", "VerifyAssets", "Backup", "Benchmark", "ValidateMonetization", "HealthCheck", "Rollback")]
+    [ValidateSet("Menu", "Launch", "OpenPlace", "RojoServe", "Build", "Test", "Install", "ReleaseCheck", "StudioQA", "VerifyAssets", "Backup", "Benchmark", "ValidateMonetization", "HealthCheck", "Rollback")]
     [string]$Action = "Menu"
 )
 
@@ -19,7 +19,7 @@ Set-Location $Root
 function Write-Banner {
     Clear-Host
     Write-Host "================================================================" -ForegroundColor Cyan
-    Write-Host "  STEAL & SURVIVE 2027 (v2.0.0-rc1) — Million Player Bridge     " -ForegroundColor White
+    Write-Host "  STEAL & SURVIVE 2027 (v2.0.0-rc2) — Global Production Bridge  " -ForegroundColor White
     Write-Host "================================================================" -ForegroundColor Cyan
     Write-Host "  Repo Root : $Root" -ForegroundColor DarkGray
     Write-Host "  Mode      : 100% Local & Independent (Zero Arena.ai Lock-In)" -ForegroundColor DarkGray
@@ -60,6 +60,7 @@ function Open-PlaceInStudio {
 }
 
 switch ($Action) {
+    "Launch"       { & (Join-Path $Root "LAUNCH-GAME.ps1"); return }
     "OpenPlace"    { Open-PlaceInStudio; return }
     "RojoServe"    { & (Join-Path $Root "CONNECT-STUDIO.ps1"); return }
     "Build"        { & (Join-Path $Root "BUILD-GAME.ps1"); return }
@@ -78,14 +79,15 @@ switch ($Action) {
 while ($true) {
     Write-Banner
     Show-QuickStatus
-    Write-Host "  Choose an action (13-Script Windows Studio Bridge):" -ForegroundColor White
+    Write-Host "  Choose an action (14-Script Windows Studio Bridge):" -ForegroundColor White
+    Write-Host "   [L]  ONE-CLICK 8-STEP LAUNCHER (LAUNCH-GAME.ps1 — Recommended!)" -ForegroundColor Green
     Write-Host "   [1]  Open StealAndSurvive2027.rbxlx directly in Roblox Studio" -ForegroundColor Green
     Write-Host "   [2]  Connect Studio (Rojo Live-Sync + Official Studio MCP)" -ForegroundColor Cyan
     Write-Host "   [3]  Build Game (.rbxlx + .rbxl + SourceKit.zip + SHA-256)" -ForegroundColor Cyan
-    Write-Host "   [4]  Run Local Tests & Static Security Audit (314 VM tests)" -ForegroundColor Cyan
+    Write-Host "   [4]  Run Local Tests & Static Security Audit (577 VM tests)" -ForegroundColor Cyan
     Write-Host "   [5]  Install ONLY Missing Dev Tools (Skips Installed Tools!)" -ForegroundColor Yellow
     Write-Host "   [6]  Run Pre-Release Quality & Compliance Gate" -ForegroundColor Magenta
-    Write-Host "   [7]  Interactive Studio QA Runner (S1-S20 + Markdown report)" -ForegroundColor White
+    Write-Host "   [7]  Interactive Studio QA Runner (S1-S25 + Markdown report)" -ForegroundColor White
     Write-Host "   [8]  Verify Assets & Release Artifact Checksums" -ForegroundColor Cyan
     Write-Host "   [9]  Run Economy (30/90/365d) & Scale (100->5M CCU) Benchmark" -ForegroundColor Cyan
     Write-Host "   [10] Validate Fair Monetization 3.0 (Zero P2W / Zero Lootbox)" -ForegroundColor Green
@@ -94,9 +96,10 @@ while ($true) {
     Write-Host "   [13] Safe Release Rollback Helper (List tags / Export .rbxlx)" -ForegroundColor Magenta
     Write-Host "   [Q]  Quit" -ForegroundColor DarkGray
     Write-Host ""
-    $choice = (Read-Host "  Select [1-13/Q]").Trim().ToUpperInvariant()
+    $choice = (Read-Host "  Select [L/1-13/Q]").Trim().ToUpperInvariant()
 
     switch ($choice) {
+        "L"  { & (Join-Path $Root "LAUNCH-GAME.ps1") }
         "1"  { Open-PlaceInStudio }
         "2"  { & (Join-Path $Root "CONNECT-STUDIO.ps1") }
         "3"  { & (Join-Path $Root "BUILD-GAME.ps1") }

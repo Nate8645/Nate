@@ -1,3 +1,18 @@
+## Phase 4 Vendored Updates (`v2.0.0-rc2` — 2026-12-04)
+
+| Modul | Quelle / Commit | Lizenz | SHA-256 (Auszug) | Einsatz |
+|---|---|---|---|---|
+| `src/shared/Vendor/PID.luau` | `Sleitnick/RbxUtil@5437776752da` | MIT | `7a645d52b5447642...` | Sanfte Dämpfung / PID-Regler (`PID` Runtime-Test PASS) |
+| `src/shared/Vendor/spr.luau` | `fraktality/spr@665be1721c2a` | MIT | `e9d7de59a2dec025...` | Kritisch gedämpfte UI-Spring-Übergänge in `PanelsController` & `ExpansionPanels` (respektiert `ReducedMotion`!) |
+| `src/shared/Vendor/spr.LICENSE` | `fraktality/spr` | MIT | — | Vollständige Lizenzdatei im Repo |
+
+*Geprüft & bewusst **ausgeschlossen** in Phase 4:*
+- `badalgamerz309-cyber/Luau-Library-UI` — enthielt `loadstring(game:HttpGet(...))` Exploit-Muster!
+- `Roblox/studio-rust-mcp-server` — archiviert seit `2026-04-03` (stattdessen offizielles `%LOCALAPPDATA%\Roblox\mcp.bat` in `LAUNCH-GAME.ps1`!).
+- `LPGhatguy/lemur` (archiviert), `tacheometry/tarmac` (404), `RbxUtil/{BufferUtil,Quaternion}` (ungenutzt / externe Dep).
+
+---
+
 # OPEN_SOURCE_INVENTORY.md — Geprüfte Open-Source-Komponenten & Lizenz-Audit (`v2.0.0-rc1`)
 
 > **Zero-Cost & Lizenz-Sicherheit:** Alle tatsächlich ins Spiel eingebundenen („vendored") Bibliotheken nutzen permissive Lizenzen (**MIT** oder **Apache-2.0**). Vollständige Upstream-Lizenztexte liegen direkt im Repository. **GPL-3.0-Bibliotheken werden NICHT ins `.rbxlx` eingebunden!**

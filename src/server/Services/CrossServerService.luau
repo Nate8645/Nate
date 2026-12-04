@@ -42,10 +42,94 @@ export type CrossServerCallbacks = {
 local TOPIC_PREFIX = "SS27_V2_"
 local TOPIC_ANNOUNCE = `{TOPIC_PREFIX}ANNOUNCE`
 local TOPIC_LIVEOPS = `{TOPIC_PREFIX}LIVEOPS`
-local COMMUNITY_GOAL_SHARDS = 64 -- keeps per-key writes well under ~5,000 W/min even at 1M CCU!
+local TOPIC_GLOBAL_EVENT = `{TOPIC_PREFIX}GEVENT`
+local COMMUNITY_GOAL_SHARDS = 64 -- default baseline tier (<= 100K CCU); scales adaptively up to 2,048!
+local HASHMAP_BASE_NAME = "SS27_CommunityGoals"
 local DEFAULT_CACHE_TTL = 20
 local MAX_NONCES = 256
+local MAX_TX_LEDGER = 512
+local MAX_DEAD_LETTER_QUEUE = 128
 local BROADCAST_COOLDOWN_SEC = 5
+
+export type AdaptiveShardPolicy = {
+	TierName: string,
+	MinCCU: number,
+	MaxCCU: number,
+	HashMapCount: number,
+	ShardsPerMap: number,
+	TotalShards: number,
+	FlushIntervalSec: number,
+	SortedMapShards: number,
+	RegionalTopics: boolean,
+}
+
+-- REAL Adaptive Multi-HashMap Scaling Policy (matches official 2026 Roblox MemoryStore limits:
+-- ~5,000 W/min per HashMap key, auto-partitioned HashMaps, ~30,000 RU/min single-partition SortedMaps!)
+local ADAPTIVE_TIERS: { AdaptiveShardPolicy } = {
+	{
+		TierName = "T1_Standard",
+		MinCCU = 0,
+		MaxCCU = 100000,
+		HashMapCount = 1,
+		ShardsPerMap = 64,
+		TotalShards = 64,
+		FlushIntervalSec = 25,
+		SortedMapShards = 1,
+		RegionalTopics = false,
+	},
+	{
+		TierName = "T2_FrontPage",
+		MinCCU = 100001,
+		MaxCCU = 500000,
+		HashMapCount = 2,
+		ShardsPerMap = 128,
+		TotalShards = 256,
+		FlushIntervalSec = 90,
+		SortedMapShards = 4,
+		RegionalTopics = true,
+	},
+	{
+		TierName = "T3_MillionScale",
+		MinCCU = 500001,
+		MaxCCU = 1500000,
+		HashMapCount = 2,
+		ShardsPerMap = 256,
+		TotalShards = 512,
+		FlushIntervalSec = 240,
+		SortedMapShards = 8,
+		RegionalTopics = true,
+	},
+	{
+		TierName = "T4_HyperScale",
+		MinCCU = 1500001,
+		MaxCCU = 10000000,
+		HashMapCount = 4,
+		ShardsPerMap = 512,
+		TotalShards = 2048,
+		FlushIntervalSec = 300,
+		SortedMapShards = 16,
+		RegionalTopics = true,
+	},
+}
+
+export type GlobalEventSyncState = {
+	EventId: string,
+	WeatherId: string?,
+	Seed: number,
+	StartedAt: number,
+	EndsAt: number,
+	OriginServer: string,
+	Region: string,
+}
+
+export type GlobalTxRecord = {
+	TxId: string,
+	Kind: string,
+	UserId: number,
+	Amount: number,
+	Status: "Committed" | "RolledBack",
+	CommittedAt: number,
+}
 
 local CrossServerService = {}
 
@@ -55,7 +139,13 @@ local useMemoryBackend = true
 local injectMessagingFailure = false
 local injectMemoryFailure = false
 local serverInstanceId = "local_srv_1"
+local serverRegion = "global"
+local estimatedCCU = 100
+local activePolicy: AdaptiveShardPolicy = ADAPTIVE_TIERS[1]
+local consecutiveFlushFailures = 0
 local lastBroadcastAt = -999
+local activeGlobalEvent: GlobalEventSyncState? = nil
+local onGlobalEventSyncCb: ((GlobalEventSyncState) -> ())? = nil
 
 local msgBreaker = Resilience.CreateCircuitBreaker({
 	Name = "MessagingService",
@@ -73,12 +163,41 @@ local memBreaker = Resilience.CreateCircuitBreaker({
 local seenNonces = Resilience.CreateTtlCache(MAX_NONCES, 120)
 local readCache = Resilience.CreateTtlCache(128, DEFAULT_CACHE_TTL)
 
--- Local test/fallback stores (sharded identically to real MemoryStore!)
+-- Local test/fallback stores (multi-HashMap sharded identically to real MemoryStore!)
 local mockShards: { [string]: number } = {}
+local mockHashMaps: { [string]: { [string]: number } } = {}
 local mockSortedMaps: { [string]: { [string]: number } } = {}
 local mockSubscribers: { [string]: { (any) -> () } } = {}
 local pendingGoalDelta: { [string]: number } = {}
+local txLedger: { [string]: GlobalTxRecord } = {}
+local txOrder: { string } = {}
+local deadLetterQueue: { { Kind: string, Payload: any, QueuedAt: number } } = {}
 local subscribedCount = 0
+
+local function resolvePolicyForCCU(ccu: number): AdaptiveShardPolicy
+	local clamped = math.max(0, math.floor(ccu))
+	for _, tier in ipairs(ADAPTIVE_TIERS) do
+		if clamped >= tier.MinCCU and clamped <= tier.MaxCCU then
+			return tier
+		end
+	end
+	return ADAPTIVE_TIERS[#ADAPTIVE_TIERS]
+end
+
+local function resolveShardTarget(
+	goalId: string,
+	routingKey: string,
+	policy: AdaptiveShardPolicy
+): (string, string, number)
+	local globalIdx = Resilience.HashString32(`{goalId}:{routingKey}`) % policy.TotalShards
+	local mapIdx = math.floor(globalIdx / policy.ShardsPerMap)
+	local localShardIdx = globalIdx % policy.ShardsPerMap
+	local mapName = if policy.HashMapCount == 1 then HASHMAP_BASE_NAME else `{HASHMAP_BASE_NAME}_{mapIdx}`
+	local shardKey = if policy.HashMapCount == 1
+		then `goal_{goalId}_s{localShardIdx}`
+		else `goal_{goalId}_m{mapIdx}_s{localShardIdx}`
+	return mapName, shardKey, mapIdx
+end
 
 local function rebuildBreakers()
 	msgBreaker = Resilience.CreateCircuitBreaker({
@@ -143,7 +262,59 @@ function CrossServerService.ValidatePayload(payload: any): (boolean, number, str
 end
 
 function CrossServerService.GetShardCount(): number
-	return COMMUNITY_GOAL_SHARDS
+	return activePolicy.TotalShards
+end
+
+function CrossServerService.GetAdaptiveTiers(): { AdaptiveShardPolicy }
+	return ADAPTIVE_TIERS
+end
+
+function CrossServerService.GetActivePolicy(): AdaptiveShardPolicy
+	return activePolicy
+end
+
+--- Dynamically adapts HashMap count (1..4), total shards (64..2048), flush interval (25..300s),
+--- SortedMap sharding (1..16), and regional topic routing based on estimated global CCU.
+function CrossServerService.SetEstimatedCCU(ccu: number): AdaptiveShardPolicy
+	estimatedCCU = math.max(0, math.floor(tonumber(ccu) or 0))
+	activePolicy = resolvePolicyForCCU(estimatedCCU)
+	COMMUNITY_GOAL_SHARDS = activePolicy.TotalShards
+	return activePolicy
+end
+
+--- Returns the dynamic flush interval stretched smoothly by live MemoryStore backpressure & failures.
+function CrossServerService.GetEffectiveFlushInterval(): number
+	local base = activePolicy.FlushIntervalSec
+	local bp = BudgetTracker.GetBackpressureMultiplier("MemoryStoreUnits")
+	local failMult = math.min(4.0, 2 ^ math.min(consecutiveFlushFailures, 2))
+	return math.min(600, math.floor(base * bp * failMult))
+end
+
+function CrossServerService.GetRegionalTopic(baseTopic: string, regionOverride: string?): string
+	if not activePolicy.RegionalTopics and not regionOverride then
+		return baseTopic
+	end
+	local raw = string.lower(tostring(regionOverride or serverRegion or "global"))
+	local clean = string.gsub(raw, "[^a-z0-9_%-]", "")
+	if #clean == 0 then
+		clean = "global"
+	end
+	local candidate = `{baseTopic}_{string.sub(clean, 1, 16)}`
+	if #candidate > BudgetTracker.LIMITS.MESSAGING_MAX_TOPIC_CHARS then
+		return string.sub(candidate, 1, BudgetTracker.LIMITS.MESSAGING_MAX_TOPIC_CHARS)
+	end
+	return candidate
+end
+
+function CrossServerService.SetServerInstanceIdForTesting(id: string)
+	if type(id) == "string" and #id > 0 then
+		serverInstanceId = string.sub(id, 1, 32)
+	end
+end
+
+function CrossServerService.SetServerRegion(region: string)
+	local clean = string.gsub(string.lower(tostring(region or "global")), "[^a-z0-9_%-]", "")
+	serverRegion = if #clean > 0 then string.sub(clean, 1, 16) else "global"
 end
 
 function CrossServerService.SetClockForTesting(clockFn: () -> number)
@@ -158,16 +329,27 @@ end
 
 function CrossServerService.ResetForTesting()
 	table.clear(mockShards)
+	table.clear(mockHashMaps)
 	table.clear(mockSortedMaps)
 	table.clear(mockSubscribers)
 	table.clear(pendingGoalDelta)
+	table.clear(txLedger)
+	table.clear(txOrder)
+	table.clear(deadLetterQueue)
 	subscribedCount = 0
+	consecutiveFlushFailures = 0
 	lastBroadcastAt = -999
+	activeGlobalEvent = nil
+	onGlobalEventSyncCb = nil
 	injectMessagingFailure = false
 	injectMemoryFailure = false
 	useMemoryBackend = true
 	nowFn = os.clock
 	serverInstanceId = "test_srv_1"
+	serverRegion = "global"
+	estimatedCCU = 100
+	activePolicy = ADAPTIVE_TIERS[1]
+	COMMUNITY_GOAL_SHARDS = activePolicy.TotalShards
 	rebuildBreakers()
 end
 
@@ -340,24 +522,32 @@ end
 function CrossServerService.FlushCommunityGoalDeltas(): (number, number)
 	local flushed = 0
 	local failed = 0
+	local policy = activePolicy
 	for goalId, delta in pairs(pendingGoalDelta) do
 		if delta > 0 then
-			-- Shard by serverInstanceId across 64 keys to eliminate global hot keys!
-			local shardKey =
-				Resilience.MakeShardedKey(`goal_{goalId}`, serverInstanceId, COMMUNITY_GOAL_SHARDS)
+			-- Adaptive Multi-HashMap sharding: distributes across 1..4 HashMaps & 64..2,048 keys!
+			local mapName, shardKey = resolveShardTarget(goalId, serverInstanceId, policy)
+			-- MemoryStoreHashMap:UpdateAsync costs minimum 2 RU per official 2026 Roblox docs
 			local budgetOk = BudgetTracker.TryConsume("MemoryStoreUnits", 2, false)
 			if not budgetOk then
 				failed += 1
+				consecutiveFlushFailures += 1
 			else
 				local ok, err = memBreaker:Execute(function()
 					if injectMemoryFailure then
 						error("Injected MemoryStore update failure")
 					end
 					if useMemoryBackend then
-						mockShards[shardKey] = (mockShards[shardKey] or 0) + delta
-						return mockShards[shardKey]
+						local mapTbl = mockHashMaps[mapName]
+						if not mapTbl then
+							mapTbl = {}
+							mockHashMaps[mapName] = mapTbl
+						end
+						mapTbl[shardKey] = (mapTbl[shardKey] or 0) + delta
+						mockShards[shardKey] = mapTbl[shardKey]
+						return mapTbl[shardKey]
 					end
-					local hm = MemoryStoreService:GetHashMap("SS27_CommunityGoals")
+					local hm = MemoryStoreService:GetHashMap(mapName)
 					return hm:UpdateAsync(shardKey, function(oldVal: any)
 						return (tonumber(oldVal) or 0) + delta
 					end, 86400 * 7)
@@ -366,8 +556,22 @@ function CrossServerService.FlushCommunityGoalDeltas(): (number, number)
 					pendingGoalDelta[goalId] = nil
 					readCache:Delete(`goal_total_{goalId}`)
 					flushed += 1
+					consecutiveFlushFailures = 0
 				else
 					failed += 1
+					consecutiveFlushFailures += 1
+					if #deadLetterQueue < MAX_DEAD_LETTER_QUEUE then
+						table.insert(deadLetterQueue, {
+							Kind = "CommunityGoalDelta",
+							Payload = {
+								GoalId = goalId,
+								MapName = mapName,
+								ShardKey = shardKey,
+								Delta = delta,
+							},
+							QueuedAt = nowFn(),
+						})
+					end
 					AuditLogService.Record("DATA", "WARN", "MEMORYSTORE_FLUSH_FAIL", 0, tostring(err))
 				end
 			end
@@ -376,7 +580,7 @@ function CrossServerService.FlushCommunityGoalDeltas(): (number, number)
 	return flushed, failed
 end
 
---- Reads cached sum of all 64 shards (in production, prefer sampling or TTL >= 60s on MemoryStore).
+--- Reads cached sum across ALL active HashMaps & shards (auto-sums T1..T4 tiers seamlessly!).
 function CrossServerService.GetCommunityGoalTotal(goalId: string): (number, boolean)
 	local cacheKey = `goal_total_{goalId}`
 	local cached = readCache:Get(cacheKey)
@@ -385,32 +589,225 @@ function CrossServerService.GetCommunityGoalTotal(goalId: string): (number, bool
 	end
 
 	local total = 0
+	local policy = activePolicy
 	local ok = memBreaker:Execute(function()
 		if injectMemoryFailure then
 			error("Injected MemoryStore read failure")
 		end
 		if useMemoryBackend then
-			for i = 0, COMMUNITY_GOAL_SHARDS - 1 do
-				total += mockShards[`goal_{goalId}_s{i}`] or 0
+			local prefix = `goal_{goalId}_`
+			for _, mapTbl in pairs(mockHashMaps) do
+				for k, v in pairs(mapTbl) do
+					if string.sub(k, 1, #prefix) == prefix then
+						total += v
+					end
+				end
 			end
 			return total
 		end
-		local hm = MemoryStoreService:GetHashMap("SS27_CommunityGoals")
-		for i = 0, COMMUNITY_GOAL_SHARDS - 1 do
-			if not BudgetTracker.TryConsume("MemoryStoreUnits", 1, false) then
-				break
+		for m = 0, policy.HashMapCount - 1 do
+			local mapName = if policy.HashMapCount == 1 then HASHMAP_BASE_NAME else `{HASHMAP_BASE_NAME}_{m}`
+			local hm = MemoryStoreService:GetHashMap(mapName)
+			for s = 0, policy.ShardsPerMap - 1 do
+				if not BudgetTracker.TryConsume("MemoryStoreUnits", 1, false) then
+					return total
+				end
+				local key = if policy.HashMapCount == 1
+					then `goal_{goalId}_s{s}`
+					else `goal_{goalId}_m{m}_s{s}`
+				local v = hm:GetAsync(key)
+				total += tonumber(v) or 0
 			end
-			local v = hm:GetAsync(`goal_{goalId}_s{i}`)
-			total += tonumber(v) or 0
 		end
 		return total
 	end)
 
 	if ok then
-		readCache:Set(cacheKey, total, 45)
+		readCache:Set(cacheKey, total, math.max(45, math.floor(policy.FlushIntervalSec * 0.8)))
 		return total, false
 	end
 	return 0, false
+end
+
+--- Sharded SortedMap write: distributes across 1..16 named SortedMaps at high CCU
+--- because each Roblox SortedMap resides on a single ~30K RU/min partition!
+function CrossServerService.UpdateShardedSortedScore(
+	baseMapName: string,
+	key: string,
+	score: number,
+	ttlSeconds: number?
+): (boolean, string?)
+	local shards = activePolicy.SortedMapShards
+	if shards <= 1 then
+		return CrossServerService.UpdateSortedScore(baseMapName, key, score, ttlSeconds)
+	end
+	local bucket = Resilience.HashString32(key) % shards
+	return CrossServerService.UpdateSortedScore(`{baseMapName}_p{bucket}`, key, score, ttlSeconds)
+end
+
+--- Merges top-N scores across all sharded SortedMap partitions.
+function CrossServerService.GetTopShardedScores(
+	baseMapName: string,
+	limit: number?
+): { { Key: string, Score: number } }
+	local topN = math.clamp(math.floor(limit or 10), 1, 50)
+	local shards = activePolicy.SortedMapShards
+	if shards <= 1 then
+		return CrossServerService.GetTopScores(baseMapName, topN)
+	end
+	local merged: { { Key: string, Score: number } } = {}
+	for b = 0, shards - 1 do
+		local rows = CrossServerService.GetTopScores(`{baseMapName}_p{b}`, topN)
+		for _, r in ipairs(rows) do
+			table.insert(merged, r)
+		end
+	end
+	table.sort(merged, function(a, b)
+		return a.Score > b.Score
+	end)
+	while #merged > topN do
+		table.remove(merged)
+	end
+	return merged
+end
+
+--- Synchronizes a coordinated global event & weather seed across servers (<= 1 KiB payload!).
+function CrossServerService.PublishGlobalEventSync(
+	eventId: string,
+	durationSec: number,
+	weatherId: string?,
+	seed: number?
+): (boolean, string?)
+	if type(eventId) ~= "string" or #eventId == 0 or #eventId > 48 then
+		return false, "Invalid eventId"
+	end
+	local dur = math.clamp(math.floor(durationSec or 60), 10, 1800)
+	local t = nowFn()
+	local state: GlobalEventSyncState = {
+		EventId = eventId,
+		WeatherId = weatherId,
+		Seed = math.floor(seed or math.floor(t)),
+		StartedAt = t,
+		EndsAt = t + dur,
+		OriginServer = serverInstanceId,
+		Region = serverRegion,
+	}
+	local nonce = `ge_{serverInstanceId}_{math.floor(t * 1000)}_{math.random(1000, 9999)}`
+	local payload = {
+		EventId = state.EventId,
+		WeatherId = state.WeatherId,
+		Seed = state.Seed,
+		StartedAt = state.StartedAt,
+		EndsAt = state.EndsAt,
+		OriginServer = state.OriginServer,
+		Region = state.Region,
+		Nonce = nonce,
+	}
+	local topic = CrossServerService.GetRegionalTopic(TOPIC_GLOBAL_EVENT)
+	local ok, err = CrossServerService.Publish(topic, payload, true)
+	if ok then
+		activeGlobalEvent = state
+		if onGlobalEventSyncCb then
+			pcall(onGlobalEventSyncCb, state)
+		end
+	end
+	return ok, err
+end
+
+function CrossServerService.GetActiveGlobalEvent(): GlobalEventSyncState?
+	if activeGlobalEvent and nowFn() > activeGlobalEvent.EndsAt then
+		activeGlobalEvent = nil
+	end
+	return activeGlobalEvent
+end
+
+function CrossServerService.SetOnGlobalEventSync(fn: ((GlobalEventSyncState) -> ())?)
+	onGlobalEventSyncCb = fn
+end
+
+--- Safe idempotent global transaction helper with automatic rollback hook on commit failure.
+function CrossServerService.CommitGlobalTransaction(
+	txId: string,
+	kind: string,
+	userId: number,
+	amount: number,
+	applyFn: () -> (boolean, string?),
+	rollbackFn: (() -> ())?
+): (boolean, string)
+	if type(txId) ~= "string" or #txId < 4 or #txId > 96 then
+		return false, "Invalid transaction ID"
+	end
+	if type(amount) ~= "number" or amount ~= amount or amount == math.huge or amount < 0 then
+		return false, "Invalid transaction amount"
+	end
+	local existing = txLedger[txId]
+	if existing then
+		if existing.Status == "Committed" then
+			return true, "Already committed (idempotent)"
+		end
+		return false, "Transaction previously rolled back"
+	end
+
+	local okCall, okApply, errApply = pcall(applyFn)
+	if okCall and okApply == true then
+		txLedger[txId] = {
+			TxId = txId,
+			Kind = tostring(kind),
+			UserId = math.floor(userId),
+			Amount = amount,
+			Status = "Committed",
+			CommittedAt = nowFn(),
+		}
+		table.insert(txOrder, txId)
+		while #txOrder > MAX_TX_LEDGER do
+			local oldId = table.remove(txOrder, 1)
+			if oldId then
+				txLedger[oldId] = nil
+			end
+		end
+		AuditLogService.Record(
+			"ECONOMY",
+			"INFO",
+			"GLOBAL_TX_COMMIT",
+			userId,
+			`tx={txId} kind={kind} amt={amount}`
+		)
+		return true, "Committed"
+	end
+
+	-- Automatic rollback when apply failed or raised an error!
+	if rollbackFn then
+		pcall(rollbackFn)
+	end
+	txLedger[txId] = {
+		TxId = txId,
+		Kind = tostring(kind),
+		UserId = math.floor(userId),
+		Amount = amount,
+		Status = "RolledBack",
+		CommittedAt = nowFn(),
+	}
+	table.insert(txOrder, txId)
+	local reason = if not okCall then tostring(okApply) else tostring(errApply or "Apply returned false")
+	AuditLogService.Record("ECONOMY", "WARN", "GLOBAL_TX_ROLLBACK", userId, `tx={txId} reason={reason}`)
+	return false, reason
+end
+
+function CrossServerService.GetTransaction(txId: string): GlobalTxRecord?
+	return txLedger[txId]
+end
+
+function CrossServerService.GetDeadLetterCount(): number
+	return #deadLetterQueue
+end
+
+function CrossServerService.GetMockHashMapNamesForTesting(): { string }
+	local out: { string } = {}
+	for name in pairs(mockHashMaps) do
+		table.insert(out, name)
+	end
+	table.sort(out)
+	return out
 end
 
 --- Submits a score to a seasonal or clan MemoryStoreSortedMap (throttled + TTL).
@@ -502,11 +899,52 @@ function CrossServerService.GetHealth()
 	return {
 		Backend = if useMemoryBackend then "MemoryFallback" else "RobloxCloud",
 		ServerId = serverInstanceId,
+		Region = serverRegion,
+		EstimatedCCU = estimatedCCU,
+		AdaptiveTier = activePolicy.TierName,
+		HashMapCount = activePolicy.HashMapCount,
+		TotalShards = activePolicy.TotalShards,
+		EffectiveFlushIntervalSec = CrossServerService.GetEffectiveFlushInterval(),
+		DeadLetterCount = #deadLetterQueue,
 		Subscriptions = subscribedCount,
 		MessagingBreaker = msgBreaker:GetMetrics(),
 		MemoryStoreBreaker = memBreaker:GetMetrics(),
 		CacheStats = readCache:GetStats(),
 	}
+end
+
+local function handleIncomingGlobalEvent(raw: any)
+	if type(raw) ~= "table" then
+		return
+	end
+	local data = if type(raw.Data) == "table" then raw.Data else raw
+	local nonce = tostring(data.Nonce or "")
+	if #nonce > 0 then
+		if seenNonces:Get(nonce) then
+			return
+		end
+		seenNonces:Set(nonce, true, 120)
+	end
+	if data.OriginServer == serverInstanceId then
+		return
+	end
+	local eventId = tostring(data.EventId or "")
+	if #eventId == 0 or #eventId > 48 then
+		return
+	end
+	local state: GlobalEventSyncState = {
+		EventId = eventId,
+		WeatherId = if type(data.WeatherId) == "string" then data.WeatherId else nil,
+		Seed = tonumber(data.Seed) or 0,
+		StartedAt = tonumber(data.StartedAt) or nowFn(),
+		EndsAt = tonumber(data.EndsAt) or (nowFn() + 60),
+		OriginServer = tostring(data.OriginServer or ""),
+		Region = tostring(data.Region or "global"),
+	}
+	activeGlobalEvent = state
+	if onGlobalEventSyncCb then
+		pcall(onGlobalEventSyncCb, state)
+	end
 end
 
 function CrossServerService.Init(cbs: CrossServerCallbacks?, forceMemoryMode: boolean?)
@@ -519,6 +957,13 @@ function CrossServerService.Init(cbs: CrossServerCallbacks?, forceMemoryMode: bo
 	else
 		serverInstanceId = `local_{math.random(10000, 99999)}`
 	end
+
+	pcall(function()
+		local sr = (game :: any).ServerRegion
+		if type(sr) == "string" and #sr > 0 then
+			CrossServerService.SetServerRegion(sr)
+		end
+	end)
 
 	if forceMemoryMode == true then
 		useMemoryBackend = true
@@ -534,11 +979,16 @@ function CrossServerService.Init(cbs: CrossServerCallbacks?, forceMemoryMode: bo
 
 	CrossServerService.Subscribe(TOPIC_ANNOUNCE, handleIncomingAnnouncement)
 	CrossServerService.Subscribe(TOPIC_LIVEOPS, handleIncomingLiveOps)
+	CrossServerService.Subscribe(
+		CrossServerService.GetRegionalTopic(TOPIC_GLOBAL_EVENT),
+		handleIncomingGlobalEvent
+	)
 end
 
 CrossServerService.Topics = table.freeze({
 	ANNOUNCE = TOPIC_ANNOUNCE,
 	LIVEOPS = TOPIC_LIVEOPS,
+	GLOBAL_EVENT = TOPIC_GLOBAL_EVENT,
 })
 
 return CrossServerService

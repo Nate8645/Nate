@@ -138,6 +138,69 @@ local SOUNDS: { [string]: SoundDef } = {
 		Looped = true,
 		Category = "Music",
 	},
+	ui_tab = {
+		Key = "ui_tab",
+		LocalFile = "assets/audio/ui_tab.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.38,
+		Pitch = 1.08,
+		Looped = false,
+		Category = "UI",
+	},
+	craft_success = {
+		Key = "craft_success",
+		LocalFile = "assets/audio/craft_success.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.7,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	clan_fanfare = {
+		Key = "clan_fanfare",
+		LocalFile = "assets/audio/clan_fanfare.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.72,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	portal_whoosh = {
+		Key = "portal_whoosh",
+		LocalFile = "assets/audio/portal_whoosh.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.62,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	weather_shift = {
+		Key = "weather_shift",
+		LocalFile = "assets/audio/weather_shift.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.42,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	boss_phase = {
+		Key = "boss_phase",
+		LocalFile = "assets/audio/boss_phase.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.78,
+		Pitch = 0.95,
+		Looped = false,
+		Category = "SFX",
+	},
+	pvp_duel = {
+		Key = "pvp_duel",
+		LocalFile = "assets/audio/pvp_duel.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.68,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
 }
 
 return table.freeze(SOUNDS)

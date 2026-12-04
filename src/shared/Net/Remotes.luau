@@ -22,6 +22,8 @@ local EVENT_NAMES = {
 	Celebration = "Celebration",
 	ServerMissionUpdate = "ServerMissionUpdate",
 	WeatherChanged = "WeatherChanged",
+	GlobalEventSync = "GlobalEventSync",
+	BossPhaseUpdate = "BossPhaseUpdate",
 
 	-- Client -> Server intents (NEVER carry trusted amounts, prices, or rewards!)
 	RequestState = "RequestState",
@@ -55,6 +57,13 @@ local EVENT_NAMES = {
 	WorldTeleport = "WorldTeleport",
 	UpdateAccessibility = "UpdateAccessibility",
 	TogglePvpOptIn = "TogglePvpOptIn",
+	-- v2.0.0-rc2 inventory, purchase restoration, biome fast-travel & opt-in PvP duel intents
+	ToggleCreatureFavorite = "ToggleCreatureFavorite",
+	BulkLockRarity = "BulkLockRarity",
+	SetInventorySort = "SetInventorySort",
+	RestorePurchases = "RestorePurchases",
+	FastTravelBiome = "FastTravelBiome",
+	ChallengePvpDuel = "ChallengePvpDuel",
 }
 
 local Remotes = {

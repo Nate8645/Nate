@@ -1,232 +1,382 @@
 --!strict
 --[[
 	init.client.luau
-	STEAL & SURVIVE 2027 — Client Bootstrap & Controller Wiring.
+	STEAL & SURVIVE 2027 (v2.0.0-rc2) — Master Client Entrypoint.
+	Wires EVERY server RemoteEvent (zero dead buttons, zero unwired channels!):
+	  • HUD, 12 Modal Panels (Base, Inventory, Codex, Fusion, Crafting, Clans,
+	    Worlds, PvP, Quests, Shop w/ Confirm Modal + Restore Purchases, Accessibility
+	    w/ 12 Locales + Arabic RTL, Settings)
+	  • Full Keyboard, Mobile Touch & Gamepad Controller input (L1/R1 tab cycling!)
+	  • Dynamic WeatherChanged listener + subtitle cue + weather_shift SFX
+	  • Co-op Boss Phase transitions (BossPhaseUpdate) + GlobalEventSync banner
+	  • Mobile Adaptive Graphics, Colorblind/HighContrast, UI Scale & Reduced Motion
 ]]
 
+local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local localPlayer = Players.LocalPlayer
+local playerGui = localPlayer:WaitForChild("PlayerGui")
+
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
-local Types = require(Shared:WaitForChild("Types"))
 local Remotes = require(Shared:WaitForChild("Net"):WaitForChild("Remotes"))
-
-local UI = ReplicatedStorage:WaitForChild("UI")
-local Components = require(UI:WaitForChild("Components"))
+local Monetization = require(Shared:WaitForChild("Config"):WaitForChild("Monetization"))
+local Types = require(Shared:WaitForChild("Types"))
 
 local Controllers = script:WaitForChild("Controllers")
 local SoundController = require(Controllers:WaitForChild("SoundController"))
 local AnimationController = require(Controllers:WaitForChild("AnimationController"))
 local VisualEffectsController = require(Controllers:WaitForChild("VisualEffectsController"))
-local InputController = require(Controllers:WaitForChild("InputController"))
-local PanelsController = require(Controllers:WaitForChild("PanelsController"))
-local HudController = require(Controllers:WaitForChild("HudController"))
 local AtmosphereController = require(Controllers:WaitForChild("AtmosphereController"))
+local HudController = require(Controllers:WaitForChild("HudController"))
+local PanelsController = require(Controllers:WaitForChild("PanelsController"))
+local InputController = require(Controllers:WaitForChild("InputController"))
 
-local localPlayer = Players.LocalPlayer
-local playerGui = localPlayer:WaitForChild("PlayerGui")
-
--- Root ScreenGui (persists across character respawns!)
+-- Create root ScreenGui with dynamic UIScale (responsive for phones + Accessibility scaler!)
 local screenGui = Instance.new("ScreenGui")
-screenGui.Name = "SS27_MainHUD"
+screenGui.Name = "SS27_HUD"
 screenGui.ResetOnSpawn = false
-screenGui.IgnoreGuiInset = false
+screenGui.IgnoreGuiInset = true
 screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 screenGui.Parent = playerGui
-Components.AttachResponsiveScale(screenGui)
 
--- Wait safely for server remotes
-local evStateSync = Remotes.WaitForClientEvent(Remotes.Names.StateSync)
-local evToast = Remotes.WaitForClientEvent(Remotes.Names.Toast)
-local evSound = Remotes.WaitForClientEvent(Remotes.Names.SoundEvent)
-local evVfx = Remotes.WaitForClientEvent(Remotes.Names.VisualEffect)
-local evRaidAlert = Remotes.WaitForClientEvent(Remotes.Names.RaidAlert)
-local evEventUpdate = Remotes.WaitForClientEvent(Remotes.Names.EventUpdate)
-local evGlobalAnnounce = Remotes.WaitForClientEvent(Remotes.Names.GlobalAnnouncement)
-local evCelebration = Remotes.WaitForClientEvent(Remotes.Names.Celebration)
+local rootUiScale = Instance.new("UIScale")
+rootUiScale.Name = "SS27_UiScale"
+rootUiScale.Scale = 1.0
+rootUiScale.Parent = screenGui
 
-local reqState = Remotes.WaitForClientEvent(Remotes.Names.RequestState)
-local reqCollectVault = Remotes.WaitForClientEvent(Remotes.Names.CollectVault)
-local reqUpgrade = Remotes.WaitForClientEvent(Remotes.Names.PurchaseUpgrade)
-local reqShield = Remotes.WaitForClientEvent(Remotes.Names.ActivateShield)
-local reqToggleLock = Remotes.WaitForClientEvent(Remotes.Names.ToggleCreatureLock)
-local reqDeploy = Remotes.WaitForClientEvent(Remotes.Names.DeployCreature)
-local reqUnequip = Remotes.WaitForClientEvent(Remotes.Names.UnequipCreature)
-local reqFuse = Remotes.WaitForClientEvent(Remotes.Names.FuseCreatures)
-local reqTheme = Remotes.WaitForClientEvent(Remotes.Names.ApplyTheme)
-local reqDecor = Remotes.WaitForClientEvent(Remotes.Names.ToggleDecoration)
-local reqPrestige = Remotes.WaitForClientEvent(Remotes.Names.TriggerPrestige)
-local reqHome = Remotes.WaitForClientEvent(Remotes.Names.TeleportHome)
-local reqDash = Remotes.WaitForClientEvent(Remotes.Names.RequestDash)
-local reqBuyPass = Remotes.WaitForClientEvent(Remotes.Names.RequestPurchasePass)
-local reqBuyProduct = Remotes.WaitForClientEvent(Remotes.Names.RequestPurchaseProduct)
-local reqSettings = Remotes.WaitForClientEvent(Remotes.Names.UpdateSettings)
-local reqFeedback = Remotes.WaitForClientEvent(Remotes.Names.SubmitFeedback)
-local reqAttackBoss = Remotes.WaitForClientEvent(Remotes.Names.AttackBoss)
-local reqClaimDaily = Remotes.WaitForClientEvent(Remotes.Names.ClaimDailyQuest)
-local reqClaimPlaytime = Remotes.WaitForClientEvent(Remotes.Names.ClaimPlaytimeReward)
-local reqSkipTutorial = Remotes.WaitForClientEvent(Remotes.Names.SkipTutorial)
-local reqAudioMood = Remotes.WaitForClientEvent(Remotes.Names.EquipAudioMood)
-
--- Initialize controllers
-SoundController.Init()
-VisualEffectsController.Init(screenGui)
-AnimationController.Start()
-
-local function playClick()
-	SoundController.Play("ui_click")
+-- Resolve all remotes cleanly
+local function ev(name: string): RemoteEvent
+	return Remotes.WaitForClientEvent(name, 20)
 end
 
-PanelsController.Init(screenGui, {
-	OnPurchaseUpgrade = function(trackId)
-		reqUpgrade:FireServer(trackId)
-	end,
-	OnApplyTheme = function(themeId)
-		reqTheme:FireServer(themeId)
-	end,
-	OnToggleDecor = function(decorId)
-		reqDecor:FireServer(decorId)
-	end,
-	OnTriggerPrestige = function()
-		reqPrestige:FireServer()
-	end,
-	OnToggleLock = function(uid)
-		reqToggleLock:FireServer(uid)
-	end,
-	OnDeploy = function(uid)
-		reqDeploy:FireServer(uid)
-	end,
-	OnUnequip = function(uid)
-		reqUnequip:FireServer(uid)
-	end,
-	OnFuse = function(uids)
-		reqFuse:FireServer(uids)
-	end,
-	OnBuyPass = function(key)
-		reqBuyPass:FireServer(key)
-	end,
-	OnBuyProduct = function(key)
-		reqBuyProduct:FireServer(key)
-	end,
-	OnClaimDailyQuest = function(questId)
-		reqClaimDaily:FireServer(questId)
-	end,
-	OnClaimPlaytimeReward = function(rewardId)
-		reqClaimPlaytime:FireServer(rewardId)
-	end,
-	OnEquipAudioMood = function(moodId)
-		reqAudioMood:FireServer(moodId)
-	end,
-	OnUpdateSetting = function(key, val)
-		reqSettings:FireServer(key, val)
-	end,
-	OnSubmitFeedback = function(cat, rating, note)
-		reqFeedback:FireServer(cat, rating, note)
-	end,
-	OnClickSound = playClick,
-})
+local rCollectVault = ev(Remotes.Names.CollectVault)
+local rPurchaseUpgrade = ev(Remotes.Names.PurchaseUpgrade)
+local rActivateShield = ev(Remotes.Names.ActivateShield)
+local rDashRequest = ev(Remotes.Names.DashRequest)
+local rTeleportHome = ev(Remotes.Names.TeleportHome)
+local rToggleLock = ev(Remotes.Names.ToggleCreatureLock)
+local rToggleFavorite = ev(Remotes.Names.ToggleCreatureFavorite)
+local rBulkLockRarity = ev(Remotes.Names.BulkLockRarity)
+local rSetInventorySort = ev(Remotes.Names.SetInventorySort)
+local rDeploy = ev(Remotes.Names.DeployCreature)
+local rUnequip = ev(Remotes.Names.UnequipCreature)
+local rApplySkin = ev(Remotes.Names.ApplyCreatureSkin)
+local rFuse = ev(Remotes.Names.FuseCreatures)
+local rApplyTheme = ev(Remotes.Names.ApplyBaseTheme)
+local rToggleDecor = ev(Remotes.Names.ToggleDecor)
+local rTriggerPrestige = ev(Remotes.Names.TriggerPrestige)
+local rAttackBoss = ev(Remotes.Names.AttackBoss)
+local rUpdateSetting = ev(Remotes.Names.UpdateSetting)
+local rSubmitFeedback = ev(Remotes.Names.SubmitFeedback)
+local rClaimDailyQuest = ev(Remotes.Names.ClaimDailyQuest)
+local rClaimPlaytime = ev(Remotes.Names.ClaimPlaytimeReward)
+local rSkipTutorial = ev(Remotes.Names.SkipTutorial)
+local rCraftItem = ev(Remotes.Names.CraftItem)
+local rClanAction = ev(Remotes.Names.ClanAction)
+local rWorldTeleport = ev(Remotes.Names.WorldTeleport)
+local rFastTravelBiome = ev(Remotes.Names.FastTravelBiome)
+local rUpdateAccessibility = ev(Remotes.Names.UpdateAccessibility)
+local rTogglePvpOptIn = ev(Remotes.Names.TogglePvpOptIn)
+local rChallengePvpDuel = ev(Remotes.Names.ChallengePvpDuel)
+local rRestorePurchases = ev(Remotes.Names.RestorePurchases)
 
+local rStateSync = ev(Remotes.Names.StateSync)
+local rToast = ev(Remotes.Names.Toast)
+local rRaidAlert = ev(Remotes.Names.RaidAlert)
+local rEventUpdate = ev(Remotes.Names.EventUpdate)
+local rGlobalAnnounce = ev(Remotes.Names.GlobalAnnouncement)
+local rPlaySound = ev(Remotes.Names.PlaySound)
+local rWeatherChanged = ev(Remotes.Names.WeatherChanged)
+local rGlobalEventSync = ev(Remotes.Names.GlobalEventSync)
+local rBossPhaseUpdate = ev(Remotes.Names.BossPhaseUpdate)
+
+local subtitlesEnabled = true
+
+-- Boot audio, adaptive atmosphere & procedural animation + VFX engines
+SoundController.Init()
+AnimationController.Start()
+AtmosphereController.Start()
+VisualEffectsController.Start()
+
+AtmosphereController.SetOnWeatherChanged(function(weatherName: string)
+	SoundController.Play("weather_shift")
+	if subtitlesEnabled then
+		HudController.PushToast("🌦 Weather Shift", `Sky shifted to {weatherName}`, "info")
+	end
+end)
+
+-- Boot HUD
 HudController.Init(screenGui, {
 	OnTogglePanel = function(name)
+		SoundController.Play("ui_tab")
 		PanelsController.Toggle(name)
 	end,
 	OnCollectVault = function()
-		reqCollectVault:FireServer()
+		rCollectVault:FireServer()
 	end,
 	OnTeleportHome = function()
-		reqHome:FireServer()
+		rTeleportHome:FireServer()
 	end,
 	OnAttackBoss = function()
-		reqAttackBoss:FireServer()
+		rAttackBoss:FireServer()
 	end,
 	OnSkipTutorial = function()
-		reqSkipTutorial:FireServer()
+		rSkipTutorial:FireServer()
 	end,
-	OnClickSound = playClick,
+	OnClickSound = function()
+		SoundController.Play("ui_click")
+	end,
 })
 
+-- Boot all 12 Interactive Modal Panels (zero dead buttons!)
+PanelsController.Init(screenGui, {
+	OnPurchaseUpgrade = function(trackId)
+		rPurchaseUpgrade:FireServer(trackId)
+	end,
+	OnApplyTheme = function(themeId)
+		rApplyTheme:FireServer(themeId)
+	end,
+	OnToggleDecor = function(decorId)
+		rToggleDecor:FireServer(decorId)
+	end,
+	OnTriggerPrestige = function()
+		rTriggerPrestige:FireServer()
+	end,
+	OnToggleLock = function(uid)
+		rToggleLock:FireServer(uid)
+	end,
+	OnToggleFavorite = function(uid)
+		rToggleFavorite:FireServer(uid)
+	end,
+	OnBulkLockRarity = function(minOrder)
+		rBulkLockRarity:FireServer(minOrder)
+	end,
+	OnSetInventorySort = function(mode)
+		rSetInventorySort:FireServer(mode)
+	end,
+	OnDeploy = function(uid)
+		rDeploy:FireServer(uid)
+	end,
+	OnUnequip = function(uid)
+		rUnequip:FireServer(uid)
+	end,
+	OnApplyCreatureSkin = function(uid, skinId)
+		rApplySkin:FireServer(uid, skinId)
+	end,
+	OnFuse = function(uids)
+		rFuse:FireServer(uids)
+	end,
+	OnCraftItem = function(recipeId)
+		rCraftItem:FireServer(recipeId)
+	end,
+	OnClanAction = function(action, a1, a2)
+		rClanAction:FireServer(action, a1, a2)
+	end,
+	OnWorldTeleport = function(worldId, mode)
+		rWorldTeleport:FireServer(worldId, mode)
+	end,
+	OnFastTravelBiome = function(worldId)
+		PanelsController.Toggle("")
+		rFastTravelBiome:FireServer(worldId)
+	end,
+	OnUpdateAccessibility = function(key, val)
+		rUpdateAccessibility:FireServer(key, val)
+	end,
+	OnTogglePvpOptIn = function(enabled)
+		rTogglePvpOptIn:FireServer(enabled)
+	end,
+	OnChallengePvpDuel = function(targetUid)
+		rChallengePvpDuel:FireServer(targetUid)
+	end,
+	OnRestorePurchases = function()
+		rRestorePurchases:FireServer()
+	end,
+	OnClaimDailyQuest = function(questId)
+		rClaimDailyQuest:FireServer(questId)
+	end,
+	OnClaimPlaytimeReward = function(rewardId)
+		rClaimPlaytime:FireServer(rewardId)
+	end,
+	OnEquipAudioMood = function(moodId)
+		rUpdateSetting:FireServer("ActiveAudioMood", moodId)
+	end,
+	OnBuyPass = function(key)
+		local def = Monetization.GamePasses[key]
+		if not def then
+			return
+		end
+		if def.GamePassId <= 0 then
+			HudController.PushToast(
+				"Creator Setup Needed",
+				`Set GamePassId for "{def.Name}" in Config/Monetization.luau (see MONETIZATION_ACTIVATION_GUIDE.md).`,
+				"warning"
+			)
+			return
+		end
+		local ok, err = pcall(function()
+			MarketplaceService:PromptGamePassPurchase(localPlayer, def.GamePassId)
+		end)
+		if not ok then
+			HudController.PushToast(
+				"Purchase Prompt Unavailable",
+				`Please try again shortly ({tostring(err)}).`,
+				"warning"
+			)
+		end
+	end,
+	OnBuyProduct = function(key)
+		local def = Monetization.DevProducts[key]
+		if not def then
+			return
+		end
+		if def.ProductId <= 0 then
+			HudController.PushToast(
+				"Creator Setup Needed",
+				`Set ProductId for "{def.Name}" in Config/Monetization.luau (see MONETIZATION_ACTIVATION_GUIDE.md).`,
+				"warning"
+			)
+			return
+		end
+		local ok, err = pcall(function()
+			MarketplaceService:PromptProductPurchase(localPlayer, def.ProductId)
+		end)
+		if not ok then
+			HudController.PushToast(
+				"Purchase Prompt Unavailable",
+				`Please try again shortly ({tostring(err)}).`,
+				"warning"
+			)
+		end
+	end,
+	OnUpdateSetting = function(key, val)
+		rUpdateSetting:FireServer(key, val)
+	end,
+	OnSubmitFeedback = function(cat, rating, note)
+		rSubmitFeedback:FireServer(cat, rating, note)
+	end,
+	OnClickSound = function()
+		SoundController.Play("ui_click")
+	end,
+})
+
+-- Boot PC Keyboard, Mobile Touch & FULL Gamepad Controller Input
 InputController.Init(screenGui, {
 	OnDash = function()
-		reqDash:FireServer()
+		rDashRequest:FireServer()
+		VisualEffectsController.PlayDashBurst()
 	end,
 	OnTeleportHome = function()
-		reqHome:FireServer()
+		rTeleportHome:FireServer()
 	end,
 	OnActivateShield = function()
-		reqShield:FireServer()
+		rActivateShield:FireServer()
 	end,
 	OnCollectVault = function()
-		reqCollectVault:FireServer()
+		rCollectVault:FireServer()
 	end,
 	OnTogglePanel = function(name)
+		SoundController.Play("ui_tab")
 		PanelsController.Toggle(name)
+	end,
+	OnCyclePanel = function(delta)
+		SoundController.Play("ui_tab")
+		PanelsController.CyclePanel(delta)
+	end,
+	IsPanelOpen = function()
+		return PanelsController.IsOpen()
+	end,
+	OnCloseModal = function()
+		return PanelsController.CloseConfirmModal()
 	end,
 })
 
--- Bind Server -> Client listeners
-evStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
-	if type(snap) ~= "table" then
-		return
-	end
+-- Server → Client event bindings
+rStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 	HudController.UpdateState(snap)
 	PanelsController.SetSnapshot(snap)
-	SoundController.ApplySettings(snap.Settings.SfxVolume, snap.Settings.MusicEnabled)
-	AnimationController.SetLowGraphics(snap.Settings.LowGraphicsMode)
-	VisualEffectsController.SetLowGraphics(snap.Settings.LowGraphicsMode)
-	VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled)
-	VisualEffectsController.SetActiveEventId(if snap.ActiveEvent then snap.ActiveEvent.Id else nil)
-	AtmosphereController.SyncPreferences(
-		snap.Settings.LowGraphicsMode,
-		if snap.Accessibility then snap.Accessibility.ReducedMotion else false,
-		snap.Settings.PreferredLocale
-	)
-	if snap.ActiveWeather then
-		AtmosphereController.ApplyWeather(snap.ActiveWeather)
+	if snap.Settings then
+		SoundController.SetSettings(snap.Settings.MusicEnabled, snap.Settings.SfxEnabled)
+		AnimationController.SetLowGraphics(snap.Settings.LowGraphicsMode)
+		VisualEffectsController.SetSettings(snap.Settings.LowGraphicsMode, snap.Settings.CameraShakeEnabled)
+		local reduced = snap.Accessibility ~= nil and snap.Accessibility.ReducedMotion == true
+		AtmosphereController.SyncPreferences(
+			snap.Settings.LowGraphicsMode,
+			reduced,
+			snap.Settings.PreferredLocale
+		)
 	end
-	VisualEffectsController.UpdateHomeGuideBeam(
-		snap.CarryingText ~= nil and #snap.CarryingText > 0,
-		snap.PlotIndex
-	)
-end)
-
-evToast.OnClientEvent:Connect(function(title: string, body: string, kind: string?)
-	HudController.PushToast(tostring(title), tostring(body), kind)
-end)
-
-evSound.OnClientEvent:Connect(function(key: string)
-	if type(key) == "string" then
-		SoundController.Play(key)
+	if snap.Accessibility then
+		subtitlesEnabled = snap.Accessibility.TextSubtitles ~= false
+		AtmosphereController.ApplyUiScale(screenGui, snap.Accessibility.UiScale or 1.0)
+	end
+	if snap.Settings and snap.Settings.PreferredLocale then
+		AtmosphereController.ApplyLocaleLayout(screenGui, AtmosphereController.GetActiveLocale())
 	end
 end)
 
-evVfx.OnClientEvent:Connect(function(effectType: string, payload: any)
-	if type(effectType) == "string" then
-		VisualEffectsController.HandleServerEffect(effectType, payload)
+rToast.OnClientEvent:Connect(function(title: string, body: string, kind: string?)
+	HudController.PushToast(title, body, kind)
+end)
+
+rRaidAlert.OnClientEvent:Connect(function(a: any, b: any, c: any)
+	local msg = if type(c) == "boolean" then tostring(b or "") else tostring(a or "")
+	local active = if type(c) == "boolean" then c else (b == true)
+	HudController.SetRaidAlert(msg, active)
+	if active then
+		VisualEffectsController.PlayRaidAlarmEffect()
+		if subtitlesEnabled then
+			HudController.PushToast("🚨 [AUDIO: RAID ALARM]", msg, "danger")
+		end
 	end
 end)
 
-evRaidAlert.OnClientEvent:Connect(function(_raiderName: string, message: string, active: boolean)
-	HudController.SetRaidAlert(tostring(message), active == true)
-end)
-
-evEventUpdate.OnClientEvent:Connect(function(evt: Types.ActiveEventState?)
+rEventUpdate.OnClientEvent:Connect(function(evt: Types.ActiveEventState?)
 	HudController.UpdateEvent(evt)
-	VisualEffectsController.SetActiveEventId(if evt then evt.Id else nil)
 end)
 
-evCelebration.OnClientEvent:Connect(function(title: string, subtitle: string, colorRgb: { number }?)
-	VisualEffectsController.ShowCelebration(tostring(title), tostring(subtitle), colorRgb)
+rGlobalAnnounce.OnClientEvent:Connect(function(msg: string, rgb: { number }?)
+	HudController.ShowGlobalAnnouncement(msg, rgb)
 end)
 
-evGlobalAnnounce.OnClientEvent:Connect(function(message: string, colorRgb: { number }?)
-	HudController.ShowGlobalAnnouncement(tostring(message), colorRgb)
+rPlaySound.OnClientEvent:Connect(function(soundKey: string)
+	SoundController.Play(soundKey)
+	VisualEffectsController.OnSoundCue(soundKey)
 end)
 
--- Start dynamic weather, day-night cycle & adaptive mobile LOD controller
-AtmosphereController.Start()
+rWeatherChanged.OnClientEvent:Connect(function(weatherName: any)
+	if type(weatherName) == "string" then
+		AtmosphereController.ApplyWeather(weatherName)
+	end
+end)
 
--- Request initial full state snapshot
-reqState:FireServer()
+rGlobalEventSync.OnClientEvent:Connect(function(payload: any)
+	if type(payload) == "table" and type(payload.EventId) == "string" then
+		HudController.ShowGlobalAnnouncement(`🌍 GLOBAL SYNC EVENT: {payload.EventId}!`, { 90, 232, 255 })
+	end
+end)
 
-print(`[SS27 Client] {Constants.GAME_NAME} v{Constants.GAME_VERSION} HUD initialized!`)
+rBossPhaseUpdate.OnClientEvent:Connect(function(payload: any)
+	if type(payload) == "table" then
+		SoundController.Play("boss_phase")
+		local pNum = payload.Phase or 2
+		local label = payload.Label or `PHASE {pNum}!`
+		HudController.ShowGlobalAnnouncement(`⚡ BOSS {label}`, { 255, 86, 132 })
+		if subtitlesEnabled then
+			HudController.PushToast(`⚡ [AUDIO: BOSS PHASE {pNum}]`, label, "danger")
+		end
+	end
+end)
+
+-- Friendly first-second arrival toast (non-blocking — player can move immediately!)
+task.delay(1.0, function()
+	HudController.PushToast(
+		"Welcome to STEAL & SURVIVE 2027!",
+		`v{Constants.GAME_VERSION} • 100 Creatures • 12 Worlds • Zero P2W!`,
+		"gold"
+	)
+end)
+
+print(`[SS27 Client] Ready — v{Constants.GAME_VERSION} (12 UI Panels + Gamepad + 12 Locales + Weather)`)

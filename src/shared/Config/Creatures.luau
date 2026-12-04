@@ -538,7 +538,7 @@ for _, def in ipairs(INITIAL_CREATURES) do
 	Creatures.RegisterCreature(def)
 end
 
--- Auto-load modular expansion packs (20 + 15 + 15 = 50 unique species; drop Pack04..Pack16 for 250+!)
+-- Auto-load modular expansion packs (20 + 15 + 15 + 16 + 17 + 17 = 100 unique species across Packs 01–06!)
 local packsFolder = script.Parent:FindFirstChild("CreaturePacks")
 if packsFolder then
 	local children = packsFolder:GetChildren()

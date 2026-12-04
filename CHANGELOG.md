@@ -1,5 +1,39 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[2.0.0-rc2]` — 2026-12-04 (Phase 4: GLOBAL PRODUCTION & LAUNCH EDITION)
+
+### Hinzugefügt & Behoben (ALLE offenen Feature-Blocker `B4`, `B5`, `B8`, `B10` geschlossen!)
+- **100 einzigartige Kreaturen (`+50` neue Spezies, `300` Evolutionsnamen, `0` fehlende `NativeCreatures`!):**
+  - `Pack04_WavesAndSkies.luau` (`16` Spezies — *Ocean Atlantis* & *Sky Islands*)
+  - `Pack05_CyberAndRuins.luau` (`17` Spezies — *Cyber Metropolis* & *Ancient Temple*)
+  - `Pack06_LunarAndVoid.luau` (`17` Spezies — *Lunar Sanctuary* & *Void Infinity*)
+  - **+5 neue 3D-Silhouetten** in `CreatureModelBuilder.luau` (`wyrm`, `sphinx`, `mantis`, `nautilus`, `golem` → **24 Shapes total**), **+5 Mutations-VFX** (`12/12` Mutationen), **+2 Animationsstile** (`coil`, `stalk` → **10 Styles**).
+- **Alle 12 Client-UI-Panels live & verdrahtet — NULL tote Buttons (`src/client/Controllers/ExpansionPanels.luau`):**
+  - **Inventory Manager (`[BAG]`):** Live-Suche, 6 Filter-Chips (`ALL/ACTIVE/BAG/★FAV/🔒LOCK/✨MUT`), 5 Sortiermodi (`income/rarity/stage/name/newest`), Bulk-Lock (`RARE+` / `LEG+`), `★ Favorite` (auto Vault-Lock!), `DEPLOY/STORE`, Cosmetic-Skin-Cycler, Kapazität `200`.
+  - **Crafting Workshop (`[CRAFT]`):** 7 Welt-Ressourcen live, 4 Kategorie-Filter, alle 12 Zero-RNG-Rezepte mit `have/need`-Anzeige & `CRAFTED ✓`.
+  - **Social Clans (`[CLAN]`):** TextBox-Gründung (`500 ⚡`, fail-closed `TextService`-Filter), Server-Leaderboard mit 1-Klick-`JOIN`, `LEAVE`, Global Community Goal Fortschritt.
+  - **12-World Atlas (`[WORLDS]`):** Alle 12 Welten (Wave 1–4), Entdeckungszähler (`found/total`), `FAST TRAVEL` (Start-Place-Portale) & `PUBLIC`/`PRIVATE GUID` (`TeleportAsync`).
+  - **Optionaler PvP Duel Ring (`[PVP]`):** Standardmäßig **Peace Mode**, 1-Klick-Toggle, W/L-Statistik, Online-Rivalen-Zähler, Teleport zur Arena & fairer Friendly Duel (`+3 💎` / `+1 💎`, null Item-Verlust!).
+  - **Accessibility & 12 Sprachen (`[A11Y]`):** Colorblind-Modi (`None/Deuteranopia/Protanopia/Tritanopia`), Reduced Motion, High-Contrast HUD, Audio-Untertitel, UI-Scale (`0.85×–1.30×`), 12-Sprachen-Picker inkl. **Arabisch RTL**!
+  - **Upgraded Fair Shop (`[SHOP]`):** Kategorie-Tabs (`ALL/PASSES/PRISMS/EVENTS`), faires **Purchase Confirmation Modal** (mit vendored `fraktality/spr` Spring-Motion, `ReducedMotion`-Respekt!), **`🔄 RESTORE PURCHASES`**, **`⏱ TRIAL` vs `✓ OWNED`**, Live `600s` & `2/h` Event-Cooldown-Anzeige.
+- **Volle Gamepad-Controller-Unterstützung (`InputController.luau`):** `LB/RB` wechselt alle 12 Tabs, `B` schließt Modals oder Dasht, `X` Vault, `Y` Shield, `L2` Dash, `DPad` Schnellzugriffe, automatische Glyph-Umschaltung (`GamepadConnected`/`Disconnected`).
+- **Welt- & Gameplay-Upgrade:**
+  - `WorldBuilder.luau`: 4 animierte `TAG_WORLD_PORTAL`-Portale, `OptInPvpDuelRing`, `GetBiomeFastTravelCFrame()`.
+  - `EventService.luau`: **Bugfix** — alle **5** `CoopBoss`-Events spawnen jetzt echte Bosse (nicht nur `VoidBossRaid`!), **3-Phasen-Übergänge** (`P1 → P2 ≤50% → P3 ≤25%` + `BossPhaseUpdate`), deterministische Welt-Crafting-Ressourcen als Belohnung!
+  - `AtmosphereController.luau`: **4 fehlende Wetter-Presets ergänzt** (`BubbleCurrent`, `HighClouds`, `DigitalMist`, `GoldenDust` → alle 12 Welten abgedeckt!) + `WeatherChanged`-Callback + Live-Untertitel + RTL/UI-Scale-Helfer.
+  - **20 originale `.wav`-SFX (`+7` neu in `assets/audio/`):** `ui_tab`, `craft_success`, `clan_fanfare`, `portal_whoosh`, `weather_shift`, `boss_phase`, `pvp_duel` (`1.7 MB` gesamt).
+- **Million-Player-Infrastruktur (reale Code-Implementierung, mathematisch modelliert `100 → 5M CCU`):**
+  - `CrossServerService.luau`: `ADAPTIVE_TIERS` (`T1_Standard` `1×64@25s`, `T2_FrontPage` `2×128@90s`, `T3_MillionScale` `2×256@240s`, `T4_HyperScale` `4×512@300s`), Multi-HashMap-Aggregation, Dead-Letter-Queue (`cap 128`), geshardete `SortedMap`s (`1..16`), regionale `MessagingService`-Topics, `PublishGlobalEventSync`, idempotente `CommitGlobalTransaction` inkl. Rollback.
+  - `BudgetTracker.luau`: 2026-Throttle-Fehlercodes (`GameServerThrottled`, `ExperienceThrottled`, `429`, `503`), `GetBackpressureMultiplier` (`1×→2×→4×`), `GetSystemHealth` (`HEALTHY/DEGRADED/CRITICAL`), `EvaluateStorageQuota` (`500 MB + 1 MB × Lifetime-Spieler`).
+  - `DataService.luau`: **Schema v4** (`v3→v4` Migration, `Favorite`, `TotalPvpLosses`, `InventorySortMode`, `LastVisitedWorld`, Inv-Cap `200`) + DataStore-Ausfall-Notfallpuffer (`Capture`/`RetryEmergencySnapshots`).
+  - `MatchmakingService.luau`: Einmal-Server-Recovery-Tokens (`IssueRecoveryToken` / `ConsumeRecoveryToken`).
+- **2 neue vendored MIT-Bibliotheken (`src/shared/Vendor/`):** `PID.luau` (`RbxUtil@5437776`) & `spr.luau` + `spr.LICENSE` (`fraktality/spr@665be17`).
+- **Windows One-Click Launcher (`LAUNCH-GAME.ps1`):** 8-Schritte-Starter (Hardware/Disk-Check für schwächere PCs, Studio-Erkennung, Versionscheck, optionale Tools ohne Zwangsinstallation, `.rbxlx`-Check/Build, Studio-MCP `mcp.bat`, Studio-Start, Test-Guide) — verknüpft in `START-ROBLOX.ps1` (`[L]`).
+- **Virales Launch-System & Guides:** `thumbnail_1_heist.png` ersetzt (**0 Münzmotive!**), **Thumbnails 4–10 neu generiert** (`14` PNGs AI Concept Art in `assets/marketing/`), **`LAUNCH_PLAN_30_DAYS.md`** (30-Tage-Plan + Trailer + 30 TikToks + 30 YouTube Shorts), **`docs/MONETIZATION_ACTIVATION_GUIDE.md`** (alle 14 Produkte Schritt-für-Schritt), `docs/STUDIO_QA_PLAYBOOK.md` (`S1–S25`).
+- **Verifizierung:** `6/6` Gates PASS — **`577 / 577` Luau-0.748-VM-Tests** (`55` + `313` + `209`, `0` Fehler!), `72` Luau-Dateien kompiliert, `9/9` `luau-analyze --mode=strict`, `56` First-Party-Security-Scans (`0` err/warn).
+
+---
+
 ## `[2.0.0-rc1]` — 2026-12-04 (Phase 3: Million Player Edition & Fair Monetization 3.0)
 
 ### Hinzugefügt

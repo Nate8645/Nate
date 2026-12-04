@@ -67,9 +67,20 @@ local EventService = require(game.ServerScriptService.Server.Services.EventServi
 EventService.StartEvent("SolarTitanRaid", "StudioQA")
 ```
 
-## Ergebnis-Protokoll (nach echtem Test via `.\RUN-STUDIO-QA.ps1` füllen)
+## Phase 4 Erweiterungen (`v2.0.0-rc2` — S21 bis S25)
 
+| # | Szenario (Echter Roblox Studio Playtest — **im Linux-Sandbox NICHT ausführbar!**) | Status | Umgebung |
+|---|---|---|---|
+| **S21** | **100 Kreaturen (Packs 01–06) + 24 3D-Formen** (`wyrm`, `sphinx`, `mantis`, `nautilus`, `golem`) + `coil`/`stalk` Animationen spawnen ohne Clipping | ⬜ OPEN | Studio only |
+| **S22** | **Alle 12 UI-Panels im scrollbaren Bottom-Dock** (`BASE`, `BAG`, `CODEX`, `FUSE`, `CRAFT`, `CLAN`, `WORLDS`, `PVP`, `QUESTS`, `SHOP`, `A11Y`, `MENU`) — **NULL tote Buttons!** | ⬜ OPEN | Studio only |
+| **S23** | **Volle Gamepad-Controller-Steuerung** (`LB/RB` Tab-Wechsel, `B` schließen/Dash, `X` Vault, `Y` Shield, `L2` Dash, `DPad` Shortcuts + Live-Glyph-Wechsel) | ⬜ OPEN | Studio only |
+| **S24** | **Shop Confirmation Modal** (`spr` Spring-Motion, `ReducedMotion`-Snap), `RESTORE PURCHASES`, Pass-Free-Trial (`TRIAL` vs `OWNED`), `600s` & `2/h` Cooldown-Anzeige | ⬜ OPEN | Studio only |
+| **S25** | **12 Sprachen + Arabisch RTL-Layout**, UI-Scale `0.85×–1.30×`, `WeatherChanged` Live-Himmelwechsel (alle 12 Presets), 3-Phasen-Koop-Boss (`BossPhaseUpdate` + `boss_phase.wav`), animierte `TAG_WORLD_PORTAL`-Portale & Opt-In PvP Duel Ring | ⬜ OPEN | Studio only |
+
+## Ergebnis-Protokoll (nach echtem Test via `.\LAUNCH-GAME.ps1` / `.\RUN-STUDIO-QA.ps1` füllen)
+
+- **Offline Luau 0.748 VM Basis (verifiziert `2026-12-04`):** `577 / 577 PASSED (0 FAILED)` — ersetzt KEINEN echten Studio-Playtest!
 - **Tester / Datum:** _noch offen_
 - **Roblox Studio Version:** _noch offen_
-- **Bestandene Tests:** `0 / 20`
-- **Screenshot-Hinweis:** `assets/marketing/game_logo.png`, `preview_nexus_lobby.png` & `preview_biomes_bases.png` sind **AI-Konzeptkunst** — nach `S2` echte Studio-Screenshots aufnehmen und `thumbnail_1_heist.png` (Münzmotiv) ersetzen!
+- **Bestandene Studio-Tests:** `0 / 25` (`S1–S25`)
+- **Screenshot-Hinweis:** Alle 14 PNGs in `assets/marketing/` (inkl. ersetztem `thumbnail_1_heist.png` **ohne Münzmotiv** + neuer Thumbnails `4–10`) sind **AI-Konzeptkunst** — nach `S2` echte Studio-Screenshots aufnehmen!

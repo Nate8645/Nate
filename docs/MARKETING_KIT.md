@@ -2,14 +2,22 @@
 
 > **Grundsatz:** 100 % organisches, ehrliches Wachstum. **Keine Bots, keine Fake-Reviews, kein Spam, kein Zwang zum Teilen oder Kaufen.**
 
-> **Transparenz-Hinweis zu den 7 PNG-Dateien in `assets/marketing/` (`v2.0.0-rc1`):**
-> - **`game_logo.png` (NEU v2.0)** — 1:1 textfreies Astral-Schild-Emblem (Cyber-Fox, Portalring, Hex-Dome-Schild, Starlight-Prism) — **AI Concept Art (KEIN echter Roblox-Studio-Screenshot!)**
+> **Transparenz-Hinweis zu den 14 PNG-Dateien in `assets/marketing/` (`v2.0.0-rc2` — AI Concept Art, KEINE echten Studio-Screenshots!):**
 > - `game_icon.png` — Spiel-Icon (textfrei, AI-Konzeptkunst)
-> - `thumbnail_1_heist.png` — Thumbnail 1 *(AI-Konzeptkunst — **Münz-Motiv vor Live-Launch durch echten Studio-Screenshot ersetzen!**)*
-> - `thumbnail_2_creatures.png` — Thumbnail 2 (AI-Konzeptkunst — Kreaturen & Mutationen)
-> - `thumbnail_3_boss_meteor.png` — Thumbnail 3 (AI-Konzeptkunst — Co-op Void Boss & Meteor-Event)
-> - `preview_nexus_lobby.png` — **AI Look-Dev Konzeptvorschau (KEIN echter Roblox-Studio-Screenshot!)** — nach `S2` ersetzen!
-> - `preview_biomes_bases.png` — **AI Look-Dev Konzeptvorschau (KEIN echter Roblox-Studio-Screenshot!)** — nach `S2` ersetzen!
+> - `game_logo.png` — 1:1 textfreies Astral-Schild-Emblem (AI-Konzeptkunst)
+> - **`thumbnail_1_heist.png` (ERSETZT v2.0-rc2)** — Fair Vault Energy-Orb Heist + Hex-Dome-Schild (**ohne Münz-Motiv!**)
+> - `thumbnail_2_creatures.png` — Kreaturen & Mutationen Lineup
+> - `thumbnail_3_boss_meteor.png` — Co-op Void Boss & Meteor-Event
+> - **`thumbnail_4_worlds.png` (NEU v2.0-rc2)** — 4-Portal Grand Nexus Gateway
+> - **`thumbnail_5_boss.png` (NEU v2.0-rc2)** — 4-Spieler Co-op Beam Bosskampf
+> - **`thumbnail_6_crafting.png` (NEU v2.0-rc2)** — Zero-RNG 7-Ressourcen Crafting Forge
+> - **`thumbnail_7_clans.png` (NEU v2.0-rc2)** — Soziale Clans & Global Community Goal
+> - **`thumbnail_8_ocean_sky.png` (NEU v2.0-rc2)** — Ocean Atlantis & Sky Islands Split
+> - **`thumbnail_9_cyber_lunar.png` (NEU v2.0-rc2)** — Cyber Mantis, Ancient Sphinx & Lunar Wyrm
+> - **`thumbnail_10_pvp_arena.png` (NEU v2.0-rc2)** — Freiwilliger Opt-In PvP Neon Duel Ring
+> - `preview_nexus_lobby.png` & `preview_biomes_bases.png` — AI Look-Dev Konzeptvorschauen (nach Studio-Test `S2` durch echte Screenshots ergänzen!).
+>
+> 📅 **Vollständiger 30-Tage-Launch-Plan + 30 TikToks + 30 YouTube Shorts + Trailer-Storyboard:** siehe **`LAUNCH_PLAN_30_DAYS.md`**!
 
 ---
 

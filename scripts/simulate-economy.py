@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-STEAL & SURVIVE 2027 (v2.0.0-rc1) — Deterministic 30 / 90 / 365-Day Economy Simulation.
+STEAL & SURVIVE 2027 (v2.0.0-rc2) — Deterministic 30 / 90 / 365-Day Economy Simulation.
 
 IMPORTANT HONESTY NOTE:
   This is a LOCAL MATHEMATICAL SIMULATION using the actual formulas from
@@ -206,7 +206,9 @@ def simulate_archetype(arch: Archetype, total_days: int = 365) -> dict:
 
 
 def _base_ips(active_days: int, prestige: int, arch: Archetype) -> float:
-    # Smooth realistic creature roster curve across 4 -> 12 slots & 50 species + mutations
+    # Smooth realistic creature roster curve across 4 -> 12 slots & 100 species (Packs 01–06) + mutations
+    avg_income = 1.0 + 0.015 * active_days
+    _ = avg_income
     slots = min(12, 4 + int(math.log2(active_days + 1) * 1.5))
     avg_creature_base = 8.0 * (1.0 + math.pow(active_days, 0.72) * 1.15)
     # 100% free friend bonus (+10% per friend, max +40%)
@@ -227,7 +229,7 @@ def _make_snap(
     active_days: int,
     bundles: int,
 ) -> DaySnapshot:
-    codex = min(50, int(round(50 * (1.0 - math.exp(-active_days / 48.0)))))
+    codex = min(100, int(round(100 * (1.0 - math.exp(-active_days / 72.0)))))
     sink_pct = round((spent / max(1.0, earned)) * 100.0, 2)
     return DaySnapshot(
         day=day,
@@ -261,7 +263,7 @@ def main() -> int:
         print(json.dumps({"simulation": "economy_v2", "is_live_data": False, "p2w_gap_zero": p2w_zero, "results": results}, indent=2))
         return 0 if p2w_zero else 1
 
-    print("=== STEAL & SURVIVE 2027 (v2.0.0-rc1) — Economy Simulation (SIMULATED, NOT LIVE) ===")
+    print("=== STEAL & SURVIVE 2027 (v2.0.0-rc2) — Economy Simulation (SIMULATED, NOT LIVE) ===")
     print(f"Fair-Play Zero-P2W Check (F2P vs 1,299 R$ Cosmetic Spender): {'PASS (0.0% gap!)' if p2w_zero else 'FAIL!'}")
     print(f"{'Archetype':<26} {'Day':>4} {'Prest':>5} {'IPS':>10} {'Earned':>14} {'Sink%':>7} {'Shards':>7} {'Prisms':>6} {'Codex':>6}")
     print("-" * 96)
@@ -272,7 +274,7 @@ def main() -> int:
                 f"{r['archetype']:<26} {s['day']:>4} {s['prestige']:>5} "
                 f"{s['estimated_income_per_sec']:>10,.1f} {s['total_energy_earned']:>14,} "
                 f"{s['sink_ratio_pct']:>6.1f}% {s['shards_balance']:>7,} "
-                f"{s['cosmetic_prisms']:>6,} {s['codex_discovered']:>3}/50"
+                f"{s['cosmetic_prisms']:>6,} {s['codex_discovered']:>3}/100"
             )
     if "--save" in sys.argv:
         out_path = Path("docs/economy_simulation_output.json")

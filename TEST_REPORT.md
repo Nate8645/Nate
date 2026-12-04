@@ -1,52 +1,50 @@
-# TEST_REPORT.md — Verifikationsbericht (`v2.0.0-rc1`)
+# TEST_REPORT — Verifizierungsbericht (`v2.0.0-rc2`)
 
-> **Ausführungsdatum:** 2026-12-04 · **Umgebung:** Debian 12 `x86_64` (`2 vCPU`, `3,8 GiB RAM`) · **Toolchain:** `luau 0.748`, `stylua 2.6.0`, `python 3.11.2`.  
-> **WICHTIG:** Alle **314** Tests liefen lokal in der offiziellen **Luau 0.748 CLI VM** mit `tests/MockRoblox.luau`. **Echte Roblox Studio Playtests (`S1–S20`) stehen noch aus (`0/20 OFFEN`)!**
+> **Datum:** `2026-12-04` · **Umgebung:** Linux Debian 12 (`x86_64`, Luau `0.748`, StyLua `2.6.0`, Python `3.11.2`)
+> **Wichtige Ehrlichkeitserklärung:** Alle unten aufgeführten grünen Ergebnisse stammen aus **real ausgeführten Offline-Kommandos** in der Linux-Sandbox (Luau-0.748-CLI-VM + `MockRoblox.luau`). **Echte Roblox-Studio-Playtests (`S1–S25`) und Live-Cloud-Lasttests können hier NICHT ausgeführt werden** und bleiben ausdrücklich **`⬜ OPEN`** bis zum Test auf Windows/macOS via `.\LAUNCH-GAME.ps1`!
 
-## 1. Gesamtergebnis der 6 automatisierten Gates (`bash scripts/run-tests.sh`)
+## 1. Übersicht der 6 automatisierten lokalen Qualitäts-Gates (`bash scripts/run-tests.sh`)
 
-| Gate | Prüfung | Ergebnis | Details |
-|---|---|---|---|
-| **[1/6]** | **StyLua Format Check** (`stylua --check`, ohne `Vendor/`) | **PASS** | 0 Format-Abweichungen |
-| **[2/6]** | **Luau Bytecode Compilation** (`luau-compile`) | **PASS** | **`65 / 65`** `.luau`-Dateien, `0` Syntaxfehler |
-| **[3/6]** | **Strict Type Check** (`luau-analyze --mode=strict`) | **PASS** | **`9 / 9`** engine-unabhängige Module, `0` TypeErrors |
-| **[4/6]** | **Static Security & Policy Audit** (`static-security-audit.py`) | **PASS** | **`52`** First-Party-Dateien, **`0` Fehler, `0` Warnungen** |
-| **[5/6]** | **Luau 0.748 VM Test Suite** (`run-luau-tests.py`) | **PASS** | **`314 / 314` PASS, `0` FAIL** (`55` Baseline + `259` v2) |
-| **[6/6]** | **Place & SourceKit Build** (`build-rbxlx.py`) | **PASS** | `.rbxlx` (`60` Scripts, `83` Instanzen) + `SourceKit.zip` + SHA-256 |
+| Gate | Werkzeug / Skript | Ergebnis | Detail |
+|---:|---|---|---|
+| **1/6** | `stylua --check` (`2.6.0`, excl. `Vendor/`) | **PASS** | `0` Format-Abweichungen |
+| **2/6** | `luau-compile --binary` (`0.748`) | **PASS** | **`72`** `.luau`-Dateien kompiliert, `0` Syntaxfehler |
+| **3/6** | `luau-analyze --mode=strict` (`0.748`) | **PASS** | **`9 / 9`** reine Module, `0` TypeErrors |
+| **4/6** | `scripts/static-security-audit.py` | **PASS** | **`56`** First-Party-`.luau`-Dateien, **`0` Errors, `0` Warnings** |
+| **5/6** | `scripts/run-luau-tests.py` (Luau `0.748` VM) | **PASS** | **`577 / 577` PASSED (`0` FAILED)** |
+| **6/6** | `scripts/build-rbxlx.py` (XML + ZIP Validate) | **PASS** | `.rbxlx` (`89` Inst., `66` Scripts) + `SourceKit.zip` validiert |
 
-## 2. Aufschlüsselung der **314** Luau-VM-Tests
+## 2. Aufschlüsselung der `577` Luau-VM-Tests
 
-### A. Baseline Suite (`tests/run_all.luau`) — **55 / 55 PASS**
-Deckt Kern-Ökonomie, 8-Plot-WorldBuilder, Base-Upgrades, 3-zu-1-Fusion, faires Raiding (22%-Cap, Neulingsschutz, Holo-Echo, Disconnect-Rückgabe), EventService, QuestService, Seasons, Prestige 2.0, ProfileStore, SecurityService, `RbxUtil` (`Signal`/`Trove`/`Spring`/`Shake`) und 8p×1.000-Tick-Soak (`100,93 ms` = `0,101 ms/Tick`) ab.
+| Test-Suite | Tests | Bestanden | Fehlgeschlagen |
+|---|---:|---:|---:|
+| `tests/run_all.luau` (Baseline + Phase 1–2) | 55 | **55** | 0 |
+| `tests/run_v2_suite.luau` (Phase 3 — 15 Kategorien, 100 Spezies) | 313 | **313** | 0 |
+| `tests/run_v2_rc2_suite.luau` (Phase 4 — 14 Kategorien) | 209 | **209** | 0 |
+| **GESAMT** | **577** | **577** | **0** |
 
-### B. Million-Player v2.0 Suite (`tests/run_v2_suite.luau`) — **259 / 259 PASS**
+### Phase-4-Kategorien (`tests/run_v2_rc2_suite.luau` — `209` Tests)
+- `P4_01_Worlds100` (`24`): Alle 12 Welten — `0` fehlende `NativeCreatures`, `12/12` Wetter-Presets, Entdeckungszähler.
+- `P4_02_Pack3D` (`50`): Jede einzelne neue Spezies aus `Pack04–Pack06` als 3D-Model gebaut & geprüft.
+- `P4_02_ShapesVFX` (`37`): Alle **24** `BodyShape`s, alle **12** Mutations-VFX, alle **10** `AnimStyle`s (inkl. `coil`, `stalk`).
+- `P4_03_Budget` (`17`): 2026 Throttle-Codes (`GameServerThrottled`, `ExperienceThrottled`, `429`, `503`), Backpressure (`1×→4×`), `HEALTHY/CRITICAL`, Juli-2026 Storage-Quota (`500 MB + 1 MB × Lifetime`).
+- `P4_04_CrossServer` (`17`): Adaptive Tiers `T1–T4` (`100` bis `5M` CCU), Multi-HashMap-Aggregation (4 Maps), Budget-Defer/Recovery, geshardete `SortedMap`s (`Top-K`), regionale Topics, `GlobalEventSync`, idempotente `CommitGlobalTransaction` + Rollback + Fuzz-Eingaben.
+- `P4_05_DataV4` (`2`): `v3 → v4` Migration (`Favorite`, `TotalPvpLosses`, `InventorySortMode`, `LastVisitedWorld`) + Outage-Snapshot-Recovery.
+- `P4_06_Matchmaking` (`1`): Einmal-Recovery-Tokens (Replay- & Fremduser-Abwehr).
+- `P4_07_Monetization` (`2`): `RestorePlayerPurchases`, `GetPaidEventStatus`, `GetActiveTrials`, `ID == 0`, `HAS_PAID_RANDOM_ITEMS == false`.
+- `P4_08_Bosses` (`6`): **Alle 5 Co-op Bosse** (`CosmicBossAttack`, `ElderCanopyRaid`, `GlacierWyrmRaid`, `SolarTitanRaid`, `VoidBossRaid`) — HP-Bar, Phase `1 → 2 → 3` Telegraphen & freie Crafting-Ressourcen-Drops!
+- `P4_09_World` (`2`): `GetBiomeFastTravelCFrame` für alle Zonen + PvP-Arena, `TAG_WORLD_PORTAL` (≥4), `OptInPvpDuelRing`.
+- `P4_10_Inventory` (`1`): `ToggleFavorite` (auto Vault-Lock!) & idempotentes `BulkLockByMinRarity`.
+- `P4_11_Vendor` (`2`): Vendored `RbxUtil/PID` Konvergenz & Clamping + alle 8 neuen Remotes.
+- `P4_12_ClientUI` (`37`): 6 Inventar-Filter, 5 Sortiermodi + Favorite-Pinning, Case-Insensitive Suche, 12 Crafting-Rezepte (inkl. `OneTime`), 12 Panels, 11 Hotkeys, 12 Sprachen + `ar` RTL.
+- `P4_13_Audio` (`7`): Alle 7 neuen Phase-4-WAV-Konfigurationen (`20` gesamt).
+- `P4_14_Integration` (`4`): Clan-Lebenszyklus, CraftingService End-to-End, 200-Kreatur-Inventar `5×` Sort-Benchmark, `3.600`-Kombo-Economy-Benchmark (`100` Spezies × `3` Stufen × `12` Mutationen).
 
-| # | Test-Kategorie | Tests | Status | Kernprüfung |
-|---|---|---:|---|---|
-| 01 | `01_Creatures` | 55 | **PASS** | 50 Kreaturen (3 Packs), 150 Evo-Namen, 19 `BodyShape`s, 10 Rarities (`100,0%`), 12 Mutationen (`1×→10×`), 3D-Build-Test aller 50 Spezies |
-| 02 | `02_Worlds` | 14 | **PASS** | 12 Welten, `PlaceId=0`-Safety, Streaming-Radien, Wave-Struktur |
-| 03 | `03_Events` | 38 | **PASS** | 36 Events + 6 Easter Eggs (`160` Shards), 5 Co-op Bosse (`CoopBoss` benötigt Boss-Kill!), `SaturdayLiveFinale` |
-| 04 | `04_Resilience` | 16 | **PASS** | `CircuitBreaker` (`CLOSED→OPEN→HALF_OPEN→CLOSED`), Backoff+Jitter, TTL-Cache, FNV-1a 64-Shard-Verteilung, Rollout-Hash |
-| 05 | `05_ObjectPool` | 6 | **PASS** | `Acquire`/`Release`, `MaxSize`, Double-Release-Schutz, `ReuseRatio`, `Destroy` |
-| 06 | `06_BudgetTracker` | 12 | **PASS** | Offizielle 2026-Quoten, `75%` Soft-Cap, Ablehnung von `0`/`-5`/`NaN` |
-| 07 | `07_AuditLog` | 4 | **PASS** | 500-Entry-Ringbuffer, Detail-Trim (`<=180`), `GetForUser`, DSGVO `PurgeUserEntries` |
-| 08 | `08_CrossServer` | 7 | **PASS** | 64-Shard Goal-Batching (`10.000` Ops in `2,83 ms`), `<= 1024 B` Messaging-Guard, SortedMap Rankings |
-| 09 | `09_Matchmaking` | 8 | **PASS** | Nur `TeleportAsync` + GUID `ReservedServerId`, Ablehnung von `PlaceId=0`, non-sensitive `TeleportData` |
-| 10 | `10_LiveOps` | 6 | **PASS** | Admin-Sperre, Multiplikator-Clamps, 10-Step Rollback, `TradingEnabled == false`, Maintenance & Purchase Kill-Switch |
-| 11 | `11_Crafting` | 14 | **PASS** | 7 Ressourcen, 12 Zero-RNG-Rezepte, Ressourcen-Abzug, Fehlerbehandlung |
-| 12 | `12_Clans` | 4 | **PASS** | `TextService` Fail-Closed-Filter, 500-Energy-Sink, Tag-Validation, Einladungen |
-| 13 | `13_Localization` | 14 | **PASS** | 12 Sprachen × 24 Keys komplett, `ar` RTL = `true`, Fallback → `en`, Platzhalter-Formatierung |
-| 14 | `14_MonetizationSec` | 23 | **PASS** | Kein `SHARD_PACK_*`, `PRISM_PACK_*` rein kosmetisch, `600s` & `2/h` Event-Caps, Pass Free Trial (`IsOwned` vs `IsTrial`), Idempotenz, 6s Purchase-Throttle + Nonce |
-| 15 | `15_InfraChaos` | 38 | **PASS** | Schema `v0→v1→v2→v3`, RTBF-Löschung, Delta-dirty `LeaderstatsService`, `Option`/`TableUtil`/`TaskQueue`, Fault-Injection, 100p Lifecycle (`16,50 ms`), 8p×1.000 Omega Soak (`69,27 ms`) |
+## 3. Offline-Simulationen (NICHT live!)
+- **`python3 scripts/simulate-economy.py`:** `PASS` — **`0.0%` P2W-Gap** zwischen F2P & `1,299 R$` Cosmetic-Spender (`30/90/365` Tage, `100` Codex-Spezies: Casual `20/49/94`, Regular `28/64/98`, Hardcore `33/71/99`).
+- **`python3 scripts/simulate-scale.py`:** `PASS` — Adaptive Multi-HashMap Tiers `T1–T4` über `100 → 5,000,000 CCU` (Details in `LOAD_TEST_REPORT.md`).
 
-## 3. Offline-Simulatoren (`177 ms`, Exit-Code `0` — NICHT LIVE!)
-- **`python3 scripts/simulate-economy.py`:** PASS — **`0,0 %` P2W-Abstand** (`Regular_F2P` == `Regular_Cosmetic_Spender` 1.299 R$ an Tag 30/90/365; siehe `GLOBAL_ECONOMY.md`).
-- **`python3 scripts/simulate-scale.py`:** PASS — Quotenanalyse `100` → `5.000.000` CCU inkl. ehrlicher Hot-Key- & Single-Structure-Warnung ab `~166K CCU` (siehe `MILLION_PLAYER_MODEL.md`).
-
-## 4. Durch Tests gefundene & behobene echte Bugs in `v2.0.0-rc1`
-1. `src/server/init.server.luau`: `BudgetTracker.SetPlayerCount` → korrigiert auf `BudgetTracker.Configure({ PlayerCountFn = fn })`.
-2. `src/shared/Util/BudgetTracker.luau`: `TryConsume` klemmte ungültige `cost` (`<= 0`/`NaN`) still auf `1` → gibt nun explizit `false` zurück.
-3. `src/server/Services/LeaderstatsService.luau`: Falscher Bucket-Name `"DataStoreOrderedWrite"` → korrigiert auf `"OrderedWrite"`.
-
-## 5. Offene echte Studio-Tests (`0 / 20`)
-Siehe [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md) (`S1–S20`) — ausführbar auf Windows PC via `.\RUN-STUDIO-QA.ps1`.
+## 4. Noch offene echte Roblox-Studio-Tests (NICHT in Sandbox ausführbar!)
+- **`S1–S25`** in `docs/STUDIO_QA_PLAYBOOK.md` (`0 / 25` — Status: `⬜ OPEN`).
+- Realer DataStore- / MemoryStore- / MessagingService- / `TeleportAsync`-Test nach privatem Studio-Publish.
+- Realer Device-Emulator-Check (Low-End Smartphone + Gamepad-Controller + Arabisch RTL-Rendering).

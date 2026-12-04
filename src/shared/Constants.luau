@@ -8,9 +8,9 @@
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "2.0.0-rc1",
-	DATA_SCHEMA_VERSION = 3,
-	DATASTORE_NAME = "StealAndSurvive2027_PlayerData_v1", -- preserved key prefix for seamless v1->v2->v3 migration!
+	GAME_VERSION = "2.0.0-rc2",
+	DATA_SCHEMA_VERSION = 4,
+	DATASTORE_NAME = "StealAndSurvive2027_PlayerData_v1", -- preserved key prefix for seamless v1->v2->v3->v4 migration!
 	LEADERBOARD_STORE_ENERGY = "StealAndSurvive2027_LB_Energy_v1",
 	LEADERBOARD_STORE_PRESTIGE = "StealAndSurvive2027_LB_Prestige_v1",
 	LEADERBOARD_STORE_SEASON = "StealAndSurvive2027_LB_Season_v2",
@@ -78,7 +78,7 @@ local Constants = {
 	MAX_EVOLUTION_STAGE = 3, -- Mk.I -> Mk.II -> Mk.III
 	OFFLINE_EARNINGS_MAX_SECONDS = 7200, -- 2 hours fair cap
 	OFFLINE_EARNINGS_RATE = 0.25, -- 25% of online rate
-	MAX_INVENTORY_CREATURES = 120, -- expanded for 50 unique species + mutations!
+	MAX_INVENTORY_CREATURES = 200, -- expanded for 100 unique species + 12 mutations!
 	MAX_PROCESSED_RECEIPTS = 250,
 	MAX_PURCHASE_HISTORY = 100,
 	PRESTIGE_REQUIRED_ENERGY = 25000,
@@ -155,6 +155,9 @@ local Constants = {
 	TAG_BOSS_ENTITY = "SS27_BossEntity",
 	TAG_TITAN_CREATURE = "SS27_TitanCreature",
 	TAG_EASTER_EGG = "SS27_EasterEgg",
+	TAG_WORLD_PORTAL = "SS27_WorldPortal",
+	TAG_CELESTIAL_RING = "SS27_CelestialRing",
+	TAG_AMBIENT_PROP = "SS27_AmbientProp",
 }
 
 return table.freeze(Constants)

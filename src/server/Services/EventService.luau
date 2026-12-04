@@ -38,6 +38,7 @@ export type EventCallbacks = {
 	OnSoundAll: ((soundKey: string) -> ())?,
 	OnSoundPlayer: ((userId: number, soundKey: string) -> ())?,
 	OnVisualEffectAll: ((effectType: string, payload: any) -> ())?,
+	OnBossPhaseChanged: ((eventId: string, phase: number, label: string) -> ())?,
 	OnStateChanged: ((userId: number) -> ())?,
 }
 
@@ -47,7 +48,17 @@ local activeEvent: Types.ActiveEventState? = nil
 local eventFolder: Folder? = nil
 local bossContributors: { [number]: number } = {}
 local bossLastAttackAt: { [number]: number } = {}
+local currentBossPhase = 1
 local titanModel: Model? = nil
+
+local RESOURCE_POOL_BY_CATEGORY: { [string]: { string } } = {
+	CoopBoss = { "void_essence", "solar_amber", "frost_prism" },
+	Disaster = { "solar_amber", "frost_prism", "nexus_quartz" },
+	Bonus = { "nexus_quartz", "verdant_spore" },
+	Portal = { "void_essence", "neon_circuit" },
+	Social = { "seasonal_starlight", "nexus_quartz" },
+	Seasonal = { "seasonal_starlight", "frost_prism", "verdant_spore" },
+}
 local titanAngle = 0
 local lastSubTickAt = 0
 local nextAutoEventAt = 0
@@ -67,8 +78,8 @@ function EventService.Init(cbs: EventCallbacks?)
 	nextAutoEventAt = nowFn() + 55 -- First exciting viral event happens inside minute 1!
 end
 
-function EventService.SetClockForTesting(fn: () -> number)
-	nowFn = fn
+function EventService.SetClockForTesting(fn: (() -> number)?)
+	nowFn = fn or os.clock
 end
 
 function EventService.ResetForTesting()
@@ -338,8 +349,12 @@ function EventService.StartEvent(eventId: string, hostName: string?): (boolean, 
 
 	if eventId == "SecretPortal" then
 		spawnSecretPortalVisual()
-	elseif eventId == "VoidBossRaid" and bossMaxHp then
+	elseif def.Category == "CoopBoss" and bossMaxHp then
+		currentBossPhase = 1
 		spawnVoidBossVisual(bossMaxHp)
+		if callbacks.OnBossPhaseChanged then
+			callbacks.OnBossPhaseChanged(eventId, 1, "PHASE 1: AWAKENED")
+		end
 	elseif eventId == "GiantTitanWalk" then
 		local m = CreatureModelBuilder.Build("solaris_phoenix", CFrame.new(38, 12, 0), {
 			Stage = 3,
@@ -374,11 +389,20 @@ function EventService.StartEvent(eventId: string, hostName: string?): (boolean, 
 	return true, `Started event {def.Name}!`
 end
 
+function EventService.GetBossPhase(): number
+	return currentBossPhase
+end
+
 function EventService.AttackBoss(player: Player): (boolean, number, boolean)
-	if not activeEvent or activeEvent.Id ~= "VoidBossRaid" then
+	if not activeEvent then
+		return false, 0, false
+	end
+	local def = EventsConfig.ById[activeEvent.Id]
+	if not def or def.Category ~= "CoopBoss" then
 		return false, 0, false
 	end
 	local hp = activeEvent.BossHealth or 0
+	local maxHp = activeEvent.BossMaxHealth or 1
 	if hp <= 0 then
 		return false, 0, false
 	end
@@ -395,17 +419,53 @@ function EventService.AttackBoss(player: Player): (boolean, number, boolean)
 	local prestigeBonus = if data then data.Prestige * 0.2 else 0
 	local damage = math.floor(65 * (1 + dmgBonus + prestigeBonus))
 
-	activeEvent.BossHealth = math.max(0, hp - damage)
+	local newHp = math.max(0, hp - damage)
+	activeEvent.BossHealth = newHp
 	bossContributors[player.UserId] = (bossContributors[player.UserId] or 0) + damage
+
+	-- Multi-phase dramatic boss telegraph transitions (Phase 2 @ <=50%, Phase 3 @ <=25%)
+	local hpRatio = newHp / math.max(1, maxHp)
+	if newHp > 0 and hpRatio <= 0.25 and currentBossPhase < 3 then
+		currentBossPhase = 3
+		if callbacks.OnBossPhaseChanged then
+			callbacks.OnBossPhaseChanged(activeEvent.Id, 3, "PHASE 3: SUPERNOVA!")
+		end
+		if callbacks.OnGlobalAnnounce then
+			callbacks.OnGlobalAnnounce(
+				`🔥 {activeEvent.Name} entered PHASE 3: SUPERNOVA! Finish it together!`,
+				{ 255, 86, 118 }
+			)
+		end
+		if callbacks.OnVisualEffectAll then
+			callbacks.OnVisualEffectAll("BossPhaseShift", { Phase = 3, EventId = activeEvent.Id })
+		end
+	elseif newHp > 0 and hpRatio <= 0.50 and currentBossPhase < 2 then
+		currentBossPhase = 2
+		if callbacks.OnBossPhaseChanged then
+			callbacks.OnBossPhaseChanged(activeEvent.Id, 2, "PHASE 2: OVERCHARGED!")
+		end
+		if callbacks.OnGlobalAnnounce then
+			callbacks.OnGlobalAnnounce(
+				`⚡ {activeEvent.Name} entered PHASE 2: OVERCHARGED!`,
+				{ 255, 198, 64 }
+			)
+		end
+		if callbacks.OnVisualEffectAll then
+			callbacks.OnVisualEffectAll("BossPhaseShift", { Phase = 2, EventId = activeEvent.Id })
+		end
+	end
 
 	if callbacks.OnEventUpdate then
 		callbacks.OnEventUpdate(activeEvent)
 	end
 	if callbacks.OnVisualEffectAll then
-		callbacks.OnVisualEffectAll("BossHit", { UserId = player.UserId, Damage = damage })
+		callbacks.OnVisualEffectAll(
+			"BossHit",
+			{ UserId = player.UserId, Damage = damage, Phase = currentBossPhase }
+		)
 	end
 
-	if activeEvent.BossHealth <= 0 then
+	if newHp <= 0 then
 		EventService.EndEvent(true)
 		return true, damage, true
 	end
@@ -459,6 +519,15 @@ function EventService.EndEvent(bossDefeated: boolean?)
 					data.Energy = MathUtil.SafeAdd(data.Energy, energy)
 					data.Stats.TotalEnergyEarned = MathUtil.SafeAdd(data.Stats.TotalEnergyEarned, energy)
 					data.Stats.TotalEventsSurvived += 1
+
+					-- Grant deterministic free world crafting resources on every event victory!
+					local resPool = RESOURCE_POOL_BY_CATEGORY[def.Category] or { "nexus_quartz" }
+					local resId = resPool[((data.Stats.TotalEventsSurvived - 1) % #resPool) + 1]
+					local resAmt = if bossDefeated and def.Category == "CoopBoss" then 3 else 1
+					if type(data.Resources) == "table" then
+						data.Resources[resId] = (data.Resources[resId] or 0) + resAmt
+					end
+
 					if bossDefeated and def.Category == "CoopBoss" then
 						data.Stats.TotalBossesDefeated += 1
 						data.Trophies.boss_slayer = true
@@ -477,11 +546,13 @@ function EventService.EndEvent(bossDefeated: boolean?)
 						`Complete_{def.Id}`
 					)
 					if callbacks.OnToast then
-						local title = if bossDefeated then "VOID TITAN DEFEATED!" else `{def.Name} SURVIVED!`
+						local title = if bossDefeated
+							then `{string.upper(def.Name)} DEFEATED!`
+							else `{def.Name} SURVIVED!`
 						callbacks.OnToast(
 							player.UserId,
 							title,
-							`Earned +{MathUtil.FormatCompact(energy)} Energy & +{shards} Shards!`,
+							`Earned +{MathUtil.FormatCompact(energy)} Energy, +{shards} Shards & +{resAmt} {resId}!`,
 							"gold"
 						)
 					end

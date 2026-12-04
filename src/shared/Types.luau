@@ -34,7 +34,17 @@ export type VariantId =
 
 export type BiomeId = "Nexus" | "SolarSpire" | "CryoVault" | "VerdantDome" | "VoidCaldera" | "AstralSecret"
 
-export type AnimStyle = "hover" | "bounce" | "orbit" | "flap" | "pulse" | "slither" | "glide" | "phase"
+export type AnimStyle =
+	"hover"
+	| "bounce"
+	| "orbit"
+	| "flap"
+	| "pulse"
+	| "slither"
+	| "glide"
+	| "phase"
+	| "coil"
+	| "stalk"
 
 export type AbilityId =
 	"IncomeBoost"
@@ -75,6 +85,7 @@ export type CreatureInstance = {
 	Variant: VariantId,
 	SlotIndex: number?, -- nil = stored in inventory, 1..N = deployed on base pedestal
 	Locked: boolean, -- Vault-locked: NEVER targetable by Echo-heist or accidental fusion
+	Favorite: boolean?, -- Starred in professional inventory view (never accidentally fused!)
 	AcquiredAt: number,
 	SkinId: string?,
 }
@@ -176,6 +187,7 @@ export type PlayerStats = {
 	TotalEventsSurvived: number,
 	TotalBossesDefeated: number,
 	TotalPvpWins: number,
+	TotalPvpLosses: number?,
 	PlayTimeSeconds: number,
 	LastLogoutTime: number,
 	PityCounter: number,
@@ -211,6 +223,8 @@ export type PlayerProfileData = {
 	Stats: PlayerStats,
 	Settings: PlayerSettings,
 	Accessibility: PlayerAccessibility,
+	InventorySortMode: string?, -- "income" | "rarity" | "stage" | "name" | "newest"
+	LastVisitedWorld: string?,
 	Quests: PlayerQuestState,
 	TutorialRewardsClaimed: { [string]: boolean },
 	TutorialCompleted: boolean,
@@ -305,6 +319,25 @@ export type ClientStateSnapshot = {
 	ActiveEvent: ActiveEventState?,
 	ActiveWeather: string?,
 	ServerRegion: string?,
+	ActivePassTrials: { [string]: boolean }?,
+	PaidEventCooldownRemaining: number?,
+	PaidEventHourlyUsed: number?,
+	PvpOptInCount: number?,
+	ActiveClan: {
+		ClanId: string,
+		Name: string,
+		Tag: string,
+		LeaderUserId: number,
+		MemberCount: number,
+		MaxMembers: number,
+		TournamentScore: number,
+	}?,
+	TopClans: { { ClanId: string, Name: string, Tag: string, MemberCount: number, Score: number } }?,
+	CommunityGoalProgress: number?,
+	CommunityGoalTarget: number?,
+	ServerHealthGrade: string?,
+	ActiveShardTier: string?,
+	InventorySortMode: string?,
 }
 
 return {}

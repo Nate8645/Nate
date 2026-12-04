@@ -155,6 +155,14 @@ def main() -> None:
     manifest.append(write_wav("meteor_impact.wav", synth_meteor(0.85)))
     manifest.append(write_wav("prestige_ascend.wav", synth_tone_seq([(0.0, 0.4, 523.3), (0.1, 0.45, 659.3), (0.2, 0.5, 784.0), (0.3, 0.6, 1046.5), (0.42, 0.8, 1318.5)], "bell")))
     manifest.append(write_wav("ambient_nexus.wav", synth_ambient_loop(4.0)))
+    # Phase 4 (v2.0.0-rc2) — 7 additional original SFX (total: 20 WAVs)
+    manifest.append(write_wav("ui_tab.wav", synth_sweep(0.06, 680, 1120)))
+    manifest.append(write_wav("craft_success.wav", synth_tone_seq([(0.0, 0.14, 523.3), (0.07, 0.14, 659.3), (0.14, 0.18, 784.0), (0.22, 0.36, 1046.5)], "synth")))
+    manifest.append(write_wav("clan_fanfare.wav", synth_tone_seq([(0.0, 0.22, 392.0), (0.10, 0.22, 523.3), (0.20, 0.42, 784.0)], "bell")))
+    manifest.append(write_wav("portal_whoosh.wav", synth_sweep(0.52, 160, 920, add_noise=0.08)))
+    manifest.append(write_wav("weather_shift.wav", synth_sweep(0.65, 420, 260, add_noise=0.06)))
+    manifest.append(write_wav("boss_phase.wav", synth_meteor(0.65)))
+    manifest.append(write_wav("pvp_duel.wav", synth_tone_seq([(0.0, 0.12, 440.0), (0.09, 0.12, 587.3), (0.18, 0.26, 880.0)], "synth")))
 
     manifest_path = os.path.join(OUT_DIR, "MANIFEST.json")
     with open(manifest_path, "w", encoding="utf-8") as mf:

@@ -61,6 +61,30 @@ local WEATHER_PRESETS: { [string]: WeatherPreset } = {
 		Brightness = 1.9,
 		FogEnd = 1300,
 	},
+	BubbleCurrent = {
+		ClockTime = 11.5,
+		Ambient = Color3.fromRGB(28, 86, 112),
+		Brightness = 2.25,
+		FogEnd = 780,
+	},
+	HighClouds = {
+		ClockTime = 13.8,
+		Ambient = Color3.fromRGB(72, 92, 118),
+		Brightness = 2.85,
+		FogEnd = 1500,
+	},
+	DigitalMist = {
+		ClockTime = 20.6,
+		Ambient = Color3.fromRGB(36, 52, 88),
+		Brightness = 2.05,
+		FogEnd = 860,
+	},
+	GoldenDust = {
+		ClockTime = 16.9,
+		Ambient = Color3.fromRGB(98, 74, 42),
+		Brightness = 2.65,
+		FogEnd = 920,
+	},
 	NeonRain = {
 		ClockTime = 21.4,
 		Ambient = Color3.fromRGB(54, 34, 88),
@@ -98,6 +122,31 @@ local dayPhase = 0
 local frameSum = 0
 local frameCount = 0
 local started = false
+local onWeatherChangedCb: ((string) -> ())? = nil
+
+function AtmosphereController.SetOnWeatherChanged(fn: ((string) -> ())?)
+	onWeatherChangedCb = fn
+end
+
+function AtmosphereController.ApplyLocaleLayout(rootGui: Instance, locale: string?)
+	local code = locale or activeLocale
+	local isRtl = Localization.IsRTL(code)
+	pcall(function()
+		for _, desc in ipairs(rootGui:GetDescendants()) do
+			if desc:GetAttribute("RtlAware") == true and desc:IsA("TextLabel") then
+				desc.TextXAlignment = if isRtl then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left
+			end
+		end
+	end)
+end
+
+function AtmosphereController.ApplyUiScale(rootGui: Instance, scaleFactor: number)
+	local clamped = math.clamp(tonumber(scaleFactor) or 1.0, 0.85, 1.30)
+	local uiScale = rootGui:FindFirstChildOfClass("UIScale")
+	if uiScale then
+		uiScale.Scale = clamped
+	end
+end
 
 function AtmosphereController.GetGfxTier(): GfxTier
 	if manualLowGfx then
@@ -144,6 +193,9 @@ function AtmosphereController.ApplyWeather(weatherName: string)
 		Lighting.FogEnd = preset.FogEnd
 		Lighting.ClockTime = preset.ClockTime
 	end)
+	if onWeatherChangedCb then
+		pcall(onWeatherChangedCb, weatherName)
+	end
 end
 
 function AtmosphereController.SyncPreferences(

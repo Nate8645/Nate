@@ -100,15 +100,18 @@ return function(MockRoblox, SourceBundle)
 	end
 
 	-- =========================================================================
-	-- CATEGORY 1: CREATURE EMPIRE 2.0 (50 UNIQUE SPECIES + 10 RARITIES)
+	-- CATEGORY 1: CREATURE EMPIRE 2.0 (100 UNIQUE SPECIES + 10 RARITIES)
 	-- =========================================================================
 	local allCreatures = Creatures.GetAll()
-	test("01_Creatures", "Exactly 50 unique high-craft species auto-loaded from 3 packs", function()
-		assertEq(Creatures.GetCount(), 50)
+	test("01_Creatures", "Exactly 100 unique high-craft species auto-loaded from 6 packs", function()
+		assertEq(Creatures.GetCount(), 100)
 		local packs = Creatures.GetPackCounts()
 		assertEq(packs.pack01_core, 20)
 		assertEq(packs.pack02_realms, 15)
 		assertEq(packs.pack03_cosmos, 15)
+		assertEq(packs.pack04_waves_skies, 16)
+		assertEq(packs.pack05_cyber_ruins, 17)
+		assertEq(packs.pack06_lunar_void, 17)
 	end)
 
 	local seenNames = {}
@@ -172,9 +175,10 @@ return function(MockRoblox, SourceBundle)
 		assertEq(Rarities.VariantMultipliers.Celestial, 10.0)
 	end)
 
-	test("01_Creatures", "Constants & Version bumped cleanly to 2.0.0-rc1 Schema v3", function()
-		assertEq(Constants.GAME_VERSION, "2.0.0-rc1")
-		assertEq(Constants.DATA_SCHEMA_VERSION, 3)
+	test("01_Creatures", "Constants & Version bumped cleanly to 2.0.0-rc2 Schema v4", function()
+		assertEq(Constants.GAME_VERSION, "2.0.0-rc2")
+		assertEq(Constants.DATA_SCHEMA_VERSION, 4)
+		assertEq(Constants.MAX_INVENTORY_CREATURES, 200)
 		assertEq(Constants.MAX_PLAYERS_PER_SERVER, 8, "preserved 8-base Start Place safety")
 		assertEq(Constants.TOTAL_WORLDS, 12)
 		assertEq(Constants.ACTIVE_FLAGSHIP_WORLDS, 3)
@@ -1485,7 +1489,7 @@ return function(MockRoblox, SourceBundle)
 			},
 		}
 		local m = DataService.MigrateData(oldV1)
-		assertEq(m.SchemaVersion, 3)
+		assertEq(m.SchemaVersion, 4)
 		assertEq(m.Energy, 98765)
 		assertEq(m.Shards, 333)
 		assertEq(m.CosmeticPrisms, 0)

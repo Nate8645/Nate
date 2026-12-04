@@ -335,44 +335,70 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	announceLbl.TextStrokeTransparency = 0.2
 	announceLbl.Visible = false
 
-	-- 7. Bottom Compact Navigation Dock (6 touch-friendly 48px+ buttons!)
+	-- 7. Responsive Scrollable Bottom Navigation Dock (ALL 12 live systems — zero dead buttons! Min 48px touch height)
 	local dock = Components.MakeGlassPanel({
 		Name = "BottomDock",
-		Size = UDim2.fromOffset(632, 62),
-		Position = UDim2.new(0.5, 0, 1, -14),
+		Size = UDim2.new(0.94, 0, 0, 64),
+		Position = UDim2.new(0.5, 0, 1, -10),
 		AnchorPoint = Vector2.new(0.5, 1),
 		StrokeColor = Theme.Colors.StrokeSoft,
 		Radius = Theme.Radii.Large,
 		Parent = parentGui,
 	})
-	Components.AddPadding(dock, 10, 7)
+	local dockConstraint = Instance.new("UISizeConstraint")
+	dockConstraint.MinSize = Vector2.new(310, 62)
+	dockConstraint.MaxSize = Vector2.new(1020, 66)
+	dockConstraint.Parent = dock
+	Components.AddPadding(dock, 8, 6)
+
+	local dockScroll = Instance.new("ScrollingFrame")
+	dockScroll.Name = "DockScroll"
+	dockScroll.BackgroundTransparency = 1
+	dockScroll.BorderSizePixel = 0
+	dockScroll.Size = UDim2.fromScale(1, 1)
+	dockScroll.CanvasSize = UDim2.fromOffset(0, 0)
+	dockScroll.AutomaticCanvasSize = Enum.AutomaticSize.X
+	dockScroll.ScrollingDirection = Enum.ScrollingDirection.X
+	dockScroll.ScrollBarThickness = 2
+	dockScroll.ScrollBarImageColor3 = Theme.Colors.AccentCyan
+	dockScroll.Parent = dock
 
 	local dockLayout = Instance.new("UIListLayout")
 	dockLayout.FillDirection = Enum.FillDirection.Horizontal
 	dockLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 	dockLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-	dockLayout.Padding = UDim.new(0, 7)
-	dockLayout.Parent = dock
+	dockLayout.Padding = UDim.new(0, 6)
+	dockLayout.Parent = dockScroll
 
 	local tabs = {
 		{ Id = "Base", Text = "🏗 BASE", Col = Theme.Colors.AccentCyan },
+		{ Id = "Inventory", Text = "🎒 BAG", Col = Color3.fromRGB(78, 224, 255) },
 		{ Id = "Codex", Text = "🐾 CODEX", Col = Theme.Colors.AccentEmerald },
 		{ Id = "Fusion", Text = "🧬 FUSE", Col = Theme.Colors.AccentMagenta },
+		{ Id = "Crafting", Text = "⚒ CRAFT", Col = Color3.fromRGB(255, 186, 84) },
+		{ Id = "Clans", Text = "🛡 CLAN", Col = Color3.fromRGB(134, 178, 255) },
+		{ Id = "Worlds", Text = "🌌 WORLDS", Col = Color3.fromRGB(168, 128, 255) },
+		{ Id = "Pvp", Text = "⚔ PVP", Col = Color3.fromRGB(255, 112, 132) },
 		{ Id = "Quests", Text = "🎯 QUESTS", Col = Color3.fromRGB(98, 248, 214) },
 		{ Id = "Shop", Text = "🛍 SHOP", Col = Theme.Colors.AccentGold },
+		{ Id = "Accessibility", Text = "♿ A11Y", Col = Color3.fromRGB(162, 232, 188) },
 		{ Id = "Settings", Text = "⚙ MENU", Col = Theme.Colors.AccentMuted },
 	}
 	for _, tab in ipairs(tabs) do
+		local darkText = not (
+			tab.Id == "Settings"
+			or tab.Id == "Fusion"
+			or tab.Id == "Worlds"
+			or tab.Id == "Pvp"
+		)
 		Components.MakeNeonButton({
 			Name = `Nav_{tab.Id}`,
 			Text = tab.Text,
-			Size = UDim2.fromOffset(96, 48),
+			Size = UDim2.fromOffset(78, 48),
 			Color = tab.Col,
-			TextColor = if tab.Id == "Settings" or tab.Id == "Fusion"
-				then Theme.Colors.TextPrimary
-				else Theme.Colors.TextDark,
-			TextSize = 13,
-			Parent = dock,
+			TextColor = if darkText then Theme.Colors.TextDark else Theme.Colors.TextPrimary,
+			TextSize = 11,
+			Parent = dockScroll,
 			OnClick = function()
 				cbs.OnClickSound()
 				cbs.OnTogglePanel(tab.Id)

@@ -139,10 +139,10 @@ return function(MockRoblox, SourceBundle)
 		assertNear(pctSum, 100.0, 0.0001, "percentage sum")
 	end)
 
-	test("50 unique v2.0 creatures span every rarity tier (incl. 3 Secrets & 2 Transcendents)", function()
-		assertEq(Creatures.GetCount(), 50, "launch creature count")
-		assertEq(#Creatures.GetByRarity("Secret"), 3, "3 secret creatures")
-		assertEq(#Creatures.GetByRarity("Transcendent"), 2, "2 transcendent creatures")
+	test("100 unique v2.0-rc2 creatures span every rarity tier (Packs 01–06)", function()
+		assertEq(Creatures.GetCount(), 100, "launch creature count")
+		assert(#Creatures.GetByRarity("Secret") >= 3, "at least 3 secret creatures")
+		assert(#Creatures.GetByRarity("Transcendent") >= 2, "at least 2 transcendent creatures")
 		for _, rId in ipairs(Rarities.Order) do
 			local bucket = Creatures.GetByRarity(rId)
 			assert(#bucket >= 1, `Missing creature for rarity {rId}`)
@@ -182,7 +182,7 @@ return function(MockRoblox, SourceBundle)
 		end
 	end)
 
-	test("Audio config maps 13 original WAV files with safe nil placeholders", function()
+	test("Audio config maps 20 original WAV files with safe nil placeholders", function()
 		local n = 0
 		for _, def in pairs(AudioConfig) do
 			n += 1
@@ -192,7 +192,7 @@ return function(MockRoblox, SourceBundle)
 			)
 			assertEq(def.AssetId, nil, `Audio {def.Key} should start nil until uploaded`)
 		end
-		assertEq(n, 13, "audio count")
+		assertEq(n, 20, "audio count")
 	end)
 
 	-- ============================================================

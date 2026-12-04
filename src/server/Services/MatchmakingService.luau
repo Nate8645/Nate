@@ -60,6 +60,8 @@ local userToPartyId: { [number]: string } = {}
 local lastTeleportAt: { [number]: number } = {}
 local activeTeleports: { [number]: boolean } = {}
 local worldPlaceIds: { [string]: number } = {}
+local recoveryTokens: { [number]: { Token: string, WorldId: string, IssuedAt: number, ExpiresAt: number } } =
+	{}
 local nowFn: () -> number = os.clock
 local waitFn: (number) -> () = function(sec: number)
 	task.wait(sec)
@@ -153,6 +155,7 @@ function MatchmakingService.ResetForTesting()
 	table.clear(lastTeleportAt)
 	table.clear(activeTeleports)
 	table.clear(worldPlaceIds)
+	table.clear(recoveryTokens)
 	failedTeleportRecoveries = 0
 	customTeleportExec = nil
 	nowFn = os.clock
@@ -444,13 +447,44 @@ function MatchmakingService.TeleportPartyToWorld(
 	})
 end
 
+--- Issues a short-lived non-sensitive reconnect/server-recovery token before cross-place hops.
+function MatchmakingService.IssueRecoveryToken(userId: number, worldId: string, ttlSeconds: number?): string
+	local t = nowFn()
+	local ttl = math.clamp(math.floor(ttlSeconds or 300), 30, 900)
+	local tok = `rec_{makeGuid()}`
+	recoveryTokens[userId] = {
+		Token = tok,
+		WorldId = tostring(worldId or "nexus_city"),
+		IssuedAt = t,
+		ExpiresAt = t + ttl,
+	}
+	return tok
+end
+
+function MatchmakingService.ConsumeRecoveryToken(userId: number, token: string): (boolean, string?)
+	local rec = recoveryTokens[userId]
+	if not rec then
+		return false, nil
+	end
+	recoveryTokens[userId] = nil
+	if rec.Token ~= token or nowFn() > rec.ExpiresAt then
+		return false, nil
+	end
+	return true, rec.WorldId
+end
+
 function MatchmakingService.GetHealth()
 	local partyCount = 0
 	for _ in pairs(partiesById) do
 		partyCount += 1
 	end
+	local tokenCount = 0
+	for _ in pairs(recoveryTokens) do
+		tokenCount += 1
+	end
 	return {
 		ActiveParties = partyCount,
+		PendingRecoveryTokens = tokenCount,
 		FailedTeleportRecoveries = failedTeleportRecoveries,
 		Breaker = teleportBreaker:GetMetrics(),
 	}

@@ -86,10 +86,23 @@ BudgetTracker.LIMITS = table.freeze({
 	MESSAGING_MAX_PAYLOAD_BYTES = 1024,
 	MESSAGING_MAX_TOPIC_CHARS = 80,
 
-	-- Safety margin: self-throttle non-critical work at 75% of hard server limit
+	-- Safety margin: self-throttle non-critical work at 75%, shed medium-priority at 90%
 	SOFT_CAP_RATIO = 0.75,
+	HARD_SHED_RATIO = 0.90,
 	WINDOW_SECONDS = 60,
 })
+
+export type HealthGrade = "HEALTHY" | "DEGRADED" | "CRITICAL"
+
+local ALL_BUCKETS: { BucketKind } = {
+	"DataStoreRead",
+	"DataStoreWrite",
+	"OrderedWrite",
+	"MemoryStoreUnits",
+	"MessagingPublish",
+	"MessagingSubscribe",
+	"Teleport",
+}
 
 local nowFn: () -> number = os.clock
 local playerCountFn: () -> number = function()
@@ -256,6 +269,85 @@ function BudgetTracker.ComputeExperienceQuotas(ccu: number, playersPerServer: nu
 		MessagingRecvPerTopicPerMin = L.MESSAGING_RECV_TOPIC_BASE
 			+ L.MESSAGING_RECV_TOPIC_PER_SERVER * servers,
 		MessagingRecvGamePerMin = L.MESSAGING_RECV_GAME_BASE + L.MESSAGING_RECV_GAME_PER_SERVER * servers,
+	}
+end
+
+--- Detects official March/July 2026 Roblox DataStore / MemoryStore throttle error codes.
+function BudgetTracker.IsThrottleError(errText: any): boolean
+	if type(errText) ~= "string" then
+		return false
+	end
+	local lower = string.lower(errText)
+	return string.find(lower, "gameserverthrottled", 1, true) ~= nil
+		or string.find(lower, "experiencethrottled", 1, true) ~= nil
+		or string.find(lower, "partitionrequestsoverlimit", 1, true) ~= nil
+		or string.find(lower, "datastructurerequestsoverlimit", 1, true) ~= nil
+		or string.find(lower, "throttl", 1, true) ~= nil
+		or string.find(lower, "ratelimit", 1, true) ~= nil
+		or string.find(lower, "429", 1, true) ~= nil
+		or string.find(lower, "503", 1, true) ~= nil
+end
+
+--- Returns backpressure multiplier (>= 1.0) so callers dynamically stretch flush/sync intervals.
+function BudgetTracker.GetBackpressureMultiplier(kind: BucketKind): number
+	local snap = BudgetTracker.GetSnapshot(kind)
+	if snap.Utilization >= BudgetTracker.LIMITS.HARD_SHED_RATIO then
+		return 4.0
+	elseif snap.Utilization >= BudgetTracker.LIMITS.SOFT_CAP_RATIO then
+		return 2.0
+	elseif snap.Utilization >= 0.50 then
+		return 1.35
+	end
+	return 1.0
+end
+
+--- Aggregated health snapshot across all 7 official 2026 platform buckets.
+function BudgetTracker.GetSystemHealth(): {
+	Grade: HealthGrade,
+	MaxUtilization: number,
+	ThrottledBuckets: { string },
+	Snapshots: { [string]: BudgetSnapshot },
+}
+	local snapshots: { [string]: BudgetSnapshot } = {}
+	local throttled: { string } = {}
+	local maxUtil = 0
+	for _, kind in ipairs(ALL_BUCKETS) do
+		local snap = BudgetTracker.GetSnapshot(kind)
+		snapshots[kind] = snap
+		if snap.Utilization > maxUtil then
+			maxUtil = snap.Utilization
+		end
+		if snap.Overloaded then
+			table.insert(throttled, kind)
+		end
+	end
+	local grade: HealthGrade = "HEALTHY"
+	if maxUtil >= BudgetTracker.LIMITS.HARD_SHED_RATIO then
+		grade = "CRITICAL"
+	elseif #throttled > 0 or maxUtil >= BudgetTracker.LIMITS.SOFT_CAP_RATIO then
+		grade = "DEGRADED"
+	end
+	return {
+		Grade = grade,
+		MaxUtilization = maxUtil,
+		ThrottledBuckets = throttled,
+		Snapshots = snapshots,
+	}
+end
+
+--- Estimates storage overage risk (July 2026: 500 MB + 1 MB * lifetime users; 2-week grace before Robux fee!).
+function BudgetTracker.EvaluateStorageQuota(lifetimeUsers: number, avgProfileKB: number)
+	local ltu = math.max(1, math.floor(lifetimeUsers))
+	local kb = math.max(0, avgProfileKB)
+	local limitMB = BudgetTracker.LIMITS.DATASTORE_STORAGE_BASE_MB
+		+ BudgetTracker.LIMITS.DATASTORE_STORAGE_PER_USER_MB * ltu
+	local usedMB = (ltu * kb) / 1024
+	local ratio = usedMB / math.max(1, limitMB)
+	return {
+		UsedMB = usedMB,
+		LimitMB = limitMB,
+		Utilization = ratio,
+		InOverage = usedMB > limitMB,
 	}
 end
 

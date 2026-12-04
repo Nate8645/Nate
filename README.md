@@ -1,25 +1,41 @@
-# STEAL & SURVIVE 2027 (`v2.0.0-rc1` — Million Player Edition)
+# STEAL & SURVIVE 2027 (`v2.0.0-rc2` — GLOBAL PRODUCTION & LAUNCH EDITION)
 
-Ein **echtes, server-autoritäres, faires, global skalierbares Roblox-Spiel** (Luau `--!strict`, Rojo, `ProfileStore`, `Sleitnick/RbxUtil`) — vollständig unabhängig von Arena.ai für Windows PC & Roblox Studio entwickelt.
+Ein **echtes, server-autoritäres, faires, global skalierbares Roblox-Spiel** (Luau `--!strict`, Rojo, `ProfileStore`, `Sleitnick/RbxUtil`, `fraktality/spr`) — vollständig unabhängig von Arena.ai für Windows PC & Roblox Studio entwickelt.
 
-> **Transparenter Verifikationsstatus (`v2.0.0-rc1` Pre-Release):**
-> - **Statische & lokale Prüfungen:** **6/6 Gates PASS** (`3,47 s`) — **`314 / 314` echte Luau-0.748-VM-Tests bestanden** (`55` Baseline + `259` v2, `0` FAIL), **`65 / 65` Luau-Dateien kompiliert**, **`9 / 9` strikte Module ohne TypeError**, **`52` First-Party-Dateien ohne Security-Fehler/Warnung**.
-> - **Lokale Offline-Simulationen (NICHT live!):** `simulate-economy.py` (**`0,0 %` Pay-to-Win-Abstand** an Tag 30/90/365) & `simulate-scale.py` (`100` → `5.000.000` CCU rechnerisches Architekturmodell).
-> - **Echte Roblox Studio Playtests (`S1–S20`):** **`0 / 20` (OFFEN)** — Roblox Studio läuft nicht in der Linux-Sandbox. Interaktiver Windows-Runner: `.\RUN-STUDIO-QA.ps1` & [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md).
-> - **Roblox Live-Publishing & Umsätze:** Noch **nicht** veröffentlicht (`14` Monetarisierungs-IDs bewusst auf `0`, Sub-Place-`PlaceId`s auf `0`, Ist-Umsatz `0 R$`). `1M CCU` ist ein **Architektur- & Wachstumsziel**, kein nachgewiesener Live-Betrieb.
+> **Transparenter Verifikationsstatus (`v2.0.0-rc2` Pre-Release — `2026-12-04`):**
+> - **Statische & lokale Prüfungen:** **6/6 Gates PASS** (`4,53 s`) — **`577 / 577` echte Luau-0.748-VM-Tests bestanden** (`55` Baseline + `313` v2.0 + `209` v2.0-rc2, `0` FAIL), **`72 / 72` Luau-Dateien kompiliert**, **`9 / 9` strikte Module ohne TypeError**, **`56` First-Party-Dateien ohne Security-Fehler/Warnung**.
+> - **Lokale Offline-Simulationen (NICHT live!):** `simulate-economy.py` (**`0,0 %` Pay-to-Win-Abstand** an Tag 30/90/365 über `100` Spezies) & `simulate-scale.py` (`100` → `5.000.000` CCU rechnerisches Architekturmodell mit implementierten `T1–T4` Multi-HashMap-Tiers).
+> - **Echte Roblox Studio Playtests (`S1–S25`):** **`0 / 25` (OFFEN)** — Roblox Studio läuft nicht in der Linux-Sandbox. **1-Klick Windows Launcher:** `.\LAUNCH-GAME.ps1` (8 Schritte, Low-End- & Low-Disk-freundlich!) & [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md).
+> - **Roblox Live-Publishing & Umsätze:** Noch **nicht** veröffentlicht (`14` Monetarisierungs-IDs bewusst auf `0`, Sub-Place-`PlaceId`s auf `0`, Ist-Umsatz `0 R$`). Aktivierung siehe [`docs/MONETIZATION_ACTIVATION_GUIDE.md`](docs/MONETIZATION_ACTIVATION_GUIDE.md). `1M+ CCU` ist ein **rechnerisches Architekturmodell**, kein nachgewiesener Live-Traffic.
 
 ---
 
-## Direkte Downloads
+## Direkte Downloads & Windows 1-Klick-Start
+
+> **Windows Schnellstart:** Repo herunterladen/entpacken → Rechtsklick auf **`LAUNCH-GAME.ps1`** → *Mit PowerShell ausführen* (prüft RAM/Disk, erkennt Roblox Studio, validiert `.rbxlx`, bereitet offizielles `mcp.bat` vor, startet Studio & zeigt den Test-Guide — **0 Zwangsinstallationen, 0 automatisches Live-Publishing!**).
 
 | Datei | Beschreibung | Pfad im Repo |
 |---|---|---|
-| **Roblox Studio Place (`.rbxlx`)** | Direkt per Doppelklick in Roblox Studio öffnen (**83 Instanzen, 60 Scripts** inkl. `ProfileStore` & 7× `RbxUtil`) | [`releases/StealAndSurvive2027.rbxlx`](releases/StealAndSurvive2027.rbxlx) |
-| **Komplettes Source-Kit (`.zip`)** | Gesamter Quellcode, 13 WAV-Audios, 7 PNG-Konzept-Assets, **13 Windows-Bridge-Skripte**, Tests, Simulatoren & **32 Root-Memory-Docs** | [`releases/StealAndSurvive2027-SourceKit.zip`](releases/StealAndSurvive2027-SourceKit.zip) |
+| **Roblox Studio Place (`.rbxlx`)** | Direkt per Doppelklick in Roblox Studio öffnen (**89 Instanzen, 66 Scripts** inkl. `ProfileStore`, 8× `RbxUtil` & `spr`) | [`releases/StealAndSurvive2027.rbxlx`](releases/StealAndSurvive2027.rbxlx) |
+| **Komplettes Source-Kit (`.zip`)** | Gesamter Quellcode, **20 WAV-Audios**, **14 PNG-Konzept-Assets (10 Thumbnails!)**, **14 Windows-Bridge-Skripte (inkl. `LAUNCH-GAME.ps1`)**, Tests (`577`), Simulatoren & alle Docs | [`releases/StealAndSurvive2027-SourceKit.zip`](releases/StealAndSurvive2027-SourceKit.zip) |
+| **30-Tage-Launch-Plan** | Tag-1–30-Plan, Trailer-Storyboard, **30 TikToks**, **30 YouTube Shorts** & Creator-Outreach (0 € Ad-Spend!) | [`LAUNCH_PLAN_30_DAYS.md`](LAUNCH_PLAN_30_DAYS.md) |
+| **Monetization Activation Guide** | Schritt-für-Schritt Roblox Creator Dashboard Anleitung für alle **14 Produkte** | [`docs/MONETIZATION_ACTIVATION_GUIDE.md`](docs/MONETIZATION_ACTIVATION_GUIDE.md) |
 
 ---
 
-## Was ist neu in `v2.0.0-rc1` (Phase 3 — Million Player Edition)?
+## Was ist neu in `v2.0.0-rc2` (Phase 4 — Global Production & Launch Edition)?
+
+- **100 einzigartige 3D-Kreaturen (`+50` in `Pack04–Pack06`, `300` Evolutionsnamen, `24` 3D-Silhouetten, `10` Animationsstile inkl. `coil`/`stalk`, `0` fehlende `NativeCreatures`!).**
+- **Alle 12 interaktiven Client-UI-Panels fertig & verdrahtet (NULL tote Buttons!):** `BASE`, **`BAG` (Inventory: Suche, 6 Filter, 5 Sorts, Bulk-Lock, ★ Favoriten, Skins, Cap 200)**, `CODEX`, `FUSE`, **`CRAFT` (7 Ressourcen / 12 Zero-RNG-Rezepte)**, **`CLAN` (TextBox + Leaderboard + 1-Klick-Join)**, **`WORLDS` (12-Welten-Atlas + Fast Travel + `TeleportAsync`)**, **`PVP` (Opt-In Duel Ring, Standard: Peace Mode, 0 Verlust)**, `QUESTS`, **`SHOP` (Purchase Confirm Modal + `RestorePurchases` + Pass Trial vs Owned + `600s`/`2/h` Cooldown)**, **`A11Y` (Colorblind, Reduced Motion, High Contrast, Untertitel, UI-Scale, 12 Sprachen + Arabisch RTL)**, `MENU`.
+- **Volle Gamepad-Controller-Steuerung (`InputController.luau`):** `LB/RB` Tab-Cycle, `B` schließen/Dash, `X` Vault, `Y` Shield, `L2` Dash, `DPad` Schnellzugriffe, automatische Glyph-Umschaltung.
+- **Adaptive Million-Player-Infrastruktur (`CrossServerService.ADAPTIVE_TIERS`):** `T1_Standard` (`1×64@25s`) → `T2_FrontPage` (`2×128@90s`) → `T3_MillionScale` (`2×256@240s`) → `T4_HyperScale` (`4×512@300s`), Multi-HashMap-Aggregation, Dead-Letter-Queue, geshardete `SortedMap`s (`1..16`), regionale Topics, `GlobalEventSync`, idempotente `CommitGlobalTransaction` w/ Rollback, 2026-Throttle-Codes (`GameServerThrottled`/`ExperienceThrottled`/`429`/`503`), **Schema v4** + DataStore-Ausfall-Notfallpuffer + Server-Recovery-Tokens!
+- **Welt, Bosse & Audio:** **Alle 5 Co-op Bosse** mit **3-Phasen-Übergängen** (`P1→P2≤50%→P3≤25%` + freie Crafting-Drops!), 4 animierte `TAG_WORLD_PORTAL`-Portale, `OptInPvpDuelRing`, **`12/12` Wetter-Presets** (`+BubbleCurrent`, `+HighClouds`, `+DigitalMist`, `+GoldenDust`), **`20` originale `.wav`-SFX (`+7`)**.
+- **2 neue MIT-Vendor-Bibliotheken:** `RbxUtil/PID.luau` & `fraktality/spr.luau` (sanfte UI-Spring-Übergänge, respektiert `ReducedMotion`!).
+- **Komplettes 10-Thumbnail-Set (`assets/marketing/`):** `thumbnail_1_heist.png` ersetzt (**0 Goldmünzen!**) + **Thumbnails 4–10** neu (alle ehrlich als **AI Concept Art** beschriftet!).
+
+---
+
+## Basis aus `v2.0.0-rc1` (Phase 3 — vollständig erhalten)
 
 ### 1. Distributed Infrastructure & Resilience (`100` → `1M+` CCU Architekturziel)
 - **`Resilience.luau`:** `CircuitBreaker` (`CLOSED`/`OPEN`/`HALF_OPEN`), Exponential Backoff + Jitter, TTL-Cache, FNV-1a 32-Bit Sharding (`MakeShardedKey`) & deterministisches A/B-Rollout-Hashing.

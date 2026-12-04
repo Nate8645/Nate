@@ -78,6 +78,15 @@ local function animateCreatureModel(model: Instance, t: number, camPos: Vector3,
 		bobY = math.sin(t * 3.4 + ph) * 0.85
 		yawSpeed = 0.95 + math.sin(t * 2.0 + ph) * 0.35
 		tiltZ = math.cos(t * 4.2 + ph) * 0.12
+	elseif style == "coil" then
+		bobY = math.sin(t * 2.6 + ph) * 0.75
+		yawSpeed = 0.78
+		tiltX = math.sin(t * 3.2 + ph) * 0.14
+		tiltZ = math.cos(t * 3.2 + ph) * 0.14
+	elseif style == "stalk" then
+		bobY = math.max(0, math.sin(t * 2.2 + ph)) * 0.42
+		yawSpeed = 0.38
+		tiltX = math.sin(t * 4.4 + ph) * 0.08
 	else
 		bobY = math.sin(t * 2.2 + ph) * 0.55
 	end
@@ -156,6 +165,21 @@ function AnimationController.Start()
 		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_SECRET_PORTAL)) do
 			if inst:IsA("BasePart") then
 				inst.CFrame = CFrame.new(inst.Position) * CFrame.Angles(t * 1.8, math.rad(90), 0)
+			end
+		end
+
+		-- Animated World Gateway Portals around Nexus plaza (v2.0.0-rc2)
+		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_WORLD_PORTAL)) do
+			if inst:IsA("BasePart") and (inst.Position - camPos).Magnitude <= maxDist then
+				local baseTrans = 0.25 + math.sin(t * 2.4) * 0.12
+				inst.Transparency = math.clamp(baseTrans, 0.10, 0.45)
+			end
+		end
+
+		-- Counter-rotating Celestial / Cosmic orbital halo rings
+		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_CELESTIAL_RING)) do
+			if inst:IsA("BasePart") and (inst.Position - camPos).Magnitude <= maxDist then
+				inst.CFrame = inst.CFrame * CFrame.Angles(0, 0.03, 0.015)
 			end
 		end
 	end)

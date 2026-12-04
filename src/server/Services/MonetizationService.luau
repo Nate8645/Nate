@@ -507,6 +507,91 @@ function MonetizationService.Init(cbs: MonetizationCallbacks?)
 	)
 end
 
+--- Returns remaining global server cooldown & player's rolling hourly paid-event count for Shop UI.
+function MonetizationService.GetPaidEventStatus(userId: number): (number, number, number)
+	local t = nowFn()
+	local serverRem =
+		math.max(0, math.ceil(Constants.PAID_EVENT_SERVER_COOLDOWN_SECONDS - (t - lastPaidServerEventAt)))
+	local list = paidEventsByPlayer[userId]
+	local used = 0
+	if list then
+		for _, ts in ipairs(list) do
+			if (t - ts) < 3600 then
+				used += 1
+			end
+		end
+	end
+	return serverRem, used, Constants.PAID_EVENT_MAX_PER_PLAYER_PER_HOUR
+end
+
+function MonetizationService.GetActiveTrials(userId: number): { [string]: boolean }
+	local out: { [string]: boolean } = {}
+	local trials = trialPassesCache[userId]
+	if trials then
+		for k, v in pairs(trials) do
+			if v then
+				out[k] = true
+			end
+		end
+	end
+	return out
+end
+
+--- Re-verifies all owned Game Passes + permanent DevProduct cosmetic entitlements from profile history.
+--- Guarantees players NEVER lose unlocked perks across sessions, devices, or migrations!
+function MonetizationService.RestorePlayerPurchases(player: Player): (number, string)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return 0, "Profile is still loading — please wait a second."
+	end
+	local restored = 0
+
+	-- 1. Re-sync permanent profile boolean pass flags back into cosmetic lists
+	if data.HasVip then
+		MonetizationService.GrantGamePassEntitlement(player, "VIP")
+		restored += 1
+	end
+	if data.HasSupporter then
+		MonetizationService.GrantGamePassEntitlement(player, "SUPPORTER_BUNDLE")
+		restored += 1
+	end
+	if data.HasAudioRadio then
+		MonetizationService.GrantGamePassEntitlement(player, "BASE_AUDIO_RADIO")
+		restored += 1
+	end
+
+	-- 2. Re-sync cached session passes
+	local cached = ownedPassesCache[player.UserId]
+	if cached then
+		for passKey, owns in pairs(cached) do
+			if owns then
+				MonetizationService.GrantGamePassEntitlement(player, passKey)
+				restored += 1
+			end
+		end
+	end
+
+	-- 3. Re-query live Roblox MarketplaceService for any configured GamePassId > 0
+	MonetizationService.LoadPlayerEntitlementsAndPolicy(player)
+
+	-- 4. Replay permanent one-time DevProduct unlocks from PurchaseHistory (e.g. Shield Skin)
+	for _, entry in ipairs(data.PurchaseHistory) do
+		if entry.ProductKey == "SHIELD_SKIN_AURORA" then
+			ensureInList(data.Cosmetics.UnlockedShieldSkins, "aurora_prism")
+			restored += 1
+		end
+	end
+
+	AuditLogService.Record("ECONOMY", "INFO", "PURCHASES_RESTORED", player.UserId, `count={restored}`)
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	return restored,
+		if restored > 0
+			then `Verified & restored {restored} active entitlement(s)!`
+			else "Checked all Game Passes & history — everything is up to date!"
+end
+
 function MonetizationService.CleanupPlayer(userId: number)
 	ownedPassesCache[userId] = nil
 	trialPassesCache[userId] = nil

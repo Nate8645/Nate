@@ -118,6 +118,7 @@ function DataService.CreateDefaultProfile(): Types.PlayerProfileData
 			TotalCrafts = 0,
 			TotalRaidsWon = 0,
 			TotalRaidsDefended = 0,
+			TotalPvpLosses = 0,
 			TotalEventsSurvived = 0,
 			TotalBossesDefeated = 0,
 			TotalPvpWins = 0,
@@ -154,6 +155,8 @@ function DataService.CreateDefaultProfile(): Types.PlayerProfileData
 		HasSupporter = false,
 		HasAudioRadio = false,
 		ActivePassTrials = {},
+		InventorySortMode = "income",
+		LastVisitedWorld = "nexus_city",
 		ProcessedReceipts = {},
 		PurchaseHistory = {},
 	}
@@ -227,6 +230,27 @@ function DataService.MigrateData(raw: { [string]: any }): Types.PlayerProfileDat
 			raw.PurchaseHistory = {}
 		end
 		raw.SchemaVersion = 3
+	end
+
+	-- v3 -> v4 (Phase 4 — Global Production rc2): Inventory favorites/sort, PvP losses, world breadcrumb
+	if version < 4 then
+		if type(raw.InventorySortMode) ~= "string" then
+			raw.InventorySortMode = "income"
+		end
+		if type(raw.LastVisitedWorld) ~= "string" then
+			raw.LastVisitedWorld = "nexus_city"
+		end
+		if type(raw.Stats) == "table" and raw.Stats.TotalPvpLosses == nil then
+			raw.Stats.TotalPvpLosses = 0
+		end
+		if type(raw.Creatures) == "table" then
+			for _, inst in ipairs(raw.Creatures) do
+				if type(inst) == "table" and inst.Favorite == nil then
+					inst.Favorite = false
+				end
+			end
+		end
+		raw.SchemaVersion = 4
 	end
 
 	local template = DataService.CreateDefaultProfile()
@@ -323,9 +347,13 @@ function DataService.IsUsingMemoryFallback(): boolean
 	return useMemoryFallback
 end
 
+local emergencySnapshots: { [number]: { SavedAt: number, Reason: string?, Data: Types.PlayerProfileData } } =
+	{}
+
 function DataService.ResetMemoryBackendForTesting()
 	table.clear(activeProfiles)
 	table.clear(memoryBackend)
+	table.clear(emergencySnapshots)
 	guidCounter = 0
 	serverSessionTag = DataService.GenerateUniqueId("srv")
 end
@@ -637,6 +665,69 @@ function DataService.RecordPurchaseHistory(
 	while #data.PurchaseHistory > Constants.MAX_PURCHASE_HISTORY do
 		table.remove(data.PurchaseHistory, 1)
 	end
+end
+
+--- Emergency local snapshot buffer for DataStore outage graceful degradation (bounded per userId).
+-- emergencySnapshots declared at top of module scope for ResetMemoryBackendForTesting()
+function DataService.CaptureEmergencySnapshot(userId: number, reason: string?): boolean
+	local handle = activeProfiles[userId]
+	if not handle then
+		return false
+	end
+	emergencySnapshots[userId] = {
+		SavedAt = os.time(),
+		Reason = reason or "outage_recovery",
+		Data = deepCopy(handle.Data),
+	}
+	AuditLogService.Record(
+		"DATA",
+		"INFO",
+		"EMERGENCY_SNAPSHOT_CAPTURED",
+		userId,
+		reason or "outage recovery buffer"
+	)
+	return true
+end
+
+function DataService.GetEmergencySnapshot(userId: number): { SavedAt: number, Data: Types.PlayerProfileData }?
+	return emergencySnapshots[userId]
+end
+
+function DataService.ClearEmergencySnapshot(userId: number)
+	emergencySnapshots[userId] = nil
+end
+
+--- Attempts to recover failed saves when the DataStore circuit breaker closes again.
+function DataService.RetryEmergencySnapshots(): (number, number)
+	local recovered = 0
+	local remaining = 0
+	for uid, snap in pairs(emergencySnapshots) do
+		local handle = activeProfiles[uid]
+		if handle and handle:IsActive() then
+			if handle:Save() then
+				emergencySnapshots[uid] = nil
+				recovered += 1
+			else
+				remaining += 1
+			end
+		elseif useMemoryFallback then
+			local key = `Player_{uid}`
+			if not faultInjectSaveFail then
+				memoryBackend[key] = {
+					Data = deepCopy(snap.Data),
+					LockOwner = nil,
+					SavedAt = os.time(),
+				}
+				emergencySnapshots[uid] = nil
+				recovered += 1
+			else
+				remaining += 1
+			end
+		else
+			remaining += 1
+		end
+	end
+	return recovered, remaining
 end
 
 --- Fault-injection toggle for chaos / resilience tests (only active on memory backend).

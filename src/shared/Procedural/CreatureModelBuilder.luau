@@ -877,6 +877,288 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 			0.20 * scale,
 			accent
 		)
+	elseif shape == "wyrm" then
+		-- Coiling sky/abyss/nebula wyrm with segmented armored rings & crest horns
+		for seg = 1, 6 do
+			local zOff = (-1.5 + (seg - 1) * 0.68) * scale
+			local yOff = math.sin(seg * 0.9) * 0.42 * scale
+			local r = (0.78 - seg * 0.07) * scale
+			makePart(
+				model,
+				`WyrmSeg{seg}`,
+				Vector3.new(r * 1.45, r * 1.25, 0.78 * scale),
+				originCF * CFrame.new(0, yOff, zOff),
+				if seg % 2 == 1 then primary else secondary,
+				bodyMat,
+				Enum.PartType.Ball
+			)
+			if seg <= 4 then
+				makePart(
+					model,
+					`WyrmFin{seg}`,
+					Vector3.new(0.14, 0.58 * scale, 0.42 * scale),
+					originCF * CFrame.new(0, yOff + r * 0.75, zOff),
+					accent,
+					Enum.Material.Neon
+				)
+			end
+		end
+		for _, side in ipairs({ -1, 1 }) do
+			makePart(
+				model,
+				`WyrmHorn{side}`,
+				Vector3.new(0.18, 0.78, 0.18) * scale,
+				originCF
+					* CFrame.new(side * 0.48 * scale, 0.85 * scale, -1.55 * scale)
+					* CFrame.Angles(math.rad(-32), 0, side * math.rad(-22)),
+				accent,
+				Enum.Material.Neon
+			)
+		end
+		addEyes(
+			model,
+			originCF * CFrame.new(0, 0.45 * scale, -1.55 * scale),
+			-0.55 * scale,
+			0.34 * scale,
+			0.19 * scale,
+			accent
+		)
+	elseif shape == "sphinx" then
+		-- Regal guardian sphinx with crouched plinth paws, headdress & feathered mantle
+		makePart(
+			model,
+			"SphinxBody",
+			Vector3.new(1.55, 1.05, 2.15) * scale,
+			originCF * CFrame.new(0, -0.05 * scale, 0.25 * scale),
+			primary,
+			bodyMat
+		)
+		makePart(
+			model,
+			"SphinxChest",
+			Vector3.new(1.35, 1.15, 0.9) * scale,
+			originCF * CFrame.new(0, 0.35 * scale, -0.65 * scale),
+			secondary,
+			bodyMat
+		)
+		makePart(
+			model,
+			"SphinxHead",
+			Vector3.new(1.05, 1.0, 1.05) * scale,
+			originCF * CFrame.new(0, 1.08 * scale, -0.82 * scale),
+			primary,
+			bodyMat
+		)
+		makePart(
+			model,
+			"NemesCrown",
+			Vector3.new(1.75, 0.95, 0.35) * scale,
+			originCF * CFrame.new(0, 1.12 * scale, -0.62 * scale),
+			accent,
+			Enum.Material.Neon
+		)
+		for _, side in ipairs({ -1, 1 }) do
+			makePart(
+				model,
+				`Paw{side}`,
+				Vector3.new(0.42, 0.35, 1.35) * scale,
+				originCF * CFrame.new(side * 0.56 * scale, -0.52 * scale, -1.05 * scale),
+				secondary,
+				bodyMat
+			)
+			makePart(
+				model,
+				`Wing{side}`,
+				Vector3.new(1.25, 0.16, 1.35) * scale,
+				originCF
+					* CFrame.new(side * 1.15 * scale, 0.52 * scale, 0.15 * scale)
+					* CFrame.Angles(math.rad(16), side * math.rad(-14), side * math.rad(34)),
+				accent,
+				Enum.Material.Neon
+			)
+		end
+		addEyes(
+			model,
+			originCF * CFrame.new(0, 1.08 * scale, -0.82 * scale),
+			-0.54 * scale,
+			0.26 * scale,
+			0.16 * scale,
+			accent
+		)
+	elseif shape == "mantis" then
+		-- Sleek cyber/prism mantis with twin neon scythe arms & antennae
+		makePart(
+			model,
+			"Thorax",
+			Vector3.new(0.75, 1.15, 1.1) * scale,
+			originCF * CFrame.new(0, 0.25 * scale, -0.25 * scale) * CFrame.Angles(math.rad(28), 0, 0),
+			primary,
+			bodyMat
+		)
+		makePart(
+			model,
+			"Abdomen",
+			Vector3.new(0.95, 0.72, 1.55) * scale,
+			originCF * CFrame.new(0, -0.15 * scale, 0.85 * scale) * CFrame.Angles(math.rad(-12), 0, 0),
+			secondary,
+			bodyMat,
+			Enum.PartType.Ball
+		)
+		makePart(
+			model,
+			"Head",
+			Vector3.new(0.92, 0.65, 0.68) * scale,
+			originCF * CFrame.new(0, 1.05 * scale, -0.85 * scale),
+			primary,
+			bodyMat
+		)
+		for _, side in ipairs({ -1, 1 }) do
+			makePart(
+				model,
+				`ScytheUpper{side}`,
+				Vector3.new(0.22, 0.95, 0.22) * scale,
+				originCF
+					* CFrame.new(side * 0.68 * scale, 0.45 * scale, -0.95 * scale)
+					* CFrame.Angles(math.rad(-35), 0, side * math.rad(18)),
+				secondary,
+				bodyMat
+			)
+			makePart(
+				model,
+				`ScytheBlade{side}`,
+				Vector3.new(0.14, 0.28, 1.25) * scale,
+				originCF
+					* CFrame.new(side * 0.78 * scale, 0.12 * scale, -1.55 * scale)
+					* CFrame.Angles(math.rad(22), side * math.rad(12), 0),
+				accent,
+				Enum.Material.Neon
+			)
+			makePart(
+				model,
+				`Antenna{side}`,
+				Vector3.new(0.1, 0.78, 0.1) * scale,
+				originCF
+					* CFrame.new(side * 0.26 * scale, 1.58 * scale, -0.98 * scale)
+					* CFrame.Angles(math.rad(-25), 0, side * math.rad(-18)),
+				accent,
+				Enum.Material.Neon
+			)
+		end
+		addEyes(
+			model,
+			originCF * CFrame.new(0, 1.05 * scale, -0.85 * scale),
+			-0.36 * scale,
+			0.34 * scale,
+			0.19 * scale,
+			accent
+		)
+	elseif shape == "nautilus" then
+		-- Spiraled crystal nautilus shell with glowing trailing tentacles
+		makePart(
+			model,
+			"OuterSpiral",
+			Vector3.new(1.15, 2.05, 2.05) * scale,
+			originCF * CFrame.new(0, 0.22 * scale, 0.25 * scale),
+			primary,
+			bodyMat,
+			Enum.PartType.Cylinder
+		)
+		makePart(
+			model,
+			"InnerSpiral",
+			Vector3.new(1.26, 1.15, 1.15) * scale,
+			originCF * CFrame.new(0, 0.08 * scale, 0.05 * scale),
+			accent,
+			Enum.Material.Neon,
+			Enum.PartType.Cylinder
+		)
+		makePart(
+			model,
+			"Hood",
+			Vector3.new(1.1, 0.75, 0.92) * scale,
+			originCF * CFrame.new(0, -0.05 * scale, -0.85 * scale),
+			secondary,
+			bodyMat
+		)
+		for i = 1, 5 do
+			local off = (i - 3) * 0.22 * scale
+			makePart(
+				model,
+				`Tendril{i}`,
+				Vector3.new(0.16, 0.16, 0.95) * scale,
+				originCF * CFrame.new(off, -0.35 * scale, -1.45 * scale) * CFrame.Angles(math.rad(14), 0, 0),
+				if i % 2 == 1 then accent else primary,
+				Enum.Material.Neon
+			)
+		end
+		addEyes(
+			model,
+			originCF * CFrame.new(0, -0.02 * scale, -0.95 * scale),
+			-0.38 * scale,
+			0.44 * scale,
+			0.20 * scale,
+			accent
+		)
+	elseif shape == "golem" then
+		-- Floating runic obelisk/titan golem with detached armored fists & glowing core
+		makePart(
+			model,
+			"ChestBlock",
+			Vector3.new(1.95, 1.65, 1.25) * scale,
+			originCF * CFrame.new(0, 0.35 * scale, 0),
+			primary,
+			bodyMat
+		)
+		makePart(
+			model,
+			"RuneCore",
+			Vector3.new(0.75, 0.75, 1.35) * scale,
+			originCF * CFrame.new(0, 0.35 * scale, 0) * CFrame.Angles(0, 0, math.rad(45)),
+			accent,
+			Enum.Material.Neon
+		)
+		makePart(
+			model,
+			"VisorHead",
+			Vector3.new(1.05, 0.65, 0.95) * scale,
+			originCF * CFrame.new(0, 1.48 * scale, -0.05 * scale),
+			secondary,
+			bodyMat
+		)
+		makePart(
+			model,
+			"LowerPlinth",
+			Vector3.new(1.15, 0.85, 0.95) * scale,
+			originCF * CFrame.new(0, -0.85 * scale, 0),
+			secondary,
+			bodyMat
+		)
+		for _, side in ipairs({ -1, 1 }) do
+			makePart(
+				model,
+				`Shoulder{side}`,
+				Vector3.new(0.72, 0.72, 0.78) * scale,
+				originCF * CFrame.new(side * 1.42 * scale, 0.85 * scale, 0),
+				secondary,
+				bodyMat
+			)
+			makePart(
+				model,
+				`FloatFist{side}`,
+				Vector3.new(0.68, 0.95, 0.72) * scale,
+				originCF * CFrame.new(side * 1.62 * scale, -0.25 * scale, -0.35 * scale),
+				primary,
+				bodyMat
+			)
+		end
+		addEyes(
+			model,
+			originCF * CFrame.new(0, 1.48 * scale, -0.05 * scale),
+			-0.48 * scale,
+			0.28 * scale,
+			0.16 * scale,
+			accent
+		)
 	else
 		-- "geode" or "singularity": floating crystal / cosmic core with orbiting shards & glitch halo
 		makePart(
@@ -967,6 +1249,74 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 				Color3.fromRGB(224, 68, 255),
 				Enum.Material.Neon
 			)
+		end
+	elseif variant == "Frozen" then
+		for i = 1, 3 do
+			local ang = (i / 3) * math.pi * 2
+			makePart(
+				model,
+				`FrostSpike_{i}`,
+				Vector3.new(0.24, 0.85, 0.24) * scale,
+				originCF
+					* CFrame.new(math.cos(ang) * 1.5 * scale, 0.2 * scale, math.sin(ang) * 1.5 * scale)
+					* CFrame.Angles(math.rad(18), ang, 0),
+				Color3.fromRGB(168, 246, 255),
+				Enum.Material.Ice,
+				nil,
+				0.2
+			)
+		end
+	elseif variant == "Infernal" then
+		for i = 1, 4 do
+			local ang = (i / 4) * math.pi * 2
+			makePart(
+				model,
+				`EmberCrown_{i}`,
+				Vector3.new(0.26, 0.56, 0.26) * scale,
+				originCF * CFrame.new(math.cos(ang) * 1.2 * scale, 1.6 * scale, math.sin(ang) * 1.2 * scale),
+				Color3.fromRGB(255, 96, 32),
+				Enum.Material.Neon
+			)
+		end
+	elseif variant == "Diamond" then
+		makePart(
+			model,
+			"DiamondShell",
+			Vector3.new(2.7, 2.7, 2.7) * scale,
+			originCF * CFrame.Angles(math.rad(45), math.rad(45), 0),
+			Color3.fromRGB(210, 248, 255),
+			Enum.Material.Glass,
+			nil,
+			0.55
+		)
+	elseif variant == "Cosmic" or variant == "Celestial" then
+		local ringColor = if variant == "Celestial"
+			then Color3.fromRGB(255, 240, 148)
+			else Color3.fromRGB(142, 198, 255)
+		local r1 = makePart(
+			model,
+			"CelestialRingA",
+			Vector3.new(0.14, 3.35 * scale, 3.35 * scale),
+			originCF * CFrame.Angles(math.rad(35), 0, math.rad(90)),
+			ringColor,
+			Enum.Material.Neon,
+			Enum.PartType.Cylinder,
+			0.22
+		)
+		CollectionService:AddTag(r1, Constants.TAG_CELESTIAL_RING)
+		if variant == "Celestial" then
+			local r2 = makePart(
+				model,
+				"CelestialRingB",
+				Vector3.new(0.12, 3.85 * scale, 3.85 * scale),
+				originCF * CFrame.Angles(math.rad(-35), math.rad(45), math.rad(90)),
+				Color3.fromRGB(130, 255, 248),
+				Enum.Material.Neon,
+				Enum.PartType.Cylinder,
+				0.28
+			)
+			CollectionService:AddTag(r2, Constants.TAG_CELESTIAL_RING)
+			CollectionService:AddTag(r2, Constants.TAG_PRISMATIC_PART)
 		end
 	end
 

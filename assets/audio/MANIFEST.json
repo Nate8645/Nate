@@ -1,0 +1,111 @@
+{
+  "project": "STEAL & SURVIVE 2027",
+  "license": "Original procedural audio \u2014 royalty-free / owned by project creator",
+  "uploadInstructions": "Open Roblox Studio -> View -> Asset Manager -> Audio -> Bulk Import assets/audio/*.wav, then paste rbxassetid://<ID> into src/shared/Config/AudioConfig.luau.",
+  "assets": [
+    {
+      "file": "assets/audio/ui_click.wav",
+      "key": "ui_click",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.08,
+      "sizeBytes": 7100
+    },
+    {
+      "file": "assets/audio/collect_energy.wav",
+      "key": "collect_energy",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.32,
+      "sizeBytes": 28268
+    },
+    {
+      "file": "assets/audio/collect_shard.wav",
+      "key": "collect_shard",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.42,
+      "sizeBytes": 37088
+    },
+    {
+      "file": "assets/audio/creature_pickup.wav",
+      "key": "creature_pickup",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.24,
+      "sizeBytes": 21212
+    },
+    {
+      "file": "assets/audio/creature_deploy.wav",
+      "key": "creature_deploy",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.48,
+      "sizeBytes": 42380
+    },
+    {
+      "file": "assets/audio/rare_spawn.wav",
+      "key": "rare_spawn",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.86,
+      "sizeBytes": 75896
+    },
+    {
+      "file": "assets/audio/upgrade_success.wav",
+      "key": "upgrade_success",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.52,
+      "sizeBytes": 45908
+    },
+    {
+      "file": "assets/audio/fusion_evolve.wav",
+      "key": "fusion_evolve",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 1.04,
+      "sizeBytes": 91772
+    },
+    {
+      "file": "assets/audio/shield_activate.wav",
+      "key": "shield_activate",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.45,
+      "sizeBytes": 39734
+    },
+    {
+      "file": "assets/audio/raid_alarm.wav",
+      "key": "raid_alarm",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.9,
+      "sizeBytes": 79424
+    },
+    {
+      "file": "assets/audio/meteor_impact.wav",
+      "key": "meteor_impact",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.85,
+      "sizeBytes": 75014
+    },
+    {
+      "file": "assets/audio/prestige_ascend.wav",
+      "key": "prestige_ascend",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 1.26,
+      "sizeBytes": 111176
+    },
+    {
+      "file": "assets/audio/ambient_nexus.wav",
+      "key": "ambient_nexus",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 4.0,
+      "sizeBytes": 352844
+    }
+  ]
+}

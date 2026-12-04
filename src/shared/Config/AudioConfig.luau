@@ -1,0 +1,143 @@
+--!strict
+--[[
+	AudioConfig.luau
+	STEAL & SURVIVE 2027 — Sound effect & ambient music registry.
+
+	ZERO fake/stolen rbxassetid links!
+	All 13 original royalty-free .wav files are generated in `assets/audio/`.
+	Upload them inside Roblox Studio (Asset Manager -> Audio -> Bulk Import)
+	and paste your assigned numeric ID strings ("rbxassetid://123456789") below.
+	While AssetId is nil, SoundController skips playback silently with zero errors.
+]]
+
+export type SoundDef = {
+	Key: string,
+	LocalFile: string,
+	AssetId: string?, -- Replace nil with "rbxassetid://<YOUR_UPLOADED_ID>"
+	Volume: number,
+	Pitch: number,
+	Looped: boolean,
+	Category: "SFX" | "Music" | "UI",
+}
+
+local SOUNDS: { [string]: SoundDef } = {
+	ui_click = {
+		Key = "ui_click",
+		LocalFile = "assets/audio/ui_click.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.45,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "UI",
+	},
+	collect_energy = {
+		Key = "collect_energy",
+		LocalFile = "assets/audio/collect_energy.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.55,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	collect_shard = {
+		Key = "collect_shard",
+		LocalFile = "assets/audio/collect_shard.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.6,
+		Pitch = 1.05,
+		Looped = false,
+		Category = "SFX",
+	},
+	creature_pickup = {
+		Key = "creature_pickup",
+		LocalFile = "assets/audio/creature_pickup.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.65,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	creature_deploy = {
+		Key = "creature_deploy",
+		LocalFile = "assets/audio/creature_deploy.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.65,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	rare_spawn = {
+		Key = "rare_spawn",
+		LocalFile = "assets/audio/rare_spawn.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.7,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	upgrade_success = {
+		Key = "upgrade_success",
+		LocalFile = "assets/audio/upgrade_success.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.65,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "UI",
+	},
+	fusion_evolve = {
+		Key = "fusion_evolve",
+		LocalFile = "assets/audio/fusion_evolve.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.75,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	shield_activate = {
+		Key = "shield_activate",
+		LocalFile = "assets/audio/shield_activate.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.65,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	raid_alarm = {
+		Key = "raid_alarm",
+		LocalFile = "assets/audio/raid_alarm.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.72,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	meteor_impact = {
+		Key = "meteor_impact",
+		LocalFile = "assets/audio/meteor_impact.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.7,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	prestige_ascend = {
+		Key = "prestige_ascend",
+		LocalFile = "assets/audio/prestige_ascend.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.8,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	ambient_nexus = {
+		Key = "ambient_nexus",
+		LocalFile = "assets/audio/ambient_nexus.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.22,
+		Pitch = 1.0,
+		Looped = true,
+		Category = "Music",
+	},
+}
+
+return table.freeze(SOUNDS)

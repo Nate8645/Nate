@@ -1,0 +1,14 @@
+[package]
+name = "nate8645/steal-and-survive-2027"
+description = "STEAL & SURVIVE 2027 — Fast-paced futuristic creature collector, fair heist & co-op survival Roblox experience"
+version = "0.9.0"
+license = "MIT"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+private = true
+
+# Zero mandatory external dependencies for fast offline Studio builds.
+# ProfileStore (Apache-2.0, commit 45c9847) is vendored at src/server/Vendor/ProfileStore.luau.
+[dependencies]
+
+[server-dependencies]

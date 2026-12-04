@@ -1,0 +1,14 @@
+std = "roblox"
+
+[rules]
+multiple_statements = "deny"
+unused_variable = "warn"
+shadowing = "warn"
+global_usage = "deny"
+empty_if = "warn"
+deprecated = "warn"
+incorrect_standard_library_use = "deny"
+manual_table_clone = "allow"
+
+[config]
+unused_variable = { ignore_pattern = "^_" }

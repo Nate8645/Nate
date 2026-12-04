@@ -1,0 +1,57 @@
+name: STEAL & SURVIVE 2027 CI
+
+on:
+  push:
+    branches: ["main", "master", "arena/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-build:
+    name: Lint, Typecheck, Unit Test & Build Place
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rokit toolchain
+        uses: CompeyDev/setup-rokit@v0.2.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check formatting with StyLua
+        run: stylua --check src/ tests/ --glob '!src/server/Vendor/**'
+
+      - name: Lint Luau with Selene
+        run: selene src/ --exclude 'src/server/Vendor/**'
+
+      - name: Compile-check all Luau scripts with official Luau compiler
+        run: |
+          find src tests -name '*.luau' -print0 | while IFS= read -r -d '' f; do
+            luau-compile --binary "$f" > /dev/null
+          done
+
+      - name: Run static security & anti-pattern audit
+        run: python3 scripts/static-security-audit.py
+
+      - name: Run Luau VM unit & integration test suite
+        run: python3 scripts/run-luau-tests.py
+
+      - name: Build Rojo binary place (.rbxl) and XML place (.rbxlx)
+        run: |
+          mkdir -p artifacts
+          rojo build default.project.json -o artifacts/StealAndSurvive2027.rbxl
+          rojo build default.project.json -o artifacts/StealAndSurvive2027.rbxlx
+          rojo sourcemap default.project.json -o artifacts/sourcemap.json
+
+      - name: Verify built .rbxl place with Lune
+        run: lune run tests/lune_check.luau artifacts/StealAndSurvive2027.rbxl
+
+      - name: Upload Studio place artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: steal-and-survive-2027-place
+          path: artifacts/
+          retention-days: 30

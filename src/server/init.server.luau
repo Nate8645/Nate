@@ -1,0 +1,741 @@
+--!strict
+--[[
+	init.server.luau
+	STEAL & SURVIVE 2027 — Authoritative Server Bootstrap & Orchestrator.
+
+	Startup lifecycle:
+	  1. Provision ReplicatedStorage RemoteEvents
+	  2. Initialize DataService (ProfileStore session locking), Leaderstats, World
+	  3. Initialize Base, Creature, Raid, Event & Monetization services
+	  4. Bind strictly validated & rate-limited RemoteEvent handlers
+	  5. Handle PlayerAdded / PlayerRemoving & existing early players
+	  6. Start deterministic simulation loops + BindToClose graceful flush
+]]
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+local Types = require(Shared:WaitForChild("Types"))
+local Remotes = require(Shared:WaitForChild("Net"):WaitForChild("Remotes"))
+local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
+local Sanitizer = require(Shared:WaitForChild("Util"):WaitForChild("Sanitizer"))
+local EconomyCalc = require(Shared:WaitForChild("Util"):WaitForChild("EconomyCalc"))
+
+local Services = script:WaitForChild("Services")
+local SecurityService = require(Services:WaitForChild("SecurityService"))
+local DataService = require(Services:WaitForChild("DataService"))
+local AnalyticsWrapper = require(Services:WaitForChild("AnalyticsServiceWrapper"))
+local LeaderstatsService = require(Services:WaitForChild("LeaderstatsService"))
+local FeedbackService = require(Services:WaitForChild("FeedbackService"))
+local WorldBuilder = require(Services:WaitForChild("WorldBuilder"))
+local BaseService = require(Services:WaitForChild("BaseService"))
+local CreatureService = require(Services:WaitForChild("CreatureService"))
+local RaidService = require(Services:WaitForChild("RaidService"))
+local EventService = require(Services:WaitForChild("EventService"))
+local MonetizationService = require(Services:WaitForChild("MonetizationService"))
+
+print(`[SS27 Server] Booting {Constants.GAME_NAME} v{Constants.GAME_VERSION}...`)
+
+-- 1. Provision Remotes
+Remotes.EnsureServerRemotes()
+local evStateSync = Remotes.GetServerEvent(Remotes.Names.StateSync)
+local evToast = Remotes.GetServerEvent(Remotes.Names.Toast)
+local evSound = Remotes.GetServerEvent(Remotes.Names.SoundEvent)
+local evVfx = Remotes.GetServerEvent(Remotes.Names.VisualEffect)
+local evRaidAlert = Remotes.GetServerEvent(Remotes.Names.RaidAlert)
+local evEventUpdate = Remotes.GetServerEvent(Remotes.Names.EventUpdate)
+local evGlobalAnnounce = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
+
+-- Per-player dash cooldown tracker
+local dashCooldownUntil: { [number]: number } = {}
+local dashBoostUntil: { [number]: number } = {}
+
+local function sendToast(userId: number, title: string, body: string, kind: string?)
+	local player = Players:GetPlayerByUserId(userId)
+	if player then
+		evToast:FireClient(player, title, body, kind or "info")
+	end
+end
+
+local function sendSound(userId: number, soundKey: string)
+	local player = Players:GetPlayerByUserId(userId)
+	if player then
+		evSound:FireClient(player, soundKey)
+	end
+end
+
+local function refreshWalkSpeed(player: Player)
+	local char = player.Character
+	if not char then
+		return
+	end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if not hum then
+		return
+	end
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		hum.WalkSpeed = Constants.BASE_WALK_SPEED
+		return
+	end
+	local base = EconomyCalc.ComputeWalkSpeed(
+		data,
+		CreatureService.IsCarrying(player.UserId),
+		RaidService.IsCarryingLoot(player.UserId)
+	)
+	local dashExtra = if (dashBoostUntil[player.UserId] or 0) > os.clock()
+		then Constants.DASH_SPEED_BOOST
+		else 0
+	hum.WalkSpeed = base + dashExtra
+end
+
+local function buildStateSnapshot(player: Player): Types.ClientStateSnapshot?
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return nil
+	end
+	local base = BaseService.GetBase(player.UserId)
+	local activeEvt = EventService.GetActiveEvent()
+	local carryText = RaidService.GetCarryLabel(player.UserId) or CreatureService.GetCarryLabel(player.UserId)
+
+	return {
+		Energy = math.floor(data.Energy),
+		Shards = math.floor(data.Shards),
+		VaultEnergy = math.floor(data.VaultEnergy),
+		VaultCapacity = EconomyCalc.ComputeVaultCapacity(data),
+		IncomePerSecond = EconomyCalc.ComputeTotalIncomePerSecond(
+			data,
+			if activeEvt then activeEvt.Id else nil
+		),
+		Prestige = data.Prestige,
+		PrestigeCost = EconomyCalc.GetPrestigeCost(data.Prestige),
+		MaxSlots = EconomyCalc.ComputeMaxSlots(data),
+		ShieldRemaining = math.ceil(BaseService.GetShieldRemaining(player.UserId)),
+		ShieldCooldown = math.ceil(BaseService.GetShieldCooldownRemaining(player.UserId)),
+		ImmunityRemaining = math.ceil(BaseService.GetImmunityRemaining(player.UserId)),
+		GateLevel = data.Upgrades.GateLevel,
+		PlotIndex = if base then base.PlotIndex else 0,
+		OnboardingStep = data.OnboardingStep,
+		HasVip = data.HasVip,
+		CarryingText = carryText,
+		Creatures = data.Creatures,
+		Codex = data.Codex,
+		Trophies = data.Trophies,
+		Upgrades = data.Upgrades,
+		Cosmetics = data.Cosmetics,
+		Settings = data.Settings,
+		Stats = data.Stats,
+		PolicyPaidRandomRestricted = MonetizationService.IsPaidRandomRestricted(player.UserId),
+		ActiveEvent = activeEvt,
+	}
+end
+
+local function pushStateToUser(userId: number)
+	local player = Players:GetPlayerByUserId(userId)
+	if not player then
+		return
+	end
+	local snap = buildStateSnapshot(player)
+	if snap then
+		evStateSync:FireClient(player, snap)
+		LeaderstatsService.UpdatePlayer(player)
+	end
+end
+
+-- 2. Initialize Core Data, World & Gameplay Services
+DataService.Init(false)
+LeaderstatsService.Init()
+
+WorldBuilder.Build(function(player: Player, eggId: string, shardReward: number, eggName: string)
+	local ok, msg = EventService.ClaimEasterEgg(player, eggId, shardReward, eggName)
+	if not ok then
+		sendToast(player.UserId, "Secret Relic", msg, "info")
+	end
+end)
+
+BaseService.Init({
+	OnVaultPrompt = function(player: Player, ownerUserId: number)
+		if player.UserId == ownerUserId then
+			local ok, amount, err = BaseService.CollectVault(player)
+			if ok then
+				evVfx:FireClient(player, "FloatingGain", { Text = `+{MathUtil.FormatCompact(amount)} ⚡` })
+			elseif err then
+				sendToast(player.UserId, "Vault", err, "info")
+			end
+		else
+			local ok, msg = RaidService.TryStealVaultCore(player, ownerUserId)
+			sendToast(
+				player.UserId,
+				if ok then "Vault Heist!" else "Blocked",
+				msg,
+				if ok then "warning" else "danger"
+			)
+		end
+	end,
+	OnGateBreachPrompt = function(raider: Player, ownerUserId: number)
+		if raider.UserId == ownerUserId then
+			sendToast(raider.UserId, "Your Gate", "You walk right through your own Laser Gate!", "info")
+			return
+		end
+		local ok, msg = RaidService.TryBreachGate(raider, ownerUserId)
+		if not ok then
+			sendToast(raider.UserId, "Gate Locked", msg, "danger")
+		end
+	end,
+	OnCreaturePedestalPrompt = function(player: Player, ownerUserId: number, creatureUid: string)
+		if player.UserId == ownerUserId then
+			local ok, msg = CreatureService.ToggleLock(player, creatureUid)
+			sendToast(player.UserId, "Creature Lock", msg, if ok then "info" else "danger")
+		else
+			local ok, msg = RaidService.TryStealCreatureEcho(player, ownerUserId, creatureUid)
+			sendToast(
+				player.UserId,
+				if ok then "Holo-Echo Copied!" else "Blocked",
+				msg,
+				if ok then "warning" else "danger"
+			)
+		end
+	end,
+	OnDepositPrompt = function(player: Player, ownerUserId: number)
+		if player.UserId ~= ownerUserId then
+			sendToast(player.UserId, "Wrong Base", "Carry your loot back to YOUR own base!", "warning")
+			return
+		end
+		if RaidService.IsCarryingLoot(player.UserId) then
+			local ok, msg = RaidService.TryCompleteHeist(player)
+			if not ok then
+				sendToast(player.UserId, "Heist", msg, "danger")
+			end
+		elseif CreatureService.IsCarrying(player.UserId) then
+			local ok, msg = CreatureService.TryDepositCarried(player)
+			sendToast(
+				player.UserId,
+				if ok then "Creature Deposited!" else "Notice",
+				msg,
+				if ok then "success" else "warning"
+			)
+		else
+			sendToast(
+				player.UserId,
+				"Home Drop-Pad",
+				"Grab a creature in the Central Nexus Rift and bring it here!",
+				"info"
+			)
+		end
+	end,
+	OnVisitorBell = function(visitor: Player, ownerUserId: number)
+		if visitor.UserId == ownerUserId then
+			sendToast(visitor.UserId, "Ding-Dong!", "Your Visitor Chime sounds crisp!", "info")
+		else
+			local ownerData = DataService.GetData(ownerUserId)
+			if ownerData and not ownerData.Settings.VisitorsAllowed then
+				sendToast(visitor.UserId, "Do Not Disturb", "This player has visitor bells muted.", "info")
+				return
+			end
+			sendToast(
+				ownerUserId,
+				"Visitor at Gate!",
+				`{visitor.DisplayName or visitor.Name} waved at your base!`,
+				"info"
+			)
+			sendToast(visitor.UserId, "Chime Rung!", "You sent a friendly wave to the base owner.", "success")
+			sendSound(ownerUserId, "ui_click")
+		end
+	end,
+	OnStateChanged = pushStateToUser,
+	OnToast = sendToast,
+	OnSound = sendSound,
+})
+
+CreatureService.Init({
+	OnStateChanged = pushStateToUser,
+	OnToast = sendToast,
+	OnSound = sendSound,
+	OnGlobalAnnounce = function(msg: string, colorRgb: { number })
+		evGlobalAnnounce:FireAllClients(msg, colorRgb)
+		evSound:FireAllClients("rare_spawn")
+	end,
+	OnWalkSpeedRefresh = refreshWalkSpeed,
+	GetActiveEventId = EventService.GetActiveEventId,
+	IsCarryingRaidLoot = RaidService.IsCarryingLoot,
+})
+
+RaidService.Init({
+	OnStateChanged = pushStateToUser,
+	OnToast = sendToast,
+	OnSound = sendSound,
+	OnRaidAlert = function(victimUserId: number, raiderName: string, message: string, active: boolean)
+		local p = Players:GetPlayerByUserId(victimUserId)
+		if p then
+			evRaidAlert:FireClient(p, raiderName, message, active)
+		end
+	end,
+	OnWalkSpeedRefresh = refreshWalkSpeed,
+	IsCarryingWild = CreatureService.IsCarrying,
+})
+
+EventService.Init({
+	OnEventUpdate = function(state: Types.ActiveEventState?)
+		evEventUpdate:FireAllClients(state)
+	end,
+	OnGlobalAnnounce = function(msg: string, colorRgb: { number })
+		evGlobalAnnounce:FireAllClients(msg, colorRgb)
+	end,
+	OnToast = sendToast,
+	OnSoundAll = function(soundKey: string)
+		evSound:FireAllClients(soundKey)
+	end,
+	OnSoundPlayer = sendSound,
+	OnVisualEffectAll = function(effectType: string, payload: any)
+		evVfx:FireAllClients(effectType, payload)
+	end,
+	OnStateChanged = pushStateToUser,
+})
+
+MonetizationService.Init({
+	OnStateChanged = pushStateToUser,
+	OnToast = sendToast,
+	OnSound = sendSound,
+})
+
+-- Seed the Nexus & Biomes immediately so the very first player sees vibrant creatures within 1 second!
+for _ = 1, 10 do
+	CreatureService.SpawnWildCreature("Nexus", nil)
+end
+for _, biome in ipairs({ "SolarSpire", "CryoVault", "VerdantDome", "VoidCaldera" }) do
+	CreatureService.SpawnWildCreature(biome, nil)
+	CreatureService.SpawnWildCreature(biome, nil)
+end
+
+-- 3. Bind Rate-Limited, Strictly Validated RemoteEvent Handlers
+local function bindRemote(eventName: string, handler: (Player, ...any) -> ())
+	local remote = Remotes.GetServerEvent(eventName)
+	remote.OnServerEvent:Connect(function(player: Player, ...: any)
+		if not SecurityService.CheckRateLimit(player.UserId, eventName) then
+			return
+		end
+		local ok, err = pcall(handler, player, ...)
+		if not ok then
+			warn(`[SS27 Server] Error in remote {eventName} for UserId={player.UserId}: {tostring(err)}`)
+		end
+	end)
+end
+
+bindRemote(Remotes.Names.RequestState, function(player: Player)
+	pushStateToUser(player.UserId)
+end)
+
+bindRemote(Remotes.Names.CollectVault, function(player: Player)
+	local base = BaseService.GetBase(player.UserId)
+	if not base then
+		return
+	end
+	local pos = SecurityService.GetCharacterPosition(player)
+	local vaultPos = (base.Anchor.CFrame * CFrame.new(0, 4, 17)).Position
+	-- Allow quick collect anywhere inside own base footprint
+	if pos and (pos - vaultPos).Magnitude > 44 then
+		sendToast(
+			player.UserId,
+			"Too Far",
+			"Return to your base (B) to collect your Energy Vault!",
+			"warning"
+		)
+		return
+	end
+	local ok, amount, err = BaseService.CollectVault(player)
+	if ok then
+		evVfx:FireClient(player, "FloatingGain", { Text = `+{MathUtil.FormatCompact(amount)} ⚡` })
+	elseif err then
+		sendToast(player.UserId, "Vault", err, "info")
+	end
+end)
+
+bindRemote(Remotes.Names.PurchaseUpgrade, function(player: Player, rawTrackId: any)
+	local trackId = Sanitizer.ExpectString(rawTrackId, 32, 2)
+	if not trackId then
+		SecurityService.RecordStrike(player, player.UserId, "Invalid PurchaseUpgrade payload", 1)
+		return
+	end
+	local ok, msg = BaseService.PurchaseUpgrade(player, trackId)
+	if ok then
+		refreshWalkSpeed(player)
+		sendToast(player.UserId, "Upgraded!", msg, "success")
+	else
+		sendToast(player.UserId, "Upgrade", msg, "warning")
+	end
+end)
+
+bindRemote(Remotes.Names.ActivateShield, function(player: Player)
+	local ok, msg = BaseService.ActivateManualShield(player)
+	sendToast(
+		player.UserId,
+		if ok then "Shield Active!" else "Shield",
+		msg,
+		if ok then "success" else "warning"
+	)
+end)
+
+bindRemote(Remotes.Names.ToggleCreatureLock, function(player: Player, rawUid: any)
+	local uid = Sanitizer.ExpectString(rawUid, 64, 4)
+	if not uid then
+		return
+	end
+	local ok, msg = CreatureService.ToggleLock(player, uid)
+	sendToast(player.UserId, "Vault Lock", msg, if ok then "info" else "warning")
+end)
+
+bindRemote(Remotes.Names.DeployCreature, function(player: Player, rawUid: any)
+	local uid = Sanitizer.ExpectString(rawUid, 64, 4)
+	if not uid then
+		return
+	end
+	local ok, msg = CreatureService.DeployCreature(player, uid)
+	sendToast(
+		player.UserId,
+		if ok then "Deployed!" else "Pedestals",
+		msg,
+		if ok then "success" else "warning"
+	)
+end)
+
+bindRemote(Remotes.Names.UnequipCreature, function(player: Player, rawUid: any)
+	local uid = Sanitizer.ExpectString(rawUid, 64, 4)
+	if not uid then
+		return
+	end
+	local ok, msg = CreatureService.UnequipCreature(player, uid)
+	sendToast(player.UserId, "Storage", msg, if ok then "info" else "warning")
+end)
+
+bindRemote(Remotes.Names.FuseCreatures, function(player: Player, rawUids: any)
+	local uids = Sanitizer.ExpectStringArray(rawUids, Constants.FUSION_REQUIRED_COUNT, 64)
+	if not uids or #uids ~= Constants.FUSION_REQUIRED_COUNT then
+		SecurityService.RecordStrike(player, player.UserId, "Malformed FuseCreatures payload", 1)
+		return
+	end
+	local ok, msg = CreatureService.FuseCreatures(player, uids)
+	sendToast(
+		player.UserId,
+		if ok then "EVOLUTION COMPLETE!" else "Fusion Lab",
+		msg,
+		if ok then "gold" else "warning"
+	)
+end)
+
+bindRemote(Remotes.Names.ApplyTheme, function(player: Player, rawThemeId: any)
+	local themeId = Sanitizer.ExpectString(rawThemeId, 32, 2)
+	if not themeId then
+		return
+	end
+	local ok, msg = BaseService.ApplyOrBuyTheme(player, themeId)
+	sendToast(
+		player.UserId,
+		if ok then "Theme Equipped!" else "Themes",
+		msg,
+		if ok then "success" else "warning"
+	)
+end)
+
+bindRemote(Remotes.Names.ToggleDecoration, function(player: Player, rawDecorId: any)
+	local decorId = Sanitizer.ExpectString(rawDecorId, 32, 2)
+	if not decorId then
+		return
+	end
+	local ok, msg = BaseService.ToggleOrBuyDecoration(player, decorId)
+	sendToast(player.UserId, if ok then "Decoration" else "Shop", msg, if ok then "success" else "warning")
+end)
+
+bindRemote(Remotes.Names.ApplyCreatureSkin, function(player: Player, rawUid: any, rawSkinId: any)
+	local uid = Sanitizer.ExpectString(rawUid, 64, 4)
+	local skinId = Sanitizer.ExpectString(rawSkinId, 32, 2)
+	if not uid or not skinId then
+		return
+	end
+	local ok, msg = CreatureService.ApplySkin(player, uid, skinId)
+	sendToast(player.UserId, "Creature Skin", msg, if ok then "success" else "warning")
+end)
+
+bindRemote(Remotes.Names.TriggerPrestige, function(player: Player)
+	local ok, msg = BaseService.TriggerPrestige(player)
+	if ok then
+		refreshWalkSpeed(player)
+		evGlobalAnnounce:FireAllClients(
+			`👑 {player.DisplayName or player.Name} just ASCENDED in Prestige!`,
+			{ 255, 215, 64 }
+		)
+	end
+	sendToast(
+		player.UserId,
+		if ok then "PRESTIGE ASCENSION!" else "Prestige",
+		msg,
+		if ok then "gold" else "warning"
+	)
+end)
+
+bindRemote(Remotes.Names.TeleportHome, function(player: Player)
+	-- Fair rule: raiders CANNOT teleport home while carrying heist loot (must actually sprint!)
+	if RaidService.IsCarryingLoot(player.UserId) then
+		sendToast(
+			player.UserId,
+			"Cannot Teleport!",
+			"Sprint back to your base to secure heist loot!",
+			"warning"
+		)
+		return
+	end
+	BaseService.TeleportPlayerHome(player)
+	sendSound(player.UserId, "ui_click")
+end)
+
+bindRemote(Remotes.Names.RequestDash, function(player: Player)
+	local now = os.clock()
+	if (dashCooldownUntil[player.UserId] or 0) > now then
+		return
+	end
+	dashCooldownUntil[player.UserId] = now + Constants.DASH_COOLDOWN
+	dashBoostUntil[player.UserId] = now + Constants.DASH_DURATION
+	SecurityService.GrantTeleportGrace(player.UserId, Constants.DASH_DURATION + 0.5)
+	refreshWalkSpeed(player)
+	evVfx:FireClient(player, "DashBurst", {})
+	task.delay(Constants.DASH_DURATION, function()
+		if player.Parent then
+			refreshWalkSpeed(player)
+		end
+	end)
+end)
+
+bindRemote(Remotes.Names.RequestPurchasePass, function(player: Player, rawKey: any)
+	local key = Sanitizer.ExpectString(rawKey, 32, 2)
+	if not key then
+		return
+	end
+	local ok, msg = MonetizationService.PromptGamePass(player, key)
+	if not ok then
+		sendToast(player.UserId, "Shop Setup Notice", msg, "info")
+	end
+end)
+
+bindRemote(Remotes.Names.RequestPurchaseProduct, function(player: Player, rawKey: any)
+	local key = Sanitizer.ExpectString(rawKey, 32, 2)
+	if not key then
+		return
+	end
+	local ok, msg = MonetizationService.PromptDevProduct(player, key)
+	if not ok then
+		sendToast(player.UserId, "Shop Setup Notice", msg, "info")
+	end
+end)
+
+bindRemote(Remotes.Names.UpdateSettings, function(player: Player, rawKey: any, rawVal: any)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return
+	end
+	local key = Sanitizer.ExpectString(rawKey, 32, 2)
+	if key == "SfxVolume" then
+		local v = Sanitizer.ExpectNumber(rawVal, 0, 1)
+		if v ~= nil then
+			data.Settings.SfxVolume = v
+		end
+	elseif key == "MusicEnabled" then
+		local b = Sanitizer.ExpectBool(rawVal)
+		if b ~= nil then
+			data.Settings.MusicEnabled = b
+		end
+	elseif key == "LowGraphicsMode" then
+		local b = Sanitizer.ExpectBool(rawVal)
+		if b ~= nil then
+			data.Settings.LowGraphicsMode = b
+		end
+	elseif key == "CameraShakeEnabled" then
+		local b = Sanitizer.ExpectBool(rawVal)
+		if b ~= nil then
+			data.Settings.CameraShakeEnabled = b
+		end
+	elseif key == "VisitorsAllowed" then
+		local b = Sanitizer.ExpectBool(rawVal)
+		if b ~= nil then
+			data.Settings.VisitorsAllowed = b
+		end
+	else
+		return
+	end
+	pushStateToUser(player.UserId)
+end)
+
+bindRemote(Remotes.Names.SubmitFeedback, function(player: Player, cat: any, rating: any, note: any)
+	local ok, msg = FeedbackService.Submit(player, cat, rating, note)
+	sendToast(
+		player.UserId,
+		if ok then "Feedback Sent!" else "Feedback",
+		msg,
+		if ok then "success" else "warning"
+	)
+end)
+
+bindRemote(Remotes.Names.AttackBoss, function(player: Player)
+	local pos = SecurityService.GetCharacterPosition(player)
+	if pos and (pos - Vector3.new(0, 4, 0)).Magnitude > 75 then
+		sendToast(
+			player.UserId,
+			"Move Closer",
+			"Step into the Central Nexus to fire at the Void Titan!",
+			"warning"
+		)
+		return
+	end
+	local ok, dmg = EventService.AttackBoss(player)
+	if ok and dmg > 0 then
+		evVfx:FireClient(player, "FloatingGain", { Text = `-{dmg} BOSS HP!` })
+	end
+end)
+
+bindRemote(Remotes.Names.InterceptRaider, function(player: Player, rawThiefId: any)
+	local thiefId = Sanitizer.ExpectInt(rawThiefId, 1, 1e12)
+	if not thiefId then
+		return
+	end
+	RaidService.TryIntercept(player, thiefId)
+end)
+
+bindRemote(Remotes.Names.TriggerEmote, function(player: Player, rawEmote: any)
+	local emote = Sanitizer.ExpectString(rawEmote, 32, 2)
+	if not emote then
+		return
+	end
+	evVfx:FireAllClients("PlayerEmoteSparkle", { UserId = player.UserId, Emote = emote })
+end)
+
+-- 4. Player Lifecycle
+local function onPlayerAdded(player: Player)
+	local profile, loadErr = DataService.LoadPlayerProfile(player)
+	if not profile then
+		warn(`[SS27 Server] Failed to load profile for {player.Name}: {tostring(loadErr)}`)
+		player:Kick("We couldn't load your save data safely. Please rejoin in a moment.")
+		return
+	end
+
+	local data = profile.Data
+
+	-- Calculate fair offline earnings cap (25% rate, up to 2h)
+	local offlineGain, elapsedSec = EconomyCalc.ComputeOfflineEarnings(data, os.time())
+	if offlineGain > 0 then
+		data.VaultEnergy =
+			MathUtil.SafeAdd(data.VaultEnergy, offlineGain, EconomyCalc.ComputeVaultCapacity(data))
+	end
+
+	-- First-time player starter welcome creature? Let them grab their first creature in <10s,
+	-- OR gift a friendly starter Voltpup on Slot 1 so income visibly ticks immediately at second 1!
+	if #data.Creatures == 0 and data.Stats.TotalCreaturesCollected == 0 then
+		CreatureService.GrantCreatureToPlayer(player, "volt_pup", 1, "Normal", true)
+	end
+
+	BaseService.AssignPlot(player)
+	LeaderstatsService.SetupPlayer(player)
+	MonetizationService.LoadPlayerEntitlementsAndPolicy(player)
+	AnalyticsWrapper.LogOnboardingStep(player, 1)
+
+	local function onCharacterAdded(char: Model)
+		local hrp = char:WaitForChild("HumanoidRootPart", 8)
+		if hrp then
+			task.wait(0.1)
+			BaseService.TeleportPlayerHome(player)
+			refreshWalkSpeed(player)
+		end
+	end
+
+	if player.Character then
+		task.spawn(onCharacterAdded, player.Character)
+	end
+	player.CharacterAdded:Connect(onCharacterAdded)
+
+	pushStateToUser(player.UserId)
+
+	if offlineGain > 0 then
+		sendToast(
+			player.UserId,
+			"Welcome Back!",
+			`Your creatures generated +{MathUtil.FormatCompact(offlineGain)} offline Energy ({MathUtil.FormatTimer(
+				elapsedSec
+			)})!`,
+			"gold"
+		)
+	else
+		sendToast(
+			player.UserId,
+			"Welcome to STEAL & SURVIVE 2027!",
+			"Your Newcomer Shield (2m) is ON! Follow the neon road to the Central Rift!",
+			"info"
+		)
+	end
+end
+
+local function onPlayerRemoving(player: Player)
+	local uid = player.UserId
+	dashCooldownUntil[uid] = nil
+	dashBoostUntil[uid] = nil
+	RaidService.CleanupPlayer(uid)
+	CreatureService.CleanupPlayer(uid)
+	BaseService.ReleasePlot(uid)
+	MonetizationService.CleanupPlayer(uid)
+	FeedbackService.CleanupPlayer(uid)
+	DataService.ReleasePlayerProfile(uid)
+	SecurityService.CleanupPlayer(uid)
+end
+
+Players.PlayerAdded:Connect(onPlayerAdded)
+Players.PlayerRemoving:Connect(onPlayerRemoving)
+
+for _, existingPlayer in ipairs(Players:GetPlayers()) do
+	task.spawn(onPlayerAdded, existingPlayer)
+end
+
+-- 5. Start Deterministic Simulation Loops
+DataService.StartAutoSaveLoop()
+LeaderstatsService.StartGlobalSyncLoop()
+SecurityService.StartSpeedMonitor(function(player: Player): number
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return Constants.BASE_WALK_SPEED + Constants.DASH_SPEED_BOOST
+	end
+	return EconomyCalc.ComputeWalkSpeed(data, false, false) + Constants.DASH_SPEED_BOOST
+end)
+
+-- 1 Hz economy & shield update loop
+task.spawn(function()
+	while true do
+		task.wait(Constants.INCOME_TICK_INTERVAL)
+		BaseService.StepIncomeTick(Constants.INCOME_TICK_INTERVAL, EventService.GetActiveEventId())
+		for _, p in ipairs(Players:GetPlayers()) do
+			pushStateToUser(p.UserId)
+		end
+	end
+end)
+
+-- Fast 4 Hz active carry, deposit, raid intercept & event animation tick
+task.spawn(function()
+	local spawnAccum = 0
+	while true do
+		local dt = task.wait(0.25)
+		local playerList = Players:GetPlayers()
+		spawnAccum += dt
+		if spawnAccum >= Constants.CREATURE_SPAWN_INTERVAL then
+			spawnAccum = 0
+			CreatureService.SpawnWildCreature(nil, nil)
+		end
+		CreatureService.StepWildSpawns(playerList)
+		RaidService.StepActiveRaids(playerList)
+		EventService.Step(dt)
+	end
+end)
+
+-- 6. Graceful Server Shutdown Persistence
+game:BindToClose(function()
+	print("[SS27 Server] BindToClose: flushing all active player profiles...")
+	DataService.FlushAllOnShutdown()
+	print("[SS27 Server] All profiles flushed cleanly.")
+end)
+
+print(`[SS27 Server] {Constants.GAME_NAME} v{Constants.GAME_VERSION} is LIVE and ready!`)

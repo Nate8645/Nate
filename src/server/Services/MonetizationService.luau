@@ -1,0 +1,310 @@
+--!strict
+--[[
+	MonetizationService.luau
+	STEAL & SURVIVE 2027 — Fair, Idempotent, Roblox-Compliant Monetization Engine.
+
+	• Server-authoritative MarketplaceService.ProcessReceipt with strict idempotency
+	  via DataService's persistent ProcessedReceipts ledger (NEVER grants twice on retry!).
+	• Saves player profile BEFORE returning Enum.ProductPurchaseDecision.PurchaseGranted.
+	• Returns NotProcessedYet if player profile isn't loaded or save fails, letting Roblox
+	  safely retry later without losing the buyer's Robux!
+	• Queries PolicyService:GetPolicyInfoForPlayerAsync() per player for regulatory compliance.
+	• ZERO fake IDs: gracefully rejects unconfigured ID == 0 items with a clear developer note.
+	• ZERO paid random items or Pay-to-Win items in v1.0.
+]]
+
+local MarketplaceService = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+local PolicyService = game:GetService("PolicyService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local MonetizationConfig = require(Shared:WaitForChild("Config"):WaitForChild("Monetization"))
+local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local BaseService = require(script.Parent:WaitForChild("BaseService"))
+local EventService = require(script.Parent:WaitForChild("EventService"))
+local AnalyticsWrapper = require(script.Parent:WaitForChild("AnalyticsServiceWrapper"))
+
+export type ReceiptInfo = {
+	PurchaseId: string,
+	PlayerId: number,
+	ProductId: number,
+	CurrencySpent: number?,
+	PlaceIdWherePurchased: number?,
+}
+
+export type MonetizationCallbacks = {
+	OnStateChanged: ((userId: number) -> ())?,
+	OnToast: ((userId: number, title: string, body: string, kind: string?) -> ())?,
+	OnSound: ((userId: number, soundKey: string) -> ())?,
+}
+
+local MonetizationService = {}
+
+local ownedPassesCache: { [number]: { [string]: boolean } } = {}
+local playerPolicyCache: { [number]: { PaidRandomRestricted: boolean, PaidTradingAllowed: boolean } } = {}
+local testProductMapOverride: { [number]: MonetizationConfig.DevProductDef }? = nil
+local callbacks: MonetizationCallbacks = {}
+
+local function ensureInList(list: { string }, value: string)
+	for _, item in ipairs(list) do
+		if item == value then
+			return
+		end
+	end
+	table.insert(list, value)
+end
+
+function MonetizationService.SetTestProductMap(map: { [number]: MonetizationConfig.DevProductDef }?)
+	testProductMapOverride = map
+end
+
+function MonetizationService.ResetForTesting()
+	table.clear(ownedPassesCache)
+	table.clear(playerPolicyCache)
+	testProductMapOverride = nil
+end
+
+function MonetizationService.GrantGamePassEntitlement(player: Player, passKey: string)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return
+	end
+
+	ownedPassesCache[player.UserId] = ownedPassesCache[player.UserId] or {}
+	ownedPassesCache[player.UserId][passKey] = true
+
+	if passKey == "VIP" then
+		data.HasVip = true
+		ensureInList(data.Cosmetics.UnlockedThemes, "solar_gold")
+		ensureInList(data.Cosmetics.UnlockedDecorations, "solar_obelisk")
+		ensureInList(data.Cosmetics.UnlockedTrails, "vip_gold")
+		ensureInList(data.Cosmetics.UnlockedNametags, "vip_crown")
+		BaseService.RebuildBaseVisual(player.UserId)
+	elseif passKey == "THEME_PACK" then
+		ensureInList(data.Cosmetics.UnlockedThemes, "void_mythic")
+	elseif passKey == "EMOTES_TRAILS" then
+		ensureInList(data.Cosmetics.UnlockedTrails, "cyan_pulse")
+		ensureInList(data.Cosmetics.UnlockedTrails, "solar_ribbon")
+		ensureInList(data.Cosmetics.UnlockedTrails, "void_starlight")
+		ensureInList(data.Cosmetics.UnlockedEmotes, "victory_wave")
+		ensureInList(data.Cosmetics.UnlockedEmotes, "hover_spin")
+	elseif passKey == "CREATURE_SKINS" then
+		ensureInList(data.Cosmetics.UnlockedSkins, "crystal_frost")
+		ensureInList(data.Cosmetics.UnlockedSkins, "neon_wire")
+		ensureInList(data.Cosmetics.UnlockedSkins, "starlight_gold")
+	elseif passKey == "NAMETAGS" then
+		ensureInList(data.Cosmetics.UnlockedNametags, "rift_runner")
+		ensureInList(data.Cosmetics.UnlockedNametags, "vault_legend")
+		ensureInList(data.Cosmetics.UnlockedNametags, "star_keeper")
+	end
+
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+end
+
+function MonetizationService.LoadPlayerEntitlementsAndPolicy(player: Player)
+	-- Query regional compliance policy via PolicyService
+	local restricted = false
+	local tradingAllowed = true
+	local okPol, polInfo = pcall(function()
+		return PolicyService:GetPolicyInfoForPlayerAsync(player)
+	end)
+	if okPol and type(polInfo) == "table" then
+		restricted = polInfo.ArePaidRandomItemsRestricted == true
+		tradingAllowed = polInfo.IsPaidItemTradingAllowed ~= false
+	end
+	playerPolicyCache[player.UserId] = {
+		PaidRandomRestricted = restricted,
+		PaidTradingAllowed = tradingAllowed,
+	}
+
+	-- Sync real Game Pass ownership for any configured pass (GamePassId > 0)
+	ownedPassesCache[player.UserId] = ownedPassesCache[player.UserId] or {}
+	for _, key in ipairs(MonetizationConfig.GamePassOrder) do
+		local def = MonetizationConfig.GamePasses[key]
+		if def and def.GamePassId > 0 then
+			local okOwn, owns = pcall(function()
+				return MarketplaceService:UserOwnsGamePassAsync(player.UserId, def.GamePassId)
+			end)
+			if okOwn and owns then
+				MonetizationService.GrantGamePassEntitlement(player, key)
+			end
+		end
+	end
+end
+
+function MonetizationService.IsPaidRandomRestricted(userId: number): boolean
+	local p = playerPolicyCache[userId]
+	return if p then p.PaidRandomRestricted else false
+end
+
+function MonetizationService.PromptGamePass(player: Player, passKey: string): (boolean, string)
+	local def = MonetizationConfig.GamePasses[passKey]
+	if not def then
+		return false, "Unknown Game Pass."
+	end
+	if def.GamePassId <= 0 then
+		return false, `{def.Name} is not yet linked to a Creator Dashboard ID (ID = 0). See MONETIZATION.md.`
+	end
+	local ok, err = pcall(function()
+		MarketplaceService:PromptGamePassPurchase(player, def.GamePassId)
+	end)
+	if not ok then
+		warn(`[Monetization] PromptGamePassPurchase error: {tostring(err)}`)
+		return false, "Purchase dialog unavailable right now."
+	end
+	return true, "Prompt opened."
+end
+
+function MonetizationService.PromptDevProduct(player: Player, productKey: string): (boolean, string)
+	local def = MonetizationConfig.DevProducts[productKey]
+	if not def then
+		return false, "Unknown Developer Product."
+	end
+	if def.ProductId <= 0 then
+		return false, `{def.Name} is not yet linked to a Creator Dashboard ID (ID = 0). See MONETIZATION.md.`
+	end
+	local ok, err = pcall(function()
+		MarketplaceService:PromptProductPurchase(player, def.ProductId)
+	end)
+	if not ok then
+		warn(`[Monetization] PromptProductPurchase error: {tostring(err)}`)
+		return false, "Purchase dialog unavailable right now."
+	end
+	return true, "Prompt opened."
+end
+
+--[[
+	Idempotent server-authoritative receipt processor.
+	Exposed directly so automated unit tests can verify replay/crash safety!
+]]
+function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPurchaseDecision
+	if type(receipt) ~= "table" or type(receipt.PurchaseId) ~= "string" or #receipt.PurchaseId == 0 then
+		warn("[Monetization] Rejected malformed receipt.")
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	local player = Players:GetPlayerByUserId(receipt.PlayerId)
+	local profile = DataService.GetProfile(receipt.PlayerId)
+	if not player or not profile or not profile:IsActive() then
+		-- Player left or profile still loading: Roblox will retry safely!
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	local data = profile.Data
+
+	-- IDEMPOTENCY CHECK: already granted in this or a prior session -> acknowledge without double-grant!
+	if DataService.HasProcessedReceipt(data, receipt.PurchaseId) then
+		return Enum.ProductPurchaseDecision.PurchaseGranted
+	end
+
+	local productDef: MonetizationConfig.DevProductDef? = nil
+	if testProductMapOverride then
+		productDef = testProductMapOverride[receipt.ProductId]
+	end
+	if not productDef then
+		productDef = MonetizationConfig.FindProductById(receipt.ProductId)
+	end
+
+	if not productDef then
+		warn(
+			`[Monetization] Unknown ProductId={tostring(receipt.ProductId)} for PurchaseId={receipt.PurchaseId}`
+		)
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	-- Apply deterministic reward inside pcall
+	local grantOk, grantErr = pcall(function()
+		if productDef.RewardType == "GrantShards" then
+			local amt = tonumber(productDef.RewardValue) or 0
+			if amt <= 0 then
+				error("Invalid shard reward amount")
+			end
+			data.Shards = MathUtil.SafeAdd(data.Shards, amt)
+			AnalyticsWrapper.LogEconomy(player, true, "Shards", amt, data.Shards, "IAP", productDef.Key)
+		elseif productDef.RewardType == "UnlockShieldSkin" then
+			local skinKey = tostring(productDef.RewardValue)
+			ensureInList(data.Cosmetics.UnlockedShieldSkins, skinKey)
+			data.Cosmetics.ActiveShieldSkin = skinKey
+			local rt = BaseService.GetBase(player.UserId)
+			if rt then
+				BaseService.UpdateShieldVisual(rt)
+			end
+		elseif productDef.RewardType == "TriggerEvent" then
+			local eventId = tostring(productDef.RewardValue)
+			local started = EventService.StartEvent(eventId, player.DisplayName or player.Name)
+			if not started then
+				-- If another event is already running, refuse gently so Roblox retries or queues safely
+				error("An event is already running on this server")
+			end
+		elseif productDef.RewardType == "TipOnly" then
+			-- Voluntary creator appreciation tip: transparently grants nothing in-game
+			AnalyticsWrapper.LogCustom(player, "CreatorTip", receipt.CurrencySpent or 25)
+		else
+			error(`Unsupported RewardType: {productDef.RewardType}`)
+		end
+	end)
+
+	if not grantOk then
+		warn(`[Monetization] Grant failed for PurchaseId={receipt.PurchaseId}: {tostring(grantErr)}`)
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	-- Record receipt BEFORE saving so even an abrupt crash stays consistent
+	DataService.RecordProcessedReceipt(data, receipt.PurchaseId)
+	local saved = profile:Save()
+	if not saved then
+		warn(`[Monetization] Profile save failed after granting PurchaseId={receipt.PurchaseId}`)
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "prestige_ascend")
+	end
+	if callbacks.OnToast then
+		callbacks.OnToast(player.UserId, "Thank You!", `Received: {productDef.Name}`, "gold")
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+
+	return Enum.ProductPurchaseDecision.PurchaseGranted
+end
+
+function MonetizationService.Init(cbs: MonetizationCallbacks?)
+	callbacks = cbs or {}
+
+	-- Connect official Roblox MarketplaceService callbacks
+	MarketplaceService.ProcessReceipt = function(receiptInfo: any)
+		return MonetizationService.HandleReceipt(receiptInfo :: ReceiptInfo)
+	end
+
+	MarketplaceService.PromptGamePassPurchaseFinished:Connect(
+		function(player: Player, gamePassId: number, wasPurchased: boolean)
+			if not wasPurchased then
+				return
+			end
+			local def = MonetizationConfig.FindPassById(gamePassId)
+			if def then
+				MonetizationService.GrantGamePassEntitlement(player, def.Key)
+				if callbacks.OnToast then
+					callbacks.OnToast(player.UserId, "Pass Unlocked!", `{def.Name} is now active!`, "gold")
+				end
+				if callbacks.OnSound then
+					callbacks.OnSound(player.UserId, "prestige_ascend")
+				end
+			end
+		end
+	)
+end
+
+function MonetizationService.CleanupPlayer(userId: number)
+	ownedPassesCache[userId] = nil
+	playerPolicyCache[userId] = nil
+end
+
+return MonetizationService

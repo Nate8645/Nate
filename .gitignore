@@ -1,0 +1,33 @@
+# Local tool caches & temporary build artifacts
+.tools/
+.rokit/
+.aftman/
+.lune/typedefs/
+Packages/
+ServerPackages/
+DevPackages/
+roblox_packages/
+sourcemap.json
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+*.log
+*.rbxl.lock
+*.rbxlx.lock
+coverage.out
+profile.out
+trace.json
+
+# Keep official release place files & archives EXCEPT local scratch outputs
+build/
+dist/
+out/
+
+# Never commit local secrets or personal MCP overrides
+.env
+.env.*
+.mcp.json
+*.key
+*.pem

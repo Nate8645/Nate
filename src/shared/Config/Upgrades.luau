@@ -1,0 +1,329 @@
+--!strict
+--[[
+	Upgrades.luau
+	STEAL & SURVIVE 2027 — Base upgrades, floors, themes, decorations, trophies & prestige config.
+]]
+
+export type UpgradeTrack = {
+	Id: string,
+	Name: string,
+	Description: string,
+	MaxLevel: number,
+	BaseCost: number,
+	CostGrowth: number,
+	Currency: "Energy" | "Shards",
+	ValueAtLevel: (level: number) -> number,
+	FormatValue: (level: number) -> string,
+}
+
+export type ThemeDefinition = {
+	Id: string,
+	Name: string,
+	FloorColor: { number },
+	WallColor: { number },
+	NeonColor: { number },
+	SecondaryNeon: { number },
+	ShardCost: number, -- 0 = free starter or Pass-only
+	RequiresVip: boolean,
+	RequiresPassKey: string?,
+}
+
+export type DecorationDefinition = {
+	Id: string,
+	Name: string,
+	Description: string,
+	ShardCost: number,
+	RequiresVip: boolean,
+	Color: { number },
+	Style: string,
+}
+
+export type TrophyDefinition = {
+	Id: string,
+	Name: string,
+	RequirementText: string,
+	Color: { number },
+}
+
+local TRACKS: { [string]: UpgradeTrack } = {
+	SlotsLevel = {
+		Id = "SlotsLevel",
+		Name = "Creature Pedestals",
+		Description = "Adds glowing display slots to deploy more earning creatures.",
+		MaxLevel = 9, -- Level 1 = 4 slots ... Level 9 = 12 slots (4 per floor across 3 floors)
+		BaseCost = 100,
+		CostGrowth = 2.05,
+		Currency = "Energy",
+		ValueAtLevel = function(lvl: number): number
+			return 3 + math.clamp(lvl, 1, 9)
+		end,
+		FormatValue = function(lvl: number): string
+			return `{3 + math.clamp(lvl, 1, 9)} Slots`
+		end,
+	},
+	ShieldLevel = {
+		Id = "ShieldLevel",
+		Name = "Dome Energy Shield",
+		Description = "Extends shield duration and shortens recharge cooldown.",
+		MaxLevel = 8,
+		BaseCost = 140,
+		CostGrowth = 1.9,
+		Currency = "Energy",
+		ValueAtLevel = function(lvl: number): number
+			return 30 + math.clamp(lvl, 1, 8) * 6 -- 36s -> 78s
+		end,
+		FormatValue = function(lvl: number): string
+			return `{30 + math.clamp(lvl, 1, 8) * 6}s Shield`
+		end,
+	},
+	GateLevel = {
+		Id = "GateLevel",
+		Name = "Laser Security Gate",
+		Description = "Slows raiding intruders and gives earlier alarm warnings.",
+		MaxLevel = 8,
+		BaseCost = 160,
+		CostGrowth = 1.95,
+		Currency = "Energy",
+		ValueAtLevel = function(lvl: number): number
+			return 2.0 + math.clamp(lvl, 1, 8) * 0.7 -- 2.7s -> 7.6s breach time
+		end,
+		FormatValue = function(lvl: number): string
+			return string.format("%.1fs Lock", 2.0 + math.clamp(lvl, 1, 8) * 0.7)
+		end,
+	},
+	VaultLevel = {
+		Id = "VaultLevel",
+		Name = "Energy Vault Silo",
+		Description = "Expands uncollected resource capacity for bigger payouts.",
+		MaxLevel = 10,
+		BaseCost = 90,
+		CostGrowth = 2.15,
+		Currency = "Energy",
+		ValueAtLevel = function(lvl: number): number
+			return math.floor(400 * (2.2 ^ (math.clamp(lvl, 1, 10) - 1)))
+		end,
+		FormatValue = function(lvl: number): string
+			local v = math.floor(400 * (2.2 ^ (math.clamp(lvl, 1, 10) - 1)))
+			if v >= 1_000_000 then
+				return string.format("%.1fM Cap", v / 1_000_000)
+			elseif v >= 1_000 then
+				return string.format("%.1fK Cap", v / 1_000)
+			end
+			return `{v} Cap`
+		end,
+	},
+	FloorLevel = {
+		Id = "FloorLevel",
+		Name = "Expandable Floors",
+		Description = "Builds towering upper decks with neon jump-pads and panoramic glow.",
+		MaxLevel = 3,
+		BaseCost = 1800,
+		CostGrowth = 5.5,
+		Currency = "Energy",
+		ValueAtLevel = function(lvl: number): number
+			return math.clamp(lvl, 1, 3)
+		end,
+		FormatValue = function(lvl: number): string
+			return `{math.clamp(lvl, 1, 3)} / 3 Floors`
+		end,
+	},
+	SpeedLevel = {
+		Id = "SpeedLevel",
+		Name = "Hyper-Stride Boots",
+		Description = "Run faster carrying creatures home and intercepting raiders.",
+		MaxLevel = 8,
+		BaseCost = 120,
+		CostGrowth = 1.85,
+		Currency = "Energy",
+		ValueAtLevel = function(lvl: number): number
+			return 20 + (math.clamp(lvl, 1, 8) - 1) * 2.2 -- 20 -> 35.4 walkspeed
+		end,
+		FormatValue = function(lvl: number): string
+			return string.format("%.0f SPD", 20 + (math.clamp(lvl, 1, 8) - 1) * 2.2)
+		end,
+	},
+}
+
+local TRACK_ORDER: { string } = {
+	"SlotsLevel",
+	"VaultLevel",
+	"ShieldLevel",
+	"GateLevel",
+	"SpeedLevel",
+	"FloorLevel",
+}
+
+local THEMES: { [string]: ThemeDefinition } = {
+	neon_cyber = {
+		Id = "neon_cyber",
+		Name = "Neon Cyber",
+		FloorColor = { 24, 30, 48 },
+		WallColor = { 34, 44, 72 },
+		NeonColor = { 38, 224, 255 },
+		SecondaryNeon = { 212, 74, 255 },
+		ShardCost = 0,
+		RequiresVip = false,
+		RequiresPassKey = nil,
+	},
+	emerald_bio = {
+		Id = "emerald_bio",
+		Name = "Verdant Bio-Lab",
+		FloorColor = { 20, 42, 36 },
+		WallColor = { 30, 66, 54 },
+		NeonColor = { 58, 245, 152 },
+		SecondaryNeon = { 172, 255, 108 },
+		ShardCost = 35,
+		RequiresVip = false,
+		RequiresPassKey = nil,
+	},
+	cryo_crystal = {
+		Id = "cryo_crystal",
+		Name = "Cryo Prism",
+		FloorColor = { 26, 46, 68 },
+		WallColor = { 48, 86, 124 },
+		NeonColor = { 142, 244, 255 },
+		SecondaryNeon = { 98, 178, 255 },
+		ShardCost = 55,
+		RequiresVip = false,
+		RequiresPassKey = nil,
+	},
+	solar_gold = {
+		Id = "solar_gold",
+		Name = "Solar Sovereign",
+		FloorColor = { 44, 34, 26 },
+		WallColor = { 76, 56, 36 },
+		NeonColor = { 255, 206, 58 },
+		SecondaryNeon = { 255, 128, 42 },
+		ShardCost = 0,
+		RequiresVip = true,
+		RequiresPassKey = "VIP",
+	},
+	void_mythic = {
+		Id = "void_mythic",
+		Name = "Void Singularity",
+		FloorColor = { 18, 14, 34 },
+		WallColor = { 38, 24, 74 },
+		NeonColor = { 186, 76, 255 },
+		SecondaryNeon = { 98, 255, 244 },
+		ShardCost = 120,
+		RequiresVip = false,
+		RequiresPassKey = "THEME_PACK",
+	},
+}
+
+local DECORATIONS: { [string]: DecorationDefinition } = {
+	holo_palm = {
+		Id = "holo_palm",
+		Name = "Holo Crystal Tree",
+		Description = "A softly glowing futuristic courtyard tree.",
+		ShardCost = 15,
+		RequiresVip = false,
+		Color = { 62, 240, 178 },
+		Style = "tree",
+	},
+	neon_fountain = {
+		Id = "neon_fountain",
+		Name = "Plasma Fountain",
+		Description = "Floating rings spraying sparkling light particles.",
+		ShardCost = 30,
+		RequiresVip = false,
+		Color = { 68, 214, 255 },
+		Style = "fountain",
+	},
+	star_arch = {
+		Id = "star_arch",
+		Name = "Starlight Archway",
+		Description = "Heroic welcome arch above your front speedway.",
+		ShardCost = 45,
+		RequiresVip = false,
+		Color = { 214, 96, 255 },
+		Style = "arch",
+	},
+	solar_obelisk = {
+		Id = "solar_obelisk",
+		Name = "Sovereign Obelisk",
+		Description = "Golden VIP courtyard monument with rotating apex.",
+		ShardCost = 0,
+		RequiresVip = true,
+		Color = { 255, 212, 68 },
+		Style = "obelisk",
+	},
+}
+
+local TROPHIES: { [string]: TrophyDefinition } = {
+	first_capture = {
+		Id = "first_capture",
+		Name = "First Spark",
+		RequirementText = "Collect your first creature from the Rift.",
+		Color = { 64, 224, 255 },
+	},
+	first_fusion = {
+		Id = "first_fusion",
+		Name = "Alchemist",
+		RequirementText = "Fuse 3 identical creatures into Mk.II.",
+		Color = { 188, 92, 255 },
+	},
+	defender_hero = {
+		Id = "defender_hero",
+		Name = "Vault Guardian",
+		RequirementText = "Intercept a raider before they escape.",
+		Color = { 72, 235, 145 },
+	},
+	boss_slayer = {
+		Id = "boss_slayer",
+		Name = "Rift Vanquisher",
+		RequirementText = "Help the server defeat a Co-op Void Boss.",
+		Color = { 255, 92, 168 },
+	},
+	prestige_crown = {
+		Id = "prestige_crown",
+		Name = "Ascended Architect",
+		RequirementText = "Reach Prestige Level 1.",
+		Color = { 255, 215, 64 },
+	},
+	egg_hunter = {
+		Id = "egg_hunter",
+		Name = "Secret Seeker",
+		RequirementText = "Discover all 3 hidden Biome Easter Eggs.",
+		Color = { 120, 255, 248 },
+	},
+	codex_master = {
+		Id = "codex_master",
+		Name = "Nexus Master",
+		RequirementText = "Discover all 15 launch creatures in the Codex.",
+		Color = { 255, 242, 150 },
+	},
+}
+
+local Upgrades = {
+	Tracks = TRACKS,
+	TrackOrder = TRACK_ORDER,
+	Themes = THEMES,
+	Decorations = DECORATIONS,
+	Trophies = TROPHIES,
+}
+
+function Upgrades.GetCost(trackId: string, currentLevel: number): number?
+	local track = TRACKS[trackId]
+	if not track then
+		return nil
+	end
+	if currentLevel >= track.MaxLevel then
+		return nil
+	end
+	local safeLevel = math.max(1, math.floor(currentLevel))
+	return math.floor(track.BaseCost * (track.CostGrowth ^ (safeLevel - 1)) + 0.5)
+end
+
+function Upgrades.RequiredFloorForSlots(slotsLevel: number): number
+	local slots = TRACKS.SlotsLevel.ValueAtLevel(slotsLevel)
+	if slots <= 4 then
+		return 1
+	elseif slots <= 8 then
+		return 2
+	else
+		return 3
+	end
+end
+
+return table.freeze(Upgrades)

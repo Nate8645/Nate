@@ -1,0 +1,12 @@
+{
+  "_comment": "Copy to .mcp.json on your local Windows/macOS machine after enabling Roblox Studio Assistant -> ... -> Manage MCP Servers -> Enable Studio as MCP server (Nov 2026 built-in MCP server, replaces archived studio-rust-mcp-server).",
+  "mcpServers": {
+    "Roblox_Studio": {
+      "command": "cmd.exe",
+      "args": ["/c", "%LOCALAPPDATA%\\Roblox\\mcp.bat"]
+    }
+  },
+  "_macos_alternative": {
+    "command": "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP"
+  }
+}

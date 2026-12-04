@@ -1,0 +1,657 @@
+--[[
+	MockRoblox.luau
+	Headless Roblox Engine Runtime Mock for executing real STEAL & SURVIVE 2027
+	Luau modules inside the official Luau 0.748 CLI VM.
+
+	NOTE: This file is test infrastructure ONLY (never shipped inside .rbxl/.rbxlx).
+	Clearly distinguish local mock-runtime tests from live Roblox Studio playtests.
+]]
+
+local MockRoblox = {}
+
+-- Signal implementation
+local function newSignal()
+	local sig = { _listeners = {} }
+	function sig:Connect(fn)
+		local conn = { Connected = true, _fn = fn }
+		table.insert(self._listeners, conn)
+		function conn:Disconnect()
+			conn.Connected = false
+		end
+		return conn
+	end
+	function sig:Fire(...)
+		local snapshot = {}
+		for _, c in ipairs(self._listeners) do
+			if c.Connected then
+				table.insert(snapshot, c._fn)
+			end
+		end
+		for _, fn in ipairs(snapshot) do
+			fn(...)
+		end
+	end
+	return sig
+end
+
+-- Vector3
+local Vector3MT = {}
+Vector3MT.__index = function(self, k)
+	if k == "Magnitude" then
+		return math.sqrt(self.X * self.X + self.Y * self.Y + self.Z * self.Z)
+	elseif k == "Unit" then
+		local m = math.sqrt(self.X * self.X + self.Y * self.Y + self.Z * self.Z)
+		if m < 1e-9 then
+			return setmetatable({ X = 0, Y = 0, Z = 0 }, Vector3MT)
+		end
+		return setmetatable({ X = self.X / m, Y = self.Y / m, Z = self.Z / m }, Vector3MT)
+	end
+	return nil
+end
+Vector3MT.__add = function(a, b)
+	return setmetatable({ X = a.X + b.X, Y = a.Y + b.Y, Z = a.Z + b.Z }, Vector3MT)
+end
+Vector3MT.__sub = function(a, b)
+	return setmetatable({ X = a.X - b.X, Y = a.Y - b.Y, Z = a.Z - b.Z }, Vector3MT)
+end
+Vector3MT.__mul = function(a, b)
+	if type(a) == "number" then
+		return setmetatable({ X = a * b.X, Y = a * b.Y, Z = a * b.Z }, Vector3MT)
+	elseif type(b) == "number" then
+		return setmetatable({ X = a.X * b, Y = a.Y * b, Z = a.Z * b }, Vector3MT)
+	end
+	return setmetatable({ X = a.X * b.X, Y = a.Y * b.Y, Z = a.Z * b.Z }, Vector3MT)
+end
+
+local Vector3Lib = {
+	new = function(x, y, z)
+		return setmetatable({ X = x or 0, Y = y or 0, Z = z or 0 }, Vector3MT)
+	end,
+	zero = setmetatable({ X = 0, Y = 0, Z = 0 }, Vector3MT),
+}
+
+-- Vector2
+local Vector2Lib = {
+	new = function(x, y)
+		return { X = x or 0, Y = y or 0 }
+	end,
+}
+
+-- CFrame (position-accurate lightweight transform)
+local CFrameMT = {}
+CFrameMT.__index = function(self, k)
+	if k == "Position" then
+		return self._pos
+	elseif k == "X" then
+		return self._pos.X
+	elseif k == "Y" then
+		return self._pos.Y
+	elseif k == "Z" then
+		return self._pos.Z
+	end
+	return nil
+end
+CFrameMT.__mul = function(a, b)
+	if getmetatable(b) == CFrameMT then
+		local p = a._pos + b._pos
+		return setmetatable({ _pos = p }, CFrameMT)
+	end
+	return a
+end
+local CFrameLib = {
+	new = function(a, b, c)
+		if type(a) == "table" and a.X ~= nil then
+			return setmetatable({ _pos = Vector3Lib.new(a.X, a.Y, a.Z) }, CFrameMT)
+		end
+		return setmetatable({ _pos = Vector3Lib.new(a or 0, b or 0, c or 0) }, CFrameMT)
+	end,
+	Angles = function(_rx, _ry, _rz)
+		return setmetatable({ _pos = Vector3Lib.new(0, 0, 0) }, CFrameMT)
+	end,
+	lookAt = function(at, _target)
+		return setmetatable({ _pos = Vector3Lib.new(at.X, at.Y, at.Z) }, CFrameMT)
+	end,
+}
+
+-- Color3 / UDim / UDim2 / Sequences
+local Color3Lib = {
+	fromRGB = function(r, g, b)
+		return { R = (r or 0) / 255, G = (g or 0) / 255, B = (b or 0) / 255 }
+	end,
+	new = function(r, g, b)
+		return { R = r or 0, G = g or 0, B = b or 0 }
+	end,
+}
+local UDimLib = {
+	new = function(s, o)
+		return { Scale = s or 0, Offset = o or 0 }
+	end,
+}
+local UDim2Lib = {
+	new = function(xs, xo, ys, yo)
+		return { X = { Scale = xs or 0, Offset = xo or 0 }, Y = { Scale = ys or 0, Offset = yo or 0 } }
+	end,
+	fromOffset = function(x, y)
+		return { X = { Scale = 0, Offset = x or 0 }, Y = { Scale = 0, Offset = y or 0 } }
+	end,
+	fromScale = function(x, y)
+		return { X = { Scale = x or 0, Offset = 0 }, Y = { Scale = y or 0, Offset = 0 } }
+	end,
+}
+local ColorSequenceLib = {
+	new = function(a, b)
+		return { a, b }
+	end,
+}
+local ColorSequenceKeypointLib = {
+	new = function(t, c)
+		return { Time = t, Value = c }
+	end,
+}
+local NumberSequenceLib = {
+	new = function(v)
+		return { v }
+	end,
+}
+local NumberSequenceKeypointLib = {
+	new = function(t, v)
+		return { Time = t, Value = v }
+	end,
+}
+local NumberRangeLib = {
+	new = function(a, b)
+		return { Min = a, Max = b or a }
+	end,
+}
+local TweenInfoLib = {
+	new = function(...)
+		return { ... }
+	end,
+}
+
+-- Dynamic Enum table returning stable token objects
+local enumCache = {}
+local EnumLib = setmetatable({}, {
+	__index = function(_, enumName)
+		local group = enumCache[enumName]
+		if not group then
+			group = setmetatable({}, {
+				__index = function(g, itemName)
+					local tok = { Name = itemName, EnumType = enumName }
+					rawset(g, itemName, tok)
+					return tok
+				end,
+			})
+			enumCache[enumName] = group
+		end
+		return group
+	end,
+})
+
+-- Instance hierarchy implementation
+local BASE_PART_CLASSES = {
+	Part = true,
+	MeshPart = true,
+	SpawnLocation = true,
+	WedgePart = true,
+}
+
+local function createInstance(className, name)
+	local children = {}
+	local attrs = {}
+	local props = {
+		ClassName = className,
+		Name = name or className,
+		Parent = nil,
+		Position = Vector3Lib.new(0, 0, 0),
+		Size = Vector3Lib.new(1, 1, 1),
+		CFrame = CFrameLib.new(0, 0, 0),
+		PrimaryPart = nil,
+		Source = "",
+		Value = nil,
+		Text = "",
+		Transparency = 0,
+		Enabled = true,
+		Visible = true,
+		WalkSpeed = 20,
+		AssemblyLinearVelocity = Vector3Lib.new(0, 0, 0),
+	}
+
+	if className == "RemoteEvent" then
+		props.OnServerEvent = newSignal()
+		props.OnClientEvent = newSignal()
+	elseif className == "ProximityPrompt" then
+		props.Triggered = newSignal()
+	elseif className == "TextButton" then
+		props.Activated = newSignal()
+		props.MouseEnter = newSignal()
+		props.MouseLeave = newSignal()
+		props.MouseButton1Down = newSignal()
+		props.MouseButton1Up = newSignal()
+	elseif className == "Sound" then
+		props.Ended = newSignal()
+		props.IsPlaying = false
+	end
+
+	local methods = {}
+	function methods:IsA(targetClass)
+		if props.ClassName == targetClass or targetClass == "Instance" then
+			return true
+		end
+		if targetClass == "BasePart" and BASE_PART_CLASSES[props.ClassName] then
+			return true
+		end
+		return false
+	end
+	function methods:FindFirstChild(childName)
+		for _, c in ipairs(children) do
+			if c.Name == childName then
+				return c
+			end
+		end
+		return nil
+	end
+	function methods:FindFirstChildOfClass(cls)
+		for _, c in ipairs(children) do
+			if c.ClassName == cls then
+				return c
+			end
+		end
+		return nil
+	end
+	function methods:WaitForChild(childName, _timeout)
+		return methods.FindFirstChild(self, childName)
+	end
+	function methods:GetChildren()
+		local copy = {}
+		for i, c in ipairs(children) do
+			copy[i] = c
+		end
+		return copy
+	end
+	function methods:GetDescendants()
+		local out = {}
+		local function walk(list)
+			for _, c in ipairs(list) do
+				table.insert(out, c)
+				walk(c:GetChildren())
+			end
+		end
+		walk(children)
+		return out
+	end
+	function methods:ClearAllChildren()
+		for i = #children, 1, -1 do
+			children[i].Parent = nil
+		end
+	end
+	function methods:Destroy()
+		self:ClearAllChildren()
+		self.Parent = nil
+	end
+	function methods:SetAttribute(k, v)
+		attrs[k] = v
+	end
+	function methods:GetAttribute(k)
+		return attrs[k]
+	end
+	function methods:PivotTo(cf)
+		props.CFrame = cf
+		props.Position = cf.Position
+		if props.PrimaryPart then
+			props.PrimaryPart.CFrame = cf
+			props.PrimaryPart.Position = cf.Position
+		end
+	end
+	function methods:GetPropertyChangedSignal(_prop)
+		return newSignal()
+	end
+	function methods:FireClient(...)
+		if props.OnClientEvent then
+			props.OnClientEvent:Fire(...)
+		end
+	end
+	function methods:FireAllClients(...)
+		if props.OnClientEvent then
+			props.OnClientEvent:Fire(...)
+		end
+	end
+	function methods:FireServer(...)
+		if props.OnServerEvent then
+			props.OnServerEvent:Fire(...)
+		end
+	end
+	function methods:Play()
+		props.IsPlaying = true
+	end
+	function methods:Stop()
+		props.IsPlaying = false
+	end
+	function methods:_removeChild(target)
+		for i, c in ipairs(children) do
+			if c == target then
+				table.remove(children, i)
+				return
+			end
+		end
+	end
+	function methods:_addChild(target)
+		table.insert(children, target)
+	end
+
+	local proxy = {}
+	setmetatable(proxy, {
+		__index = function(_, k)
+			if methods[k] ~= nil then
+				return methods[k]
+			end
+			if props[k] ~= nil then
+				return props[k]
+			end
+			for _, c in ipairs(children) do
+				if c.Name == k then
+					return c
+				end
+			end
+			return nil
+		end,
+		__newindex = function(self, k, v)
+			if k == "Parent" then
+				local old = props.Parent
+				if old == v then
+					return
+				end
+				if old ~= nil and old._removeChild then
+					old:_removeChild(self)
+				end
+				props.Parent = v
+				if v ~= nil and v._addChild then
+					v:_addChild(self)
+				end
+			elseif k == "CFrame" then
+				props.CFrame = v
+				if type(v) == "table" and v.Position then
+					props.Position = v.Position
+				end
+			else
+				props[k] = v
+			end
+		end,
+		__tostring = function()
+			return `{props.ClassName}({props.Name})`
+		end,
+	})
+	return proxy
+end
+
+function MockRoblox.CreateEnvironment()
+	local services = {}
+	local tags = {}
+	local playersList = {}
+	local guidSeq = 0
+	local delayedTasks = {}
+	local capturedWarns = {}
+
+	local gameObj = createInstance("DataModel", "Game")
+	local ws = createInstance("Workspace", "Workspace")
+	ws.Parent = gameObj
+	services.Workspace = ws
+
+	local function makeService(name)
+		local s = createInstance(name, name)
+		s.Parent = gameObj
+		services[name] = s
+		return s
+	end
+
+	makeService("ReplicatedStorage")
+	makeService("ServerScriptService")
+	makeService("ServerStorage")
+	makeService("StarterGui")
+	makeService("StarterPlayer")
+	makeService("Lighting")
+	makeService("SoundService")
+
+	local playersSvc = makeService("Players")
+	playersSvc.PlayerAdded = newSignal()
+	playersSvc.PlayerRemoving = newSignal()
+	function playersSvc:GetPlayers()
+		local out = {}
+		for i, p in ipairs(playersList) do
+			out[i] = p
+		end
+		return out
+	end
+	function playersSvc:GetPlayerByUserId(uid)
+		for _, p in ipairs(playersList) do
+			if p.UserId == uid then
+				return p
+			end
+		end
+		return nil
+	end
+
+	local runSvc = makeService("RunService")
+	runSvc.Heartbeat = newSignal()
+	function runSvc:IsStudio()
+		return true
+	end
+	function runSvc:IsServer()
+		return true
+	end
+
+	local httpSvc = makeService("HttpService")
+	function httpSvc:GenerateGUID(_wrap)
+		guidSeq += 1
+		return string.format("a1b2c3d4-%04d-4000-8000-%012d", guidSeq % 10000, guidSeq)
+	end
+
+	local collSvc = makeService("CollectionService")
+	function collSvc:AddTag(inst, tag)
+		tags[tag] = tags[tag] or {}
+		table.insert(tags[tag], inst)
+	end
+	function collSvc:GetTagged(tag)
+		return tags[tag] or {}
+	end
+
+	local marketSvc = makeService("MarketplaceService")
+	marketSvc.PromptGamePassPurchaseFinished = newSignal()
+	marketSvc.ProcessReceipt = nil
+	marketSvc._ownedPasses = {}
+	function marketSvc:UserOwnsGamePassAsync(userId, passId)
+		return marketSvc._ownedPasses[userId] ~= nil and marketSvc._ownedPasses[userId][passId] == true
+	end
+	function marketSvc:PromptGamePassPurchase(_player, _passId)
+		return true
+	end
+	function marketSvc:PromptProductPurchase(_player, _prodId)
+		return true
+	end
+
+	local policySvc = makeService("PolicyService")
+	policySvc._override = {}
+	function policySvc:GetPolicyInfoForPlayerAsync(player)
+		return policySvc._override[player.UserId]
+			or { ArePaidRandomItemsRestricted = false, IsPaidItemTradingAllowed = true }
+	end
+
+	local dsSvc = makeService("DataStoreService")
+	function dsSvc:GetOrderedDataStore(_name)
+		return {
+			SetAsync = function() end,
+		}
+	end
+
+	local analyticsSvc = makeService("AnalyticsService")
+	function analyticsSvc:LogOnboardingFunnelStepEvent() end
+	function analyticsSvc:LogEconomyEvent() end
+	function analyticsSvc:LogCustomEvent() end
+
+	local textSvc = makeService("TextService")
+	function textSvc:FilterStringAsync(txt)
+		return {
+			GetNonChatStringForBroadcastAsync = function()
+				return txt
+			end,
+		}
+	end
+
+	local tweenSvc = makeService("TweenService")
+	function tweenSvc:Create()
+		return {
+			Completed = newSignal(),
+			Play = function() end,
+		}
+	end
+
+	function gameObj:GetService(name)
+		return services[name] or makeService(name)
+	end
+	function gameObj:BindToClose(_fn) end
+
+	local taskLib = {
+		wait = function(dt)
+			return dt or 0.016
+		end,
+		spawn = function(fn, ...)
+			-- In deterministic tests, avoid spinning infinite server loops automatically
+			table.insert(delayedTasks, { fn = fn, args = { ... } })
+		end,
+		delay = function(sec, fn, ...)
+			table.insert(delayedTasks, { delay = sec, fn = fn, args = { ... } })
+		end,
+	}
+
+	local moduleCache = {}
+	local customEnv
+
+	local function rbxRequire(modInst)
+		if moduleCache[modInst] ~= nil then
+			return moduleCache[modInst]
+		end
+		assert(
+			type(modInst) == "table" and modInst.ClassName == "ModuleScript",
+			`Invalid require target: {tostring(modInst)}`
+		)
+		local chunk, err = loadstring(modInst.Source, `@{modInst.Name}.luau`)
+		if not chunk then
+			error(`Syntax error compiling {modInst.Name}: {tostring(err)}`)
+		end
+		local modEnv = setmetatable({ script = modInst }, { __index = customEnv })
+		setfenv(chunk, modEnv)
+		local result = chunk()
+		moduleCache[modInst] = result
+		return result
+	end
+
+	customEnv = setmetatable({
+		game = gameObj,
+		workspace = ws,
+		Instance = { new = createInstance },
+		Vector3 = Vector3Lib,
+		Vector2 = Vector2Lib,
+		CFrame = CFrameLib,
+		Color3 = Color3Lib,
+		UDim = UDimLib,
+		UDim2 = UDim2Lib,
+		ColorSequence = ColorSequenceLib,
+		ColorSequenceKeypoint = ColorSequenceKeypointLib,
+		NumberSequence = NumberSequenceLib,
+		NumberSequenceKeypoint = NumberSequenceKeypointLib,
+		NumberRange = NumberRangeLib,
+		TweenInfo = TweenInfoLib,
+		Enum = EnumLib,
+		task = taskLib,
+		require = rbxRequire,
+		warn = function(...)
+			local parts = {}
+			for i = 1, select("#", ...) do
+				parts[i] = tostring(select(i, ...))
+			end
+			table.insert(capturedWarns, table.concat(parts, " "))
+		end,
+	}, { __index = getfenv(0) })
+
+	local function addMockPlayer(userId, name, pos)
+		local p = createInstance("Player", name)
+		p.UserId = userId
+		p.DisplayName = name
+		p.Kicked = false
+		p.KickReason = nil
+		function p:Kick(reason)
+			p.Kicked = true
+			p.KickReason = reason
+		end
+
+		local char = createInstance("Model", name)
+		local hrp = createInstance("Part", "HumanoidRootPart")
+		local spawnPos = pos or Vector3Lib.new(0, 4, 0)
+		hrp.CFrame = CFrameLib.new(spawnPos)
+		hrp.Parent = char
+		local hum = createInstance("Humanoid", "Humanoid")
+		hum.WalkSpeed = 20
+		hum.Parent = char
+		char.PrimaryPart = hrp
+		char.Parent = ws
+		p.Character = char
+		p.CharacterAdded = newSignal()
+		p.Parent = playersSvc
+
+		table.insert(playersList, p)
+		return p
+	end
+
+	local function removeMockPlayer(userId)
+		for i, p in ipairs(playersList) do
+			if p.UserId == userId then
+				p.Parent = nil
+				if p.Character then
+					p.Character:Destroy()
+				end
+				table.remove(playersList, i)
+				return
+			end
+		end
+	end
+
+	local function mountSourceTree(entries)
+		for _, entry in ipairs(entries) do
+			local parts = string.split(entry.path, "/")
+			local parent = gameObj:GetService(parts[1])
+			for i = 2, #parts - 1 do
+				local child = parent:FindFirstChild(parts[i])
+				if not child then
+					child = createInstance("Folder", parts[i])
+					child.Parent = parent
+				end
+				parent = child
+			end
+			local leafName = parts[#parts]
+			local inst = createInstance(entry.className, leafName)
+			inst.Source = entry.source
+			inst.Parent = parent
+		end
+	end
+
+	return {
+		game = gameObj,
+		workspace = ws,
+		env = customEnv,
+		require = rbxRequire,
+		mountSourceTree = mountSourceTree,
+		addMockPlayer = addMockPlayer,
+		removeMockPlayer = removeMockPlayer,
+		getWarns = function()
+			return capturedWarns
+		end,
+		clearWarns = function()
+			table.clear(capturedWarns)
+		end,
+		Vector3 = Vector3Lib,
+		CFrame = CFrameLib,
+		Enum = EnumLib,
+	}
+end
+
+return MockRoblox

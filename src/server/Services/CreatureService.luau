@@ -1,0 +1,785 @@
+--!strict
+--[[
+	CreatureService.luau
+	STEAL & SURVIVE 2027 — Wild Creature Spawner, Carry-Home Mechanic,
+	Auto/Manual Pedestal Deployment, Vault-Lock Protection, Codex Discovery
+	& Deterministic 3-to-1 Creature Fusion (Mk.I -> Mk.II -> Mk.III).
+]]
+
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+local Types = require(Shared:WaitForChild("Types"))
+local Rarities = require(Shared:WaitForChild("Config"):WaitForChild("Rarities"))
+local Creatures = require(Shared:WaitForChild("Config"):WaitForChild("Creatures"))
+local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
+local EconomyCalc = require(Shared:WaitForChild("Util"):WaitForChild("EconomyCalc"))
+local CreatureModelBuilder = require(Shared:WaitForChild("Procedural"):WaitForChild("CreatureModelBuilder"))
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local SecurityService = require(script.Parent:WaitForChild("SecurityService"))
+local BaseService = require(script.Parent:WaitForChild("BaseService"))
+local WorldBuilder = require(script.Parent:WaitForChild("WorldBuilder"))
+local AnalyticsWrapper = require(script.Parent:WaitForChild("AnalyticsServiceWrapper"))
+
+export type WildSpawn = {
+	SpawnId: string,
+	SpeciesId: string,
+	Variant: Types.VariantId,
+	Biome: string,
+	Position: Vector3,
+	ExpiresAt: number,
+	Model: Model?,
+}
+
+export type CarriedWild = {
+	SpeciesId: string,
+	Variant: Types.VariantId,
+	PickedAt: number,
+	TrailModel: Model?,
+}
+
+export type CreatureCallbacks = {
+	OnStateChanged: ((userId: number) -> ())?,
+	OnToast: ((userId: number, title: string, body: string, kind: string?) -> ())?,
+	OnSound: ((userId: number, soundKey: string) -> ())?,
+	OnGlobalAnnounce: ((message: string, colorRgb: { number }) -> ())?,
+	OnWalkSpeedRefresh: ((player: Player) -> ())?,
+	GetActiveEventId: (() -> string?)?,
+	IsCarryingRaidLoot: ((userId: number) -> boolean)?,
+}
+
+local CreatureService = {}
+
+local wildSpawns: { [string]: WildSpawn } = {}
+local wildCount = 0
+local carryingByUser: { [number]: CarriedWild } = {}
+local wildFolder: Folder? = nil
+local callbacks: CreatureCallbacks = {}
+local nowFn: () -> number = os.clock
+
+function CreatureService.Init(cbs: CreatureCallbacks?)
+	callbacks = cbs or {}
+	local existing = workspace:FindFirstChild("SS27_WildCreatures")
+	if existing then
+		existing:Destroy()
+	end
+	local f = Instance.new("Folder")
+	f.Name = "SS27_WildCreatures"
+	f.Parent = workspace
+	wildFolder = f
+end
+
+function CreatureService.SetClockForTesting(fn: () -> number)
+	nowFn = fn
+end
+
+function CreatureService.ResetForTesting()
+	for _, w in pairs(wildSpawns) do
+		if w.Model then
+			w.Model:Destroy()
+		end
+	end
+	table.clear(wildSpawns)
+	wildCount = 0
+	for _, c in pairs(carryingByUser) do
+		if c.TrailModel then
+			c.TrailModel:Destroy()
+		end
+	end
+	table.clear(carryingByUser)
+	nowFn = os.clock
+end
+
+function CreatureService.RollRarity(
+	pityCounter: number?,
+	inSecretIsland: boolean?,
+	roll01: number?
+): Types.RarityId
+	local pity = pityCounter or 0
+	if pity >= Constants.PITY_EPIC_THRESHOLD then
+		return "Epic"
+	elseif pity >= Constants.PITY_RARE_THRESHOLD then
+		return "Rare"
+	end
+
+	local entries: { MathUtil.WeightedEntry<Types.RarityId> } = {}
+	for _, id in ipairs(Rarities.Order) do
+		local cfg = Rarities.ById[id]
+		local weight = cfg.Weight
+		if inSecretIsland then
+			-- Boost high-rarity discovery inside the free Astral Secret Island event!
+			if id == "Secret" then
+				weight *= 14
+			elseif id == "Divine" or id == "Mythic" then
+				weight *= 5
+			elseif id == "Legendary" or id == "Epic" then
+				weight *= 2.5
+			elseif id == "Common" then
+				weight *= 0.25
+			end
+		end
+		table.insert(entries, { Item = id, Weight = weight })
+	end
+
+	return MathUtil.PickWeighted(entries, roll01) or "Common"
+end
+
+function CreatureService.RollVariant(activeEventId: string?, roll01: number?): Types.VariantId
+	local r = if roll01 ~= nil then roll01 else math.random()
+	local goldChance = Constants.VARIANT_CHANCE_GOLDEN
+	if activeEventId == "GoldenSurge" then
+		goldChance *= Constants.GOLDEN_SURGE_MULTIPLIER
+	end
+	if r < Constants.VARIANT_CHANCE_RADIANT then
+		return "Radiant"
+	elseif r < Constants.VARIANT_CHANCE_RADIANT + goldChance then
+		return "Golden"
+	elseif r < Constants.VARIANT_CHANCE_RADIANT + goldChance + Constants.VARIANT_CHANCE_GIANT then
+		return "Giant"
+	end
+	return "Normal"
+end
+
+function CreatureService.PickSpeciesForRarity(rarityId: Types.RarityId): Types.CreatureDefinition
+	local bucket = Creatures.GetByRarity(rarityId)
+	if #bucket == 0 then
+		return Creatures.GetAll()[1]
+	end
+	return bucket[math.random(1, #bucket)]
+end
+
+function CreatureService.DespawnWild(spawnId: string)
+	local w = wildSpawns[spawnId]
+	if not w then
+		return
+	end
+	if w.Model then
+		w.Model:Destroy()
+	end
+	wildSpawns[spawnId] = nil
+	wildCount = math.max(0, wildCount - 1)
+end
+
+function CreatureService.SpawnWildCreature(forcedBiome: string?, forcedRarity: Types.RarityId?): WildSpawn?
+	if wildCount >= Constants.MAX_WILD_CREATURES and forcedBiome ~= "AstralSecret" then
+		return nil
+	end
+
+	local inSecret = forcedBiome == "AstralSecret"
+	local activeEvent = if callbacks.GetActiveEventId then callbacks.GetActiveEventId() else nil
+	local rarityId = forcedRarity or CreatureService.RollRarity(0, inSecret)
+	local def = CreatureService.PickSpeciesForRarity(rarityId)
+	local variant = CreatureService.RollVariant(activeEvent)
+
+	local biome = forcedBiome or (if def.Biome == "AstralSecret" and not inSecret then "Nexus" else def.Biome)
+	local spawnPos = WorldBuilder.GetRandomBiomeSpawnPoint(biome)
+	local spawnId = DataService.GenerateUniqueId("wild")
+
+	local rarityCfg = Rarities.ById[def.Rarity]
+	local perSec = def.BaseIncome * EconomyCalc.GetVariantMultiplier(variant)
+
+	local model = CreatureModelBuilder.Build(def.Id, CFrame.new(spawnPos), {
+		Stage = 1,
+		Variant = variant,
+		ShowBillboard = true,
+		ShowIncomeText = `+{MathUtil.FormatCompact(perSec)}/s`,
+	})
+	model:SetAttribute("SpawnId", spawnId)
+	CollectionService:AddTag(model, Constants.TAG_WILD_CREATURE)
+	if wildFolder then
+		model.Parent = wildFolder
+	end
+
+	local record: WildSpawn = {
+		SpawnId = spawnId,
+		SpeciesId = def.Id,
+		Variant = variant,
+		Biome = biome,
+		Position = spawnPos,
+		ExpiresAt = nowFn() + Constants.WILD_CREATURE_LIFETIME,
+		Model = model,
+	}
+	wildSpawns[spawnId] = record
+	wildCount += 1
+
+	if model.PrimaryPart then
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "PickupPrompt"
+		prompt.ActionText = "Grab & Carry Home"
+		local vTag = if variant ~= "Normal" then `[{variant}] ` else ""
+		prompt.ObjectText = `{vTag}{def.Name} ({rarityCfg.DisplayName})`
+		prompt.HoldDuration = 0.18
+		prompt.MaxActivationDistance = 12
+		prompt.Parent = model.PrimaryPart
+		prompt.Triggered:Connect(function(player: Player)
+			CreatureService.TryPickupWild(player, spawnId)
+		end)
+	end
+
+	-- Viral global announcement for Epic+ or Radiant spawns!
+	if (rarityCfg.AnnounceGlobally or variant == "Radiant") and callbacks.OnGlobalAnnounce then
+		local vTag = if variant ~= "Normal" then `{string.upper(variant)} ` else ""
+		callbacks.OnGlobalAnnounce(
+			`✨ A {vTag}{rarityCfg.DisplayName} {def.Name} manifested in {biome}!`,
+			rarityCfg.Color
+		)
+	end
+
+	return record
+end
+
+function CreatureService.IsCarrying(userId: number): boolean
+	return carryingByUser[userId] ~= nil
+end
+
+function CreatureService.GetCarryLabel(userId: number): string?
+	local c = carryingByUser[userId]
+	if not c then
+		return nil
+	end
+	local def = Creatures.Get(c.SpeciesId)
+	local name = if def then def.Name else c.SpeciesId
+	local vTag = if c.Variant ~= "Normal" then `[{c.Variant}] ` else ""
+	return `Carrying {vTag}{name} — Return to your Home Pad!`
+end
+
+function CreatureService.TryPickupWild(player: Player, spawnId: string): (boolean, string)
+	local w = wildSpawns[spawnId]
+	if not w then
+		return false, "Someone already grabbed that creature!"
+	end
+	if carryingByUser[player.UserId] then
+		return false, "Drop your current creature at your base first!"
+	end
+	if callbacks.IsCarryingRaidLoot and callbacks.IsCarryingRaidLoot(player.UserId) then
+		return false, "Return your heist loot to base first!"
+	end
+
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile loading..."
+	end
+	if #data.Creatures >= Constants.MAX_INVENTORY_CREATURES then
+		return false, "Inventory full! Fuse 3 duplicates in the Fusion Lab."
+	end
+
+	local playerPos = SecurityService.GetCharacterPosition(player)
+	if playerPos and not SecurityService.IsWithinDistance(playerPos, w.Position, 16) then
+		SecurityService.RecordStrike(player, player.UserId, "Wild creature pickup out of range", 1)
+		return false, "Move closer to pick up that creature!"
+	end
+
+	-- Remove wild spawn atomically so two players can never duplicate the same wild creature
+	local speciesId = w.SpeciesId
+	local variant = w.Variant
+	CreatureService.DespawnWild(spawnId)
+
+	-- Track pity upgrades transparently for free gameplay satisfaction
+	local def = Creatures.Get(speciesId)
+	if def then
+		local rarity = Rarities.ById[def.Rarity]
+		if rarity and rarity.Order >= 3 then
+			data.Stats.PityCounter = 0
+		else
+			data.Stats.PityCounter += 1
+		end
+	end
+
+	-- Small floating companion indicator orbiting player
+	local trailModel: Model? = nil
+	if player.Character and player.Character.PrimaryPart then
+		local m = CreatureModelBuilder.Build(
+			speciesId,
+			player.Character.PrimaryPart.CFrame * CFrame.new(0, 4.2, 2.5),
+			{
+				Stage = 1,
+				Variant = variant,
+				ScaleMultiplier = 0.62,
+				ShowBillboard = false,
+			}
+		)
+		m.Name = `Carried_{player.UserId}`
+		m.Parent = workspace
+		trailModel = m
+	end
+
+	carryingByUser[player.UserId] = {
+		SpeciesId = speciesId,
+		Variant = variant,
+		PickedAt = nowFn(),
+		TrailModel = trailModel,
+	}
+
+	if data.OnboardingStep < 2 then
+		data.OnboardingStep = 2
+		AnalyticsWrapper.LogOnboardingStep(player, 2)
+	end
+
+	if callbacks.OnWalkSpeedRefresh then
+		callbacks.OnWalkSpeedRefresh(player)
+	end
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "creature_pickup")
+	end
+	if callbacks.OnToast then
+		local name = if def then def.Name else speciesId
+		callbacks.OnToast(
+			player.UserId,
+			"Creature Grabbed!",
+			`Sprint back to your Home Drop-Pad with {name}!`,
+			"info"
+		)
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	return true, "Picked up creature."
+end
+
+--[[
+	Directly creates and registers a server-authoritative CreatureInstance
+	with a unique GUID registered in SecurityService's anti-duplication ledger.
+]]
+function CreatureService.GrantCreatureToPlayer(
+	player: Player,
+	speciesId: string,
+	stage: number?,
+	variant: Types.VariantId?,
+	autoDeploy: boolean?
+): (Types.CreatureInstance?, string?)
+	local def = Creatures.Get(speciesId)
+	if not def then
+		return nil, "Unknown creature species."
+	end
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return nil, "Profile not loaded."
+	end
+	if #data.Creatures >= Constants.MAX_INVENTORY_CREATURES then
+		return nil, "Creature storage full."
+	end
+
+	local uid = DataService.GenerateUniqueId("crt")
+	local regOk, regErr = SecurityService.RegisterCreatureUid(uid, player.UserId)
+	if not regOk then
+		return nil, regErr or "UID collision"
+	end
+
+	local assignedSlot: number? = nil
+	if autoDeploy ~= false then
+		local maxSlots = EconomyCalc.ComputeMaxSlots(data)
+		local occupied: { [number]: boolean } = {}
+		for _, c in ipairs(data.Creatures) do
+			if c.SlotIndex ~= nil then
+				occupied[c.SlotIndex] = true
+			end
+		end
+		for s = 1, maxSlots do
+			if not occupied[s] then
+				assignedSlot = s
+				break
+			end
+		end
+	end
+
+	local rarityCfg = Rarities.ById[def.Rarity]
+	local instance: Types.CreatureInstance = {
+		Uid = uid,
+		SpeciesId = speciesId,
+		Stage = math.clamp(math.floor(stage or 1), 1, Constants.MAX_EVOLUTION_STAGE),
+		Variant = variant or "Normal",
+		SlotIndex = assignedSlot,
+		Locked = rarityCfg.Order >= 5, -- Auto-protect Legendary+ creatures from accidental loss!
+		AcquiredAt = os.time(),
+		SkinId = nil,
+	}
+
+	table.insert(data.Creatures, instance)
+	data.Stats.TotalCreaturesCollected += 1
+	data.Trophies.first_capture = true
+
+	-- New Codex discovery bonus Shards!
+	if not data.Codex[speciesId] then
+		data.Codex[speciesId] = true
+		local reward = rarityCfg.CodexShardReward
+		data.Shards = MathUtil.SafeAdd(data.Shards, reward)
+		AnalyticsWrapper.LogEconomy(
+			player,
+			true,
+			"Shards",
+			reward,
+			data.Shards,
+			"Codex",
+			`Discover_{speciesId}`
+		)
+		if callbacks.OnToast then
+			callbacks.OnToast(
+				player.UserId,
+				"NEW CODEX ENTRY!",
+				`Discovered {def.Name} ({rarityCfg.DisplayName})! +{reward} Shards`,
+				"gold"
+			)
+		end
+
+		-- Check if all launch creatures discovered
+		local discoveredCount = 0
+		for _, flag in pairs(data.Codex) do
+			if flag then
+				discoveredCount += 1
+			end
+		end
+		if discoveredCount >= Creatures.GetCount() then
+			data.Trophies.codex_master = true
+		end
+	end
+
+	if assignedSlot ~= nil and data.OnboardingStep < 3 then
+		data.OnboardingStep = 3
+		AnalyticsWrapper.LogOnboardingStep(player, 3)
+	end
+
+	BaseService.RefreshDeployedCreatures(player.UserId)
+	return instance, nil
+end
+
+function CreatureService.TryDepositCarried(player: Player): (boolean, string)
+	local carried = carryingByUser[player.UserId]
+	if not carried then
+		return false, "You are not carrying a creature."
+	end
+
+	local inst, err =
+		CreatureService.GrantCreatureToPlayer(player, carried.SpeciesId, 1, carried.Variant, true)
+	if not inst then
+		return false, err or "Could not deposit creature."
+	end
+
+	if carried.TrailModel then
+		carried.TrailModel:Destroy()
+	end
+	carryingByUser[player.UserId] = nil
+
+	if callbacks.OnWalkSpeedRefresh then
+		callbacks.OnWalkSpeedRefresh(player)
+	end
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "creature_deploy")
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+
+	local def = Creatures.Get(inst.SpeciesId)
+	local name = if def then def.Name else inst.SpeciesId
+	local where = if inst.SlotIndex then `deployed to Slot #{inst.SlotIndex}` else "stored in your Codex"
+	return true, `{name} {where}!`
+end
+
+function CreatureService.ToggleLock(player: Player, creatureUid: string): (boolean, string)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+	for _, c in ipairs(data.Creatures) do
+		if c.Uid == creatureUid then
+			c.Locked = not c.Locked
+			BaseService.RefreshDeployedCreatures(player.UserId)
+			if callbacks.OnStateChanged then
+				callbacks.OnStateChanged(player.UserId)
+			end
+			return true,
+				if c.Locked
+					then "Creature Vault-Locked (protected from Echo-Raids & Fusion)."
+					else "Creature unlocked."
+		end
+	end
+	return false, "Creature not found."
+end
+
+function CreatureService.DeployCreature(player: Player, creatureUid: string): (boolean, string)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+
+	local target: Types.CreatureInstance? = nil
+	local occupied: { [number]: boolean } = {}
+	for _, c in ipairs(data.Creatures) do
+		if c.Uid == creatureUid then
+			target = c
+		end
+		if c.SlotIndex ~= nil then
+			occupied[c.SlotIndex] = true
+		end
+	end
+
+	if not target then
+		return false, "Creature not found."
+	end
+	if target.SlotIndex ~= nil then
+		return false, "Creature is already deployed."
+	end
+
+	local maxSlots = EconomyCalc.ComputeMaxSlots(data)
+	for s = 1, maxSlots do
+		if not occupied[s] then
+			target.SlotIndex = s
+			BaseService.RefreshDeployedCreatures(player.UserId)
+			if callbacks.OnWalkSpeedRefresh then
+				callbacks.OnWalkSpeedRefresh(player)
+			end
+			if callbacks.OnStateChanged then
+				callbacks.OnStateChanged(player.UserId)
+			end
+			return true, `Deployed to Slot #{s}!`
+		end
+	end
+
+	return false, `All {maxSlots} pedestals are full! Upgrade Pedestals or unequip one.`
+end
+
+function CreatureService.UnequipCreature(player: Player, creatureUid: string): (boolean, string)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+	for _, c in ipairs(data.Creatures) do
+		if c.Uid == creatureUid then
+			if c.SlotIndex == nil then
+				return false, "Creature is already in storage."
+			end
+			c.SlotIndex = nil
+			BaseService.RefreshDeployedCreatures(player.UserId)
+			if callbacks.OnWalkSpeedRefresh then
+				callbacks.OnWalkSpeedRefresh(player)
+			end
+			if callbacks.OnStateChanged then
+				callbacks.OnStateChanged(player.UserId)
+			end
+			return true, "Moved creature to storage."
+		end
+	end
+	return false, "Creature not found."
+end
+
+function CreatureService.ApplySkin(player: Player, creatureUid: string, skinId: string): (boolean, string)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+	if skinId ~= "none" then
+		local owned = false
+		for _, s in ipairs(data.Cosmetics.UnlockedSkins) do
+			if s == skinId then
+				owned = true
+				break
+			end
+		end
+		if not owned then
+			return false, "Unlock Holo-Prism Creature Skins in the Shop first."
+		end
+	end
+	for _, c in ipairs(data.Creatures) do
+		if c.Uid == creatureUid then
+			c.SkinId = if skinId == "none" then nil else skinId
+			BaseService.RefreshDeployedCreatures(player.UserId)
+			if callbacks.OnStateChanged then
+				callbacks.OnStateChanged(player.UserId)
+			end
+			return true, "Updated creature cosmetic skin!"
+		end
+	end
+	return false, "Creature not found."
+end
+
+--[[
+	Deterministic 3-to-1 Creature Fusion (100% fair, ZERO RNG failure, ZERO paid gambling!).
+	Consumes 3 UNLOCKED copies of the same SpeciesId & Stage (1 or 2) + Shards
+	-> Produces 1 evolved creature at Stage+1 preserving the HIGHEST variant!
+]]
+function CreatureService.FuseCreatures(
+	player: Player,
+	uidList: { string }
+): (boolean, string, Types.CreatureInstance?)
+	if #uidList ~= Constants.FUSION_REQUIRED_COUNT then
+		return false, `Select exactly {Constants.FUSION_REQUIRED_COUNT} identical creatures to fuse.`, nil
+	end
+
+	-- Reject duplicate UIDs in the same request (critical anti-duplication / self-fusion guard!)
+	local seen: { [string]: boolean } = {}
+	for _, uid in ipairs(uidList) do
+		if seen[uid] then
+			SecurityService.RecordStrike(player, player.UserId, "Attempted duplicate-UID creature fusion", 3)
+			return false, "Duplicate creature selection rejected.", nil
+		end
+		seen[uid] = true
+	end
+
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded.", nil
+	end
+
+	local found: { Types.CreatureInstance } = {}
+	local indices: { number } = {}
+	for i, c in ipairs(data.Creatures) do
+		if seen[c.Uid] then
+			table.insert(found, c)
+			table.insert(indices, i)
+		end
+	end
+
+	if #found ~= Constants.FUSION_REQUIRED_COUNT then
+		return false, "One or more selected creatures no longer exist.", nil
+	end
+
+	local baseSpecies = found[1].SpeciesId
+	local baseStage = found[1].Stage
+	local variants: { Types.VariantId } = {}
+	local preservedSlot: number? = nil
+
+	for _, c in ipairs(found) do
+		if c.Locked then
+			return false, "Unlock creatures before fusing them.", nil
+		end
+		if c.SpeciesId ~= baseSpecies or c.Stage ~= baseStage then
+			return false, "All 3 creatures must be the same species and evolution stage.", nil
+		end
+		if c.SlotIndex ~= nil and preservedSlot == nil then
+			preservedSlot = c.SlotIndex
+		end
+		table.insert(variants, c.Variant)
+	end
+
+	if baseStage >= Constants.MAX_EVOLUTION_STAGE then
+		return false, "These creatures are already at MAX evolution (Mk.III)!", nil
+	end
+
+	local shardCost = EconomyCalc.GetFusionShardCost(baseSpecies, baseStage)
+	if not shardCost then
+		return false, "Invalid fusion target.", nil
+	end
+	if data.Shards < shardCost then
+		return false, `Need {shardCost} Starlight Shards to fuse.`, nil
+	end
+
+	-- Deduct cost & remove consumed creatures (reverse order to keep array indices valid!)
+	data.Shards -= shardCost
+	table.sort(indices, function(a, b)
+		return a > b
+	end)
+	for _, idx in ipairs(indices) do
+		local removed = table.remove(data.Creatures, idx)
+		if removed then
+			SecurityService.UnregisterCreatureUid(removed.Uid, player.UserId)
+		end
+	end
+
+	local nextStage = baseStage + 1
+	local bestVariant = EconomyCalc.PromoteVariant(variants)
+	local newUid = DataService.GenerateUniqueId("crt")
+	local okReg, errReg = SecurityService.RegisterCreatureUid(newUid, player.UserId)
+	if not okReg then
+		return false, errReg or "Ledger error during fusion.", nil
+	end
+
+	local evolved: Types.CreatureInstance = {
+		Uid = newUid,
+		SpeciesId = baseSpecies,
+		Stage = nextStage,
+		Variant = bestVariant,
+		SlotIndex = preservedSlot,
+		Locked = true, -- Automatically vault-lock newly evolved creatures!
+		AcquiredAt = os.time(),
+		SkinId = found[1].SkinId,
+	}
+	table.insert(data.Creatures, evolved)
+	data.Stats.TotalFusions += 1
+	data.Trophies.first_fusion = true
+
+	if data.OnboardingStep < 7 then
+		data.OnboardingStep = 7
+		AnalyticsWrapper.LogOnboardingStep(player, 7)
+	end
+	AnalyticsWrapper.LogEconomy(
+		player,
+		false,
+		"Shards",
+		shardCost,
+		data.Shards,
+		"Fusion",
+		`Fuse_{baseSpecies}_Mk{nextStage}`
+	)
+
+	BaseService.RefreshDeployedCreatures(player.UserId)
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "fusion_evolve")
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+
+	local displayName = Creatures.GetDisplayName(baseSpecies, nextStage)
+	return true, `FUSED into {displayName} (Mk.{nextStage})! Auto-locked for safety.`, evolved
+end
+
+function CreatureService.StepWildSpawns(players: { Player })
+	local now = nowFn()
+	-- Clean expired wild creatures
+	local expired: { string } = {}
+	for id, w in pairs(wildSpawns) do
+		if now >= w.ExpiresAt then
+			table.insert(expired, id)
+		end
+	end
+	for _, id in ipairs(expired) do
+		CreatureService.DespawnWild(id)
+	end
+
+	-- Keep the Nexus lively for first-30-second satisfaction!
+	if wildCount < Constants.MAX_WILD_CREATURES then
+		CreatureService.SpawnWildCreature(nil, nil)
+	end
+
+	-- Update trailing companion visuals & auto-deposit when carrying player walks near their Home Pad!
+	for _, player in ipairs(players) do
+		local carried = carryingByUser[player.UserId]
+		if carried and player.Character and player.Character.PrimaryPart then
+			local hrp = player.Character.PrimaryPart
+			if carried.TrailModel then
+				carried.TrailModel:PivotTo(hrp.CFrame * CFrame.new(0, 4.0 + math.sin(now * 5) * 0.45, 2.8))
+			end
+			local base = BaseService.GetBase(player.UserId)
+			if base then
+				local padPos = (base.Anchor.CFrame * CFrame.new(0, 1.5, -14)).Position
+				if (hrp.Position - padPos).Magnitude <= 9.5 then
+					local ok, msg = CreatureService.TryDepositCarried(player)
+					if ok and callbacks.OnToast then
+						callbacks.OnToast(player.UserId, "Creature Deposited!", msg, "success")
+					end
+				end
+			end
+		end
+	end
+end
+
+function CreatureService.GetWildCount(): number
+	return wildCount
+end
+
+function CreatureService.GetWildSpawns(): { [string]: WildSpawn }
+	return wildSpawns
+end
+
+function CreatureService.CleanupPlayer(userId: number)
+	local carried = carryingByUser[userId]
+	if carried and carried.TrailModel then
+		carried.TrailModel:Destroy()
+	end
+	carryingByUser[userId] = nil
+end
+
+return CreatureService

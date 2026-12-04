@@ -1,0 +1,1295 @@
+--!strict
+--[[
+	BaseService.luau
+	STEAL & SURVIVE 2027 — Personal Player Base Builder, Upgrades, Shields, Vault,
+	Expandable Floors (1..3), Themes, Decorations, Trophies, Visitor Bell & Prestige.
+]]
+
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+local Types = require(Shared:WaitForChild("Types"))
+local Upgrades = require(Shared:WaitForChild("Config"):WaitForChild("Upgrades"))
+local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
+local EconomyCalc = require(Shared:WaitForChild("Util"):WaitForChild("EconomyCalc"))
+local CreatureModelBuilder = require(Shared:WaitForChild("Procedural"):WaitForChild("CreatureModelBuilder"))
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local SecurityService = require(script.Parent:WaitForChild("SecurityService"))
+local WorldBuilder = require(script.Parent:WaitForChild("WorldBuilder"))
+local AnalyticsWrapper = require(script.Parent:WaitForChild("AnalyticsServiceWrapper"))
+
+export type BaseRuntime = {
+	OwnerUserId: number,
+	OwnerName: string,
+	PlotIndex: number,
+	Anchor: WorldBuilder.PlotAnchor,
+	Model: Model?,
+	ShieldPart: Part?,
+	GatePart: Part?,
+	VaultFillPart: Part?,
+	VaultLabel: TextLabel?,
+	SignSubLabel: TextLabel?,
+	PedestalFolder: Folder?,
+	CreatureModelsFolder: Folder?,
+	ShieldEndsAt: number,
+	ShieldCooldownEndsAt: number,
+	ImmunityEndsAt: number,
+	GateUnlockedUntil: number,
+	LastBellRingAt: number,
+}
+
+export type BaseCallbacks = {
+	OnVaultPrompt: ((player: Player, ownerUserId: number) -> ())?,
+	OnGateBreachPrompt: ((raider: Player, ownerUserId: number) -> ())?,
+	OnCreaturePedestalPrompt: ((player: Player, ownerUserId: number, creatureUid: string) -> ())?,
+	OnDepositPrompt: ((player: Player, ownerUserId: number) -> ())?,
+	OnVisitorBell: ((visitor: Player, ownerUserId: number) -> ())?,
+	OnStateChanged: ((userId: number) -> ())?,
+	OnToast: ((userId: number, title: string, body: string, kind: string?) -> ())?,
+	OnSound: ((userId: number, soundKey: string) -> ())?,
+}
+
+local BaseService = {}
+
+local basesByOwner: { [number]: BaseRuntime } = {}
+local ownerByPlot: { [number]: number } = {}
+local basesFolder: Folder? = nil
+local callbacks: BaseCallbacks = {}
+local nowFn: () -> number = os.clock
+
+local function toColor3(rgb: { number }): Color3
+	return Color3.fromRGB(rgb[1] or 255, rgb[2] or 255, rgb[3] or 255)
+end
+
+local function makePart(
+	parent: Instance,
+	name: string,
+	size: Vector3,
+	cf: CFrame,
+	color: Color3,
+	material: Enum.Material?,
+	canCollide: boolean?,
+	transparency: number?,
+	shape: Enum.PartType?
+): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.Shape = shape or Enum.PartType.Block
+	p.Anchored = true
+	p.CanCollide = if canCollide ~= nil then canCollide else true
+	p.Transparency = transparency or 0
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.CastShadow = material ~= Enum.Material.Neon and (transparency or 0) < 0.4
+	p.Parent = parent
+	return p
+end
+
+local function listContains(arr: { string }, target: string): boolean
+	for _, v in ipairs(arr) do
+		if v == target then
+			return true
+		end
+	end
+	return false
+end
+
+function BaseService.Init(cbs: BaseCallbacks?)
+	callbacks = cbs or {}
+	local existing = workspace:FindFirstChild("SS27_Bases")
+	if existing then
+		existing:Destroy()
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = "SS27_Bases"
+	folder.Parent = workspace
+	basesFolder = folder
+end
+
+function BaseService.SetClockForTesting(fn: () -> number)
+	nowFn = fn
+end
+
+function BaseService.ResetForTesting()
+	for _, rt in pairs(basesByOwner) do
+		if rt.Model then
+			rt.Model:Destroy()
+		end
+	end
+	table.clear(basesByOwner)
+	table.clear(ownerByPlot)
+	nowFn = os.clock
+end
+
+function BaseService.GetBase(ownerUserId: number): BaseRuntime?
+	return basesByOwner[ownerUserId]
+end
+
+function BaseService.GetAllBases(): { [number]: BaseRuntime }
+	return basesByOwner
+end
+
+function BaseService.IsShieldActive(ownerUserId: number): boolean
+	local rt = basesByOwner[ownerUserId]
+	if not rt then
+		return false
+	end
+	local now = nowFn()
+	return now < rt.ShieldEndsAt or now < rt.ImmunityEndsAt
+end
+
+function BaseService.GetShieldRemaining(ownerUserId: number): number
+	local rt = basesByOwner[ownerUserId]
+	if not rt then
+		return 0
+	end
+	return math.max(0, rt.ShieldEndsAt - nowFn())
+end
+
+function BaseService.GetImmunityRemaining(ownerUserId: number): number
+	local rt = basesByOwner[ownerUserId]
+	if not rt then
+		return 0
+	end
+	return math.max(0, rt.ImmunityEndsAt - nowFn())
+end
+
+function BaseService.GetShieldCooldownRemaining(ownerUserId: number): number
+	local rt = basesByOwner[ownerUserId]
+	if not rt then
+		return 0
+	end
+	return math.max(0, rt.ShieldCooldownEndsAt - nowFn())
+end
+
+function BaseService.GrantImmunity(ownerUserId: number, durationSeconds: number)
+	local rt = basesByOwner[ownerUserId]
+	if not rt then
+		return
+	end
+	local targetEnd = nowFn() + math.max(0, durationSeconds)
+	if targetEnd > rt.ImmunityEndsAt then
+		rt.ImmunityEndsAt = targetEnd
+	end
+	BaseService.UpdateShieldVisual(rt)
+end
+
+function BaseService.OpenGateTemporarily(ownerUserId: number, durationSeconds: number)
+	local rt = basesByOwner[ownerUserId]
+	if not rt then
+		return
+	end
+	rt.GateUnlockedUntil = math.max(rt.GateUnlockedUntil, nowFn() + durationSeconds)
+	BaseService.UpdateShieldVisual(rt)
+end
+
+function BaseService.IsGateBreached(ownerUserId: number): boolean
+	local rt = basesByOwner[ownerUserId]
+	if not rt then
+		return false
+	end
+	return nowFn() < rt.GateUnlockedUntil
+end
+
+local function computePedestalOffset(slotIndex: number): (number, Vector3)
+	-- 4 slots per floor: Floor 1 (1..4), Floor 2 (5..8), Floor 3 (9..12)
+	local floorIdx = math.floor((slotIndex - 1) / 4) + 1
+	local localIdx = ((slotIndex - 1) % 4) + 1
+	local y = (floorIdx - 1) * Constants.FLOOR_HEIGHT + 1.6
+	local positions = {
+		Vector3.new(-13, y, -4),
+		Vector3.new(13, y, -4),
+		Vector3.new(-13, y, 10),
+		Vector3.new(13, y, 10),
+	}
+	return floorIdx, positions[localIdx]
+end
+
+local function getThemeColors(data: Types.PlayerProfileData): (Color3, Color3, Color3, Color3)
+	local theme = Upgrades.Themes[data.Cosmetics.ActiveTheme] or Upgrades.Themes.neon_cyber
+	return toColor3(theme.FloorColor),
+		toColor3(theme.WallColor),
+		toColor3(theme.NeonColor),
+		toColor3(theme.SecondaryNeon)
+end
+
+function BaseService.UpdateShieldVisual(rt: BaseRuntime)
+	local now = nowFn()
+	local active = now < rt.ShieldEndsAt or now < rt.ImmunityEndsAt
+	local isImmunity = now < rt.ImmunityEndsAt and now >= rt.ShieldEndsAt
+	local shield = rt.ShieldPart
+	if shield then
+		shield.Transparency = if active then 0.68 else 1.0
+		shield.CanCollide = false -- Owners pass freely; RaidService enforces hard pushback & server validation
+		if active then
+			local data = DataService.GetData(rt.OwnerUserId)
+			if data and data.Cosmetics.ActiveShieldSkin == "aurora_prism" then
+				shield.Color = Color3.fromRGB(168, 128, 255)
+			elseif isImmunity then
+				shield.Color = Color3.fromRGB(72, 245, 168)
+			elseif (rt.ShieldEndsAt - now) < 8 then
+				shield.Color = Color3.fromRGB(255, 188, 48) -- Low-shield warning amber!
+			else
+				shield.Color = Color3.fromRGB(54, 224, 255)
+			end
+		end
+	end
+
+	local gate = rt.GatePart
+	if gate then
+		local breached = now < rt.GateUnlockedUntil
+		gate.Transparency = if breached then 0.88 else 0.25
+		gate.Color = if breached then Color3.fromRGB(255, 68, 96) else Color3.fromRGB(48, 218, 255)
+	end
+
+	if rt.SignSubLabel then
+		local data = DataService.GetData(rt.OwnerUserId)
+		local pTag = if data and data.Prestige > 0 then `★P{data.Prestige} • ` else ""
+		if active then
+			local rem = math.ceil(math.max(rt.ShieldEndsAt - now, rt.ImmunityEndsAt - now))
+			rt.SignSubLabel.Text = `{pTag}SHIELDED ({rem}s)`
+			rt.SignSubLabel.TextColor3 = Color3.fromRGB(82, 248, 178)
+		else
+			rt.SignSubLabel.Text = `{pTag}OPEN — Gate Lv.{if data then data.Upgrades.GateLevel else 1}`
+			rt.SignSubLabel.TextColor3 = Color3.fromRGB(255, 206, 86)
+		end
+	end
+end
+
+function BaseService.UpdateVaultVisual(ownerUserId: number)
+	local rt = basesByOwner[ownerUserId]
+	local data = DataService.GetData(ownerUserId)
+	if not rt or not data then
+		return
+	end
+	local cap = math.max(1, EconomyCalc.ComputeVaultCapacity(data))
+	local ratio = math.clamp(data.VaultEnergy / cap, 0, 1)
+	if rt.VaultFillPart then
+		local maxH = 7.5
+		local h = math.max(0.25, maxH * ratio)
+		rt.VaultFillPart.Size = Vector3.new(4.2, h, 4.2)
+		local baseCF = rt.Anchor.CFrame * CFrame.new(0, 1.5 + h * 0.5, 17)
+		rt.VaultFillPart.CFrame = baseCF
+		rt.VaultFillPart.Color = if ratio > 0.85
+			then Color3.fromRGB(255, 212, 58)
+			else Color3.fromRGB(56, 238, 168)
+	end
+	if rt.VaultLabel then
+		rt.VaultLabel.Text =
+			`VAULT: {MathUtil.FormatCompact(data.VaultEnergy)} / {MathUtil.FormatCompact(cap)}`
+	end
+end
+
+function BaseService.RefreshDeployedCreatures(ownerUserId: number)
+	local rt = basesByOwner[ownerUserId]
+	local data = DataService.GetData(ownerUserId)
+	if not rt or not data or not rt.CreatureModelsFolder then
+		return
+	end
+
+	rt.CreatureModelsFolder:ClearAllChildren()
+
+	for _, inst in ipairs(data.Creatures) do
+		if inst.SlotIndex ~= nil then
+			local _, offset = computePedestalOffset(inst.SlotIndex)
+			local worldCF = rt.Anchor.CFrame * CFrame.new(offset + Vector3.new(0, 3.4, 0))
+			local perSec = EconomyCalc.GetCreatureSingleIncome(inst)
+			local lockIcon = if inst.Locked then "🔒 " else ""
+			local model = CreatureModelBuilder.Build(inst.SpeciesId, worldCF, {
+				Stage = inst.Stage,
+				Variant = inst.Variant,
+				SkinId = inst.SkinId,
+				ShowBillboard = true,
+				ShowIncomeText = `{lockIcon}+{MathUtil.FormatCompact(perSec)}/s`,
+			})
+			model:SetAttribute("CreatureUid", inst.Uid)
+			model:SetAttribute("OwnerUserId", ownerUserId)
+			model:SetAttribute("Locked", inst.Locked)
+			CollectionService:AddTag(model, Constants.TAG_BASE_CREATURE)
+			model.Parent = rt.CreatureModelsFolder
+
+			if model.PrimaryPart then
+				local prompt = Instance.new("ProximityPrompt")
+				prompt.Name = "PedestalCreaturePrompt"
+				prompt.ActionText = if inst.Locked then "Locked (Inspect)" else "Manage / Echo-Raid"
+				prompt.ObjectText = inst.SpeciesId
+				prompt.HoldDuration = 0.8
+				prompt.MaxActivationDistance = 11
+				prompt.Parent = model.PrimaryPart
+				local capturedUid = inst.Uid
+				prompt.Triggered:Connect(function(triggerPlayer: Player)
+					if callbacks.OnCreaturePedestalPrompt then
+						callbacks.OnCreaturePedestalPrompt(triggerPlayer, ownerUserId, capturedUid)
+					end
+				end)
+			end
+		end
+	end
+end
+
+function BaseService.RebuildBaseVisual(ownerUserId: number)
+	local rt = basesByOwner[ownerUserId]
+	local data = DataService.GetData(ownerUserId)
+	if not rt or not data then
+		return
+	end
+
+	if rt.Model then
+		rt.Model:Destroy()
+	end
+
+	local floorCol, wallCol, neonCol, neon2Col = getThemeColors(data)
+	local anchorCF = rt.Anchor.CFrame
+	local numFloors = math.clamp(data.Upgrades.FloorLevel, 1, Constants.MAX_FLOORS)
+	local maxSlots = EconomyCalc.ComputeMaxSlots(data)
+
+	local model = Instance.new("Model")
+	model.Name = `Base_Plot{rt.PlotIndex}_{ownerUserId}`
+	model:SetAttribute("OwnerUserId", ownerUserId)
+	model:SetAttribute("PlotIndex", rt.PlotIndex)
+	if basesFolder then
+		model.Parent = basesFolder
+	end
+	rt.Model = model
+
+	-- Build floors (visible dramatic progression as players upgrade!)
+	for f = 1, numFloors do
+		local fy = (f - 1) * Constants.FLOOR_HEIGHT
+		local w = Constants.PLOT_SIZE_X - (f - 1) * 4
+		local d = Constants.PLOT_SIZE_Z - (f - 1) * 4
+
+		makePart(
+			model,
+			`FloorSlab_{f}`,
+			Vector3.new(w, 1.5, d),
+			anchorCF * CFrame.new(0, fy, 0),
+			floorCol,
+			Enum.Material.SmoothPlastic
+		)
+		-- Glowing perimeter neon strips
+		makePart(
+			model,
+			`TrimFront_{f}`,
+			Vector3.new(w + 0.6, 0.45, 0.55),
+			anchorCF * CFrame.new(0, fy + 0.75, -d * 0.5),
+			neonCol,
+			Enum.Material.Neon,
+			false
+		)
+		makePart(
+			model,
+			`TrimBack_{f}`,
+			Vector3.new(w + 0.6, 0.45, 0.55),
+			anchorCF * CFrame.new(0, fy + 0.75, d * 0.5),
+			neon2Col,
+			Enum.Material.Neon,
+			false
+		)
+		makePart(
+			model,
+			`TrimLeft_{f}`,
+			Vector3.new(0.55, 0.45, d + 0.6),
+			anchorCF * CFrame.new(-w * 0.5, fy + 0.75, 0),
+			neonCol,
+			Enum.Material.Neon,
+			false
+		)
+		makePart(
+			model,
+			`TrimRight_{f}`,
+			Vector3.new(0.55, 0.45, d + 0.6),
+			anchorCF * CFrame.new(w * 0.5, fy + 0.75, 0),
+			neonCol,
+			Enum.Material.Neon,
+			false
+		)
+
+		-- Corner futuristic columns & low holographic railings
+		for _, sx in ipairs({ -1, 1 }) do
+			for _, sz in ipairs({ -1, 1 }) do
+				makePart(
+					model,
+					`Pillar_{f}_{sx}_{sz}`,
+					Vector3.new(2.6, Constants.FLOOR_HEIGHT * 0.72, 2.6),
+					anchorCF
+						* CFrame.new(
+							sx * (w * 0.5 - 1.5),
+							fy + Constants.FLOOR_HEIGHT * 0.36,
+							sz * (d * 0.5 - 1.5)
+						),
+					wallCol,
+					Enum.Material.Metal
+				)
+				makePart(
+					model,
+					`PillarGlow_{f}_{sx}_{sz}`,
+					Vector3.new(0.45, Constants.FLOOR_HEIGHT * 0.64, 0.45),
+					anchorCF
+						* CFrame.new(
+							sx * (w * 0.5 - 0.1),
+							fy + Constants.FLOOR_HEIGHT * 0.36,
+							sz * (d * 0.5 - 0.1)
+						),
+					if sz < 0 then neonCol else neon2Col,
+					Enum.Material.Neon,
+					false
+				)
+			end
+		end
+
+		-- Back accent wall
+		makePart(
+			model,
+			`BackWall_{f}`,
+			Vector3.new(w - 5, 7, 1.4),
+			anchorCF * CFrame.new(0, fy + 4.2, d * 0.5 - 1),
+			wallCol,
+			Enum.Material.Glass,
+			true,
+			0.25
+		)
+
+		-- Side translucent walls for floor 1 (clear heist sightlines)
+		if f == 1 then
+			makePart(
+				model,
+				"SideWallL",
+				Vector3.new(1.2, 6.5, d - 6),
+				anchorCF * CFrame.new(-w * 0.5 + 0.8, 3.8, 0),
+				wallCol,
+				Enum.Material.Glass,
+				true,
+				0.4
+			)
+			makePart(
+				model,
+				"SideWallR",
+				Vector3.new(1.2, 6.5, d - 6),
+				anchorCF * CFrame.new(w * 0.5 - 0.8, 3.8, 0),
+				wallCol,
+				Enum.Material.Glass,
+				true,
+				0.4
+			)
+		end
+
+		-- Glowing jump-pad elevator to reach upper floors smoothly!
+		if f < numFloors then
+			local pad = makePart(
+				model,
+				`JumpPad_{f}`,
+				Vector3.new(0.7, 6.5, 6.5),
+				anchorCF * CFrame.new(0, fy + 1.1, 6) * CFrame.Angles(0, 0, math.rad(90)),
+				neon2Col,
+				Enum.Material.Neon,
+				true,
+				0.1,
+				Enum.PartType.Cylinder
+			)
+			local prompt = Instance.new("ProximityPrompt")
+			prompt.ActionText = `Ascend to Floor {f + 1}`
+			prompt.ObjectText = "Holo-Lift"
+			prompt.HoldDuration = 0
+			prompt.MaxActivationDistance = 9
+			prompt.Parent = pad
+			local targetY = f * Constants.FLOOR_HEIGHT + 4.5
+			prompt.Triggered:Connect(function(p: Player)
+				local char = p.Character
+				if char and char.PrimaryPart then
+					SecurityService.GrantTeleportGrace(p.UserId, 1.5)
+					char:PivotTo(anchorCF * CFrame.new(0, targetY, -2))
+				end
+			end)
+		end
+	end
+
+	-- Holographic Entrance Arch & Laser Security Gate
+	local gateZ = -Constants.PLOT_SIZE_Z * 0.5 + 1.2
+	makePart(
+		model,
+		"GateFrameL",
+		Vector3.new(2.2, 12, 2.2),
+		anchorCF * CFrame.new(-7.2, 6, gateZ),
+		wallCol,
+		Enum.Material.Metal
+	)
+	makePart(
+		model,
+		"GateFrameR",
+		Vector3.new(2.2, 12, 2.2),
+		anchorCF * CFrame.new(7.2, 6, gateZ),
+		wallCol,
+		Enum.Material.Metal
+	)
+	makePart(
+		model,
+		"GateTopBar",
+		Vector3.new(17.5, 2.4, 2.6),
+		anchorCF * CFrame.new(0, 12.6, gateZ),
+		wallCol,
+		Enum.Material.Metal
+	)
+	makePart(
+		model,
+		"GateTopNeon",
+		Vector3.new(16.8, 0.65, 2.9),
+		anchorCF * CFrame.new(0, 12.6, gateZ),
+		neonCol,
+		Enum.Material.Neon,
+		false
+	)
+
+	local gate = makePart(
+		model,
+		"SecurityGate",
+		Vector3.new(12.2, 10.2, 0.5),
+		anchorCF * CFrame.new(0, 5.8, gateZ),
+		neonCol,
+		Enum.Material.ForceField,
+		false,
+		0.25
+	)
+	rt.GatePart = gate
+
+	local gatePrompt = Instance.new("ProximityPrompt")
+	gatePrompt.Name = "GateBreachPrompt"
+	gatePrompt.ActionText = "Breach Gate (Raid)"
+	gatePrompt.ObjectText = `{rt.OwnerName}'s Gate Lv.{data.Upgrades.GateLevel}`
+	gatePrompt.HoldDuration = EconomyCalc.ComputeGateBreachSeconds(data)
+	gatePrompt.MaxActivationDistance = 11
+	gatePrompt.Parent = gate
+	gatePrompt.Triggered:Connect(function(player: Player)
+		if callbacks.OnGateBreachPrompt then
+			callbacks.OnGateBreachPrompt(player, ownerUserId)
+		end
+	end)
+
+	-- Visitor Welcome Bell beside the gate
+	local bell = makePart(
+		model,
+		"VisitorBell",
+		Vector3.new(1.5, 4.2, 1.5),
+		anchorCF * CFrame.new(10.5, 2.8, gateZ - 1.2),
+		Color3.fromRGB(255, 214, 72),
+		Enum.Material.Neon
+	)
+	local bellPrompt = Instance.new("ProximityPrompt")
+	bellPrompt.ActionText = "Ring Bell (Say Hi!)"
+	bellPrompt.ObjectText = "Visitor Chime"
+	bellPrompt.HoldDuration = 0
+	bellPrompt.MaxActivationDistance = 10
+	bellPrompt.Parent = bell
+	bellPrompt.Triggered:Connect(function(visitor: Player)
+		local now = nowFn()
+		if now - rt.LastBellRingAt < 5 then
+			return
+		end
+		rt.LastBellRingAt = now
+		if callbacks.OnVisitorBell then
+			callbacks.OnVisitorBell(visitor, ownerUserId)
+		end
+	end)
+
+	-- Deposit Pad right inside the entrance (carry wild creatures or raid loot right onto it!)
+	local depositPad = makePart(
+		model,
+		"DepositPad",
+		Vector3.new(0.6, 10, 10),
+		anchorCF * CFrame.new(0, 0.95, -14) * CFrame.Angles(0, 0, math.rad(90)),
+		Color3.fromRGB(64, 245, 162),
+		Enum.Material.Neon,
+		true,
+		0.12,
+		Enum.PartType.Cylinder
+	)
+	local depPrompt = Instance.new("ProximityPrompt")
+	depPrompt.Name = "DepositPrompt"
+	depPrompt.ActionText = "Deposit Creature / Loot"
+	depPrompt.ObjectText = "Home Drop-Pad"
+	depPrompt.HoldDuration = 0
+	depPrompt.MaxActivationDistance = 12
+	depPrompt.Parent = depositPad
+	depPrompt.Triggered:Connect(function(player: Player)
+		if callbacks.OnDepositPrompt then
+			callbacks.OnDepositPrompt(player, ownerUserId)
+		end
+	end)
+
+	-- Owner Nameplate & Status Sign above Gate
+	local signBoard = makePart(
+		model,
+		"OwnerSign",
+		Vector3.new(15, 4.2, 0.5),
+		anchorCF * CFrame.new(0, 16.5, gateZ),
+		floorCol,
+		Enum.Material.Glass,
+		false,
+		1
+	)
+	local bb = Instance.new("BillboardGui")
+	bb.Size = UDim2.fromOffset(250, 62)
+	bb.MaxDistance = 140
+	bb.Parent = signBoard
+
+	local nameLbl = Instance.new("TextLabel")
+	nameLbl.BackgroundTransparency = 1
+	nameLbl.Size = UDim2.new(1, 0, 0.54, 0)
+	nameLbl.Font = Enum.Font.FredokaOne
+	nameLbl.TextScaled = true
+	local vipPrefix = if data.HasVip then "👑 [VIP] " else ""
+	nameLbl.Text = `{vipPrefix}{rt.OwnerName}'s Base`
+	nameLbl.TextColor3 = if data.HasVip then Color3.fromRGB(255, 224, 76) else Color3.fromRGB(255, 255, 255)
+	nameLbl.TextStrokeTransparency = 0.2
+	nameLbl.Parent = bb
+
+	local subLbl = Instance.new("TextLabel")
+	subLbl.BackgroundTransparency = 1
+	subLbl.Position = UDim2.new(0, 0, 0.55, 0)
+	subLbl.Size = UDim2.new(1, 0, 0.42, 0)
+	subLbl.Font = Enum.Font.GothamBold
+	subLbl.TextScaled = true
+	subLbl.Text = "SHIELDED"
+	subLbl.TextColor3 = Color3.fromRGB(82, 248, 178)
+	subLbl.TextStrokeTransparency = 0.2
+	subLbl.Parent = bb
+	rt.SignSubLabel = subLbl
+
+	-- Energy Vault Silo (at rear center of floor 1)
+	makePart(
+		model,
+		"VaultBase",
+		Vector3.new(7.4, 1.4, 7.4),
+		anchorCF * CFrame.new(0, 1.1, 17),
+		wallCol,
+		Enum.Material.Metal
+	)
+	local vaultGlass = makePart(
+		model,
+		"VaultGlass",
+		Vector3.new(5.4, 8.2, 5.4),
+		anchorCF * CFrame.new(0, 5.6, 17),
+		neonCol,
+		Enum.Material.Glass,
+		true,
+		0.62
+	)
+	makePart(
+		model,
+		"VaultCap",
+		Vector3.new(6.8, 1.2, 6.8),
+		anchorCF * CFrame.new(0, 10.1, 17),
+		wallCol,
+		Enum.Material.Metal
+	)
+	rt.VaultFillPart = makePart(
+		model,
+		"VaultFill",
+		Vector3.new(4.2, 0.4, 4.2),
+		anchorCF * CFrame.new(0, 2.0, 17),
+		Color3.fromRGB(56, 238, 168),
+		Enum.Material.Neon,
+		false
+	)
+
+	local vbb = Instance.new("BillboardGui")
+	vbb.Size = UDim2.fromOffset(220, 42)
+	vbb.StudsOffset = Vector3.new(0, 6.2, 0)
+	vbb.MaxDistance = 85
+	vbb.Parent = vaultGlass
+	local vlbl = Instance.new("TextLabel")
+	vlbl.BackgroundTransparency = 1
+	vlbl.Size = UDim2.fromScale(1, 1)
+	vlbl.Font = Enum.Font.FredokaOne
+	vlbl.TextScaled = true
+	vlbl.TextColor3 = Color3.fromRGB(98, 255, 186)
+	vlbl.TextStrokeTransparency = 0.2
+	vlbl.Text = "VAULT: 0"
+	vlbl.Parent = vbb
+	rt.VaultLabel = vlbl
+
+	local vaultPrompt = Instance.new("ProximityPrompt")
+	vaultPrompt.Name = "VaultPrompt"
+	vaultPrompt.ActionText = "Collect / Heist Core"
+	vaultPrompt.ObjectText = "Energy Vault"
+	vaultPrompt.HoldDuration = 0.2
+	vaultPrompt.MaxActivationDistance = 12
+	vaultPrompt.Parent = vaultGlass
+	vaultPrompt.Triggered:Connect(function(player: Player)
+		if callbacks.OnVaultPrompt then
+			callbacks.OnVaultPrompt(player, ownerUserId)
+		end
+	end)
+
+	-- Fusion Altar (center of floor 1, glowing tri-ring marker)
+	makePart(
+		model,
+		"FusionAltar",
+		Vector3.new(0.8, 7.2, 7.2),
+		anchorCF * CFrame.new(0, 1.0, -2) * CFrame.Angles(0, 0, math.rad(90)),
+		neon2Col,
+		Enum.Material.Neon,
+		true,
+		0.25,
+		Enum.PartType.Cylinder
+	)
+
+	-- Creature Display Pedestals (visible slots matching player's SlotsLevel!)
+	local pedFolder = Instance.new("Folder")
+	pedFolder.Name = "Pedestals"
+	pedFolder.Parent = model
+	rt.PedestalFolder = pedFolder
+
+	for slot = 1, maxSlots do
+		local fIdx, offset = computePedestalOffset(slot)
+		if fIdx <= numFloors then
+			makePart(
+				pedFolder,
+				`Pedestal_{slot}`,
+				Vector3.new(1.5, 6.2, 6.2),
+				anchorCF * CFrame.new(offset) * CFrame.Angles(0, 0, math.rad(90)),
+				wallCol,
+				Enum.Material.Metal,
+				true,
+				0,
+				Enum.PartType.Cylinder
+			)
+			makePart(
+				pedFolder,
+				`PedestalGlow_{slot}`,
+				Vector3.new(0.35, 6.6, 6.6),
+				anchorCF * CFrame.new(offset + Vector3.new(0, 0.8, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+				neonCol,
+				Enum.Material.Neon,
+				false,
+				0.1,
+				Enum.PartType.Cylinder
+			)
+		end
+	end
+
+	-- Unlocked & placed decorations
+	local decorSpots = {
+		holo_palm = CFrame.new(-19, 1.5, -18),
+		neon_fountain = CFrame.new(19, 1.5, -18),
+		star_arch = CFrame.new(0, 1.5, -24),
+		solar_obelisk = CFrame.new(-19, 1.5, 18),
+	}
+	for _, decorId in ipairs(data.Cosmetics.PlacedDecorations) do
+		local dDef = Upgrades.Decorations[decorId]
+		local spot = decorSpots[decorId]
+		if dDef and spot then
+			local col = toColor3(dDef.Color)
+			local dCF = anchorCF * spot
+			if dDef.Style == "tree" then
+				makePart(
+					model,
+					`Decor_{decorId}_Trunk`,
+					Vector3.new(1.4, 7, 1.4),
+					dCF * CFrame.new(0, 3.5, 0),
+					wallCol,
+					Enum.Material.SmoothPlastic
+				)
+				makePart(
+					model,
+					`Decor_{decorId}_Crown`,
+					Vector3.new(5.5, 4.2, 5.5),
+					dCF * CFrame.new(0, 7.6, 0),
+					col,
+					Enum.Material.Neon,
+					false,
+					0.18,
+					Enum.PartType.Ball
+				)
+			elseif dDef.Style == "fountain" then
+				makePart(
+					model,
+					`Decor_{decorId}_Basin`,
+					Vector3.new(1.4, 6.2, 6.2),
+					dCF * CFrame.new(0, 0.7, 0) * CFrame.Angles(0, 0, math.rad(90)),
+					wallCol,
+					Enum.Material.SmoothPlastic,
+					true,
+					0,
+					Enum.PartType.Cylinder
+				)
+				makePart(
+					model,
+					`Decor_{decorId}_Orb`,
+					Vector3.new(2.6, 2.6, 2.6),
+					dCF * CFrame.new(0, 4.4, 0),
+					col,
+					Enum.Material.Neon,
+					false,
+					0.1,
+					Enum.PartType.Ball
+				)
+			elseif dDef.Style == "obelisk" then
+				makePart(
+					model,
+					`Decor_{decorId}_Shaft`,
+					Vector3.new(2.8, 12, 2.8),
+					dCF * CFrame.new(0, 6, 0),
+					col,
+					Enum.Material.Metal
+				)
+				makePart(
+					model,
+					`Decor_{decorId}_Apex`,
+					Vector3.new(2.4, 2.4, 2.4),
+					dCF * CFrame.new(0, 14, 0) * CFrame.Angles(math.rad(45), math.rad(45), 0),
+					Color3.fromRGB(255, 245, 160),
+					Enum.Material.Neon,
+					false
+				)
+			else
+				makePart(
+					model,
+					`Decor_{decorId}_Arch`,
+					Vector3.new(18, 1.1, 1.1),
+					dCF * CFrame.new(0, 15.2, 0),
+					col,
+					Enum.Material.Neon,
+					false
+				)
+			end
+		end
+	end
+
+	-- Trophy Shelf (displays glowing earned trophies along right back wall!)
+	local trophyIdx = 0
+	for trophyId, earned in pairs(data.Trophies) do
+		if earned then
+			trophyIdx += 1
+			local tDef = Upgrades.Trophies[trophyId]
+			if tDef then
+				makePart(
+					model,
+					`Trophy_{trophyId}`,
+					Vector3.new(1.6, 2.4, 1.6),
+					anchorCF * CFrame.new(8 + trophyIdx * 2.4, 3.2, 21),
+					toColor3(tDef.Color),
+					Enum.Material.Neon,
+					false,
+					0,
+					Enum.PartType.Ball
+				)
+			end
+		end
+	end
+
+	-- Prestige Crown Beacon atop highest floor
+	if data.Prestige > 0 then
+		local topY = numFloors * Constants.FLOOR_HEIGHT + 6
+		local crown = makePart(
+			model,
+			"PrestigeCrown",
+			Vector3.new(1.2, 10, 10),
+			anchorCF * CFrame.new(0, topY, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color3.fromRGB(255, 218, 66),
+			Enum.Material.Neon,
+			false,
+			0.15,
+			Enum.PartType.Cylinder
+		)
+		crown:SetAttribute("BaseY", topY)
+		crown:SetAttribute("PhaseOffset", rt.PlotIndex)
+		CollectionService:AddTag(crown, Constants.TAG_FLOATING_CRYSTAL)
+	end
+
+	-- Translucent Dome Energy Shield enveloping the entire base
+	local domeDia = 64 + (numFloors - 1) * 14
+	local shield = makePart(
+		model,
+		"DomeShield",
+		Vector3.new(domeDia, domeDia * 0.85, domeDia),
+		anchorCF * CFrame.new(0, domeDia * 0.12, 0),
+		Color3.fromRGB(54, 224, 255),
+		Enum.Material.ForceField,
+		false,
+		0.68,
+		Enum.PartType.Ball
+	)
+	CollectionService:AddTag(shield, Constants.TAG_BASE_SHIELD)
+	rt.ShieldPart = shield
+
+	local cFolder = Instance.new("Folder")
+	cFolder.Name = "DeployedCreatures"
+	cFolder.Parent = model
+	rt.CreatureModelsFolder = cFolder
+
+	BaseService.UpdateShieldVisual(rt)
+	BaseService.UpdateVaultVisual(ownerUserId)
+	BaseService.RefreshDeployedCreatures(ownerUserId)
+end
+
+function BaseService.AssignPlot(player: Player): BaseRuntime?
+	local existing = basesByOwner[player.UserId]
+	if existing then
+		return existing
+	end
+
+	local anchors = WorldBuilder.GetPlotAnchors()
+	local chosenAnchor: WorldBuilder.PlotAnchor? = nil
+	for _, anchor in ipairs(anchors) do
+		if ownerByPlot[anchor.Index] == nil then
+			chosenAnchor = anchor
+			break
+		end
+	end
+	if not chosenAnchor then
+		return nil
+	end
+
+	local now = nowFn()
+	local rt: BaseRuntime = {
+		OwnerUserId = player.UserId,
+		OwnerName = player.DisplayName or player.Name,
+		PlotIndex = chosenAnchor.Index,
+		Anchor = chosenAnchor,
+		Model = nil,
+		ShieldPart = nil,
+		GatePart = nil,
+		VaultFillPart = nil,
+		VaultLabel = nil,
+		SignSubLabel = nil,
+		PedestalFolder = nil,
+		CreatureModelsFolder = nil,
+		ShieldEndsAt = 0,
+		ShieldCooldownEndsAt = 0,
+		ImmunityEndsAt = now + Constants.NEWCOMER_SHIELD_SECONDS, -- Anti-spawn-camp protection!
+		GateUnlockedUntil = 0,
+		LastBellRingAt = 0,
+	}
+
+	basesByOwner[player.UserId] = rt
+	ownerByPlot[chosenAnchor.Index] = player.UserId
+	BaseService.RebuildBaseVisual(player.UserId)
+	return rt
+end
+
+function BaseService.ReleasePlot(userId: number)
+	local rt = basesByOwner[userId]
+	if not rt then
+		return
+	end
+	if rt.Model then
+		rt.Model:Destroy()
+	end
+	ownerByPlot[rt.PlotIndex] = nil
+	basesByOwner[userId] = nil
+end
+
+function BaseService.TeleportPlayerHome(player: Player): boolean
+	local rt = basesByOwner[player.UserId]
+	if not rt then
+		return false
+	end
+	local char = player.Character
+	if char and char.PrimaryPart then
+		SecurityService.GrantTeleportGrace(player.UserId, 2.0)
+		char:PivotTo(CFrame.new(rt.Anchor.SpawnPosition))
+		return true
+	end
+	return false
+end
+
+function BaseService.CollectVault(player: Player): (boolean, number, string?)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, 0, "Profile not loaded."
+	end
+	local amount = math.floor(data.VaultEnergy)
+	if amount <= 0 then
+		return false, 0, "Your Energy Vault is empty."
+	end
+
+	data.VaultEnergy = math.max(0, data.VaultEnergy - amount)
+	data.Energy = MathUtil.SafeAdd(data.Energy, amount)
+	data.Stats.TotalEnergyEarned = MathUtil.SafeAdd(data.Stats.TotalEnergyEarned, amount)
+
+	if data.OnboardingStep < 4 then
+		data.OnboardingStep = 4
+		AnalyticsWrapper.LogOnboardingStep(player, 4)
+	end
+	AnalyticsWrapper.LogEconomy(player, true, "Energy", amount, data.Energy, "Gameplay", "VaultCollect")
+
+	BaseService.UpdateVaultVisual(player.UserId)
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "collect_energy")
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	return true, amount, nil
+end
+
+function BaseService.PurchaseUpgrade(player: Player, trackId: string): (boolean, string)
+	local track = Upgrades.Tracks[trackId]
+	if not track then
+		return false, "Unknown upgrade track."
+	end
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+
+	local upgradesTbl = data.Upgrades :: { [string]: number }
+	local currentLevel = upgradesTbl[trackId] or 1
+	if currentLevel >= track.MaxLevel then
+		return false, `{track.Name} is already at MAX level!`
+	end
+
+	-- Enforce floor prerequisite for extra pedestals (Slots 5-8 require Floor 2; 9-12 require Floor 3)
+	if trackId == "SlotsLevel" then
+		local reqFloor = Upgrades.RequiredFloorForSlots(currentLevel + 1)
+		if data.Upgrades.FloorLevel < reqFloor then
+			return false, `Upgrade Expandable Floors to Floor {reqFloor} first!`
+		end
+	end
+
+	local cost = Upgrades.GetCost(trackId, currentLevel)
+	if not cost then
+		return false, "Already maxed."
+	end
+
+	if data.Energy < cost then
+		return false, `Need {MathUtil.FormatCompact(cost)} Energy.`
+	end
+
+	data.Energy = MathUtil.SafeAdd(data.Energy, -cost)
+	upgradesTbl[trackId] = currentLevel + 1
+
+	if data.OnboardingStep < 5 then
+		data.OnboardingStep = 5
+		AnalyticsWrapper.LogOnboardingStep(player, 5)
+	end
+	AnalyticsWrapper.LogEconomy(
+		player,
+		false,
+		"Energy",
+		cost,
+		data.Energy,
+		"Gameplay",
+		`Upgrade_{trackId}_Lv{currentLevel + 1}`
+	)
+
+	BaseService.RebuildBaseVisual(player.UserId)
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "upgrade_success")
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	return true, `{track.Name} upgraded to Lv.{currentLevel + 1}!`
+end
+
+function BaseService.ActivateManualShield(player: Player): (boolean, string)
+	local rt = basesByOwner[player.UserId]
+	local data = DataService.GetData(player.UserId)
+	if not rt or not data then
+		return false, "Base not ready."
+	end
+
+	local now = nowFn()
+	if now < rt.ShieldEndsAt then
+		return false, `Shield already active ({math.ceil(rt.ShieldEndsAt - now)}s left).`
+	end
+	if now < rt.ShieldCooldownEndsAt then
+		return false, `Shield recharging ({math.ceil(rt.ShieldCooldownEndsAt - now)}s left).`
+	end
+
+	local duration = EconomyCalc.ComputeShieldDuration(data)
+	local cooldown = EconomyCalc.ComputeShieldCooldown(data)
+	rt.ShieldEndsAt = now + duration
+	rt.ShieldCooldownEndsAt = now + duration + cooldown
+	rt.GateUnlockedUntil = 0 -- Reseals any breached gate immediately!
+
+	if data.OnboardingStep < 6 then
+		data.OnboardingStep = 6
+		AnalyticsWrapper.LogOnboardingStep(player, 6)
+	end
+
+	BaseService.UpdateShieldVisual(rt)
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "shield_activate")
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	return true, `Dome Shield ONLINE for {duration}s!`
+end
+
+function BaseService.ApplyOrBuyTheme(player: Player, themeId: string): (boolean, string)
+	local theme = Upgrades.Themes[themeId]
+	if not theme then
+		return false, "Unknown theme."
+	end
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+
+	if not listContains(data.Cosmetics.UnlockedThemes, themeId) then
+		if theme.RequiresVip and not data.HasVip then
+			return false, "Requires VIP Architect Pass."
+		end
+		if theme.ShardCost > 0 then
+			if data.Shards < theme.ShardCost then
+				return false, `Need {theme.ShardCost} Starlight Shards.`
+			end
+			data.Shards -= theme.ShardCost
+			AnalyticsWrapper.LogEconomy(
+				player,
+				false,
+				"Shards",
+				theme.ShardCost,
+				data.Shards,
+				"Cosmetic",
+				`Theme_{themeId}`
+			)
+		elseif theme.RequiresPassKey and not data.HasVip then
+			return false, "Unlock via Cosmic Themes Pass or Shards."
+		end
+		table.insert(data.Cosmetics.UnlockedThemes, themeId)
+	end
+
+	data.Cosmetics.ActiveTheme = themeId
+	BaseService.RebuildBaseVisual(player.UserId)
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "upgrade_success")
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	return true, `Equipped base theme: {theme.Name}!`
+end
+
+function BaseService.ToggleOrBuyDecoration(player: Player, decorId: string): (boolean, string)
+	local decor = Upgrades.Decorations[decorId]
+	if not decor then
+		return false, "Unknown decoration."
+	end
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+
+	if not listContains(data.Cosmetics.UnlockedDecorations, decorId) then
+		if decor.RequiresVip and not data.HasVip then
+			return false, "Requires VIP Architect Pass."
+		end
+		if data.Shards < decor.ShardCost then
+			return false, `Need {decor.ShardCost} Starlight Shards.`
+		end
+		if decor.ShardCost > 0 then
+			data.Shards -= decor.ShardCost
+			AnalyticsWrapper.LogEconomy(
+				player,
+				false,
+				"Shards",
+				decor.ShardCost,
+				data.Shards,
+				"Cosmetic",
+				`Decor_{decorId}`
+			)
+		end
+		table.insert(data.Cosmetics.UnlockedDecorations, decorId)
+	end
+
+	local removed = false
+	for i, id in ipairs(data.Cosmetics.PlacedDecorations) do
+		if id == decorId then
+			table.remove(data.Cosmetics.PlacedDecorations, i)
+			removed = true
+			break
+		end
+	end
+	if not removed then
+		table.insert(data.Cosmetics.PlacedDecorations, decorId)
+	end
+
+	BaseService.RebuildBaseVisual(player.UserId)
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	return true, if removed then `Stored {decor.Name}.` else `Placed {decor.Name} on your base!`
+end
+
+--[[
+	Prestige keeps: Codex, Trophies, Cosmetics, VIP, Shards, Easter Eggs & LOCKED creatures!
+	Resets: Energy, VaultEnergy, Upgrade levels -> Grants permanent +50% income multiplier + 40 bonus Shards!
+]]
+function BaseService.TriggerPrestige(player: Player): (boolean, string)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+	local required = EconomyCalc.GetPrestigeCost(data.Prestige)
+	if data.Energy < required then
+		return false, `Need {MathUtil.FormatCompact(required)} Energy to Prestige!`
+	end
+
+	data.Prestige += 1
+	data.Energy = Constants.STARTING_ENERGY * (1 + data.Prestige)
+	data.VaultEnergy = 0
+	data.Shards = MathUtil.SafeAdd(data.Shards, 40)
+	data.Upgrades.SlotsLevel = 1
+	data.Upgrades.ShieldLevel = 1
+	data.Upgrades.GateLevel = 1
+	data.Upgrades.VaultLevel = 1
+	data.Upgrades.FloorLevel = 1
+	data.Upgrades.SpeedLevel = 1
+	data.Trophies.prestige_crown = true
+
+	-- Keep up to 4 best locked creatures deployed, store the rest safely (never wipe long-term cherished creatures!)
+	local slotCursor = 1
+	for _, c in ipairs(data.Creatures) do
+		if c.Locked and slotCursor <= Constants.STARTING_SLOTS then
+			c.SlotIndex = slotCursor
+			slotCursor += 1
+		else
+			c.SlotIndex = nil
+		end
+	end
+
+	BaseService.GrantImmunity(player.UserId, Constants.NEWCOMER_SHIELD_SECONDS)
+	BaseService.RebuildBaseVisual(player.UserId)
+
+	AnalyticsWrapper.LogCustom(player, "PrestigeAscend", data.Prestige)
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "prestige_ascend")
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+
+	local multPct = math.floor(EconomyCalc.GetPrestigeMultiplier(data.Prestige) * 100)
+	return true, `ASCENDED to Prestige {data.Prestige}! Permanent {multPct}% income + 40 Shards!`
+end
+
+function BaseService.StepIncomeTick(dt: number, activeEventId: string?)
+	for ownerUserId, rt in pairs(basesByOwner) do
+		local data = DataService.GetData(ownerUserId)
+		if data then
+			local ips = EconomyCalc.ComputeTotalIncomePerSecond(data, activeEventId)
+			if ips > 0 then
+				local cap = EconomyCalc.ComputeVaultCapacity(data)
+				if data.VaultEnergy < cap then
+					data.VaultEnergy = math.min(cap, data.VaultEnergy + ips * dt)
+					BaseService.UpdateVaultVisual(ownerUserId)
+				end
+			end
+			data.Stats.PlayTimeSeconds += dt
+			BaseService.UpdateShieldVisual(rt)
+		end
+	end
+end
+
+return BaseService

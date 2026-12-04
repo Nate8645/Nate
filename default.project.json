@@ -1,0 +1,106 @@
+{
+  "name": "StealAndSurvive2027",
+  "globIgnorePaths": [
+    "**/*.spec.luau",
+    "**/README.md",
+    "**/*.LICENSE"
+  ],
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "FilteringEnabled": true,
+        "Gravity": 196.2,
+        "StreamingEnabled": true,
+        "StreamingMinRadius": 96,
+        "StreamingTargetRadius": 512,
+        "FallenPartsDestroyHeight": -250
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Shared": {
+        "$path": "src/shared"
+      },
+      "UI": {
+        "$path": "src/ui"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "$properties": {
+        "LoadStringEnabled": false
+      },
+      "Server": {
+        "$path": "src/server"
+      }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "Templates": {
+        "$className": "Folder"
+      },
+      "BackupData": {
+        "$className": "Folder"
+      }
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$properties": {
+        "ShowDevelopmentGui": true,
+        "ScreenOrientation": "LandscapeSensor"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$properties": {
+        "AutoJumpEnabled": true,
+        "CharacterWalkSpeed": 20,
+        "CharacterJumpPower": 54,
+        "CharacterUseJumpPower": true,
+        "EnableMouseLockOption": true,
+        "LoadCharacterAppearance": true,
+        "CameraMaxZoomDistance": 75,
+        "CameraMinZoomDistance": 6,
+        "UserEmotesEnabled": true
+      },
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Client": {
+          "$path": "src/client"
+        }
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": [0.16, 0.19, 0.3],
+        "OutdoorAmbient": [0.22, 0.27, 0.42],
+        "Brightness": 2.4,
+        "ClockTime": 17.6,
+        "ColorShift_Bottom": [0.08, 0.11, 0.22],
+        "ColorShift_Top": [0.26, 0.42, 0.68],
+        "EnvironmentDiffuseScale": 0.65,
+        "EnvironmentSpecularScale": 0.85,
+        "ExposureCompensation": 0.15,
+        "GlobalShadows": true,
+        "ShadowSoftness": 0.35,
+        "Technology": "Future"
+      }
+    },
+    "SoundService": {
+      "$className": "SoundService",
+      "$properties": {
+        "RespectFilteringEnabled": true,
+        "AmbientReverb": "NoReverb"
+      }
+    },
+    "HttpService": {
+      "$className": "HttpService",
+      "$properties": {
+        "HttpEnabled": false
+      }
+    }
+  }
+}

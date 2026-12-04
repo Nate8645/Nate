@@ -1,0 +1,525 @@
+--!strict
+--[[
+	DataService.luau
+	STEAL & SURVIVE 2027 — Session-Locked DataStore Persistence Layer.
+
+	- Uses official Apache-2.0 MadStudioRoblox/ProfileStore when running live on Roblox
+	  (session locking via UpdateAsync + MessagingService, auto-save, GDPR AddUserId, BindToClose).
+	- Automatically provides an isolated session-locked memory/fallback store when running
+	  in Roblox Studio with "Studio Access to API Services" disabled or inside headless Luau tests!
+	- Implements explicit schema versioning, deterministic migration pipeline, deep reconciliation,
+	  exponential-backoff retry logic, and reconnect-safe session handoff.
+]]
+
+local HttpService = game:GetService("HttpService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+local Types = require(Shared:WaitForChild("Types"))
+local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
+local SecurityService = require(script.Parent:WaitForChild("SecurityService"))
+
+export type ProfileHandle = {
+	Data: Types.PlayerProfileData,
+	UserId: number,
+	IsMock: boolean,
+	SessionId: string,
+	IsActive: (self: ProfileHandle) -> boolean,
+	Save: (self: ProfileHandle) -> boolean,
+	EndSession: (self: ProfileHandle) -> (),
+	_raw: any?,
+}
+
+local DataService = {}
+
+local activeProfiles: { [number]: ProfileHandle } = {}
+local memoryBackend: { [string]: { Data: any, LockOwner: string?, SavedAt: number } } = {}
+local profileStoreInstance: any = nil
+local useMemoryFallback = false
+local serverSessionTag = ""
+local guidCounter = 0
+
+local function deepCopy(val: any): any
+	if type(val) ~= "table" then
+		return val
+	end
+	local copy = {}
+	for k, v in pairs(val) do
+		copy[k] = deepCopy(v)
+	end
+	return copy
+end
+
+function DataService.CreateDefaultProfile(): Types.PlayerProfileData
+	return {
+		SchemaVersion = Constants.DATA_SCHEMA_VERSION,
+		Energy = Constants.STARTING_ENERGY,
+		Shards = Constants.STARTING_SHARDS,
+		VaultEnergy = 0,
+		Prestige = 0,
+		Creatures = {},
+		Codex = {},
+		Trophies = {},
+		EasterEggs = {},
+		Upgrades = {
+			SlotsLevel = 1,
+			ShieldLevel = 1,
+			GateLevel = 1,
+			VaultLevel = 1,
+			FloorLevel = 1,
+			SpeedLevel = 1,
+		},
+		Cosmetics = {
+			ActiveTheme = "neon_cyber",
+			UnlockedThemes = { "neon_cyber" },
+			ActiveTrail = "none",
+			UnlockedTrails = {},
+			ActiveNametag = "none",
+			UnlockedNametags = {},
+			UnlockedDecorations = {},
+			PlacedDecorations = {},
+			UnlockedEmotes = {},
+			UnlockedSkins = {},
+			ActiveShieldSkin = "default",
+			UnlockedShieldSkins = { "default" },
+		},
+		Stats = {
+			TotalEnergyEarned = Constants.STARTING_ENERGY,
+			TotalCreaturesCollected = 0,
+			TotalFusions = 0,
+			TotalRaidsWon = 0,
+			TotalRaidsDefended = 0,
+			TotalEventsSurvived = 0,
+			TotalBossesDefeated = 0,
+			PlayTimeSeconds = 0,
+			LastLogoutTime = 0,
+			PityCounter = 0,
+		},
+		Settings = {
+			SfxVolume = 0.8,
+			MusicEnabled = true,
+			LowGraphicsMode = false,
+			CameraShakeEnabled = true,
+			VisitorsAllowed = true,
+		},
+		OnboardingStep = 1,
+		HasVip = false,
+		ProcessedReceipts = {},
+	}
+end
+
+local function reconcileTable(target: { [any]: any }, template: { [any]: any })
+	for k, defaultVal in pairs(template) do
+		local existing = target[k]
+		if existing == nil then
+			target[k] = deepCopy(defaultVal)
+		elseif type(defaultVal) == "table" and type(existing) == "table" then
+			-- Only recurse into dictionary tables (preserve player arrays like Creatures/UnlockedThemes)
+			if #defaultVal == 0 and next(defaultVal) ~= nil then
+				reconcileTable(existing, defaultVal)
+			end
+		elseif type(defaultVal) ~= type(existing) then
+			target[k] = deepCopy(defaultVal)
+		end
+	end
+end
+
+--[[
+	Runs ordered forward migrations when loading older player profiles.
+]]
+function DataService.MigrateData(raw: { [string]: any }): Types.PlayerProfileData
+	local version = if type(raw.SchemaVersion) == "number" then math.floor(raw.SchemaVersion) else 0
+
+	-- Example migration from pre-v1 prototype data
+	if version < 1 then
+		if type(raw.Coins) == "number" and raw.Energy == nil then
+			raw.Energy = raw.Coins
+			raw.Coins = nil
+		end
+		if type(raw.Gems) == "number" and raw.Shards == nil then
+			raw.Shards = raw.Gems
+			raw.Gems = nil
+		end
+		raw.SchemaVersion = 1
+	end
+
+	local template = DataService.CreateDefaultProfile()
+	reconcileTable(raw, template :: any)
+
+	-- Sanitize critical numeric fields against corrupted NaN/Inf/negatives
+	local data = raw :: Types.PlayerProfileData
+	if not MathUtil.IsNonNegativeFinite(data.Energy) then
+		data.Energy = 0
+	end
+	if not MathUtil.IsNonNegativeFinite(data.Shards) then
+		data.Shards = 0
+	end
+	if not MathUtil.IsNonNegativeFinite(data.VaultEnergy) then
+		data.VaultEnergy = 0
+	end
+	if not MathUtil.IsNonNegativeFinite(data.Prestige) then
+		data.Prestige = 0
+	else
+		data.Prestige = math.floor(data.Prestige)
+	end
+
+	-- Clamp upgrade levels strictly to valid integer bounds
+	data.Upgrades.SlotsLevel = math.clamp(math.floor(data.Upgrades.SlotsLevel or 1), 1, 9)
+	data.Upgrades.ShieldLevel = math.clamp(math.floor(data.Upgrades.ShieldLevel or 1), 1, 8)
+	data.Upgrades.GateLevel = math.clamp(math.floor(data.Upgrades.GateLevel or 1), 1, 8)
+	data.Upgrades.VaultLevel = math.clamp(math.floor(data.Upgrades.VaultLevel or 1), 1, 10)
+	data.Upgrades.FloorLevel = math.clamp(math.floor(data.Upgrades.FloorLevel or 1), 1, 3)
+	data.Upgrades.SpeedLevel = math.clamp(math.floor(data.Upgrades.SpeedLevel or 1), 1, 8)
+
+	data.SchemaVersion = Constants.DATA_SCHEMA_VERSION
+	return data
+end
+
+function DataService.GenerateUniqueId(prefix: string?): string
+	guidCounter += 1
+	local ok, guid = pcall(function()
+		return HttpService:GenerateGUID(false)
+	end)
+	local tag = if ok
+			and type(guid) == "string"
+			and #guid >= 8
+		then string.sub(guid, 1, 12)
+		else `{os.time()}_{guidCounter}_{math.random(100000, 999999)}`
+	return `{prefix or "uid"}_{guidCounter}_{tag}`
+end
+
+function DataService.Init(forceMemoryMode: boolean?)
+	serverSessionTag = DataService.GenerateUniqueId("srv")
+	if forceMemoryMode == true then
+		useMemoryFallback = true
+		profileStoreInstance = nil
+		return
+	end
+
+	local vendorFolder = script.Parent.Parent:FindFirstChild("Vendor")
+	local psModule = if vendorFolder then vendorFolder:FindFirstChild("ProfileStore") else nil
+	if psModule and psModule:IsA("ModuleScript") then
+		local ok, modOrErr = pcall(require, psModule)
+		if ok and type(modOrErr) == "table" and type(modOrErr.New) == "function" then
+			local createOk, storeOrErr = pcall(function()
+				return modOrErr.New(Constants.DATASTORE_NAME, DataService.CreateDefaultProfile())
+			end)
+			if createOk and storeOrErr then
+				profileStoreInstance = storeOrErr
+				useMemoryFallback = false
+				if RunService:IsStudio() then
+					print("[DataService] Initialized with ProfileStore (Studio Mock/Live auto-handled).")
+				else
+					print("[DataService] Initialized with live ProfileStore session locking.")
+				end
+				return
+			else
+				warn(
+					`[DataService] ProfileStore.New failed, using session-locked memory fallback: {tostring(
+						storeOrErr
+					)}`
+				)
+			end
+		else
+			warn(`[DataService] Failed to load ProfileStore vendor module: {tostring(modOrErr)}`)
+		end
+	end
+
+	useMemoryFallback = true
+	warn("[DataService] Running in session-locked in-memory fallback mode (no live DataStore persistence).")
+end
+
+function DataService.IsUsingMemoryFallback(): boolean
+	return useMemoryFallback
+end
+
+function DataService.ResetMemoryBackendForTesting()
+	table.clear(activeProfiles)
+	table.clear(memoryBackend)
+	guidCounter = 0
+	serverSessionTag = DataService.GenerateUniqueId("srv")
+end
+
+-- Allows unit tests to simulate another server holding a session lock
+function DataService.SetMemoryLockForTesting(userId: number, foreignServerTag: string?, seedData: any?)
+	local key = `Player_{userId}`
+	local entry = memoryBackend[key]
+	if not entry then
+		entry = {
+			Data = seedData or DataService.CreateDefaultProfile(),
+			LockOwner = foreignServerTag,
+			SavedAt = os.time(),
+		}
+		memoryBackend[key] = entry
+	else
+		entry.LockOwner = foreignServerTag
+		if seedData ~= nil then
+			entry.Data = seedData
+		end
+	end
+end
+
+local function loadWithMemoryBackend(
+	userId: number,
+	maxRetries: number,
+	stealLock: boolean
+): (ProfileHandle?, string?)
+	local key = `Player_{userId}`
+	local attempt = 0
+	while attempt < maxRetries do
+		attempt += 1
+		local record = memoryBackend[key]
+		if record and record.LockOwner ~= nil and record.LockOwner ~= serverSessionTag then
+			if stealLock and attempt >= maxRetries then
+				-- Graceful lock handoff after retrying
+				record.LockOwner = serverSessionTag
+			else
+				-- Simulate brief backoff wait during conflict resolution
+				if attempt < maxRetries then
+					task.wait(0.01)
+				end
+				continue
+			end
+		end
+
+		if not record then
+			record = {
+				Data = DataService.CreateDefaultProfile(),
+				LockOwner = serverSessionTag,
+				SavedAt = os.time(),
+			}
+			memoryBackend[key] = record
+		else
+			record.LockOwner = serverSessionTag
+		end
+
+		local workingCopy = deepCopy(record.Data)
+		local migrated = DataService.MigrateData(workingCopy)
+		SecurityService.AuditAndDeduplicatePlayerCreatures(userId, migrated.Creatures :: any)
+
+		local isActive = true
+		local mySessionId = DataService.GenerateUniqueId("sess")
+
+		local handle: ProfileHandle = {
+			Data = migrated,
+			UserId = userId,
+			IsMock = true,
+			SessionId = mySessionId,
+			IsActive = function(self: ProfileHandle): boolean
+				local currentRec = memoryBackend[key]
+				return isActive
+					and activeProfiles[userId] == self
+					and currentRec ~= nil
+					and currentRec.LockOwner == serverSessionTag
+			end,
+			Save = function(self: ProfileHandle): boolean
+				if not self:IsActive() then
+					return false
+				end
+				memoryBackend[key] = {
+					Data = deepCopy(self.Data),
+					LockOwner = serverSessionTag,
+					SavedAt = os.time(),
+				}
+				return true
+			end,
+			EndSession = function(self: ProfileHandle)
+				if not isActive then
+					return
+				end
+				self.Data.Stats.LastLogoutTime = os.time()
+				memoryBackend[key] = {
+					Data = deepCopy(self.Data),
+					LockOwner = nil,
+					SavedAt = os.time(),
+				}
+				isActive = false
+				if activeProfiles[userId] == self then
+					activeProfiles[userId] = nil
+				end
+			end,
+			_raw = nil,
+		}
+
+		activeProfiles[userId] = handle
+		return handle, nil
+	end
+
+	return nil, "Session locked by another server"
+end
+
+function DataService.LoadPlayerProfile(
+	player: Player,
+	onSessionLost: (() -> ())?,
+	forceStealOnTest: boolean?
+): (ProfileHandle?, string?)
+	local userId = player.UserId
+	if activeProfiles[userId] and activeProfiles[userId]:IsActive() then
+		return activeProfiles[userId], nil
+	end
+
+	if useMemoryFallback or profileStoreInstance == nil then
+		local steal = if forceStealOnTest ~= nil then forceStealOnTest else true
+		return loadWithMemoryBackend(userId, 3, steal)
+	end
+
+	local key = `Player_{userId}`
+	local maxAttempts = 3
+	local rawProfile: any = nil
+	local lastErr: string = "Unknown load failure"
+
+	for attempt = 1, maxAttempts do
+		local ok, res = pcall(function()
+			return profileStoreInstance:StartSessionAsync(key, {
+				Cancel = function()
+					return player.Parent == nil
+				end,
+			})
+		end)
+		if ok and res ~= nil then
+			rawProfile = res
+			break
+		end
+		lastErr = if ok then "ProfileStore returned nil (session lock or shutdown)" else tostring(res)
+		warn(`[DataService] Load attempt {attempt}/{maxAttempts} failed for {userId}: {lastErr}`)
+		if attempt < maxAttempts then
+			task.wait(0.75 * (2 ^ (attempt - 1))) -- Exponential backoff
+		end
+	end
+
+	if not rawProfile then
+		-- In Roblox Studio without API services enabled, seamlessly fall back to mock session
+		if RunService:IsStudio() then
+			warn(
+				`[DataService] Falling back to local Studio mock profile for UserId={userId}. Enable Studio Access to API Services for real saves.`
+			)
+			return loadWithMemoryBackend(userId, 2, true)
+		end
+		return nil, lastErr
+	end
+
+	rawProfile:AddUserId(userId) -- GDPR compliance helper
+	rawProfile:Reconcile()
+	rawProfile.Data = DataService.MigrateData(rawProfile.Data)
+	SecurityService.AuditAndDeduplicatePlayerCreatures(userId, rawProfile.Data.Creatures :: any)
+
+	local handle: ProfileHandle = {
+		Data = rawProfile.Data,
+		UserId = userId,
+		IsMock = rawProfile.is_mock == true,
+		SessionId = DataService.GenerateUniqueId("ps"),
+		IsActive = function(): boolean
+			return rawProfile:IsActive() == true
+		end,
+		Save = function(): boolean
+			if not rawProfile:IsActive() then
+				return false
+			end
+			local okSave, errSave = pcall(function()
+				rawProfile:Save()
+			end)
+			if not okSave then
+				warn(`[DataService] Save error for {userId}: {tostring(errSave)}`)
+			end
+			return okSave
+		end,
+		EndSession = function()
+			rawProfile.Data.Stats.LastLogoutTime = os.time()
+			pcall(function()
+				rawProfile:EndSession()
+			end)
+			activeProfiles[userId] = nil
+		end,
+		_raw = rawProfile,
+	}
+
+	rawProfile.OnSessionEnd:Connect(function()
+		activeProfiles[userId] = nil
+		if onSessionLost then
+			onSessionLost()
+		elseif player.Parent ~= nil then
+			player:Kick("Your save session was transferred to another server. Please rejoin.")
+		end
+	end)
+
+	if player.Parent == nil then
+		handle:EndSession()
+		return nil, "Player disconnected before profile load completed"
+	end
+
+	activeProfiles[userId] = handle
+	return handle, nil
+end
+
+function DataService.GetProfile(userId: number): ProfileHandle?
+	local handle = activeProfiles[userId]
+	if handle and handle:IsActive() then
+		return handle
+	end
+	return nil
+end
+
+function DataService.GetData(userId: number): Types.PlayerProfileData?
+	local handle = DataService.GetProfile(userId)
+	return if handle then handle.Data else nil
+end
+
+function DataService.ReleasePlayerProfile(userId: number)
+	local handle = activeProfiles[userId]
+	if handle then
+		handle:EndSession()
+	end
+	SecurityService.ReleasePlayerUids(userId)
+end
+
+function DataService.SaveAllActive(): number
+	local saved = 0
+	for _, handle in pairs(activeProfiles) do
+		if handle:IsActive() and handle:Save() then
+			saved += 1
+		end
+	end
+	return saved
+end
+
+function DataService.FlushAllOnShutdown()
+	local handles: { ProfileHandle } = {}
+	for _, h in pairs(activeProfiles) do
+		table.insert(handles, h)
+	end
+	for _, h in ipairs(handles) do
+		h:EndSession()
+	end
+end
+
+function DataService.HasProcessedReceipt(data: Types.PlayerProfileData, purchaseId: string): boolean
+	for _, id in ipairs(data.ProcessedReceipts) do
+		if id == purchaseId then
+			return true
+		end
+	end
+	return false
+end
+
+function DataService.RecordProcessedReceipt(data: Types.PlayerProfileData, purchaseId: string)
+	if DataService.HasProcessedReceipt(data, purchaseId) then
+		return
+	end
+	table.insert(data.ProcessedReceipts, purchaseId)
+	while #data.ProcessedReceipts > Constants.MAX_PROCESSED_RECEIPTS do
+		table.remove(data.ProcessedReceipts, 1)
+	end
+end
+
+function DataService.StartAutoSaveLoop()
+	task.spawn(function()
+		while true do
+			task.wait(Constants.AUTOSAVE_INTERVAL)
+			DataService.SaveAllActive()
+		end
+	end)
+end
+
+return DataService

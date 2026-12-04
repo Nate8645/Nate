@@ -1,0 +1,247 @@
+--!strict
+--[[
+	Components.luau
+	STEAL & SURVIVE 2027 — Reusable polished Roblox UI component builders.
+	Includes glass cards, neon buttons with press animation, progress bars & badges.
+]]
+
+local TweenService = game:GetService("TweenService")
+local Theme = require(script.Parent.Theme)
+
+local Components = {}
+
+function Components.AddCorner(parent: Instance, radius: UDim?): UICorner
+	local c = Instance.new("UICorner")
+	c.CornerRadius = radius or Theme.Radii.Medium
+	c.Parent = parent
+	return c
+end
+
+function Components.AddStroke(
+	parent: Instance,
+	color: Color3?,
+	thickness: number?,
+	transparency: number?
+): UIStroke
+	local s = Instance.new("UIStroke")
+	s.Color = color or Theme.Colors.StrokeSoft
+	s.Thickness = thickness or 1.8
+	s.Transparency = transparency or 0.25
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = parent
+	return s
+end
+
+function Components.AddPadding(parent: Instance, px: number, py: number?): UIPadding
+	local p = Instance.new("UIPadding")
+	local y = py or px
+	p.PaddingLeft = UDim.new(0, px)
+	p.PaddingRight = UDim.new(0, px)
+	p.PaddingTop = UDim.new(0, y)
+	p.PaddingBottom = UDim.new(0, y)
+	p.Parent = parent
+	return p
+end
+
+function Components.MakeGlassPanel(props: {
+	Name: string,
+	Size: UDim2,
+	Position: UDim2?,
+	AnchorPoint: Vector2?,
+	StrokeColor: Color3?,
+	Radius: UDim?,
+	Transparency: number?,
+	Parent: Instance?,
+}): Frame
+	local frame = Instance.new("Frame")
+	frame.Name = props.Name
+	frame.Size = props.Size
+	frame.Position = props.Position or UDim2.fromScale(0.5, 0.5)
+	frame.AnchorPoint = props.AnchorPoint or Vector2.new(0.5, 0.5)
+	frame.BackgroundColor3 = Theme.Colors.PanelBg
+	frame.BackgroundTransparency = props.Transparency or 0.1
+	frame.BorderSizePixel = 0
+
+	Components.AddCorner(frame, props.Radius or Theme.Radii.Large)
+	Components.AddStroke(frame, props.StrokeColor or Theme.Colors.StrokeCyan, 2.2, 0.2)
+
+	local grad = Instance.new("UIGradient")
+	grad.Rotation = 90
+	grad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(28, 38, 74)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(12, 16, 32)),
+	})
+	grad.Parent = frame
+
+	if props.Parent then
+		frame.Parent = props.Parent
+	end
+	return frame
+end
+
+function Components.MakeNeonButton(props: {
+	Name: string,
+	Text: string,
+	Size: UDim2,
+	Position: UDim2?,
+	AnchorPoint: Vector2?,
+	Color: Color3?,
+	TextColor: Color3?,
+	TextSize: number?,
+	Parent: Instance?,
+	OnClick: (() -> ())?,
+}): TextButton
+	local bg = props.Color or Theme.Colors.AccentCyan
+	local btn = Instance.new("TextButton")
+	btn.Name = props.Name
+	btn.Size = props.Size
+	btn.Position = props.Position or UDim2.fromOffset(0, 0)
+	btn.AnchorPoint = props.AnchorPoint or Vector2.new(0, 0)
+	btn.BackgroundColor3 = bg
+	btn.AutoButtonColor = false
+	btn.BorderSizePixel = 0
+	btn.Font = Theme.Fonts.Heading
+	btn.Text = props.Text
+	btn.TextColor3 = props.TextColor or Theme.Colors.TextDark
+	btn.TextSize = props.TextSize or 15
+	btn.TextWrapped = true
+
+	Components.AddCorner(btn, Theme.Radii.Medium)
+	Components.AddStroke(btn, Color3.fromRGB(255, 255, 255), 1.5, 0.6)
+
+	local grad = Instance.new("UIGradient")
+	grad.Rotation = 90
+	grad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(198, 212, 232)),
+	})
+	grad.Parent = btn
+
+	local baseSize = props.Size
+	local hoverInfo = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+
+	btn.MouseEnter:Connect(function()
+		TweenService:Create(btn, hoverInfo, {
+			BackgroundTransparency = 0.08,
+		}):Play()
+	end)
+	btn.MouseLeave:Connect(function()
+		TweenService:Create(btn, hoverInfo, {
+			BackgroundTransparency = 0,
+			Size = baseSize,
+		}):Play()
+	end)
+	btn.MouseButton1Down:Connect(function()
+		TweenService:Create(btn, hoverInfo, {
+			BackgroundTransparency = 0.22,
+		}):Play()
+	end)
+	btn.MouseButton1Up:Connect(function()
+		TweenService:Create(btn, hoverInfo, {
+			BackgroundTransparency = 0,
+		}):Play()
+	end)
+
+	if props.OnClick then
+		btn.Activated:Connect(props.OnClick)
+	end
+	if props.Parent then
+		btn.Parent = props.Parent
+	end
+	return btn
+end
+
+function Components.MakeLabel(props: {
+	Name: string?,
+	Text: string,
+	Size: UDim2,
+	Position: UDim2?,
+	AnchorPoint: Vector2?,
+	Font: Enum.Font?,
+	TextSize: number?,
+	TextScaled: boolean?,
+	Color: Color3?,
+	AlignX: Enum.TextXAlignment?,
+	Wrapped: boolean?,
+	Parent: Instance?,
+}): TextLabel
+	local lbl = Instance.new("TextLabel")
+	lbl.Name = props.Name or "Label"
+	lbl.BackgroundTransparency = 1
+	lbl.Size = props.Size
+	lbl.Position = props.Position or UDim2.fromOffset(0, 0)
+	lbl.AnchorPoint = props.AnchorPoint or Vector2.new(0, 0)
+	lbl.Font = props.Font or Theme.Fonts.Body
+	lbl.Text = props.Text
+	lbl.TextColor3 = props.Color or Theme.Colors.TextPrimary
+	lbl.TextSize = props.TextSize or 14
+	lbl.TextScaled = props.TextScaled or false
+	lbl.TextXAlignment = props.AlignX or Enum.TextXAlignment.Left
+	lbl.TextWrapped = if props.Wrapped ~= nil then props.Wrapped else true
+	if props.Parent then
+		lbl.Parent = props.Parent
+	end
+	return lbl
+end
+
+function Components.MakeProgressBar(parent: Instance, size: UDim2, fillColor: Color3): (Frame, Frame)
+	local bg = Instance.new("Frame")
+	bg.Name = "ProgressBar"
+	bg.Size = size
+	bg.BackgroundColor3 = Color3.fromRGB(10, 14, 28)
+	bg.BorderSizePixel = 0
+	bg.Parent = parent
+	Components.AddCorner(bg, Theme.Radii.Pill)
+	Components.AddStroke(bg, Theme.Colors.StrokeSoft, 1, 0.5)
+
+	local fill = Instance.new("Frame")
+	fill.Name = "Fill"
+	fill.Size = UDim2.fromScale(0, 1)
+	fill.BackgroundColor3 = fillColor
+	fill.BorderSizePixel = 0
+	fill.Parent = bg
+	Components.AddCorner(fill, Theme.Radii.Pill)
+
+	return bg, fill
+end
+
+function Components.AttachResponsiveScale(screenGui: ScreenGui): UIScale
+	local scale = Instance.new("UIScale")
+	scale.Name = "ResponsiveScale"
+	scale.Parent = screenGui
+
+	local camera = workspace.CurrentCamera
+	local function updateScale()
+		local cam = workspace.CurrentCamera
+		if not cam then
+			return
+		end
+		local vp = cam.ViewportSize
+		local minDim = math.min(vp.X, vp.Y)
+		if minDim <= 420 then
+			scale.Scale = 0.78
+		elseif minDim <= 640 then
+			scale.Scale = 0.88
+		elseif vp.X >= 2200 then
+			scale.Scale = 1.15
+		else
+			scale.Scale = 1.0
+		end
+	end
+
+	updateScale()
+	if camera then
+		camera:GetPropertyChangedSignal("ViewportSize"):Connect(updateScale)
+	end
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+		local cam = workspace.CurrentCamera
+		if cam then
+			updateScale()
+			cam:GetPropertyChangedSignal("ViewportSize"):Connect(updateScale)
+		end
+	end)
+
+	return scale
+end
+
+return Components

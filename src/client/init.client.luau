@@ -22,6 +22,7 @@ local VisualEffectsController = require(Controllers:WaitForChild("VisualEffectsC
 local InputController = require(Controllers:WaitForChild("InputController"))
 local PanelsController = require(Controllers:WaitForChild("PanelsController"))
 local HudController = require(Controllers:WaitForChild("HudController"))
+local AtmosphereController = require(Controllers:WaitForChild("AtmosphereController"))
 
 local localPlayer = Players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
@@ -175,6 +176,14 @@ evStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 	VisualEffectsController.SetLowGraphics(snap.Settings.LowGraphicsMode)
 	VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled)
 	VisualEffectsController.SetActiveEventId(if snap.ActiveEvent then snap.ActiveEvent.Id else nil)
+	AtmosphereController.SyncPreferences(
+		snap.Settings.LowGraphicsMode,
+		if snap.Accessibility then snap.Accessibility.ReducedMotion else false,
+		snap.Settings.PreferredLocale
+	)
+	if snap.ActiveWeather then
+		AtmosphereController.ApplyWeather(snap.ActiveWeather)
+	end
 	VisualEffectsController.UpdateHomeGuideBeam(
 		snap.CarryingText ~= nil and #snap.CarryingText > 0,
 		snap.PlotIndex
@@ -213,6 +222,9 @@ end)
 evGlobalAnnounce.OnClientEvent:Connect(function(message: string, colorRgb: { number }?)
 	HudController.ShowGlobalAnnouncement(tostring(message), colorRgb)
 end)
+
+-- Start dynamic weather, day-night cycle & adaptive mobile LOD controller
+AtmosphereController.Start()
 
 -- Request initial full state snapshot
 reqState:FireServer()

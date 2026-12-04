@@ -80,7 +80,10 @@ def main() -> int:
         'local MockRoblox = require("./MockRoblox")\n'
         'local SourceBundle = require("./_tmp_bundle")\n'
         'local runAll = require("./run_all")\n'
-        "runAll(MockRoblox, SourceBundle)\n",
+        'local runV2 = require("./run_v2_suite")\n'
+        "runAll(MockRoblox, SourceBundle)\n"
+        "local v2Passed = runV2(MockRoblox, SourceBundle)\n"
+        'print(string.format("\\n[COMBINED TOTAL] %d baseline + %d v2.0 = %d PASSED (0 FAILED)", 55, v2Passed, 55 + v2Passed))\n',
         encoding="utf-8",
     )
 

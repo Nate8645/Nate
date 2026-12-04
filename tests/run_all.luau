@@ -129,8 +129,8 @@ return function(MockRoblox, SourceBundle)
 	suite("1. Config, Rarity, 20 Creature Schema & Compliance")
 	-- ============================================================
 
-	test("All 8 rarities exist and total weight sums to exactly 100.0", function()
-		assertEq(#Rarities.Order, 8, "rarity count")
+	test("All 10 rarities exist and total weight sums to exactly 100.0", function()
+		assertEq(#Rarities.Order, 10, "rarity count")
 		assertNear(Rarities.TotalWeight, 100.0, 0.0001, "total weight")
 		local pctSum = 0
 		for _, id in ipairs(Rarities.Order) do
@@ -139,9 +139,10 @@ return function(MockRoblox, SourceBundle)
 		assertNear(pctSum, 100.0, 0.0001, "percentage sum")
 	end)
 
-	test("20 unique launch creatures span every rarity tier (incl. 3 Secrets)", function()
-		assertEq(Creatures.GetCount(), 20, "launch creature count")
+	test("50 unique v2.0 creatures span every rarity tier (incl. 3 Secrets & 2 Transcendents)", function()
+		assertEq(Creatures.GetCount(), 50, "launch creature count")
 		assertEq(#Creatures.GetByRarity("Secret"), 3, "3 secret creatures")
+		assertEq(#Creatures.GetByRarity("Transcendent"), 2, "2 transcendent creatures")
 		for _, rId in ipairs(Rarities.Order) do
 			local bucket = Creatures.GetByRarity(rId)
 			assert(#bucket >= 1, `Missing creature for rarity {rId}`)
@@ -386,7 +387,7 @@ return function(MockRoblox, SourceBundle)
 			assert(root:FindFirstChild("Biomes") ~= nil)
 			assertEq(#root.Biomes:GetChildren(), 4, "4 biomes")
 			assert(root:FindFirstChild("AstralSecretIsland") ~= nil)
-			assertEq(#root.EasterEggs:GetChildren(), 3, "3 easter eggs")
+			assertEq(#root.EasterEggs:GetChildren(), 6, "6 easter eggs")
 		end
 	)
 
@@ -451,9 +452,10 @@ return function(MockRoblox, SourceBundle)
 				counts[r] = (counts[r] or 0) + 1
 			end
 			assertNear((counts.Common or 0) / N * 100, 44.0, 0.2, "Common %")
-			assertNear((counts.Uncommon or 0) / N * 100, 26.0, 0.2, "Uncommon %")
-			assertNear((counts.Rare or 0) / N * 100, 15.0, 0.2, "Rare %")
-			assertNear((counts.Secret or 0) / N * 100, 0.25, 0.1, "Secret %")
+			assertNear((counts.Uncommon or 0) / N * 100, 25.0, 0.2, "Uncommon %")
+			assertNear((counts.Rare or 0) / N * 100, 14.5, 0.2, "Rare %")
+			assertNear((counts.Secret or 0) / N * 100, 0.35, 0.1, "Secret %")
+			assertNear((counts.Transcendent or 0) / N * 100, 0.10, 0.08, "Transcendent %")
 			-- Free pity check
 			assertEq(
 				CreatureService.RollRarity(Constants.PITY_RARE_THRESHOLD, false),
@@ -680,7 +682,7 @@ return function(MockRoblox, SourceBundle)
 				)
 			end
 			assertEq(d.Trophies.egg_hunter, true)
-			assertEq(d.Shards, Constants.STARTING_SHARDS + 65)
+			assertEq(d.Shards, Constants.STARTING_SHARDS + 160) -- 20+20+25+20+30+45 = 160 across 6 eggs
 
 			rbx.removeMockPlayer(903)
 		end
@@ -697,7 +699,7 @@ return function(MockRoblox, SourceBundle)
 		local okPass, msgPass = MonetizationService.PromptGamePass(p, "VIP")
 		assertEq(okPass, false)
 		assert(string.find(msgPass, "ID = 0") ~= nil)
-		local okProd = MonetizationService.PromptDevProduct(p, "SHARD_PACK_SMALL")
+		local okProd = MonetizationService.PromptDevProduct(p, "PRISM_PACK_SMALL")
 		assertEq(okProd, false)
 		rbx.removeMockPlayer(1001)
 	end)
@@ -710,7 +712,7 @@ return function(MockRoblox, SourceBundle)
 
 		-- Inject test-only product ID mapping (production config stays 0 until Creator Hub setup)
 		MonetizationService.SetTestProductMap({
-			[990001] = MonetizationConfig.DevProducts.SHARD_PACK_SMALL, -- +60 shards
+			[990001] = MonetizationConfig.DevProducts.PRISM_PACK_SMALL, -- +60 pure cosmetic prisms
 			[990002] = MonetizationConfig.DevProducts.SHIELD_SKIN_AURORA,
 		})
 
@@ -718,14 +720,15 @@ return function(MockRoblox, SourceBundle)
 			{ PurchaseId = "rcpt_abc_123", PlayerId = 1002, ProductId = 990001, CurrencySpent = 49 }
 		local dec1 = MonetizationService.HandleReceipt(receipt)
 		assertEq(dec1, rbx.Enum.ProductPurchaseDecision.PurchaseGranted, "first call grants")
-		assertEq(prof.Data.Shards, Constants.STARTING_SHARDS + 60)
+		assertEq(prof.Data.CosmeticPrisms, Constants.STARTING_COSMETIC_PRISMS + 60)
+		assertEq(prof.Data.Shards, Constants.STARTING_SHARDS, "Shards untouched — zero P2W!")
 
 		-- Replay exact same receipt 3 times (simulating Roblox retry after network timeout)
 		for _ = 1, 3 do
 			local decReplay = MonetizationService.HandleReceipt(receipt)
 			assertEq(decReplay, rbx.Enum.ProductPurchaseDecision.PurchaseGranted, "replay acknowledges")
 		end
-		assertEq(prof.Data.Shards, Constants.STARTING_SHARDS + 60, "NO double grant!")
+		assertEq(prof.Data.CosmeticPrisms, Constants.STARTING_COSMETIC_PRISMS + 60, "NO double grant!")
 
 		-- Unknown product returns NotProcessedYet safely
 		local decUnknown = MonetizationService.HandleReceipt({
@@ -850,12 +853,12 @@ return function(MockRoblox, SourceBundle)
 		rbx.removeMockPlayer(612)
 	end)
 
-	test("All 6 viral server events start cleanly, prevent overlap & grant survival rewards", function()
+	test("All 30 viral server events start cleanly, prevent overlap & grant survival rewards", function()
 		setupCleanServer()
 		local p = rbx.addMockPlayer(613, "Survivor")
 		local prof = assert(DataService.LoadPlayerProfile(p))
 		for _, eventId in ipairs(EventsConfig.Order) do
-			if eventId ~= "VoidBossRaid" then
+			if EventsConfig.ById[eventId].Category ~= "CoopBoss" then
 				assertEq(EventService.StartEvent(eventId, "TesterHost"), true, `start {eventId}`)
 				assertEq(EventService.StartEvent("GoldenSurge"), false, "overlap blocked")
 				local shardsBefore = prof.Data.Shards
@@ -1039,14 +1042,16 @@ return function(MockRoblox, SourceBundle)
 	suite("12. Phase 2 — Premium Visuals, 6 Mutations & Seasons")
 	-- ============================================================
 
-	test("All 6 mutations exist with escalating income multipliers (1x -> 6x)", function()
-		assertEq(#Rarities.VariantOrder, 6, "6 mutation variants")
+	test("All 12 mutations exist with escalating income multipliers (1x -> 10x)", function()
+		assertEq(#Rarities.VariantOrder, 12, "12 mutation variants in v2.0")
 		assertEq(Rarities.VariantMultipliers.Normal, 1.0)
 		assertEq(Rarities.VariantMultipliers.Giant, 2.0)
 		assertEq(Rarities.VariantMultipliers.Golden, 2.5)
 		assertEq(Rarities.VariantMultipliers.Radiant, 4.0)
 		assertEq(Rarities.VariantMultipliers.Prismatic, 5.0)
-		assertEq(Rarities.VariantMultipliers.Voidtouched, 6.0)
+		assertEq(Rarities.VariantMultipliers.Voidtouched, 6.5)
+		assertEq(Rarities.VariantMultipliers.Cosmic, 8.0)
+		assertEq(Rarities.VariantMultipliers.Celestial, 10.0)
 	end)
 
 	test("First-time Prismatic & Voidtouched discovery grants bonus Shards in CodexMutations", function()
@@ -1327,7 +1332,7 @@ return function(MockRoblox, SourceBundle)
 	)
 
 	test(
-		"Monetization 2.0 DevProducts: SHARD_PACK_MEDIUM (180) & SERVER_PORTAL_KEY (SecretPortal) idempotent",
+		"Monetization 3.0 DevProducts: PRISM_PACK_MEDIUM (180 cosmetic prisms) & SERVER_PORTAL_KEY (SecretPortal) idempotent",
 		function()
 			setupCleanServer()
 			local celebrated = 0
@@ -1337,12 +1342,13 @@ return function(MockRoblox, SourceBundle)
 				end,
 			})
 			MonetizationService.SetTestProductMap({
-				[99001] = MonetizationConfig.DevProducts.SHARD_PACK_MEDIUM,
+				[99001] = MonetizationConfig.DevProducts.PRISM_PACK_MEDIUM,
 				[99002] = MonetizationConfig.DevProducts.SERVER_PORTAL_KEY,
 			})
 			local p = rbx.addMockPlayer(3051, "Patron")
 			local d = assert(DataService.LoadPlayerProfile(p)).Data
-			local before = d.Shards
+			local beforePrisms = d.CosmeticPrisms
+			local beforeShards = d.Shards
 			local r1 = MonetizationService.HandleReceipt({
 				PurchaseId = "rcp_med_1",
 				PlayerId = 3051,
@@ -1350,7 +1356,8 @@ return function(MockRoblox, SourceBundle)
 				CurrencySpent = 129,
 			})
 			assertEq(r1, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
-			assertEq(d.Shards, before + 180, "granted 180 shards")
+			assertEq(d.CosmeticPrisms, beforePrisms + 180, "granted 180 pure cosmetic prisms")
+			assertEq(d.Shards, beforeShards, "Shards untouched — zero progression advantage")
 			local r2 = MonetizationService.HandleReceipt({
 				PurchaseId = "rcp_med_1",
 				PlayerId = 3051,
@@ -1358,7 +1365,7 @@ return function(MockRoblox, SourceBundle)
 				CurrencySpent = 129,
 			})
 			assertEq(r2, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
-			assertEq(d.Shards, before + 180, "idempotent replay prevented double grant")
+			assertEq(d.CosmeticPrisms, beforePrisms + 180, "idempotent replay prevented double grant")
 
 			local r3 = MonetizationService.HandleReceipt({
 				PurchaseId = "rcp_portal_1",

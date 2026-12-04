@@ -22,14 +22,23 @@ local Remotes = require(Shared:WaitForChild("Net"):WaitForChild("Remotes"))
 local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
 local Sanitizer = require(Shared:WaitForChild("Util"):WaitForChild("Sanitizer"))
 local EconomyCalc = require(Shared:WaitForChild("Util"):WaitForChild("EconomyCalc"))
+local BudgetTracker = require(Shared:WaitForChild("Util"):WaitForChild("BudgetTracker"))
 local Seasons = require(Shared:WaitForChild("Config"):WaitForChild("Seasons"))
+local Worlds = require(Shared:WaitForChild("Config"):WaitForChild("Worlds"))
+local Localization = require(Shared:WaitForChild("Config"):WaitForChild("Localization"))
 
 local Services = script:WaitForChild("Services")
+local AuditLogService = require(Services:WaitForChild("AuditLogService"))
 local SecurityService = require(Services:WaitForChild("SecurityService"))
 local DataService = require(Services:WaitForChild("DataService"))
 local AnalyticsWrapper = require(Services:WaitForChild("AnalyticsServiceWrapper"))
 local LeaderstatsService = require(Services:WaitForChild("LeaderstatsService"))
 local FeedbackService = require(Services:WaitForChild("FeedbackService"))
+local CrossServerService = require(Services:WaitForChild("CrossServerService"))
+local MatchmakingService = require(Services:WaitForChild("MatchmakingService"))
+local LiveOpsService = require(Services:WaitForChild("LiveOpsService"))
+local CraftingService = require(Services:WaitForChild("CraftingService"))
+local ClanService = require(Services:WaitForChild("ClanService"))
 local WorldBuilder = require(Services:WaitForChild("WorldBuilder"))
 local BaseService = require(Services:WaitForChild("BaseService"))
 local CreatureService = require(Services:WaitForChild("CreatureService"))
@@ -37,6 +46,10 @@ local RaidService = require(Services:WaitForChild("RaidService"))
 local EventService = require(Services:WaitForChild("EventService"))
 local MonetizationService = require(Services:WaitForChild("MonetizationService"))
 local QuestService = require(Services:WaitForChild("QuestService"))
+
+local WEATHER_CYCLE = { "ClearAurora", "SunbeamHaze", "AuroraSnow", "PrismSpores", "Starfall" }
+local activeWeather = "ClearAurora"
+local serverIdentity = MatchmakingService.DetectServerIdentity(Constants.MAX_PLAYERS_PER_SERVER)
 
 print(`[SS27 Server] Booting {Constants.GAME_NAME} v{Constants.GAME_VERSION}...`)
 
@@ -114,10 +127,12 @@ local function buildStateSnapshot(player: Player): Types.ClientStateSnapshot?
 	local friendCount = QuestService.GetFriendCount(player.UserId)
 	local hypeActive = QuestService.IsServerHypeActive()
 	local season = Seasons.GetCurrent()
+	local clan = ClanService.GetClanForUser(player.UserId)
 
 	return {
 		Energy = math.floor(data.Energy),
 		Shards = math.floor(data.Shards),
+		CosmeticPrisms = math.floor(data.CosmeticPrisms or 0),
 		VaultEnergy = math.floor(data.VaultEnergy),
 		VaultCapacity = EconomyCalc.ComputeVaultCapacity(data),
 		IncomePerSecond = EconomyCalc.ComputeTotalIncomePerSecond(
@@ -137,6 +152,8 @@ local function buildStateSnapshot(player: Player): Types.ClientStateSnapshot?
 		ImmunityRemaining = math.ceil(BaseService.GetImmunityRemaining(player.UserId)),
 		GateLevel = data.Upgrades.GateLevel,
 		PlotIndex = if base then base.PlotIndex else 0,
+		ClanId = if clan then clan.ClanId else data.ClanId,
+		ClanTag = if clan then clan.Tag else nil,
 		OnboardingStep = data.OnboardingStep,
 		TutorialCompleted = data.TutorialCompleted,
 		SessionSeconds = QuestService.GetSessionSeconds(player.UserId),
@@ -150,15 +167,20 @@ local function buildStateSnapshot(player: Player): Types.ClientStateSnapshot?
 		HasAudioRadio = data.HasAudioRadio,
 		CarryingText = carryText,
 		Creatures = data.Creatures,
+		Resources = data.Resources,
+		CraftedRecipes = data.CraftedRecipes,
 		Codex = data.Codex,
 		CodexMutations = data.CodexMutations,
 		Trophies = data.Trophies,
 		Upgrades = data.Upgrades,
 		Cosmetics = data.Cosmetics,
 		Settings = data.Settings,
+		Accessibility = data.Accessibility,
 		Stats = data.Stats,
 		PolicyPaidRandomRestricted = MonetizationService.IsPaidRandomRestricted(player.UserId),
 		ActiveEvent = activeEvt,
+		ActiveWeather = activeWeather,
+		ServerRegion = serverIdentity.Region,
 	}
 end
 
@@ -174,9 +196,33 @@ local function pushStateToUser(userId: number)
 	end
 end
 
--- 2. Initialize Core Data, World & Gameplay Services
+-- 2. Initialize Core Data, Distributed Infra, World & Gameplay Services
+BudgetTracker.Configure({
+	PlayerCountFn = function()
+		return #Players:GetPlayers()
+	end,
+})
 DataService.Init(false)
 LeaderstatsService.Init()
+MatchmakingService.Init()
+MatchmakingService.SetWorldPlaceIds(Worlds.GetPlaceIdMap())
+CrossServerService.Init({
+	OnGlobalAnnouncement = function(msg)
+		local evGlobal = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
+		evGlobal:FireAllClients(msg.Text, msg.Color or { 120, 255, 248 })
+	end,
+	OnMaintenanceNotice = function(_enabled, text)
+		local evGlobal = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
+		evGlobal:FireAllClients(`🛠️ {text}`, { 255, 212, 64 })
+	end,
+})
+AuditLogService.Record(
+	"LIVEOPS",
+	"INFO",
+	"SERVER_BOOT",
+	0,
+	`v{Constants.GAME_VERSION} type={serverIdentity.ServerType} region={serverIdentity.Region}`
+)
 
 WorldBuilder.Build(function(player: Player, eggId: string, shardReward: number, eggName: string)
 	local ok, msg = EventService.ClaimEasterEgg(player, eggId, shardReward, eggName)
@@ -736,6 +782,176 @@ bindRemote(Remotes.Names.EquipAudioMood, function(player: Player, rawMood: any)
 	sendToast(player.UserId, "Base Mood", `Equipped ambiance: {mood}`, "success")
 end)
 
+-- v2.0.0-rc1: Deterministic World-Resource Crafting
+bindRemote(Remotes.Names.CraftItem, function(player: Player, rawRecipeId: any)
+	if not LiveOpsService.IsFlagEnabled("CraftingEnabled", player.UserId) then
+		sendToast(player.UserId, "Crafting", "Crafting forge is temporarily paused.", "info")
+		return
+	end
+	local recipeId = Sanitizer.ExpectString(rawRecipeId, 48, 2)
+	if not recipeId then
+		return
+	end
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return
+	end
+	local ok, msg = CraftingService.Craft(player.UserId, data, recipeId)
+	sendToast(player.UserId, if ok then "Crafted!" else "Crafting", msg, if ok then "gold" else "warning")
+	if ok then
+		ClanService.AddTournamentScore(player.UserId, 25)
+		pushStateToUser(player.UserId)
+	end
+end)
+
+-- v2.0.0-rc1: Social Clans (100% TextService-filtered!)
+bindRemote(Remotes.Names.ClanAction, function(player: Player, rawAction: any, rawArg1: any, rawArg2: any)
+	if not LiveOpsService.IsFlagEnabled("ClansEnabled", player.UserId) then
+		sendToast(player.UserId, "Clans", "Clans are temporarily paused.", "info")
+		return
+	end
+	local action = Sanitizer.ExpectEnum(rawAction, { "create", "join", "leave" })
+	if not action then
+		return
+	end
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return
+	end
+	if action == "create" then
+		local name = Sanitizer.ExpectString(rawArg1, Constants.CLAN_NAME_MAX_LEN, Constants.CLAN_NAME_MIN_LEN)
+		local tag = Sanitizer.ExpectString(rawArg2, Constants.CLAN_TAG_MAX_LEN, Constants.CLAN_TAG_MIN_LEN)
+		if not name or not tag then
+			sendToast(player.UserId, "Clans", "Enter a valid clan name (3-20) and tag (2-5).", "warning")
+			return
+		end
+		local ok, res, cost = ClanService.CreateClan(player.UserId, name, tag, data.Energy)
+		if ok and type(res) == "table" then
+			data.Energy = math.max(0, data.Energy - cost)
+			data.ClanId = res.ClanId
+			sendToast(player.UserId, "Clan Founded!", `Welcome to [{res.Tag}] {res.Name}!`, "gold")
+		else
+			sendToast(player.UserId, "Clans", tostring(res), "warning")
+		end
+	elseif action == "join" then
+		local target = Sanitizer.ExpectString(rawArg1, 48, 2)
+		if not target then
+			return
+		end
+		local ok, res = ClanService.JoinClan(player.UserId, target)
+		if ok and type(res) == "table" then
+			data.ClanId = res.ClanId
+			sendToast(player.UserId, "Clan Joined!", `Joined [{res.Tag}] {res.Name}!`, "success")
+		else
+			sendToast(player.UserId, "Clans", tostring(res), "warning")
+		end
+	elseif action == "leave" then
+		local ok, msg = ClanService.LeaveClan(player.UserId)
+		if ok then
+			data.ClanId = nil
+		end
+		sendToast(player.UserId, "Clans", msg, if ok then "info" else "warning")
+	end
+	pushStateToUser(player.UserId)
+end)
+
+-- v2.0.0-rc1: Multi-Place World Travel (modern TeleportAsync + safe PlaceId==0 guard)
+bindRemote(Remotes.Names.WorldTeleport, function(player: Player, rawWorldId: any, rawMode: any)
+	local worldId = Sanitizer.ExpectString(rawWorldId, 48, 2)
+	if not worldId then
+		return
+	end
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return
+	end
+	local canEnter, msgOrName = Worlds.CanEnter(worldId, data.Prestige)
+	if not canEnter then
+		sendToast(player.UserId, "World Locked", msgOrName, "warning")
+		return
+	end
+	local w = Worlds.Get(worldId)
+	if w and w.Status == "ActiveInStartPlace" then
+		sendToast(player.UserId, w.Name, "This flagship world is right here in the Start Place!", "info")
+		return
+	end
+	local mode = Sanitizer.ExpectEnum(rawMode, { "Public", "Reserved" }) or "Public"
+	local res = MatchmakingService.TeleportPartyToWorld(player, worldId, mode :: any, function(p: Player)
+		local prof = DataService.GetProfile(p.UserId)
+		if prof and prof:IsActive() then
+			prof:Save()
+		end
+	end)
+	sendToast(
+		player.UserId,
+		if res.Ok then "Teleporting..." else "World Travel",
+		res.Reason,
+		if res.Ok then "success" else "info"
+	)
+end)
+
+-- v2.0.0-rc1: Accessibility & Localization preferences (12 languages incl. Arabic RTL)
+bindRemote(Remotes.Names.UpdateAccessibility, function(player: Player, rawKey: any, rawVal: any)
+	local key = Sanitizer.ExpectString(rawKey, 32, 2)
+	local data = DataService.GetData(player.UserId)
+	if not key or not data then
+		return
+	end
+	if key == "ColorblindMode" then
+		local mode = Sanitizer.ExpectEnum(rawVal, { "None", "Deuteranopia", "Protanopia", "Tritanopia" })
+		if mode then
+			data.Accessibility.ColorblindMode = mode :: any
+		end
+	elseif key == "ReducedMotion" then
+		local b = Sanitizer.ExpectBool(rawVal)
+		if b ~= nil then
+			data.Accessibility.ReducedMotion = b
+		end
+	elseif key == "HighContrastHud" then
+		local b = Sanitizer.ExpectBool(rawVal)
+		if b ~= nil then
+			data.Accessibility.HighContrastHud = b
+		end
+	elseif key == "TextSubtitles" then
+		local b = Sanitizer.ExpectBool(rawVal)
+		if b ~= nil then
+			data.Accessibility.TextSubtitles = b
+		end
+	elseif key == "UiScale" then
+		local n = Sanitizer.ExpectNumber(rawVal, 0.85, 1.30)
+		if n then
+			data.Accessibility.UiScale = n
+		end
+	elseif key == "PreferredLocale" then
+		local loc = Sanitizer.ExpectString(rawVal, 8, 2)
+		if loc and (loc == "auto" or Localization.IsSupported(loc)) then
+			data.Settings.PreferredLocale = loc
+		end
+	end
+	pushStateToUser(player.UserId)
+end)
+
+-- v2.0.0-rc1: Optional Opt-In PvP Arena toggle (OFF by default — zero forced PvP!)
+bindRemote(Remotes.Names.TogglePvpOptIn, function(player: Player, rawEnabled: any)
+	if not LiveOpsService.IsFlagEnabled("PvpArenaEnabled", player.UserId) then
+		sendToast(player.UserId, "PvP Arena", "Optional PvP Arena is currently paused.", "info")
+		return
+	end
+	local b = Sanitizer.ExpectBool(rawEnabled)
+	local data = DataService.GetData(player.UserId)
+	if b == nil or not data then
+		return
+	end
+	data.Settings.PvpOptIn = b
+	sendToast(
+		player.UserId,
+		"Optional PvP Arena",
+		if b then "PvP Arena Opt-In ENABLED. Toggle off anytime!" else "Safe Peace Mode ENABLED.",
+		"info"
+	)
+	pushStateToUser(player.UserId)
+end)
+
 -- 4. Player Lifecycle
 local function onPlayerAdded(player: Player)
 	local profile, loadErr = DataService.LoadPlayerProfile(player)
@@ -816,6 +1032,8 @@ local function onPlayerRemoving(player: Player)
 	MonetizationService.CleanupPlayer(uid)
 	QuestService.CleanupPlayer(uid)
 	FeedbackService.CleanupPlayer(uid)
+	MatchmakingService.CleanupPlayer(uid)
+	LeaderstatsService.CleanupPlayer(uid)
 	DataService.ReleasePlayerProfile(uid)
 	SecurityService.CleanupPlayer(uid)
 end
@@ -838,18 +1056,37 @@ SecurityService.StartSpeedMonitor(function(player: Player): number
 	return EconomyCalc.ComputeWalkSpeed(data, false, false) + Constants.DASH_SPEED_BOOST
 end)
 
--- 1 Hz economy & shield update loop
+-- 1 Hz economy, budget-scale & shield update loop
 task.spawn(function()
+	local weatherTick = 0
+	local weatherIdx = 1
+	local flushTick = 0
+	local evWeather = Remotes.GetServerEvent(Remotes.Names.WeatherChanged)
 	while true do
 		task.wait(Constants.INCOME_TICK_INTERVAL)
+		local playersNow = Players:GetPlayers()
 		BaseService.StepIncomeTick(
 			Constants.INCOME_TICK_INTERVAL,
 			EventService.GetActiveEventId(),
 			QuestService.GetFriendCount,
 			QuestService.IsServerHypeActive()
 		)
-		for _, p in ipairs(Players:GetPlayers()) do
+		for _, p in ipairs(playersNow) do
 			pushStateToUser(p.UserId)
+		end
+
+		flushTick += 1
+		if flushTick >= Constants.CROSS_SERVER_FLUSH_INTERVAL then
+			flushTick = 0
+			CrossServerService.FlushCommunityGoalDeltas()
+		end
+
+		weatherTick += 1
+		if weatherTick >= 240 and LiveOpsService.IsFlagEnabled("DynamicWeather") then
+			weatherTick = 0
+			weatherIdx = (weatherIdx % #WEATHER_CYCLE) + 1
+			activeWeather = WEATHER_CYCLE[weatherIdx]
+			evWeather:FireAllClients(activeWeather)
 		end
 	end
 end)
@@ -871,11 +1108,13 @@ task.spawn(function()
 	end
 end)
 
--- 6. Graceful Server Shutdown Persistence
+-- 6. Graceful Server Shutdown Persistence (Flush sharded community deltas + all profiles!)
 game:BindToClose(function()
-	print("[SS27 Server] BindToClose: flushing all active player profiles...")
+	print("[SS27 Server] BindToClose: flushing cross-server deltas & all active player profiles...")
+	pcall(CrossServerService.FlushCommunityGoalDeltas)
 	DataService.FlushAllOnShutdown()
-	print("[SS27 Server] All profiles flushed cleanly.")
+	AuditLogService.Record("LIVEOPS", "INFO", "SERVER_SHUTDOWN_FLUSH", 0, "clean flush complete")
+	print("[SS27 Server] All profiles & deltas flushed cleanly.")
 end)
 
 print(`[SS27 Server] {Constants.GAME_NAME} v{Constants.GAME_VERSION} is LIVE and ready!`)

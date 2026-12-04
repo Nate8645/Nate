@@ -21,6 +21,7 @@ local EVENT_NAMES = {
 	BossDamageFeedback = "BossDamageFeedback",
 	Celebration = "Celebration",
 	ServerMissionUpdate = "ServerMissionUpdate",
+	WeatherChanged = "WeatherChanged",
 
 	-- Client -> Server intents (NEVER carry trusted amounts, prices, or rewards!)
 	RequestState = "RequestState",
@@ -48,6 +49,12 @@ local EVENT_NAMES = {
 	ClaimPlaytimeReward = "ClaimPlaytimeReward",
 	SkipTutorial = "SkipTutorial",
 	EquipAudioMood = "EquipAudioMood",
+	-- v2.0.0-rc1 social, crafting, accessibility & world travel intents
+	CraftItem = "CraftItem",
+	ClanAction = "ClanAction",
+	WorldTeleport = "WorldTeleport",
+	UpdateAccessibility = "UpdateAccessibility",
+	TogglePvpOptIn = "TogglePvpOptIn",
 }
 
 local Remotes = {

@@ -19,7 +19,10 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
 local Types = require(Shared:WaitForChild("Types"))
 local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
+local Resilience = require(Shared:WaitForChild("Util"):WaitForChild("Resilience"))
+local BudgetTracker = require(Shared:WaitForChild("Util"):WaitForChild("BudgetTracker"))
 local SecurityService = require(script.Parent:WaitForChild("SecurityService"))
+local AuditLogService = require(script.Parent:WaitForChild("AuditLogService"))
 
 export type ProfileHandle = {
 	Data: Types.PlayerProfileData,
@@ -40,6 +43,14 @@ local profileStoreInstance: any = nil
 local useMemoryFallback = false
 local serverSessionTag = ""
 local guidCounter = 0
+local faultInjectSaveFail = false
+local faultInjectLoadFail = false
+local dsBreaker = Resilience.CreateCircuitBreaker({
+	Name = "DataStore_Profile",
+	FailureThreshold = 5,
+	CooldownSeconds = 30,
+	HalfOpenSuccesses = 2,
+})
 
 local function deepCopy(val: any): any
 	if type(val) ~= "table" then
@@ -57,13 +68,25 @@ function DataService.CreateDefaultProfile(): Types.PlayerProfileData
 		SchemaVersion = Constants.DATA_SCHEMA_VERSION,
 		Energy = Constants.STARTING_ENERGY,
 		Shards = Constants.STARTING_SHARDS,
+		CosmeticPrisms = Constants.STARTING_COSMETIC_PRISMS,
 		VaultEnergy = 0,
 		Prestige = 0,
 		Creatures = {},
+		Resources = {
+			nexus_quartz = 0,
+			solar_amber = 0,
+			frost_prism = 0,
+			verdant_spore = 0,
+			neon_circuit = 0,
+			void_essence = 0,
+			seasonal_starlight = 0,
+		},
+		CraftedRecipes = {},
 		Codex = {},
 		CodexMutations = {},
 		Trophies = {},
 		EasterEggs = {},
+		ClanId = nil,
 		Upgrades = {
 			SlotsLevel = 1,
 			ShieldLevel = 1,
@@ -92,10 +115,12 @@ function DataService.CreateDefaultProfile(): Types.PlayerProfileData
 			TotalEnergyEarned = Constants.STARTING_ENERGY,
 			TotalCreaturesCollected = 0,
 			TotalFusions = 0,
+			TotalCrafts = 0,
 			TotalRaidsWon = 0,
 			TotalRaidsDefended = 0,
 			TotalEventsSurvived = 0,
 			TotalBossesDefeated = 0,
+			TotalPvpWins = 0,
 			PlayTimeSeconds = 0,
 			LastLogoutTime = 0,
 			PityCounter = 0,
@@ -106,6 +131,15 @@ function DataService.CreateDefaultProfile(): Types.PlayerProfileData
 			LowGraphicsMode = false,
 			CameraShakeEnabled = true,
 			VisitorsAllowed = true,
+			PvpOptIn = false,
+			PreferredLocale = "auto",
+		},
+		Accessibility = {
+			ColorblindMode = "None",
+			ReducedMotion = false,
+			UiScale = 1.0,
+			HighContrastHud = false,
+			TextSubtitles = true,
 		},
 		Quests = {
 			DayKey = "",
@@ -119,7 +153,9 @@ function DataService.CreateDefaultProfile(): Types.PlayerProfileData
 		HasVip = false,
 		HasSupporter = false,
 		HasAudioRadio = false,
+		ActivePassTrials = {},
 		ProcessedReceipts = {},
+		PurchaseHistory = {},
 	}
 end
 
@@ -172,6 +208,27 @@ function DataService.MigrateData(raw: { [string]: any }): Types.PlayerProfileDat
 		raw.SchemaVersion = 2
 	end
 
+	-- v2 -> v3 migration (Phase 3 Million Player Edition: CosmeticPrisms, Crafting Resources,
+	-- ClanId, Accessibility, PreferredLocale, PvpOptIn, ActivePassTrials, PurchaseHistory)
+	if version < 3 then
+		if type(raw.CosmeticPrisms) ~= "number" then
+			raw.CosmeticPrisms = Constants.STARTING_COSMETIC_PRISMS
+		end
+		if type(raw.Resources) ~= "table" then
+			raw.Resources = {}
+		end
+		if type(raw.CraftedRecipes) ~= "table" then
+			raw.CraftedRecipes = {}
+		end
+		if type(raw.ActivePassTrials) ~= "table" then
+			raw.ActivePassTrials = {}
+		end
+		if type(raw.PurchaseHistory) ~= "table" then
+			raw.PurchaseHistory = {}
+		end
+		raw.SchemaVersion = 3
+	end
+
 	local template = DataService.CreateDefaultProfile()
 	reconcileTable(raw, template :: any)
 
@@ -183,6 +240,9 @@ function DataService.MigrateData(raw: { [string]: any }): Types.PlayerProfileDat
 	if not MathUtil.IsNonNegativeFinite(data.Shards) then
 		data.Shards = 0
 	end
+	if not MathUtil.IsNonNegativeFinite(data.CosmeticPrisms) then
+		data.CosmeticPrisms = 0
+	end
 	if not MathUtil.IsNonNegativeFinite(data.VaultEnergy) then
 		data.VaultEnergy = 0
 	end
@@ -191,6 +251,7 @@ function DataService.MigrateData(raw: { [string]: any }): Types.PlayerProfileDat
 	else
 		data.Prestige = math.floor(data.Prestige)
 	end
+	data.Accessibility.UiScale = math.clamp(tonumber(data.Accessibility.UiScale) or 1.0, 0.85, 1.30)
 
 	-- Clamp upgrade levels strictly to valid integer bounds
 	data.Upgrades.SlotsLevel = math.clamp(math.floor(data.Upgrades.SlotsLevel or 1), 1, 9)
@@ -345,12 +406,25 @@ local function loadWithMemoryBackend(
 				if not self:IsActive() then
 					return false
 				end
-				memoryBackend[key] = {
-					Data = deepCopy(self.Data),
-					LockOwner = serverSessionTag,
-					SavedAt = os.time(),
-				}
-				return true
+				if not BudgetTracker.TryConsume("DataStoreWrite", 1, true) then
+					AuditLogService.Record("DATA", "WARN", "SAVE_BUDGET_SKIP", userId, "soft cap")
+					return false
+				end
+				local ok = dsBreaker:Execute(function()
+					if faultInjectSaveFail then
+						error("Injected DataStore save failure")
+					end
+					memoryBackend[key] = {
+						Data = deepCopy(self.Data),
+						LockOwner = serverSessionTag,
+						SavedAt = os.time(),
+					}
+					return true
+				end)
+				if not ok then
+					AuditLogService.Record("DATA", "WARN", "SAVE_FAILED", userId, "breaker/fault")
+				end
+				return ok
 			end,
 			EndSession = function(self: ProfileHandle)
 				if not isActive then
@@ -388,6 +462,11 @@ function DataService.LoadPlayerProfile(
 	end
 
 	if useMemoryFallback or profileStoreInstance == nil then
+		if faultInjectLoadFail then
+			dsBreaker:RecordFailure()
+			AuditLogService.Record("DATA", "WARN", "LOAD_FAULT_INJECTED", userId, "")
+			return nil, "Injected DataStore load failure"
+		end
 		local steal = if forceStealOnTest ~= nil then forceStealOnTest else true
 		return loadWithMemoryBackend(userId, 3, steal)
 	end
@@ -540,10 +619,73 @@ function DataService.RecordProcessedReceipt(data: Types.PlayerProfileData, purch
 	end
 end
 
+function DataService.RecordPurchaseHistory(
+	data: Types.PlayerProfileData,
+	receiptId: string,
+	productKey: string,
+	robuxSpent: number
+)
+	if type(data.PurchaseHistory) ~= "table" then
+		data.PurchaseHistory = {}
+	end
+	table.insert(data.PurchaseHistory, {
+		ReceiptId = receiptId,
+		ProductKey = productKey,
+		RobuxSpent = math.max(0, math.floor(robuxSpent)),
+		GrantedAt = os.time(),
+	})
+	while #data.PurchaseHistory > Constants.MAX_PURCHASE_HISTORY do
+		table.remove(data.PurchaseHistory, 1)
+	end
+end
+
+--- Fault-injection toggle for chaos / resilience tests (only active on memory backend).
+function DataService.SetFaultInjectionForTesting(failLoad: boolean, failSave: boolean)
+	faultInjectLoadFail = failLoad == true
+	faultInjectSaveFail = failSave == true
+end
+
+function DataService.GetBreakerMetrics()
+	return dsBreaker:GetMetrics()
+end
+
+function DataService.ResetBreakerForTesting()
+	dsBreaker:Reset()
+	faultInjectLoadFail = false
+	faultInjectSaveFail = false
+end
+
+--- GDPR / Right-to-be-Forgotten (RTBF) erasure hook for compliance deletion requests.
+function DataService.ErasePlayerDataRTBF(userId: number): (boolean, string)
+	if type(userId) ~= "number" or userId <= 0 then
+		return false, "Invalid userId"
+	end
+	DataService.ReleasePlayerProfile(userId)
+	local key = `Player_{math.floor(userId)}`
+	if useMemoryFallback or profileStoreInstance == nil then
+		memoryBackend[key] = nil
+		AuditLogService.Record("DATA", "WARN", "GDPR_RTBF_ERASED", userId, `key={key} backend=memory`)
+		return true, `Erased {key} from memory store.`
+	end
+	local ok, err = pcall(function()
+		if type(profileStoreInstance.RemoveAsync) == "function" then
+			profileStoreInstance:RemoveAsync(key)
+		end
+	end)
+	if ok then
+		AuditLogService.Record("DATA", "WARN", "GDPR_RTBF_ERASED", userId, `key={key} backend=ProfileStore`)
+		return true, `Erased {key} from ProfileStore.`
+	end
+	return false, tostring(err)
+end
+
 function DataService.StartAutoSaveLoop()
 	task.spawn(function()
+		-- Initial random stagger avoids fleet-wide synchronized save storms at 100K-1M CCU!
+		task.wait(math.random() * Constants.AUTOSAVE_JITTER_MAX)
 		while true do
-			task.wait(Constants.AUTOSAVE_INTERVAL)
+			local jitter = math.random() * Constants.AUTOSAVE_JITTER_MAX
+			task.wait(Constants.AUTOSAVE_INTERVAL + jitter)
 			DataService.SaveAllActive()
 		end
 	end)

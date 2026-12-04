@@ -14,6 +14,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
 local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
+local Resilience = require(Shared:WaitForChild("Util"):WaitForChild("Resilience"))
+local AuditLogService = require(script.Parent:WaitForChild("AuditLogService"))
 
 export type BucketRule = {
 	MaxTokens: number,
@@ -55,6 +57,11 @@ local DEFAULT_RULES: { [string]: BucketRule } = {
 	AttackBoss = { MaxTokens = 6, RefillPerSecond = 2.5 },
 	TriggerEmote = { MaxTokens = 5, RefillPerSecond = 1.0 },
 	InterceptRaider = { MaxTokens = 8, RefillPerSecond = 3.0 },
+	CraftItem = { MaxTokens = 5, RefillPerSecond = 1.0 },
+	ClanAction = { MaxTokens = 4, RefillPerSecond = 0.5 },
+	WorldTeleport = { MaxTokens = 2, RefillPerSecond = 0.2 },
+	UpdateAccessibility = { MaxTokens = 8, RefillPerSecond = 2.0 },
+	TogglePvpOptIn = { MaxTokens = 4, RefillPerSecond = 0.5 },
 }
 
 local SecurityService = {}
@@ -69,11 +76,17 @@ local auditLog: { { Time: number, UserId: number, Reason: string, Severity: numb
 local uidLedger: { [string]: number } = {}
 -- Movement tracker per userId
 local movementTracks: { [number]: MovementTrack } = {}
+-- Auto-farm interval-variance anomaly tracker (SOFT THROTTLE ONLY — never instant permaban!)
+local actionIntervals: { [number]: { LastAt: number, Deltas: { number }, AnomalyScore: number, ThrottledUntil: number } } =
+	{}
+-- Replay-attack nonce cache (120s TTL, max 512 entries)
+local nonceCache = Resilience.CreateTtlCache(512, 120)
 -- Clock source overrideable for deterministic tests
 local nowFn: () -> number = os.clock
 
 function SecurityService.SetClockForTesting(fn: () -> number)
 	nowFn = fn
+	nonceCache = Resilience.CreateTtlCache(512, 120, fn)
 end
 
 function SecurityService.ResetForTesting()
@@ -82,7 +95,9 @@ function SecurityService.ResetForTesting()
 	table.clear(auditLog)
 	table.clear(uidLedger)
 	table.clear(movementTracks)
+	table.clear(actionIntervals)
 	nowFn = os.clock
+	nonceCache = Resilience.CreateTtlCache(512, 120, nowFn)
 end
 
 function SecurityService.CheckRateLimit(userId: number, action: string, customRule: BucketRule?): boolean
@@ -136,6 +151,14 @@ function SecurityService.RecordStrike(
 	if #auditLog > 250 then
 		table.remove(auditLog, 1)
 	end
+
+	AuditLogService.Record(
+		"SECURITY",
+		if weight >= 3 then "CRITICAL" else "WARN",
+		"EXPLOIT_STRIKE",
+		userId,
+		`+{weight} total={nextCount} reason={reason}`
+	)
 
 	warn(`[Security] UserId={userId} strike +{weight} (total={nextCount}): {reason}`)
 
@@ -317,10 +340,100 @@ function SecurityService.CheckMovementStep(
 	return true, speed
 end
 
+--- Replay-attack nonce guard: returns true on first unique nonce, false on replay.
+function SecurityService.CheckAndConsumeNonce(userId: number, nonce: string): boolean
+	if type(nonce) ~= "string" or #nonce < 4 or #nonce > 80 then
+		return false
+	end
+	local key = `{userId}:{nonce}`
+	if nonceCache:Get(key) then
+		AuditLogService.Record("SECURITY", "WARN", "NONCE_REPLAY", userId, `nonce={string.sub(nonce, 1, 20)}`)
+		return false
+	end
+	nonceCache:Set(key, true, 120)
+	return true
+end
+
+--- Bot / Auto-farm interval-variance anomaly detector.
+--- Policy: NEVER issues an instant permaban on a single unreliable signal!
+--- Only raises an anomaly score for suspiciously robotic sub-10ms variance over >= 8 rapid actions
+--- and applies a gentle 6-second soft-throttle cooldown for human review logging.
+function SecurityService.RecordActionInterval(userId: number): (boolean, number)
+	local now = nowFn()
+	local rec = actionIntervals[userId]
+	if not rec then
+		actionIntervals[userId] = {
+			LastAt = now,
+			Deltas = {},
+			AnomalyScore = 0,
+			ThrottledUntil = 0,
+		}
+		return true, 0
+	end
+
+	if now < rec.ThrottledUntil then
+		return false, rec.AnomalyScore
+	end
+
+	local dt = now - rec.LastAt
+	rec.LastAt = now
+	if dt > 0 and dt < 10 then
+		table.insert(rec.Deltas, dt)
+		while #rec.Deltas > Constants.ANOMALY_WINDOW_SIZE do
+			table.remove(rec.Deltas, 1)
+		end
+	end
+
+	if #rec.Deltas >= 8 then
+		local sum = 0
+		for _, d in ipairs(rec.Deltas) do
+			sum += d
+		end
+		local mean = sum / #rec.Deltas
+		local varSum = 0
+		for _, d in ipairs(rec.Deltas) do
+			local diff = d - mean
+			varSum += diff * diff
+		end
+		local stdDev = math.sqrt(varSum / #rec.Deltas)
+		-- Robotic fixed-timer macro signature: fast (< 1.2s) AND unrealistically constant (< 0.008s stddev)
+		if mean < 1.2 and stdDev < 0.008 then
+			rec.AnomalyScore += 1
+			if rec.AnomalyScore >= Constants.ANOMALY_SOFT_THROTTLE_SCORE then
+				rec.ThrottledUntil = now + 6.0
+				AuditLogService.Record(
+					"SECURITY",
+					"WARN",
+					"AUTOFARM_SOFT_THROTTLE",
+					userId,
+					string.format(
+						"score=%d mean=%.3fs std=%.5fs (no permaban)",
+						rec.AnomalyScore,
+						mean,
+						stdDev
+					)
+				)
+				return false, rec.AnomalyScore
+			end
+		elseif rec.AnomalyScore > 0 and stdDev > 0.04 then
+			-- Natural human timing decays anomaly score rapidly
+			rec.AnomalyScore = math.max(0, rec.AnomalyScore - 1)
+		end
+	end
+
+	return true, rec.AnomalyScore
+end
+
+function SecurityService.GetAnomalyScore(userId: number): number
+	local rec = actionIntervals[userId]
+	return if rec then rec.AnomalyScore else 0
+end
+
 function SecurityService.CleanupPlayer(userId: number)
 	buckets[userId] = nil
 	strikes[userId] = nil
 	movementTracks[userId] = nil
+	actionIntervals[userId] = nil
 	SecurityService.ReleasePlayerUids(userId)
 end
 

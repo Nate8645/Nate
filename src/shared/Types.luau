@@ -1,12 +1,36 @@
 --!strict
 --[[
 	Types.luau
-	STEAL & SURVIVE 2027 — Strict Luau shared type definitions (v1.0.0-rc2).
+	STEAL & SURVIVE 2027 — Strict Luau shared type definitions (v2.0.0-rc1, Schema v3).
 ]]
 
-export type RarityId = "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" | "Divine" | "Secret"
+-- 10 Rarity Tiers (expanded from 8 -> 10 in v2.0.0-rc1)
+export type RarityId =
+	"Common"
+	| "Uncommon"
+	| "Rare"
+	| "Epic"
+	| "Legendary"
+	| "Mythic"
+	| "Divine"
+	| "Celestial"
+	| "Secret"
+	| "Transcendent"
 
-export type VariantId = "Normal" | "Golden" | "Giant" | "Radiant" | "Prismatic" | "Voidtouched"
+-- 12 Free World Mutation Tiers (expanded from 6 -> 12 in v2.0.0-rc1)
+export type VariantId =
+	"Normal"
+	| "Giant"
+	| "Golden"
+	| "Frozen"
+	| "Shadow"
+	| "Radiant"
+	| "Infernal"
+	| "Prismatic"
+	| "Diamond"
+	| "Voidtouched"
+	| "Cosmic"
+	| "Celestial"
 
 export type BiomeId = "Nexus" | "SolarSpire" | "CryoVault" | "VerdantDome" | "VoidCaldera" | "AstralSecret"
 
@@ -27,12 +51,14 @@ export type CreatureDefinition = {
 	Name: string,
 	Rarity: RarityId,
 	Biome: BiomeId,
+	WorldId: string?, -- native world ID inside Worlds.luau (12-world mapping)
+	PackId: string?, -- modular pack identifier ("core" | "pack2" | "pack3" | ...)
 	BaseIncome: number, -- Energy per second at Mk.I Normal
 	Ability: AbilityId,
 	AbilityValue: number, -- Fractional bonus, e.g. 0.08 = +8%
 	AbilityDescription: string,
 	AnimStyle: AnimStyle,
-	BodyShape: string, -- Used by CreatureModelBuilder for distinct silhouette
+	BodyShape: string, -- Used by CreatureModelBuilder for distinct multi-part silhouette
 	PrimaryColor: { number }, -- {r, g, b} 0..255
 	SecondaryColor: { number },
 	AccentColor: { number },
@@ -125,14 +151,31 @@ export type GoalSummary = {
 	Ratio: number,
 }
 
+export type PurchaseHistoryEntry = {
+	ReceiptId: string,
+	ProductKey: string,
+	RobuxSpent: number,
+	GrantedAt: number,
+}
+
+export type PlayerAccessibility = {
+	ColorblindMode: "None" | "Deuteranopia" | "Protanopia" | "Tritanopia",
+	ReducedMotion: boolean,
+	UiScale: number, -- 0.85 .. 1.30
+	HighContrastHud: boolean,
+	TextSubtitles: boolean,
+}
+
 export type PlayerStats = {
 	TotalEnergyEarned: number,
 	TotalCreaturesCollected: number,
 	TotalFusions: number,
+	TotalCrafts: number,
 	TotalRaidsWon: number,
 	TotalRaidsDefended: number,
 	TotalEventsSurvived: number,
 	TotalBossesDefeated: number,
+	TotalPvpWins: number,
 	PlayTimeSeconds: number,
 	LastLogoutTime: number,
 	PityCounter: number,
@@ -144,23 +187,30 @@ export type PlayerSettings = {
 	LowGraphicsMode: boolean,
 	CameraShakeEnabled: boolean,
 	VisitorsAllowed: boolean,
+	PvpOptIn: boolean, -- Optional PvP Arena (OFF by default — zero forced PvP!)
+	PreferredLocale: string, -- "auto" or one of 12 locale codes
 }
 
 export type PlayerProfileData = {
-	SchemaVersion: number,
+	SchemaVersion: number, -- v3 in v2.0.0-rc1
 	Energy: number,
-	Shards: number,
+	Shards: number, -- 100% earned via gameplay/free events/crafting (NEVER sold for Robux!)
+	CosmeticPrisms: number, -- 100% PURE COSMETIC currency (replaces paid Shard packs!)
 	VaultEnergy: number,
 	Prestige: number,
 	Creatures: { CreatureInstance },
+	Resources: { [string]: number }, -- Deterministic crafting resources (7 types)
+	CraftedRecipes: { [string]: boolean },
 	Codex: { [string]: boolean },
 	CodexMutations: { [string]: boolean }, -- e.g. "volt_pup:Golden" = true
 	Trophies: { [string]: boolean },
 	EasterEggs: { [string]: boolean },
+	ClanId: string?,
 	Upgrades: PlayerUpgrades,
 	Cosmetics: PlayerCosmetics,
 	Stats: PlayerStats,
 	Settings: PlayerSettings,
+	Accessibility: PlayerAccessibility,
 	Quests: PlayerQuestState,
 	TutorialRewardsClaimed: { [string]: boolean },
 	TutorialCompleted: boolean,
@@ -168,7 +218,9 @@ export type PlayerProfileData = {
 	HasVip: boolean,
 	HasSupporter: boolean,
 	HasAudioRadio: boolean,
+	ActivePassTrials: { [string]: boolean }, -- Dec 2026 Pass Free Trial tracking (Owned vs Active)
 	ProcessedReceipts: { string },
+	PurchaseHistory: { PurchaseHistoryEntry },
 }
 
 export type ActiveRaidCarry = {
@@ -209,6 +261,7 @@ export type RarityConfig = {
 export type ClientStateSnapshot = {
 	Energy: number,
 	Shards: number,
+	CosmeticPrisms: number,
 	VaultEnergy: number,
 	VaultCapacity: number,
 	IncomePerSecond: number,
@@ -223,6 +276,8 @@ export type ClientStateSnapshot = {
 	ImmunityRemaining: number,
 	GateLevel: number,
 	PlotIndex: number,
+	ClanId: string?,
+	ClanTag: string?,
 	OnboardingStep: number,
 	TutorialCompleted: boolean,
 	SessionSeconds: number,
@@ -236,15 +291,20 @@ export type ClientStateSnapshot = {
 	HasAudioRadio: boolean,
 	CarryingText: string?,
 	Creatures: { CreatureInstance },
+	Resources: { [string]: number },
+	CraftedRecipes: { [string]: boolean },
 	Codex: { [string]: boolean },
 	CodexMutations: { [string]: boolean },
 	Trophies: { [string]: boolean },
 	Upgrades: PlayerUpgrades,
 	Cosmetics: PlayerCosmetics,
 	Settings: PlayerSettings,
+	Accessibility: PlayerAccessibility,
 	Stats: PlayerStats,
 	PolicyPaidRandomRestricted: boolean,
 	ActiveEvent: ActiveEventState?,
+	ActiveWeather: string?,
+	ServerRegion: string?,
 }
 
 return {}

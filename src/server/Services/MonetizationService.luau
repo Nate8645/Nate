@@ -19,6 +19,7 @@ local PolicyService = game:GetService("PolicyService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
 local MonetizationConfig = require(Shared:WaitForChild("Config"):WaitForChild("Monetization"))
 local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
 
@@ -26,6 +27,8 @@ local DataService = require(script.Parent:WaitForChild("DataService"))
 local BaseService = require(script.Parent:WaitForChild("BaseService"))
 local EventService = require(script.Parent:WaitForChild("EventService"))
 local AnalyticsWrapper = require(script.Parent:WaitForChild("AnalyticsServiceWrapper"))
+local AuditLogService = require(script.Parent:WaitForChild("AuditLogService"))
+local LiveOpsService = require(script.Parent:WaitForChild("LiveOpsService"))
 
 export type ReceiptInfo = {
 	PurchaseId: string,
@@ -45,8 +48,12 @@ export type MonetizationCallbacks = {
 local MonetizationService = {}
 
 local ownedPassesCache: { [number]: { [string]: boolean } } = {}
+local trialPassesCache: { [number]: { [string]: boolean } } = {}
 local playerPolicyCache: { [number]: { PaidRandomRestricted: boolean, PaidTradingAllowed: boolean } } = {}
 local testProductMapOverride: { [number]: MonetizationConfig.DevProductDef }? = nil
+local lastPaidServerEventAt = -99999
+local paidEventsByPlayer: { [number]: { number } } = {} -- timestamps inside rolling 3600s window
+local nowFn: () -> number = os.clock
 local callbacks: MonetizationCallbacks = {}
 
 local function ensureInList(list: { string }, value: string)
@@ -58,14 +65,106 @@ local function ensureInList(list: { string }, value: string)
 	table.insert(list, value)
 end
 
+function MonetizationService.SetClockForTesting(clockFn: () -> number)
+	nowFn = clockFn
+end
+
 function MonetizationService.SetTestProductMap(map: { [number]: MonetizationConfig.DevProductDef }?)
 	testProductMapOverride = map
 end
 
 function MonetizationService.ResetForTesting()
 	table.clear(ownedPassesCache)
+	table.clear(trialPassesCache)
 	table.clear(playerPolicyCache)
+	table.clear(paidEventsByPlayer)
+	lastPaidServerEventAt = -99999
 	testProductMapOverride = nil
+	nowFn = os.clock
+end
+
+--- Checks Roblox's Dec 2, 2026 Pass Free Trial rules (Owned vs Active temporary trial).
+--- Trial passes grant live session preview perks WITHOUT permanently writing Owned flags to profile!
+function MonetizationService.ApplyPassOwnershipState(
+	player: Player,
+	passKey: string,
+	isOwned: boolean,
+	isActiveTrial: boolean
+)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return
+	end
+	if type(data.ActivePassTrials) ~= "table" then
+		data.ActivePassTrials = {}
+	end
+	if isOwned then
+		data.ActivePassTrials[passKey] = nil
+		if trialPassesCache[player.UserId] then
+			trialPassesCache[player.UserId][passKey] = nil
+		end
+		MonetizationService.GrantGamePassEntitlement(player, passKey)
+	elseif isActiveTrial then
+		-- Active temporary trial: record in separate trial table ONLY — NEVER unlock permanent ownership!
+		trialPassesCache[player.UserId] = trialPassesCache[player.UserId] or {}
+		trialPassesCache[player.UserId][passKey] = true
+		data.ActivePassTrials[passKey] = true
+		AuditLogService.Record("ECONOMY", "INFO", "PASS_TRIAL_ACTIVE", player.UserId, `pass={passKey}`)
+	else
+		data.ActivePassTrials[passKey] = nil
+		if trialPassesCache[player.UserId] then
+			trialPassesCache[player.UserId][passKey] = nil
+		end
+	end
+end
+
+function MonetizationService.HasPassAccess(userId: number, passKey: string): (boolean, boolean)
+	local owned = ownedPassesCache[userId] ~= nil and ownedPassesCache[userId][passKey] == true
+	local trial = trialPassesCache[userId] ~= nil and trialPassesCache[userId][passKey] == true
+	return owned or trial, trial and not owned
+end
+
+--- Fair-Play Guard (Phase 3 Audit Fix): enforces 600s server cooldown & 2/hr per-player cap on paid shared events!
+function MonetizationService.CanTriggerPaidServerEvent(userId: number): (boolean, string?)
+	local t = nowFn()
+	local cfg = LiveOpsService.GetSnapshot()
+	local serverCd = cfg.PaidEventServerCooldownSec or Constants.PAID_EVENT_SERVER_COOLDOWN_SECONDS
+	local perHourCap = cfg.MaxPaidEventsPerPlayerPerHour or Constants.PAID_EVENT_MAX_PER_PLAYER_PER_HOUR
+
+	local sinceLast = t - lastPaidServerEventAt
+	if sinceLast < serverCd then
+		local waitSec = math.ceil(serverCd - sinceLast)
+		return false,
+			`Server event cooldown active ({waitSec}s remaining to keep private & public servers fair).`
+	end
+
+	local stamps = paidEventsByPlayer[userId]
+	if stamps then
+		local cutoff = t - 3600
+		local kept: { number } = {}
+		for _, ts in ipairs(stamps) do
+			if ts > cutoff then
+				table.insert(kept, ts)
+			end
+		end
+		paidEventsByPlayer[userId] = kept
+		if #kept >= perHourCap then
+			return false, `Hourly limit reached ({perHourCap} paid shared events/hour per player).`
+		end
+	end
+
+	return true, nil
+end
+
+local function recordPaidServerEvent(userId: number)
+	local t = nowFn()
+	lastPaidServerEventAt = t
+	local list = paidEventsByPlayer[userId]
+	if not list then
+		list = {}
+		paidEventsByPlayer[userId] = list
+	end
+	table.insert(list, t)
 end
 
 function MonetizationService.GrantGamePassEntitlement(player: Player, passKey: string)
@@ -144,16 +243,30 @@ function MonetizationService.LoadPlayerEntitlementsAndPolicy(player: Player)
 		PaidTradingAllowed = tradingAllowed,
 	}
 
-	-- Sync real Game Pass ownership for any configured pass (GamePassId > 0)
+	-- Sync real Game Pass ownership (+ Dec 2, 2026 Pass Free Trial Owned vs Active distinction!)
 	ownedPassesCache[player.UserId] = ownedPassesCache[player.UserId] or {}
 	for _, key in ipairs(MonetizationConfig.GamePassOrder) do
 		local def = MonetizationConfig.GamePasses[key]
 		if def and def.GamePassId > 0 then
-			local okOwn, owns = pcall(function()
-				return MarketplaceService:UserOwnsGamePassAsync(player.UserId, def.GamePassId)
-			end)
-			if okOwn and owns then
-				MonetizationService.GrantGamePassEntitlement(player, key)
+			local handledByModernApi = false
+			if type((MarketplaceService :: any).GetPassOwnershipAsync) == "function" then
+				local okMod, info = pcall(function()
+					return (MarketplaceService :: any):GetPassOwnershipAsync(player.UserId, def.GamePassId)
+				end)
+				if okMod and type(info) == "table" then
+					handledByModernApi = true
+					local isOwned = info.Owned == true
+					local isActiveTrial = (info.Active == true) and not isOwned
+					MonetizationService.ApplyPassOwnershipState(player, key, isOwned, isActiveTrial)
+				end
+			end
+			if not handledByModernApi then
+				local okOwn, owns = pcall(function()
+					return MarketplaceService:UserOwnsGamePassAsync(player.UserId, def.GamePassId)
+				end)
+				if okOwn and owns then
+					MonetizationService.ApplyPassOwnershipState(player, key, true, false)
+				end
 			end
 		end
 	end
@@ -165,6 +278,9 @@ function MonetizationService.IsPaidRandomRestricted(userId: number): boolean
 end
 
 function MonetizationService.PromptGamePass(player: Player, passKey: string): (boolean, string)
+	if not LiveOpsService.IsFlagEnabled("PurchasesEnabled", player.UserId) then
+		return false, "Purchases are temporarily paused for maintenance."
+	end
 	local def = MonetizationConfig.GamePasses[passKey]
 	if not def then
 		return false, "Unknown Game Pass."
@@ -183,9 +299,18 @@ function MonetizationService.PromptGamePass(player: Player, passKey: string): (b
 end
 
 function MonetizationService.PromptDevProduct(player: Player, productKey: string): (boolean, string)
+	if not LiveOpsService.IsFlagEnabled("PurchasesEnabled", player.UserId) then
+		return false, "Purchases are temporarily paused for maintenance."
+	end
 	local def = MonetizationConfig.DevProducts[productKey]
 	if not def then
 		return false, "Unknown Developer Product."
+	end
+	if def.RewardType == "TriggerEvent" then
+		local canHost, reason = MonetizationService.CanTriggerPaidServerEvent(player.UserId)
+		if not canHost then
+			return false, reason or "Shared server event cooldown active."
+		end
 	end
 	if def.ProductId <= 0 then
 		return false, `{def.Name} is not yet linked to a Creator Dashboard ID (ID = 0). See MONETIZATION.md.`
@@ -241,13 +366,37 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 
 	-- Apply deterministic reward inside pcall
 	local grantOk, grantErr = pcall(function()
-		if productDef.RewardType == "GrantShards" then
+		if productDef.RewardType == "GrantPrisms" then
 			local amt = tonumber(productDef.RewardValue) or 0
 			if amt <= 0 then
-				error("Invalid shard reward amount")
+				error("Invalid cosmetic prism reward amount")
 			end
-			data.Shards = MathUtil.SafeAdd(data.Shards, amt)
-			AnalyticsWrapper.LogEconomy(player, true, "Shards", amt, data.Shards, "IAP", productDef.Key)
+			data.CosmeticPrisms = MathUtil.SafeAdd(data.CosmeticPrisms or 0, amt)
+			AnalyticsWrapper.LogEconomy(
+				player,
+				true,
+				"CosmeticPrisms",
+				amt,
+				data.CosmeticPrisms,
+				"IAP",
+				productDef.Key
+			)
+		elseif productDef.RewardType == "GrantShards" then
+			-- Legacy receipt fallback (if an old unfulfilled pre-v2.0 receipt ever retries!)
+			local amt = tonumber(productDef.RewardValue) or 0
+			if amt <= 0 then
+				error("Invalid prism conversion amount")
+			end
+			data.CosmeticPrisms = MathUtil.SafeAdd(data.CosmeticPrisms or 0, amt)
+			AnalyticsWrapper.LogEconomy(
+				player,
+				true,
+				"CosmeticPrisms",
+				amt,
+				data.CosmeticPrisms,
+				"IAP_LegacyConvert",
+				productDef.Key
+			)
 		elseif productDef.RewardType == "UnlockShieldSkin" then
 			local skinKey = tostring(productDef.RewardValue)
 			ensureInList(data.Cosmetics.UnlockedShieldSkins, skinKey)
@@ -257,12 +406,17 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 				BaseService.UpdateShieldVisual(rt)
 			end
 		elseif productDef.RewardType == "TriggerEvent" then
+			local canHost, reason = MonetizationService.CanTriggerPaidServerEvent(player.UserId)
+			if not canHost then
+				error(reason or "Paid shared event cooldown active")
+			end
 			local eventId = tostring(productDef.RewardValue)
 			local started = EventService.StartEvent(eventId, player.DisplayName or player.Name)
 			if not started then
 				-- If another event is already running, refuse gently so Roblox retries or queues safely
 				error("An event is already running on this server")
 			end
+			recordPaidServerEvent(player.UserId)
 		elseif productDef.RewardType == "TipOnly" then
 			-- Voluntary creator appreciation tip: transparently grants nothing in-game
 			AnalyticsWrapper.LogCustom(player, "CreatorTip", receipt.CurrencySpent or 25)
@@ -276,8 +430,21 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 
-	-- Record receipt BEFORE saving so even an abrupt crash stays consistent
+	-- Record receipt + audit history BEFORE saving so even an abrupt crash stays consistent
 	DataService.RecordProcessedReceipt(data, receipt.PurchaseId)
+	DataService.RecordPurchaseHistory(
+		data,
+		receipt.PurchaseId,
+		productDef.Key,
+		receipt.CurrencySpent or productDef.SuggestedRobuxPrice
+	)
+	AuditLogService.Record(
+		"ECONOMY",
+		"INFO",
+		"RECEIPT_GRANTED",
+		player.UserId,
+		`key={productDef.Key} robux={receipt.CurrencySpent or productDef.SuggestedRobuxPrice} id={receipt.PurchaseId}`
+	)
 	local saved = profile:Save()
 	if not saved then
 		warn(`[Monetization] Profile save failed after granting PurchaseId={receipt.PurchaseId}`)
@@ -342,6 +509,7 @@ end
 
 function MonetizationService.CleanupPlayer(userId: number)
 	ownedPassesCache[userId] = nil
+	trialPassesCache[userId] = nil
 	playerPolicyCache[userId] = nil
 end
 

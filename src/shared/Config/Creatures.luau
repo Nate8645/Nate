@@ -499,9 +499,58 @@ function Creatures.GetDisplayName(speciesId: string, stage: number): string
 	return def.EvolutionNames[clamped] or def.Name
 end
 
--- Register all 15 launch creatures
+function Creatures.RegisterPack(packName: string, list: { CreatureDefinition }): number
+	local added = 0
+	for _, def in ipairs(list) do
+		if def.PackId == nil then
+			def.PackId = packName
+		end
+		Creatures.RegisterCreature(def)
+		added += 1
+	end
+	return added
+end
+
+function Creatures.GetByWorld(worldId: string): { CreatureDefinition }
+	local out: { CreatureDefinition } = {}
+	for _, def in ipairs(orderedList) do
+		if def.WorldId == worldId then
+			table.insert(out, def)
+		end
+	end
+	return out
+end
+
+function Creatures.GetPackCounts(): { [string]: number }
+	local counts: { [string]: number } = {}
+	for _, def in ipairs(orderedList) do
+		local p = def.PackId or "pack01_core"
+		counts[p] = (counts[p] or 0) + 1
+	end
+	return counts
+end
+
+-- Register all 20 core launch creatures (Pack 01)
 for _, def in ipairs(INITIAL_CREATURES) do
+	if def.PackId == nil then
+		def.PackId = "pack01_core"
+	end
 	Creatures.RegisterCreature(def)
+end
+
+-- Auto-load modular expansion packs (20 + 15 + 15 = 50 unique species; drop Pack04..Pack16 for 250+!)
+local packsFolder = script.Parent:FindFirstChild("CreaturePacks")
+if packsFolder then
+	local children = packsFolder:GetChildren()
+	table.sort(children, function(a, b)
+		return a.Name < b.Name
+	end)
+	for _, mod in ipairs(children) do
+		if mod:IsA("ModuleScript") then
+			local packList = require(mod) :: { CreatureDefinition }
+			Creatures.RegisterPack(mod.Name, packList)
+		end
+	end
 end
 
 return Creatures

@@ -129,27 +129,84 @@ end
 
 function CreatureService.RollVariant(activeEventId: string?, roll01: number?): Types.VariantId
 	local r = if roll01 ~= nil then roll01 else math.random()
-	local goldChance = Constants.VARIANT_CHANCE_GOLDEN
+	local mutMult = if activeEventId == "DoubleMutationHour" then 2.0 else 1.0
+	local goldChance = Constants.VARIANT_CHANCE_GOLDEN * mutMult
 	if activeEventId == "GoldenSurge" then
 		goldChance *= Constants.GOLDEN_SURGE_MULTIPLIER
 	end
-	local cursor = Constants.VARIANT_CHANCE_VOIDTOUCHED
+	local celestialChance = Constants.VARIANT_CHANCE_CELESTIAL
+		* mutMult
+		* (if activeEventId == "CelestialConvergence" then 4.0 else 1.0)
+	local cosmicChance = Constants.VARIANT_CHANCE_COSMIC
+		* mutMult
+		* (if activeEventId == "AlienInvasion" or activeEventId == "CosmicBossAttack" then 3.0 else 1.0)
+	local voidChance = Constants.VARIANT_CHANCE_VOIDTOUCHED
+		* mutMult
+		* (if activeEventId == "SecretPortal" then 2.5 else 1.0)
+	local diamondChance = Constants.VARIANT_CHANCE_DIAMOND
+		* mutMult
+		* (if activeEventId == "DiamondDust" then 3.5 else 1.0)
+	local prismaticChance = Constants.VARIANT_CHANCE_PRISMATIC
+		* mutMult
+		* (if activeEventId == "CrystalRain" or activeEventId == "RainbowStorm" then 2.5 else 1.0)
+	local infernalChance = Constants.VARIANT_CHANCE_INFERNAL
+		* mutMult
+		* (if activeEventId == "LavaFlood" or activeEventId == "MeteorShower" then 2.5 else 1.0)
+	local radiantChance = Constants.VARIANT_CHANCE_RADIANT
+		* mutMult
+		* (if activeEventId == "MythicMeteor" or activeEventId == "SaturdayLiveFinale" then 2.5 else 1.0)
+	local shadowChance = Constants.VARIANT_CHANCE_SHADOW
+		* mutMult
+		* (if activeEventId == "SolarEclipse" or activeEventId == "ShadowMasquerade" then 3.0 else 1.0)
+	local frozenChance = Constants.VARIANT_CHANCE_FROZEN
+		* mutMult
+		* (if activeEventId == "FrozenWorld" then 3.0 else 1.0)
+	local giantChance = Constants.VARIANT_CHANCE_GIANT
+		* mutMult
+		* (if activeEventId == "GiantTitanWalk" then 2.5 else 1.0)
+
+	-- Ordered rarest -> most common (12 total free mutations, ZERO paid luck!)
+	local cursor = celestialChance
+	if r < cursor then
+		return "Celestial"
+	end
+	cursor += cosmicChance
+	if r < cursor then
+		return "Cosmic"
+	end
+	cursor += voidChance
 	if r < cursor then
 		return "Voidtouched"
 	end
-	cursor += Constants.VARIANT_CHANCE_PRISMATIC
+	cursor += diamondChance
+	if r < cursor then
+		return "Diamond"
+	end
+	cursor += prismaticChance
 	if r < cursor then
 		return "Prismatic"
 	end
-	cursor += Constants.VARIANT_CHANCE_RADIANT
+	cursor += infernalChance
+	if r < cursor then
+		return "Infernal"
+	end
+	cursor += radiantChance
 	if r < cursor then
 		return "Radiant"
+	end
+	cursor += shadowChance
+	if r < cursor then
+		return "Shadow"
+	end
+	cursor += frozenChance
+	if r < cursor then
+		return "Frozen"
 	end
 	cursor += goldChance
 	if r < cursor then
 		return "Golden"
 	end
-	cursor += Constants.VARIANT_CHANCE_GIANT
+	cursor += giantChance
 	if r < cursor then
 		return "Giant"
 	end

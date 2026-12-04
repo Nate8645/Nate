@@ -1,20 +1,23 @@
 --!strict
 --[[
 	Constants.luau
-	STEAL & SURVIVE 2027 — Global game constants & immutable balance guardrails.
+	STEAL & SURVIVE 2027 (v2.0.0-rc1 — MILLION PLAYER EDITION)
+	Global game constants & immutable balance guardrails.
 	All values are shared for read-only UI previews; server always computes authority.
 ]]
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "1.0.0-rc2",
-	DATA_SCHEMA_VERSION = 2,
-	DATASTORE_NAME = "StealAndSurvive2027_PlayerData_v1",
+	GAME_VERSION = "2.0.0-rc1",
+	DATA_SCHEMA_VERSION = 3,
+	DATASTORE_NAME = "StealAndSurvive2027_PlayerData_v1", -- preserved key prefix for seamless v1->v2->v3 migration!
 	LEADERBOARD_STORE_ENERGY = "StealAndSurvive2027_LB_Energy_v1",
 	LEADERBOARD_STORE_PRESTIGE = "StealAndSurvive2027_LB_Prestige_v1",
+	LEADERBOARD_STORE_SEASON = "StealAndSurvive2027_LB_Season_v2",
+	CLAN_STORE_NAME = "StealAndSurvive2027_Clans_v2",
 	FEEDBACK_STORE_NAME = "StealAndSurvive2027_Feedback_v1",
 
-	-- World layout
+	-- World layout (kept at 8 safe bases in Start Place until multi-plot expansion is Studio-verified!)
 	MAX_PLAYERS_PER_SERVER = 8,
 	NEXUS_RADIUS = 58,
 	PLOT_RING_RADIUS = 138,
@@ -25,6 +28,8 @@ local Constants = {
 	SECRET_ISLAND_HEIGHT = 175,
 	SECRET_ISLAND_POS_X = 0,
 	SECRET_ISLAND_POS_Z = 0,
+	TOTAL_WORLDS = 12,
+	ACTIVE_FLAGSHIP_WORLDS = 3,
 
 	-- Simulation ticks (seconds)
 	INCOME_TICK_INTERVAL = 1.0,
@@ -32,12 +37,16 @@ local Constants = {
 	MAX_WILD_CREATURES = 24,
 	WILD_CREATURE_LIFETIME = 95,
 	AUTOSAVE_INTERVAL = 180,
-	LEADERBOARD_SYNC_INTERVAL = 45,
+	AUTOSAVE_JITTER_MAX = 45, -- prevents synchronized fleet-wide save spikes at 1M CCU!
+	LEADERBOARD_SYNC_INTERVAL = 60,
+	LEADERBOARD_SYNC_JITTER_MAX = 15,
+	CROSS_SERVER_FLUSH_INTERVAL = 25,
 	STATE_SYNC_MIN_INTERVAL = 0.25,
 
 	-- First-10-seconds friendly defaults
 	STARTING_ENERGY = 120,
 	STARTING_SHARDS = 12,
+	STARTING_COSMETIC_PRISMS = 0,
 	STARTING_SLOTS = 4,
 	BASE_WALK_SPEED = 21,
 	CARRY_WALK_SPEED_MULT = 0.85,
@@ -60,18 +69,31 @@ local Constants = {
 	RAID_DEFENDER_BOUNTY_MULT = 0.5,
 	RAID_CARRY_TIMEOUT_SECONDS = 38,
 
-	-- Progression, Fusion & Social (100% free)
+	-- Fair Shared Paid Event Cooldowns (Phase 3 Audit Fix — prevents VIP server spam!)
+	PAID_EVENT_SERVER_COOLDOWN_SECONDS = 600, -- 10 minutes between paid shared server events
+	PAID_EVENT_MAX_PER_PLAYER_PER_HOUR = 2, -- max 2 paid shared triggers per player/hour
+
+	-- Progression, Fusion, Crafting & Social (100% free)
 	FUSION_REQUIRED_COUNT = 3, -- 3 identical species & tier -> 1 evolved creature (deterministic, NO RNG!)
 	MAX_EVOLUTION_STAGE = 3, -- Mk.I -> Mk.II -> Mk.III
 	OFFLINE_EARNINGS_MAX_SECONDS = 7200, -- 2 hours fair cap
 	OFFLINE_EARNINGS_RATE = 0.25, -- 25% of online rate
-	MAX_INVENTORY_CREATURES = 80,
-	MAX_PROCESSED_RECEIPTS = 200,
+	MAX_INVENTORY_CREATURES = 120, -- expanded for 50 unique species + mutations!
+	MAX_PROCESSED_RECEIPTS = 250,
+	MAX_PURCHASE_HISTORY = 100,
 	PRESTIGE_REQUIRED_ENERGY = 25000,
 	PRESTIGE_COST_GROWTH = 3.2,
 	PRESTIGE_INCOME_BONUS = 0.5, -- +50% permanent income per prestige level
 	PRESTIGE_BASE_SHARD_REWARD = 40,
 	PRESTIGE_EXTRA_SHARDS_PER_LEVEL = 15,
+
+	-- Clans & Social (100% free)
+	CLAN_MAX_MEMBERS = 25,
+	CLAN_NAME_MIN_LEN = 3,
+	CLAN_NAME_MAX_LEN = 20,
+	CLAN_TAG_MIN_LEN = 2,
+	CLAN_TAG_MAX_LEN = 5,
+	CLAN_CREATE_ENERGY_COST = 500,
 
 	-- Free Friend Bonus (NO purchase required!)
 	FRIEND_INCOME_BONUS_PER_FRIEND = 0.10, -- +10% energy income per Roblox friend on server
@@ -91,22 +113,35 @@ local Constants = {
 	EVENT_INTERVAL_MIN = 150,
 	EVENT_INTERVAL_MAX = 220,
 
-	-- Security & Anti-Cheat
+	-- Security & Anti-Cheat (soft-throttle anomaly detection — NEVER auto-permaban!)
 	MAX_INTERACT_DISTANCE = 18,
 	INTERACT_TOLERANCE = 6,
 	MAX_ALLOWED_SPEED_FACTOR = 1.65,
 	TELEPORT_GRACE_SECONDS = 2.0,
 	MAX_EXPLOIT_STRIKES_BEFORE_KICK = 12,
+	ANOMALY_WINDOW_SIZE = 12,
+	ANOMALY_SOFT_THROTTLE_SCORE = 6,
 	FEEDBACK_COOLDOWN_SECONDS = 60,
 	MAX_FEEDBACK_LENGTH = 200,
 
-	-- Variant / Mutation chances (100% free world spawns only — ZERO paid luck!)
-	VARIANT_CHANCE_GOLDEN = 0.06,
+	-- 12-Mutation world spawn chances (100% free gameplay spawns — ZERO paid luck!)
 	VARIANT_CHANCE_GIANT = 0.05,
-	VARIANT_CHANCE_RADIANT = 0.015,
+	VARIANT_CHANCE_GOLDEN = 0.055,
+	VARIANT_CHANCE_FROZEN = 0.032,
+	VARIANT_CHANCE_SHADOW = 0.025,
+	VARIANT_CHANCE_RADIANT = 0.016,
+	VARIANT_CHANCE_INFERNAL = 0.012,
 	VARIANT_CHANCE_PRISMATIC = 0.008,
-	VARIANT_CHANCE_VOIDTOUCHED = 0.004,
+	VARIANT_CHANCE_DIAMOND = 0.005,
+	VARIANT_CHANCE_VOIDTOUCHED = 0.0035,
+	VARIANT_CHANCE_COSMIC = 0.002,
+	VARIANT_CHANCE_CELESTIAL = 0.001,
 	GOLDEN_SURGE_MULTIPLIER = 4.0,
+
+	-- Device Adaptive Performance Budgets (Client GFX tiers)
+	PERF_LOW_FPS_THRESHOLD = 32,
+	PERF_HIGH_FPS_THRESHOLD = 54,
+	PERF_MAX_POOL_VFX = 64,
 
 	-- Tag names for CollectionService
 	TAG_WILD_CREATURE = "SS27_WildCreature",

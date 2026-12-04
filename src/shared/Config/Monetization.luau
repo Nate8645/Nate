@@ -194,26 +194,29 @@ local DEV_PRODUCTS: { [string]: DevProductDef } = {
 		RewardType = "UnlockShieldSkin",
 		RewardValue = "aurora_prism",
 	},
-	SHARD_PACK_SMALL = {
-		Key = "SHARD_PACK_SMALL",
-		Name = "60 Cosmetic Shards",
+	-- Phase 3 Fair-Play Audit Fix: Replaced former SHARD_PACK_* (which could be spent on Fusion)
+	-- with 100% pure-cosmetic PRISM_PACK_*! CosmeticPrisms unlock ONLY visual themes, trails & decor —
+	-- ZERO gameplay progression, ZERO Fusion boost, ZERO income boost!
+	PRISM_PACK_SMALL = {
+		Key = "PRISM_PACK_SMALL",
+		Name = "60 Cosmetic Prisms",
 		SuggestedRobuxPrice = 49,
 		ProductId = 0, -- TODO_CREATOR_HUB: Replace with real Developer Product ID
 		Category = "Cosmetic",
-		BadgeTag = nil,
-		Description = "Guaranteed 60 Starlight Shards for direct purchase of base themes, decorations & deterministic 3-to-1 fusion.",
-		RewardType = "GrantShards",
+		BadgeTag = "COSMETIC ONLY",
+		Description = "Guaranteed 60 pure Cosmetic Prisms for visual base themes, trails & decor ONLY (never usable for Fusion or progression!).",
+		RewardType = "GrantPrisms",
 		RewardValue = 60,
 	},
-	SHARD_PACK_MEDIUM = {
-		Key = "SHARD_PACK_MEDIUM",
-		Name = "180 Cosmetic Shards",
+	PRISM_PACK_MEDIUM = {
+		Key = "PRISM_PACK_MEDIUM",
+		Name = "180 Cosmetic Prisms",
 		SuggestedRobuxPrice = 129,
 		ProductId = 0, -- TODO_CREATOR_HUB: Replace with real Developer Product ID
 		Category = "Cosmetic",
 		BadgeTag = "BEST VALUE",
-		Description = "Guaranteed 180 Starlight Shards (+14% bonus vs. 3x small pack) for direct themes, decor & deterministic fusion.",
-		RewardType = "GrantShards",
+		Description = "Guaranteed 180 pure Cosmetic Prisms (+14% bonus vs. 3x small pack) for visual themes, skins & courtyard decor ONLY!",
+		RewardType = "GrantPrisms",
 		RewardValue = 180,
 	},
 	CREATOR_TIP_JAR = {
@@ -234,8 +237,8 @@ local DEV_PRODUCT_ORDER: { string } = {
 	"SERVER_BOSS_SUMMON",
 	"SERVER_PORTAL_KEY",
 	"SHIELD_SKIN_AURORA",
-	"SHARD_PACK_SMALL",
-	"SHARD_PACK_MEDIUM",
+	"PRISM_PACK_SMALL",
+	"PRISM_PACK_MEDIUM",
 	"CREATOR_TIP_JAR",
 }
 
@@ -244,7 +247,10 @@ local Monetization = {
 	GamePassOrder = GAME_PASS_ORDER,
 	DevProducts = DEV_PRODUCTS,
 	DevProductOrder = DEV_PRODUCT_ORDER,
-	HAS_PAID_RANDOM_ITEMS = false, -- Verified policy flag: v1.0 has ZERO paid random items
+	HAS_PAID_RANDOM_ITEMS = false, -- Verified policy flag: ZERO paid random items
+	HAS_PAID_PROGRESSION_CURRENCY = false, -- Verified Phase 3 audit flag: Shards are 100% gameplay-only!
+	SHARED_EVENT_SERVER_COOLDOWN_SEC = 600, -- 10 min fair server cooldown (prevents VIP spam)
+	SHARED_EVENT_MAX_PER_PLAYER_PER_HOUR = 2, -- Max 2 paid shared triggers per player/hour
 }
 
 function Monetization.IsConfiguredPass(key: string): boolean

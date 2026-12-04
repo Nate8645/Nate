@@ -519,6 +519,46 @@ function MockRoblox.CreateEnvironment()
 		}
 	end
 
+	local msgSvc = makeService("MessagingService")
+	function msgSvc:SubscribeAsync()
+		return { Disconnect = function() end }
+	end
+	function msgSvc:PublishAsync() end
+
+	local memSvc = makeService("MemoryStoreService")
+	function memSvc:GetHashMap()
+		local m = {}
+		return {
+			GetAsync = function(_, k)
+				return m[k]
+			end,
+			UpdateAsync = function(_, k, fn)
+				m[k] = fn(m[k])
+				return m[k]
+			end,
+		}
+	end
+	function memSvc:GetSortedMap()
+		local m = {}
+		return {
+			SetAsync = function(_, k, v)
+				m[k] = v
+			end,
+			GetRangeAsync = function()
+				return {}
+			end,
+		}
+	end
+
+	local tpSvc = makeService("TeleportService")
+	tpSvc.TeleportInitFailed = newSignal()
+	function tpSvc:TeleportAsync()
+		return { PrivateServerId = "mock_priv" }
+	end
+
+	local locSvc = makeService("LocalizationService")
+	locSvc.RobloxLocaleId = "en-us"
+
 	local tweenSvc = makeService("TweenService")
 	function tweenSvc:Create()
 		return {

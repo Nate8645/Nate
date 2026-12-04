@@ -1,0 +1,3 @@
+# Claude Code Tooling-/Session-Artefakte (nicht versionieren)
+.claude/agent-metrics.jsonl
+.claude/command-history.log

@@ -26,6 +26,25 @@
         "quality"
       ],
       "category": "productivity"
+    },
+    {
+      "name": "shopify-autopilot",
+      "source": "./shopify-autopilot",
+      "description": "SHOPIFY AUTOPILOT 2027 — autonomes 15-koepfiges KI-Team fuer den Betrieb eines Shopify-Shops: zentraler CEO-Orchestrator, gemeinsames persistentes Gedaechtnis, Shopify-MCP-Integration, Freigabe-Gates.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Nate"
+      },
+      "keywords": [
+        "shopify",
+        "ecommerce",
+        "multi-agent",
+        "orchestrator",
+        "autopilot",
+        "mcp",
+        "automation"
+      ],
+      "category": "productivity"
     }
   ]
 }

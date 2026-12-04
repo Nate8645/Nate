@@ -64,6 +64,12 @@ return function(MockRoblox, SourceBundle)
 	local EventsConfig = rbx.require(Shared.Config.Events)
 	local MonetizationConfig = rbx.require(Shared.Config.Monetization)
 	local AudioConfig = rbx.require(Shared.Config.AudioConfig)
+	local QuestsConfig = rbx.require(Shared.Config.Quests)
+	local SeasonsConfig = rbx.require(Shared.Config.Seasons)
+	local RbxSignal = rbx.require(Shared.Vendor.Signal)
+	local RbxTrove = rbx.require(Shared.Vendor.Trove)
+	local RbxSpring = rbx.require(Shared.Vendor.Spring)
+	local RbxShake = rbx.require(Shared.Vendor.Shake)
 	local Remotes = rbx.require(Shared.Net.Remotes)
 	local MathUtil = rbx.require(Shared.Util.MathUtil)
 	local Sanitizer = rbx.require(Shared.Util.Sanitizer)
@@ -81,6 +87,7 @@ return function(MockRoblox, SourceBundle)
 	local RaidService = rbx.require(Services.RaidService)
 	local EventService = rbx.require(Services.EventService)
 	local MonetizationService = rbx.require(Services.MonetizationService)
+	local QuestService = rbx.require(Services.QuestService)
 
 	local simClock = 1000.0
 	local function clockFn()
@@ -112,11 +119,14 @@ return function(MockRoblox, SourceBundle)
 		EventService.SetClockForTesting(clockFn)
 		MonetizationService.Init({})
 		MonetizationService.ResetForTesting()
+		QuestService.Init({})
+		QuestService.ResetForTesting()
+		QuestService.SetClockForTesting(clockFn)
 		rbx.clearWarns()
 	end
 
 	-- ============================================================
-	suite("1. Config, Rarity, 15+ Creature Schema & Compliance")
+	suite("1. Config, Rarity, 20 Creature Schema & Compliance")
 	-- ============================================================
 
 	test("All 8 rarities exist and total weight sums to exactly 100.0", function()
@@ -129,8 +139,9 @@ return function(MockRoblox, SourceBundle)
 		assertNear(pctSum, 100.0, 0.0001, "percentage sum")
 	end)
 
-	test("15 unique launch creatures span every rarity tier", function()
-		assertEq(Creatures.GetCount(), 15, "launch creature count")
+	test("20 unique launch creatures span every rarity tier (incl. 3 Secrets)", function()
+		assertEq(Creatures.GetCount(), 20, "launch creature count")
+		assertEq(#Creatures.GetByRarity("Secret"), 3, "3 secret creatures")
 		for _, rId in ipairs(Rarities.Order) do
 			local bucket = Creatures.GetByRarity(rId)
 			assert(#bucket >= 1, `Missing creature for rarity {rId}`)
@@ -947,6 +958,440 @@ return function(MockRoblox, SourceBundle)
 			DataService.ReleasePlayerProfile(p.UserId)
 			rbx.removeMockPlayer(p.UserId)
 		end
+	end)
+
+	-- ============================================================
+	suite("11. Phase 2 — Vendored Sleitnick/RbxUtil Runtime Tests")
+	-- ============================================================
+
+	test("RbxUtil Signal: Connect, Fire, Disconnect & multi-listener ordering", function()
+		local sig = RbxSignal.new()
+		local received = {}
+		local c1 = sig:Connect(function(v)
+			table.insert(received, `a:{v}`)
+		end)
+		local c2 = sig:Connect(function(v)
+			table.insert(received, `b:{v}`)
+		end)
+		sig:Fire(42)
+		assertEq(#received, 2, "both listeners fired")
+		c1:Disconnect()
+		sig:Fire(99)
+		assertEq(#received, 3, "disconnected listener skipped")
+		c2:Disconnect()
+		sig:Destroy()
+	end)
+
+	test("RbxUtil Trove: cleans up destroyables, Signals & Instances on Destroy", function()
+		local trove = RbxTrove.new()
+		local cleaned = 0
+		trove:Add({
+			Destroy = function()
+				cleaned += 1
+			end,
+		})
+		local sig = RbxSignal.new()
+		local hits = 0
+		trove:Connect(sig, function()
+			hits += 1
+		end)
+		local part = rbx.env.Instance.new("Part")
+		part.Parent = rbx.game:GetService("Workspace")
+		trove:Add(part)
+		sig:Fire()
+		assertEq(hits, 1)
+		trove:Destroy()
+		assertEq(cleaned, 1, "destroyable callback invoked")
+		assertEq(part.Parent, nil, "instance destroyed by trove")
+		sig:Fire()
+		assertEq(hits, 1, "trove disconnected signal")
+		sig:Destroy()
+	end)
+
+	test("RbxUtil Spring: converges smoothly toward target with SmoothDamp", function()
+		local sp = RbxSpring.new(0, 0.25)
+		sp.Target = 10
+		assert(type(sp.Current) == "number", "spring current is numeric")
+		for _ = 1, 120 do
+			sp:Update(1 / 60)
+		end
+		assert(math.abs(sp.Current - 10) < 0.25, `expected convergence near 10, got {sp.Current}`)
+	end)
+
+	test("RbxUtil Shake: lifecycle Start -> Update -> Stop returns Vector3 offsets", function()
+		local sh = RbxShake.new()
+		sh.Amplitude = 1.5
+		sh.Frequency = 0.1
+		sh.FadeInTime = 0
+		sh.FadeOutTime = 0.2
+		sh.Sustain = true
+		sh.PositionInfluence = rbx.Vector3.new(1, 1, 0)
+		sh:Start()
+		assertEq(sh:IsShaking(), true)
+		local pos, rot, done = sh:Update()
+		assert(pos ~= nil and rot ~= nil, "shake returns pos & rot")
+		assertEq(done, false)
+		sh:Stop()
+		assertEq(sh:IsShaking(), false)
+	end)
+
+	-- ============================================================
+	suite("12. Phase 2 — Premium Visuals, 6 Mutations & Seasons")
+	-- ============================================================
+
+	test("All 6 mutations exist with escalating income multipliers (1x -> 6x)", function()
+		assertEq(#Rarities.VariantOrder, 6, "6 mutation variants")
+		assertEq(Rarities.VariantMultipliers.Normal, 1.0)
+		assertEq(Rarities.VariantMultipliers.Giant, 2.0)
+		assertEq(Rarities.VariantMultipliers.Golden, 2.5)
+		assertEq(Rarities.VariantMultipliers.Radiant, 4.0)
+		assertEq(Rarities.VariantMultipliers.Prismatic, 5.0)
+		assertEq(Rarities.VariantMultipliers.Voidtouched, 6.0)
+	end)
+
+	test("First-time Prismatic & Voidtouched discovery grants bonus Shards in CodexMutations", function()
+		setupCleanServer()
+		local p = rbx.addMockPlayer(3001, "MutantHunter")
+		local prof = assert(DataService.LoadPlayerProfile(p))
+		local baseShards = prof.Data.Shards
+		CreatureService.GrantCreatureToPlayer(p, "prism_fox", 1, "Prismatic", false)
+		assertEq(prof.Data.CodexMutations["prism_fox:Prismatic"], true)
+		local epicCodex = Rarities.ById.Epic.CodexShardReward
+		assertEq(prof.Data.Shards, baseShards + epicCodex + 30, "Epic codex + Prismatic +30 shards")
+		CreatureService.GrantCreatureToPlayer(p, "prism_fox", 1, "Prismatic", false)
+		assertEq(
+			prof.Data.Shards,
+			baseShards + epicCodex + 30,
+			"no duplicate Prismatic bonus for same species"
+		)
+		CreatureService.GrantCreatureToPlayer(p, "chrono_seraph", 1, "Voidtouched", false)
+		assertEq(prof.Data.CodexMutations["chrono_seraph:Voidtouched"], true)
+		local secretCodex = Rarities.ById.Secret.CodexShardReward
+		assertEq(
+			prof.Data.Shards,
+			baseShards + epicCodex + 30 + secretCodex + 45,
+			"Secret codex + Voidtouched +45 shards"
+		)
+		rbx.removeMockPlayer(3001)
+	end)
+
+	test(
+		"CreatureModelBuilder constructs stag antlers, Prismatic tag, Voidtouched aura & astral_ink skin",
+		function()
+			local cs = rbx.game:GetService("CollectionService")
+			local stag = CreatureModelBuilder.Build("glimmer_stag", rbx.CFrame.new(0, 6, 0), {
+				Stage = 3,
+				Variant = "Prismatic",
+				SkinId = "astral_ink",
+				ShowBillboard = true,
+			})
+			assert(
+				stag:FindFirstChild("LeftEye") ~= nil and stag:FindFirstChild("RightEye") ~= nil,
+				"both eyes intact"
+			)
+			assert(#stag:GetChildren() >= 10, "glimmer_stag antler parts constructed")
+			local primTagged = cs:GetTagged(Constants.TAG_PRISMATIC_PART)
+			assert(#primTagged >= 1, "Prismatic body tagged for HSV shift")
+			stag:Destroy()
+
+			local voidLevi = CreatureModelBuilder.Build("astral_leviathan", rbx.CFrame.new(0, 8, 0), {
+				Stage = 1,
+				Variant = "Voidtouched",
+			})
+			assert(voidLevi.PrimaryPart ~= nil, "Voidtouched astral_leviathan built cleanly")
+			voidLevi:Destroy()
+		end
+	)
+
+	test(
+		"WorldBuilder builds Nexus astrolabe rings, 8 portal arches, 4 biome landmarks & road lanterns",
+		function()
+			setupCleanServer()
+			local cs = rbx.game:GetService("CollectionService")
+			local spinRings = cs:GetTagged(Constants.TAG_SPIN_RING)
+			local floatCrystals = cs:GetTagged(Constants.TAG_FLOATING_CRYSTAL)
+			assert(#spinRings >= 3, `expected >= 3 astrolabe spin rings, got {#spinRings}`)
+			assert(#floatCrystals >= 12, `expected floating crystal lanterns, got {#floatCrystals}`)
+			local worldFolder = rbx.game:GetService("Workspace"):FindFirstChild("SS27_World")
+			assert(worldFolder ~= nil)
+			local biomes = worldFolder:FindFirstChild("Biomes")
+			assert(biomes ~= nil, "Biomes folder exists")
+			assert(#biomes:GetChildren() >= 4, "4 biome regions built")
+		end
+	)
+
+	test("10-second opening hook spawns Golden Glowfin near newcomer plot gate", function()
+		setupCleanServer()
+		local p = rbx.addMockPlayer(3002, "Newbie10s")
+		assert(DataService.LoadPlayerProfile(p))
+		local base = assert(BaseService.AssignPlot(p))
+		local w = CreatureService.SpawnWelcomeCreatureNearPlot(base.Anchor)
+		assert(w ~= nil, "welcome creature spawned")
+		assertEq(w.SpeciesId, "glow_fin")
+		assertEq(w.Variant, "Golden")
+		local dist = (w.Position - base.Anchor.CFrame.Position).Magnitude
+		assert(dist < 60, `welcome creature should be right beside gate, got {dist}`)
+		rbx.removeMockPlayer(3002)
+	end)
+
+	test("Seasonal rotation maps all 12 months cleanly (Dec -> Frost Season 1.2x Shards)", function()
+		for m = 1, 12 do
+			local s = SeasonsConfig.GetForMonth(m)
+			assert(s.Id ~= "" and s.ShardBonusMult >= 1.0, `month {m} valid`)
+		end
+		local dec = SeasonsConfig.GetForMonth(12)
+		assertEq(dec.Id, "winter_frost")
+		assertNear(dec.ShardBonusMult, 1.2, 0.001)
+		assertEq(SeasonsConfig.GetForMonth(4).Id, "spring_bloom")
+		assertEq(SeasonsConfig.GetForMonth(7).Id, "solar_solstice")
+		assertEq(SeasonsConfig.GetForMonth(10).Id, "astral_eclipse")
+	end)
+
+	-- ============================================================
+	suite("13. Phase 2 — Viral Gameplay 2.0, Quests, Tutorial & Friends")
+	-- ============================================================
+
+	test("DataService migrates legacy Schema v1 profiles to v2 without data loss", function()
+		local legacy = {
+			SchemaVersion = 1,
+			Energy = 12345,
+			Shards = 77,
+			Prestige = 2,
+			Creatures = {
+				{ Uid = "legacy_1", SpeciesId = "volt_pup", Stage = 2, Variant = "Golden", Locked = true },
+			},
+			Codex = { volt_pup = true },
+			ProcessedReceipts = { rcp_old_1 = true },
+		}
+		local migrated = DataService.MigrateData(legacy)
+		assertEq(migrated.SchemaVersion, Constants.DATA_SCHEMA_VERSION, "upgraded to v2")
+		assertEq(migrated.Energy, 12345, "energy preserved")
+		assertEq(migrated.Shards, 77, "shards preserved")
+		assertEq(migrated.Prestige, 2, "prestige preserved")
+		assertEq(#migrated.Creatures, 1, "creatures preserved")
+		assertEq(migrated.ProcessedReceipts.rcp_old_1, true, "receipt idempotency preserved")
+		assert(type(migrated.CodexMutations) == "table", "CodexMutations added")
+		assert(type(migrated.Quests) == "table", "Quests container added")
+		assertEq(migrated.Cosmetics.ActiveAudioMood, "cyber_chill", "default audio mood set")
+	end)
+
+	test(
+		"QuestService Daily Challenges: deterministic 3 UTC quests, progress, claim & anti-double-claim",
+		function()
+			setupCleanServer()
+			QuestService.SetClockForTesting(clockFn, function()
+				return 1796385600
+			end)
+			local p = rbx.addMockPlayer(3010, "Quester")
+			local prof = assert(DataService.LoadPlayerProfile(p))
+			QuestService.OnPlayerJoined(p)
+			assertEq(#prof.Data.Quests.Daily, 3, "3 daily challenges rolled")
+			local first = prof.Data.Quests.Daily[1]
+			local def = assert(QuestsConfig.DailyById[first.Id])
+			assertEq(QuestService.ClaimDailyQuest(p, first.Id), false, "cannot claim before completion")
+			QuestService.RecordProgress(p, def.Metric, def.Target + 5)
+			assertEq(first.Progress, def.Target, "progress clamped to target")
+			local energyBefore = prof.Data.Energy
+			assertEq(QuestService.ClaimDailyQuest(p, first.Id), true, "claim succeeds")
+			assertEq(prof.Data.Energy, energyBefore + def.RewardEnergy)
+			assertEq(QuestService.ClaimDailyQuest(p, first.Id), false, "double-claim rejected")
+			rbx.removeMockPlayer(3010)
+		end
+	)
+
+	test("QuestService Playtime Milestone Gifts: timer gate, claim, anti-duplicate & badge reward", function()
+		setupCleanServer()
+		local p = rbx.addMockPlayer(3011, "StayFun")
+		local prof = assert(DataService.LoadPlayerProfile(p))
+		QuestService.OnPlayerJoined(p)
+		simClock += 60
+		assertEq(QuestService.ClaimPlaytimeReward(p, "pt_2m"), false, "blocked before 120s")
+		simClock += 65
+		assertEq(QuestService.ClaimPlaytimeReward(p, "pt_2m"), true, "claimable at 125s")
+		assertEq(QuestService.ClaimPlaytimeReward(p, "pt_2m"), false, "no double-claim")
+		simClock += 2100
+		assertEq(QuestService.ClaimPlaytimeReward(p, "pt_35m"), true, "35m gift claimable")
+		local hasAurora = false
+		for _, tag in ipairs(prof.Data.Cosmetics.UnlockedNametags) do
+			if tag == "aurora_spark" then
+				hasAurora = true
+			end
+		end
+		assert(hasAurora, "35m playtime grants free aurora_spark nametag")
+		rbx.removeMockPlayer(3011)
+	end)
+
+	test("QuestService Shared Server Mission rewards ALL online players & triggers 2x Hype Surge", function()
+		setupCleanServer()
+		local p1 = rbx.addMockPlayer(3021, "CoopOne")
+		local p2 = rbx.addMockPlayer(3022, "CoopTwo")
+		local d1 = assert(DataService.LoadPlayerProfile(p1)).Data
+		local d2 = assert(DataService.LoadPlayerProfile(p2)).Data
+		local e1, e2 = d1.Energy, d2.Energy
+		local st = QuestService.GetServerMissionState()
+		assertEq(st.HypeRemaining, 0)
+		local firstId = st.Id
+		QuestService.ContributeServerMission(st.Metric, st.Target)
+		assert(d1.Energy > e1 and d2.Energy > e2, "both online players rewarded")
+		assertEq(QuestService.IsServerHypeActive(), true, "2x server hype active")
+		assert(QuestService.GetServerMissionState().Id ~= firstId, "rotated to next server mission")
+		simClock += 35
+		assertEq(QuestService.IsServerHypeActive(), false, "hype expires cleanly after 30s")
+		rbx.removeMockPlayer(3021)
+		rbx.removeMockPlayer(3022)
+	end)
+
+	test("QuestService 5-step interactive tutorial: sequential rewards & voluntary Skip", function()
+		setupCleanServer()
+		local p = rbx.addMockPlayer(3030, "Learner")
+		local d = assert(DataService.LoadPlayerProfile(p)).Data
+		assertEq(d.OnboardingStep, 1)
+		assertEq(QuestService.CompleteTutorialStep(p, 3), false, "out-of-order rejected")
+		for step = 1, 5 do
+			assertEq(QuestService.CompleteTutorialStep(p, step), true, `step {step} completes`)
+		end
+		assertEq(d.TutorialCompleted, true, "tutorial completed after step 5")
+		assertEq(QuestService.SkipTutorial(p), false, "already completed")
+
+		local pSkip = rbx.addMockPlayer(3031, "Veteran")
+		local dSkip = assert(DataService.LoadPlayerProfile(pSkip)).Data
+		local beforeE = dSkip.Energy
+		assertEq(QuestService.SkipTutorial(pSkip), true)
+		assertEq(dSkip.TutorialCompleted, true)
+		assertEq(dSkip.Energy, beforeE, "skipping awards zero exploit currency")
+		rbx.removeMockPlayer(3030)
+		rbx.removeMockPlayer(3031)
+	end)
+
+	test("Free Friend Bonus scales +10%/friend (cap +40%) without any purchase requirement", function()
+		setupCleanServer()
+		local p = rbx.addMockPlayer(3040, "Host")
+		assert(DataService.LoadPlayerProfile(p))
+		for i = 1, 5 do
+			local f = rbx.addMockPlayer(3040 + i, `Pal{i}`)
+			assert(DataService.LoadPlayerProfile(f))
+			p:SetFriendForTesting(3040 + i, true)
+		end
+		QuestService.RefreshAllFriendBonuses()
+		local count = QuestService.GetFriendCount(3040)
+		assertEq(count, 4, "capped at MAX_FRIEND_BONUS_COUNT (4)")
+		assertNear(EconomyCalc.GetFriendIncomeMultiplier(count), 1.4, 0.001, "+40% free friend income")
+		assertNear(EconomyCalc.GetFriendBossDamageBonus(count), 0.2, 0.001, "+20% free boss damage bonus")
+		for i = 0, 5 do
+			rbx.removeMockPlayer(3040 + i)
+		end
+	end)
+
+	-- ============================================================
+	suite("14. Phase 2 — Monetization 2.0, Prestige 2.0 & NextGoal")
+	-- ============================================================
+
+	test("Monetization 2.0 catalog: 7 passes + 7 dev products, zero IDs, zero P2W, zero random", function()
+		assertEq(#MonetizationConfig.GamePassOrder, 7, "7 game passes")
+		assertEq(#MonetizationConfig.DevProductOrder, 7, "7 dev products")
+		for _, k in ipairs(MonetizationConfig.GamePassOrder) do
+			local gp = MonetizationConfig.GamePasses[k]
+			assertEq(gp.GamePassId, 0, `{k} ID must remain 0 until Creator Dashboard`)
+			assertEq(MonetizationConfig.IsConfiguredPass(k), false)
+			assert(
+				gp.Category == "Cosmetic" or gp.Category == "VIP" or gp.Category == "Social",
+				`{k} category is fair non-P2W`
+			)
+			assert(gp.SuggestedRobuxPrice >= 25 and gp.SuggestedRobuxPrice <= 599)
+		end
+		for _, k in ipairs(MonetizationConfig.DevProductOrder) do
+			local dp = MonetizationConfig.DevProducts[k]
+			assertEq(dp.ProductId, 0, `{k} ID must remain 0 until Creator Dashboard`)
+			assertEq(MonetizationConfig.IsConfiguredProduct(k), false)
+			assert(dp.Category ~= "Gacha" and dp.Category ~= "Lootbox")
+			assert(dp.SuggestedRobuxPrice >= 25 and dp.SuggestedRobuxPrice <= 299)
+		end
+	end)
+
+	test(
+		"Monetization 2.0: SUPPORTER_BUNDLE & BASE_AUDIO_RADIO grants + prism_palace theme unlock",
+		function()
+			setupCleanServer()
+			local p = rbx.addMockPlayer(3050, "Supporter")
+			local d = assert(DataService.LoadPlayerProfile(p)).Data
+			BaseService.AssignPlot(p)
+			MonetizationService.GrantGamePassEntitlement(p, "SUPPORTER_BUNDLE")
+			MonetizationService.GrantGamePassEntitlement(p, "BASE_AUDIO_RADIO")
+			assertEq(d.HasSupporter, true)
+			assertEq(d.HasAudioRadio, true)
+			assertEq(#d.Cosmetics.UnlockedAudioMoods, 4, "all 4 synth moods unlocked")
+			local okTheme = BaseService.ApplyOrBuyTheme(p, "prism_palace")
+			assertEq(okTheme, true, "prism_palace unlocked via SUPPORTER_BUNDLE")
+			rbx.removeMockPlayer(3050)
+		end
+	)
+
+	test(
+		"Monetization 2.0 DevProducts: SHARD_PACK_MEDIUM (180) & SERVER_PORTAL_KEY (SecretPortal) idempotent",
+		function()
+			setupCleanServer()
+			local celebrated = 0
+			MonetizationService.Init({
+				OnCelebration = function()
+					celebrated += 1
+				end,
+			})
+			MonetizationService.SetTestProductMap({
+				[99001] = MonetizationConfig.DevProducts.SHARD_PACK_MEDIUM,
+				[99002] = MonetizationConfig.DevProducts.SERVER_PORTAL_KEY,
+			})
+			local p = rbx.addMockPlayer(3051, "Patron")
+			local d = assert(DataService.LoadPlayerProfile(p)).Data
+			local before = d.Shards
+			local r1 = MonetizationService.HandleReceipt({
+				PurchaseId = "rcp_med_1",
+				PlayerId = 3051,
+				ProductId = 99001,
+				CurrencySpent = 129,
+			})
+			assertEq(r1, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
+			assertEq(d.Shards, before + 180, "granted 180 shards")
+			local r2 = MonetizationService.HandleReceipt({
+				PurchaseId = "rcp_med_1",
+				PlayerId = 3051,
+				ProductId = 99001,
+				CurrencySpent = 129,
+			})
+			assertEq(r2, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
+			assertEq(d.Shards, before + 180, "idempotent replay prevented double grant")
+
+			local r3 = MonetizationService.HandleReceipt({
+				PurchaseId = "rcp_portal_1",
+				PlayerId = 3051,
+				ProductId = 99002,
+				CurrencySpent = 199,
+			})
+			assertEq(r3, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
+			assertEq(EventService.GetActiveEventId(), "SecretPortal", "portal key summoned SecretPortal")
+			assertEq(celebrated, 2, "2 celebration overlays fired for 2 fresh purchases")
+			rbx.removeMockPlayer(3051)
+		end
+	)
+
+	test("Balanced Prestige 2.0 titles/shards & EconomyCalc.ComputeNextGoal progression", function()
+		assertEq(EconomyCalc.GetPrestigeTitle(0), "Rift Rookie")
+		assert(EconomyCalc.GetPrestigeTitle(1) ~= "Rift Rookie", "prestige 1 advances title")
+		assert(EconomyCalc.GetPrestigeTitle(6) ~= EconomyCalc.GetPrestigeTitle(1), "prestige 6 high title")
+		assertEq(EconomyCalc.GetPrestigeShardReward(1), 40)
+		assertEq(EconomyCalc.GetPrestigeShardReward(2), 55)
+		assertEq(EconomyCalc.GetPrestigeShardReward(3), 70)
+
+		setupCleanServer()
+		local p = rbx.addMockPlayer(3060, "GoalSeeker")
+		local d = assert(DataService.LoadPlayerProfile(p)).Data
+		local g1 = EconomyCalc.ComputeNextGoal(d)
+		assert(g1.Title ~= "" and g1.Ratio >= 0 and g1.Ratio <= 1, "starter goal valid")
+		d.Stats.TotalCreaturesCollected = 5
+		d.Upgrades.PedestalLevel = 5
+		d.Stats.TotalFusions = 1
+		local g2 = EconomyCalc.ComputeNextGoal(d)
+		assert(g2.Title ~= "" and g2.ProgressText ~= "", "late goal formatted")
+		rbx.removeMockPlayer(3060)
 	end)
 
 	print("\n============================================================")

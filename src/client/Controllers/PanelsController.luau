@@ -9,6 +9,7 @@
 	  • Settings (Audio, Mobile Low-GFX Mode, Camera Shake, Visitors, In-Game Feedback)
 ]]
 
+local MarketplaceService = game:GetService("MarketplaceService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -18,6 +19,7 @@ local Rarities = require(Shared:WaitForChild("Config"):WaitForChild("Rarities"))
 local Creatures = require(Shared:WaitForChild("Config"):WaitForChild("Creatures"))
 local Upgrades = require(Shared:WaitForChild("Config"):WaitForChild("Upgrades"))
 local Monetization = require(Shared:WaitForChild("Config"):WaitForChild("Monetization"))
+local QuestsConfig = require(Shared:WaitForChild("Config"):WaitForChild("Quests"))
 local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
 local EconomyCalc = require(Shared:WaitForChild("Util"):WaitForChild("EconomyCalc"))
 
@@ -36,10 +38,52 @@ export type PanelCallbacks = {
 	OnFuse: (uids: { string }) -> (),
 	OnBuyPass: (key: string) -> (),
 	OnBuyProduct: (key: string) -> (),
+	OnClaimDailyQuest: ((questId: string) -> ())?,
+	OnClaimPlaytimeReward: ((rewardId: string) -> ())?,
+	OnEquipAudioMood: ((moodId: string) -> ())?,
 	OnUpdateSetting: (key: string, val: any) -> (),
 	OnSubmitFeedback: (category: string, rating: number, note: string) -> (),
 	OnClickSound: () -> (),
 }
+
+-- Dynamic 2026 Managed/Regional Pricing + Roblox Plus price cache (never hardcode live prices!)
+local livePriceCache: { [string]: number } = {}
+local livePricePending: { [string]: boolean } = {}
+
+local function getDisplayPriceAsync(
+	cacheKey: string,
+	assetId: number,
+	infoType: Enum.InfoType,
+	fallback: number,
+	button: TextButton
+)
+	if assetId <= 0 then
+		return
+	end
+	if livePriceCache[cacheKey] ~= nil then
+		button.Text = `R$ {livePriceCache[cacheKey]}`
+		return
+	end
+	if livePricePending[cacheKey] then
+		return
+	end
+	livePricePending[cacheKey] = true
+	task.spawn(function()
+		local ok, info = pcall(function()
+			return MarketplaceService:GetProductInfo(assetId, infoType)
+		end)
+		livePricePending[cacheKey] = false
+		if ok and type(info) == "table" and type((info :: any).PriceInRobux) == "number" then
+			local price = (info :: any).PriceInRobux
+			livePriceCache[cacheKey] = price
+			if button and button.Parent then
+				button.Text = `R$ {price}`
+			end
+		elseif button and button.Parent then
+			button.Text = `R$ {fallback}`
+		end
+	end)
+end
 
 local PanelsController = {}
 
@@ -250,12 +294,14 @@ local function renderBasePanel(snap: Types.ClientStateSnapshot)
 		Color = Theme.Colors.AccentGold,
 		Parent = pCard,
 	})
+	local nextReward = EconomyCalc.GetPrestigeShardReward(snap.Prestige + 1)
+	local nextTitle = EconomyCalc.GetPrestigeTitle(snap.Prestige + 1)
 	Components.MakeLabel({
-		Text = "Keeps ALL Codex, Trophies, Cosmetics, Shards & Locked creatures! +40 bonus Shards.",
+		Text = `Keeps ALL Codex, Mutations, Trophies, Cosmetics, Shards & Locked creatures! +{nextReward} 💎  •  Title: {nextTitle}`,
 		Position = UDim2.fromOffset(0, 26),
 		Size = UDim2.new(0.66, 0, 0, 38),
 		Font = Theme.Fonts.Regular,
-		TextSize = 12,
+		TextSize = 11,
 		Color = Theme.Colors.TextSecondary,
 		Parent = pCard,
 	})
@@ -284,6 +330,23 @@ local function renderCodexPanel(snap: Types.ClientStateSnapshot)
 			discovered += 1
 		end
 	end
+	local mutCount = 0
+	for _, flag in pairs(snap.CodexMutations or {}) do
+		if flag then
+			mutCount += 1
+		end
+	end
+
+	local mutCard = makeRowCard(48, Theme.Colors.StrokeCyan)
+	Components.MakeLabel({
+		Text = `📖 SPECIES: {discovered}/{Creatures.GetCount()}  •  🧬 MUTATIONS: {mutCount}  •  Variants: Normal (1x) • Giant (2x) • Golden (2.5x) • Radiant (4x) • Prismatic (5x, +30💎) • Voidtouched (6x, +45💎)`,
+		Size = UDim2.fromScale(1, 1),
+		Font = Theme.Fonts.Body,
+		TextSize = 10,
+		Color = Theme.Colors.AccentCyan,
+		AlignX = Enum.TextXAlignment.Center,
+		Parent = mutCard,
+	})
 
 	makeSectionHeader(
 		`🐾 YOUR CREATURES ({#snap.Creatures}/{Constants.MAX_INVENTORY_CREATURES})`,
@@ -483,25 +546,169 @@ local function renderFusionPanel(snap: Types.ClientStateSnapshot)
 	end
 end
 
+local function renderQuestsPanel(snap: Types.ClientStateSnapshot)
+	-- 1. Active Seasonal Banner + Free Friend Bonus Info
+	if snap.ActiveSeason then
+		local sCard = makeRowCard(56, Theme.FromRGBArray(snap.ActiveSeason.AccentColor))
+		Components.MakeLabel({
+			Text = `{snap.ActiveSeason.Badge} — {snap.ActiveSeason.Name}`,
+			Size = UDim2.new(1, 0, 0, 20),
+			Font = Theme.Fonts.Heading,
+			TextSize = 14,
+			Color = Theme.FromRGBArray(snap.ActiveSeason.AccentColor),
+			Parent = sCard,
+		})
+		Components.MakeLabel({
+			Text = `{snap.ActiveSeason.Description}  •  👥 Friends here: {snap.FriendCount} (+{snap.FriendBonusPercent}% FREE income!)`,
+			Position = UDim2.fromOffset(0, 22),
+			Size = UDim2.new(1, 0, 0, 20),
+			Font = Theme.Fonts.Regular,
+			TextSize = 11,
+			Color = Theme.Colors.TextSecondary,
+			Parent = sCard,
+		})
+	end
+
+	-- 2. Shared Cooperative Server Mission
+	if snap.ServerMission then
+		local sm = snap.ServerMission
+		makeSectionHeader("🌍 SHARED SERVER MISSION (CO-OP FOR EVERYONE!)", Theme.Colors.AccentGold)
+		local mCard = makeRowCard(78, Theme.Colors.StrokeGold)
+		Components.MakeLabel({
+			Text = `{sm.Title}  ({MathUtil.FormatCompact(sm.Progress)} / {MathUtil.FormatCompact(sm.Target)})`,
+			Size = UDim2.new(0.72, 0, 0, 22),
+			Font = Theme.Fonts.Heading,
+			TextSize = 15,
+			Color = Theme.Colors.AccentGold,
+			Parent = mCard,
+		})
+		Components.MakeLabel({
+			Text = `+{sm.RewardEnergy} ⚡  +{sm.RewardShards} 💎  + 2X HYPE`,
+			Size = UDim2.new(0.28, 0, 0, 22),
+			Position = UDim2.new(1, 0, 0, 0),
+			AnchorPoint = Vector2.new(1, 0),
+			Font = Theme.Fonts.Heading,
+			TextSize = 11,
+			Color = Theme.Colors.AccentEmerald,
+			AlignX = Enum.TextXAlignment.Right,
+			Parent = mCard,
+		})
+		Components.MakeLabel({
+			Text = sm.Description,
+			Position = UDim2.fromOffset(0, 24),
+			Size = UDim2.new(1, 0, 0, 18),
+			Font = Theme.Fonts.Regular,
+			TextSize = 12,
+			Color = Theme.Colors.TextSecondary,
+			Parent = mCard,
+		})
+		local pBg, pFill = Components.MakeProgressBar(mCard, UDim2.new(1, 0, 0, 12), Theme.Colors.AccentGold)
+		pBg.Position = UDim2.new(0, 0, 1, -14)
+		pFill.Size = UDim2.fromScale(math.clamp(sm.Progress / math.max(1, sm.Target), 0, 1), 1)
+	end
+
+	-- 3. Voluntary Daily Challenges (Zero streak penalties!)
+	makeSectionHeader(`📅 VOLUNTARY DAILY CHALLENGES ({snap.Quests.DayKey})`, Theme.Colors.AccentCyan)
+	for _, entry in ipairs(snap.Quests.Daily) do
+		local def = QuestsConfig.DailyById[entry.Id]
+		if def then
+			local ready = (not entry.Claimed) and entry.Progress >= entry.Target
+			local card =
+				makeRowCard(66, if ready then Theme.Colors.StrokeSuccess else Theme.Colors.StrokeSoft)
+			Components.MakeLabel({
+				Text = `{def.Title}  ({entry.Progress}/{entry.Target})`,
+				Size = UDim2.new(0.68, 0, 0, 22),
+				Font = Theme.Fonts.Heading,
+				TextSize = 14,
+				Parent = card,
+			})
+			Components.MakeLabel({
+				Text = `{def.Description}  •  Reward: +{def.RewardEnergy} ⚡ +{def.RewardShards} 💎`,
+				Position = UDim2.fromOffset(0, 24),
+				Size = UDim2.new(0.68, 0, 0, 24),
+				Font = Theme.Fonts.Regular,
+				TextSize = 11,
+				Color = Theme.Colors.TextSecondary,
+				Parent = card,
+			})
+			Components.MakeNeonButton({
+				Name = `DQ_{entry.Id}`,
+				Text = if entry.Claimed
+					then "CLAIMED ✓"
+					elseif ready then "CLAIM FREE!"
+					else `{entry.Progress}/{entry.Target}`,
+				Size = UDim2.new(0.28, 0, 0, 40),
+				Position = UDim2.new(1, 0, 0.5, 0),
+				AnchorPoint = Vector2.new(1, 0.5),
+				Color = if ready then Theme.Colors.AccentEmerald else Theme.Colors.AccentMuted,
+				TextColor = if ready then Theme.Colors.TextDark else Theme.Colors.TextPrimary,
+				TextSize = 12,
+				Parent = card,
+				OnClick = function()
+					if ready and cbs.OnClaimDailyQuest then
+						cbs.OnClickSound()
+						cbs.OnClaimDailyQuest(entry.Id)
+					end
+				end,
+			})
+		end
+	end
+
+	-- 4. Free Session Playtime Milestone Rewards
+	makeSectionHeader("🎁 FREE PLAYTIME MILESTONE GIFTS", Theme.Colors.AccentEmerald)
+	for _, rw in ipairs(QuestsConfig.PlaytimeRewards) do
+		local claimed = hasValue(snap.ClaimedPlaytimeIds or {}, rw.Id)
+		local ready = (not claimed) and (snap.SessionSeconds or 0) >= rw.RequiredSeconds
+		local remain = math.max(0, rw.RequiredSeconds - (snap.SessionSeconds or 0))
+		local card = makeRowCard(56, if ready then Theme.Colors.StrokeGold else Theme.Colors.StrokeSoft)
+		Components.MakeLabel({
+			Text = `{rw.Label} Gift — +{rw.RewardEnergy} ⚡  +{rw.RewardShards} 💎`
+				.. (if rw.BonusBadge then "  + [AURORA SPARK] Tag" else ""),
+			Size = UDim2.new(0.68, 0, 1, 0),
+			Font = Theme.Fonts.Body,
+			TextSize = 13,
+			Parent = card,
+		})
+		Components.MakeNeonButton({
+			Name = `PT_{rw.Id}`,
+			Text = if claimed then "CLAIMED ✓" elseif ready then "CLAIM!" else MathUtil.FormatTimer(remain),
+			Size = UDim2.new(0.26, 0, 0, 36),
+			Position = UDim2.new(1, 0, 0.5, 0),
+			AnchorPoint = Vector2.new(1, 0.5),
+			Color = if ready then Theme.Colors.AccentGold else Theme.Colors.AccentMuted,
+			TextColor = if ready then Theme.Colors.TextDark else Theme.Colors.TextPrimary,
+			TextSize = 12,
+			Parent = card,
+			OnClick = function()
+				if ready and cbs.OnClaimPlaytimeReward then
+					cbs.OnClickSound()
+					cbs.OnClaimPlaytimeReward(rw.Id)
+				end
+			end,
+		})
+	end
+end
+
 local function renderShopPanel(_snap: Types.ClientStateSnapshot)
-	local notice = makeRowCard(46, Theme.Colors.StrokeSuccess)
+	local notice = makeRowCard(48, Theme.Colors.StrokeSuccess)
 	Components.MakeLabel({
-		Text = "✓ FAIR PLAY PROMISE: 100% cosmetic & shared server fun. Zero Pay-to-Win • Zero paid lootboxes!",
+		Text = "✓ FAIR PLAY PROMISE: 100% cosmetic & shared server fun. Zero Pay-to-Win • Zero paid random lootboxes • Dynamic Regional Pricing!",
 		Size = UDim2.fromScale(1, 1),
 		Font = Theme.Fonts.Body,
-		TextSize = 12,
+		TextSize = 11,
 		Color = Theme.Colors.AccentEmerald,
 		AlignX = Enum.TextXAlignment.Center,
 		Parent = notice,
 	})
 
-	makeSectionHeader("👑 GAME PASSES (COSMETIC & VIP)", Theme.Colors.AccentGold)
+	makeSectionHeader("👑 GAME PASSES (COSMETIC & VIP — 7 PASSES)", Theme.Colors.AccentGold)
 	for _, key in ipairs(Monetization.GamePassOrder) do
 		local def = Monetization.GamePasses[key]
 		local configured = def.GamePassId > 0
 		local card = makeRowCard(76, Theme.Colors.StrokeGold)
+		local tagText = if def.BadgeTag then `  [{def.BadgeTag}]` else ""
 		Components.MakeLabel({
-			Text = def.Name,
+			Text = `{def.Name}{tagText}`,
 			Size = UDim2.new(0.68, 0, 0, 22),
 			Font = Theme.Fonts.Heading,
 			TextSize = 15,
@@ -517,10 +724,10 @@ local function renderShopPanel(_snap: Types.ClientStateSnapshot)
 			Color = Theme.Colors.TextSecondary,
 			Parent = card,
 		})
-		Components.MakeNeonButton({
+		local btn = Components.MakeNeonButton({
 			Name = `Pass_{key}`,
 			Text = if configured
-				then `R$ {def.SuggestedRobuxPrice}`
+				then `R$ {livePriceCache[`gp_{def.GamePassId}`] or def.SuggestedRobuxPrice}`
 				else `SETUP ID\n(~R$ {def.SuggestedRobuxPrice})`,
 			Size = UDim2.new(0.28, 0, 0, 48),
 			Position = UDim2.new(1, 0, 0.5, 0),
@@ -534,15 +741,25 @@ local function renderShopPanel(_snap: Types.ClientStateSnapshot)
 				cbs.OnBuyPass(key)
 			end,
 		})
+		if configured then
+			getDisplayPriceAsync(
+				`gp_{def.GamePassId}`,
+				def.GamePassId,
+				Enum.InfoType.GamePass,
+				def.SuggestedRobuxPrice,
+				btn
+			)
+		end
 	end
 
-	makeSectionHeader("🌟 OPTIONAL DEVELOPER PRODUCTS", Theme.Colors.AccentCyan)
+	makeSectionHeader("🌟 OPTIONAL DEVELOPER PRODUCTS (DIRECT & SHARED)", Theme.Colors.AccentCyan)
 	for _, key in ipairs(Monetization.DevProductOrder) do
 		local def = Monetization.DevProducts[key]
 		local configured = def.ProductId > 0
 		local card = makeRowCard(74, Theme.Colors.StrokeCyan)
+		local tagText = if def.BadgeTag then `  [{def.BadgeTag}]` else ""
 		Components.MakeLabel({
-			Text = def.Name,
+			Text = `{def.Name}{tagText}`,
 			Size = UDim2.new(0.68, 0, 0, 22),
 			Font = Theme.Fonts.Heading,
 			TextSize = 14,
@@ -558,10 +775,10 @@ local function renderShopPanel(_snap: Types.ClientStateSnapshot)
 			Color = Theme.Colors.TextSecondary,
 			Parent = card,
 		})
-		Components.MakeNeonButton({
+		local btn = Components.MakeNeonButton({
 			Name = `Prod_{key}`,
 			Text = if configured
-				then `R$ {def.SuggestedRobuxPrice}`
+				then `R$ {livePriceCache[`dp_{def.ProductId}`] or def.SuggestedRobuxPrice}`
 				else `SETUP ID\n(~R$ {def.SuggestedRobuxPrice})`,
 			Size = UDim2.new(0.28, 0, 0, 46),
 			Position = UDim2.new(1, 0, 0.5, 0),
@@ -575,6 +792,15 @@ local function renderShopPanel(_snap: Types.ClientStateSnapshot)
 				cbs.OnBuyProduct(key)
 			end,
 		})
+		if configured then
+			getDisplayPriceAsync(
+				`dp_{def.ProductId}`,
+				def.ProductId,
+				Enum.InfoType.Product,
+				def.SuggestedRobuxPrice,
+				btn
+			)
+		end
 	end
 end
 
@@ -619,6 +845,43 @@ local function renderSettingsPanel(snap: Types.ClientStateSnapshot)
 			OnClick = function()
 				cbs.OnClickSound()
 				cbs.OnUpdateSetting(t.Key, not t.Value)
+			end,
+		})
+	end
+
+	makeSectionHeader("🎵 BASE SYNTH MOODS (COSMETIC)", Theme.Colors.AccentMagenta)
+	local moodRow = makeRowCard(56, Theme.Colors.StrokeSoft)
+	local moodBar = Instance.new("Frame")
+	moodBar.BackgroundTransparency = 1
+	moodBar.Size = UDim2.fromScale(1, 1)
+	moodBar.Parent = moodRow
+	local mLayout = Instance.new("UIListLayout")
+	mLayout.FillDirection = Enum.FillDirection.Horizontal
+	mLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	mLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	mLayout.Padding = UDim.new(0, 6)
+	mLayout.Parent = moodBar
+	for _, m in ipairs({
+		{ Id = "cyber_chill", Label = "Cyber Chill" },
+		{ Id = "solar_dusk", Label = "Solar Dusk" },
+		{ Id = "cryo_aurora", Label = "Cryo Aurora" },
+		{ Id = "void_pulse", Label = "Void Pulse" },
+	}) do
+		local isActive = snap.Cosmetics.ActiveAudioMood == m.Id
+		local locked = (m.Id ~= "cyber_chill") and not snap.HasAudioRadio
+		Components.MakeNeonButton({
+			Name = `Mood_{m.Id}`,
+			Text = if isActive then `✓ {m.Label}` elseif locked then `🔒 {m.Label}` else m.Label,
+			Size = UDim2.new(0.24, 0, 0, 34),
+			Color = if isActive then Theme.Colors.AccentMagenta else Theme.Colors.AccentMuted,
+			TextColor = Theme.Colors.TextPrimary,
+			TextSize = 10,
+			Parent = moodBar,
+			OnClick = function()
+				cbs.OnClickSound()
+				if cbs.OnEquipAudioMood then
+					cbs.OnEquipAudioMood(m.Id)
+				end
 			end,
 		})
 	end
@@ -691,8 +954,9 @@ function PanelsController.Refresh()
 	if titleLabel then
 		local titles: { [string]: string } = {
 			Base = "🏗 BASE UPGRADES & PRESTIGE",
-			Codex = "🐾 CREATURES & CODEX",
+			Codex = "🐾 CREATURES & MUTATIONS CODEX",
 			Fusion = "🧬 FUSION EVOLUTION LAB",
+			Quests = "🎯 QUESTS, GIFTS & SERVER MISSION",
 			Shop = "🛍 FAIR COSMETIC SHOP",
 			Settings = "⚙ SETTINGS & FEEDBACK",
 		}
@@ -705,6 +969,8 @@ function PanelsController.Refresh()
 		renderCodexPanel(lastSnapshot)
 	elseif activePanel == "Fusion" then
 		renderFusionPanel(lastSnapshot)
+	elseif activePanel == "Quests" then
+		renderQuestsPanel(lastSnapshot)
 	elseif activePanel == "Shop" then
 		renderShopPanel(lastSnapshot)
 	elseif activePanel == "Settings" then

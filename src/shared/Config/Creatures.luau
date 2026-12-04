@@ -191,7 +191,26 @@ local INITIAL_CREATURES: { CreatureDefinition } = {
 		EvolutionNames = { "Prismjelly", "Lucidusa", "Aurorabell" },
 	},
 
-	-- EPIC (2)
+	-- EPIC (3)
+	{
+		Id = "prism_fox",
+		Name = "Prismfox",
+		Rarity = "Epic",
+		Biome = "CryoVault",
+		BaseIncome = 66,
+		Ability = "ShardMagnet",
+		AbilityValue = 0.16,
+		AbilityDescription = "+16% wider shard pickup magnet range",
+		AnimStyle = "glide",
+		BodyShape = "fox",
+		PrimaryColor = { 120, 238, 255 },
+		SecondaryColor = { 148, 92, 255 },
+		AccentColor = { 255, 255, 255 },
+		Scale = 1.28,
+		StealWeight = 1.12,
+		CodexLore = "Refracts aurora beams across its crystalline tails, drawing loose starlight shards straight to its owner.",
+		EvolutionNames = { "Prismfox", "Miragekit", "Auroravulp" },
+	},
 	{
 		Id = "magma_tortoise",
 		Name = "Magmashell",
@@ -231,7 +250,7 @@ local INITIAL_CREATURES: { CreatureDefinition } = {
 		EvolutionNames = { "Chronomoth", "Tempawing", "Aeonflutter" },
 	},
 
-	-- LEGENDARY (1)
+	-- LEGENDARY (2)
 	{
 		Id = "aegis_lion",
 		Name = "Aegislion",
@@ -251,8 +270,27 @@ local INITIAL_CREATURES: { CreatureDefinition } = {
 		CodexLore = "Noble guardian of the first Nexus Vaults. Its holographic mane doubles as a barrier relay.",
 		EvolutionNames = { "Aegislion", "Bastionmane", "Sovereign Aegis" },
 	},
+	{
+		Id = "void_stalker",
+		Name = "Voidstalker",
+		Rarity = "Legendary",
+		Biome = "VoidCaldera",
+		BaseIncome = 165,
+		Ability = "SpeedAura",
+		AbilityValue = 0.11,
+		AbilityDescription = "+11% movement speed & nimble heist escapes",
+		AnimStyle = "phase",
+		BodyShape = "fox",
+		PrimaryColor = { 42, 24, 78 },
+		SecondaryColor = { 196, 66, 255 },
+		AccentColor = { 98, 255, 238 },
+		Scale = 1.42,
+		StealWeight = 1.18,
+		CodexLore = "Blinks softly between basalt shadows in Void Caldera, leaving twin turquoise spark trails.",
+		EvolutionNames = { "Voidstalker", "Riftpanther", "Eclipsehound" },
+	},
 
-	-- MYTHIC (1)
+	-- MYTHIC (2)
 	{
 		Id = "nebula_serpent",
 		Name = "Nebulacoil",
@@ -271,6 +309,25 @@ local INITIAL_CREATURES: { CreatureDefinition } = {
 		StealWeight = 1.35,
 		CodexLore = "Encircled by twin glowing orbital rings, this star-serpent weaves constellations across Void Caldera.",
 		EvolutionNames = { "Nebulacoil", "Quasarwyrm", "Galaxor" },
+	},
+	{
+		Id = "glimmer_stag",
+		Name = "Glimmerstag",
+		Rarity = "Mythic",
+		Biome = "VerdantDome",
+		BaseIncome = 385,
+		Ability = "MeteorShield",
+		AbilityValue = 0.24,
+		AbilityDescription = "+24% bonus event & disaster shards",
+		AnimStyle = "glide",
+		BodyShape = "stag",
+		PrimaryColor = { 46, 238, 174 },
+		SecondaryColor = { 22, 86, 78 },
+		AccentColor = { 236, 255, 146 },
+		Scale = 1.58,
+		StealWeight = 1.32,
+		CodexLore = "Crowned with branching crystal antlers that bloom whenever a server storm rolls across Verdant Dome.",
+		EvolutionNames = { "Glimmerstag", "Verdantcrown", "Sylvan Sovereign" },
 	},
 
 	-- DIVINE (1)
@@ -294,7 +351,7 @@ local INITIAL_CREATURES: { CreatureDefinition } = {
 		EvolutionNames = { "Solaris Prime", "Helios Ascendant", "Dawn Eternal" },
 	},
 
-	-- SECRET (1)
+	-- SECRET (3)
 	{
 		Id = "rift_paradox",
 		Name = "Paradox Echo",
@@ -313,6 +370,44 @@ local INITIAL_CREATURES: { CreatureDefinition } = {
 		StealWeight = 1.45,
 		CodexLore = "A serene miniature singularity ringed by a glitch-halo. Only spotted inside Astral Rift Portals and rarest Nexus surges.",
 		EvolutionNames = { "Paradox Echo", "Horizon Shift", "Omega Rift" },
+	},
+	{
+		Id = "astral_leviathan",
+		Name = "Astral Leviathan",
+		Rarity = "Secret",
+		Biome = "AstralSecret",
+		BaseIncome = 2450,
+		Ability = "BossCrit",
+		AbilityValue = 0.45,
+		AbilityDescription = "+45% Co-op Void Boss damage & shimmering aurora wake",
+		AnimStyle = "slither",
+		BodyShape = "serpent",
+		PrimaryColor = { 52, 232, 255 },
+		SecondaryColor = { 128, 72, 255 },
+		AccentColor = { 255, 244, 168 },
+		Scale = 1.82,
+		StealWeight = 1.48,
+		CodexLore = "Ancient sky-serpent that dives through opening Astral Portals carrying comet dust along its twin crystal rings.",
+		EvolutionNames = { "Astral Leviathan", "Starwhale Prime", "Celestial Infinite" },
+	},
+	{
+		Id = "chrono_seraph",
+		Name = "Chrono Seraph",
+		Rarity = "Secret",
+		Biome = "Nexus",
+		BaseIncome = 2800,
+		Ability = "ShieldRegen",
+		AbilityValue = 0.22,
+		AbilityDescription = "-22% dome shield cooldown & prismatic halo wings",
+		AnimStyle = "phase",
+		BodyShape = "phoenix",
+		PrimaryColor = { 244, 248, 255 },
+		SecondaryColor = { 96, 242, 255 },
+		AccentColor = { 255, 214, 92 },
+		Scale = 1.78,
+		StealWeight = 1.45,
+		CodexLore = "Rarest keeper of Nexus time. Legends say it appears once in a thousand rifts when the server unites.",
+		EvolutionNames = { "Chrono Seraph", "Aether Archon", "Eternity Prime" },
 	},
 }
 

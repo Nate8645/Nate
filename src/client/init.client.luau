@@ -43,6 +43,7 @@ local evVfx = Remotes.WaitForClientEvent(Remotes.Names.VisualEffect)
 local evRaidAlert = Remotes.WaitForClientEvent(Remotes.Names.RaidAlert)
 local evEventUpdate = Remotes.WaitForClientEvent(Remotes.Names.EventUpdate)
 local evGlobalAnnounce = Remotes.WaitForClientEvent(Remotes.Names.GlobalAnnouncement)
+local evCelebration = Remotes.WaitForClientEvent(Remotes.Names.Celebration)
 
 local reqState = Remotes.WaitForClientEvent(Remotes.Names.RequestState)
 local reqCollectVault = Remotes.WaitForClientEvent(Remotes.Names.CollectVault)
@@ -62,6 +63,10 @@ local reqBuyProduct = Remotes.WaitForClientEvent(Remotes.Names.RequestPurchasePr
 local reqSettings = Remotes.WaitForClientEvent(Remotes.Names.UpdateSettings)
 local reqFeedback = Remotes.WaitForClientEvent(Remotes.Names.SubmitFeedback)
 local reqAttackBoss = Remotes.WaitForClientEvent(Remotes.Names.AttackBoss)
+local reqClaimDaily = Remotes.WaitForClientEvent(Remotes.Names.ClaimDailyQuest)
+local reqClaimPlaytime = Remotes.WaitForClientEvent(Remotes.Names.ClaimPlaytimeReward)
+local reqSkipTutorial = Remotes.WaitForClientEvent(Remotes.Names.SkipTutorial)
+local reqAudioMood = Remotes.WaitForClientEvent(Remotes.Names.EquipAudioMood)
 
 -- Initialize controllers
 SoundController.Init()
@@ -103,6 +108,15 @@ PanelsController.Init(screenGui, {
 	OnBuyProduct = function(key)
 		reqBuyProduct:FireServer(key)
 	end,
+	OnClaimDailyQuest = function(questId)
+		reqClaimDaily:FireServer(questId)
+	end,
+	OnClaimPlaytimeReward = function(rewardId)
+		reqClaimPlaytime:FireServer(rewardId)
+	end,
+	OnEquipAudioMood = function(moodId)
+		reqAudioMood:FireServer(moodId)
+	end,
 	OnUpdateSetting = function(key, val)
 		reqSettings:FireServer(key, val)
 	end,
@@ -124,6 +138,9 @@ HudController.Init(screenGui, {
 	end,
 	OnAttackBoss = function()
 		reqAttackBoss:FireServer()
+	end,
+	OnSkipTutorial = function()
+		reqSkipTutorial:FireServer()
 	end,
 	OnClickSound = playClick,
 })
@@ -155,7 +172,9 @@ evStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 	PanelsController.SetSnapshot(snap)
 	SoundController.ApplySettings(snap.Settings.SfxVolume, snap.Settings.MusicEnabled)
 	AnimationController.SetLowGraphics(snap.Settings.LowGraphicsMode)
+	VisualEffectsController.SetLowGraphics(snap.Settings.LowGraphicsMode)
 	VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled)
+	VisualEffectsController.SetActiveEventId(if snap.ActiveEvent then snap.ActiveEvent.Id else nil)
 	VisualEffectsController.UpdateHomeGuideBeam(
 		snap.CarryingText ~= nil and #snap.CarryingText > 0,
 		snap.PlotIndex
@@ -184,6 +203,11 @@ end)
 
 evEventUpdate.OnClientEvent:Connect(function(evt: Types.ActiveEventState?)
 	HudController.UpdateEvent(evt)
+	VisualEffectsController.SetActiveEventId(if evt then evt.Id else nil)
+end)
+
+evCelebration.OnClientEvent:Connect(function(title: string, subtitle: string, colorRgb: { number }?)
+	VisualEffectsController.ShowCelebration(tostring(title), tostring(subtitle), colorRgb)
 end)
 
 evGlobalAnnounce.OnClientEvent:Connect(function(message: string, colorRgb: { number }?)

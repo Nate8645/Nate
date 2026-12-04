@@ -16,6 +16,7 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Types = require(Shared:WaitForChild("Types"))
+local QuestsConfig = require(Shared:WaitForChild("Config"):WaitForChild("Quests"))
 local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
 
 local UI = ReplicatedStorage:WaitForChild("UI")
@@ -27,6 +28,7 @@ export type HudCallbacks = {
 	OnCollectVault: () -> (),
 	OnTeleportHome: () -> (),
 	OnAttackBoss: () -> (),
+	OnSkipTutorial: (() -> ())?,
 	OnClickSound: () -> (),
 }
 
@@ -39,6 +41,10 @@ local shieldLbl: TextLabel? = nil
 local vaultBtn: TextButton? = nil
 local guideBanner: Frame? = nil
 local guideText: TextLabel? = nil
+local goalPill: Frame? = nil
+local goalTitleLbl: TextLabel? = nil
+local goalFill: Frame? = nil
+local statusBadgesLbl: TextLabel? = nil
 local carryPill: Frame? = nil
 local carryText: TextLabel? = nil
 local eventBanner: Frame? = nil
@@ -51,14 +57,6 @@ local raidBanner: Frame? = nil
 local raidText: TextLabel? = nil
 local announceLbl: TextLabel? = nil
 local toastStack: Frame? = nil
-
-local ONBOARDING_TIPS: { [number]: string } = {
-	[1] = "STEP 1/4: Follow your glowing neon road into the Central Nexus Rift & grab a creature!",
-	[2] = "STEP 2/4: Follow the green guide beam back to your Home Drop-Pad!",
-	[3] = "STEP 3/4: Tap the VAULT button above (or your silo) to collect earned Energy!",
-	[4] = "STEP 4/4: Open [BASE] below to upgrade your pedestals, shield & floors!",
-	[5] = "PRO TIP: Press [F] to raise your Dome Shield before raiding rival bases!",
-}
 
 function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	-- 1. Top Resource Bar
@@ -133,25 +131,82 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		end,
 	})
 
-	-- 2. First-30-Seconds Onboarding Guide Pill
+	-- 2. First-10-Seconds Interactive 5-Step Tutorial Pill (with voluntary Skip button)
 	guideBanner = Components.MakeGlassPanel({
 		Name = "OnboardingGuide",
-		Size = UDim2.fromOffset(560, 36),
+		Size = UDim2.fromOffset(610, 38),
 		Position = UDim2.new(0.5, 0, 0, 74),
 		AnchorPoint = Vector2.new(0.5, 0),
 		StrokeColor = Theme.Colors.StrokeGold,
 		Radius = Theme.Radii.Pill,
-		Transparency = 0.14,
+		Transparency = 0.12,
 		Parent = parentGui,
 	})
 	guideText = Components.MakeLabel({
-		Text = ONBOARDING_TIPS[1],
-		Size = UDim2.fromScale(1, 1),
+		Text = QuestsConfig.TutorialSteps[1].Hint,
+		Position = UDim2.fromOffset(12, 0),
+		Size = UDim2.new(1, -76, 1, 0),
 		Font = Theme.Fonts.Body,
-		TextSize = 13,
+		TextSize = 12,
 		Color = Theme.Colors.AccentGold,
 		AlignX = Enum.TextXAlignment.Center,
 		Parent = guideBanner,
+	})
+	Components.MakeNeonButton({
+		Name = "SkipTutBtn",
+		Text = "SKIP",
+		Size = UDim2.fromOffset(54, 24),
+		Position = UDim2.new(1, -8, 0.5, 0),
+		AnchorPoint = Vector2.new(1, 0.5),
+		Color = Theme.Colors.AccentMuted,
+		TextColor = Theme.Colors.TextPrimary,
+		TextSize = 10,
+		Parent = guideBanner,
+		OnClick = function()
+			cbs.OnClickSound()
+			if cbs.OnSkipTutorial then
+				cbs.OnSkipTutorial()
+			end
+		end,
+	})
+
+	-- 2b. Compact Top-Left Next Goal + Shared Server Mission Pill
+	local gp = Components.MakeGlassPanel({
+		Name = "GoalPill",
+		Size = UDim2.fromOffset(250, 50),
+		Position = UDim2.new(0, 14, 0, 14),
+		AnchorPoint = Vector2.new(0, 0),
+		StrokeColor = Theme.Colors.StrokeCyan,
+		Radius = Theme.Radii.Medium,
+		Transparency = 0.14,
+		Parent = parentGui,
+	})
+	Components.AddPadding(gp, 10, 6)
+	goalPill = gp
+	goalTitleLbl = Components.MakeLabel({
+		Text = "🎯 GOAL: Collect 3 Creatures",
+		Size = UDim2.new(1, 0, 0, 20),
+		Font = Theme.Fonts.Heading,
+		TextSize = 11,
+		Color = Theme.Colors.TextPrimary,
+		Parent = gp,
+	})
+	local gBg, gFill = Components.MakeProgressBar(gp, UDim2.new(1, 0, 0, 10), Theme.Colors.AccentCyan)
+	gBg.Position = UDim2.new(0, 0, 1, -12)
+	goalFill = gFill
+
+	-- 2c. Compact Top-Right Season + Free Friend Bonus Badge
+	statusBadgesLbl = Components.MakeLabel({
+		Name = "SeasonFriendBadge",
+		Text = "❄ FROST SEASON",
+		Size = UDim2.fromOffset(270, 22),
+		Position = UDim2.new(1, -14, 0, 50),
+		AnchorPoint = Vector2.new(1, 0),
+		Font = Theme.Fonts.Heading,
+		TextSize = 11,
+		Color = Theme.Colors.AccentCyan,
+		AlignX = Enum.TextXAlignment.Right,
+		Parent = parentGui,
 	})
 
 	-- 3. Global Viral Event / Co-op Boss Banner
@@ -280,10 +335,10 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	announceLbl.TextStrokeTransparency = 0.2
 	announceLbl.Visible = false
 
-	-- 7. Bottom Compact Navigation Dock (touch-friendly 50px height!)
+	-- 7. Bottom Compact Navigation Dock (6 touch-friendly 48px+ buttons!)
 	local dock = Components.MakeGlassPanel({
 		Name = "BottomDock",
-		Size = UDim2.fromOffset(540, 62),
+		Size = UDim2.fromOffset(632, 62),
 		Position = UDim2.new(0.5, 0, 1, -14),
 		AnchorPoint = Vector2.new(0.5, 1),
 		StrokeColor = Theme.Colors.StrokeSoft,
@@ -296,13 +351,14 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	dockLayout.FillDirection = Enum.FillDirection.Horizontal
 	dockLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 	dockLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-	dockLayout.Padding = UDim.new(0, 8)
+	dockLayout.Padding = UDim.new(0, 7)
 	dockLayout.Parent = dock
 
 	local tabs = {
 		{ Id = "Base", Text = "🏗 BASE", Col = Theme.Colors.AccentCyan },
 		{ Id = "Codex", Text = "🐾 CODEX", Col = Theme.Colors.AccentEmerald },
 		{ Id = "Fusion", Text = "🧬 FUSE", Col = Theme.Colors.AccentMagenta },
+		{ Id = "Quests", Text = "🎯 QUESTS", Col = Color3.fromRGB(98, 248, 214) },
 		{ Id = "Shop", Text = "🛍 SHOP", Col = Theme.Colors.AccentGold },
 		{ Id = "Settings", Text = "⚙ MENU", Col = Theme.Colors.AccentMuted },
 	}
@@ -370,13 +426,39 @@ function HudController.UpdateState(snap: Types.ClientStateSnapshot)
 	end
 
 	if guideBanner and guideText then
-		local tip = ONBOARDING_TIPS[snap.OnboardingStep]
-		if tip and snap.OnboardingStep <= 5 then
+		local stepDef = QuestsConfig.GetTutorialStep(snap.OnboardingStep)
+		if not snap.TutorialCompleted and stepDef then
 			guideBanner.Visible = true
-			guideText.Text = tip
+			guideText.Text = stepDef.Hint
 		else
 			guideBanner.Visible = false
 		end
+	end
+
+	if goalPill and goalTitleLbl and goalFill then
+		if snap.ServerMission and snap.ServerMission.HypeRemaining > 0 then
+			goalTitleLbl.Text =
+				`🔥 2X SERVER HYPE! ({MathUtil.FormatTimer(snap.ServerMission.HypeRemaining)})`
+			goalTitleLbl.TextColor3 = Theme.Colors.AccentGold
+			goalFill.BackgroundColor3 = Theme.Colors.AccentGold
+			goalFill.Size = UDim2.fromScale(1, 1)
+		elseif snap.NextGoal then
+			goalTitleLbl.Text = `🎯 {snap.NextGoal.Title} ({snap.NextGoal.ProgressText})`
+			goalTitleLbl.TextColor3 = Theme.Colors.TextPrimary
+			goalFill.BackgroundColor3 = Theme.Colors.AccentCyan
+			goalFill.Size = UDim2.fromScale(math.clamp(snap.NextGoal.Ratio, 0, 1), 1)
+		end
+	end
+
+	if statusBadgesLbl then
+		local parts: { string } = {}
+		if snap.ActiveSeason then
+			table.insert(parts, snap.ActiveSeason.Badge)
+		end
+		if snap.FriendBonusPercent > 0 then
+			table.insert(parts, `👥 +{snap.FriendBonusPercent}% FRIENDS`)
+		end
+		statusBadgesLbl.Text = table.concat(parts, "  •  ")
 	end
 
 	if carryPill and carryText then

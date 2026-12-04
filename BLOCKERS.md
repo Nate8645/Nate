@@ -1,12 +1,11 @@
-# BLOCKERS.md — Offene Blocker & erforderliche Nutzer-Aktionen
+# BLOCKERS — Offene Abhängigkeiten & Transparente Grenzen (`v1.0.0-rc2`)
 
-Aktuell gibt es **keine Code-Blocker** mehr für v0.9.0-rc1. Die folgenden Punkte sind **echte Umgebungs- oder Freigabe-Grenzen**, die lokal durch dich auf Windows/macOS abgeschlossen werden müssen:
-
-| # | Blocker | Kategorie | Ursache | Konkrete Lösung (durch Nutzer) |
-|---:|---|---|---|---|
-| B1 | **Kein Live-Playtest in Roblox Studio** | Umgebung | Arena.ai läuft auf Headless-Linux; Roblox Studio unterstützt nur Windows & macOS. | `releases/StealAndSurvive2027.rbxlx` in Roblox Studio öffnen (oder `.\scripts\install-windows.ps1` + `rojo serve`) und Checkliste S1–S11 in `TEST_REPORT.md` testen. |
-| B2 | **Audio-Asset-IDs sind `nil`** | Roblox-Account | Hochladen von Audio-Assets erfordert deinen eingeloggten Roblox-Account (keine fremden/gefälschten IDs verwendet). | 13 `.wav`-Dateien aus `assets/audio/` im Studio *Asset Manager* hochladen → `rbxassetid://...` in `src/shared/Config/AudioConfig.luau` eintragen. |
-| B3 | **Monetarisierungs-IDs sind `0`** | Roblox-Account | Game Passes & Developer Products existieren erst nach Erstellung im Creator Dashboard. | 5 Game Passes + 5 Dev Products im Creator Hub anlegen (Regional Pricing aktivieren!) → echte IDs in `src/shared/Config/Monetization.luau` eintragen. |
-| B4 | **Rojo/Rokit/Lune/Selene-Binaries in Sandbox blockiert** | Sandbox-Netzwerk | `gh release download` leitet auf `release-assets.githubusercontent.com` weiter (nicht in Allowlist). | Bereits gelöst durch `luau 0.748` Source-Build + `stylua 2.6.0` + `scripts/build-rbxlx.py`. Auf Windows installiert `.\scripts\install-windows.ps1` alle 8 offiziellen Binaries automatisch; GitHub Actions CI führt zusätzlich `selene`, `rojo build` (`.rbxl`) & `lune` aus. |
-| B5 | **Veröffentlichung & Freigabe** | Policy / Irreversibel | Keine automatische Live-Veröffentlichung ohne deine explizite Freigabe. | Nach bestandenem Studio-Test gemäß `docs/PUBLISHING_GUIDE.md` & `RELEASE_CHECKLIST.md` publizieren. |
-| B6 | **Optionaler Thumbnail-1-Check** | Moderation | Die stilisierten goldenen Münzen oben links in `thumbnail_1_heist.png` haben ein eckiges Innenmotiv. | Bei Upload im Creator Hub prüfen, dass die automatische Roblox-Moderation sie nicht als Robux-Symbol fehlinterpretiert (notfalls kurz croppen oder Thumbnail 2 als Hauptbild nutzen). |
+| # | Blocker / Grenze | Schwere | Ursache | Workaround / Lösung |
+|---|---|---|---|---|
+| **B1** | **Roblox Studio Playtests (`S1–S12`) nicht ausführbar** | Mittel (Pflicht vor Live-Launch) | Linux Debian 12 Sandbox hat kein natives Roblox Studio | Vollständiges 12-Schritte-Playbook in `docs/STUDIO_QA_PLAYBOOK.md` + `START-ROBLOX.ps1` für Windows PC. |
+| **B2** | **14 Monetarisierungs-IDs stehen auf `0`** | Erwartet (Policy) | Keine Fake-IDs erlaubt; IDs entstehen erst nach Roblox-Publish im Creator Dashboard | App läuft mit `ID = 0` absturzfrei (`SETUP ID (~R$ ...)`). Copy-Paste-Tabelle in `MONETIZATION.md`. |
+| **B3** | **13 Audio-WAVs noch nicht im Creator Hub hochgeladen (`AssetId = nil`)** | Niedrig | Kein Creator-Hub-Upload ohne Roblox-Account & Freigabe | `SoundController.luau` überspringt `nil`-IDs geräuschlos ohne Errors; alle 13 WAVs liegen in `assets/audio/`. |
+| **B4** | **`uploads.github.com` durch Sandbox-Egress blockiert** | Niedrig (gelöst) | Arena-Sandbox erlaubt nur `github.com`, `api.github.com`, `codeload.github.com`, `registry.npmjs.org`, `pypi.org` | Release-Artefakte liegen im Tag unter `releases/` mit direkten Raw-Download-Links (byte-verifiziert via `codeload.github.com`). Optional auf Windows: `gh release upload v1.0.0-rc2 releases/*`. |
+| **B5** | **`.github/workflows/` Push abgelehnt** | Niedrig (gelöst) | GitHub-App-Token hat keinen `workflows`-Scope | Fertige CI-Pipeline liegt unter `docs/ci-workflow-template.yml` (lokal nach `.github/workflows/ci.yml` kopierbar). |
+| **B6** | **`preview_*.png` sind AI-Look-Dev-Konzepte; `thumbnail_1_heist.png` hat Münz-Motiv** | Niedrig | Keine Studio-Kamera in Linux-Sandbox | Klar als AI-Konzeptvorschauen beschriftet; nach Studio-Test `S2` durch echte Studio-Screenshots ersetzen. |
+| **B7** | **`luau-analyze 0.748` CLI ohne `--defs`** | Niedrig | Standalone-Binary kennt keine Roblox-Engine-Globals | 9/9 reine Module per `luau-analyze --mode=strict` geprüft; alle 46 Dateien kompiliert; 55/55 VM-Tests grün. Auf Windows: `luau-lsp 1.70.1` + `selene 0.33.0`. |

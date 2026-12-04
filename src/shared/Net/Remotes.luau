@@ -19,6 +19,8 @@ local EVENT_NAMES = {
 	EventUpdate = "EventUpdate",
 	GlobalAnnouncement = "GlobalAnnouncement",
 	BossDamageFeedback = "BossDamageFeedback",
+	Celebration = "Celebration",
+	ServerMissionUpdate = "ServerMissionUpdate",
 
 	-- Client -> Server intents (NEVER carry trusted amounts, prices, or rewards!)
 	RequestState = "RequestState",
@@ -42,6 +44,10 @@ local EVENT_NAMES = {
 	AttackBoss = "AttackBoss",
 	TriggerEmote = "TriggerEmote",
 	InterceptRaider = "InterceptRaider",
+	ClaimDailyQuest = "ClaimDailyQuest",
+	ClaimPlaytimeReward = "ClaimPlaytimeReward",
+	SkipTutorial = "SkipTutorial",
+	EquipAudioMood = "EquipAudioMood",
 }
 
 local Remotes = {

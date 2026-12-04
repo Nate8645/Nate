@@ -1,5 +1,7 @@
 # SECURITY.md — Sicherheitsarchitektur, Anti-Cheat & Audit
 
+> **Stand `v1.0.0-rc2`:** Static Audit auf **37 First-Party-`.luau`-Dateien → 0 Errors, 0 Warnings**; neue Remotes (`ClaimDailyQuest`, `ClaimPlaytimeReward`, `SkipTutorial`, `EquipAudioMood`) server-autorisiert mit `Sanitizer`-Validation & Anti-Double-Claim-Guards; `SkipTutorial` vergibt 0 Exploit-Währung; `QuestService` nutzt gecachtes `pcall(IsFriendsWith)`; vendored `RbxUtil@5437776` (MIT) & `ProfileStore@45c9847` (Apache-2.0) SHA-256-verifiziert (siehe `TOOL_REGISTRY.md`).
+
 ## 1. Bedrohungsmodell & Gegenmaßnahmen
 
 | Bedrohung / Exploit | Gegenmaßnahme im Code | Modul | Verifiziert |

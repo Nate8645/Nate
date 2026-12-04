@@ -1,5 +1,7 @@
 # ARCHITECTURE.md — Technische Systemarchitektur
 
+> **Stand `v1.0.0-rc2` (Schema `v2`):** **12 Server-Services** (+`QuestService.luau`), **6 Client-Controller**, **42 Scripts** im `.rbxlx` (**46** `.luau`-Dateien gesamt), **10 S→C & 25 C→S Remotes** (+`Celebration`, `ServerMissionUpdate`, `ClaimDailyQuest`, `ClaimPlaytimeReward`, `SkipTutorial`, `EquipAudioMood`), vendored `ProfileStore@45c9847` (Apache-2.0) & `Sleitnick/RbxUtil@5437776` (`Signal`, `Trove`, `Spring`, `Shake`, MIT).
+
 ## 1. Architekturprinzipien
 - **100 % Server-Autoritär:** Währungen (`Energy`, `Shards`, `VaultEnergy`), Kreaturen-Spawns, Inventar-UIDs, Fusionen, Raid-Ergebnisse, Schilde, Upgrades, Prestige und Robux-Käufe werden **ausschließlich serverseitig** berechnet und validiert.
 - **Zero-Trust Networking:** Clients senden nur **Absichten (Intents)** wie `PurchaseUpgrade("ShieldLevel")` — niemals Beträge, Preise, Schadenswerte oder Belohnungen.

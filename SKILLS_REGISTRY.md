@@ -1,16 +1,18 @@
-# SKILLS_REGISTRY.md — Integrierte Skills & MCP-Workflows
+# SKILLS_REGISTRY — Projekt-Skills & Roblox-Studio-MCP-Skills (`v1.0.0-rc2`)
 
-| Skill-Name | Speicherort / Herkunft | Status | Zweck |
-|---|---|---|---|
-| **`steal-survive-roblox`** | `.claude/skills/steal-survive-roblox/SKILL.md` | **NEU & AKTIV (lokal)** | Projektspezifischer Skill für STEAL & SURVIVE 2027: Architektur-Invarianten, Fair-Heist-Regeln, Hinzufügen neuer Kreaturen (bis 100+), Monetarisierungs-Guardrails & lokaler 6-Gate-Testbefehl. |
-| **`ultra-enterprise-os`** | `.claude/skills/ultra-enterprise-os/` & `ultra-enterprise-os/` | **BESTEHEND (erhalten)** | 5-Phasen-Betriebsprotokoll & generativer Rollenkatalog (unverändert beibehalten). |
-| **`cod`** | `.claude/skills/cod/SKILL.md` | **BESTEHEND (erhalten)** | Code-on-Demand Projekt-Skill (unverändert beibehalten). |
-| **`rbx-open-cloud-usage`** | Offizieller Roblox Studio Built-in MCP Server (Nov 2026) | **BEREIT FÜR LOKALES STUDIO** | Automatisch aktiv sobald dein lokaler MCP-Client mit Studio verbunden ist: ruft Open Cloud APIs sicher via `open_cloud_invoke` ohne API-Key auf. |
-| **`rbx-permissions`** | Offizieller Roblox Studio Built-in MCP Server (Nov 2026) | **BEREIT FÜR LOKALES STUDIO** | Ermittelt minimale benötigte Open-Cloud-Scopes & fragt gezielt nur fehlende Rechte an. |
-| **`rbx-import-asset`** | Offizieller Roblox Studio Built-in MCP Server (Nov 2026) | **BEREIT FÜR LOKALES STUDIO** | Importiert, prüft & repariert optionale externe 3D-Modelle (GLB/FBX aus Blender) für spätere Updates (v1.2+). |
+> Bestehende Repository-Skills außerhalb dieses Projekts bleiben vollständig unverändert.
 
-### Hinweis zur lokalen Aktivierung der Roblox-MCP-Skills
-1. Kopiere `.mcp.json.example` nach `.mcp.json` (auf deinem Windows- oder macOS-PC).
-2. Öffne Roblox Studio → **Assistant → `…` → Manage MCP Servers → Enable Studio as MCP server**.
-3. Konfiguriere unter **MCP Permissions** das Sicherheitslevel (`Balanced` empfohlen; `Full access` nur temporär bei Publish).
-4. Quelle: [Roblox Creator Hub — Connect to Studio MCP Server](https://create.roblox.com/docs/studio/mcp) & [Open Cloud with Studio MCP](https://create.roblox.com/docs/studio/mcp-open-cloud).
+## 1. Projekt-Skill (im Repo aktiv)
+- **`.claude/skills/steal-survive-roblox/SKILL.md`** — Maßgeschneiderter Engineering-Skill für *STEAL & SURVIVE 2027* (`v1.0.0-rc2`):
+  - Server-authoritative Luau `--!strict` Architektur (`src/shared`, `src/server`, `src/client`, `src/ui`)
+  - Nutzung der vendored Module (`ProfileStore`, `RbxUtil/{Signal,Trove,Spring,Shake}`)
+  - Schema-v2-Konventionen (`CodexMutations`, `Quests`, `Seasons`, `TutorialCompleted`)
+  - Fair-Play- & Compliance-Regeln (0 P2W, 0 paid random items, 0 Fake-IDs, R15 DevEx)
+  - 6-Gate-Verifikationsbefehl (`bash scripts/run-tests.sh` / `.\RUN-TESTS.ps1`)
+  - Kreaturen-Erweiterung auf 100+ via `Creatures.RegisterCreature()`
+
+## 2. Offizielle Roblox Studio MCP Built-in Skills (Windows PC, ab Nov. 2026)
+Sobald Roblox Studio 2026+ mit aktiviertem MCP Server (`%LOCALAPPDATA%\Roblox\mcp.bat` via `.\CONNECT-STUDIO.ps1`) läuft, stellt Roblox direkt bereit:
+- **`rbx-open-cloud-usage`** — Sichere Open-Cloud-Aufrufe via `open_cloud_invoke` (ohne manuell kopierte API-Keys)
+- **`rbx-permissions`** — Prüfung von Place-/Creator-Rechten vor Änderungen
+- **`rbx-import-asset`** — Geführter Import von Audio-/Mesh-/Bild-Assets (ideal für unsere 13 WAVs in `assets/audio/`)

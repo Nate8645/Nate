@@ -18,6 +18,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
 local EventsConfig = require(Shared:WaitForChild("Config"):WaitForChild("Events"))
+local Seasons = require(Shared:WaitForChild("Config"):WaitForChild("Seasons"))
 
 export type PlotAnchor = {
 	Index: number,
@@ -81,23 +82,24 @@ local function setupAtmosphere()
 		end
 	end
 
-	Lighting.ClockTime = 17.6
-	Lighting.Brightness = 2.4
-	Lighting.Ambient = Color3.fromRGB(46, 54, 86)
-	Lighting.OutdoorAmbient = Color3.fromRGB(62, 76, 118)
-	Lighting.ColorShift_Top = Color3.fromRGB(82, 132, 212)
+	local season = Seasons.GetCurrent()
+	Lighting.ClockTime = season.ClockTime
+	Lighting.Brightness = 2.55
+	Lighting.Ambient = Color3.fromRGB(48, 58, 92)
+	Lighting.OutdoorAmbient = Color3.fromRGB(66, 82, 126)
+	Lighting.ColorShift_Top = Color3.fromRGB(season.SkyColor[1], season.SkyColor[2], season.SkyColor[3])
 	Lighting.ColorShift_Bottom = Color3.fromRGB(26, 32, 64)
-	Lighting.ExposureCompensation = 0.12
+	Lighting.ExposureCompensation = 0.14
 	Lighting.GlobalShadows = true
 
 	local atmo = Instance.new("Atmosphere")
 	atmo.Name = "SS27_Atmosphere"
-	atmo.Density = 0.24
+	atmo.Density = 0.23
 	atmo.Offset = 0.18
-	atmo.Color = Color3.fromRGB(92, 134, 214)
-	atmo.Decay = Color3.fromRGB(34, 24, 68)
-	atmo.Glare = 0.35
-	atmo.Haze = 1.6
+	atmo.Color = Color3.fromRGB(season.SkyColor[1], season.SkyColor[2], season.SkyColor[3])
+	atmo.Decay = Color3.fromRGB(season.DecayColor[1], season.DecayColor[2], season.DecayColor[3])
+	atmo.Glare = 0.42
+	atmo.Haze = 1.65
 	atmo:SetAttribute("SS27_Generated", true)
 	atmo.Parent = Lighting
 
@@ -178,18 +180,136 @@ local function buildCentralNexus(parent: Folder)
 		)
 	end
 
-	-- Central glowing sky beacon beam (instant visual landmark for first-30-seconds orientation!)
-	makePart(
+	-- Central glowing sky beacon beam (instant visual landmark for first-10-seconds orientation!)
+	local beacon = makePart(
 		nexus,
 		"RiftBeaconBeam",
-		Vector3.new(220, 4.2, 4.2),
-		CFrame.new(0, 112, 0) * CFrame.Angles(0, 0, math.rad(90)),
-		Color3.fromRGB(96, 232, 255),
+		Vector3.new(240, 4.6, 4.6),
+		CFrame.new(0, 122, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Color3.fromRGB(96, 238, 255),
 		Enum.Material.Neon,
 		Enum.PartType.Cylinder,
 		false,
-		0.72
+		0.66
 	)
+	-- Ambient rising Rift particle plume (mobile-friendly low rate!)
+	local riftEmitter = Instance.new("ParticleEmitter")
+	riftEmitter.Name = "NexusRiftPlume"
+	riftEmitter.Color = ColorSequence.new(Color3.fromRGB(64, 244, 255), Color3.fromRGB(218, 86, 255))
+	riftEmitter.LightEmission = 1
+	riftEmitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.4),
+		NumberSequenceKeypoint.new(0.5, 1.1),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	riftEmitter.Lifetime = NumberRange.new(1.8, 3.2)
+	riftEmitter.Rate = 16
+	riftEmitter.Speed = NumberRange.new(4, 9)
+	riftEmitter.SpreadAngle = Vector2.new(28, 28)
+	riftEmitter.Parent = beacon
+
+	-- 2027 Grand Lobby Centerpiece: 3 Counter-Rotating Holographic Orbital Astrolabe Rings!
+	local orbitalSpecs = {
+		{
+			name = "AstrolabeOuter",
+			d = 52,
+			y = 34,
+			tiltX = 24,
+			tiltZ = 18,
+			speed = 0.45,
+			color = Color3.fromRGB(56, 232, 255),
+		},
+		{
+			name = "AstrolabeMid",
+			d = 38,
+			y = 34,
+			tiltX = -32,
+			tiltZ = 22,
+			speed = -0.72,
+			color = Color3.fromRGB(216, 86, 255),
+		},
+		{
+			name = "AstrolabeInner",
+			d = 24,
+			y = 34,
+			tiltX = 16,
+			tiltZ = -36,
+			speed = 1.05,
+			color = Color3.fromRGB(255, 224, 96),
+		},
+	}
+	for _, spec in ipairs(orbitalSpecs) do
+		local ring = makePart(
+			nexus,
+			spec.name,
+			Vector3.new(0.75, spec.d, spec.d),
+			CFrame.new(0, spec.y, 0) * CFrame.Angles(math.rad(spec.tiltX), 0, math.rad(90 + spec.tiltZ)),
+			spec.color,
+			Enum.Material.ForceField,
+			Enum.PartType.Cylinder,
+			false,
+			0.18
+		)
+		ring:SetAttribute("SpinSpeed", spec.speed)
+		ring:SetAttribute("TiltX", spec.tiltX)
+		ring:SetAttribute("TiltZ", spec.tiltZ)
+		CollectionService:AddTag(ring, Constants.TAG_SPIN_RING)
+	end
+
+	-- 8 Grand Speedway Entry Portal Arches around the Central Nexus Amphitheater!
+	for i = 1, 8 do
+		local ang = ((i - 1) / 8) * math.pi * 2
+		local archPos = Vector3.new(math.cos(ang) * 57, 0.8, math.sin(ang) * 57)
+		local archCF = CFrame.lookAt(archPos, Vector3.new(0, 0.8, 0))
+		local col = PLOT_ACCENTS[i]
+		makePart(
+			nexus,
+			`ArchPillarL_{i}`,
+			Vector3.new(1.8, 12.5, 2.2),
+			archCF * CFrame.new(-6.0, 6.2, 0),
+			Color3.fromRGB(32, 42, 74),
+			Enum.Material.Metal
+		)
+		makePart(
+			nexus,
+			`ArchPillarR_{i}`,
+			Vector3.new(1.8, 12.5, 2.2),
+			archCF * CFrame.new(6.0, 6.2, 0),
+			Color3.fromRGB(32, 42, 74),
+			Enum.Material.Metal
+		)
+		makePart(
+			nexus,
+			`ArchTop_{i}`,
+			Vector3.new(14.2, 1.5, 2.2),
+			archCF * CFrame.new(0, 12.8, 0),
+			col,
+			Enum.Material.Neon,
+			nil,
+			false,
+			0.08
+		)
+		makePart(
+			nexus,
+			`ArchTrimL_{i}`,
+			Vector3.new(0.5, 11.6, 2.45),
+			archCF * CFrame.new(-5.1, 6.0, 0),
+			col,
+			Enum.Material.Neon,
+			nil,
+			false
+		)
+		makePart(
+			nexus,
+			`ArchTrimR_{i}`,
+			Vector3.new(0.5, 11.6, 2.45),
+			archCF * CFrame.new(5.1, 6.0, 0),
+			col,
+			Enum.Material.Neon,
+			nil,
+			false
+		)
+	end
 
 	-- Floating Nexus Obelisk Crystals around the Rift perimeter
 	for i = 1, 8 do
@@ -350,6 +470,138 @@ local function buildBiomes(parent: Folder)
 			0.18
 		)
 
+		-- Biome-specific Hero Centerpiece Landmark (elevated 2027 stylized architecture!)
+		if b.Style == "spire" then
+			-- Stepped Golden Solar Sun-Temple + orbiting Plasma Sun Ring
+			for tier = 1, 3 do
+				local sz = 20 - (tier - 1) * 5.2
+				makePart(
+					folder,
+					`SunTempleTier_{tier}`,
+					Vector3.new(sz, 3.2, sz),
+					CFrame.new(b.Center + Vector3.new(0, (tier - 0.5) * 3.2, 0)),
+					b.Rock,
+					Enum.Material.Sandstone
+				)
+				makePart(
+					folder,
+					`SunTempleTrim_{tier}`,
+					Vector3.new(sz + 0.5, 0.45, sz + 0.5),
+					CFrame.new(b.Center + Vector3.new(0, tier * 3.2, 0)),
+					b.Neon,
+					Enum.Material.Neon,
+					nil,
+					false
+				)
+			end
+			local sunOrb = makePart(
+				folder,
+				"SolarCoreOrb",
+				Vector3.new(6, 6, 6),
+				CFrame.new(b.Center + Vector3.new(0, 15.5, 0)),
+				b.Neon,
+				Enum.Material.Neon,
+				Enum.PartType.Ball,
+				false
+			)
+			sunOrb:SetAttribute("BaseY", 15.5)
+			sunOrb:SetAttribute("PhaseOffset", 0.5)
+			CollectionService:AddTag(sunOrb, Constants.TAG_FLOATING_CRYSTAL)
+		elseif b.Style == "crystal" then
+			-- Translucent Cryo Aurora Cathedral Spire + shimmering hovering ring
+			makePart(
+				folder,
+				"CryoCathedral",
+				Vector3.new(7.5, 24, 7.5),
+				CFrame.new(b.Center + Vector3.new(0, 12, 0)) * CFrame.Angles(0, math.rad(45), 0),
+				b.Neon,
+				Enum.Material.Glass,
+				nil,
+				true,
+				0.24
+			)
+			makePart(
+				folder,
+				"CryoCathedralCore",
+				Vector3.new(2.8, 22, 2.8),
+				CFrame.new(b.Center + Vector3.new(0, 12, 0)),
+				Color3.fromRGB(196, 252, 255),
+				Enum.Material.Neon,
+				nil,
+				false
+			)
+			local auroraRing = makePart(
+				folder,
+				"CryoAuroraRing",
+				Vector3.new(0.6, 28, 28),
+				CFrame.new(b.Center + Vector3.new(0, 21, 0)) * CFrame.Angles(math.rad(14), 0, math.rad(90)),
+				Color3.fromRGB(112, 255, 232),
+				Enum.Material.ForceField,
+				Enum.PartType.Cylinder,
+				false,
+				0.22
+			)
+			auroraRing:SetAttribute("SpinSpeed", 0.55)
+			auroraRing:SetAttribute("TiltX", 14)
+			auroraRing:SetAttribute("TiltZ", 0)
+			CollectionService:AddTag(auroraRing, Constants.TAG_SPIN_RING)
+		elseif b.Style == "mushroom" then
+			-- Geodesic Emerald Bio-Arch + luminous Nectar Pond
+			makePart(
+				folder,
+				"NectarPond",
+				Vector3.new(0.4, 22, 22),
+				CFrame.new(b.Center + Vector3.new(0, 0.72, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+				Color3.fromRGB(72, 255, 198),
+				Enum.Material.Neon,
+				Enum.PartType.Cylinder,
+				false,
+				0.28
+			)
+			for rib = 1, 2 do
+				local bioArch = makePart(
+					folder,
+					`BioDomeRib_{rib}`,
+					Vector3.new(1.1, 44, 44),
+					CFrame.new(b.Center + Vector3.new(0, 4, 0)) * CFrame.Angles(0, math.rad(rib * 90), 0),
+					b.Neon,
+					Enum.Material.ForceField,
+					Enum.PartType.Cylinder,
+					false,
+					0.35
+				)
+				bioArch.CanCollide = false
+			end
+		elseif b.Style == "caldera" then
+			-- Swirling Void Abyss Core + Levitating Fractured Rune Ring
+			makePart(
+				folder,
+				"AbyssPool",
+				Vector3.new(0.4, 24, 24),
+				CFrame.new(b.Center + Vector3.new(0, 0.74, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+				Color3.fromRGB(198, 48, 255),
+				Enum.Material.Neon,
+				Enum.PartType.Cylinder,
+				false,
+				0.18
+			)
+			local voidRing = makePart(
+				folder,
+				"VoidOrbital",
+				Vector3.new(0.65, 24, 24),
+				CFrame.new(b.Center + Vector3.new(0, 14, 0)) * CFrame.Angles(math.rad(-22), 0, math.rad(90)),
+				Color3.fromRGB(232, 72, 255),
+				Enum.Material.ForceField,
+				Enum.PartType.Cylinder,
+				false,
+				0.2
+			)
+			voidRing:SetAttribute("SpinSpeed", -0.85)
+			voidRing:SetAttribute("TiltX", -22)
+			voidRing:SetAttribute("TiltZ", 12)
+			CollectionService:AddTag(voidRing, Constants.TAG_SPIN_RING)
+		end
+
 		-- Biome-specific landmarks (sculptural, colorful, low draw-call for mobile!)
 		for i = 1, 5 do
 			local ang = (i / 5) * math.pi * 2 + 0.4
@@ -498,6 +750,26 @@ local function buildPlotSpeedwaysAndAnchors(parent: Folder)
 			nil,
 			false
 		)
+		-- Floating crystal highway lanterns guiding player eye into Nexus in <2 seconds!
+		for ln = 1, 2 do
+			local offsetZ = (ln == 1 and -roadLen * 0.26 or roadLen * 0.26)
+			for _, side in ipairs({ -6.2, 6.2 }) do
+				local lamp = makePart(
+					roads,
+					`RoadLantern_{i}_{ln}_{side > 0 and "R" or "L"}`,
+					Vector3.new(0.95, 2.2, 0.95),
+					roadCF * CFrame.new(side, 5.2, offsetZ) * CFrame.Angles(math.rad(15), 0, math.rad(15)),
+					accent,
+					Enum.Material.Neon,
+					nil,
+					false,
+					0.15
+				)
+				lamp:SetAttribute("BaseY", (roadCF * CFrame.new(side, 5.2, offsetZ)).Position.Y)
+				lamp:SetAttribute("PhaseOffset", i * 0.5 + ln)
+				CollectionService:AddTag(lamp, Constants.TAG_FLOATING_CRYSTAL)
+			end
+		end
 		makePart(
 			roads,
 			`RoadStripR_{i}`,

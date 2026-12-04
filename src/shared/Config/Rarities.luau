@@ -1,8 +1,8 @@
 --!strict
 --[[
 	Rarities.luau
-	STEAL & SURVIVE 2027 — 8 Rarity Tiers (Common -> Secret) with spawn weights,
-	visual colors, income multipliers, and global announcement rules.
+	STEAL & SURVIVE 2027 — 8 Rarity Tiers (Common -> Secret) + 6 Spectacular Free
+	World Mutations (Normal, Giant, Golden, Radiant, Prismatic, Voidtouched).
 ]]
 
 local Types = require(script.Parent.Parent.Types)
@@ -120,11 +120,22 @@ local BY_ID: { [RarityId]: RarityConfig } = {
 	},
 }
 
+local VARIANT_ORDER: { Types.VariantId } = {
+	"Normal",
+	"Giant",
+	"Golden",
+	"Radiant",
+	"Prismatic",
+	"Voidtouched",
+}
+
 local VARIANT_MULTIPLIERS: { [string]: number } = {
 	Normal = 1.0,
 	Giant = 2.0,
 	Golden = 2.5,
 	Radiant = 4.0,
+	Prismatic = 5.0,
+	Voidtouched = 6.0,
 }
 
 local VARIANT_COLORS: { [string]: { number } } = {
@@ -132,6 +143,8 @@ local VARIANT_COLORS: { [string]: { number } } = {
 	Giant = { 145, 225, 255 },
 	Golden = { 255, 215, 64 },
 	Radiant = { 255, 140, 255 },
+	Prismatic = { 112, 255, 236 },
+	Voidtouched = { 196, 68, 255 },
 }
 
 local function getTotalWeight(): number
@@ -145,6 +158,7 @@ end
 local Rarities = {
 	Order = ORDER,
 	ById = BY_ID,
+	VariantOrder = VARIANT_ORDER,
 	VariantMultipliers = VARIANT_MULTIPLIERS,
 	VariantColors = VARIANT_COLORS,
 	TotalWeight = getTotalWeight(),
@@ -152,6 +166,10 @@ local Rarities = {
 
 function Rarities.Get(id: string): RarityConfig?
 	return BY_ID[id :: RarityId]
+end
+
+function Rarities.IsValidVariant(variant: string): boolean
+	return VARIANT_MULTIPLIERS[variant] ~= nil
 end
 
 function Rarities.GetExactPercentage(id: RarityId): number

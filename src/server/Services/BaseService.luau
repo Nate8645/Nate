@@ -1154,6 +1154,8 @@ function BaseService.ApplyOrBuyTheme(player: Player, themeId: string): (boolean,
 				"Cosmetic",
 				`Theme_{themeId}`
 			)
+		elseif theme.RequiresPassKey == "SUPPORTER_BUNDLE" and not data.HasSupporter then
+			return false, "Requires Founder's Prism Pack."
 		elseif theme.RequiresPassKey and not data.HasVip then
 			return false, "Unlock via Cosmic Themes Pass or Shards."
 		end
@@ -1237,9 +1239,10 @@ function BaseService.TriggerPrestige(player: Player): (boolean, string)
 	end
 
 	data.Prestige += 1
+	local shardReward = EconomyCalc.GetPrestigeShardReward(data.Prestige)
 	data.Energy = Constants.STARTING_ENERGY * (1 + data.Prestige)
 	data.VaultEnergy = 0
-	data.Shards = MathUtil.SafeAdd(data.Shards, 40)
+	data.Shards = MathUtil.SafeAdd(data.Shards, shardReward)
 	data.Upgrades.SlotsLevel = 1
 	data.Upgrades.ShieldLevel = 1
 	data.Upgrades.GateLevel = 1
@@ -1271,14 +1274,22 @@ function BaseService.TriggerPrestige(player: Player): (boolean, string)
 	end
 
 	local multPct = math.floor(EconomyCalc.GetPrestigeMultiplier(data.Prestige) * 100)
-	return true, `ASCENDED to Prestige {data.Prestige}! Permanent {multPct}% income + 40 Shards!`
+	local title = EconomyCalc.GetPrestigeTitle(data.Prestige)
+	return true, `ASCENDED to Prestige {data.Prestige} ({title})! {multPct}% income + {shardReward} Shards!`
 end
 
-function BaseService.StepIncomeTick(dt: number, activeEventId: string?)
+function BaseService.StepIncomeTick(
+	dt: number,
+	activeEventId: string?,
+	getFriendCount: ((userId: number) -> number)?,
+	serverHypeActive: boolean?
+)
 	for ownerUserId, rt in pairs(basesByOwner) do
 		local data = DataService.GetData(ownerUserId)
 		if data then
-			local ips = EconomyCalc.ComputeTotalIncomePerSecond(data, activeEventId)
+			local friends = if getFriendCount then getFriendCount(ownerUserId) else 0
+			local ips =
+				EconomyCalc.ComputeTotalIncomePerSecond(data, activeEventId, friends, serverHypeActive)
 			if ips > 0 then
 				local cap = EconomyCalc.ComputeVaultCapacity(data)
 				if data.VaultEnergy < cap then

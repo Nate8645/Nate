@@ -1,103 +1,76 @@
-# STEAL & SURVIVE 2027
+# STEAL & SURVIVE 2027 (`v1.0.0-rc2`)
 
-**Ein schnelles, faires, server-autoritäres Multiplayer-Roblox-Spiel** (Creature-Collecting + Fair Base Heist + Co-op Survival Events), entwickelt nach modernen Roblox-Standards Ende 2026 / 2027.
+Ein **echtes, server-autoritäres, faires und virales Roblox-Spiel** (Luau `--!strict`, Rojo, `ProfileStore`, `Sleitnick/RbxUtil`) — vollständig unabhängig von Arena.ai für Windows PC & Roblox Studio entwickelt.
 
-> **Status:** `v0.9.0-rc1` (lokal vollständig gebaut, formatiert, statisch geprüft, kompiliert & mit 35/35 Luau-0.748-VM-Tests verifiziert — **echter interaktiver Playtest in Roblox Studio auf Windows/macOS steht vor Veröffentlichung noch aus**).
+> **Wichtiger Status-Hinweis (`v1.0.0-rc2` Pre-Release):**
+> - **Statische & lokale Prüfungen:** **6/6 Gates PASS** — **55/55 echte Luau 0.748 VM-Tests bestanden** (`0.094 ms/tick` bei 8 Spielern), **46/46** Luau-Dateien kompiliert, **0 Security-Fehler/Warnungen**.
+> - **Echte Roblox Studio Playtests (`S1–S12`):** **0/12 (OFFEN)** — Roblox Studio läuft nicht in der Linux-Sandbox. Vollständiges Playbook: [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md).
+> - **Roblox Live-Publishing:** Noch **nicht** veröffentlicht (alle 14 Monetarisierungs-IDs stehen bewusst auf `0`).
 
 ---
 
-## Schnellstart (Windows / Roblox Studio — in unter 60 Sekunden)
+## Direkte Downloads
 
-### Option A: Sofort öffnen (ohne Zusatztools)
-1. Dieses Repository herunterladen (oder `releases/StealAndSurvive2027-SourceKit.zip` entpacken).
-2. **`releases/StealAndSurvive2027.rbxlx`** in **Roblox Studio** öffnen (Doppelklick).
-3. In *Game Settings → Avatar* **`R15`** erzwingen (Pflicht für die U.S.-18+-DevEx-Rate von $0.0054/Robux).
-4. Optional für echte DataStore-Saves: *Game Settings → Security → Enable Studio Access to API Services* aktivieren (ohne diese Option nutzt `DataService` automatisch einen sicheren Session-Lock-Mock).
-5. **F5 (Play)** drücken — die komplette prozedurale 3D-Welt, alle 15 Kreaturen, 8 Spielerbasen, Schilde, Laser-Tore, Fusion Lab, HUD & Events starten sofort!
+| Datei | Beschreibung | Pfad im Repo |
+|---|---|---|
+| **Roblox Studio Place (`.rbxlx`)** | Direkt per Doppelklick in Roblox Studio öffnen (64 Instanzen, 42 Scripts inkl. `ProfileStore` & `RbxUtil`) | [`releases/StealAndSurvive2027.rbxlx`](releases/StealAndSurvive2027.rbxlx) |
+| **Komplettes Source-Kit (`.zip`)** | Gesamter Quellcode, 13 WAV-Audios, 6 PNG-Assets, Windows-Bridge-Skripte, Tests & 17 Memory-Docs | [`releases/StealAndSurvive2027-SourceKit.zip`](releases/StealAndSurvive2027-SourceKit.zip) |
 
-### Option B: Professioneller Rojo 7.7.1 Live-Sync Workflow
+---
+
+## Highlights in `v1.0.0-rc2` (Phase 2 — Premium Production & Release)
+
+### 1. Premium Graphics Overhaul (2027 Stylized Neon Sci-Fi)
+- **Zentraler Nexus-Hub:** 3 gegenläufig rotierende Astrolab-Ringe (`SS27_SpinRing`), Beacon-Partikelplume, 8 leuchtende Speedway-Portalbögen, schwebende Kristall-Straßenlaternen (`SS27_FloatingCrystal`).
+- **4 unverwechselbare Biome mit Hero-Landmarks:** *Solar Spire*, *Cryo Vault* (Aurora-Kathedrale), *Verdant Bio-Dome*, *Void Caldera* — plus dynamische **1-Hz-Beleuchtungs-Tweens** pro Biom, Event & Jahreszeit!
+- **Hochwertige 3D-Kreaturen & 8 Animationsstile:** `hover`, `bounce`, `orbit`, `flap`, `pulse`, `slither`, `glide`, `phase`, Augen-Catchlights, `glimmer_stag`-Kristallgeweih, `Prismatic` HSV-Farbwechsel (`SS27_PrismaticPart`), `Voidtouched`-Aura, `astral_ink`-Skin.
+- **Game Feel & Mobile Performance:** Vendored **`Sleitnick/RbxUtil`** (`Shake` für Kamera-Erschütterungen, `Signal`, `Trove`, `Spring`), holografisches **Celebration-Overlay + Konfetti** bei Käufen/Fusion/Prestige/Server-Missionen, **Mobile Low-GFX Mode** & Touch-Buttons ≥ 48 px.
+- **Look-Dev-Konzeptbilder *(AI-Vorschauen, KEINE echten Studio-Screenshots!)*:** `assets/marketing/preview_nexus_lobby.png` & `assets/marketing/preview_biomes_bases.png`.
+
+### 2. Viral Gameplay 2.0 (Spaß statt Manipulation)
+- **10-Sekunden-Start-Hook:** Neulinge erhalten sofort *Voltpup* + einen glitzernden **Golden Glowfin** direkt vor dem eigenen Base-Tor.
+- **Interaktives 5-Schritt-Tutorial** mit freiwilligem **SKIP**-Button (0 Exploit-Währung beim Überspringen).
+- **20 originale Kreaturen across 8 Raritäten** (inkl. **3 Secret-Kreaturen**: `rift_paradox`, `astral_leviathan`, `chrono_seraph`) — per `RegisterCreature()` auf 100+ erweiterbar!
+- **6 Mutationen (`1x–6x`):** `Normal`, `Giant` (2×), `Golden` (2.5×), `Radiant` (4×), `Prismatic` (5×, **+30 💎** Erstfund), `Voidtouched` (6×, **+45 💎** Erstfund) inkl. `CodexMutations`-Tracking.
+- **Faires Raiding & Anti-Griefing:** 120 s Neulings-Schild, max. 22 % Vault-Diebstahl, **Holo-Echo (kein permanenter Kreaturen-Verlust!)**, 90 s Immunität, 120 s Cooldown, automatische Loot-Rückgabe bei Disconnect.
+- **Voluntary Daily Challenges** (3 UTC-Quests, 0 Streak-Strafen), **Gratis Playtime-Geschenke** (2m / 5m / 10m / 20m / 35m), **Co-op Shared Server Missions** (belohnen ALLE Online-Spieler + **30 s `2×` Hype Surge**!).
+- **Kostenloser Freundesbonus:** `+10 %` Einkommen & `+5 %` Boss-Schaden pro Freund auf dem Server (max. 4 = **`+40 %` / `+20 %`**, **ohne Kauf- oder Share-Zwang**).
+- **4 automatische Jahreszeiten:** *Winter Frost Rift* (Dez–Feb, `+20 %` Shards), *Spring Bloom Surge*, *Solar Solstice Festival*, *Astral Eclipse Gala*.
+- **Ausbalanciertes Prestige 2.0:** 7 aufsteigende Titel (*Rift Rookie* → High-Tier), skalierende Shard-Belohnung (`40 + (p-1)×15 💎`), behält Codex, Mutationen, Trophies, Kosmetik & gelockte Kreaturen.
+
+### 3. Monetization 2.0 (100 % Fair & Roblox-Konform)
+- **7 Game Passes (`79–499 R$`)** + **7 Developer Products (`25–199 R$`)** — alle IDs stehen auf **`0`** bis zur Einrichtung im Creator Dashboard!
+- **Live Dynamic Pricing** via `MarketplaceService:GetProductInfo()` (bereit für Managed/Regional Pricing, Roblox Plus & Shop Discounts).
+- **Idempotente `ProcessReceipt`-Verarbeitung** (keine Doppelbuchungen), `PolicyService`-Check, **R15** für U.S. 18+ DevEx (`$0.0054/R$`).
+- Vollständige Copy-Paste-Tabelle: [`MONETIZATION.md`](MONETIZATION.md).
+
+---
+
+## Schnellstart auf Windows PC (6 Root-PowerShell-Skripte)
+
 ```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\scripts\install-windows.ps1 -ConfigureMcp -BuildPlace
-rojo serve
+# 1-Klick Hauptmenü (empfohlen!)
+.\START-ROBLOX.ps1
+
+# Oder einzelne Skripte direkt ausführen:
+.\INSTALL-TOOLS.ps1     # Installiert NUR fehlende Tools (überspringt bereits vorhandene!)
+.\BUILD-GAME.ps1        # Baut .rbxlx, .rbxl (mit Rojo) & SourceKit.zip + SHA-256
+.\CONNECT-STUDIO.ps1    # Prüft Official Roblox Studio MCP (%LOCALAPPDATA%\Roblox\mcp.bat) & startet Rojo
+.\RUN-TESTS.ps1         # Führt lokale Checks & Security-Audit aus
+.\RELEASE-CHECK.ps1     # Pre-Release-Prüfung (veröffentlicht NICHT automatisch!)
 ```
-Danach in Roblox Studio **Plugins → Rojo → Connect** klicken. Details in [`docs/STUDIO_IMPORT_GUIDE.md`](docs/STUDIO_IMPORT_GUIDE.md).
+
+Oder einfach **`releases/StealAndSurvive2027.rbxlx`** direkt in **Roblox Studio** doppelklicken und **F5 (Play)** drücken!
 
 ---
 
-## Kernfeatures (v0.9.0)
+## Wichtigste Dokumentation
 
-- **Sofortiger 30-Sekunden-Einstieg:** Starter-Voltpup generiert ab Sekunde 1 Energie, beleuchtete Neon-Speedways führen direkt in die zentrale **Nexus Rift Zone**, ein dynamischer **3D-Heimkehr-Lichtstrahl** leitet getragene Kreaturen zurück zum Drop-Pad, und ein 4-Schritte-Onboarding-Banner blendet sich danach automatisch aus.
-- **15 originelle Kreaturen über alle 8 Seltenheitsstufen** (*Common, Uncommon, Rare, Epic, Legendary, Mythic, Divine, Secret*) — 100 % eigenständige IP, prozedurale 3D-Silhouetten, 6 Animationsstile, 4 Varianten (*Normal, Giant, Golden, Radiant*), 3 Evolutionsstufen (*Mk.I → Mk.II → Mk.III*) und erweiterbare `RegisterCreature()`-Registry (getestet auf 100+ Kreaturen).
-- **Dynamische Spielerbasen (8 Plots):** Sichtbar wachsende Etagen (1–3) mit Holo-Lift, 4–12 Kreaturen-Sockeln, Energie-Vault mit Füllstandsanzeige, durchsichtigem **Kuppel-Schutzschild**, **Laser-Sicherheitstor**, Fusion-Altar, **5 Basis-Themes**, Dekorationen, Trophäen-Regal, Prestige-Krone & Besucher-Klingel.
-- **Faires Heist- & Anti-Griefing-System:** 120s Newcomer-Schutzschild, manuelles Schutzschild, Vault-Lock für geschützte Kreaturen, max. 22 % ungesammelte Vault-Energie (gespeicherte Energie ist 100 % sicher), **Holo-Echo-Kopien** (Originale werden NIE dauerhaft gelöscht!), Abfang-Bounty (+50 %), 90s Post-Raid-Immunität & 120s Anti-Harassment-Cooldown.
-- **Virale Server-Events & Survival-Katastrophen:** *Meteor Shower*, *Ion Overcharge Storm (2X)*, *Golden Rift Surge (4X)*, *Giant Titan Parade*, *Astral Secret Portal* (fliegende geheime Himmelsinsel!), **Co-op Void Titan Bosskampf** + 3 versteckte Biome-Easter-Eggs.
-- **Faire, Roblox-konforme Monetarisierung:** 5 kosmetische/VIP Game Passes + 5 optionale Developer Products. **Zero Pay-to-Win, Zero Paid Random Items** in v1.0, idempotentes `ProcessReceipt`, `PolicyService`-Compliance, **keine erfundenen IDs** (alle IDs sind mit `0` / `TODO_CREATOR_HUB` markiert).
-- **Enterprise-Persistenz & Sicherheit:** Vendored `ProfileStore` (Apache-2.0, Session Locking, `UpdateAsync`, GDPR `AddUserId`, `BindToClose`), Schema-Migration, Token-Bucket-Rate-Limiter, globale Anti-Duplication-UID-Ledger, Speed-/Distanz-Checks & Payload-Sanitizer.
-- **Originelle Assets inklusive:** 1 Spiel-Icon (`assets/marketing/game_icon.png`), 3 16:9-Thumbnails (`assets/marketing/thumbnail_*.png`) und **13 lizenzfreie prozedurale `.wav`-Audiodateien** (`assets/audio/*.wav`).
-
----
-
-## Projektstruktur
-
-```text
-.
-├── default.project.json          # Rojo 7.7.1 Projektdefinition
-├── rokit.toml                    # Gepinnte 2026 Toolchain-Versionen
-├── stylua.toml / selene.toml     # Formatter & Linter Regeln
-├── .luaurc / wally.toml          # Luau strict & Manifest
-├── .mcp.json.example             # Roblox Studio Built-in MCP Server (Nov 2026)
-├── .github/workflows/ci.yml      # Automatische GitHub Actions CI-Pipeline
-├── src/
-│   ├── shared/                   # Constants, Types, Config/, Net/, Util/, Procedural/
-│   ├── server/                   # init.server.luau, Services/ (11 Module), Vendor/ProfileStore
-│   ├── client/                   # init.client.luau, Controllers/ (6 Module)
-│   └── ui/                       # Theme.luau, Components.luau
-├── assets/
-│   ├── audio/                    # 13 originale .wav SFX/Ambient + MANIFEST.json
-│   └── marketing/                # game_icon.png + 3 Thumbnails
-├── releases/
-│   ├── StealAndSurvive2027.rbxlx # Direkt in Roblox Studio öffnungsfähige Place-Datei
-│   └── StealAndSurvive2027-SourceKit.zip # Portables Gesamtarchiv
-├── tests/                        # MockRoblox.luau, run_all.luau (35 Tests), lune_check.luau
-├── scripts/                      # Windows PowerShell, rbxlx-Builder, Audio-Synth, CI-Test-Runner
-└── docs/                         # Marktforschung, Marketing-Kit, Studio-Import & Publish-Guide
-```
-
----
-
-## Persistentes KI-Gedächtnis & Dokumentation
-
-| Datei | Inhalt |
-|---|---|
-| [`AGENTS.md`](AGENTS.md) | Alle 30 Studio-Agentenrollen, Arbeitspakete & Quality Gates |
-| [`PROJECT_MEMORY.md`](PROJECT_MEMORY.md) | Zentrale Entscheidungen, Session-Übergabe & Architektur-Fakten |
-| [`MASTER_PLAN.md`](MASTER_PLAN.md) | 7-Tage-Ausführungsplan & aktueller Fortschritt |
-| [`CAPABILITIES.md`](CAPABILITIES.md) | Ehrliches Audit der Arena.ai-Umgebung (Phase Zero) |
-| [`TOOL_REGISTRY.md`](TOOL_REGISTRY.md) | Capability Registry aller geprüften/installierten Roblox-Tools |
-| [`SKILLS_REGISTRY.md`](SKILLS_REGISTRY.md) | Integrierte lokale Skills & offizielle Roblox-MCP-Skills |
-| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Technische Systemarchitektur, Datenflüsse & Service-Diagramm |
-| [`GAME_DESIGN.md`](GAME_DESIGN.md) | Spielkonzept, Core Loop, 15 Kreaturen, Basen & virale Events |
-| [`ECONOMY.md`](ECONOMY.md) | Ökonomie-Formeln, Balancing, Pacing & Anti-Inflations-Sinks |
-| [`MONETIZATION.md`](MONETIZATION.md) | Faire Preisstrategie, DevEx 2026 Raten & Creator-Hub-Setup |
-| [`SECURITY.md`](SECURITY.md) | Bedrohungsmodell, Anti-Cheat, Anti-Duplication & Audit |
-| [`TEST_REPORT.md`](TEST_REPORT.md) | Statische, lokale VM- & offene Roblox-Studio-Tests |
-| [`ROADMAP.md`](ROADMAP.md) | Wöchentliche Samstags-Updates & Skalierung auf 100+ Kreaturen |
-| [`CHANGELOG.md`](CHANGELOG.md) | Versionshistorie |
-| [`BLOCKERS.md`](BLOCKERS.md) | Offene Blocker & manuelle Freigaben |
-| [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) | Checkliste vor der Live-Veröffentlichung |
-| [`docs/MARKET_RESEARCH.md`](docs/MARKET_RESEARCH.md) | Detaillierte 2026/2027 Marktanalyse mit echten Quellen |
-| [`docs/MARKETING_KIT.md`](docs/MARKETING_KIT.md) | SEO-Texte, 10 TikTok- & 10 Shorts-Konzepte, Trailer & Launch |
-| [`docs/STUDIO_IMPORT_GUIDE.md`](docs/STUDIO_IMPORT_GUIDE.md) | Schritt-für-Schritt Import in Roblox Studio + MCP + Audio |
-| [`docs/PUBLISHING_GUIDE.md`](docs/PUBLISHING_GUIDE.md) | Veröffentlichung, Policy, Content Maturity & DevEx |
-
-> Hinweis: Das bestehende `ultra-enterprise-os/`-Plugin sowie `.claude/` und `.claude-plugin/` wurden unverändert erhalten.
-
-## Lokale Verifikation ausführen (Linux / macOS / CI)
-```bash
-bash scripts/run-tests.sh
-```
-Windows PowerShell:
-```powershell
-.\scripts\build-windows.ps1
-```
+- [`TEST_REPORT.md`](TEST_REPORT.md) — Alle 55 lokalen VM-Tests & statischen Gates
+- [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md) — 12 offene Studio-Playtests (`S1–S12`)
+- [`MONETIZATION.md`](MONETIZATION.md) — Kompletter Monetarisierungsplan & Creator-Dashboard-Tabelle
+- [`TOOL_REGISTRY.md`](TOOL_REGISTRY.md) — 14-Repo OSS-Audit, SHA-256-Hashes & kostenlose Studio-Plugins
+- [`CAPABILITIES.md`](CAPABILITIES.md) — Geprüfte aktive vs. vorbereitete Fähigkeiten
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`GAME_DESIGN.md`](GAME_DESIGN.md) · [`ECONOMY.md`](ECONOMY.md) · [`SECURITY.md`](SECURITY.md)
+- [`docs/MARKETING_KIT.md`](docs/MARKETING_KIT.md) · [`docs/STUDIO_IMPORT_GUIDE.md`](docs/STUDIO_IMPORT_GUIDE.md) · [`docs/PUBLISHING_GUIDE.md`](docs/PUBLISHING_GUIDE.md)
+- [`CHANGELOG.md`](CHANGELOG.md) · [`ROADMAP.md`](ROADMAP.md) · [`BLOCKERS.md`](BLOCKERS.md) · [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md)

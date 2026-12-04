@@ -1,5 +1,7 @@
 # MASTER_PLAN.md — 7-Tage-Ausführungsplan
 
+> **Phase-2-Update (`v1.0.0-rc2`, 2026-12-04):** Alle 8 Phase-2-Workstreams (GitHub-Sicherung `v0.9.0-rc1` → `v1.0.0-rc2`, 14-Repo OSS-Audit + `RbxUtil`, Premium Graphics Overhaul + 2 AI-Look-Dev-Previews, Viral Gameplay 2.0, Monetization 2.0, 6 Windows Studio Bridge `.ps1`-Skripte + Studio MCP, 55/55 VM-Tests + `S1–S12` Playbook, finale Release-Artefakte) sind lokal abgeschlossen & verifiziert. **Nur Studio-QA (`S1–S12`) & Live-Publish stehen noch aus (erfordern Windows/macOS + Nutzer-Freigabe).**
+
 > **Strategie:** Lieber eine hochpolierte, vollständig spielbare, fehlerfreie v1.0-Core-Loop pünktlich in Studio bringen als ein unfertiges Riesenprojekt. Alle Code-, Asset-, Test- und Doku-Fundamente für **Tag 1–6** wurden bereits in dieser autonomen Build-Session vollständig erstellt und lokal verifiziert; **Tag 7** umfasst den echten Roblox-Studio-Live-Test & die Veröffentlichung nach Nutzerfreigabe.
 
 | Tag | Ziel / Meilenstein | Geplante Aufgaben | Aktueller Status |

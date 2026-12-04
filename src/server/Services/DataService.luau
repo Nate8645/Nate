@@ -61,6 +61,7 @@ function DataService.CreateDefaultProfile(): Types.PlayerProfileData
 		Prestige = 0,
 		Creatures = {},
 		Codex = {},
+		CodexMutations = {},
 		Trophies = {},
 		EasterEggs = {},
 		Upgrades = {
@@ -84,6 +85,8 @@ function DataService.CreateDefaultProfile(): Types.PlayerProfileData
 			UnlockedSkins = {},
 			ActiveShieldSkin = "default",
 			UnlockedShieldSkins = { "default" },
+			ActiveAudioMood = "cyber_chill",
+			UnlockedAudioMoods = { "cyber_chill" },
 		},
 		Stats = {
 			TotalEnergyEarned = Constants.STARTING_ENERGY,
@@ -104,8 +107,18 @@ function DataService.CreateDefaultProfile(): Types.PlayerProfileData
 			CameraShakeEnabled = true,
 			VisitorsAllowed = true,
 		},
+		Quests = {
+			DayKey = "",
+			Daily = {},
+			TotalDailyCompleted = 0,
+			TotalServerMissionsCompleted = 0,
+		},
+		TutorialRewardsClaimed = {},
+		TutorialCompleted = false,
 		OnboardingStep = 1,
 		HasVip = false,
+		HasSupporter = false,
+		HasAudioRadio = false,
 		ProcessedReceipts = {},
 	}
 end
@@ -143,6 +156,20 @@ function DataService.MigrateData(raw: { [string]: any }): Types.PlayerProfileDat
 			raw.Gems = nil
 		end
 		raw.SchemaVersion = 1
+	end
+
+	-- v1 -> v2 migration (Phase 2: CodexMutations, Quests, Tutorial, Supporter/AudioRadio cosmetics)
+	if version < 2 then
+		if type(raw.CodexMutations) ~= "table" then
+			raw.CodexMutations = {}
+		end
+		if type(raw.TutorialRewardsClaimed) ~= "table" then
+			raw.TutorialRewardsClaimed = {}
+		end
+		if type(raw.OnboardingStep) == "number" and raw.OnboardingStep >= 6 then
+			raw.TutorialCompleted = true
+		end
+		raw.SchemaVersion = 2
 	end
 
 	local template = DataService.CreateDefaultProfile()

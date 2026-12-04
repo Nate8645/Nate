@@ -30,7 +30,7 @@ def main() -> int:
 
     for path in sorted(SRC_DIR.rglob("*.luau")):
         rel = path.relative_to(ROOT).as_posix()
-        if rel.startswith("src/server/Vendor/"):
+        if rel.startswith("src/server/Vendor/") or rel.startswith("src/shared/Vendor/"):
             continue
         scanned += 1
         lines = path.read_text(encoding="utf-8").splitlines()

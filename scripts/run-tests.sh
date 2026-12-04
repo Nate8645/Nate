@@ -11,7 +11,7 @@ echo "============================================================"
 
 echo "[1/6] Formatting check (StyLua)..."
 if command -v stylua >/dev/null 2>&1; then
-  stylua --check src/ tests/ --glob '!src/server/Vendor/**'
+  stylua --check src/ tests/ --glob '!src/server/Vendor/**' --glob '!src/shared/Vendor/**'
   echo "  PASS: StyLua formatting clean."
 else
   echo "  SKIP: stylua not installed."
@@ -33,8 +33,10 @@ luau-analyze --mode=strict \
   src/shared/Config/Upgrades.luau \
   src/shared/Config/Events.luau \
   src/shared/Config/Monetization.luau \
-  src/shared/Config/AudioConfig.luau
-echo "  PASS: 7 pure strict modules passed luau-analyze (0 TypeErrors)."
+  src/shared/Config/AudioConfig.luau \
+  src/shared/Config/Quests.luau \
+  src/shared/Config/Seasons.luau
+echo "  PASS: 9 pure strict modules passed luau-analyze (0 TypeErrors)."
 
 echo "[4/6] Static security & anti-pattern audit..."
 python3 scripts/static-security-audit.py

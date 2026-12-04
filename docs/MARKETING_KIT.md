@@ -2,6 +2,14 @@
 
 > **Grundsatz:** 100 % organisches, ehrliches Wachstum. **Keine Bots, keine Fake-Reviews, kein Spam, kein Zwang zum Teilen oder Kaufen.**
 
+> **Transparenz-Hinweis zu den 6 PNG-Dateien in `assets/marketing/` (`v1.0.0-rc2`):**
+> - `game_icon.png` — Spiel-Icon (textfrei, AI-generiertes Artwork)
+> - `thumbnail_1_heist.png` — Thumbnail 1 *(Hinweis: enthält klassisches Münz-Motiv — optional vor Live-Launch anpassen)*
+> - `thumbnail_2_creatures.png` — Thumbnail 2 (Kreaturen & Mutationen)
+> - `thumbnail_3_boss_meteor.png` — Thumbnail 3 (Co-op Void Boss & Meteor-Event)
+> - `preview_nexus_lobby.png` — **AI Look-Dev Konzeptvorschau (KEIN echter Roblox-Studio-Screenshot!)** — nach Studio-Test `S2` durch echten Screenshot ersetzen!
+> - `preview_biomes_bases.png` — **AI Look-Dev Konzeptvorschau (KEIN echter Roblox-Studio-Screenshot!)** — nach Studio-Test `S2` durch echten Screenshot ersetzen!
+
 ---
 
 ## 1. Spielname & Store-Identität

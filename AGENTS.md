@@ -1,5 +1,7 @@
 # AGENTS.md — Autonomous AI Game Studio (30 Rollen)
 
+> **Phase-2-Erweiterung (`v1.0.0-rc2`):** Alle 30 Rollen arbeiten jetzt zusätzlich mit den tatsächlich verifizierten Werkzeugen `Sleitnick/RbxUtil` (`Signal`, `Trove`, `Spring`, `Shake` — Tech Art / VFX / UI / Gameplay), 6 Windows-Studio-Bridge-Skripten + offiziellem Roblox Studio MCP (`%LOCALAPPDATA%\Roblox\mcp.bat` — Build / DevOps / QA) und der erweiterten 55-Test-Luau-VM-Suite + `docs/STUDIO_QA_PLAYBOOK.md` (`S1–S12` — QA / Security / Release).
+
 > **Umgebungshinweis (Ehrlichkeits-Doktrin):** Die Arena.ai-Sandbox unterstützt in dieser Session **keine nativen parallelen Subagenten-Spawns**. Alle 30 spezialisierten Rollen werden deshalb gemäß Mission §3 als klar getrennte, strukturierte **Arbeitspakete** mit eindeutiger Datei-Ownership und Cross-Review-Gates bearbeitet. Bestehende Agentendefinitionen unter `.claude/agents/` und `ultra-enterprise-os/` bleiben davon unberührt.
 
 ## Führungs- & Steuerungsprinzip

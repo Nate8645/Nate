@@ -133,11 +133,24 @@ function CreatureService.RollVariant(activeEventId: string?, roll01: number?): T
 	if activeEventId == "GoldenSurge" then
 		goldChance *= Constants.GOLDEN_SURGE_MULTIPLIER
 	end
-	if r < Constants.VARIANT_CHANCE_RADIANT then
+	local cursor = Constants.VARIANT_CHANCE_VOIDTOUCHED
+	if r < cursor then
+		return "Voidtouched"
+	end
+	cursor += Constants.VARIANT_CHANCE_PRISMATIC
+	if r < cursor then
+		return "Prismatic"
+	end
+	cursor += Constants.VARIANT_CHANCE_RADIANT
+	if r < cursor then
 		return "Radiant"
-	elseif r < Constants.VARIANT_CHANCE_RADIANT + goldChance then
+	end
+	cursor += goldChance
+	if r < cursor then
 		return "Golden"
-	elseif r < Constants.VARIANT_CHANCE_RADIANT + goldChance + Constants.VARIANT_CHANCE_GIANT then
+	end
+	cursor += Constants.VARIANT_CHANCE_GIANT
+	if r < cursor then
 		return "Giant"
 	end
 	return "Normal"
@@ -219,13 +232,74 @@ function CreatureService.SpawnWildCreature(forcedBiome: string?, forcedRarity: T
 		end)
 	end
 
-	-- Viral global announcement for Epic+ or Radiant spawns!
-	if (rarityCfg.AnnounceGlobally or variant == "Radiant") and callbacks.OnGlobalAnnounce then
+	-- Viral global announcement for Epic+ or rare mutation spawns!
+	if
+		(
+			rarityCfg.AnnounceGlobally
+			or variant == "Radiant"
+			or variant == "Prismatic"
+			or variant == "Voidtouched"
+		) and callbacks.OnGlobalAnnounce
+	then
 		local vTag = if variant ~= "Normal" then `{string.upper(variant)} ` else ""
 		callbacks.OnGlobalAnnounce(
 			`✨ A {vTag}{rarityCfg.DisplayName} {def.Name} manifested in {biome}!`,
 			rarityCfg.Color
 		)
+	end
+
+	return record
+end
+
+--[[
+	10-Second Opening Guarantee: Spawns a welcoming glowing Uncommon/Common creature
+	right down the new player's neon highway (~28 studs from gate) so their very first
+	grab-and-carry loop feels thrilling within 10 seconds of joining!
+]]
+function CreatureService.SpawnWelcomeCreatureNearPlot(anchor: WorldBuilder.PlotAnchor): WildSpawn?
+	local def = Creatures.Get("glow_fin") or Creatures.GetAll()[1]
+	if not def then
+		return nil
+	end
+	local spawnPos = (anchor.CFrame * CFrame.new(0, 3.0, -40)).Position
+	local spawnId = DataService.GenerateUniqueId("welcome")
+	local rarityCfg = Rarities.ById[def.Rarity]
+
+	local model = CreatureModelBuilder.Build(def.Id, CFrame.new(spawnPos), {
+		Stage = 1,
+		Variant = "Golden",
+		ShowBillboard = true,
+		ShowIncomeText = `WELCOME • +{MathUtil.FormatCompact(def.BaseIncome * 2.5)}/s`,
+	})
+	model:SetAttribute("SpawnId", spawnId)
+	CollectionService:AddTag(model, Constants.TAG_WILD_CREATURE)
+	if wildFolder then
+		model.Parent = wildFolder
+	end
+
+	local record: WildSpawn = {
+		SpawnId = spawnId,
+		SpeciesId = def.Id,
+		Variant = "Golden",
+		Biome = "Nexus",
+		Position = spawnPos,
+		ExpiresAt = nowFn() + 180,
+		Model = model,
+	}
+	wildSpawns[spawnId] = record
+	wildCount += 1
+
+	if model.PrimaryPart then
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "PickupPrompt"
+		prompt.ActionText = "Grab First Creature!"
+		prompt.ObjectText = `[Golden] {def.Name} ({rarityCfg.DisplayName})`
+		prompt.HoldDuration = 0.1
+		prompt.MaxActivationDistance = 14
+		prompt.Parent = model.PrimaryPart
+		prompt.Triggered:Connect(function(player: Player)
+			CreatureService.TryPickupWild(player, spawnId)
+		end)
 	end
 
 	return record
@@ -400,6 +474,24 @@ function CreatureService.GrantCreatureToPlayer(
 	table.insert(data.Creatures, instance)
 	data.Stats.TotalCreaturesCollected += 1
 	data.Trophies.first_capture = true
+
+	-- Track unlocked mutation in CodexMutations
+	local mutKey = `{speciesId}:{instance.Variant}`
+	if data.CodexMutations and not data.CodexMutations[mutKey] then
+		data.CodexMutations[mutKey] = true
+		if instance.Variant == "Prismatic" or instance.Variant == "Voidtouched" then
+			local bonusShards = if instance.Variant == "Voidtouched" then 45 else 30
+			data.Shards = MathUtil.SafeAdd(data.Shards, bonusShards)
+			if callbacks.OnToast then
+				callbacks.OnToast(
+					player.UserId,
+					`RARE MUTATION!`,
+					`First {instance.Variant} {def.Name}! +{bonusShards} 💎`,
+					"gold"
+				)
+			end
+		end
+	end
 
 	-- New Codex discovery bonus Shards!
 	if not data.Codex[speciesId] then

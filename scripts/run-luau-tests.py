@@ -36,7 +36,8 @@ def collect_sources() -> list[tuple[str, str, str]]:
         for p in sorted(base.rglob("*.luau")):
             rel_parts = list(p.relative_to(base).parts)
             # Skip vendored ProfileStore in lightweight mock harness (DataService uses memory fallback in tests; ProfileStore is verified by luau-compile!)
-            if rel_parts[:1] == ["Vendor"]:
+            # Shared Vendor modules (Sleitnick/RbxUtil Signal, Trove, Spring, Shake) ARE loaded and runtime-tested!
+            if rel_parts == ["Vendor", "ProfileStore.luau"]:
                 continue
             fname = rel_parts[-1]
             if fname in ("init.server.luau", "init.client.luau", "init.luau"):

@@ -1,16 +1,16 @@
 --!strict
 --[[
 	Types.luau
-	STEAL & SURVIVE 2027 — Strict Luau shared type definitions.
+	STEAL & SURVIVE 2027 — Strict Luau shared type definitions (v1.0.0-rc2).
 ]]
 
 export type RarityId = "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" | "Divine" | "Secret"
 
-export type VariantId = "Normal" | "Golden" | "Giant" | "Radiant"
+export type VariantId = "Normal" | "Golden" | "Giant" | "Radiant" | "Prismatic" | "Voidtouched"
 
 export type BiomeId = "Nexus" | "SolarSpire" | "CryoVault" | "VerdantDome" | "VoidCaldera" | "AstralSecret"
 
-export type AnimStyle = "hover" | "bounce" | "orbit" | "flap" | "pulse" | "slither"
+export type AnimStyle = "hover" | "bounce" | "orbit" | "flap" | "pulse" | "slither" | "glide" | "phase"
 
 export type AbilityId =
 	"IncomeBoost"
@@ -75,6 +75,54 @@ export type PlayerCosmetics = {
 	UnlockedSkins: { string },
 	ActiveShieldSkin: string,
 	UnlockedShieldSkins: { string },
+	ActiveAudioMood: string,
+	UnlockedAudioMoods: { string },
+}
+
+export type DailyQuestEntry = {
+	Id: string,
+	Progress: number,
+	Target: number,
+	Claimed: boolean,
+}
+
+export type PlayerQuestState = {
+	DayKey: string, -- UTC YYYY-MM-DD
+	Daily: { DailyQuestEntry },
+	TotalDailyCompleted: number,
+	TotalServerMissionsCompleted: number,
+}
+
+export type ServerMissionState = {
+	Id: string,
+	Title: string,
+	Description: string,
+	Metric: string,
+	Progress: number,
+	Target: number,
+	RewardShards: number,
+	RewardEnergy: number,
+	CompletedCount: number,
+	HypeRemaining: number,
+}
+
+export type SeasonInfo = {
+	Id: string,
+	Name: string,
+	Badge: string,
+	Description: string,
+	BonusBiome: BiomeId,
+	ShardBonusMult: number,
+	AccentColor: { number },
+	SkyColor: { number },
+	DecayColor: { number },
+	ClockTime: number,
+}
+
+export type GoalSummary = {
+	Title: string,
+	ProgressText: string,
+	Ratio: number,
 }
 
 export type PlayerStats = {
@@ -106,14 +154,20 @@ export type PlayerProfileData = {
 	Prestige: number,
 	Creatures: { CreatureInstance },
 	Codex: { [string]: boolean },
+	CodexMutations: { [string]: boolean }, -- e.g. "volt_pup:Golden" = true
 	Trophies: { [string]: boolean },
 	EasterEggs: { [string]: boolean },
 	Upgrades: PlayerUpgrades,
 	Cosmetics: PlayerCosmetics,
 	Stats: PlayerStats,
 	Settings: PlayerSettings,
+	Quests: PlayerQuestState,
+	TutorialRewardsClaimed: { [string]: boolean },
+	TutorialCompleted: boolean,
 	OnboardingStep: number,
 	HasVip: boolean,
+	HasSupporter: boolean,
+	HasAudioRadio: boolean,
 	ProcessedReceipts: { string },
 }
 
@@ -159,7 +213,10 @@ export type ClientStateSnapshot = {
 	VaultCapacity: number,
 	IncomePerSecond: number,
 	Prestige: number,
+	PrestigeTitle: string,
 	PrestigeCost: number,
+	FriendCount: number,
+	FriendBonusPercent: number,
 	MaxSlots: number,
 	ShieldRemaining: number,
 	ShieldCooldown: number,
@@ -167,10 +224,20 @@ export type ClientStateSnapshot = {
 	GateLevel: number,
 	PlotIndex: number,
 	OnboardingStep: number,
+	TutorialCompleted: boolean,
+	SessionSeconds: number,
+	ClaimedPlaytimeIds: { string },
+	Quests: PlayerQuestState,
+	ServerMission: ServerMissionState?,
+	ActiveSeason: SeasonInfo?,
+	NextGoal: GoalSummary?,
 	HasVip: boolean,
+	HasSupporter: boolean,
+	HasAudioRadio: boolean,
 	CarryingText: string?,
 	Creatures: { CreatureInstance },
 	Codex: { [string]: boolean },
+	CodexMutations: { [string]: boolean },
 	Trophies: { [string]: boolean },
 	Upgrades: PlayerUpgrades,
 	Cosmetics: PlayerCosmetics,

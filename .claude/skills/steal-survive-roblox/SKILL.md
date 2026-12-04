@@ -1,9 +1,11 @@
 ---
 name: steal-survive-roblox
-description: Projektspezifische Entwicklungs-, Security-, Fair-Heist- und Test-Konventionen fuer das Roblox-Spiel STEAL & SURVIVE 2027 (Rojo 7.7.1, Luau 0.748 strict, ProfileStore).
+description: Projektspezifische Entwicklungs-, Security-, Fair-Heist- und Test-Konventionen fuer das Roblox-Spiel STEAL & SURVIVE 2027 v1.0.0-rc2 (Rojo 7.7.1, Luau 0.748 strict, ProfileStore, RbxUtil).
 ---
 
-# STEAL & SURVIVE 2027 — Roblox Studio Engineering Skill
+# STEAL & SURVIVE 2027 — Roblox Studio Engineering Skill (`v1.0.0-rc2`)
+
+> **Phase-2-Stand:** Schema `v2` (`CodexMutations`, `Quests`, `TutorialCompleted`, `ActiveAudioMood`), **20 Kreaturen** / **6 Mutationen** (`1x–6x`), **12 Server-Services** (+`QuestService`), vendored `Sleitnick/RbxUtil@5437776` (`src/shared/Vendor/{Signal,Trove,Spring,Shake}.luau`, MIT), **7 Game Passes + 7 Dev Products** (alle `ID = 0`, Live Dynamic Pricing via `GetProductInfo`), **55/55** Luau-VM-Tests (`bash scripts/run-tests.sh`), 6 Windows-Bridge-Skripte (`START-ROBLOX.ps1`, `INSTALL-TOOLS.ps1`, `BUILD-GAME.ps1`, `CONNECT-STUDIO.ps1`, `RUN-TESTS.ps1`, `RELEASE-CHECK.ps1`), Official Studio MCP (`%LOCALAPPDATA%\Roblox\mcp.bat`), 12 offene Studio-Tests (`docs/STUDIO_QA_PLAYBOOK.md`).
 
 Verwende diesen Skill bei jeder Weiterentwicklung in diesem Repository.
 

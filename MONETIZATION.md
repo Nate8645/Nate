@@ -1,66 +1,86 @@
-# MONETIZATION.md — Faire & Roblox-konforme Monetarisierungsstrategie
+# MONETIZATION 2.0 — Fair, Roblox-Konform & Creator-Dashboard-Ready
 
-> **Wichtiger Hinweis:** Einnahmen sind ein unternehmerisches Ziel, **keine Garantie**. Diese Strategie kombiniert aktuelle 2026-Marktdaten mit strikter Roblox-Compliance, Jugendschutz und Fair-Play-Design.
+> **Version:** `v1.0.0-rc2` (`src/shared/Config/Monetization.luau`)
+> **Fair-Play-Garantie:** **100 % kosmetisch & gemeinsamer Server-Spaß.**
+> **0 Pay-to-Win · 0 bezahlte Zufallsbelohnungen (keine Lootboxen/Gacha) · 0 manipulatives FOMO · 0 erfundene IDs (`ID = 0`).**
 
-## 1. Grundsätze (Zero Dark Patterns)
-1. **Kein Pay-to-Win:** Kein Item erhöht Raid-Stärke, umgeht gegnerische Schutzschilde oder erzwingt Verluste bei F2P-Spielern.
-2. **Keine Paid Random Items in v1.0:** Keine bezahlten Lootboxen, Glücksräder, Mystery-Eier oder Luck-Potions (direkt **oder** indirekt via gekaufter Währung). `Monetization.HAS_PAID_RANDOM_ITEMS = false`. *Starlight Shards* können ausschließlich für **direkte, deterministische** Cosmetics & 100 %-garantierte Fusionen genutzt werden.
-3. **Keine manipulativem Timer / FOMO-Popups** für Minderjährige.
-4. **Keine erfundenen IDs:** Alle `GamePassId`- und `ProductId`-Felder in `src/shared/Config/Monetization.luau` stehen auf **`0`** bis zur Erstellung im Roblox Creator Dashboard.
-5. **Regional Pricing aktivieren:** Im Creator Hub *Dynamic/Regional Price Optimization* einschalten, um internationale Spieler (Europa, LATAM, SEA) fair abzuholen.
+---
 
-## 2. Produkt- & Preisstrategie (1. Release)
+## 1. Marktdaten & Preis-Benchmark (Stand November/Dezember 2026)
 
-### Game Passes (Einmalkauf — 70 % Creator-Anteil nach Roblox-Gebühr)
+Basierend auf der November-2026-Auswertung von **21.300 Game Passes über 2.905 Chart-Spiele** (`bloxfa.st/guides/roblox-gamepass-prices`):
 
-| Key | Name | Empf. Preis (R$) | ID-Status | Typ | Inhalt |
-|---|---|---:|---|---|---|
-| `VIP` | VIP Architect Pass | **299 R$** | `0` (`TODO_CREATOR_HUB`) | VIP / Cosmetic | *Solar Sovereign* Gold-Theme, *Sovereign Obelisk* Dekor, `[VIP]`-Kronen-Nametag & Gold-Trail |
-| `CREATURE_SKINS` | Holo-Prism Creature Skins | **199 R$** | `0` (`TODO_CREATOR_HUB`) | Cosmetic | 3 rein optische Kreaturen-Finishes (*Crystal Frost, Neon Wireframe, Starlight Gold*) |
-| `THEME_PACK` | Cosmic Themes Pack | **149 R$** | `0` (`TODO_CREATOR_HUB`) | Cosmetic | *Void Singularity* Basis-Theme & passender Schild-Glanz |
-| `EMOTES_TRAILS` | Neon Trails & Emotes | **119 R$** | `0` (`TODO_CREATOR_HUB`) | Cosmetic | 3 Sprint-Trails + 2 Hologramm-Emotes |
-| `NAMETAGS` | Designer Nametags | **79 R$** | `0` (`TODO_CREATOR_HUB`) | Social | *Rift Runner, Vault Legend & Star Keeper* Titel-Badges |
-
-### Developer Products (Wiederholbar — direkt & deterministisch, 70 % Creator-Anteil)
-
-| Key | Name | Empf. Preis (R$) | ID-Status | Typ | Garantierte Leistung |
-|---|---|---:|---|---|---|
-| `SERVER_BOSS_SUMMON` | Summon Co-op Void Titan | **149 R$** | `0` (`TODO_CREATOR_HUB`) | Shared Social Event | Startet für **alle** Server-Spieler einen Co-op-Bosskampf mit Käufernamen im Banner! |
-| `SERVER_PARTY_SURGE` | Host Server Golden Surge | **99 R$** | `0` (`TODO_CREATOR_HUB`) | Shared Social Event | Startet für **alle** Server-Spieler ein *Golden Rift Surge*-Event! *(Hoher viraler & sozialer Effekt!)* |
-| `SHIELD_SKIN_AURORA` | Aurora Prism Shield Skin | **69 R$** | `0` (`TODO_CREATOR_HUB`) | Cosmetic | Schaltet irisierenden Aurora-Schild-Look frei |
-| `SHARD_PACK_SMALL` | 60 Cosmetic Shards | **49 R$** | `0` (`TODO_CREATOR_HUB`) | Direct Currency | Exakt **60** Starlight Shards für Themes, Dekor & deterministische Fusion |
-| `CREATOR_TIP_JAR` | Support the Creator (Tip) | **25 R$** | `0` (`TODO_CREATOR_HUB`) | Voluntary Tip | Klare Deklaration: **keine Gegenleistung im Spiel** (gemäß Roblox Community Standards erlaubt!) |
-
-### Weitere offizielle kostenlose Einnahmequellen (Roblox 2026)
-- **Roblox Creator Rewards:** Automatische Robux-Ausschüttung für hohe aktive Engagement-Zeit.
-- **Paid Private Servers:** Optional `10–25 R$/Monat` für Freunde, die ungestört bauen & Events spielen wollen.
-- **Game Pass Gifting (v1.1 Roadmap):** Erhöht Conversion in Freundesgruppen (erfolgreich bei *Steal An Egg* 2026).
-
-## 3. Technische Kauf-Sicherheit (`MonetizationService.luau`)
-- **Idempotentes `ProcessReceipt`:** Jede `receipt.PurchaseId` wird vor `Save()` in `profile.Data.ProcessedReceipts` (Ringbuffer max. 200 Einträge) gespeichert. Wiederholte Roblox-Callbacks liefern `PurchaseGranted`, **ohne** den Artikel doppelt auszuliefern (getestet!).
-- **Kein Verlust bei Fehler/Absturz:** Ist das Spielerprofil noch nicht geladen, Produkt-ID unbekannt, bereits ein anderes Server-Event aktiv oder `profile:Save()` fehlgeschlagen → Rückgabe **`Enum.ProductPurchaseDecision.NotProcessedYet`**, sodass Roblox sicher erneut zustellt.
-- **`PolicyService` integriert:** `GetPolicyInfoForPlayerAsync()` wird pro Spieler beim Join geladen und gecacht (vorbereitet für UK, NL, BE, AU, BR & zukünftige Regionen).
-
-## 4. Aktuelle Roblox DevEx-Raten & Voraussetzungen (verifiziert Dez 2026)
-
-Quellen: [Roblox Creator Hub — DevEx](https://create.roblox.com/docs/production/monetization/developer-exchange), [U.S. 18+ DevEx Rate](https://create.roblox.com/docs/production/monetization/18-plus-devex-rate)
-
-| DevEx-Rate | USD pro Earned Robux | USD pro 30.000 Earned Robux | Gültigkeit |
+| Kennzahl / Wettbewerber | VIP / Haupt-Pass | Typische Pass-Anzahl | Preis-Spanne |
 |---|---:|---:|---|
-| **Standard-Rate** (seit 5. Sept. 2025) | **$0.0038** | **$114.00** | Alle regulären Earned Robux |
-| **U.S. 18+ Rate** (seit 8. Juni 2026) | **$0.0054** (+42 %!) | **$162.00** | Berechtigte Käufe (Passes, DevProducts, Subs, Private Servers) altersverifizierter U.S.-18+-Spieler |
+| **Markt-Median (2.905 Chart-Spiele)** | **299 R$** | **6 – 6,5 Passes** | **79 R$** (günstigster) – **499 R$** (höchster) |
+| Top-Earner-Spiele (Median) | 299 – 480 R$ | 6 – 8 Passes | Top-Pass ~800 R$, ~98 Dev Products |
+| *Toilet Tower Defense* | 229 R$ | — | — |
+| *Sol's RNG* | 249 R$ | — | — |
+| *Anime Adventures / TSB* | 299 R$ | — | — |
+| *Steal a Brainrot* | 375 – 499 R$ | — | — |
+| *Pet Simulator 99* | 400 R$ | — | — |
+| *Adopt Me!* | 480 R$ | — | — |
+| **STEAL & SURVIVE 2027 (unser Setup)** | **299 R$** | **7 Passes** | **79 R$ – 499 R$** (alle enden auf `9`!) |
 
-**Wichtige Voraussetzung für die U.S. 18+ Rate:** Spieler-Charaktere müssen **100 % der aktiven Spielzeit im R15-Rig** (kein R6-Fallback!) laufen. Stelle in Studio zwingend *Game Settings → Avatar → Avatar Type = R15* ein!
+### 2026 Roblox-Plattform-Vorteile (bereits im Code berücksichtigt!)
+- **Dynamic Live Pricing (`MarketplaceService:GetProductInfo`):** `PanelsController.luau` liest echte Live-Preise clientseitig aus, sobald `ID > 0` gesetzt ist — **keine hartcodierten Shop-Preise im Live-Betrieb!**
+- **Regional / Managed Pricing (30–100 %):** Im Creator Dashboard für jeden Pass/Produkt aktivieren (erhöht globale Conversion massiv).
+- **Roblox Plus (10–20 % Rabatt) & Shop Discounts (seit 9. Sep. 2026):** Roblox trägt den Rabatt — Creator erhalten weiterhin **volle 70 %** vom Basispreis!
+- **DevEx-Auszahlung (Stand Dez. 2026):**
+  - Standard-Rate: **$0.0038 / R$** ($114 pro 30.000 Earned Robux)
+  - **U.S. 18+ Rate (seit 8. Juni 2026):** **$0.0054 / R$** ($162 pro 30.000 Earned Robux) — **erfordert 100 % R15-Avatare** (im Projekt fest eingeplant!).
+- **Cross-Game Pass Sales:** Seit 30. Mai 2026 von Roblox deaktiviert — alle Käufe erfolgen direkt In-Experience über unsere server-verifizierten Prompts.
 
-**Mindestvoraussetzungen für DevEx-Auszahlung:**
-- Mind. **13 Jahre** alt
-- Mind. **30.000 Earned Robux** (keine gekauften/geschenkten Robux)
-- Verifizierte E-Mail-Adresse & DevEx-Portal-Account
-- Steuerformular (**W-9** für USA / **W-8** für Nicht-US, z. B. Schweiz/Deutschland)
-- Vollständige Einhaltung der Roblox Terms of Use & Community Standards
+---
 
-## 5. IDs nach Veröffentlichung eintragen
-1. Spiel im Roblox Creator Dashboard veröffentlichen (anfangs *Private*).
-2. Unter *Monetization → Passes* und *Monetization → Developer Products* die obigen 10 Artikel anlegen (Regional Pricing aktivieren!).
-3. Die echten numerischen IDs in `src/shared/Config/Monetization.luau` bei `GamePassId = ...` bzw. `ProductId = ...` eintragen.
-4. Neu testen (Studio Test-Käufe kosten 0 echte Robux!) und `RELEASE_CHECKLIST.md` abhaken.
+## 2. Creator-Dashboard-Tabelle: 7 Game Passes (Kosmetik & VIP)
+
+> **Alle `GamePassId` stehen aktuell bewusst auf `0`.** Nach dem privaten Erst-Upload auf Roblox im Creator Dashboard anlegen und die echten IDs in `src/shared/Config/Monetization.luau` eintragen.
+
+| # | Interner Key | Name (Copy-Paste) | Vorgeschlagener Preis | Badge | Kategorie | Exakte Funktion & In-Game-Vorteile | `GamePassId` |
+|---:|---|---|---:|---|---|---|---:|
+| 1 | `NAMETAGS` | `Holographic Nametags` | **79 R$** | `STARTER` | Cosmetic | Schaltet 3 animierte Chat-/Base-Titel frei (`[NEON]`, `[CYBER]`, `[PHANTOM]`). 0 Gameplay-Werte. | `0` *(offen)* |
+| 2 | `EMOTES_TRAILS` | `Emotes & Neon Trails` | **119 R$** | `FUN` | Social | Schaltet stylische Sprint-Trails (`cyan_ribbon`, `plasma_spark`) & Emote-Partikel frei. | `0` *(offen)* |
+| 3 | `THEME_PACK` | `Mythic Base Themes` | **149 R$** | `STYLE` | Cosmetic | Schaltet die Premium-Architektur-Themes `void_mythic` & `aurora_citadel` frei. | `0` *(offen)* |
+| 4 | `CREATURE_SKINS` | `Creature Skin Vault` | **199 R$** | `COLLECTOR` | Cosmetic | Schaltet direkte kosmetische Skins (`crystal_frost`, `solar_ember`, `holo_wire`) für jede gefangene Kreatur frei. | `0` *(offen)* |
+| 5 | `BASE_AUDIO_RADIO` | `Neon Synth Base Moods` | **249 R$** | `CHILL` | Social | Schaltet 4 eigene Synth-Ambient-Moods (`cyber_chill`, `solar_dusk`, `cryo_aurora`, `void_pulse`) im Settings-Menü frei. | `0` *(offen)* |
+| 6 | `VIP` | `VIP Sovereign` | **299 R$** | `POPULAR` | VIP | Goldene `[VIP]`-Krone, exklusives `solar_gold` Base-Theme, goldener Trail, VIP-Courtyard-Dekor & Hologramm-Celebration. **Kein P2W-Kampf-/Raid-Vorteil!** | `0` *(offen)* |
+| 7 | `SUPPORTER_BUNDLE` | `Founder Supporter Pack` | **499 R$** | `BEST VALUE` | VIP | Unterstützer-Bundle: exklusives `prism_palace` Theme, `[FOUNDER]`-Krone, `astral_ink` Kreaturen-Skin & `prismatic_star` Trail. | `0` *(offen)* |
+
+---
+
+## 3. Creator-Dashboard-Tabelle: 7 Developer Products (Direkt & Co-op)
+
+> Verarbeitet über **`MarketplaceService.ProcessReceipt`** mit strikter **Idempotenz** (`ProcessedReceipts[PurchaseId]` gespeichert *vor* `PurchaseGranted`) — verhindert Doppelbuchungen bei Disconnects oder Retries!
+
+| # | Interner Key | Name (Copy-Paste) | Preis | Badge | `RewardType` | Exakte Funktion (100 % deterministisch!) | `ProductId` |
+|---:|---|---|---:|---|---|---|---:|
+| 1 | `CREATOR_TIP_JAR` | `Support the Creator (Tip)` | **25 R$** | `THANK YOU` | `TipOnly` | Freiwilliges Trinkgeld ohne Spielvorteil (transparent ausgewiesen!). | `0` *(offen)* |
+| 2 | `SHARD_PACK_SMALL` | `60 Cosmetic Shards` | **49 R$** | `DIRECT` | `GrantShards (60)` | Garantiert exakt **60 Starlight Shards** für direkte Themes, Dekor & deterministische Fusion. | `0` *(offen)* |
+| 3 | `SHIELD_SKIN_AURORA` | `Aurora Dome Shield Skin` | **69 R$** | `STYLE` | `UnlockShieldSkin` | Schaltet die regenbogenfarbene Aurora-Kuppel-Optik für das Base-Schild frei (identische Dauer/Cooldown!). | `0` *(offen)* |
+| 4 | `SERVER_PARTY_SURGE` | `Server Golden Surge` | **99 R$** | `SHARED FUN` | `TriggerEvent (GoldenSurge)` | Startet ein **Golden-Surge-Event für ALLE Spieler** auf dem Server (mit Dankes-Banner & Celebration!). | `0` *(offen)* |
+| 5 | `SHARD_PACK_MEDIUM` | `180 Cosmetic Shards` | **129 R$** | `BEST VALUE` | `GrantShards (180)` | Garantiert exakt **180 Starlight Shards** (+14 % Bonus ggü. 3× Small Pack). | `0` *(offen)* |
+| 6 | `SERVER_BOSS_SUMMON` | `Summon Co-op Void Boss` | **149 R$** | `CO-OP` | `TriggerEvent (VoidBossRaid)` | Beschwört sofort den **Co-op Void Boss für den gesamten Server** — alle Mitspieler erhalten Beute! | `0` *(offen)* |
+| 7 | `SERVER_PORTAL_KEY` | `Open Secret Rift Portal` | **199 R$** | `HYPE` | `TriggerEvent (SecretPortal)` | Öffnet das **Secret Rift Portal für den gesamten Server** (wenn kein Event läuft; sonst sicheres `NotProcessedYet`). | `0` *(offen)* |
+
+---
+
+## 4. Preis-Psychologie & Kauf-Celebration
+
+- **Preisstufen:** Reflex-Käufe (`25–79 R$`), überlegte Käufe (`99–249 R$`), Supporter-Anker (`299–499 R$`).
+- **Kauf-Celebration:** Jeder abgeschlossene Pass- oder Produktkauf löst serverseitig `Remotes.Celebration` → `VisualEffectsController.ShowCelebration()` aus (holografisches Vollbild-Banner + animiertes Konfetti + Fanfare `prestige_ascend`).
+- **Minderjährigen- & Policy-Schutz:**
+  - `PolicyService:GetPolicyInfoForPlayerAsync()` wird pro Spieler beim Join geprüft (`MonetizationService.IsPaidRandomRestricted`).
+  - Keine bezahlten Zufallspakete → weltweit compliant (inkl. Belgien, Niederlande, UK, Australien).
+  - Kein Kaufzwang bei Quests, Tutorial, Events oder dem kostenlosen Freundesbonus (`+10 %/Freund`, max. `+40 %`).
+  - Bei `ID = 0` erfolgt **kein** kaputter Prompt, sondern ein sauberer Hinweis im Toast.
+
+---
+
+## 5. Nach dem Publish: IDs in 2 Minuten eintragen
+
+1. Spiel privat auf Roblox veröffentlichen (erst nach deiner ausdrücklichen Freigabe!).
+2. Im **Creator Hub → Monetization → Passes / Developer Products** die 7 Passes & 7 Products anlegen und **Regional Pricing** aktivieren.
+3. IDs in `src/shared/Config/Monetization.luau` eintragen.
+4. `.\BUILD-GAME.ps1` und `.\RELEASE-CHECK.ps1 -AllowConfiguredIds` ausführen.
+5. Studio-Test **S11** (`docs/STUDIO_QA_PLAYBOOK.md`) durchführen.

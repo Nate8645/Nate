@@ -39,6 +39,7 @@ export type MonetizationCallbacks = {
 	OnStateChanged: ((userId: number) -> ())?,
 	OnToast: ((userId: number, title: string, body: string, kind: string?) -> ())?,
 	OnSound: ((userId: number, soundKey: string) -> ())?,
+	OnCelebration: ((userId: number, title: string, subtitle: string, colorRgb: { number }) -> ())?,
 }
 
 local MonetizationService = {}
@@ -82,23 +83,44 @@ function MonetizationService.GrantGamePassEntitlement(player: Player, passKey: s
 		ensureInList(data.Cosmetics.UnlockedDecorations, "solar_obelisk")
 		ensureInList(data.Cosmetics.UnlockedTrails, "vip_gold")
 		ensureInList(data.Cosmetics.UnlockedNametags, "vip_crown")
+		ensureInList(data.Cosmetics.UnlockedEmotes, "vip_hologram")
 		BaseService.RebuildBaseVisual(player.UserId)
+	elseif passKey == "SUPPORTER_BUNDLE" then
+		data.HasSupporter = true
+		ensureInList(data.Cosmetics.UnlockedThemes, "prism_palace")
+		ensureInList(data.Cosmetics.UnlockedNametags, "founder_crown")
+		ensureInList(data.Cosmetics.UnlockedSkins, "astral_ink")
+		ensureInList(data.Cosmetics.UnlockedTrails, "prismatic_star")
+		BaseService.RebuildBaseVisual(player.UserId)
+	elseif passKey == "BASE_AUDIO_RADIO" then
+		data.HasAudioRadio = true
+		ensureInList(data.Cosmetics.UnlockedAudioMoods, "cyber_chill")
+		ensureInList(data.Cosmetics.UnlockedAudioMoods, "solar_dusk")
+		ensureInList(data.Cosmetics.UnlockedAudioMoods, "cryo_aurora")
+		ensureInList(data.Cosmetics.UnlockedAudioMoods, "void_pulse")
 	elseif passKey == "THEME_PACK" then
 		ensureInList(data.Cosmetics.UnlockedThemes, "void_mythic")
+		ensureInList(data.Cosmetics.UnlockedThemes, "aurora_citadel")
 	elseif passKey == "EMOTES_TRAILS" then
 		ensureInList(data.Cosmetics.UnlockedTrails, "cyan_pulse")
 		ensureInList(data.Cosmetics.UnlockedTrails, "solar_ribbon")
 		ensureInList(data.Cosmetics.UnlockedTrails, "void_starlight")
+		ensureInList(data.Cosmetics.UnlockedTrails, "emerald_mist")
+		ensureInList(data.Cosmetics.UnlockedTrails, "frost_spark")
 		ensureInList(data.Cosmetics.UnlockedEmotes, "victory_wave")
 		ensureInList(data.Cosmetics.UnlockedEmotes, "hover_spin")
+		ensureInList(data.Cosmetics.UnlockedEmotes, "star_salute")
+		ensureInList(data.Cosmetics.UnlockedEmotes, "rift_dance")
 	elseif passKey == "CREATURE_SKINS" then
 		ensureInList(data.Cosmetics.UnlockedSkins, "crystal_frost")
 		ensureInList(data.Cosmetics.UnlockedSkins, "neon_wire")
 		ensureInList(data.Cosmetics.UnlockedSkins, "starlight_gold")
+		ensureInList(data.Cosmetics.UnlockedSkins, "astral_ink")
 	elseif passKey == "NAMETAGS" then
 		ensureInList(data.Cosmetics.UnlockedNametags, "rift_runner")
 		ensureInList(data.Cosmetics.UnlockedNametags, "vault_legend")
 		ensureInList(data.Cosmetics.UnlockedNametags, "star_keeper")
+		ensureInList(data.Cosmetics.UnlockedNametags, "storm_chaser")
 	end
 
 	if callbacks.OnStateChanged then
@@ -268,6 +290,14 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 	if callbacks.OnToast then
 		callbacks.OnToast(player.UserId, "Thank You!", `Received: {productDef.Name}`, "gold")
 	end
+	if callbacks.OnCelebration then
+		callbacks.OnCelebration(
+			player.UserId,
+			"PURCHASE COMPLETE!",
+			`Thank you! Unlocked: {productDef.Name}`,
+			{ 255, 215, 64 }
+		)
+	end
 	if callbacks.OnStateChanged then
 		callbacks.OnStateChanged(player.UserId)
 	end
@@ -293,6 +323,14 @@ function MonetizationService.Init(cbs: MonetizationCallbacks?)
 				MonetizationService.GrantGamePassEntitlement(player, def.Key)
 				if callbacks.OnToast then
 					callbacks.OnToast(player.UserId, "Pass Unlocked!", `{def.Name} is now active!`, "gold")
+				end
+				if callbacks.OnCelebration then
+					callbacks.OnCelebration(
+						player.UserId,
+						"GAME PASS UNLOCKED!",
+						`{def.Name} is now permanently active!`,
+						{ 255, 212, 64 }
+					)
 				end
 				if callbacks.OnSound then
 					callbacks.OnSound(player.UserId, "prestige_ascend")

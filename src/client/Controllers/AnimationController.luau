@@ -1,10 +1,12 @@
 --!strict
 --[[
 	AnimationController.luau
-	STEAL & SURVIVE 2027 — Mobile-performant client-side procedural animations.
-	Animates CollectionService-tagged creatures, floating Nexus crystals,
-	rotating Secret Rift portals & the Void Titan Boss with distance culling
-	and an optional Low-Graphics Mode for budget mobile devices.
+	STEAL & SURVIVE 2027 — Mobile-performant client-side procedural animations (v1.0.0-rc2).
+	  • 8 creature animation styles (bounce, hover, orbit, flap, pulse, slither, glide, phase)
+	  • Counter-rotating Grand Nexus Astrolabe & Biome orbital rings (SS27_SpinRing)
+	  • Rainbow hue cycling for rare Prismatic mutations (SS27_PrismaticPart)
+	  • Floating Nexus crystals, road lanterns, Secret Rift portals & Void Titan Boss
+	  • Distance culling + Low-Graphics Mobile half-rate throttle
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -47,31 +49,41 @@ local function animateCreatureModel(model: Instance, t: number, camPos: Vector3,
 
 	local bobY = 0
 	local yawSpeed = 0.55
+	local tiltX = 0
 	local tiltZ = 0
 
 	if style == "bounce" then
-		bobY = math.abs(math.sin(t * 3.1 + ph)) * 0.85
+		bobY = math.abs(math.sin(t * 3.2 + ph)) * 0.88
 		yawSpeed = 0.45
 	elseif style == "flap" then
-		bobY = math.sin(t * 3.6 + ph) * 0.65
-		yawSpeed = 0.4
-		tiltZ = math.sin(t * 2.2 + ph) * 0.08
+		bobY = math.sin(t * 3.8 + ph) * 0.72
+		yawSpeed = 0.42
+		tiltZ = math.sin(t * 2.4 + ph) * 0.09
 	elseif style == "orbit" then
-		bobY = math.sin(t * 2.4 + ph) * 0.9
-		yawSpeed = 1.15
+		bobY = math.sin(t * 2.5 + ph) * 0.95
+		yawSpeed = 1.25
+		tiltX = math.cos(t * 1.6 + ph) * 0.08
 	elseif style == "pulse" then
-		bobY = math.sin(t * 2.0 + ph) * 0.55
+		bobY = math.sin(t * 2.1 + ph) * 0.58
 		yawSpeed = 0.35
 	elseif style == "slither" then
-		bobY = math.sin(t * 2.8 + ph) * 0.45
-		yawSpeed = 0.6
-		tiltZ = math.sin(t * 3.5 + ph) * 0.14
+		bobY = math.sin(t * 2.9 + ph) * 0.48
+		yawSpeed = 0.62
+		tiltZ = math.sin(t * 3.6 + ph) * 0.16
+	elseif style == "glide" then
+		bobY = math.sin(t * 1.9 + ph) * 0.78 + math.cos(t * 3.8 + ph) * 0.14
+		yawSpeed = 0.52
+		tiltX = math.sin(t * 1.9 + ph) * 0.11
+	elseif style == "phase" then
+		bobY = math.sin(t * 3.4 + ph) * 0.85
+		yawSpeed = 0.95 + math.sin(t * 2.0 + ph) * 0.35
+		tiltZ = math.cos(t * 4.2 + ph) * 0.12
 	else
 		bobY = math.sin(t * 2.2 + ph) * 0.55
 	end
 
 	local nextCF = CFrame.new(pos.X, (baseY :: number) + bobY, pos.Z)
-		* CFrame.Angles(0, t * yawSpeed + ph, tiltZ)
+		* CFrame.Angles(tiltX, t * yawSpeed + ph, tiltZ)
 	model:PivotTo(nextCF)
 end
 
@@ -88,7 +100,7 @@ function AnimationController.Start()
 			return
 		end
 		local camPos = cam.CFrame.Position
-		local maxDist = if lowGraphicsMode then 115 else 210
+		local maxDist = if lowGraphicsMode then 115 else 225
 		local t = os.clock()
 
 		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_WILD_CREATURE)) do
@@ -100,7 +112,7 @@ function AnimationController.Start()
 		end
 
 		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_BOSS_ENTITY)) do
-			animateCreatureModel(inst, t * 0.75, camPos, 350)
+			animateCreatureModel(inst, t * 0.78, camPos, 380)
 		end
 
 		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_FLOATING_CRYSTAL)) do
@@ -113,6 +125,30 @@ function AnimationController.Start()
 						inst.CFrame = CFrame.new(inst.Position.X, y, inst.Position.Z)
 							* CFrame.Angles(math.rad(16), t * 0.65 + (ph :: number), math.rad(16))
 					end
+				end
+			end
+		end
+
+		-- Grand Central Nexus orbital astrolabe & biome halo rings
+		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_SPIN_RING)) do
+			if inst:IsA("BasePart") and (inst.Position - camPos).Magnitude <= 360 then
+				local speed = inst:GetAttribute("SpinSpeed")
+				local sp = if type(speed) == "number" then speed else 0.5
+				local tx = inst:GetAttribute("TiltX")
+				local tz = inst:GetAttribute("TiltZ")
+				local rx = math.rad(if type(tx) == "number" then tx else 18)
+				local rz = math.rad(90 + (if type(tz) == "number" then tz else 0))
+				inst.CFrame = CFrame.new(inst.Position) * CFrame.Angles(rx, t * sp, rz)
+			end
+		end
+
+		-- Rainbow HSV shimmer on rare Prismatic mutated creatures
+		if not lowGraphicsMode or (frameCounter % 4 == 0) then
+			local hue = (t * 0.28) % 1
+			local rainbow = Color3.fromHSV(hue, 0.78, 1)
+			for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_PRISMATIC_PART)) do
+				if inst:IsA("BasePart") then
+					inst.Color = rainbow
 				end
 			end
 		end

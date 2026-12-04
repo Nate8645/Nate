@@ -22,6 +22,7 @@ local Remotes = require(Shared:WaitForChild("Net"):WaitForChild("Remotes"))
 local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
 local Sanitizer = require(Shared:WaitForChild("Util"):WaitForChild("Sanitizer"))
 local EconomyCalc = require(Shared:WaitForChild("Util"):WaitForChild("EconomyCalc"))
+local Seasons = require(Shared:WaitForChild("Config"):WaitForChild("Seasons"))
 
 local Services = script:WaitForChild("Services")
 local SecurityService = require(Services:WaitForChild("SecurityService"))
@@ -35,6 +36,7 @@ local CreatureService = require(Services:WaitForChild("CreatureService"))
 local RaidService = require(Services:WaitForChild("RaidService"))
 local EventService = require(Services:WaitForChild("EventService"))
 local MonetizationService = require(Services:WaitForChild("MonetizationService"))
+local QuestService = require(Services:WaitForChild("QuestService"))
 
 print(`[SS27 Server] Booting {Constants.GAME_NAME} v{Constants.GAME_VERSION}...`)
 
@@ -47,6 +49,15 @@ local evVfx = Remotes.GetServerEvent(Remotes.Names.VisualEffect)
 local evRaidAlert = Remotes.GetServerEvent(Remotes.Names.RaidAlert)
 local evEventUpdate = Remotes.GetServerEvent(Remotes.Names.EventUpdate)
 local evGlobalAnnounce = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
+local evCelebration = Remotes.GetServerEvent(Remotes.Names.Celebration)
+local evMissionUpdate = Remotes.GetServerEvent(Remotes.Names.ServerMissionUpdate)
+
+local function sendCelebration(userId: number, title: string, subtitle: string, colorRgb: { number })
+	local player = Players:GetPlayerByUserId(userId)
+	if player then
+		evCelebration:FireClient(player, title, subtitle, colorRgb)
+	end
+end
 
 -- Per-player dash cooldown tracker
 local dashCooldownUntil: { [number]: number } = {}
@@ -100,6 +111,10 @@ local function buildStateSnapshot(player: Player): Types.ClientStateSnapshot?
 	local activeEvt = EventService.GetActiveEvent()
 	local carryText = RaidService.GetCarryLabel(player.UserId) or CreatureService.GetCarryLabel(player.UserId)
 
+	local friendCount = QuestService.GetFriendCount(player.UserId)
+	local hypeActive = QuestService.IsServerHypeActive()
+	local season = Seasons.GetCurrent()
+
 	return {
 		Energy = math.floor(data.Energy),
 		Shards = math.floor(data.Shards),
@@ -107,10 +122,15 @@ local function buildStateSnapshot(player: Player): Types.ClientStateSnapshot?
 		VaultCapacity = EconomyCalc.ComputeVaultCapacity(data),
 		IncomePerSecond = EconomyCalc.ComputeTotalIncomePerSecond(
 			data,
-			if activeEvt then activeEvt.Id else nil
+			if activeEvt then activeEvt.Id else nil,
+			friendCount,
+			hypeActive
 		),
 		Prestige = data.Prestige,
+		PrestigeTitle = EconomyCalc.GetPrestigeTitle(data.Prestige),
 		PrestigeCost = EconomyCalc.GetPrestigeCost(data.Prestige),
+		FriendCount = friendCount,
+		FriendBonusPercent = math.floor((EconomyCalc.GetFriendIncomeMultiplier(friendCount) - 1) * 100 + 0.5),
 		MaxSlots = EconomyCalc.ComputeMaxSlots(data),
 		ShieldRemaining = math.ceil(BaseService.GetShieldRemaining(player.UserId)),
 		ShieldCooldown = math.ceil(BaseService.GetShieldCooldownRemaining(player.UserId)),
@@ -118,10 +138,20 @@ local function buildStateSnapshot(player: Player): Types.ClientStateSnapshot?
 		GateLevel = data.Upgrades.GateLevel,
 		PlotIndex = if base then base.PlotIndex else 0,
 		OnboardingStep = data.OnboardingStep,
+		TutorialCompleted = data.TutorialCompleted,
+		SessionSeconds = QuestService.GetSessionSeconds(player.UserId),
+		ClaimedPlaytimeIds = QuestService.GetClaimedPlaytimeIds(player.UserId),
+		Quests = data.Quests,
+		ServerMission = QuestService.GetServerMissionState(),
+		ActiveSeason = season :: any,
+		NextGoal = EconomyCalc.ComputeNextGoal(data),
 		HasVip = data.HasVip,
+		HasSupporter = data.HasSupporter,
+		HasAudioRadio = data.HasAudioRadio,
 		CarryingText = carryText,
 		Creatures = data.Creatures,
 		Codex = data.Codex,
+		CodexMutations = data.CodexMutations,
 		Trophies = data.Trophies,
 		Upgrades = data.Upgrades,
 		Cosmetics = data.Cosmetics,
@@ -160,6 +190,9 @@ BaseService.Init({
 		if player.UserId == ownerUserId then
 			local ok, amount, err = BaseService.CollectVault(player)
 			if ok then
+				QuestService.RecordProgress(player, "CollectVault", 1)
+				QuestService.ContributeServerMission("ServerVaultEnergy", amount)
+				QuestService.CompleteTutorialStep(player, 3)
 				evVfx:FireClient(player, "FloatingGain", { Text = `+{MathUtil.FormatCompact(amount)} ⚡` })
 			elseif err then
 				sendToast(player.UserId, "Vault", err, "info")
@@ -205,11 +238,18 @@ BaseService.Init({
 		end
 		if RaidService.IsCarryingLoot(player.UserId) then
 			local ok, msg = RaidService.TryCompleteHeist(player)
-			if not ok then
+			if ok then
+				QuestService.RecordProgress(player, "RaidOrDefend", 1)
+			else
 				sendToast(player.UserId, "Heist", msg, "danger")
 			end
 		elseif CreatureService.IsCarrying(player.UserId) then
 			local ok, msg = CreatureService.TryDepositCarried(player)
+			if ok then
+				QuestService.RecordProgress(player, "CollectCreature", 1)
+				QuestService.ContributeServerMission("ServerCreatures", 1)
+				QuestService.CompleteTutorialStep(player, 2)
+			end
 			sendToast(
 				player.UserId,
 				if ok then "Creature Deposited!" else "Notice",
@@ -298,6 +338,20 @@ MonetizationService.Init({
 	OnStateChanged = pushStateToUser,
 	OnToast = sendToast,
 	OnSound = sendSound,
+	OnCelebration = sendCelebration,
+})
+
+QuestService.Init({
+	OnStateChanged = pushStateToUser,
+	OnToast = sendToast,
+	OnSound = sendSound,
+	OnCelebration = sendCelebration,
+	OnGlobalAnnounce = function(msg: string, colorRgb: { number })
+		evGlobalAnnounce:FireAllClients(msg, colorRgb)
+	end,
+	OnMissionUpdate = function(state: Types.ServerMissionState)
+		evMissionUpdate:FireAllClients(state)
+	end,
 })
 
 -- Seed the Nexus & Biomes immediately so the very first player sees vibrant creatures within 1 second!
@@ -346,6 +400,9 @@ bindRemote(Remotes.Names.CollectVault, function(player: Player)
 	end
 	local ok, amount, err = BaseService.CollectVault(player)
 	if ok then
+		QuestService.RecordProgress(player, "CollectVault", 1)
+		QuestService.ContributeServerMission("ServerVaultEnergy", amount)
+		QuestService.CompleteTutorialStep(player, 3)
 		evVfx:FireClient(player, "FloatingGain", { Text = `+{MathUtil.FormatCompact(amount)} ⚡` })
 	elseif err then
 		sendToast(player.UserId, "Vault", err, "info")
@@ -361,6 +418,9 @@ bindRemote(Remotes.Names.PurchaseUpgrade, function(player: Player, rawTrackId: a
 	local ok, msg = BaseService.PurchaseUpgrade(player, trackId)
 	if ok then
 		refreshWalkSpeed(player)
+		QuestService.RecordProgress(player, "PurchaseUpgrade", 1)
+		QuestService.ContributeServerMission("ServerUpgrades", 1)
+		QuestService.CompleteTutorialStep(player, 4)
 		sendToast(player.UserId, "Upgraded!", msg, "success")
 	else
 		sendToast(player.UserId, "Upgrade", msg, "warning")
@@ -369,6 +429,9 @@ end)
 
 bindRemote(Remotes.Names.ActivateShield, function(player: Player)
 	local ok, msg = BaseService.ActivateManualShield(player)
+	if ok then
+		QuestService.CompleteTutorialStep(player, 5)
+	end
 	sendToast(
 		player.UserId,
 		if ok then "Shield Active!" else "Shield",
@@ -416,6 +479,10 @@ bindRemote(Remotes.Names.FuseCreatures, function(player: Player, rawUids: any)
 		return
 	end
 	local ok, msg = CreatureService.FuseCreatures(player, uids)
+	if ok then
+		QuestService.RecordProgress(player, "FuseCreature", 1)
+		sendCelebration(player.UserId, "EVOLUTION COMPLETE!", msg, { 196, 98, 255 })
+	end
 	sendToast(
 		player.UserId,
 		if ok then "EVOLUTION COMPLETE!" else "Fusion Lab",
@@ -461,6 +528,8 @@ bindRemote(Remotes.Names.TriggerPrestige, function(player: Player)
 	local ok, msg = BaseService.TriggerPrestige(player)
 	if ok then
 		refreshWalkSpeed(player)
+		evVfx:FireClient(player, "PrestigeBurst", {})
+		sendCelebration(player.UserId, "PRESTIGE ASCENSION!", msg, { 255, 215, 64 })
 		evGlobalAnnounce:FireAllClients(
 			`👑 {player.DisplayName or player.Name} just ASCENDED in Prestige!`,
 			{ 255, 215, 64 }
@@ -608,6 +677,65 @@ bindRemote(Remotes.Names.TriggerEmote, function(player: Player, rawEmote: any)
 	evVfx:FireAllClients("PlayerEmoteSparkle", { UserId = player.UserId, Emote = emote })
 end)
 
+bindRemote(Remotes.Names.ClaimDailyQuest, function(player: Player, rawQuestId: any)
+	local questId = Sanitizer.ExpectString(rawQuestId, 32, 2)
+	if not questId then
+		return
+	end
+	local ok, msg = QuestService.ClaimDailyQuest(player, questId)
+	if ok then
+		QuestService.CompleteTutorialStep(player, 5)
+	end
+	sendToast(
+		player.UserId,
+		if ok then "Challenge Claimed!" else "Quests",
+		msg,
+		if ok then "gold" else "warning"
+	)
+end)
+
+bindRemote(Remotes.Names.ClaimPlaytimeReward, function(player: Player, rawRewardId: any)
+	local rewardId = Sanitizer.ExpectString(rawRewardId, 32, 2)
+	if not rewardId then
+		return
+	end
+	local ok, msg = QuestService.ClaimPlaytimeReward(player, rewardId)
+	if ok then
+		QuestService.CompleteTutorialStep(player, 5)
+	end
+	sendToast(
+		player.UserId,
+		if ok then "Free Gift!" else "Playtime Rewards",
+		msg,
+		if ok then "gold" else "warning"
+	)
+end)
+
+bindRemote(Remotes.Names.SkipTutorial, function(player: Player)
+	local ok, msg = QuestService.SkipTutorial(player)
+	if ok then
+		sendToast(player.UserId, "Tutorial", msg, "info")
+	end
+end)
+
+bindRemote(Remotes.Names.EquipAudioMood, function(player: Player, rawMood: any)
+	local mood = Sanitizer.ExpectEnum(rawMood, { "cyber_chill", "solar_dusk", "cryo_aurora", "void_pulse" })
+	if not mood then
+		return
+	end
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return
+	end
+	if mood ~= "cyber_chill" and not data.HasAudioRadio then
+		sendToast(player.UserId, "Base Moods", "Unlock Neon Synth Base Moods pass in the Shop!", "info")
+		return
+	end
+	data.Cosmetics.ActiveAudioMood = mood
+	pushStateToUser(player.UserId)
+	sendToast(player.UserId, "Base Mood", `Equipped ambiance: {mood}`, "success")
+end)
+
 -- 4. Player Lifecycle
 local function onPlayerAdded(player: Player)
 	local profile, loadErr = DataService.LoadPlayerProfile(player)
@@ -628,13 +756,19 @@ local function onPlayerAdded(player: Player)
 
 	-- First-time player starter welcome creature? Let them grab their first creature in <10s,
 	-- OR gift a friendly starter Voltpup on Slot 1 so income visibly ticks immediately at second 1!
-	if #data.Creatures == 0 and data.Stats.TotalCreaturesCollected == 0 then
+	local isBrandNew = (#data.Creatures == 0 and data.Stats.TotalCreaturesCollected == 0)
+	if isBrandNew then
 		CreatureService.GrantCreatureToPlayer(player, "volt_pup", 1, "Normal", true)
 	end
 
-	BaseService.AssignPlot(player)
+	local assignedBase = BaseService.AssignPlot(player)
+	if isBrandNew and assignedBase then
+		-- 10-Second Opening Hook: spawn a sparkling Golden Glowfin right outside the newcomer's highway!
+		CreatureService.SpawnWelcomeCreatureNearPlot(assignedBase.Anchor)
+	end
 	LeaderstatsService.SetupPlayer(player)
 	MonetizationService.LoadPlayerEntitlementsAndPolicy(player)
+	QuestService.OnPlayerJoined(player)
 	AnalyticsWrapper.LogOnboardingStep(player, 1)
 
 	local function onCharacterAdded(char: Model)
@@ -680,6 +814,7 @@ local function onPlayerRemoving(player: Player)
 	CreatureService.CleanupPlayer(uid)
 	BaseService.ReleasePlot(uid)
 	MonetizationService.CleanupPlayer(uid)
+	QuestService.CleanupPlayer(uid)
 	FeedbackService.CleanupPlayer(uid)
 	DataService.ReleasePlayerProfile(uid)
 	SecurityService.CleanupPlayer(uid)
@@ -707,7 +842,12 @@ end)
 task.spawn(function()
 	while true do
 		task.wait(Constants.INCOME_TICK_INTERVAL)
-		BaseService.StepIncomeTick(Constants.INCOME_TICK_INTERVAL, EventService.GetActiveEventId())
+		BaseService.StepIncomeTick(
+			Constants.INCOME_TICK_INTERVAL,
+			EventService.GetActiveEventId(),
+			QuestService.GetFriendCount,
+			QuestService.IsServerHypeActive()
+		)
 		for _, p in ipairs(Players:GetPlayers()) do
 			pushStateToUser(p.UserId)
 		end

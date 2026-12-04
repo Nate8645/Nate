@@ -1,48 +1,82 @@
-# TOOL_REGISTRY.md — Geprüfte Capability & Tool Registry
+# TOOL_REGISTRY — Auditierte OSS-Bibliotheken, CLI-Tools & Studio-Plugins (`v1.0.0-rc2`)
 
-**Stand:** 2026-12-04 (alle Versionen live gegen GitHub Releases API / npm verifiziert)  
-**Regel:** Ein Tool gilt **nur dann** als `OPERATIONAL`, wenn es in dieser Umgebung installiert **und** durch einen echten Funktionstest bestätigt wurde.
+> **Zero-Cost & Security Guard:** Jedes Tool wurde vor Integration auf Kompatibilität, Lizenz, Sicherheit, Wartungsstand und echten Nutzen geprüft. Keine unbestätigten Install-Skripte, keine bezahlten Plugins.
 
-## 1. Operational in dieser Arena.ai-Sandbox (getestet)
+---
 
-| Name | Version | Quelle / GitHub-Repo | Lizenz | Install-Status | Integrations-Status | Funktionstest (echt) | Tatsächliche Fähigkeiten | Einschränkungen |
-|---|---|---|---|---|---|---|---|---|
-| **Luau CLI (`luau`)** | `0.748` | `luau-lang/luau` | MIT | **INSTALLIERT** (aus Source kompiliert nach `/home/user/.local/bin/luau`) | Voll integriert (`scripts/run-luau-tests.py`) | **PASS** — 35/35 Spieltests + 1000-Tick-Benchmark (`96.64 ms`) | Echte Luau-VM mit nativem Codegen & `--!strict`-Syntax | Ohne Roblox-Engine-C++-API (über `tests/MockRoblox.luau` gemockt); `_G` readonly |
-| **Luau Compiler (`luau-compile`)** | `0.748` | `luau-lang/luau` | MIT | **INSTALLIERT** (`/home/user/.local/bin/luau-compile`) | Voll integriert (`scripts/run-tests.sh`) | **PASS** — 39/39 `.luau`-Dateien kompiliert (0 Syntaxfehler) | Echte Luau-Bytecode-Erzeugung & Syntaxprüfung | Keine semantische Roblox-API-Auflösung |
-| **Luau Analyzer (`luau-analyze`)** | `0.748` | `luau-lang/luau` | MIT | **INSTALLIERT** (`/home/user/.local/bin/luau-analyze`) | Voll integriert (`scripts/run-tests.sh`) | **PASS** — 7/7 standalone `--!strict`-Module + Negativtest (Typfehler erkannt) | Strikter Luau-New-Solver-Typechecker | Kennt ohne Roblox-`.d.luau` kein globales `game`/`script` (dafür `luau-lsp` lokal/CI) |
-| **StyLua** | `2.6.0` | `JohnnyMorganz/StyLua` (via npm `@johnnymorganz/stylua-bin`) | MPL-2.0 | **INSTALLIERT** (`/home/user/.local/bin/stylua`) | Voll integriert (`stylua.toml`, `scripts/run-tests.sh`, CI) | **PASS** — `stylua --check` auf allen 1st-Party-Dateien | Deterministische Luau-Codeformatierung | Keine Linting-/Logikprüfung |
-| **ProfileStore** | Commit `45c9847` (2025-07-31) | `MadStudioRoblox/ProfileStore` | Apache-2.0 | **VENDORED** (`src/server/Vendor/ProfileStore.luau`) | Voll integriert in `DataService.luau` | **PASS** — SHA-256 verifiziert & `luau-compile` (`35.680 B` Bytecode) | Session Locking, Auto-Save (300s), `MessagingService`-Konfliktlösung, GDPR | Echter DataStore-Write erst in Roblox Studio (API-Access AN) / Live-Server |
-| **RBXLX Place Builder** | `1.0.0` (custom) | `scripts/build-rbxlx.py` | MIT | **AKTIV** (Python 3.11 stdlib) | Voll integriert (`default.project.json`) | **PASS** — `releases/StealAndSurvive2027.rbxlx` erzeugt & XML-roundtrip-validiert (56 Instances, 35 Scripts) | Baut direkt öffenbare Roblox Studio `.rbxlx`-Dateien + `.zip`-Archiv | Kein binäres `.rbxl` (dafür `rojo build` auf Windows/CI) |
-| **Static Security Auditor** | `1.0.0` (custom) | `scripts/static-security-audit.py` | MIT | **AKTIV** (Python 3.11 stdlib) | Voll integriert (`scripts/run-tests.sh`, CI) | **PASS** — 34/34 Dateien, 0 Errors, 0 Warnings | Prüft `--!strict`, `loadstring`, `getfenv`, deprecated APIs, Secrets, Fake-IDs | Regex-basiert; ergänzt `selene` statt es zu ersetzen |
-| **Procedural WAV Synth** | `1.0.0` (custom) | `scripts/generate-audio.py` | MIT | **AKTIV** (Python 3.11 stdlib) | Voll integriert (`assets/audio/`) | **PASS** — 13 `.wav`-Dateien (44.1 kHz, 16-bit PCM) + `MANIFEST.json` | 100 % lizenzfreie originale SFX + nahtloser Ambient-Loop | Upload ins Roblox Creator Dashboard erfolgt manuell in Studio |
-| **Git & GitHub CLI** | `git 2.39.5` / `gh 2.23.0` | `git/git`, `cli/cli` | GPL-2.0 / MIT | **VORINSTALLIERT** | Authentifiziert als `Nate8645` | **PASS** — `gh auth status` & `gh api` erfolgreich | Versionskontrolle, PRs, Releases, GitHub API | `gh release download` durch Allowlist blockiert (`release-assets.githubusercontent.com`) |
-| **Python 3 / Node.js / g++** | `3.11.2` / `22.22.3` / `12.2.0` | System | PSF / MIT / GPL | **VORINSTALLIERT** | Build-, Test- & Audio-Pipelines | **PASS** | Skripte, npm-Pakete, C++-Kompilierung | Sandbox-Netzwerk-Allowlist |
+## 1. Vendored Luau-Bibliotheken (im Repository & SHA-256-verifiziert)
 
-## 2. Gepinnt für Windows & GitHub Actions CI (in Sandbox wegen Allowlist nicht binär installierbar)
+| Paket | Upstream / Commit | Lizenz | Zielpfad | SHA-256 | Test-Status |
+|---|---|---|---|---|---|
+| **ProfileStore** | `MadStudioRoblox/ProfileStore@45c9847` | Apache-2.0 | `src/server/Vendor/ProfileStore.luau` | `ad43737203688b8e88cab34ebe8c483000c157e53bfb41e35f1b49ee89d0c95f` | `luau-compile` OK |
+| **RbxUtil Signal** (`2.0.3`) | `Sleitnick/RbxUtil@5437776` | MIT | `src/shared/Vendor/Signal.luau` | `a2c3a044ad291f1b8ea7d9ab38147d0ca8807c22532a45f31f33c79b89b74124` | `luau-compile` + VM-Test PASS |
+| **RbxUtil Trove** (`1.8.0`) | `Sleitnick/RbxUtil@5437776` | MIT | `src/shared/Vendor/Trove.luau` | `6037d12780509f4d7b6119c437b29918f230c2b90344247d591c58179ecef4b1` | `luau-compile` + VM-Test PASS |
+| **RbxUtil Spring** (`1.0.0`) | `Sleitnick/RbxUtil@5437776` | MIT | `src/shared/Vendor/Spring.luau` | `9ed98ecff13288f8a196f9c3d6879752f6beac0bcb0b75eee2fce588d7417660` | `luau-compile` + VM-Test PASS |
+| **RbxUtil Shake** (`1.1.0`) | `Sleitnick/RbxUtil@5437776` | MIT | `src/shared/Vendor/Shake.luau` | `20a395f69fab19b27f0eda9297685470d78b30167e916f371173d931a5cf508c` | `luau-compile` + VM-Test PASS *(aktiv in `VisualEffectsController`!)* |
 
-> **Transparenz:** `gh release download` scheiterte in dieser Sandbox mit `EOF`, weil GitHub Release-Assets auf `release-assets.githubusercontent.com` weiterleiten (nicht in der Egress-Allowlist). Alle unten stehenden Tools sind **exakt gepinnt** in `rokit.toml`, automatisiert installiert durch `scripts/install-windows.ps1` und aktiv in `.github/workflows/ci.yml`. **Keine falsche Operational-Markierung!**
+Lizenzdateien liegen vollständig bei: `src/server/Vendor/ProfileStore.LICENSE` und `src/shared/Vendor/RbxUtil.LICENSE`.
 
-| Name | Gepinnte Version | GitHub-Repo | Lizenz | Sandbox-Status | Windows/CI-Status | Zweck |
-|---|---|---|---|---|---|---|
-| **Rokit** | `v1.2.0` | `rojo-rbx/rokit` | MIT | BLOCKIERT (Asset-Host) | Konfiguriert (`install-windows.ps1`, CI) | Moderner Toolchain-Manager (Nachfolger von Aftman/Foreman) |
-| **Rojo** | `v7.7.1` | `rojo-rbx/rojo` | MPL-2.0 | BLOCKIERT (Asset-Host) | Konfiguriert (`rokit.toml`, `default.project.json`) | Live-Sync mit Studio, `.rbxl`/`.rbxlx`-Build, `syncback`, `sourcemap` |
-| **Lune** | `v0.11.2` | `lune-org/lune` | MPL-2.0 | BLOCKIERT (Asset-Host) | Konfiguriert (`tests/lune_check.luau`, CI) | Standalone Luau-Runtime mit `@lune/roblox` Place-Deserialisierung |
-| **Selene** | `0.33.0` | `Kampfkarren/selene` | MPL-2.0 | BLOCKIERT (Asset-Host) | Konfiguriert (`selene.toml`, CI) | Roblox-spezifischer Luau-Linter |
-| **Luau Language Server** | `1.70.1` | `JohnnyMorganz/luau-lsp` | MIT | BLOCKIERT (Asset-Host) | Konfiguriert (`rokit.toml`, `.luaurc`) | VS-Code Autocomplete & volle Roblox-API-Typprüfung |
-| **Wally** | `v0.3.2` | `UpliftGames/wally` | MPL-2.0 | BLOCKIERT (Asset-Host) | Konfiguriert (`wally.toml`, `rokit.toml`) | Klassischer Roblox-Paketmanager |
-| **Pesde** | `v0.7.6+registry.0.2.4` | `pesde-pkg/pesde` | MIT | BLOCKIERT (Asset-Host) | Konfiguriert (`rokit.toml`) | Moderner Multi-Runtime-Paketmanager (Luau/Roblox/Lune) |
-| **Roblox Studio** | Aktuell (Windows/macOS) | Offiziell (Roblox) | Proprietär (kostenlos) | NICHT VERFÜGBAR (Linux) | Installationsanleitung in `docs/STUDIO_IMPORT_GUIDE.md` | 3D-Editor, Live-Playtest, Publishing, Asset Manager |
-| **Roblox Studio MCP Server** | Built-in (Update 4. Nov 2026) | Offiziell in Studio integriert | Proprietär (kostenlos) | NICHT VERFÜGBAR (lokal stdio) | `.mcp.json.example` bereit | KI-Direktsteuerung in Studio inkl. `open_cloud_invoke` (ersetzt archiviertes `studio-rust-mcp-server`!) |
+---
 
-## 3. Bewusst NICHT installiert (Evaluationsergebnis)
+## 2. 14-Repo Open-Source Audit (Phase 2)
 
-| Tool / Framework | Grund für Ablehnung / Zurückstellung |
-|---|---|
-| **Aftman / Foreman** | Veraltet; von **Rokit** abgelöst (schneller, offiziell von `rojo-rbx` gepflegt). |
-| **Knit Framework** | Offiziell in Wartungs-/Archiv-Status; reines modulares Service-Muster in Luau (`--!strict`) ist schneller, schlanker & zukunftssicherer. |
-| **ProfileService** | Vom Autor (`loleris`) zugunsten von **ProfileStore** abgekündigt. |
-| **studio-rust-mcp-server / boshyxd mcp** | Beide 2026 archiviert (April bzw. Juni 2026); ersetzt durch den **offiziellen in Roblox Studio integrierten MCP-Server**. |
-| **Blender** | In dieser Headless-Linux-Sandbox ohne GUI überdimensioniert; v1.0 nutzt performante prozedurale 3D-Modelle (`CreatureModelBuilder.luau`). Optional lokal für spätere Mesh-Upgrades (v1.2+) über `rbx-import-asset`. |
-| **Blink / Zap** | Sehr gut für 100-Spieler-Shooter, für 8-Spieler-Simulation mit gedrosseltem StateSync in v1.0 unnötige Build-Komplexität (kann bei Bedarf in v2.0 ergänzt werden). |
-| **TestEZ** | Durch eigenes leichtgewichtiges Luau-0.748-Harness (`tests/run_all.luau`) + `lune_check.luau` ersetzt, da TestEZ Roblox-Instance-Runtime voraussetzt. |
-| **Ungeprüfte npm-Wrapper (`rojo@2.0.0` etc.)** | Gemäß Zero-Cost-/Security-Guard nicht blind installiert — nur offizielle Upstream-Quellen verwendet. |
+| Repository | Kategorie | Lizenz | Entscheidung | Begründung |
+|---|---|---|---|---|
+| `Sleitnick/RbxUtil` | Utility (`Signal`, `Trove`, `Spring`, `Shake`) | MIT | ✅ **VENDORED (4 Module)** | Zero Runtime-Dependencies, aktiv gepflegt, direkt für Kamera-Shake/Cleanup/UI-Feel nutzbar |
+| `MadStudioRoblox/ProfileStore` | DataStore Session-Locking | Apache-2.0 | ✅ **VENDORED (Phase 1)** | Goldstandard 2026 für sichere Persistenz & Idempotenz |
+| `dphfox/Fusion` | Reaktive UI | MIT | 🟡 Evaluiert (v1.1+) | Top-Qualität (818★), aber eigenes leichtgewichtiges `Components.luau` läuft bereits mit 0 Overhead |
+| `centau/vide` | Reaktive UI | MIT | 🟡 Evaluiert (v1.1+) | Sehr schnell (353★), später bei noch komplexeren Inventaren interessant |
+| `Ukendio/jecs` | ECS Framework | MIT | 🟡 Evaluiert (v1.2+) | Relevant ab 500+ gleichzeitigen AI-Entities (aktuell ≤ 40) |
+| `howmanysmall/Janitor` | Cleanup | MIT | 🟡 Evaluiert | Durch `RbxUtil/Trove` abgedeckt |
+| `osyrisrblx/t` | Runtime Typechecking | MIT | 🟡 Evaluiert | Durch unser eigenes zero-dep `Sanitizer.luau` abgedeckt |
+| `ffrostfall/ByteNet` | Binary Networking | MIT | 🟡 Evaluiert (v1.2+) | Buffer-Kompression sinnvoll bei Action-Combat; aktuelle Remote-Frequenz sehr niedrig |
+| `seaofvoices/darklua` | Bundler/Optimizer | MIT | 🟡 Evaluiert | Optional für spätere Release-Builds |
+| `SirMallard/Iris` | ImGui Debug UI | MIT | 🟡 Evaluiert | Praktisch für optionale Studio-Debug-Overlays |
+| `Sleitnick/rbxcloud` | Open Cloud CLI | MIT | 🟡 Evaluiert | Durch offizielles Studio-MCP `open_cloud_invoke` (Nov 2026) weitgehend ersetzt |
+| `blake-mealey/mantle` | Infrastructure-as-Code | MIT | 🟡 Evaluiert | Optional für Multi-Environment-Staging (`dev`/`prod`) |
+| `1ForeverHD/ZonePlus` | Zonen-Erkennung | MIT | 🟡 Evaluiert | Biom-Erkennung läuft bereits extrem sparsam per 1 Hz Distanz-Check |
+| `1ForeverHD/TopbarPlus` | Topbar-UI | `NOASSERTION` | ❌ **ABGELEHNT** | Unklare Lizenzmetadaten im Audit |
+| `PepeElToro41/ui-labs` | UI Storybook | **GPL-3.0** | ❌ **ABGELEHNT** | Copyleft-Lizenz inkompatibel mit proprietärer/freier Game-Distribution |
+
+---
+
+## 3. Gepinnte CLI-Toolchain (`rokit.toml` / `wally.toml`)
+
+| Tool | Gepinnte Version | Zweck | Sandbox | Windows (`INSTALL-TOOLS.ps1`) |
+|---|---:|---|---|---|
+| `rokit` | `1.2.0` | Toolchain-Manager | — | Prüft & überspringt falls vorhanden |
+| `rojo` | `7.7.1` | Live-Sync & `.rbxl`-Build | — | via `rokit install` |
+| `stylua` | `2.6.0` | Code-Formatter | ✅ aktiv (`/home/user/.local/bin`) | via `rokit install` |
+| `luau` / `luau-compile` / `luau-analyze` | `0.748` | Compiler, Strict Check, VM | ✅ aktiv (`/home/user/.local/bin`) | optional |
+| `selene` | `0.33.0` | Luau Static Linter | — | via `rokit install` |
+| `lune` | `0.11.2` | Standalone Luau Runtime | — | via `rokit install` |
+| `luau-lsp` | `1.70.1` | IDE Language Server | — | via `rokit install` |
+| `wally` | `0.3.2` | Luau Package Manager | — | via `rokit install` |
+| `pesde` | `0.7.6` | Moderner Luau Registry Client | — | optional |
+| `blink` | `0.18.9` | IDL Network Compiler | — | optional |
+
+---
+
+## 4. Kuratierte KOSTENLOSE Roblox Studio Plugins (2026, optional)
+
+- **Arc** (OSS VFX Timeline Animator, Sep 2026) — für noch spektakulärere Boss-/Event-Partikel
+- **Building Tools by F3X** — schnelles Finetuning von Biom-Prop-Details
+- **Stravant GapFill & Extrude** (MIT) & **ResizeAlign** — saubere Übergänge & Kanten
+- **Archimedes** — präzise Bögen, Portal-Ringe & geschwungene Wege
+- **Brushtool 2.1** — schnelles Streuen von Kristallen & Pflanzen
+- **AutoScale Lite** — Mobile-/Tablet-UI-Skalierung prüfen
+- **Camera Light** (`sleitnick`) — Studio-Arbeitslicht beim Bauen
+- **Elttob Reclass** — schnelles Umwandeln von Instanz-Klassen
+
+*Ausgeschlossen (kostenpflichtig / Zero-Cost Guard):* *Moon Animator 2* ($19.99), *VFX Forge* ($24.99).
+
+---
+
+## 5. Windows Studio Bridge & Official MCP Skripte (Root)
+
+- `START-ROBLOX.ps1` — 1-Klick-Startmenü mit Live-Statuscheck
+- `INSTALL-TOOLS.ps1` — Idempotenter Installer (**überspringt bereits installierte Programme!**)
+- `BUILD-GAME.ps1` — Baut `.rbxlx`, `.rbxl` (wenn Rojo vorhanden) & `SourceKit.zip` + SHA-256
+- `CONNECT-STUDIO.ps1` — Prüft **Official Roblox Studio MCP (`%LOCALAPPDATA%\Roblox\mcp.bat`)**, legt lokales `.mcp.json` (gitignored, 0 Secrets) an & startet `rojo serve`
+- `RUN-TESTS.ps1` — Führt alle lokal installierten Checks & Security-Audit aus
+- `RELEASE-CHECK.ps1` — Pre-Release-Gate (XML, IDs, Policy, Lizenzen, Secrets) — **veröffentlicht niemals automatisch!**

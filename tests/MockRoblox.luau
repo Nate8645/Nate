@@ -68,6 +68,7 @@ local Vector3Lib = {
 		return setmetatable({ X = x or 0, Y = y or 0, Z = z or 0 }, Vector3MT)
 	end,
 	zero = setmetatable({ X = 0, Y = 0, Z = 0 }, Vector3MT),
+	one = setmetatable({ X = 1, Y = 1, Z = 1 }, Vector3MT),
 }
 
 -- Vector2
@@ -117,6 +118,27 @@ local CFrameLib = {
 local Color3Lib = {
 	fromRGB = function(r, g, b)
 		return { R = (r or 0) / 255, G = (g or 0) / 255, B = (b or 0) / 255 }
+	end,
+	fromHSV = function(h, s, v)
+		local hh = (h % 1) * 6
+		local c = v * s
+		local x = c * (1 - math.abs(hh % 2 - 1))
+		local m = v - c
+		local r, g, b = 0, 0, 0
+		if hh < 1 then
+			r, g, b = c, x, 0
+		elseif hh < 2 then
+			r, g, b = x, c, 0
+		elseif hh < 3 then
+			r, g, b = 0, c, x
+		elseif hh < 4 then
+			r, g, b = 0, x, c
+		elseif hh < 5 then
+			r, g, b = x, 0, c
+		else
+			r, g, b = c, 0, x
+		end
+		return { R = r + m, G = g + m, B = b + m }
 	end,
 	new = function(r, g, b)
 		return { R = r or 0, G = g or 0, B = b or 0 }
@@ -504,6 +526,40 @@ function MockRoblox.CreateEnvironment()
 			Play = function() end,
 		}
 	end
+	function tweenSvc:SmoothDamp(current, target, velocity, smoothTime, maxSpeed, dt)
+		local st = math.max(0.0001, smoothTime or 0.1)
+		local delta = dt or 0.016
+		local omega = 2 / st
+		local x = omega * delta
+		local exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x)
+		local change = current - target
+		if maxSpeed and maxSpeed < math.huge and type(change) == "number" then
+			local maxChange = maxSpeed * st
+			change = math.clamp(change, -maxChange, maxChange)
+		end
+		local temp = (velocity + omega * change) * delta
+		local newVel = (velocity - omega * temp) * exp
+		local output = (current - change) + (change + temp) * exp
+		return output, newVel
+	end
+
+	local runSvc = makeService("RunService")
+	runSvc.Heartbeat = newSignal()
+	runSvc.RenderStepped = newSignal()
+	function runSvc:IsRunning()
+		return true
+	end
+	function runSvc:IsStudio()
+		return false
+	end
+	function runSvc:IsClient()
+		return false
+	end
+	function runSvc:IsServer()
+		return true
+	end
+	function runSvc:BindToRenderStep() end
+	function runSvc:UnbindFromRenderStep() end
 
 	function gameObj:GetService(name)
 		return services[name] or makeService(name)
@@ -515,13 +571,71 @@ function MockRoblox.CreateEnvironment()
 			return dt or 0.016
 		end,
 		spawn = function(fn, ...)
-			-- In deterministic tests, avoid spinning infinite server loops automatically
+			if type(fn) == "thread" then
+				coroutine.resume(fn, ...)
+				return fn
+			end
+			-- Execute RbxUtil Signal coroutine runners inline; defer infinite server loops
 			table.insert(delayedTasks, { fn = fn, args = { ... } })
+			return fn
+		end,
+		defer = function(fn, ...)
+			if type(fn) == "thread" then
+				coroutine.resume(fn, ...)
+				return fn
+			end
+			table.insert(delayedTasks, { fn = fn, args = { ... } })
+			return fn
 		end,
 		delay = function(sec, fn, ...)
 			table.insert(delayedTasks, { delay = sec, fn = fn, args = { ... } })
+			return fn
+		end,
+		cancel = function(_thr) end,
+	}
+
+	local RandomLib = {
+		new = function(_seed)
+			local r = {}
+			function r:NextNumber(minV, maxV)
+				local a = minV or 0
+				local b = maxV or 1
+				return a + math.random() * (b - a)
+			end
+			function r:NextInteger(minV, maxV)
+				return math.random(minV, maxV)
+			end
+			return r
 		end,
 	}
+
+	local function mockTypeof(v)
+		if type(v) == "table" then
+			local mt = getmetatable(v)
+			if mt == Vector3MT then
+				return "Vector3"
+			end
+			if mt == CFrameMT then
+				return "CFrame"
+			end
+			-- Use pcall/rawget because strict classes like RbxUtil Signal error on unknown __index keys
+			local okCls, cls = pcall(function()
+				return v.ClassName
+			end)
+			if okCls and type(cls) == "string" then
+				local okIsA, isAFn = pcall(function()
+					return v.IsA
+				end)
+				if okIsA and type(isAFn) == "function" then
+					return "Instance"
+				end
+			end
+			if rawget(v, "Connected") ~= nil and type(rawget(v, "Disconnect")) == "function" then
+				return "RBXScriptConnection"
+			end
+		end
+		return typeof(v)
+	end
 
 	local moduleCache = {}
 	local customEnv
@@ -561,8 +675,12 @@ function MockRoblox.CreateEnvironment()
 		NumberSequenceKeypoint = NumberSequenceKeypointLib,
 		NumberRange = NumberRangeLib,
 		TweenInfo = TweenInfoLib,
+		Random = RandomLib,
 		Enum = EnumLib,
 		task = taskLib,
+		typeof = mockTypeof,
+		time = os.clock,
+		tick = os.clock,
 		require = rbxRequire,
 		warn = function(...)
 			local parts = {}
@@ -579,9 +697,16 @@ function MockRoblox.CreateEnvironment()
 		p.DisplayName = name
 		p.Kicked = false
 		p.KickReason = nil
+		p._friends = {}
 		function p:Kick(reason)
 			p.Kicked = true
 			p.KickReason = reason
+		end
+		function p:IsFriendsWith(otherUserId)
+			return p._friends[otherUserId] == true
+		end
+		function p:SetFriendForTesting(otherUserId, isFriend)
+			p._friends[otherUserId] = isFriend == true
 		end
 
 		local char = createInstance("Model", name)

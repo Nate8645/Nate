@@ -209,6 +209,9 @@ class RbxlxBuilder:
 def build_source_zip() -> None:
     exclude_dirs = {
         ".git",
+        ".arena",
+        ".cache",
+        ".local",
         ".tools",
         ".rokit",
         "node_modules",
@@ -218,6 +221,7 @@ def build_source_zip() -> None:
         "out",
         "Packages",
         "ServerPackages",
+        "Unselected files",
     }
     count = 0
     with zipfile.ZipFile(OUT_ZIP, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:

@@ -1,47 +1,33 @@
-# RELEASE_CHECKLIST.md — Go-Live-Checkliste (`v1.0.0`)
+# RELEASE_CHECKLIST — STEAL & SURVIVE 2027 (`v1.0.0-rc2` → `v1.0.0` Live)
 
-## A. Code, Architektur & Sicherheit (bereits lokal erledigt)
-- [x] Alle 34 First-Party `.luau`-Dateien mit `--!strict` versehen
-- [x] `stylua --check` ohne Fehler bestanden
-- [x] `luau-compile 0.748` auf allen 39 `.luau`-Dateien ohne Syntaxfehler
-- [x] `scripts/static-security-audit.py`: 0 Errors, 0 Warnings
-- [x] `tests/run_all.luau`: **35 / 35** Tests bestanden (inkl. Anti-Dupe, Idempotency, Fair-Raid, 100+ Kreaturen, Fuzzing)
-- [x] 8-Spieler × 1.000-Ticks Benchmark: `96.64 ms` (`0.097 ms/Tick`)
-- [x] `ServerScriptService.LoadStringEnabled = false` & `HttpService.HttpEnabled = false`
-- [x] Vendored `ProfileStore` (Apache-2.0) + Lizenzdatei enthalten
-- [x] `releases/StealAndSurvive2027.rbxlx` gebaut & XML-roundtrip-validiert
-- [x] `releases/StealAndSurvive2027-SourceKit.zip` gebaut
+## Phase A — Automatisierte lokale Gates (ERLEDIGT ✅)
+- [x] StyLua Formatting (`stylua --check src/ tests/ --glob '!src/**/Vendor/**'`)
+- [x] Luau Bytecode Compilation (`46 / 46` `.luau`-Dateien, 0 Syntaxfehler)
+- [x] `luau-analyze --mode=strict` (`9 / 9` reine Standalone-Module, 0 TypeErrors)
+- [x] Statisches Security- & Anti-Pattern-Audit (`37 / 37` First-Party-Dateien, 0 Errors, 0 Warnings)
+- [x] Lokale Luau 0.748 VM Unit- & Integrationstests (**`55 / 55 PASS`**, inkl. `Sleitnick/RbxUtil`)
+- [x] 8-Spieler Performance-Benchmark (`94,37 ms` / 1.000 Ticks = **`0.094 ms/tick`**)
+- [x] `releases/StealAndSurvive2027.rbxlx` gebaut & per XML-Roundtrip validiert (`64` Instanzen, `42` Scripts)
+- [x] `releases/StealAndSurvive2027-SourceKit.zip` gebaut & vollständig gepackt
+- [x] 0 Fake Game-Pass-/Dev-Product-IDs (`ID = 0`), 0 Paid Random Items, 0 Pay-to-Win, 0 Secrets
+- [x] OSS-Lizenzen beigelegt (`ProfileStore.LICENSE` Apache-2.0, `RbxUtil.LICENSE` MIT)
+- [x] 6 Windows Studio Bridge PowerShell-Skripte im Root angelegt (Skip-Already-Installed!)
+- [x] Fremde Projekte im Repo (`.claude-plugin/`, `ultra-enterprise-os/`, alte Skills) **unverändert**
+- [x] GitHub Pre-Release `v1.0.0-rc2` gepusht & Downloads byte-verifiziert
 
-## B. Windows / Roblox Studio Integration (vor Veröffentlichung)
-- [ ] Optional: `.\scripts\install-windows.ps1 -ConfigureMcp -BuildPlace` ausgeführt
-- [ ] `selene src/` und `lune run tests/lune_check.luau` ohne Fehler (lokal oder GitHub Actions CI)
-- [ ] Place in Roblox Studio geöffnet & `scripts/studio-setup.luau` in Command Bar ausgeführt
-- [ ] Solo Playtest (F5): 0 rote Fehler im Output
-- [ ] Lokaler Multiplayer-Test (2 Clients): Gate-Breach, Raid-Alarm, Intercept, Holo-Echo, Shield-Block
-- [ ] Mobile Device Emulator getestet (iPhone/Android Portrait & Landscape, Low-GFX Toggle, Touch-Buttons)
-- [ ] Gamepad-Steuerung geprüft (`Q/B`, `F/Y`, `B/DPadDown`)
-- [ ] **Game Settings → Avatar → Avatar Type = `R15`** (zwingend für U.S. 18+ DevEx $0.0054 Rate!)
-- [ ] **Game Settings → Security → Enable Studio Access to API Services = `ON`** & Save/Rejoin getestet
+## Phase B — Echte Roblox Studio QA auf Windows PC (OFFEN ⬜)
+- [ ] `.\START-ROBLOX.ps1` → `StealAndSurvive2027.rbxlx` öffnen
+- [ ] **S1–S12** in [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md) vollständig abhaken (`0 / 12`)
+- [ ] **Game Settings → Avatar → R15** festlegen (U.S. 18+ DevEx `$0.0054/R$`)
+- [ ] **Game Settings → Security → Enable Studio Access to API Services** (für `ProfileStore`)
+- [ ] Optional: `.\CONNECT-STUDIO.ps1` testen (Rojo Live-Sync + `%LOCALAPPDATA%\Roblox\mcp.bat`)
+- [ ] Echte Studio-Screenshots aufnehmen (ersetzen AI-Konzeptbilder `preview_*.png` & optional `thumbnail_1_heist.png`)
 
-## C. Assets & Monetarisierung (Creator Dashboard)
-- [ ] 13 `.wav`-Dateien aus `assets/audio/` hochgeladen & `rbxassetid://...` in `AudioConfig.luau` eingetragen
-- [ ] 5 Game Passes erstellt (`VIP`, `CREATURE_SKINS`, `THEME_PACK`, `EMOTES_TRAILS`, `NAMETAGS`) → IDs in `Monetization.luau`
-- [ ] 5 Developer Products erstellt (`SERVER_BOSS_SUMMON`, `SERVER_PARTY_SURGE`, `SHIELD_SKIN_AURORA`, `SHARD_PACK_SMALL`, `CREATOR_TIP_JAR`) → IDs in `Monetization.luau`
-- [ ] **Regional Pricing** für alle Passes & Produkte im Creator Dashboard aktiviert
-- [ ] Studio Test-Käufe durchgeführt & Idempotenz im Output bestätigt
-- [ ] Spiel-Icon (`assets/marketing/game_icon.png`) hochgeladen
-- [ ] 3 Thumbnails (`assets/marketing/thumbnail_1..3.png`) hochgeladen & Moderationsstatus *Approved* bestätigt
-
-## D. Compliance & Store-Seite
-- [ ] **Content Maturity Questionnaire** wahrheitsgemäß ausgefüllt (**Paid Random Items = NEIN**, **Simulated Gambling = NEIN**)
-- [ ] Player Emulator für regulierte Regionen (UK, NL, BE, AU, BR) kurz geprüft
-- [ ] Max. Servergröße auf **8 Spieler** gestellt (passend zu 8 Plots!)
-- [ ] Spielname & SEO-Beschreibung aus `docs/MARKETING_KIT.md` eingetragen
-- [ ] Optional: Private Server aktiviert (`15 R$/Monat` oder kostenlos)
-- [ ] **Explizite Nutzerfreigabe** erhalten → Access von *Private* auf **Public** stellen!
-
-## E. Tag-1 nach Launch
-- [ ] Creator Hub → *Analytics → Acquisition / Onboarding Funnel* prüfen (Ziel: >75 % Step 2)
-- [ ] Server-Error-Rate im *Performance / Error Report* Dashboard prüfen (<0.5 % Ziel)
-- [ ] Erste 3 TikToks / YouTube Shorts gemäß `docs/MARKETING_KIT.md` veröffentlichen
-- [ ] Erstes Samstags-Update (`v1.1`) einplanen
+## Phase C — Creator Hub & Live-Publish (NUR nach expliziter Nutzer-Freigabe ⬜)
+- [ ] Privaten Erst-Publish auf Roblox auslösen
+- [ ] 13 WAV-Dateien aus `assets/audio/` im Creator Hub hochladen → IDs in `AudioConfig.luau`
+- [ ] 7 Game Passes & 7 Dev Products gemäß `MONETIZATION.md` anlegen → **Regional Pricing** aktivieren → IDs in `Monetization.luau`
+- [ ] `.\BUILD-GAME.ps1` + `.\RELEASE-CHECK.ps1 -AllowConfiguredIds` ausführen
+- [ ] Studio-Test **S11** (Live Dynamic Pricing + Testkauf + Idempotenz + Celebration) verifizieren
+- [ ] Maturity & Compliance Questionnaire im Creator Hub ausfüllen (0 Paid Random Items!)
+- [ ] Experience auf **Public** schalten & v1.0.0 Release-Notes veröffentlichen

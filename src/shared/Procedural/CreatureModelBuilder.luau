@@ -8,6 +8,8 @@
 	and mobile-friendly particle effects.
 ]]
 
+local CollectionService = game:GetService("CollectionService")
+local Constants = require(script.Parent.Parent.Constants)
 local Rarities = require(script.Parent.Parent.Config.Rarities)
 local Creatures = require(script.Parent.Parent.Config.Creatures)
 local Types = require(script.Parent.Parent.Types)
@@ -72,6 +74,19 @@ local function addEyes(
 		Enum.Material.Neon,
 		Enum.PartType.Ball
 	)
+	local function addCatchlight(xOffset: number)
+		makePart(
+			model,
+			"EyeGlint",
+			Vector3.new(size * 0.34, size * 0.34, size * 0.16),
+			headCF * CFrame.new(xOffset + size * 0.14, size * 0.28, eyeOffsetZ - size * 0.24),
+			Color3.fromRGB(255, 255, 255),
+			Enum.Material.Neon,
+			Enum.PartType.Ball
+		)
+	end
+	addCatchlight(-spacing)
+	addCatchlight(spacing)
 end
 
 export type BuildOptions = {
@@ -101,6 +116,10 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 		scale *= 1.48
 	elseif variant == "Radiant" then
 		scale *= 1.22
+	elseif variant == "Prismatic" then
+		scale *= 1.28
+	elseif variant == "Voidtouched" then
+		scale *= 1.32
 	end
 
 	local primary = toColor3(def.PrimaryColor)
@@ -117,6 +136,15 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	elseif variant == "Radiant" then
 		accent = Color3.fromRGB(255, 136, 255)
 		bodyMat = Enum.Material.Glass
+	elseif variant == "Prismatic" then
+		primary = Color3.fromRGB(122, 255, 242)
+		accent = Color3.fromRGB(255, 166, 255)
+		bodyMat = Enum.Material.Glass
+	elseif variant == "Voidtouched" then
+		primary = Color3.fromRGB(20, 12, 36)
+		secondary = Color3.fromRGB(118, 34, 198)
+		accent = Color3.fromRGB(238, 72, 255)
+		bodyMat = Enum.Material.Neon
 	end
 
 	if options.SkinId == "crystal_frost" then
@@ -127,6 +155,10 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	elseif options.SkinId == "starlight_gold" then
 		accent = Color3.fromRGB(255, 232, 118)
 		bodyMat = Enum.Material.Metal
+	elseif options.SkinId == "astral_ink" then
+		primary = Color3.fromRGB(16, 18, 42)
+		accent = Color3.fromRGB(114, 255, 246)
+		bodyMat = Enum.Material.Glass
 	end
 
 	if options.IsEcho then
@@ -160,7 +192,7 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 
 	local shape = def.BodyShape
 
-	if shape == "fox" or shape == "lion" then
+	if shape == "fox" or shape == "lion" or shape == "stag" then
 		-- Torso
 		makePart(
 			model,
@@ -257,6 +289,30 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 				Enum.PartType.Cylinder,
 				0.18
 			)
+		elseif shape == "stag" then
+			-- Branching luminous crystal antlers for Glimmerstag
+			for _, side in ipairs({ -1, 1 }) do
+				makePart(
+					model,
+					if side < 0 then "AntlerBaseL" else "AntlerBaseR",
+					Vector3.new(0.22, 1.35, 0.22) * scale,
+					headCF
+						* CFrame.new(side * 0.55 * scale, 1.05 * scale, 0.05 * scale)
+						* CFrame.Angles(math.rad(-14), 0, math.rad(-side * 28)),
+					accent,
+					Enum.Material.Neon
+				)
+				makePart(
+					model,
+					if side < 0 then "AntlerTipL" else "AntlerTipR",
+					Vector3.new(0.18, 0.95, 0.18) * scale,
+					headCF
+						* CFrame.new(side * 1.02 * scale, 1.48 * scale, -0.1 * scale)
+						* CFrame.Angles(math.rad(16), 0, math.rad(-side * 12)),
+					accent,
+					Enum.Material.Neon
+				)
+			end
 		end
 	elseif shape == "dragon" or shape == "phoenix" or shape == "moth" or shape == "owl" then
 		-- Winged creature body
@@ -560,7 +616,7 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	-- Evolution crown halo for Mk.II / Mk.III or Mythic+ creatures
 	if stage >= 2 or (rarity and rarity.Order >= 6) then
 		local haloSize = (1.6 + stage * 0.35) * scale
-		makePart(
+		local halo = makePart(
 			model,
 			"CrownHalo",
 			Vector3.new(0.14, haloSize, haloSize),
@@ -570,6 +626,42 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 			Enum.PartType.Cylinder,
 			0.2
 		)
+		if variant == "Prismatic" then
+			CollectionService:AddTag(halo, Constants.TAG_PRISMATIC_PART)
+		end
+	end
+
+	-- Spectacular Mutation auras (Prismatic rainbow shell / Voidtouched glitch cubes!)
+	if variant == "Prismatic" then
+		local prismRing = makePart(
+			model,
+			"PrismaticAuraRing",
+			Vector3.new(0.16, 2.95 * scale, 2.95 * scale),
+			originCF * CFrame.Angles(math.rad(28), 0, math.rad(90)),
+			Color3.fromRGB(112, 255, 236),
+			Enum.Material.Neon,
+			Enum.PartType.Cylinder,
+			0.25
+		)
+		CollectionService:AddTag(prismRing, Constants.TAG_PRISMATIC_PART)
+	elseif variant == "Voidtouched" then
+		for i = 1, 4 do
+			local ang = (i / 4) * math.pi * 2
+			makePart(
+				model,
+				`VoidCube_{i}`,
+				Vector3.new(0.42, 0.42, 0.42) * scale,
+				originCF
+					* CFrame.new(
+						math.cos(ang) * 1.9 * scale,
+						(i % 2 == 0 and 0.65 or -0.25) * scale,
+						math.sin(ang) * 1.9 * scale
+					)
+					* CFrame.Angles(math.rad(35), ang, math.rad(35)),
+				Color3.fromRGB(224, 68, 255),
+				Enum.Material.Neon
+			)
+		end
 	end
 
 	-- Soft point light (capped range for mobile GPU performance)

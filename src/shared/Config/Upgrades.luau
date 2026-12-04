@@ -209,6 +209,28 @@ local THEMES: { [string]: ThemeDefinition } = {
 		RequiresVip = false,
 		RequiresPassKey = "THEME_PACK",
 	},
+	aurora_citadel = {
+		Id = "aurora_citadel",
+		Name = "Aurora Citadel",
+		FloorColor = { 20, 34, 52 },
+		WallColor = { 34, 68, 92 },
+		NeonColor = { 84, 255, 214 },
+		SecondaryNeon = { 148, 128, 255 },
+		ShardCost = 140,
+		RequiresVip = false,
+		RequiresPassKey = "THEME_PACK",
+	},
+	prism_palace = {
+		Id = "prism_palace",
+		Name = "Prism Palace",
+		FloorColor = { 34, 28, 56 },
+		WallColor = { 62, 52, 98 },
+		NeonColor = { 255, 232, 134 },
+		SecondaryNeon = { 118, 252, 255 },
+		ShardCost = 0,
+		RequiresVip = false,
+		RequiresPassKey = "SUPPORTER_BUNDLE",
+	},
 }
 
 local DECORATIONS: { [string]: DecorationDefinition } = {
@@ -290,9 +312,31 @@ local TROPHIES: { [string]: TrophyDefinition } = {
 	codex_master = {
 		Id = "codex_master",
 		Name = "Nexus Master",
-		RequirementText = "Discover all 15 launch creatures in the Codex.",
+		RequirementText = "Discover all 20 launch creatures in the Codex.",
 		Color = { 255, 242, 150 },
 	},
+	daily_champ = {
+		Id = "daily_champ",
+		Name = "Daily Spark",
+		RequirementText = "Complete 3 voluntary daily challenges.",
+		Color = { 98, 248, 198 },
+	},
+	mission_hero = {
+		Id = "mission_hero",
+		Name = "Server Uniter",
+		RequirementText = "Help finish a cooperative Server Mission.",
+		Color = { 255, 168, 86 },
+	},
+}
+
+local PRESTIGE_TITLES: { string } = {
+	"Rift Rookie",
+	"Neon Architect",
+	"Vault Vanguard",
+	"Starlight Luminary",
+	"Nexus Sovereign",
+	"Cosmic Mythmaker",
+	"Rift Eternal",
 }
 
 local Upgrades = {
@@ -301,6 +345,7 @@ local Upgrades = {
 	Themes = THEMES,
 	Decorations = DECORATIONS,
 	Trophies = TROPHIES,
+	PrestigeTitles = PRESTIGE_TITLES,
 }
 
 function Upgrades.GetCost(trackId: string, currentLevel: number): number?

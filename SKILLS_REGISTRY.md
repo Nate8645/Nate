@@ -1,9 +1,9 @@
-# SKILLS_REGISTRY — Projekt-Skills & Roblox-Studio-MCP-Skills (`v1.0.0-rc2`)
+# SKILLS_REGISTRY — Projekt-Skills & Roblox-Studio-MCP-Skills (`v2.0.0-rc1`)
 
 > Bestehende Repository-Skills außerhalb dieses Projekts bleiben vollständig unverändert.
 
 ## 1. Projekt-Skill (im Repo aktiv)
-- **`.claude/skills/steal-survive-roblox/SKILL.md`** — Maßgeschneiderter Engineering-Skill für *STEAL & SURVIVE 2027* (`v1.0.0-rc2`):
+- **`.claude/skills/steal-survive-roblox/SKILL.md`** — Maßgeschneiderter Engineering-Skill für *STEAL & SURVIVE 2027* (`v2.0.0-rc1`, 60 `src/`-Module, 314 VM-Tests, 13 Windows-Bridge-Skripte, 32 Root-Memory-Docs):
   - Server-authoritative Luau `--!strict` Architektur (`src/shared`, `src/server`, `src/client`, `src/ui`)
   - Nutzung der vendored Module (`ProfileStore`, `RbxUtil/{Signal,Trove,Spring,Shake}`)
   - Schema-v2-Konventionen (`CodexMutations`, `Quests`, `Seasons`, `TutorialCompleted`)

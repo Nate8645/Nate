@@ -2,13 +2,14 @@
 
 > **Grundsatz:** 100 % organisches, ehrliches Wachstum. **Keine Bots, keine Fake-Reviews, kein Spam, kein Zwang zum Teilen oder Kaufen.**
 
-> **Transparenz-Hinweis zu den 6 PNG-Dateien in `assets/marketing/` (`v1.0.0-rc2`):**
-> - `game_icon.png` — Spiel-Icon (textfrei, AI-generiertes Artwork)
-> - `thumbnail_1_heist.png` — Thumbnail 1 *(Hinweis: enthält klassisches Münz-Motiv — optional vor Live-Launch anpassen)*
-> - `thumbnail_2_creatures.png` — Thumbnail 2 (Kreaturen & Mutationen)
-> - `thumbnail_3_boss_meteor.png` — Thumbnail 3 (Co-op Void Boss & Meteor-Event)
-> - `preview_nexus_lobby.png` — **AI Look-Dev Konzeptvorschau (KEIN echter Roblox-Studio-Screenshot!)** — nach Studio-Test `S2` durch echten Screenshot ersetzen!
-> - `preview_biomes_bases.png` — **AI Look-Dev Konzeptvorschau (KEIN echter Roblox-Studio-Screenshot!)** — nach Studio-Test `S2` durch echten Screenshot ersetzen!
+> **Transparenz-Hinweis zu den 7 PNG-Dateien in `assets/marketing/` (`v2.0.0-rc1`):**
+> - **`game_logo.png` (NEU v2.0)** — 1:1 textfreies Astral-Schild-Emblem (Cyber-Fox, Portalring, Hex-Dome-Schild, Starlight-Prism) — **AI Concept Art (KEIN echter Roblox-Studio-Screenshot!)**
+> - `game_icon.png` — Spiel-Icon (textfrei, AI-Konzeptkunst)
+> - `thumbnail_1_heist.png` — Thumbnail 1 *(AI-Konzeptkunst — **Münz-Motiv vor Live-Launch durch echten Studio-Screenshot ersetzen!**)*
+> - `thumbnail_2_creatures.png` — Thumbnail 2 (AI-Konzeptkunst — Kreaturen & Mutationen)
+> - `thumbnail_3_boss_meteor.png` — Thumbnail 3 (AI-Konzeptkunst — Co-op Void Boss & Meteor-Event)
+> - `preview_nexus_lobby.png` — **AI Look-Dev Konzeptvorschau (KEIN echter Roblox-Studio-Screenshot!)** — nach `S2` ersetzen!
+> - `preview_biomes_bases.png` — **AI Look-Dev Konzeptvorschau (KEIN echter Roblox-Studio-Screenshot!)** — nach `S2` ersetzen!
 
 ---
 
@@ -27,10 +28,10 @@
 
 Step down your glowing neon highway into the Central Nexus Rift, grab rare creatures, build a 3-floor futuristic vault, pull off thrilling base heists, and team up when disasters strike!
 
-🧬 15 ORIGINAL CREATURES (8 RARITIES)
-• Common, Uncommon, Rare, Epic, Legendary, Mythic, Divine & SECRET!
-• Hunt free Giant (2x), Golden (2.5x) & Radiant (4x) world variants!
-• Fuse 3 matching creatures for guaranteed Mk.I → Mk.II → Mk.III evolutions (NO paid lootboxes!).
+🧬 50 ORIGINAL CREATURES (10 RARITIES, 150 EVOLUTIONS!)
+• Common, Uncommon, Rare, Epic, Legendary, Mythic, Divine, SECRET, Cosmic & TRANSCENDENT!
+• Hunt 12 FREE world mutations (1x Normal → 10x CELESTIAL!) — NO paid lootboxes!
+• Fuse 3 matching creatures for guaranteed Mk.I → Mk.II → Mk.III evolutions + 12 deterministic crafting recipes!
 
 🛡️ THRILLING & FAIR RAIDS (NO PERMANENT LOSS!)
 • Breach rival laser gates to snatch up to 22% of their uncollected Vault Core — or copy an unlocked Holo-Echo bounty!
@@ -116,3 +117,83 @@ Step down your glowing neon highway into the Central Nexus Rift, grab rare creat
 3. **Micro-Creator-Outreach (ehrlich & kostenlos):** 15–20 kleine Roblox-YouTuber/TikToker (1k–25k Follower) freundlich anschreiben — Fokus auf *„Fair Heist ohne permanenten Verlust + Co-op Boss + wöchentliche Updates“*.
 4. **Wöchentlicher Samstags-Zyklus:** Jedes Update über Roblox **Events (Notify Me)** ankündigen (kostenloser offizieller Push-Kanal von Roblox!).
 5. **Feedback-Schleife:** In-Game-Button `Feedback` (`FeedbackService.luau`) sammelt strukturierte Ideen (`CreatureIdea`, `BugReport`, `BalanceNote`, `MobileUX`) — jede Woche 1 Community-Kreaturenidee im nächsten Samstags-Update nennen!
+
+---
+
+## 7. Erweiterter v2.0 Content-Katalog (5 Icon-, 10 Thumbnail-, +20 TikTok-, +20 Shorts- & 10 Creator-Collab-Ideen)
+
+### 5 Icon-Konzepte (A/B-Test-fähig, textfrei, 1:1)
+1. **Astral Cyber-Fox Shield (`game_logo.png` Vorlage)** — Cyan/Gold-Emblem, Portalring, Hex-Dome-Schild.
+2. **Celestial vs. Raider Split** — Links goldene Kreatur im Schild, rechts überraschter R15-Avatar mit Holo-Echo.
+3. **Transcendent Silhouette Mystery** — Strahlendes Prisma mit schattierter 0,10%-Kreatur & Neon-Rimlight.
+4. **Co-op Boss Eye** — Leuchtendes Void-Titan-Auge reflektiert 3 bunte Spieler-Schilde.
+5. **10x Mutation Showcase** — Voltpup halb Normal, halb Celestial-Sternenfeld.
+
+### 10 Thumbnail-Konzepte (16:9 — als echte Roblox-Studio-Screenshots aufnehmen!)
+1. Laser-Tor-Durchbruch & knappe Flucht (ohne Münzmotiv — Energy-Prismen!).
+2. Alle 50 Kreaturen in Regenbogen-Formation rund um den Nexus-Astrolab.
+3. 8 Spieler feuern gemeinsam auf den `SolarTitanRaid`-Boss.
+4. `SaturdayLiveFinale`-Himmel über einer Prestige-3-Neon-Festung.
+5. Vergleich: Starter-Plot (Minute 0) vs. 3-Etagen-Vault (Tag 30).
+6. Geheimes Himmelsinsel-Portal (`Y=175`) öffnet sich über `Cryo Vault`.
+7. 3-zu-1 Fusion-Lab-Explosion (`Mk.I -> Mk.III`).
+8. 12 Mutationen nebeneinander (`1x` Normal bis `10x` Celestial).
+9. Clan-Turnier-Podium mit schwebenden Trophäen-Kristallen.
+10. Crafting-Werkbank mit 7 leuchtenden Welt-Ressourcen (0 RNG!).
+
+### TikTok-Ideen 11–30 (gesamt 30!)
+11. „0,10 % TRANSCENDENT in 1 Sekunde erkannt!“
+12. „Alle 19 3D-Kreaturen-Silhouetten (inkl. Mammoth & Mech!)“
+13. „Ich habe 12 Mutationen auf derselben Kreatur getestet (`1x`→`10x`)“
+14. „So verdienst du Shards OHNE 1 einzigen Robux auszugeben“
+15. „Unsere 12-Sprachen-Community (sogar Arabisch RTL & Albanisch!)“
+16. „Clan-Gründung in 10 Sekunden — wer knackt Platz 1?“
+17. „Peace Dome Truce: 8 Rivalen tanzen plötzlich zusammen“
+18. „Zero-RNG Crafting: warum keine Lootbox besser ist“
+19. „Glacier Wyrm vs. Elder Canopy — welcher Boss ist härter?“
+20. „Colorblind + High-Contrast + Reduced-Motion Showcase“
+21. „6 geheime Easter Eggs (160 Gratis-Shards Speedrun!)“
+22. „Cosmetic Prisms vs. Pay-to-Win: der ehrliche 365-Tage-Test (0,0% Gap!)“
+23. „Opt-In PvP Arena: 1v1 nur wenn BEIDE zustimmen“
+24. „Wie 4 Freunde auf einem Server +40% GRATIS-Bonus triggern“
+25. „Wetterwechsel mitten im Boss-Fight (Ion Storm → Aurora!)“
+26. „Der erste Tag nach `v2.0` — 36 Events im Schnelldurchlauf“
+27. „Pass Free Trial testen bevor man überhaupt 1 R$ ausgibt“
+28. „Low-GFX Modus auf altem Handy vs. High-GFX auf PC“
+29. „Unser 64-Shard Community-Goal springt auf 100 %!“
+30. „Kommentiere deine Kreaturen-Idee für `Pack04`!“
+
+### YouTube-Shorts-Ideen 11–30 (gesamt 30!)
+11. „Pack01 vs. Pack02 vs. Pack03 — alle 50 Kreaturen Überblick“
+12. „Warum wir `SHARD_PACK` gelöscht und durch `PRISM_PACK` ersetzt haben“
+13. „365-Tage-Simulation: F2P vs. 1.299-Robux-Spender (gleiches Einkommen!)“
+14. „Alle 5 Co-op Bosse im Schwierigkeits-Ranking“
+15. „12 Crafting-Rezepte — welches lohnt sich zuerst?“
+16. „Die Mathe hinter `10x Celestial` × `Mk.III`“
+17. „Wie Roblox `TeleportAsync` + 12 Welten funktionieren (Devlog)“
+18. „Warum Trading bewusst erst nach Anti-Scam-Audit kommt“
+19. „So baust du den besten Clan in unter 5 Minuten“
+20. „Saturday Live Finale — komplette 60-Sekunden-Highlight-Montage“
+21. „Alle 6 Easter-Egg-Verstecke mit Koordinaten“
+22. „Top 5 Defense-Tipps gegen erfahrene Raider“
+23. „Von 15 auf 50 Kreaturen ohne einzige Recolor-Kopie“
+24. „Wie Adaptive Mobile LOD dein Handy kühl hält“
+25. „Server-Event-Spam gestoppt (600s Cooldown erklärt!)“
+26. „Hinter den Kulissen: 314 automatische Tests vor jedem Update“
+27. „Wie ein 64-Shard MemoryStore 100.000+ Spieler verhindert zu crashen“
+28. „Die schönsten kostenlosen Base-Themes im Vergleich“
+29. „Community-Kreatur #1: Von Kommentar zu 3D-Modell in Studio“
+30. „Was in Wave 2 (*Neon Tokyo*, *Crystal Forest*, *Lava Underworld*) kommt!“
+
+### 10 Creator-Collab-Konzepte (100 % organisch, 0 € Pflichtbudget)
+1. **8-Creator-Server-Challenge:** Wer erreicht Prestige 1 zuerst (ohne Robux)?
+2. **Fair-Raid-Duell (2v2):** 20 Minuten Basisbau, dann 10 Minuten Vault-Heists.
+3. **Co-op Boss Speedrun:** Community + Creator besiegen alle 5 Bosse in einer Folge.
+4. **„Design a Creature"-Contest:** Gewinner-Creator-Community inspiriert eine Original-Kreatur in `Pack04`.
+5. **Saturday Live Co-Hosting:** Gemeinsamer Countdown 10 Min vor `17:00 UTC`.
+6. **Zero-Robux 1-Stunde-Challenge:** Zeigt neuen Zuschauern den fairen F2P-Start.
+7. **Hide-&-Seek im Nexus + 4 Biomen** während `FogEclipse` / `AuroraBloom`.
+8. **Clan-Derby:** Zwei Creator-Clans treten im wöchentlichen Turnier gegeneinander an.
+9. **Devlog-Interview / Code-Tour:** Wie ein echtes Open-Architecture-Spiel ohne P2W entsteht.
+10. **Internationale Creator-Staffel:** Je 1 Creator auf EN, DE, ES, PT-BR, FR, TR, ID, AR, JP, KO (nutzt `Localization.luau` + offizielle Attribution-Links für 35 % Audience Expansion!).
+

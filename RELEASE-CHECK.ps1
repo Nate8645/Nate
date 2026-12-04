@@ -25,7 +25,7 @@ function Add-Check {
 }
 
 Write-Host "================================================================" -ForegroundColor Magenta
-Write-Host "  STEAL & SURVIVE 2027 (v1.0.0-rc2) — Pre-Release Gate          " -ForegroundColor White
+Write-Host "  STEAL & SURVIVE 2027 (v2.0.0-rc1) — Pre-Release Gate          " -ForegroundColor White
 Write-Host "================================================================" -ForegroundColor Magenta
 Write-Host ""
 
@@ -41,7 +41,7 @@ if (Test-Path $rbxlx) {
     try {
         [xml]$doc = Get-Content -Path $rbxlx -Raw -Encoding UTF8
         $scriptCount = ($doc.SelectNodes("//Item[@class='Script' or @class='LocalScript' or @class='ModuleScript']")).Count
-        $xmlOk = ($doc.DocumentElement.Name -eq "roblox") -and ($scriptCount -ge 40)
+        $xmlOk = ($doc.DocumentElement.Name -eq "roblox") -and ($scriptCount -ge 58)
     } catch {
         $xmlOk = $false
     }
@@ -58,6 +58,10 @@ if ($AllowConfiguredIds) {
 }
 $hasGacha = $monFile -match '(?i)Category\s*=\s*"(Lootbox|Gacha|Random)"'
 Add-Check "Zero paid random items / lootboxes" (-not $hasGacha) "100% deterministic cosmetics & shared server fun"
+$hasPaidProg = ($monFile -match '\bSHARD_PACK_(SMALL|MEDIUM)\s*=') -or ($monFile -notmatch 'HAS_PAID_PROGRESSION_CURRENCY\s*=\s*false')
+Add-Check "Zero paid progression currency (PRISM)" (-not $hasPaidProg) "Shards 100% gameplay-only; PRISM_PACK cosmetic-only"
+$hasEventCd = ($monFile -match 'SHARED_EVENT_SERVER_COOLDOWN_SEC\s*=\s*600') -and ($monFile -match 'SHARED_EVENT_MAX_PER_PLAYER_PER_HOUR\s*=\s*2')
+Add-Check "Shared paid event cooldowns (600s/2h)" $hasEventCd "Prevents VIP server spam"
 
 # 3. Audio Placeholder Safety (no fake rbxassetid)
 $audioFile = Get-Content -Path (Join-Path $Root "src\shared\Config\AudioConfig.luau") -Raw -Encoding UTF8
@@ -66,6 +70,7 @@ Add-Check "AudioConfig free of fake rbxassetid" ($fakeAudio.Count -eq 0 -or $All
 
 # 4. Marketing & Audio Deliverables
 $assets = @(
+    "assets\marketing\game_logo.png",
     "assets\marketing\game_icon.png",
     "assets\marketing\thumbnail_1_heist.png",
     "assets\marketing\thumbnail_2_creatures.png",

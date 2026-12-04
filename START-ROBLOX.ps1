@@ -8,7 +8,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet("Menu", "OpenPlace", "RojoServe", "Build", "Test", "Install", "ReleaseCheck")]
+    [ValidateSet("Menu", "OpenPlace", "RojoServe", "Build", "Test", "Install", "ReleaseCheck", "StudioQA", "VerifyAssets", "Backup", "Benchmark", "ValidateMonetization", "HealthCheck", "Rollback")]
     [string]$Action = "Menu"
 )
 
@@ -19,7 +19,7 @@ Set-Location $Root
 function Write-Banner {
     Clear-Host
     Write-Host "================================================================" -ForegroundColor Cyan
-    Write-Host "   STEAL & SURVIVE 2027 (v1.0.0-rc2) — Roblox Studio Bridge     " -ForegroundColor White
+    Write-Host "  STEAL & SURVIVE 2027 (v2.0.0-rc1) — Million Player Bridge     " -ForegroundColor White
     Write-Host "================================================================" -ForegroundColor Cyan
     Write-Host "  Repo Root : $Root" -ForegroundColor DarkGray
     Write-Host "  Mode      : 100% Local & Independent (Zero Arena.ai Lock-In)" -ForegroundColor DarkGray
@@ -64,38 +64,53 @@ switch ($Action) {
     "RojoServe"    { & (Join-Path $Root "CONNECT-STUDIO.ps1"); return }
     "Build"        { & (Join-Path $Root "BUILD-GAME.ps1"); return }
     "Test"         { & (Join-Path $Root "RUN-TESTS.ps1"); return }
-    "Install"      { & (Join-Path $Root "INSTALL-TOOLS.ps1"); return }
-    "ReleaseCheck" { & (Join-Path $Root "RELEASE-CHECK.ps1"); return }
+    "Install"              { & (Join-Path $Root "INSTALL-TOOLS.ps1"); return }
+    "ReleaseCheck"         { & (Join-Path $Root "RELEASE-CHECK.ps1"); return }
+    "StudioQA"             { & (Join-Path $Root "RUN-STUDIO-QA.ps1"); return }
+    "VerifyAssets"         { & (Join-Path $Root "VERIFY-ASSETS.ps1"); return }
+    "Backup"               { & (Join-Path $Root "BACKUP-PROJECT.ps1"); return }
+    "Benchmark"            { & (Join-Path $Root "BENCHMARK-GAME.ps1"); return }
+    "ValidateMonetization" { & (Join-Path $Root "VALIDATE-MONETIZATION.ps1"); return }
+    "HealthCheck"          { & (Join-Path $Root "CHECK-SERVER-HEALTH.ps1"); return }
+    "Rollback"             { & (Join-Path $Root "ROLLBACK-RELEASE.ps1") -ListTags; return }
 }
 
 while ($true) {
     Write-Banner
     Show-QuickStatus
-    Write-Host "  Choose an action:" -ForegroundColor White
-    Write-Host "   [1] Open StealAndSurvive2027.rbxlx directly in Roblox Studio" -ForegroundColor Green
-    Write-Host "   [2] Connect Studio (Rojo Live-Sync + Official Studio MCP Setup)" -ForegroundColor Cyan
-    Write-Host "   [3] Build Game (.rbxlx + .rbxl + SourceKit.zip + SHA-256)" -ForegroundColor Cyan
-    Write-Host "   [4] Run Local Tests & Static Security Audit" -ForegroundColor Cyan
-    Write-Host "   [5] Install ONLY Missing Dev Tools (Skips Installed Tools!)" -ForegroundColor Yellow
-    Write-Host "   [6] Run Pre-Release Quality & Compliance Gate" -ForegroundColor Magenta
-    Write-Host "   [7] Open Studio QA Playbook (12 Tests S1-S12)" -ForegroundColor White
-    Write-Host "   [Q] Quit" -ForegroundColor DarkGray
+    Write-Host "  Choose an action (13-Script Windows Studio Bridge):" -ForegroundColor White
+    Write-Host "   [1]  Open StealAndSurvive2027.rbxlx directly in Roblox Studio" -ForegroundColor Green
+    Write-Host "   [2]  Connect Studio (Rojo Live-Sync + Official Studio MCP)" -ForegroundColor Cyan
+    Write-Host "   [3]  Build Game (.rbxlx + .rbxl + SourceKit.zip + SHA-256)" -ForegroundColor Cyan
+    Write-Host "   [4]  Run Local Tests & Static Security Audit (314 VM tests)" -ForegroundColor Cyan
+    Write-Host "   [5]  Install ONLY Missing Dev Tools (Skips Installed Tools!)" -ForegroundColor Yellow
+    Write-Host "   [6]  Run Pre-Release Quality & Compliance Gate" -ForegroundColor Magenta
+    Write-Host "   [7]  Interactive Studio QA Runner (S1-S20 + Markdown report)" -ForegroundColor White
+    Write-Host "   [8]  Verify Assets & Release Artifact Checksums" -ForegroundColor Cyan
+    Write-Host "   [9]  Run Economy (30/90/365d) & Scale (100->5M CCU) Benchmark" -ForegroundColor Cyan
+    Write-Host "   [10] Validate Fair Monetization 3.0 (Zero P2W / Zero Lootbox)" -ForegroundColor Green
+    Write-Host "   [11] Check Server Architecture & Config Health" -ForegroundColor Cyan
+    Write-Host "   [12] Create Safe Local Project Backup (.zip + git bundle)" -ForegroundColor Yellow
+    Write-Host "   [13] Safe Release Rollback Helper (List tags / Export .rbxlx)" -ForegroundColor Magenta
+    Write-Host "   [Q]  Quit" -ForegroundColor DarkGray
     Write-Host ""
-    $choice = (Read-Host "  Select [1-7/Q]").Trim().ToUpperInvariant()
+    $choice = (Read-Host "  Select [1-13/Q]").Trim().ToUpperInvariant()
 
     switch ($choice) {
-        "1" { Open-PlaceInStudio }
-        "2" { & (Join-Path $Root "CONNECT-STUDIO.ps1") }
-        "3" { & (Join-Path $Root "BUILD-GAME.ps1") }
-        "4" { & (Join-Path $Root "RUN-TESTS.ps1") }
-        "5" { & (Join-Path $Root "INSTALL-TOOLS.ps1") }
-        "6" { & (Join-Path $Root "RELEASE-CHECK.ps1") }
-        "7" {
-            $playbook = Join-Path $Root "docs\STUDIO_QA_PLAYBOOK.md"
-            if (Test-Path $playbook) { Start-Process notepad.exe $playbook }
-            else { Write-Host "Playbook not found at $playbook" -ForegroundColor Red }
-        }
-        "Q" { break }
+        "1"  { Open-PlaceInStudio }
+        "2"  { & (Join-Path $Root "CONNECT-STUDIO.ps1") }
+        "3"  { & (Join-Path $Root "BUILD-GAME.ps1") }
+        "4"  { & (Join-Path $Root "RUN-TESTS.ps1") }
+        "5"  { & (Join-Path $Root "INSTALL-TOOLS.ps1") }
+        "6"  { & (Join-Path $Root "RELEASE-CHECK.ps1") }
+        "7"  { & (Join-Path $Root "RUN-STUDIO-QA.ps1") }
+        "8"  { & (Join-Path $Root "VERIFY-ASSETS.ps1") }
+        "9"  { & (Join-Path $Root "BENCHMARK-GAME.ps1") }
+        "10" { & (Join-Path $Root "VALIDATE-MONETIZATION.ps1") }
+        "11" { & (Join-Path $Root "CHECK-SERVER-HEALTH.ps1") }
+        "12" { & (Join-Path $Root "BACKUP-PROJECT.ps1") }
+        "13" { & (Join-Path $Root "ROLLBACK-RELEASE.ps1") -ListTags }
+        "Q"  { break }
         default { Write-Host "  Unknown selection '$choice'." -ForegroundColor Red }
     }
     if ($choice -eq "Q") { break }

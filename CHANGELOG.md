@@ -1,5 +1,50 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[2.0.0-rc1]` — 2026-12-04 (Phase 3: Million Player Edition & Fair Monetization 3.0)
+
+### Hinzugefügt
+- **Distributed Infrastructure & Resilience (Architekturziel `1M+ CCU`):**
+  - `src/shared/Util/Resilience.luau` (`CircuitBreaker`, Exponential Backoff + Jitter, TTL-Cache, FNV-1a 32-Bit Sharding, deterministisches Rollout-Hashing).
+  - `src/shared/Util/BudgetTracker.luau` (offizielle 2026 DataStore/MemoryStore/MessagingService/Teleport Quoten + 75 % Soft-Cap Backpressure).
+  - `src/shared/Util/ObjectPool.luau` (generischer Pool mit `InitialSize`, `MaxSize`, Double-Release-Schutz, `ReuseRatio`).
+  - `src/server/Services/CrossServerService.luau` (64-Shard `MemoryStoreService` Community-Goals, `<= 1 KiB` `MessagingService` Broadcasts, `SortedMap` Clan-Rankings).
+  - `src/server/Services/MatchmakingService.luau` (ausschließlich moderne 2026-APIs: `TeleportAsync()` + GUID `ReservedServerId` / `VipServerId`, 0 veraltete `ReserveServer*`-APIs!).
+  - `src/server/Services/LiveOpsService.luau` (versionierte Remote-Config, 10-stufiger Rollback, `0–100%` Feature Flags inkl. `TradingEnabled = false`, gesperrte Admin-Allowlist, Multiplikator-Clamps, Maintenance & Purchase Kill-Switch).
+  - `src/server/Services/AuditLogService.luau` (500-Entry Security-Ringbuffer, `PurgeUserEntries` für DSGVO RTBF).
+- **Content Empire 2.0 (60 `src/**/*.luau` Module):**
+  - **50 originale Kreaturen** (`20` Core + `15` `Pack02_Realms` + `15` `Pack03_Cosmos`, automatischer Pack-Loader in `Creatures.luau`, **150 Evolutionsnamen**).
+  - **4 neue 3D-Silhouetten** in `CreatureModelBuilder.luau`: `mammoth`, `mech`, `griffin`, `whale` (gesamt 19 Silhouetten-Typen).
+  - **10 Raritäten** (`+Cosmic`, `+Transcendent`, exakte Summe `100,0%`) & **12 kostenlose Mutationen** (`1×` → `10× Celestial`).
+  - **12 Welten (`Worlds.luau`):** Start Place (8 sichere Plots) + 8 vorbereitete Multi-Place Sub-Places (`PlaceId = 0`).
+  - **36 einzigartige Server-Events** (inkl. 5 Koop-Boss-Raids + `SaturdayLiveFinale`) + **6 Biome Easter Eggs** (`160` Shards).
+  - **`CraftingService.luau` + `Config/Crafting.luau`:** 7 Welt-Ressourcen, 12 deterministische Zero-RNG-Rezepte.
+  - **`ClanService.luau`:** `TextService`-gefilterte Clans (fail-closed!), Rollen, Einladungen, 500-Energy-Sink.
+  - **`Config/Localization.luau`:** 12 Sprachen (`en`, `de`, `fr`, `es`, `pt`, `it`, `tr`, `sq`, **`ar` RTL**, `ja`, `ko`, `id` — je 24 verifizierte UI-Keys).
+  - **`src/client/Controllers/AtmosphereController.luau`:** Dynamisches Wetter, Adaptive Mobile LOD (`High/Medium/Low`), Barrierefreiheit & RTL-Layout-Helfer.
+  - **Schema v3 (`DataService.luau`):** Vorwärtskompatible Migration `v0→v1→v2→v3`, `CosmeticPrisms`, `Resources`, `CraftedRecipes`, `ClanId`, `Accessibility`, `PvpOptIn`, `PreferredLocale`, `ActivePassTrials`, **DSGVO `ErasePlayerDataRTBF`**, `180s±45s` Auto-Save-Jitter.
+  - **3 weitere vendored MIT-Module (`Sleitnick/RbxUtil@5437776`):** `TableUtil 1.2.1`, `TaskQueue 1.0.0`, `Option 1.0.5`.
+- **Fair Monetization 3.0 (alle 8 Audit-Punkte behoben):**
+  - `SHARD_PACK_SMALL` / `MEDIUM` **entfernt** → ersetzt durch rein kosmetische **`PRISM_PACK_SMALL` (49 R$)** & **`PRISM_PACK_MEDIUM` (129 R$)**.
+  - Bezahlte Server-Events gedeckelt auf **`600s` Server-Cooldown** + **`2 / Stunde` pro Spieler**.
+  - Dez-2026 **Pass Free Trial Trennung** (`GetPassOwnershipAsync`: `IsOwned` vs `IsTrial`).
+- **Offline-Simulatoren & 314 Luau-VM-Tests:**
+  - `scripts/simulate-economy.py` (30/90/365-Tage, **`0,0%` P2W-Abstand** bestätigt).
+  - `scripts/simulate-scale.py` (`100` → `5.000.000` CCU Quotenmodell inkl. Hot-Key-Warnung).
+  - `tests/run_v2_suite.luau` (**259 neue Tests** across 15 Kategorien → **`314 / 314` PASS**!).
+- **Windows Studio Bridge (`6` → `13` Root-PowerShell-Skripte):**
+  - Neu: `RUN-STUDIO-QA.ps1` (`S1–S20`), `VERIFY-ASSETS.ps1`, `BACKUP-PROJECT.ps1`, `BENCHMARK-GAME.ps1`, `VALIDATE-MONETIZATION.ps1`, `CHECK-SERVER-HEALTH.ps1`, `ROLLBACK-RELEASE.ps1`; `START-ROBLOX.ps1` & `RELEASE-CHECK.ps1` aktualisiert.
+- **Logo & Dokumentation:**
+  - `assets/marketing/game_logo.png` (1:1 textfreies Emblem — **AI Concept Art, KEIN Studio-Screenshot!**).
+  - **15 neue Root-Memory-Dokumente** (`GLOBAL_ARCHITECTURE`, `SCALING_PLAN`, `MILLION_PLAYER_MODEL`, `LOAD_TEST_REPORT`, `PERFORMANCE_BUDGET`, `LIVE_OPS`, `CONTENT_PIPELINE`, `GLOBAL_ECONOMY`, `GROWTH_STRATEGY`, `ANALYTICS_PLAN`, `DISASTER_RECOVERY`, `INCIDENT_PLAYBOOK`, `COMPLIANCE_PRIVACY`, `LOCALIZATION`, `OPEN_SOURCE_INVENTORY`), `STUDIO_QA_PLAYBOOK.md` (`S1–S20`), `MARKETING_KIT.md` erweitert.
+
+### Behoben
+- `src/server/init.server.luau`: `BudgetTracker.SetPlayerCount` → `BudgetTracker.Configure({ PlayerCountFn = fn })`.
+- `src/shared/Util/BudgetTracker.luau`: `TryConsume` lehnt ungültige `cost` (`<= 0` oder `NaN`) explizit mit `false` ab statt still auf `1` zu klemmen.
+- `src/server/Services/LeaderstatsService.luau`: Delta-dirty Sync + Bucket-Name `"DataStoreOrderedWrite"` → `"OrderedWrite"` korrigiert.
+- `src/server/Services/SecurityService.luau`: 6s Purchase-Throttle + Nonce-Schutz & Audit-Log-Integration.
+
+---
+
 ## `[1.0.0-rc2]` — 2026-12-04 (Phase 2: Premium Production & Release Candidate 2)
 
 ### Hinzugefügt

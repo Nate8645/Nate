@@ -1,6 +1,6 @@
-# AGENTS.md — Autonomous AI Game Studio (30 Rollen)
+# AGENTS.md — Autonomous AI Game Studio (**50 Rollen** — `v2.0.0-rc1`)
 
-> **Phase-2-Erweiterung (`v1.0.0-rc2`):** Alle 30 Rollen arbeiten jetzt zusätzlich mit den tatsächlich verifizierten Werkzeugen `Sleitnick/RbxUtil` (`Signal`, `Trove`, `Spring`, `Shake` — Tech Art / VFX / UI / Gameplay), 6 Windows-Studio-Bridge-Skripten + offiziellem Roblox Studio MCP (`%LOCALAPPDATA%\Roblox\mcp.bat` — Build / DevOps / QA) und der erweiterten 55-Test-Luau-VM-Suite + `docs/STUDIO_QA_PLAYBOOK.md` (`S1–S12` — QA / Security / Release).
+> **Phase-3-Erweiterung (`v2.0.0-rc1` — Million Player Edition):** Ausgebaut von 30 auf **50 spezialisierte Rollen** (30 Baseline + 20 Global-Scale / LiveOps / Compliance / Localization / SRE Rollen). Alle Rollen sind **strukturierte Arbeitspakete** (die Sandbox spawnt keine parallelen Echtzeit-Subagenten). Verifizierte Toolchain: `ProfileStore@45c9847` (Apache-2.0), `7× RbxUtil@5437776` (MIT), **13 Windows-Studio-Bridge-Skripte**, **`314 / 314` Luau-0.748-VM-Tests**, `simulate-economy.py` & `simulate-scale.py`, `docs/STUDIO_QA_PLAYBOOK.md` (`S1–S20`).
 
 > **Umgebungshinweis (Ehrlichkeits-Doktrin):** Die Arena.ai-Sandbox unterstützt in dieser Session **keine nativen parallelen Subagenten-Spawns**. Alle 30 spezialisierten Rollen werden deshalb gemäß Mission §3 als klar getrennte, strukturierte **Arbeitspakete** mit eindeutiger Datei-Ownership und Cross-Review-Gates bearbeitet. Bestehende Agentendefinitionen unter `.claude/agents/` und `ultra-enterprise-os/` bleiben davon unberührt.
 
@@ -41,7 +41,32 @@
 | 27 | **QA Engineer** | Quality | MockRoblox Harness, 35 automatisierte VM-Tests, Studio-Testplan | `tests/MockRoblox.luau`, `tests/run_all.luau`, `TEST_REPORT.md` | Lokal bestanden / Studio offen |
 | 28 | **Viral Marketing Specialist** | Growth | Icon, 3 Thumbnails, SEO-Texte, 10 TikToks, 10 Shorts, Trailer | `assets/marketing/`, `docs/MARKETING_KIT.md` | Abgeschlossen |
 | 29 | **Analytics Specialist** | Growth | `AnalyticsService` Funnel-, Economy- & Feedback-Telemetrie | `AnalyticsServiceWrapper.luau`, `FeedbackService.luau` | Abgeschlossen |
-| 30 | **Release Manager** | Release | `.rbxlx`-Build, SourceKit-Archiv, Publish-Guide, Checkliste | `releases/`, `docs/PUBLISHING_GUIDE.md`, `RELEASE_CHECKLIST.md` | RC1 bereit |
+| 30 | **Release Manager** | Release | `.rbxlx`-Build, SourceKit-Archiv, Publish-Guide, Checkliste | `releases/`, `docs/PUBLISHING_GUIDE.md`, `RELEASE_CHECKLIST.md` | `v2.0.0-rc1` bereit |
+
+## 20 neue Phase-3-Rollen (#31–#50 — Global Scale, LiveOps, Compliance & SRE)
+
+| # | Rolle | Cluster | Verantwortungsbereich / Arbeitspaket | Primäre Artefakte | Status |
+|---:|---|---|---|---|---|
+| 31 | **Distributed Systems Architect** | Global Infra | Multi-Place-Topologie, Cross-Server-Architektur (`1M CCU` Ziel) | `GLOBAL_ARCHITECTURE.md`, `SCALING_PLAN.md` | Abgeschlossen |
+| 32 | **Site Reliability Engineer (SRE)** | Global Infra | CircuitBreaker, Backoff+Jitter, TTL-Cache, Graceful Degradation | `src/shared/Util/Resilience.luau` | Abgeschlossen |
+| 33 | **Cloud Quota & Budget Engineer** | Global Infra | Offizielle 2026 Roblox Limits & 75 % Soft-Cap Backpressure | `src/shared/Util/BudgetTracker.luau` | Abgeschlossen |
+| 34 | **MemoryStore Sharding Engineer** | Global Infra | 64-Shard FNV-1a Community-Goals, Hot-Key-Vermeidung | `src/server/Services/CrossServerService.luau` | Abgeschlossen |
+| 35 | **Matchmaking & Teleport Engineer** | Global Infra | `TeleportAsync()` + GUID `ReservedServerId` / `VipServerId` | `src/server/Services/MatchmakingService.luau` | Abgeschlossen |
+| 36 | **Capacity & Load Modeler** | Performance | Mathematisches `100 → 5M CCU` Quoten- & Bottleneck-Modell | `scripts/simulate-scale.py`, `MILLION_PLAYER_MODEL.md` | Abgeschlossen (sim.) |
+| 37 | **Chaos & Fault-Injection Engineer** | Quality | Simulierter DataStore-/MemoryStore-/Messaging-Ausfall | `tests/run_v2_suite.luau` (`15_InfraChaos`) | 38/38 PASS |
+| 38 | **Memory & Object-Pool Engineer** | Performance | Generisches Object-Pooling, Double-Release-Schutz, Budgets | `ObjectPool.luau`, `PERFORMANCE_BUDGET.md` | Abgeschlossen |
+| 39 | **LiveOps Director** | LiveOps | Versionierte Remote-Config, Rollback, Feature Flags, Kalender | `LiveOpsService.luau`, `LIVE_OPS.md` | Abgeschlossen |
+| 40 | **Content Pipeline Architect** | Content | Datengetriebener Pack-Loader (`50` aktiv → `250+` skalierbar) | `CreaturePacks/`, `CONTENT_PIPELINE.md` | Abgeschlossen |
+| 41 | **Biome & Multi-World Designer** | Content | 12-Welten-Design, Streaming-Radien, 36 Events, 6 Easter Eggs | `Worlds.luau`, `Events.luau` | Abgeschlossen |
+| 42 | **Crafting Systems Designer** | Content | 7 Welt-Ressourcen, 12 deterministische Zero-RNG-Rezepte | `Crafting.luau`, `CraftingService.luau` | Abgeschlossen |
+| 43 | **Social & Clan Systems Engineer** | Social | `TextService`-gefilterte Clans (fail-closed!), Turnier-Sync | `ClanService.luau` | Abgeschlossen |
+| 44 | **Technical Lighting / Weather Artist** | Art & Tech | Dynamische Wetterzyklen, Adaptive Mobile LOD (`<32 FPS`) | `AtmosphereController.luau` | Abgeschlossen |
+| 45 | **Accessibility & Inclusive UX Lead** | UI/UX | Colorblind-Modi, Reduced Motion, UI-Scale, High-Contrast, Subtitles | `DataService.luau`, `AtmosphereController.luau` | Server/Ctrl bereit |
+| 46 | **Localization & i18n Lead** | Global | 12 Sprachen × 24 Keys inkl. Arabisch **RTL**, Fallback-Kette | `Localization.luau`, `LOCALIZATION.md` | 14/14 PASS |
+| 47 | **Macro-Economy Simulation Analyst** | Economy | 30/90/365-Tage-Simulation, `0,0 %` P2W-Beweis, Creator Rewards | `simulate-economy.py`, `GLOBAL_ECONOMY.md` | Abgeschlossen (sim.) |
+| 48 | **Compliance, Privacy & Child-Safety Officer** | Governance | DSGVO/RTBF, COPPA, Zero-Lootbox, `PRISM_PACK_*`, Pass Free Trial | `COMPLIANCE_PRIVACY.md`, `AuditLogService.luau` | Abgeschlossen |
+| 49 | **Incident & Disaster Recovery Lead** | Operations | Backup, Rollback ohne `reset --hard`, SEV-1..3 Runbooks | `DISASTER_RECOVERY.md`, `INCIDENT_PLAYBOOK.md`, `BACKUP/ROLLBACK*.ps1` | Abgeschlossen |
+| 50 | **OSS License & Supply-Chain Auditor** | Governance | 70-Repo-Audit, MIT/Apache-2.0-Whitelist, GPL-3.0-Ausschluss | `OPEN_SOURCE_INVENTORY.md`, `TOOL_REGISTRY.md` | Abgeschlossen |
 
 ## Übergabeprotokoll für neue KI-Sessions
 1. Lies zuerst `PROJECT_MEMORY.md`, `BLOCKERS.md` und `TEST_REPORT.md`.

@@ -24,6 +24,8 @@ trace.json
 build/
 dist/
 out/
+backups/
+reports/
 
 # Never commit local secrets or personal MCP overrides
 .env

@@ -36,7 +36,20 @@ Laut Community-Analysen ([Uncharted3Game 2026](https://uncharted3game.com/10-rob
 | Gacha-Risiko & P2W | **0 Paid Random Items**, deterministische 3-zu-1 Fusion, rein kosmetischer VIP & soziale Shared-Server-Events + **Regional Pricing**. |
 | Verpasste DevEx-Marge | **R15-Pflicht** für **+$0.0016/Robux (+42 %!)** bei der U.S. 18+ DevEx-Rate ($0.0054 statt $0.0038 seit 8. Juni 2026). |
 
-## 5. Virale Short-Form-Hooks (TikTok & YouTube Shorts)
+## 6. Erweiterte Phase-3-Wettbewerbsmatrix (**46 Roblox-Spiele analysiert**, Aug–Nov 2026)
+
+*Hinweis: Öffentliche Visit-Zahlen gerundet (Stand Aug–Nov 2026); nicht öffentlich verifizierbare Kennzahlen (z. B. interne Retention/Umsätze) sind ehrlich als `unbekannt` markiert.*
+
+| Cluster | Analysierte Titel (Auswahl aus 46 Spielen) | Öffentliche Benchmark-Highlights | Kernerkenntnis für **STEAL & SURVIVE 2027** |
+|---|---|---|---|
+| **Roleplay & Social** (8) | *Brookhaven RP* (~90 Mrd. Visits), *Berry Avenue*, *Livetopia*, *MeepCity*, *Bloxburg*, *Royale High*, *Metro Life*, *Dress To Impress* | Höchste Langzeit-Visits, hohe Kosmetik-Konversion | Base-Themes, Nametags, Audio-Moods & Clans als **nicht-P2W** Identitäts-Anker |
+| **Steal / Heist / Collector** (8) | *Steal a Brainrot* (74,5 Mrd. Visits), *Steal An Egg* (12,3 Mrd.), *Prison Life*, *Jailbreak*, *Mad City*, *Throw Food For Animals*, *Collect All Pets*, *Bee Swarm Simulator* | Extrem kurze Time-to-Fun (<15s), Samstags-Updates | **Fairer Heist (max. 22 % + Holo-Echo)** vermeidet Rage-Quit-Drop-off |
+| **Action / RPG / Anime** (8) | *Blox Fruits* (65,7 Mrd. Visits), *The Strongest Battlegrounds*, *Anime Adventures*, *Anime Defenders*, *King Legacy*, *Shindo Life*, *BedWars*, *Rivals* | Starke Boss-Raids, Multi-Sea/Multi-Place-Progression | **12-Welten Multi-Place (`Worlds.luau`)** + **5 Co-op Boss-Raids** |
+| **Pets, Farming & Idle Tycoon** (8) | *Adopt Me!* (45,6 Mrd. Visits), *Grow a Garden* (36 Mrd.), *Pet Simulator 99*, *Fisch*, *Sol's RNG*, *Lumber Tycoon 2*, *Theme Park Tycoon 2*, *Restaurant Tycoon 2* | Mutationen & Wetter treiben Wiederkehr extrem an | **12 kostenlose Mutationen (`1×→10×`)** + Wetterzyklen, aber **0 Lootboxen!** |
+| **Survival & Co-op Horror** (8) | *Murder Mystery 2* (32,5 Mrd. Visits), *99 Nights in the Forest* (30,8 Mrd.), *DOORS*, *Evade*, *Natural Disaster Survival*, *Piggy*, *Rainbow Friends*, *Forsaken* | Sehr hohe Like-Ratios (92–93 %) bei Team-Überleben | **36 Server-Events** inkl. `PeaceDomeTruce`, `MeteorShower` & `SaturdayLiveFinale` |
+| **Obby / Casual / Tower Defense** (6) | *Tower of Hell*, *Toilet Tower Defense*, *Blade Ball*, *Arsenal*, *Work at a Pizza Place*, *Super League Soccer* | Starke Mobile-Bedienbarkeit, schnelle Runden | Touch-Targets `>= 48 px`, Adaptive Mobile LOD (`< 32 FPS`), 12 Sprachen inkl. RTL |
+
+## 7. Virale Short-Form-Hooks (TikTok & YouTube Shorts)
 Die stärksten 2026-Roblox-Clips haben gemeinsam:
 - **Visueller Kontrast in Sekunde 0–2** (riesige goldene Kreatur / leuchtendes Geheimportal / roter Raid-Alarm).
 - **Klarer emotionaler Konflikt** („Er bricht mein Tor auf — 1 Sekunde vor seinem Base-Pad abgefangen!“).

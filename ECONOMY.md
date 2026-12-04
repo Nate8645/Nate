@@ -1,6 +1,6 @@
 # ECONOMY.md — Spielökonomie & Balancing
 
-> **Stand `v1.0.0-rc2`:** Multiplikatoren erweitert um **6 Mutationen** (`Normal` 1×, `Giant` 2×, `Golden` 2.5×, `Radiant` 4×, `Prismatic` 5× [+30 💎 Erstfund], `Voidtouched` 6× [+45 💎 Erstfund]), **Gratis-Freundesbonus** (`1.0 + min(friends, 4) * 0.10`), **Co-op Server Hype** (`2.0×` für 30 s nach Server-Mission), **Saison-Shard-Bonus** (`1.2×` in `winter_frost` u. a.), **Prestige 2.0** (`40 + (p-1) * 15 💎`, 7 Titel) sowie dynamisches `EconomyCalc.ComputeNextGoal(data)`.
+> **Stand `v2.0.0-rc1` (siehe auch `GLOBAL_ECONOMY.md`):** **12 kostenlose Mutationen** (`1×` Normal bis **`10×` Celestial**), **strikte Währungstrennung** (`Energy`, `Starlight Shards` nicht kaufbar, **`CosmeticPrisms`** rein kosmetisch via `PRISM_PACK_*`, `7` Welt-Ressourcen), `12` Zero-RNG-Crafting-Rezepte, `500`-Energy Clan-Sink, `simulate-economy.py` 30/90/365-Tage-Simulation bestätigt **`0,0 %` Pay-to-Win-Abstand**!
 
 Alle Formeln leben an **einer einzigen Quelle der Wahrheit**: `src/shared/Util/EconomyCalc.luau`.
 

@@ -1,6 +1,6 @@
 # SECURITY.md — Sicherheitsarchitektur, Anti-Cheat & Audit
 
-> **Stand `v1.0.0-rc2`:** Static Audit auf **37 First-Party-`.luau`-Dateien → 0 Errors, 0 Warnings**; neue Remotes (`ClaimDailyQuest`, `ClaimPlaytimeReward`, `SkipTutorial`, `EquipAudioMood`) server-autorisiert mit `Sanitizer`-Validation & Anti-Double-Claim-Guards; `SkipTutorial` vergibt 0 Exploit-Währung; `QuestService` nutzt gecachtes `pcall(IsFriendsWith)`; vendored `RbxUtil@5437776` (MIT) & `ProfileStore@45c9847` (Apache-2.0) SHA-256-verifiziert (siehe `TOOL_REGISTRY.md`).
+> **Stand `v2.0.0-rc1` (siehe auch `COMPLIANCE_PRIVACY.md` & `INCIDENT_PLAYBOOK.md`):** Static Audit auf **`52` First-Party-`.luau`-Dateien → `0` Errors, `0` Warnings**; `AuditLogService` (500-Entry-Ringbuffer + `PurgeUserEntries`), **DSGVO `ErasePlayerDataRTBF`**, `6s` Purchase-Throttle + Nonce, **`600s` & `2/h` Paid-Event-Caps**, `TextService` Fail-Closed-Clan-Filter, `LiveOpsService` gesperrte Admin-Allowlist & `TradingEnabled = false`, `0` Legacy-`ReserveServer*`-APIs, `LoadStringEnabled = false`, `HttpEnabled = false`, `8` vendored MIT/Apache-2.0-Module SHA-256-verifiziert (`TOOL_REGISTRY.md`).
 
 ## 1. Bedrohungsmodell & Gegenmaßnahmen
 

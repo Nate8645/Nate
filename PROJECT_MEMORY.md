@@ -1,32 +1,40 @@
-# PROJECT_MEMORY — Persistentes KI-Langzeitgedächtnis (`v1.0.0-rc2`)
+# PROJECT_MEMORY.md — Zentrale Wissensdatenbank (`v2.0.0-rc1`)
 
-- **Projekt:** **STEAL & SURVIVE 2027** — echtes, server-autoritäres Roblox-Spiel (Luau `--!strict`)
-- **Repository:** `Nate8645/Nate` · **Aktiver Branch:** `arena/b75b80b7-nate`
-- **Aktuelle Version:** `v1.0.0-rc2` (Schema `v2`) · **Vorheriger Pre-Release:** `v0.9.0-rc1` (`59b5360`)
-- **Letztes Update:** 2026-12-04 (UTC)
-- **Unabhängigkeit:** 100 % unabhängig von Arena.ai (Windows PC + Roblox Studio + 6 `.ps1` Root-Skripte)
+> **Zuletzt synchronisiert:** 2026-12-04 · **Branch:** `arena/b75b80b7-nate` (fest!) · **Vorherige Releases:** `v0.9.0-rc1` (`59b5360`), `v1.0.0-rc2` (`befc0ac`) · **Aktuell:** `v2.0.0-rc1` (*Million Player Edition*).
 
-## Unantastbare Invarianten
-1. **Unveränderte fremde Projekte im Repo:** `.claude-plugin/`, `ultra-enterprise-os/`, vorbestehende `.claude/`-Skills werden **nicht** geändert.
-2. **Kein Live-Publish ohne ausdrückliche Nutzer-Freigabe.**
-3. **Ehrliche Test-Trennung:** Statisch (Gates 1–4, 6) & Luau 0.748 VM (55/55 PASS) ≠ echte Roblox Studio Playtests (`S1–S12` = 0/12 OFFEN).
-4. **Fair-Play & Compliance:** 0 Pay-to-Win, 0 bezahlte Zufallsbelohnungen/Lootboxen, 0 manipulatives FOMO, 0 Kauf-/Share-Zwang, **0 Fake-IDs** (`GamePassId = 0`, `ProductId = 0`, `AudioConfig.AssetId = nil`).
-5. **Avatar-Typ R15** für U.S. 18+ DevEx `$0.0054/R$` (vs. `$0.0038/R$` Standard).
-6. **AI Look-Dev Previews** (`assets/marketing/preview_{nexus_lobby,biomes_bases}.png`) sind **keine** echten Studio-Screenshots — nach Studio-Playtest `S2` durch echte Screenshots ersetzen.
-7. **GitHub Sandbox Workarounds:**
-   - `.github/workflows/` benötigt Token-Scope `workflows` → CI-Template liegt unter `docs/ci-workflow-template.yml`.
-   - `uploads.github.com` ist in der Sandbox blockiert → `.rbxlx` & `SourceKit.zip` liegen direkt im Repo unter `releases/` und werden im GitHub-Release über Raw-Tag-URLs direkt verlinkt + via `codeload.github.com` byte-verifiziert!
+## 1. Projekt-Steckbrief
+- **Titel:** **STEAL & SURVIVE 2027**
+- **Genre:** Faires Multiplayer Creature-Collector, Vault-Heist, Base-Builder & Co-op Survival
+- **Repository:** `https://github.com/Nate8645/Nate` (öffentlich)
+- **Arbeitsbranch (FIX):** `arena/b75b80b7-nate` (niemals wechseln, umbenennen oder auf andere Branches pushen!)
+- **Skalierungsziel:** `1.000.000 CCU` als **Architektur- & Wachstumsziel** (kein nachgewiesener Live-Betrieb)
+- **Budget / Lizenz:** 100 % Zero-Cost; alle vendored Bibliotheken sind **Apache-2.0** (`ProfileStore@45c9847`) oder **MIT** (`RbxUtil@5437776` × 7 Module)
 
-## Architektur-Kurzfassung (`v1.0.0-rc2`)
-- **Shared (`src/shared/`):** `Constants` (`1.0.0-rc2`, Schema `v2`), `Types`, `Net/Remotes` (10 S→C, 25 C→S), `Util/{EconomyCalc,MathUtil,Sanitizer}`, `Config/{Rarities (8+6 Mutationen),Creatures (20),Upgrades,Events (6),Monetization (7+7),AudioConfig (13 WAVs),Quests,Seasons (4)}`, `Procedural/CreatureModelBuilder`, `Vendor/{Signal,Trove,Spring,Shake}.luau` (`Sleitnick/RbxUtil@5437776`, MIT).
-- **Server (`src/server/`):** `init.server.luau` + **12 Services** (`Security`, `Data`, `AnalyticsServiceWrapper`, `Leaderstats`, `Feedback`, `WorldBuilder`, `Base`, `Creature`, `Raid`, `Event`, `Monetization`, `QuestService`) + `Vendor/ProfileStore.luau` (Apache-2.0).
-- **Client (`src/client/`):** `init.client.luau` + **6 Controller** (`Animation`, `VisualEffects`, `Hud`, `Panels`, `Sound`, `Input`).
-- **UI (`src/ui/`):** `Theme.luau` (`MinTouchSize = 48`), `Components.luau`.
-- **Windows Bridge (Root):** `START-ROBLOX.ps1`, `INSTALL-TOOLS.ps1`, `BUILD-GAME.ps1`, `CONNECT-STUDIO.ps1`, `RUN-TESTS.ps1`, `RELEASE-CHECK.ps1`.
+## 2. Kanonische Kennzahlen (`v2.0.0-rc1`)
+- **Luau-Quellcode (`src/`):** `60` `.luau`-Dateien (`1` Server Init, `18` Server Services, `1` `ProfileStore`, `12` Configs inkl. 2 Packs, `10` Shared Core/Util/Procedural, `7` `RbxUtil` Vendor, `10` Client/UI)
+- **Gesamt Luau kompiliert:** `65` Dateien (`60` `src/` + `4` `tests/` + `1` `scripts/studio-setup.luau`)
+- **Automatisierte VM-Tests:** **`314 / 314` PASS** (`55` Baseline + `259` v2 in `15` Kategorien, Luau `0.748`)
+- **Static Security Audit:** `52` First-Party-Dateien, **`0` Fehler, `0` Warnungen**
+- **Content-Katalog:** `50` einzigartige Kreaturen (`150` Evolutionsnamen, `19` `BodyShape`-Silhouetten), `10` Raritäten (`100,0%`), `12` kostenlose Mutationen (`1×→10×`), `12` Welten (`PlaceId=0`, Start Place = `8` Plots), `36` Server-Events (`5` Co-op Bosse), `6` Easter Eggs (`160` Shards), `7` Welt-Ressourcen, `12` Zero-RNG-Crafting-Rezepte, `12` Sprachen (`ar` RTL, je `24` Keys)
+- **Monetarisierung 3.0:** `7` Game Passes + `7` Developer Products (alle `ID = 0`, `0` Lootboxen, `0,0 %` P2W-Abstand, `PRISM_PACK_*` rein kosmetisch, `600s` & `2/h` Event-Caps, Pass Free Trial Trennung)
+- **Windows Studio Bridge:** **`13`** Root-PowerShell-Skripte (`START-ROBLOX.ps1` + 12 Spezial-Skripte)
+- **Root-Memory-Dokumente:** **`32`** `.md`-Dateien (`17` aktualisiert + `15` neue Enterprise-/Scale-Docs) + `docs/`
+- **Assets:** `13` PCM-`.wav`-Dateien (`assets/audio/`), `7` PNG-Konzeptbilder (`assets/marketing/`, inkl. neuem `game_logo.png` — alle AI Concept Art!)
 
-## Offene Schritte für den Nutzer (Windows PC)
-1. Repo pullen oder `.rbxlx` / `SourceKit.zip` aus GitHub Pre-Release `v1.0.0-rc2` laden.
-2. `.\START-ROBLOX.ps1` ausführen → `S1–S12` aus `docs/STUDIO_QA_PLAYBOOK.md` testen.
-3. Optional: 13 `.wav`-Dateien im Creator Hub hochladen & IDs in `AudioConfig.luau` eintragen.
-4. Echte Studio-Screenshots erstellen (ersetzen `preview_*.png` & optional Münz-Motiv in `thumbnail_1_heist.png`).
-5. Erst nach Freigabe: Spiel auf Roblox veröffentlichen, 7 Game Passes + 7 Dev Products im Creator Dashboard anlegen (`MONETIZATION.md`), Regional Pricing aktivieren, IDs in `Monetization.luau` eintragen, `.\RELEASE-CHECK.ps1 -AllowConfiguredIds` ausführen.
+## 3. Wichtige Architekturentscheidungen (ADR-Kurzliste)
+1. **ADR-001 (Zero P2W):** `SHARD_PACK_*` in `v2.0.0-rc1` entfernt → ersetzt durch `PRISM_PACK_*` (`CosmeticPrisms`), strikt getrennt von `Shards` & Fusion.
+2. **ADR-002 (Moderne 2026 Teleport-API):** Ausschließlich `TeleportAsync()` + GUID `ReservedServerId` (keine `ReserveServer*`-Legacy-APIs).
+3. **ADR-003 (Start Place = 8 Plots):** Kein ungetestetes Aufblähen auf 16–30 Basen; Multi-Place-Split in `Worlds.luau` für horizontale Skalierung.
+4. **ADR-004 (Trading gesperrt):** `LiveOpsService` Flag `TradingEnabled = false` (`0%`) bis Anti-Scam- & Policy-Review.
+5. **ADR-005 (64-Shard MemoryStore):** Schützt vor dem offiziellen `~5K W/min`-Hot-Key-Limit bis `~100K CCU`; ab `~150K CCU` adaptive `90–300s` Flushes & `4` HashMaps (`SCALING_PLAN.md`).
+6. **ADR-006 (Keine GPL-3.0-Runtime-Deps):** `TopbarPlus`, `F3X`, `ui-labs` bewusst ausgeschlossen (`OPEN_SOURCE_INVENTORY.md`).
+7. **ADR-007 (Pass Free Trial Trennung):** `GetPassOwnershipAsync` trennt `IsOwned` vs. `IsTrial` (Dez-2026-API).
+
+## 4. Aktueller offener Arbeitsstand
+- **Echte Roblox Studio QA (`S1–S20`):** `0 / 20` (erfordert Windows/macOS Studio — `.\RUN-STUDIO-QA.ps1`).
+- **Optionaler Client-UI-Sprint:** `WeatherChanged`-Client-Listener + dedizierte HUD-Dialoge für Crafting, Clans, Welten, Accessibility & PvP-Opt-In.
+- **Wave 2–4 Content:** `11` Platzhalter-IDs in `Worlds.luau` `NativeCreatures` mit `Pack04–Pack06` auffüllen.
+- **Live-IDs & Store-Screenshots:** `14` Monetarisierungs-IDs, `13` Audio-Asset-IDs, echte Studio-Screenshots (inkl. Ersatz für `thumbnail_1_heist.png`).
+
+## 5. Fremde Verzeichnisse (unverändert belassen!)
+- `.claude-plugin/`, `ultra-enterprise-os/`, vorbestehende Skills unter `.claude/` wurden nicht verändert.

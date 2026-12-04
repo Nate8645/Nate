@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — Technische Systemarchitektur
 
-> **Stand `v1.0.0-rc2` (Schema `v2`):** **12 Server-Services** (+`QuestService.luau`), **6 Client-Controller**, **42 Scripts** im `.rbxlx` (**46** `.luau`-Dateien gesamt), **10 S→C & 25 C→S Remotes** (+`Celebration`, `ServerMissionUpdate`, `ClaimDailyQuest`, `ClaimPlaytimeReward`, `SkipTutorial`, `EquipAudioMood`), vendored `ProfileStore@45c9847` (Apache-2.0) & `Sleitnick/RbxUtil@5437776` (`Signal`, `Trove`, `Spring`, `Shake`, MIT).
+> **Stand `v2.0.0-rc1` (Schema `v3` — siehe auch `GLOBAL_ARCHITECTURE.md`):** **18 Server-Services** (+`AuditLogService`, `CrossServerService`, `MatchmakingService`, `LiveOpsService`, `CraftingService`, `ClanService`), **7 Client-Controller** (+`AtmosphereController`), **60 Scripts** im `.rbxlx` (**65** `.luau`-Dateien gesamt kompiliert), vendored `ProfileStore@45c9847` (Apache-2.0) & **7× `Sleitnick/RbxUtil@5437776`** (`Signal`, `Trove`, `Spring`, `Shake`, `TableUtil`, `TaskQueue`, `Option`, MIT), `StreamingEnabled = true` (`96/512`), `LoadStringEnabled = false`, `HttpEnabled = false`.
 
 ## 1. Architekturprinzipien
 - **100 % Server-Autoritär:** Währungen (`Energy`, `Shards`, `VaultEnergy`), Kreaturen-Spawns, Inventar-UIDs, Fusionen, Raid-Ergebnisse, Schilde, Upgrades, Prestige und Robux-Käufe werden **ausschließlich serverseitig** berechnet und validiert.

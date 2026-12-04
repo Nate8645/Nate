@@ -1,11 +1,12 @@
-# STEAL & SURVIVE 2027 (`v1.0.0-rc2`)
+# STEAL & SURVIVE 2027 (`v2.0.0-rc1` — Million Player Edition)
 
-Ein **echtes, server-autoritäres, faires und virales Roblox-Spiel** (Luau `--!strict`, Rojo, `ProfileStore`, `Sleitnick/RbxUtil`) — vollständig unabhängig von Arena.ai für Windows PC & Roblox Studio entwickelt.
+Ein **echtes, server-autoritäres, faires, global skalierbares Roblox-Spiel** (Luau `--!strict`, Rojo, `ProfileStore`, `Sleitnick/RbxUtil`) — vollständig unabhängig von Arena.ai für Windows PC & Roblox Studio entwickelt.
 
-> **Wichtiger Status-Hinweis (`v1.0.0-rc2` Pre-Release):**
-> - **Statische & lokale Prüfungen:** **6/6 Gates PASS** — **55/55 echte Luau 0.748 VM-Tests bestanden** (`0.094 ms/tick` bei 8 Spielern), **46/46** Luau-Dateien kompiliert, **0 Security-Fehler/Warnungen**.
-> - **Echte Roblox Studio Playtests (`S1–S12`):** **0/12 (OFFEN)** — Roblox Studio läuft nicht in der Linux-Sandbox. Vollständiges Playbook: [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md).
-> - **Roblox Live-Publishing:** Noch **nicht** veröffentlicht (alle 14 Monetarisierungs-IDs stehen bewusst auf `0`).
+> **Transparenter Verifikationsstatus (`v2.0.0-rc1` Pre-Release):**
+> - **Statische & lokale Prüfungen:** **6/6 Gates PASS** (`3,47 s`) — **`314 / 314` echte Luau-0.748-VM-Tests bestanden** (`55` Baseline + `259` v2, `0` FAIL), **`65 / 65` Luau-Dateien kompiliert**, **`9 / 9` strikte Module ohne TypeError**, **`52` First-Party-Dateien ohne Security-Fehler/Warnung**.
+> - **Lokale Offline-Simulationen (NICHT live!):** `simulate-economy.py` (**`0,0 %` Pay-to-Win-Abstand** an Tag 30/90/365) & `simulate-scale.py` (`100` → `5.000.000` CCU rechnerisches Architekturmodell).
+> - **Echte Roblox Studio Playtests (`S1–S20`):** **`0 / 20` (OFFEN)** — Roblox Studio läuft nicht in der Linux-Sandbox. Interaktiver Windows-Runner: `.\RUN-STUDIO-QA.ps1` & [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md).
+> - **Roblox Live-Publishing & Umsätze:** Noch **nicht** veröffentlicht (`14` Monetarisierungs-IDs bewusst auf `0`, Sub-Place-`PlaceId`s auf `0`, Ist-Umsatz `0 R$`). `1M CCU` ist ein **Architektur- & Wachstumsziel**, kein nachgewiesener Live-Betrieb.
 
 ---
 
@@ -13,64 +14,76 @@ Ein **echtes, server-autoritäres, faires und virales Roblox-Spiel** (Luau `--!s
 
 | Datei | Beschreibung | Pfad im Repo |
 |---|---|---|
-| **Roblox Studio Place (`.rbxlx`)** | Direkt per Doppelklick in Roblox Studio öffnen (64 Instanzen, 42 Scripts inkl. `ProfileStore` & `RbxUtil`) | [`releases/StealAndSurvive2027.rbxlx`](releases/StealAndSurvive2027.rbxlx) |
-| **Komplettes Source-Kit (`.zip`)** | Gesamter Quellcode, 13 WAV-Audios, 6 PNG-Assets, Windows-Bridge-Skripte, Tests & 17 Memory-Docs | [`releases/StealAndSurvive2027-SourceKit.zip`](releases/StealAndSurvive2027-SourceKit.zip) |
+| **Roblox Studio Place (`.rbxlx`)** | Direkt per Doppelklick in Roblox Studio öffnen (**83 Instanzen, 60 Scripts** inkl. `ProfileStore` & 7× `RbxUtil`) | [`releases/StealAndSurvive2027.rbxlx`](releases/StealAndSurvive2027.rbxlx) |
+| **Komplettes Source-Kit (`.zip`)** | Gesamter Quellcode, 13 WAV-Audios, 7 PNG-Konzept-Assets, **13 Windows-Bridge-Skripte**, Tests, Simulatoren & **32 Root-Memory-Docs** | [`releases/StealAndSurvive2027-SourceKit.zip`](releases/StealAndSurvive2027-SourceKit.zip) |
 
 ---
 
-## Highlights in `v1.0.0-rc2` (Phase 2 — Premium Production & Release)
+## Was ist neu in `v2.0.0-rc1` (Phase 3 — Million Player Edition)?
 
-### 1. Premium Graphics Overhaul (2027 Stylized Neon Sci-Fi)
-- **Zentraler Nexus-Hub:** 3 gegenläufig rotierende Astrolab-Ringe (`SS27_SpinRing`), Beacon-Partikelplume, 8 leuchtende Speedway-Portalbögen, schwebende Kristall-Straßenlaternen (`SS27_FloatingCrystal`).
-- **4 unverwechselbare Biome mit Hero-Landmarks:** *Solar Spire*, *Cryo Vault* (Aurora-Kathedrale), *Verdant Bio-Dome*, *Void Caldera* — plus dynamische **1-Hz-Beleuchtungs-Tweens** pro Biom, Event & Jahreszeit!
-- **Hochwertige 3D-Kreaturen & 8 Animationsstile:** `hover`, `bounce`, `orbit`, `flap`, `pulse`, `slither`, `glide`, `phase`, Augen-Catchlights, `glimmer_stag`-Kristallgeweih, `Prismatic` HSV-Farbwechsel (`SS27_PrismaticPart`), `Voidtouched`-Aura, `astral_ink`-Skin.
-- **Game Feel & Mobile Performance:** Vendored **`Sleitnick/RbxUtil`** (`Shake` für Kamera-Erschütterungen, `Signal`, `Trove`, `Spring`), holografisches **Celebration-Overlay + Konfetti** bei Käufen/Fusion/Prestige/Server-Missionen, **Mobile Low-GFX Mode** & Touch-Buttons ≥ 48 px.
-- **Look-Dev-Konzeptbilder *(AI-Vorschauen, KEINE echten Studio-Screenshots!)*:** `assets/marketing/preview_nexus_lobby.png` & `assets/marketing/preview_biomes_bases.png`.
+### 1. Distributed Infrastructure & Resilience (`100` → `1M+` CCU Architekturziel)
+- **`Resilience.luau`:** `CircuitBreaker` (`CLOSED`/`OPEN`/`HALF_OPEN`), Exponential Backoff + Jitter, TTL-Cache, FNV-1a 32-Bit Sharding (`MakeShardedKey`) & deterministisches A/B-Rollout-Hashing.
+- **`BudgetTracker.luau`:** Kodiert die **offiziellen Roblox-Quoten 2026** (Juli 2026 DataStore, MemoryStore `100K RU/min` & `~5K W/min/Key`, Mai 2026 MessagingService `1 KiB`) mit **75 % Soft-Cap Backpressure**.
+- **`CrossServerService.luau`:** 64-Shard `MemoryStoreService` Community-Goals (`10.000` lokale Ops in `2,83 ms`), globale `MessagingService`-Rare-Drop-Highlights (`<= 1 KiB`), `SortedMap` Clan-Turnier-Rankings.
+- **`MatchmakingService.luau`:** 100 % moderne 2026-APIs — `TeleportService:TeleportAsync()` + GUID `TeleportOptions.ReservedServerId` / `VipServerId` (keine veralteten `ReserveServer*`-APIs!).
+- **`LiveOpsService.luau`:** Versionierte Remote-Config mit 10-stufigem Rollback, `0–100%` Feature Flags (`TradingEnabled = false`!), harten Multiplikator-Clamps, Maintenance Mode & Purchase Kill-Switch (gesperrte Admin-Allowlist, kein RCE).
+- **`AuditLogService.luau` & Schema v3 (`DataService`):** 500-Entry Security-Ringbuffer + **DSGVO Right-to-be-Forgotten** (`ErasePlayerDataRTBF`, `PurgeUserEntries`), `v0→v1→v2→v3`-Migration, `180s±45s` Auto-Save-Jitter, delta-dirty `LeaderstatsService`.
+- **`ObjectPool.luau` & `AtmosphereController.luau`:** Generischer Pool mit Double-Release-Schutz, dynamisches Wetter, **Adaptive Mobile LOD** (`High/Medium/Low` nach realem Frame-`dt`), Barrierefreiheit (`Colorblind`, `ReducedMotion`, `UiScale`, `HighContrastHud`, `TextSubtitles`).
+- **3 weitere MIT-Module aus `Sleitnick/RbxUtil@5437776`:** `TableUtil 1.2.1`, `TaskQueue 1.0.0`, `Option 1.0.5` (zusätzlich zu `Signal`, `Trove`, `Spring`, `Shake` + `ProfileStore` Apache-2.0).
 
-### 2. Viral Gameplay 2.0 (Spaß statt Manipulation)
-- **10-Sekunden-Start-Hook:** Neulinge erhalten sofort *Voltpup* + einen glitzernden **Golden Glowfin** direkt vor dem eigenen Base-Tor.
-- **Interaktives 5-Schritt-Tutorial** mit freiwilligem **SKIP**-Button (0 Exploit-Währung beim Überspringen).
-- **20 originale Kreaturen across 8 Raritäten** (inkl. **3 Secret-Kreaturen**: `rift_paradox`, `astral_leviathan`, `chrono_seraph`) — per `RegisterCreature()` auf 100+ erweiterbar!
-- **6 Mutationen (`1x–6x`):** `Normal`, `Giant` (2×), `Golden` (2.5×), `Radiant` (4×), `Prismatic` (5×, **+30 💎** Erstfund), `Voidtouched` (6×, **+45 💎** Erstfund) inkl. `CodexMutations`-Tracking.
-- **Faires Raiding & Anti-Griefing:** 120 s Neulings-Schild, max. 22 % Vault-Diebstahl, **Holo-Echo (kein permanenter Kreaturen-Verlust!)**, 90 s Immunität, 120 s Cooldown, automatische Loot-Rückgabe bei Disconnect.
-- **Voluntary Daily Challenges** (3 UTC-Quests, 0 Streak-Strafen), **Gratis Playtime-Geschenke** (2m / 5m / 10m / 20m / 35m), **Co-op Shared Server Missions** (belohnen ALLE Online-Spieler + **30 s `2×` Hype Surge**!).
-- **Kostenloser Freundesbonus:** `+10 %` Einkommen & `+5 %` Boss-Schaden pro Freund auf dem Server (max. 4 = **`+40 %` / `+20 %`**, **ohne Kauf- oder Share-Zwang**).
-- **4 automatische Jahreszeiten:** *Winter Frost Rift* (Dez–Feb, `+20 %` Shards), *Spring Bloom Surge*, *Solar Solstice Festival*, *Astral Eclipse Gala*.
-- **Ausbalanciertes Prestige 2.0:** 7 aufsteigende Titel (*Rift Rookie* → High-Tier), skalierende Shard-Belohnung (`40 + (p-1)×15 💎`), behält Codex, Mutationen, Trophies, Kosmetik & gelockte Kreaturen.
+### 2. Content Empire 2.0 (Datengetrieben auf 250+ skalierbar!)
+- **50 einzigartige Original-Kreaturen** (`20` Core + `15` `Pack02_Realms` + `15` `Pack03_Cosmos` = **150 Evolutionsnamen**, **19 `BodyShape`-Silhouetten** inkl. `mammoth`, `mech`, `griffin`, `whale`, `3` Secret, `2` Transcendent).
+- **10 Raritäten (`100,0%`):** Common → Uncommon → Rare → Epic → Legendary → Mythic → Divine → Secret → Cosmic → **Transcendent** (`0,10%`).
+- **12 kostenlose Mutationen (`1×` bis `10×`):** Normal → Giant → Golden → Crystal → Neon → Radiant → Shadow → Rainbow → Prismatic → Voidtouched → Glitch → **Celestial (`10×`)**.
+- **12 Welten (`Worlds.luau`):** Start Place (3 Flagship-Biome + Astral Secret, **8 sichere Plots**) + 8 vorbereitete Sub-Places (`PlaceId = 0`, Wave 2–4: *Neon Tokyo*, *Crystal Forest*, *Lava Underworld*, *Ocean Atlantis*, *Sky Islands*, *Cyber Metropolis*, *Ancient Temple*, *Lunar Colony*, *Secret Void Dimension*).
+- **36 einzigartige Server-Events** (inkl. `5` Koop-Boss-Raids + `SaturdayLiveFinale`) + **6 Biome Easter Eggs** (`160` Shards).
+- **Deterministisches Crafting (`CraftingService`):** 7 Welt-Ressourcen, **12 Zero-RNG-Rezepte** (Deko, Themen, Utility, Fusion-Refinement).
+- **Clans (`ClanService`):** `TextService`-gefilterte Namen/Tags/Beschreibungen (fail-closed!), Einladungen, Rollen, 500-Energy-Sink, wöchentliche Turnier-Integration.
+- **12 Sprachen (`Localization.luau`):** `en`, `de`, `fr`, `es`, `pt`, `it`, `tr`, `sq`, **`ar` (RTL!)**, `ja`, `ko`, `id` — je 24 verifizierte UI-Keys.
+- *Hinweis für Transparenz:* `WeatherChanged`-Client-Listener sowie eigene HUD-Dialoge für Crafting/Clans/Welten/Accessibility/PvP-Opt-In sind serverseitig fertig & getestet, clientseitige Extra-Panels stehen auf der nächsten Polish-Stufe (`ROADMAP.md`). `11` Wave-2–4 `NativeCreatures`-IDs in `Worlds.luau` warten auf `Pack04–Pack06`.
 
-### 3. Monetization 2.0 (100 % Fair & Roblox-Konform)
-- **7 Game Passes (`79–499 R$`)** + **7 Developer Products (`25–199 R$`)** — alle IDs stehen auf **`0`** bis zur Einrichtung im Creator Dashboard!
-- **Live Dynamic Pricing** via `MarketplaceService:GetProductInfo()` (bereit für Managed/Regional Pricing, Roblox Plus & Shop Discounts).
-- **Idempotente `ProcessReceipt`-Verarbeitung** (keine Doppelbuchungen), `PolicyService`-Check, **R15** für U.S. 18+ DevEx (`$0.0054/R$`).
-- Vollständige Copy-Paste-Tabelle: [`MONETIZATION.md`](MONETIZATION.md).
+### 3. Fair Monetization 3.0 (Alle 8 Audit-Punkte behoben!)
+- **`SHARD_PACK_*` entfernt** → ersetzt durch **rein kosmetische `PRISM_PACK_SMALL` (49 R$) & `PRISM_PACK_MEDIUM` (129 R$)** (`CosmeticPrisms` sind strikt getrennt von `Shards` & Fusion!).
+- **Anti-Spam für bezahlte Server-Events:** **`600s` Server-Cooldown** + **`2 / Stunde` pro Spieler**.
+- **Dez-2026 Pass Free Trial:** `GetPassOwnershipAsync`-Trennung zwischen permanentem Besitz (`IsOwned`) und temporärem Trial (`IsTrial`).
+- **0 Lootboxen, 0 Glücksspiel, 0 Dark Patterns, `0,0 %` P2W-Abstand** (automatisch geprüft via `.\VALIDATE-MONETIZATION.ps1` & `simulate-economy.py`).
+
+### 4. Neues AI-Emblem-Logo *(Konzeptkunst — KEIN Studio-Screenshot!)*
+- `assets/marketing/game_logo.png` — 1:1 textfreies Astral-Schild-Emblem (Cyber-Fox, Portalring, Hex-Dome-Schild, Starlight-Prism). Nach Studio-Test `S2` echte In-Engine-Screenshots für Store-Thumbnails aufnehmen (und Münzmotiv in `thumbnail_1_heist.png` ersetzen!).
 
 ---
 
-## Schnellstart auf Windows PC (6 Root-PowerShell-Skripte)
+## Schnellstart auf Windows PC (**13 Root-PowerShell-Skripte!**)
 
 ```powershell
-# 1-Klick Hauptmenü (empfohlen!)
+# 1-Klick Hauptmenü (alle 13 Werkzeuge!)
 .\START-ROBLOX.ps1
 
-# Oder einzelne Skripte direkt ausführen:
-.\INSTALL-TOOLS.ps1     # Installiert NUR fehlende Tools (überspringt bereits vorhandene!)
-.\BUILD-GAME.ps1        # Baut .rbxlx, .rbxl (mit Rojo) & SourceKit.zip + SHA-256
-.\CONNECT-STUDIO.ps1    # Prüft Official Roblox Studio MCP (%LOCALAPPDATA%\Roblox\mcp.bat) & startet Rojo
-.\RUN-TESTS.ps1         # Führt lokale Checks & Security-Audit aus
-.\RELEASE-CHECK.ps1     # Pre-Release-Prüfung (veröffentlicht NICHT automatisch!)
+# Kern-Bridge:
+.\INSTALL-TOOLS.ps1           # Installiert NUR fehlende Dev-Tools (überspringt installierte!)
+.\BUILD-GAME.ps1              # Baut .rbxlx, .rbxl (Rojo) & SourceKit.zip + SHA-256
+.\CONNECT-STUDIO.ps1          # Official Roblox Studio MCP (%LOCALAPPDATA%\Roblox\mcp.bat) + Rojo
+.\RUN-TESTS.ps1               # Lokale Checks, 314 Luau VM Tests & Security-Audit
+.\RELEASE-CHECK.ps1           # Pre-Release-Gate v2.0.0-rc1 (veröffentlicht NICHT automatisch!)
+
+# NEU in v2.0.0-rc1 (Enterprise QA, Ops & Backup):
+.\RUN-STUDIO-QA.ps1           # Interaktiver Studio-QA-Runner (S1–S20) -> Markdown-Report
+.\VERIFY-ASSETS.ps1           # Prüft PNGs, 13 WAVs, .rbxlx, .zip & SHA-256 Checksummen
+.\BENCHMARK-GAME.ps1          # Führt 30/90/365d Economy & 100->5M CCU Scale-Modelle aus
+.\VALIDATE-MONETIZATION.ps1   # Fair-Play / Zero-P2W / Zero-Lootbox / Cooldown Audit
+.\CHECK-SERVER-HEALTH.ps1     # Prüft Architektur, Quotas, Streaming & Remotes
+.\BACKUP-PROJECT.ps1          # Sicheres lokales Backup (.zip + git bundle in backups/)
+.\ROLLBACK-RELEASE.ps1 -ListTags  # Sicherer Tag-Export (kein destruktives git reset!)
 ```
 
 Oder einfach **`releases/StealAndSurvive2027.rbxlx`** direkt in **Roblox Studio** doppelklicken und **F5 (Play)** drücken!
 
 ---
 
-## Wichtigste Dokumentation
+## Projekt-Gedächtnis (**32 Root-Dokumente** + `docs/`)
 
-- [`TEST_REPORT.md`](TEST_REPORT.md) — Alle 55 lokalen VM-Tests & statischen Gates
-- [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md) — 12 offene Studio-Playtests (`S1–S12`)
-- [`MONETIZATION.md`](MONETIZATION.md) — Kompletter Monetarisierungsplan & Creator-Dashboard-Tabelle
-- [`TOOL_REGISTRY.md`](TOOL_REGISTRY.md) — 14-Repo OSS-Audit, SHA-256-Hashes & kostenlose Studio-Plugins
-- [`CAPABILITIES.md`](CAPABILITIES.md) — Geprüfte aktive vs. vorbereitete Fähigkeiten
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`GAME_DESIGN.md`](GAME_DESIGN.md) · [`ECONOMY.md`](ECONOMY.md) · [`SECURITY.md`](SECURITY.md)
-- [`docs/MARKETING_KIT.md`](docs/MARKETING_KIT.md) · [`docs/STUDIO_IMPORT_GUIDE.md`](docs/STUDIO_IMPORT_GUIDE.md) · [`docs/PUBLISHING_GUIDE.md`](docs/PUBLISHING_GUIDE.md)
-- [`CHANGELOG.md`](CHANGELOG.md) · [`ROADMAP.md`](ROADMAP.md) · [`BLOCKERS.md`](BLOCKERS.md) · [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md)
+- **Core:** [`PROJECT_MEMORY.md`](PROJECT_MEMORY.md) · [`MASTER_PLAN.md`](MASTER_PLAN.md) · [`AGENTS.md`](AGENTS.md) · [`CAPABILITIES.md`](CAPABILITIES.md) · [`TOOL_REGISTRY.md`](TOOL_REGISTRY.md) · [`SKILLS_REGISTRY.md`](SKILLS_REGISTRY.md)
+- **Global Scale (NEU v2.0):** [`GLOBAL_ARCHITECTURE.md`](GLOBAL_ARCHITECTURE.md) · [`SCALING_PLAN.md`](SCALING_PLAN.md) · [`MILLION_PLAYER_MODEL.md`](MILLION_PLAYER_MODEL.md) · [`LOAD_TEST_REPORT.md`](LOAD_TEST_REPORT.md) · [`PERFORMANCE_BUDGET.md`](PERFORMANCE_BUDGET.md)
+- **LiveOps, Growth & Compliance (NEU v2.0):** [`LIVE_OPS.md`](LIVE_OPS.md) · [`CONTENT_PIPELINE.md`](CONTENT_PIPELINE.md) · [`GLOBAL_ECONOMY.md`](GLOBAL_ECONOMY.md) · [`GROWTH_STRATEGY.md`](GROWTH_STRATEGY.md) · [`ANALYTICS_PLAN.md`](ANALYTICS_PLAN.md) · [`DISASTER_RECOVERY.md`](DISASTER_RECOVERY.md) · [`INCIDENT_PLAYBOOK.md`](INCIDENT_PLAYBOOK.md) · [`COMPLIANCE_PRIVACY.md`](COMPLIANCE_PRIVACY.md) · [`LOCALIZATION.md`](LOCALIZATION.md) · [`OPEN_SOURCE_INVENTORY.md`](OPEN_SOURCE_INVENTORY.md)
+- **Design & Release:** [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`GAME_DESIGN.md`](GAME_DESIGN.md) · [`ECONOMY.md`](ECONOMY.md) · [`MONETIZATION.md`](MONETIZATION.md) · [`SECURITY.md`](SECURITY.md) · [`TEST_REPORT.md`](TEST_REPORT.md) · [`ROADMAP.md`](ROADMAP.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`BLOCKERS.md`](BLOCKERS.md) · [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md)
+- **Guides (`docs/`):** [`STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md) (`S1–S20`) · [`MARKETING_KIT.md`](docs/MARKETING_KIT.md) · [`MARKET_RESEARCH.md`](docs/MARKET_RESEARCH.md) · [`STUDIO_IMPORT_GUIDE.md`](docs/STUDIO_IMPORT_GUIDE.md) · [`PUBLISHING_GUIDE.md`](docs/PUBLISHING_GUIDE.md)

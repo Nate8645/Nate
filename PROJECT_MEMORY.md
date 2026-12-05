@@ -1,6 +1,6 @@
 # PROJECT_MEMORY.md — Zentrale Wissensdatenbank (`v2.0.0-rc3`)
 
-> **Zuletzt synchronisiert:** 2026-12-04 · **Branch:** `arena/b75b80b7-nate` (fest!) · **Releases:** `v0.9.0-rc1` (`59b5360`), `v1.0.0-rc2` (`befc0ac`), `v2.0.0-rc1` (`ba140e7`), `v2.0.0-rc2` (`08242a6`), `v2.0.0-rc3` (`71be864`), **`v2.0.0-rc4`** (*VISUAL STABILITY & ZERO-Z-FIGHTING HOTFIX*).
+> **Zuletzt synchronisiert:** 2026-12-04 · **Branch:** `arena/b75b80b7-nate` (fest!) · **Releases:** `v0.9.0-rc1` (`59b5360`), `v1.0.0-rc2` (`befc0ac`), `v2.0.0-rc1` (`ba140e7`), `v2.0.0-rc2` (`08242a6`), `v2.0.0-rc3` (`71be864`), `v2.0.0-rc4` (`232ee0d`), **`v2.1.0-rc1`** (*PREMIUM GAME DESIGN EDITION*).
 
 ## 1. Projekt-Steckbrief
 - **Titel:** **STEAL & SURVIVE 2027**
@@ -10,13 +10,14 @@
 - **Skalierungsziel:** `1.000.000+ CCU` **Architektur- & mathematisches Modell** (KEIN nachgewiesener Live-Traffic ohne echten Produktionsbetrieb!)
 - **Budget / Lizenz:** 100 % Zero-Cost; vendored Bibliotheken: **Apache-2.0** (`ProfileStore@45c9847`) + **MIT** (`RbxUtil@5437776` × 8 Module inkl. `PID.luau` + `fraktality/spr@665be17` `spr.luau`). **Keine GPL-3.0-Runtime-Deps!**
 
-## 2. Kanonische Kennzahlen (`v2.0.0-rc4`)
-- **Luau-Quellcode (`src/`):** **`66`** `.luau`-Dateien (inkl. `Pack04–06`, `ExpansionPanels.luau`, `PID.luau`, `spr.luau`)
-- **Gesamt Luau kompiliert:** **`74`** Dateien (`66` `src/` + `7` `tests/` + `1` `scripts/studio-setup.luau`)
-- **Automatisierte Luau-0.748-VM-Tests:** **`604 / 604` PASS (`0` FAILED)** — `55` Baseline + `313` v2.0 + `209` v2.0-rc2 + `17` v2.0-rc3 + **`10` v2.0-rc4 3D-Z-Fighting & Handoff**
-- **Static Security Audit:** **`56` First-Party + `10` Vendor-Dateien + `50` Remote-Keys + `8` Client-Controller**, **`0` Fehler, `0` Warnungen**
-- **Strict Type Check (`luau-analyze --mode=strict`):** `9 / 9` reine Module, `0` TypeErrors
-- **RBXLX Place (`releases/StealAndSurvive2027.rbxlx`):** **`92` Instanzen, `66` Scripts** (2 überlappungsfreie Edit-Mode-Teile in `SS27_StarterSafeZone`, atomare Übergabe auf `MainIslandSlab`, tiefes unsichtbares Fangnetz `topY=-25`, `StreamingEnabled=false`, `ShadowMap`, `ClockTime=14.0`, strikte `<float>`-Tags, `0` untrusted Tokens!)
+## 2. Kanonische Kennzahlen (`v2.1.0-rc1`)
+- **Luau-Quellcode (`src/`):** **`68`** `.luau`-Dateien (`+TutorialData.luau`, `+TutorialController.luau`)
+- **Gesamt Luau kompiliert:** **`77`** Dateien (`68` `src/` + `8` `tests/` + `1` `scripts/studio-setup.luau`)
+- **Automatisierte Luau-0.748-VM-Tests:** **`622 / 622` PASS (`0` FAILED)** — `55` Baseline + `313` v2.0 + `209` v2.0-rc2 + `17` v2.0-rc3 + `10` v2.0-rc4 3D-Z-Fighting & Handoff + **`18` v2.1.0-rc1 Tutorial & Premium**
+- **Static Security Audit:** **`58` First-Party + `10` Vendor-Dateien + `52` Remote-Keys + `9` Client-Controller**, **`0` Fehler, `0` Warnungen**
+- **Strict Type Check (`luau-analyze --mode=strict`):** `10 / 10` reine Module (inkl. `TutorialData.luau`), `0` TypeErrors
+- **Original Audio (`assets/audio/`):** **`24`** lizenzfreie WAV-Dateien (alle `AssetId = nil` bis Creator-Hub-Upload)
+- **RBXLX Place (`releases/StealAndSurvive2027.rbxlx`):** **`94` Instanzen, `68` Scripts** (2 überlappungsfreie Edit-Mode-Teile in `SS27_StarterSafeZone`, atomare Übergabe auf `MainIslandSlab`, tiefes unsichtbares Fangnetz `topY=-25`, `Wayfinders`, `StreamingEnabled=false`, `ShadowMap`, `ClockTime=14.0`, strikte `<float>`-Tags, `0` untrusted Tokens!)
 - **Content-Katalog:** **`100`** einzigartige Kreaturen (`300` Evolutionsnamen, **`24`** `BodyShape`-Silhouetten, **`10`** `AnimStyle`s inkl. `coil`/`stalk`, **`0`** fehlende `NativeCreatures`), `10` Raritäten (`100,0%`), `12` Mutationen (`1×→10×`), `12` Welten (`PlaceId=0`, Start Place = `8` Plots, `12/12` Wetter-Presets!), `36` Server-Events (**`5` 3-Phasen-Koop-Bosse**), `6` Easter Eggs, `7` Welt-Ressourcen, `12` Zero-RNG-Crafting-Rezepte, `12` Sprachen (`ar` RTL, je `24` Keys)
 - **Client UI & Input:** **`12` vollständige Modal-Panels** (scrollbares Mobile-Bottom-Dock, `MinTouchSize >= 48px`, **0 tote Buttons!**) + volle **Gamepad-Controller-Steuerung** (`LB/RB`, `B`, `X`, `Y`, `L2`, `DPad`, Live-Glyphs)
 - **Save Schema:** **v4** (Inv-Cap `200`, `Favorite`, `TotalPvpLosses`, `InventorySortMode`, `LastVisitedWorld`, Outage-Snapshot-Buffer, DSGVO RTBF)

@@ -84,12 +84,14 @@ def main() -> int:
         'local runRc2 = require("./run_v2_rc2_suite")\n'
         'local runRc3 = require("./run_v2_rc3_hotfix_suite")\n'
         'local runRc4 = require("./run_v2_rc4_visual_suite")\n'
+        'local runV21 = require("./run_v21_premium_suite")\n'
         "runAll(MockRoblox, SourceBundle)\n"
         "local v2Passed = runV2(MockRoblox, SourceBundle)\n"
         "local rc2Passed = runRc2(MockRoblox, SourceBundle)\n"
         "local rc3Passed = runRc3(MockRoblox, SourceBundle)\n"
         "local rc4Passed = runRc4(MockRoblox, SourceBundle)\n"
-        'print(string.format("\\n[COMBINED TOTAL] %d baseline + %d v2.0 + %d v2.0-rc2 + %d v2.0-rc3 + %d v2.0-rc4 = %d PASSED (0 FAILED)", 55, v2Passed, rc2Passed, rc3Passed, rc4Passed, 55 + v2Passed + rc2Passed + rc3Passed + rc4Passed))\n',
+        "local v21Passed = runV21(MockRoblox, SourceBundle)\n"
+        'print(string.format("\\n[COMBINED TOTAL] %d baseline + %d v2.0 + %d v2.0-rc2 + %d v2.0-rc3 + %d v2.0-rc4 + %d v2.1.0-rc1 = %d PASSED (0 FAILED)", 55, v2Passed, rc2Passed, rc3Passed, rc4Passed, v21Passed, 55 + v2Passed + rc2Passed + rc3Passed + rc4Passed + v21Passed))\n',
         encoding="utf-8",
     )
 

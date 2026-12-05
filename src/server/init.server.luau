@@ -304,8 +304,10 @@ local function buildStateSnapshot(player: Player): Types.ClientStateSnapshot?
 		ClanTag = if clan then clan.Tag else nil,
 		OnboardingStep = data.OnboardingStep,
 		TutorialCompleted = data.TutorialCompleted,
+		TutorialRewardsClaimed = data.TutorialRewardsClaimed,
 		SessionSeconds = QuestService.GetSessionSeconds(player.UserId),
 		ClaimedPlaytimeIds = QuestService.GetClaimedPlaytimeIds(player.UserId),
+		ClaimedMilestones = QuestService.GetClaimedMilestoneIds(data),
 		Quests = data.Quests,
 		ServerMission = QuestService.GetServerMissionState(),
 		ActiveSeason = season :: any,
@@ -532,6 +534,9 @@ bootStep("CreatureService.Init", function()
 			evSound:FireAllClients("rare_spawn")
 		end,
 		OnWalkSpeedRefresh = refreshWalkSpeed,
+		OnCreaturePickedUp = function(player: Player, _speciesId: string)
+			QuestService.CompleteTutorialStep(player, 1)
+		end,
 		GetActiveEventId = EventService.GetActiveEventId,
 		IsCarryingRaidLoot = RaidService.IsCarryingLoot,
 	})
@@ -982,6 +987,25 @@ bindRemote(Remotes.Names.SkipTutorial, function(player: Player)
 	end
 end)
 
+bindRemote(Remotes.Names.RestartTutorial, function(player: Player)
+	local ok, msg = QuestService.RestartTutorial(player)
+	sendToast(player.UserId, "Tutorial", msg, if ok then "gold" else "warning")
+end)
+
+bindRemote(Remotes.Names.ClaimMilestone, function(player: Player, rawMilestoneId: any)
+	local milestoneId = Sanitizer.ExpectString(rawMilestoneId, 32, 2)
+	if not milestoneId then
+		return
+	end
+	local ok, msg = QuestService.ClaimMilestone(player, milestoneId)
+	sendToast(
+		player.UserId,
+		if ok then "Milestone Claimed!" else "Career Milestone",
+		msg,
+		if ok then "gold" else "warning"
+	)
+end)
+
 bindRemote(Remotes.Names.EquipAudioMood, function(player: Player, rawMood: any)
 	local mood = Sanitizer.ExpectEnum(rawMood, { "cyber_chill", "solar_dusk", "cryo_aurora", "void_pulse" })
 	if not mood then
@@ -1017,6 +1041,7 @@ bindRemote(Remotes.Names.CraftItem, function(player: Player, rawRecipeId: any)
 	local ok, msg = CraftingService.Craft(player.UserId, data, recipeId)
 	sendToast(player.UserId, if ok then "Crafted!" else "Crafting", msg, if ok then "gold" else "warning")
 	if ok then
+		QuestService.RecordProgress(player, "CraftItem", 1)
 		ClanService.AddTournamentScore(player.UserId, 25)
 		sendSound(player.UserId, "craft_success")
 		pushStateToUser(player.UserId)

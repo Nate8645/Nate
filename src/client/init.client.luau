@@ -37,6 +37,7 @@ local VisualEffectsController = require(Controllers:WaitForChild("VisualEffectsC
 local AtmosphereController = require(Controllers:WaitForChild("AtmosphereController"))
 local HudController = require(Controllers:WaitForChild("HudController"))
 local PanelsController = require(Controllers:WaitForChild("PanelsController"))
+local TutorialController = require(Controllers:WaitForChild("TutorialController"))
 local InputController = require(Controllers:WaitForChild("InputController"))
 
 local function clientStep(name: string, fn: () -> ()): boolean
@@ -93,7 +94,9 @@ local rEquipAudioMood = ev(Remotes.Names.EquipAudioMood)
 local rSubmitFeedback = ev(Remotes.Names.SubmitFeedback)
 local rClaimDailyQuest = ev(Remotes.Names.ClaimDailyQuest)
 local rClaimPlaytime = ev(Remotes.Names.ClaimPlaytimeReward)
+local rClaimMilestone = ev(Remotes.Names.ClaimMilestone)
 local rSkipTutorial = ev(Remotes.Names.SkipTutorial)
+local rRestartTutorial = ev(Remotes.Names.RestartTutorial)
 local rCraftItem = ev(Remotes.Names.CraftItem)
 local rClanAction = ev(Remotes.Names.ClanAction)
 local rWorldTeleport = ev(Remotes.Names.WorldTeleport)
@@ -141,12 +144,21 @@ clientStep("VisualEffectsController.Init", function()
 	VisualEffectsController.Init(screenGui)
 end)
 
--- Boot HUD
+-- Boot HUD (with permanent, always-visible [📖 TUTORIAL [H]] button!)
 clientStep("HudController.Init", function()
 	HudController.Init(screenGui, {
 		OnTogglePanel = function(name)
+			if name ~= "" and TutorialController.IsOpen() then
+				TutorialController.Close()
+			end
 			SoundController.Play("ui_tab")
 			PanelsController.Toggle(name)
+		end,
+		OnToggleTutorial = function()
+			if not TutorialController.IsOpen() and PanelsController.IsOpen() then
+				PanelsController.Toggle("")
+			end
+			TutorialController.Toggle()
 		end,
 		OnCollectVault = function()
 			rCollectVault:FireServer()
@@ -162,6 +174,37 @@ clientStep("HudController.Init", function()
 		end,
 		OnClickSound = function()
 			SoundController.Play("ui_click")
+		end,
+	})
+end)
+
+-- Boot interactive Tutorial Overlay + animated 3D floating direction arrow
+clientStep("TutorialController.Init", function()
+	TutorialController.Init(screenGui, {
+		OnSkipTutorial = function()
+			rSkipTutorial:FireServer()
+		end,
+		OnRestartTutorial = function()
+			rRestartTutorial:FireServer()
+		end,
+		OnOpenPanel = function(panelName)
+			SoundController.Play("ui_tab")
+			PanelsController.Toggle(panelName)
+		end,
+		OnTeleportHome = function()
+			rTeleportHome:FireServer()
+		end,
+		OnCollectVault = function()
+			rCollectVault:FireServer()
+		end,
+		OnActivateShield = function()
+			rActivateShield:FireServer()
+		end,
+		OnPlaySound = function(key)
+			SoundController.Play(key)
+		end,
+		OnOpenChanged = function(open)
+			HudController.SetTutorialOpenState(open)
 		end,
 	})
 end)
@@ -235,6 +278,15 @@ clientStep("PanelsController.Init", function()
 		end,
 		OnClaimPlaytimeReward = function(rewardId)
 			rClaimPlaytime:FireServer(rewardId)
+		end,
+		OnClaimMilestone = function(milestoneId)
+			rClaimMilestone:FireServer(milestoneId)
+		end,
+		OnOpenTutorial = function()
+			TutorialController.Open()
+		end,
+		OnRestartTutorial = function()
+			rRestartTutorial:FireServer()
 		end,
 		OnEquipAudioMood = function(moodId)
 			rEquipAudioMood:FireServer(moodId)
@@ -316,8 +368,20 @@ clientStep("InputController.Init", function()
 			rCollectVault:FireServer()
 		end,
 		OnTogglePanel = function(name)
+			if name ~= "" and TutorialController.IsOpen() then
+				TutorialController.Close()
+			end
 			SoundController.Play("ui_tab")
 			PanelsController.Toggle(name)
+		end,
+		OnToggleTutorial = function()
+			if not TutorialController.IsOpen() and PanelsController.IsOpen() then
+				PanelsController.Toggle("")
+			end
+			TutorialController.Toggle()
+		end,
+		IsTutorialOpen = function()
+			return TutorialController.IsOpen()
 		end,
 		OnCyclePanel = function(delta)
 			SoundController.Play("ui_tab")
@@ -339,6 +403,7 @@ rStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 	end
 	HudController.UpdateState(snap)
 	PanelsController.SetSnapshot(snap)
+	TutorialController.UpdateState(snap)
 	VisualEffectsController.UpdateHomeGuideBeam(
 		type(snap.CarryingText) == "string" and #snap.CarryingText > 0,
 		snap.PlotIndex or 0
@@ -346,16 +411,15 @@ rStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 	if snap.Settings then
 		local vol = if type(snap.Settings.SfxVolume) == "number" then snap.Settings.SfxVolume else 0.8
 		local mus = snap.Settings.MusicEnabled ~= false
-		SoundController.ApplySettings(vol, mus)
-		AnimationController.SetLowGraphics(snap.Settings.LowGraphicsMode == true)
-		VisualEffectsController.SetLowGraphics(snap.Settings.LowGraphicsMode == true)
-		VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled == true)
+		local lowGfx = snap.Settings.LowGraphicsMode == true
 		local reduced = snap.Accessibility ~= nil and snap.Accessibility.ReducedMotion == true
-		AtmosphereController.SyncPreferences(
-			snap.Settings.LowGraphicsMode == true,
-			reduced,
-			snap.Settings.PreferredLocale
-		)
+		SoundController.ApplySettings(vol, mus)
+		AnimationController.SetLowGraphics(lowGfx)
+		AnimationController.SetReducedMotion(reduced)
+		VisualEffectsController.SetLowGraphics(lowGfx)
+		VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled == true)
+		TutorialController.SetPreferences(lowGfx, reduced)
+		AtmosphereController.SyncPreferences(lowGfx, reduced, snap.Settings.PreferredLocale)
 	end
 	if snap.Accessibility then
 		subtitlesEnabled = snap.Accessibility.TextSubtitles ~= false
@@ -451,13 +515,13 @@ rRequestState:FireServer()
 -- Friendly first-second arrival toast (non-blocking — player can move immediately!)
 task.delay(1.0, function()
 	HudController.PushToast(
-		"Welcome to STEAL & SURVIVE 2027!",
-		`v{Constants.GAME_VERSION} • 100 Creatures • 12 Worlds • Zero P2W!`,
+		"Willkommen bei STEAL & SURVIVE 2027!",
+		`v{Constants.GAME_VERSION} • Drücke [H] oder tippe [📖 TUTORIAL] für deinen Guide!`,
 		"gold"
 	)
 end)
 
 local clientBootMs = math.floor((os.clock() - clientBootStart) * 1000 + 0.5)
 print(
-	`[SS27 Client] Ready in {clientBootMs} ms — v{Constants.GAME_VERSION} (12 UI Panels + Gamepad + 12 Locales + Weather)`
+	`[SS27 Client] Ready in {clientBootMs} ms — v{Constants.GAME_VERSION} (Tutorial [H] + 12 UI Panels + Gamepad + 12 Locales)`
 )

@@ -47,6 +47,7 @@ export type CreatureCallbacks = {
 	OnSound: ((userId: number, soundKey: string) -> ())?,
 	OnGlobalAnnounce: ((message: string, colorRgb: { number }) -> ())?,
 	OnWalkSpeedRefresh: ((player: Player) -> ())?,
+	OnCreaturePickedUp: ((player: Player, speciesId: string) -> ())?,
 	GetActiveEventId: (() -> string?)?,
 	IsCarryingRaidLoot: ((userId: number) -> boolean)?,
 }
@@ -444,7 +445,9 @@ function CreatureService.TryPickupWild(player: Player, spawnId: string): (boolea
 		TrailModel = trailModel,
 	}
 
-	if data.OnboardingStep < 2 then
+	if callbacks.OnCreaturePickedUp then
+		callbacks.OnCreaturePickedUp(player, speciesId)
+	elseif data.OnboardingStep < 2 then
 		data.OnboardingStep = 2
 		AnalyticsWrapper.LogOnboardingStep(player, 2)
 	end
@@ -585,11 +588,7 @@ function CreatureService.GrantCreatureToPlayer(
 		end
 	end
 
-	if assignedSlot ~= nil and data.OnboardingStep < 3 then
-		data.OnboardingStep = 3
-		AnalyticsWrapper.LogOnboardingStep(player, 3)
-	end
-
+	-- Do NOT silently bump OnboardingStep on starter creature grant; QuestService tracks deposit step 2 authoritatively!
 	BaseService.RefreshDeployedCreatures(player.UserId)
 	return instance, nil
 end

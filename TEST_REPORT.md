@@ -1,29 +1,38 @@
-# TEST_REPORT — Verifizierungsbericht (`v2.0.0-rc4` — VISUAL STABILITY & ZERO-Z-FIGHTING)
+# TEST_REPORT — Verifizierungsbericht (`v2.1.0-rc1` — PREMIUM GAME DESIGN EDITION)
 
 > **Datum:** `2026-12-04` · **Umgebung:** Linux Debian 12 (`x86_64`, Luau `0.748` aus offiziellem Source gebaut, Python `3.11.2`)
-> **Wichtige Ehrlichkeitserklärung:** Alle unten aufgeführten grünen Ergebnisse stammen aus **real ausgeführten Offline-Kommandos** in der Linux-Sandbox (Luau-0.748-CLI-VM + `MockRoblox.luau` mit exakter 3×3-`CFrame`-Rotationsmathematik). **Echte Roblox-Studio-Playtests (`S1–S25`) können hier NICHT ausgeführt werden** — der RC3-Studio-Test bestätigte sauberen Boot (7/7 Client-Controller in `124 ms`), meldete aber Z-Fighting; der erneute RC4-`F5`-Test auf Windows/macOS steht noch aus!
+> **Wichtige Ehrlichkeitserklärung:** Alle unten aufgeführten grünen Ergebnisse stammen aus **real ausgeführten Offline-Kommandos** in der Linux-Sandbox (Luau-0.748-CLI-VM + `MockRoblox.luau` mit exakter 3×3-`CFrame`-Rotationsmathematik). **Echte Roblox-Studio-Playtests (`S1–S25`) können hier NICHT ausgeführt werden** — der RC4-Studio-Test auf deinem PC bestätigte Client & Server OK + deaktiviertes Fremd-Plugin; der erneute `v2.1.0-rc1`-`F5`-Test auf deinem PC steht noch aus!
 
 ## 1. Übersicht der 6 automatisierten lokalen Qualitäts-Gates (`bash scripts/run-tests.sh`)
 
 | Gate | Werkzeug / Skript | Ergebnis | Detail |
 |---:|---|---|---|
 | **1/6** | `stylua --check` (excl. `Vendor/`) | **SKIP** | `stylua`-Binary im Container nicht downloadbar (`release-assets.githubusercontent.com` durch Sandbox-Egress gesperrt); alle Edits manuell nach `stylua.toml` formatiert. |
-| **2/6** | `luau-compile --binary` (`0.748`) | **PASS** | **`74`** `.luau`-Dateien kompiliert, `0` Syntaxfehler |
-| **3/6** | `luau-analyze --mode=strict` (`0.748`) | **PASS** | **`9 / 9`** reine Module, `0` TypeErrors |
-| **4/6** | `scripts/static-security-audit.py` | **PASS** | **`56` First-Party + `10` Vendor-Dateien + `50` Remote-Keys + `8` Client-Controller**, **`0` Errors, `0` Warnings** |
-| **5/6** | `scripts/run-luau-tests.py` (Luau `0.748` VM) | **PASS** | **`604 / 604` PASSED (`0` FAILED)** |
-| **6/6** | `scripts/build-rbxlx.py` (XML + SafeZone + Z-Fight + Security + ZIP) | **PASS** | `.rbxlx` (`92` Inst., `66` Scripts, genau 2 überlappungsfreie Edit-Mode-Teile in `SS27_StarterSafeZone`, `ShadowMap`, `<float>`-Tags, `0` untrusted Tokens) + `SourceKit.zip` (`220` Dateien) validiert |
+| **2/6** | `luau-compile --binary` (`0.748`) | **PASS** | **`77`** `.luau`-Dateien kompiliert, `0` Syntaxfehler |
+| **3/6** | `luau-analyze --mode=strict` (`0.748`) | **PASS** | **`10 / 10`** reine Module (inkl. `TutorialData.luau`), `0` TypeErrors |
+| **4/6** | `scripts/static-security-audit.py` | **PASS** | **`58` First-Party + `10` Vendor-Dateien + `52` Remote-Keys + `9` Client-Controller**, **`0` Errors, `0` Warnings** |
+| **5/6** | `scripts/run-luau-tests.py` (Luau `0.748` VM) | **PASS** | **`622 / 622` PASSED (`0` FAILED)** |
+| **6/6** | `scripts/build-rbxlx.py` (XML + SafeZone + Z-Fight + Security + ZIP) | **PASS** | `.rbxlx` (`94` Inst., `68` Scripts, 2 überlappungsfreie Edit-Mode-Teile in `SS27_StarterSafeZone`, `ShadowMap`, `<float>`-Tags, `0` untrusted Tokens) + `SourceKit.zip` (`227` Dateien, `24` WAVs) validiert |
 
-## 2. Aufschlüsselung der `604` Luau-VM-Tests
+## 2. Aufschlüsselung der `622` Luau-VM-Tests
 
 | Test-Suite | Tests | Bestanden | Fehlgeschlagen |
 |---|---:|---:|---:|
 | `tests/run_all.luau` (Baseline + Phase 1–2) | 55 | **55** | 0 |
 | `tests/run_v2_suite.luau` (Phase 3 — 15 Kategorien, 100 Spezies) | 313 | **313** | 0 |
 | `tests/run_v2_rc2_suite.luau` (Phase 4 — 14 Kategorien) | 209 | **209** | 0 |
-| `tests/run_v2_rc3_hotfix_suite.luau` (Phase 5 — End-to-End Studio Hotfix) | 17 | **17** | 0 |
-| `tests/run_v2_rc4_visual_suite.luau` (Phase 6 — **3D Z-Fighting, Safe Handoff & Static FX**) | **10** | **10** | **0** |
-| **GESAMT** | **604** | **604** | **0** |
+| `tests/run_v2_rc3_hotfix_suite.luau` (End-to-End Studio Hotfix) | 17 | **17** | 0 |
+| `tests/run_v2_rc4_visual_suite.luau` (3D Z-Fighting, Volumen, Safe Handoff & Static FX) | 10 | **10** | 0 |
+| `tests/run_v21_premium_suite.luau` (**Phase 5 — Tutorial `[H]`, 3D-Pfeil, Wayfinders, Milestones & FPS-Tiering**) | **18** | **18** | **0** |
+| **GESAMT** | **622** | **622** | **0** |
+
+### Phase-5-Premium-Suite (`tests/run_v21_premium_suite.luau` — `18` Tests)
+- `V21-01..02`: Version `2.1.0-rc1`, konservierte RC4-Stabilitäts-Defaults (`false`), vollständiger `TutorialData`-Katalog (6 Kapitel, DE/EN, `725 ⚡ + 23 💎`, `21` Controls für PC/Phone/Tablet/Gamepad, `4` System-Guides inkl. Fair-Play Diebstahl & Verteidigung).
+- `V21-03..06`: Permanenter HUD-Tutorial-Button (`>= 48 px`, **bleibt nach Skip & Completion sichtbar!**), `[H]`/`[Esc]`/Gamepad `[ButtonSelect]`/`[ButtonB]` Toggle, gegenseitige Exklusivität mit den 12 Modal-Panels, Tab- (`Steps`/`Controls`/`Systems`), Geräte- & `DE/EN`-Umschaltung.
+- `V21-07..08`: Client-seitiger 3D-Richtungspfeil in `workspace.CurrentCamera` (`SmoothPlastic`, `CanCollide=false`, `CastShadow=false`), dynamischer Wechsel auf `DepositPad` beim Tragen einer Kreatur.
+- `V21-09..11`: Kompletter End-to-End 5-Schritt-Server-Tutorial-Durchlauf (Starter-Volt-Pup überspringt Schritt 1 nicht mehr!), sicherer `RestartTutorial`-Replay mit **`0` doppelter Währung** & RemoteEvent-Bindings.
+- `V21-12..14`: **6 kostenlose Karriere-Meilensteine** (`ClaimMilestone`, Anti-Replay), neue tägliche Quest `dq_craft_1`, **24** `AudioConfig`-Einträge (alle ehrlich `AssetId = nil`).
+- `V21-15..18`: `SS27_World.Wayfinders` (Kiosk, 5 Wegweiser, 3 Bäume, 4 Bänke, `0` Neon), `BaseService`-Gesimse (`BackWallCap_1..3`, `SideWallCapL/R`), `Mk.II/Mk.III` Evolutions-Kronen + Raritäts-Sterne (`★`), adaptives Mobile-/Low-End-PC-FPS-Tiering (`HIGH`/`BALANCED`/`LOW`) + `sprint`/`majestic`-Animationen.
 
 ### Phase-6-Visual-Suite (`tests/run_v2_rc4_visual_suite.luau` — `10` Tests)
 - `RC4-01`: `0` koplanare oder nahe Top-Flächen (`< 0,14` Studs) über alle `>=220` sichtbaren `SS27_World`-Teile (echte 3×3-`CFrame`-OBB/Zylinder-Geometrie).

@@ -1,12 +1,12 @@
-# STEAL & SURVIVE 2027 (`v2.0.0-rc4` — VISUAL STABILITY & ZERO-Z-FIGHTING HOTFIX)
+# STEAL & SURVIVE 2027 (`v2.1.0-rc1` — PREMIUM GAME DESIGN EDITION)
 
-Ein **echtes, server-autoritäres, faires, global skalierbares Roblox-Spiel** (Luau `--!strict`, Rojo, `ProfileStore`, `Sleitnick/RbxUtil`, `fraktality/spr`) — vollständig unabhängig von Arena.ai für Windows PC & Roblox Studio entwickelt.
+Ein **echtes, server-autoritäres, faires, global skalierbares Roblox-Spiel** (Luau `--!strict`, Rojo, `ProfileStore`, `Sleitnick/RbxUtil`, `fraktality/spr`) — vollständig unabhängig von Arena.ai für Windows PC, Smartphone, Tablet, Controller & Roblox Studio entwickelt.
 
-> **Transparenter Verifikationsstatus (`v2.0.0-rc4` Pre-Release — `2026-12-04`):**
-> - **Statische & lokale Prüfungen:** **6/6 Gates** (5 aktiv + StyLua im Container übersprungen; manuell nach `stylua.toml` formatiert) — **`604 / 604` echte Luau-0.748-VM-Tests bestanden** (`55` Baseline + `313` v2.0 + `209` v2.0-rc2 + `17` v2.0-rc3 + **`10` v2.0-rc4 3D-Z-Fighting- & Handoff-Tests**, `0` FAIL), **`74 / 74` Luau-Dateien kompiliert**, **`9 / 9` strikte Module ohne TypeError**, **`56` First-Party + `10` Vendor-Dateien + `50` Remote-Keys + `8` Client-Controller ohne Security-Fehler/Warnung**.
-> - **Echte Roblox Studio Playtests (`S1–S25`):** **RC3-`F5`-Test bestätigte:** Server & alle 7 Client-Controller starten stabil (**124 ms**), kein Void-Fall mehr — aber Z-Fighting-Grafikstreifen → in **`v2.0.0-rc4`** komplett behoben (inkl. atomarer `StarterSafeZone`-Übergabe & statischem Tageslicht ohne Bloom/Wetter/Shake/Neon-Puls). **Erneuter Windows/macOS Studio-`F5`-Test mit RC4 steht noch aus** (Linux-Sandbox hat kein Roblox Studio).
-> - **Wichtiger Studio-Plugin-Hinweis:** Dieses Projekt enthält **0** numerische `require(assetId)`-Aufrufe und **0** `Weld`-Skripte. `cloud_5654704133.core.loadcatalogitems_gui.Weld:79` (`assetId = 5457969659`) stammt **ausschließlich** aus dem lokal in Roblox Studio installierten Cloud-Plugin **`5654704133` (*Load Catalog Items* von `@IAVT_FVL`)** — bitte sofort deinstallieren (siehe [`SECURITY.md`](SECURITY.md))!
-> - **Roblox Live-Publishing & Umsätze:** Noch **nicht** veröffentlicht (`14` Monetarisierungs-IDs bewusst auf `0`, Sub-Place-`PlaceId`s auf `0`, Ist-Umsatz `0 R$`). Aktivierung siehe [`docs/MONETIZATION_ACTIVATION_GUIDE.md`](docs/MONETIZATION_ACTIVATION_GUIDE.md). `1M+ CCU` ist ein **rechnerisches Architekturmodell**, kein nachgewiesener Live-Traffic.
+> **Transparenter Verifikationsstatus (`v2.1.0-rc1` Pre-Release — `2026-12-04`):**
+> - **Statische & lokale Prüfungen:** **6/6 Gates** (5 aktiv + StyLua im Container übersprungen; manuell nach `stylua.toml` formatiert) — **`622 / 622` echte Luau-0.748-VM-Tests bestanden** (`55` Baseline + `313` v2.0 + `209` v2.0-rc2 + `17` v2.0-rc3 + `10` v2.0-rc4 3D-Z-Fighting- & Handoff-Tests + **`18` v2.1.0-rc1 Tutorial- & Premium-Tests**, `0` FAIL), **`77 / 77` Luau-Dateien kompiliert**, **`10 / 10` strikte Module ohne TypeError**, **`58` First-Party + `10` Vendor-Dateien + `52` Remote-Keys + `9` Client-Controller ohne Security-Fehler/Warnung**.
+> - **Echte Roblox Studio Playtests (`S1–S25`):** **RC4-`F5`-Test bestätigte:** Client & Server OK, flackerfrei, externes Plugin `5654704133` deaktiviert. **Erneuter Windows/macOS Studio-`F5`-Test mit `v2.1.0-rc1` (Tutorial `[H]`, HUD-Button, 3D-Pfeil, Wayfinders & Meilensteine) steht noch aus** (Linux-Sandbox hat kein Roblox Studio).
+> - **Kostenlose, lizenzkonforme Ressourcen:** 100 % eigene prozedurale 3D-Geometrie, **24** eigene lizenzfreie WAV-Dateien (`AssetId = nil` bis zum Creator-Hub-Upload), vendored MIT/Apache-2.0 (`ProfileStore`, `RbxUtil`, `spr`), **0** unsichere externe Plugins/Skripte.
+> - **Roblox Live-Publishing & Umsätze:** Noch **nicht** veröffentlicht (`14` Monetarisierungs-IDs bewusst auf `0`, Sub-Place-`PlaceId`s auf `0`, Ist-Umsatz `0 R$`, **keine kostenpflichtigen Dienste aktiviert**). Aktivierung siehe [`docs/MONETIZATION_ACTIVATION_GUIDE.md`](docs/MONETIZATION_ACTIVATION_GUIDE.md). `1M+ CCU` ist ein **rechnerisches Architekturmodell**, kein nachgewiesener Live-Traffic.
 
 ---
 
@@ -16,10 +16,18 @@ Ein **echtes, server-autoritäres, faires, global skalierbares Roblox-Spiel** (L
 
 | Datei | Beschreibung | Pfad im Repo |
 |---|---|---|
-| **Roblox Studio Place (`.rbxlx`)** | Direkt per Doppelklick in Roblox Studio öffnen (**92 Instanzen, 66 Scripts** — saubere 2-teilige `SS27_StarterSafeZone`, atomare Übergabe auf `MainIslandSlab`, `0` Z-Fighting!) | [`releases/StealAndSurvive2027.rbxlx`](releases/StealAndSurvive2027.rbxlx) |
-| **Komplettes Source-Kit (`.zip`)** | Gesamter Quellcode, **20 WAV-Audios**, **14 PNG-Konzept-Assets (10 Thumbnails!)**, **14 Windows-Bridge-Skripte (inkl. `LAUNCH-GAME.ps1`)**, Tests (`604`), Simulatoren & alle Docs | [`releases/StealAndSurvive2027-SourceKit.zip`](releases/StealAndSurvive2027-SourceKit.zip) |
+| **Roblox Studio Place (`.rbxlx`)** | Direkt per Doppelklick in Roblox Studio öffnen (**94 Instanzen, 68 Scripts** — inkl. interaktivem Tutorial `[H]`, permanentem HUD-Button, 3D-Richtungspfeil, Wayfinders & `0` Z-Fighting!) | [`releases/StealAndSurvive2027.rbxlx`](releases/StealAndSurvive2027.rbxlx) |
+| **Komplettes Source-Kit (`.zip`)** | Gesamter Quellcode, **24 WAV-Audios**, **14 PNG-Konzept-Assets (10 Thumbnails!)**, **14 Windows-Bridge-Skripte (inkl. `LAUNCH-GAME.ps1`)**, Tests (`622`), Simulatoren & alle Docs | [`releases/StealAndSurvive2027-SourceKit.zip`](releases/StealAndSurvive2027-SourceKit.zip) |
 | **30-Tage-Launch-Plan** | Tag-1–30-Plan, Trailer-Storyboard, **30 TikToks**, **30 YouTube Shorts** & Creator-Outreach (0 € Ad-Spend!) | [`LAUNCH_PLAN_30_DAYS.md`](LAUNCH_PLAN_30_DAYS.md) |
 | **Monetization Activation Guide** | Schritt-für-Schritt Roblox Creator Dashboard Anleitung für alle **14 Produkte** | [`docs/MONETIZATION_ACTIVATION_GUIDE.md`](docs/MONETIZATION_ACTIVATION_GUIDE.md) |
+
+---
+
+## Was ist neu in `v2.1.0-rc1` (PREMIUM GAME DESIGN EDITION)?
+
+- **Interaktives Tutorial-System (`[H]` + permanenter HUD-Button):** Immer sichtbarer **`📖 TUTORIAL [H]`**-Button oben rechts (min. `48 px` Touch-Ziel), `H`-Taste / Controller `Select` / `Esc` & `B`, **6 geführte Kapitel** (DE/EN) inkl. Basis-Claim, Kreatur sammeln, heimbringen, Vault-Geld verdienen, Upgrade kaufen & Fair-Play Diebstahl/Verteidigung, komplette **Steuerungs-Übersicht für PC, Smartphone, Tablet & Controller**, jederzeit **wiederholbar** (`RestartTutorial`, ohne Doppel-Belohnungs-Exploit!) oder **überspringbar**.
+- **Animierter 3D-Richtungspfeil & 3D-Wegweiser:** Client-seitiger `SmoothPlastic`-Chevron-Pfeil + Distanz-Plakette + `TutorialWelcomeKiosk` & **5 Biom-/PvP-Wegweiser**, **3 Low-Poly-Plaza-Bäume** & **4 Sitzbänke** — **0 koplanare Flächen, 0 3D-Überschneidungen, 0 Neon!**
+- **Premium 2027 Polish & Progression:** `Mk.II/Mk.III` Evolutions-Kronen + Raritäts-Sterne (`★`), architektonische Basis-Gesimse (`BackWallCap`/`SideWallCap`), Inventar-KPI-Leiste, **6 kostenlose Karriere-Meilensteine** (`ClaimMilestone`), **24 eigene WAV-SFX** (+4 neue Tutorial-/Milestone-Sounds) & **adaptives Mobile-/Low-End-PC-FPS-Tiering** (`HIGH`/`BALANCED`/`LOW`).
 
 ---
 

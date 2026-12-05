@@ -258,19 +258,42 @@ function ExpansionPanels.RenderInventory(
 	local total = #snap.Creatures
 	local cap = Constants.MAX_INVENTORY_CREATURES
 	local deployed = 0
+	local lockedCount = 0
+	local favCount = 0
+	local mutatedCount = 0
 	for _, c in ipairs(snap.Creatures) do
 		if c.SlotIndex ~= nil then
 			deployed += 1
 		end
+		if c.Locked == true then
+			lockedCount += 1
+		end
+		if c.Favorite == true then
+			favCount += 1
+		end
+		if c.Variant ~= "Normal" then
+			mutatedCount += 1
+		end
 	end
 
-	local topCard = makeCard(scroll, 78, Theme.Colors.StrokeCyan)
+	local topCard = makeCard(scroll, 92, Theme.Colors.StrokeCyan)
 	Components.MakeLabel({
-		Text = `🎒 BAG CAPACITY: {total} / {cap}   •   DEPLOYED: {deployed} / {snap.MaxSlots}   •   CODEX: {Creatures.GetCount()} TOTAL SPECIES`,
-		Size = UDim2.new(1, 0, 0, 22),
+		Text = `🎒 BAG: {total}/{cap}  •  🏛 DEPLOYED: {deployed}/{snap.MaxSlots}  •  📈 +{MathUtil.FormatCompact(
+			snap.IncomePerSecond
+		)}/s`,
+		Size = UDim2.new(1, 0, 0, 20),
 		Font = Theme.Fonts.Heading,
 		TextSize = 12,
 		Color = Theme.Colors.AccentCyan,
+		Parent = topCard,
+	})
+	Components.MakeLabel({
+		Text = `🔒 Locked: {lockedCount}   •   ⭐ Favorites: {favCount}   •   ✨ Mutated: {mutatedCount}   •   📘 Codex: {Creatures.GetCount()} Species`,
+		Position = UDim2.fromOffset(0, 19),
+		Size = UDim2.new(1, 0, 0, 14),
+		Font = Theme.Fonts.Body,
+		TextSize = 10,
+		Color = Theme.Colors.TextSecondary,
 		Parent = topCard,
 	})
 
@@ -285,7 +308,7 @@ function ExpansionPanels.RenderInventory(
 	searchBox.PlaceholderColor3 = Theme.Colors.TextSecondary
 	searchBox.Font = Theme.Fonts.Body
 	searchBox.TextSize = 12
-	searchBox.Position = UDim2.fromOffset(0, 26)
+	searchBox.Position = UDim2.fromOffset(0, 38)
 	searchBox.Size = UDim2.new(0.56, 0, 0, 34)
 	searchBox.Parent = topCard
 	Components.AddCorner(searchBox, Theme.Radii.Small)
@@ -298,7 +321,7 @@ function ExpansionPanels.RenderInventory(
 		Name = "BtnLockRare",
 		Text = "🔒 RARE+",
 		Size = UDim2.new(0.20, -4, 0, 34),
-		Position = UDim2.new(0.58, 0, 0, 26),
+		Position = UDim2.new(0.58, 0, 0, 38),
 		Color = Theme.Colors.AccentEmerald,
 		TextSize = 11,
 		Parent = topCard,
@@ -311,7 +334,7 @@ function ExpansionPanels.RenderInventory(
 		Name = "BtnLockLeg",
 		Text = "🔒 LEG+",
 		Size = UDim2.new(0.20, -4, 0, 34),
-		Position = UDim2.new(0.79, 0, 0, 26),
+		Position = UDim2.new(0.79, 0, 0, 38),
 		Color = Theme.Colors.AccentGold,
 		TextSize = 11,
 		Parent = topCard,

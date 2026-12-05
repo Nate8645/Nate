@@ -201,6 +201,43 @@ local SOUNDS: { [string]: SoundDef } = {
 		Looped = false,
 		Category = "SFX",
 	},
+	-- v2.1.0-rc1 Premium Game Design Edition — 4 new original royalty-free WAVs (total: 24)
+	tutorial_open = {
+		Key = "tutorial_open",
+		LocalFile = "assets/audio/tutorial_open.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.44,
+		Pitch = 1.02,
+		Looped = false,
+		Category = "UI",
+	},
+	tutorial_step = {
+		Key = "tutorial_step",
+		LocalFile = "assets/audio/tutorial_step.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.62,
+		Pitch = 1.04,
+		Looped = false,
+		Category = "UI",
+	},
+	tutorial_complete = {
+		Key = "tutorial_complete",
+		LocalFile = "assets/audio/tutorial_complete.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.78,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	milestone_claim = {
+		Key = "milestone_claim",
+		LocalFile = "assets/audio/milestone_claim.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.72,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
 }
 
 return table.freeze(SOUNDS)

@@ -1,5 +1,45 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[2.1.0-rc1]` — 2026-12-04 (PREMIUM GAME DESIGN EDITION — Interaktives Tutorial [H], 3D-Wegweiser & 2027 Polish)
+
+### Nach erfolgreichem Roblox-Studio-`F5`-Test von `v2.0.0-rc4` (Client & Server OK, Plugin `5654704133` deaktiviert)
+
+#### 1. Komplettes interaktives Tutorial-System (`TutorialData.luau` + `TutorialController.luau`)
+- **`H`-Taste zum Öffnen & Schließen** (`Enum.KeyCode.H` auf PC, `ButtonSelect` auf Controller, `Esc` / `ButtonB` zum Schließen — gegenseitig exklusiv zu den 12 Modal-Panels!).
+- **Permanenter, immer sichtbarer Tutorial-Button im HUD (`TutorialHudBtn`):** Prominent oben rechts (`📖 TUTORIAL [H]` / Touch `📖 HILFE` / Controller `📖 GUIDE`), mind. `48 px` Touch-Zielhöhe, **bleibt auch nach Abschluss oder Überspringen dauerhaft sichtbar!** Mit Live-Fortschritts-Badge (`2/6`..`✓`).
+- **Automatisches interaktives Tutorial für neue Spieler (nicht-blockierend):** Startet automatisch mit Live-Schritt-Banner (inkl. **`GUIDE [H]`**-Button, Fortschrittsbalken, Belohnungsanzeige & **`SKIP`**) plus aktivem **3D-Richtungspfeil**.
+- **6 interaktive Kapitel (zweisprachig DE / EN umschaltbar):**
+  1. *Erste Basis beanspruchen* (Auto-Claim + `[B]` Heim-Teleport)
+  2. *Erste Kreatur sammeln* (`+75 ⚡ +3 💎`)
+  3. *Kreatur heimbringen & platzieren* (`+100 ⚡ +4 💎`)
+  4. *Erstes Geld verdienen / Vault leeren* (`+120 ⚡ +3 💎`)
+  5. *Erstes Upgrade kaufen* (`+180 ⚡ +5 💎`)
+  6. *Diebstahl- & Verteidigungssystem (Fair-Play / Anti-Griefing)* (`+250 ⚡ +8 💎` + gratis `rift_graduate`-Nametag)
+- **3 Tabs im Tutorial-Modal:** `🎯 SCHRITTE` (mit 1-Klick-Aktionsbuttons), `🎮 STEUERUNG` (**21 Aktionen** für **PC, Smartphone, Tablet & Controller/Gamepad**), `⚔ SYSTEME` (Kern-Loop, Diebstahl & Verteidigung, Fusion/Crafting/Prestige, Co-op Events & Freundesbonus).
+- **Wichtiger Server-Bugfix (`QuestService`, `CreatureService`, `BaseService`, `init.server.luau`):** Der Starter-Volt-Pup beim ersten Join übersprang bisher fälschlich Schritt 1→3, und vorzeitige `OnboardingStep`-Zuweisungen verhinderten die Schritt-Belohnungen. Jetzt läuft **Schritt 1 → 2 → 3 → 4 → 5 → Abschluss** sauber server-autoritär durch (`725 ⚡ + 23 💎` gesamt!).
+- **Jederzeit wiederholen oder überspringen:** Neues RemoteEvent **`RestartTutorial`** (`QuestService.RestartTutorial`) setzt den geführten Ablauf auf Schritt 1 zurück, **behält aber `TutorialRewardsClaimed` gesperrt** (kein Währungs-Exploit!). Auch im Settings-Menü erreichbar.
+- **Animierter 3D-Richtungspfeil & Wegweiser-Strahl:** Client-seitiger `SmoothPlastic`-Chevron-Pfeil + `Beam` + Distanz-Plakette (`➜ Xm • ZIEL`) in `workspace.CurrentCamera` (`CanCollide = false`, `CastShadow = false`, **0 Z-Fighting**). Schaltet beim Tragen einer Kreatur automatisch auf das eigene `DepositPad` um; per **`🧭 PFEIL: AN/AUS`** steuerbar.
+
+#### 2. Premium Game Design 2027 (strikt Zero-Z-Fighting & Mobile-performant!)
+- **3D-Spielwelt (`WorldBuilder.luau` — neuer `Wayfinders`-Ordner):**
+  - **`TutorialWelcomeKiosk`** direkt neben `LobbySpawn` (`📖 TUTORIAL & GUIDE • Drücke [H]`).
+  - **5 gerichtete 3D-Wegweiser-Schilder** (`Solar`, `Cryo`, `Verdant`, `Void`, `Pvp`), **3 stilisierte Low-Poly-Plaza-Bäume** (`East`, `West`, `North`) & **4 Plaza-Sitzbänke** — alle strikt vertikal auf `NexusRing_1` gestapelt (`0` koplanare Flächen, `0` 3D-Überschneidungen, `0` `Neon`/`ForceField`/`Glass`!).
+- **Attraktivere Spielerbasen (`BaseService.luau`):** Architektonische Gesims-Kappen (`BackWallCap_1..3`, `SideWallCapL/R`) exakt auf den Wänden ohne Volumen-Überlappung.
+- **Kreaturenmodelle & Animationen (`CreatureModelBuilder.luau`, `AnimationController.luau`):**
+  - **`Mk.II` & `Mk.III` Evolutions-Kronen** (`EvolutionCrownBand` + `EvolutionSpire_*`) & **Raritäts-Sterne (`★`)** in der Overhead-Anzeige.
+  - **Adaptives Mobile-/Low-End-PC-FPS-Tiering** (`HIGH` / `BALANCED` / `LOW`, Culling `225 → 165 → 105` Studs, `ReducedMotion`-Skalierung) + 2 neue Animationsstile (`sprint`, `majestic`).
+- **Modernes HUD, Inventar & Shop (`Components.luau`, `HudController.luau`, `PanelsController.luau`, `ExpansionPanels.luau`):**
+  - Neuer `Components.MakeBadge`-Builder & Gradient-Fortschrittsbalken; verständliche Symbole + Hotkey-Kürzel (`[1..9, 0, P]`) im Bottom-Dock.
+  - Inventar-KPI-Kopfzeile (`🔒 Locked`, `⭐ Favorites`, `✨ Mutated`, `📈 +Income/s`); erweiterte Live-Guthaben-Anzeige im Fair-Play-Shop.
+- **4 neue kostenlose, lizenzfreie WAV-Soundeffekte (`24` gesamt in `assets/audio/`):** `tutorial_open.wav`, `tutorial_step.wav`, `tutorial_complete.wav`, `milestone_claim.wav` (`AssetId = nil`, 0 Fake-IDs!).
+- **Neue kostenlose Karriere-Meilensteine & Quests (`Quests.luau`, `QuestService.luau`):** **6 permanente Gratis-Meilensteine** (`ClaimMilestone`-Remote, Anti-Replay, gratis Nametags) + **2 neue tägliche Herausforderungen** (`dq_craft_1`, `dq_collect_5`).
+
+#### 3. Verifikation (`bash scripts/run-tests.sh` — exit `0`)
+- **`77 / 77`** Luau-Dateien kompiliert (`0` Syntaxfehler), **`10 / 10`** strikte Module via `luau-analyze --mode=strict` (`0` TypeErrors), **`58 + 10`** Security-Audit (`+52` Remotes, `9` Client-Controller, `0` Errors / `0` Warnings).
+- **`622 / 622` Luau-`0.748`-VM-Tests PASS (`0` FAIL)** — alle **`604`** bestehenden Tests (inkl. `RC4-01..RC4-10` 3D-Z-Fighting- & Volumen-Prüfung) + **`18` neue `v2.1.0-rc1` Tests (`tests/run_v21_premium_suite.luau`)**.
+
+---
+
 ## `[2.0.0-rc4]` — 2026-12-04 (VISUAL STABILITY & ZERO-Z-FIGHTING HOTFIX — Safe Handoff, Disjoint Layout & Static Lighting)
 
 ### Aus dem echten Roblox-Studio-`F5`-Test (`v2.0.0-rc3`) — 100 % behoben

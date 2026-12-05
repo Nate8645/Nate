@@ -1320,6 +1320,33 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 		end
 	end
 
+	-- v2.1.0-rc1: Premium evolution crown/crest & star rarity display for Mk.II / Mk.III creatures
+	if stage >= 2 then
+		local crownCol = if stage >= 3 then Color3.fromRGB(255, 214, 64) else Color3.fromRGB(116, 232, 255)
+		local crownY = 2.05 * scale
+		makePart(
+			model,
+			"EvolutionCrownBand",
+			Vector3.new(0.22 * scale, 1.15 * scale, 1.15 * scale),
+			originCF * CFrame.new(0, crownY, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			crownCol,
+			Enum.Material.Metal,
+			Enum.PartType.Cylinder
+		)
+		local jewelCount = if stage >= 3 then 3 else 2
+		for ji = 1, jewelCount do
+			local ang = ((ji - 1) / jewelCount) * math.pi * 2
+			makePart(
+				model,
+				`EvolutionSpire_{ji}`,
+				Vector3.new(0.20 * scale, 0.42 * scale, 0.20 * scale),
+				originCF * CFrame.new(math.cos(ang) * 0.48 * scale, crownY + 0.30 * scale, math.sin(ang) * 0.48 * scale),
+				if stage >= 3 then Color3.fromRGB(255, 244, 168) else accent,
+				Enum.Material.SmoothPlastic
+			)
+		end
+	end
+
 	-- Soft point light (capped range for mobile GPU performance)
 	local light = Instance.new("PointLight")
 	light.Name = "AuraLight"
@@ -1379,9 +1406,10 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 		subLbl.Font = Enum.Font.GothamBold
 		subLbl.TextScaled = true
 		local rName = if rarity then rarity.DisplayName else def.Rarity
+		local stars = string.rep("★", math.clamp(if rarity then rarity.Order else 1, 1, 6))
 		subLbl.Text = if options.ShowIncomeText
-			then `{rName} • {options.ShowIncomeText}`
-			else `{rName} • +{def.BaseIncome}/s`
+			then `{stars} {rName} • {options.ShowIncomeText}`
+			else `{stars} {rName} • +{def.BaseIncome}/s`
 		subLbl.TextColor3 = rarityColor
 		subLbl.TextStrokeTransparency = 0.25
 		subLbl.TextStrokeColor3 = Color3.fromRGB(8, 12, 22)

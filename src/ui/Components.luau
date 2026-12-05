@@ -202,7 +202,47 @@ function Components.MakeProgressBar(parent: Instance, size: UDim2, fillColor: Co
 	fill.Parent = bg
 	Components.AddCorner(fill, Theme.Radii.Pill)
 
+	local grad = Instance.new("UIGradient")
+	grad.Rotation = 90
+	grad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(185, 205, 230)),
+	})
+	grad.Parent = fill
+
 	return bg, fill
+end
+
+function Components.MakeBadge(props: {
+	Name: string?,
+	Text: string,
+	Size: UDim2,
+	Position: UDim2?,
+	AnchorPoint: Vector2?,
+	Color: Color3?,
+	TextColor: Color3?,
+	StrokeColor: Color3?,
+	TextSize: number?,
+	Parent: Instance?,
+}): TextLabel
+	local badge = Instance.new("TextLabel")
+	badge.Name = props.Name or "Badge"
+	badge.Size = props.Size
+	badge.Position = props.Position or UDim2.fromOffset(0, 0)
+	badge.AnchorPoint = props.AnchorPoint or Vector2.new(0, 0)
+	badge.BackgroundColor3 = props.Color or Theme.Colors.PanelSurface
+	badge.BorderSizePixel = 0
+	badge.Font = Theme.Fonts.Heading
+	badge.Text = props.Text
+	badge.TextColor3 = props.TextColor or Theme.Colors.TextPrimary
+	badge.TextSize = props.TextSize or 11
+	badge.TextWrapped = true
+	Components.AddCorner(badge, Theme.Radii.Pill)
+	Components.AddStroke(badge, props.StrokeColor or Theme.Colors.StrokeSoft, 1.2, 0.3)
+	if props.Parent then
+		badge.Parent = props.Parent
+	end
+	return badge
 end
 
 function Components.AttachResponsiveScale(screenGui: ScreenGui): UIScale

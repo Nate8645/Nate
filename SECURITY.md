@@ -8,7 +8,7 @@ Im ersten lokalen Roblox-Studio-Test erschienen diese Meldungen im Output:
 - `require(assetId) cannot be called from a client. assetId = 5457969659` (`cloud_5654704133.core.loadcatalogitems_gui.Weld`, Line 79)
 - `Requiring asset 257460689.` (`cloud_257463543.SkyboxInserter`, Line 29)
 
-**Ergebnis der Vollprüfung über `v2.0.0-rc1` (`ba140e7`), `v2.0.0-rc2` (`08242a6`), `v2.0.0-rc3` (`71be864`) und `v2.0.0-rc4` (inkl. `src/` und `releases/StealAndSurvive2027.rbxlx`):**
+**Ergebnis der Vollprüfung über `v2.0.0-rc1` (`ba140e7`), `v2.0.0-rc2` (`08242a6`), `v2.0.0-rc3` (`71be864`), `v2.0.0-rc4` (`232ee0d`) und `v2.1.0-rc1` (inkl. `src/` und `releases/StealAndSurvive2027.rbxlx`):**
 - **Unser Repository und unsere `.rbxlx`-Dateien sind zu 100 % SAUBER (`0` Treffer, `0` numerische `require()`, `0` `Weld`-Skripte).**
 - Ein Skript innerhalb einer `.rbxlx`-Place-Datei kann technisch **niemals** den Pfad `cloud_5654704133.*` tragen — das Präfix `cloud_<PluginId>` ist Roblox Studios interner Container für lokal installierte **Cloud Plugins**, die Studio beim Öffnen *jedes* Places und beim `F5`-Play-Solo (Server + Client DataModel) automatisch mitlädt!
 - **Falls der Fehler nach dem Deaktivieren weiter erscheint:** Auch im Windows-Ordner `%LOCALAPPDATA%\Roblox\InstalledPlugins` prüfen, ob `5654704133` noch gecacht liegt, das Plugin im Browser aus dem Roblox-Inventar entfernen (`https://create.roblox.com/store/asset/5654704133/Load-Catalog-Items` → *Remove from Inventory*), **Roblox Studio komplett schließen & neu starten** und die frisch heruntergeladene `v2.0.0-rc4` `.rbxlx` öffnen (nicht eine lokal mit `Ctrl+S` überschriebene Kopie!).

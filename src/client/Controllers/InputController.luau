@@ -22,6 +22,8 @@ export type InputActions = {
 	OnActivateShield: () -> (),
 	OnCollectVault: () -> (),
 	OnTogglePanel: (panelName: string) -> (),
+	OnToggleTutorial: (() -> ())?,
+	IsTutorialOpen: (() -> boolean)?,
 	OnCyclePanel: ((delta: number) -> ())?,
 	IsPanelOpen: (() -> boolean)?,
 	OnCloseModal: (() -> boolean)?,
@@ -115,8 +117,8 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 	-- Gamepad hint bar (auto-visible when controller connected!)
 	local gpHint = Components.MakeLabel({
 		Name = "GamepadHint",
-		Text = "🎮 LB/RB Tabs • B Close • X Vault",
-		Size = UDim2.fromOffset(180, 18),
+		Text = "🎮 LB/RB Tabs • Select Guide • B Close • X Vault",
+		Size = UDim2.fromOffset(220, 18),
 		Font = Theme.Fonts.Body,
 		TextSize = 10,
 		Color = Theme.Colors.AccentCyan,
@@ -162,11 +164,19 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 			if actions.OnCloseModal and actions.OnCloseModal() then
 				return
 			end
+			if actions.IsTutorialOpen and actions.IsTutorialOpen() and actions.OnToggleTutorial then
+				actions.OnToggleTutorial()
+				return
+			end
 			actions.OnTogglePanel("")
 			return
 		end
 		if kc == Enum.KeyCode.ButtonB then
 			if actions.OnCloseModal and actions.OnCloseModal() then
+				return
+			end
+			if actions.IsTutorialOpen and actions.IsTutorialOpen() and actions.OnToggleTutorial then
+				actions.OnToggleTutorial()
 				return
 			end
 			if actions.IsPanelOpen and actions.IsPanelOpen() then
@@ -183,7 +193,11 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 			return
 		end
 
-		if kc == Enum.KeyCode.Q or kc == Enum.KeyCode.ButtonL2 then
+		if kc == Enum.KeyCode.H or kc == Enum.KeyCode.ButtonSelect then
+			if actions.OnToggleTutorial then
+				actions.OnToggleTutorial()
+			end
+		elseif kc == Enum.KeyCode.Q or kc == Enum.KeyCode.ButtonL2 then
 			actions.OnDash()
 		elseif kc == Enum.KeyCode.B or kc == Enum.KeyCode.DPadDown then
 			actions.OnTeleportHome()

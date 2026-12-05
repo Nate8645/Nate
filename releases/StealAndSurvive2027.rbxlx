@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Workspace" referent="RBX00000001EF4E176C">
+	<Item class="Workspace" referent="RBX0000000127A3BF5D">
 		<Properties>
 			<string name="Name">Workspace</string>
 			<bool name="FilteringEnabled">true</bool>
@@ -11,12 +11,12 @@
 			<int name="StreamingTargetRadius">512</int>
 			<float name="FallenPartsDestroyHeight">-250</float>
 		</Properties>
-		<Item class="Model" referent="RBX00000002CE993800">
+		<Item class="Model" referent="RBX00000002C62E9B91">
 			<Properties>
 				<string name="Name">SS27_StarterSafeZone</string>
 				<token name="ModelStreamingMode">2</token>
 			</Properties>
-			<Item class="Part" referent="RBX00000003BFBA0BAC">
+			<Item class="Part" referent="RBX0000000334380A01">
 				<Properties>
 					<string name="Name">StarterSafeFloor</string>
 					<bool name="Anchored">true</bool>
@@ -53,7 +53,7 @@
 					</CoordinateFrame>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBX000000046C033274">
+			<Item class="SpawnLocation" referent="RBX00000004AF87EB52">
 				<Properties>
 					<string name="Name">StarterSpawnLocation</string>
 					<bool name="Anchored">true</bool>
@@ -94,23 +94,23 @@
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ReplicatedStorage" referent="RBX000000052C75525B">
+	<Item class="ReplicatedStorage" referent="RBX000000058CCCC519">
 		<Properties>
 			<string name="Name">ReplicatedStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX000000063B0D57C7">
+		<Item class="Folder" referent="RBX00000006C995941C">
 			<Properties>
 				<string name="Name">Shared</string>
 			</Properties>
-			<Item class="Folder" referent="RBX00000007FF5BB855">
+			<Item class="Folder" referent="RBX000000078D64A793">
 				<Properties>
 					<string name="Name">Config</string>
 				</Properties>
-				<Item class="Folder" referent="RBX00000008021BFF7F">
+				<Item class="Folder" referent="RBX0000000879ED9D83">
 					<Properties>
 						<string name="Name">CreaturePacks</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX00000009DDB6D4E8">
+					<Item class="ModuleScript" referent="RBX00000009478A61A4">
 						<Properties>
 							<string name="Name">Pack02_Realms</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -458,7 +458,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000AD7378A2F">
+					<Item class="ModuleScript" referent="RBX0000000A2A00A668">
 						<Properties>
 							<string name="Name">Pack03_Cosmos</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -810,7 +810,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000B67F1E835">
+					<Item class="ModuleScript" referent="RBX0000000B5C08555D">
 						<Properties>
 							<string name="Name">Pack04_WavesAndSkies</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1168,7 +1168,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000CF7A1AAAB">
+					<Item class="ModuleScript" referent="RBX0000000C1DE1F840">
 						<Properties>
 							<string name="Name">Pack05_CyberAndRuins</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1547,7 +1547,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000D24E62659">
+					<Item class="ModuleScript" referent="RBX0000000D283536E0">
 						<Properties>
 							<string name="Name">Pack06_LunarAndVoid</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1928,7 +1928,7 @@ return PACK
 						</Properties>
 					</Item>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000E02DD02FE">
+				<Item class="ModuleScript" referent="RBX0000000ED7077957">
 					<Properties>
 						<string name="Name">AudioConfig</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2134,13 +2134,50 @@ local SOUNDS: { [string]: SoundDef } = {
 		Looped = false,
 		Category = "SFX",
 	},
+	-- v2.1.0-rc1 Premium Game Design Edition — 4 new original royalty-free WAVs (total: 24)
+	tutorial_open = {
+		Key = "tutorial_open",
+		LocalFile = "assets/audio/tutorial_open.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.44,
+		Pitch = 1.02,
+		Looped = false,
+		Category = "UI",
+	},
+	tutorial_step = {
+		Key = "tutorial_step",
+		LocalFile = "assets/audio/tutorial_step.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.62,
+		Pitch = 1.04,
+		Looped = false,
+		Category = "UI",
+	},
+	tutorial_complete = {
+		Key = "tutorial_complete",
+		LocalFile = "assets/audio/tutorial_complete.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.78,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	milestone_claim = {
+		Key = "milestone_claim",
+		LocalFile = "assets/audio/milestone_claim.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.72,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
 }
 
 return table.freeze(SOUNDS)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000F08C29F1B">
+				<Item class="ModuleScript" referent="RBX0000000F08AC8129">
 					<Properties>
 						<string name="Name">Crafting</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2429,7 +2466,7 @@ return table.freeze(Crafting)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000103C52A1C5">
+				<Item class="ModuleScript" referent="RBX000000104503450A">
 					<Properties>
 						<string name="Name">Creatures</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2991,7 +3028,7 @@ return Creatures
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000011AEE6C99E">
+				<Item class="ModuleScript" referent="RBX000000114C676279">
 					<Properties>
 						<string name="Name">Events</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3596,7 +3633,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000012410C639E">
+				<Item class="ModuleScript" referent="RBX00000012980C5805">
 					<Properties>
 						<string name="Name">Localization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4104,7 +4141,7 @@ return table.freeze(Localization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000013BE29E69D">
+				<Item class="ModuleScript" referent="RBX00000013EDACD124">
 					<Properties>
 						<string name="Name">Monetization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4400,7 +4437,7 @@ return table.freeze(Monetization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001414CAAC16">
+				<Item class="ModuleScript" referent="RBX000000145AAB4681">
 					<Properties>
 						<string name="Name">Quests</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4450,6 +4487,18 @@ export type TutorialStepDef = {
 	Hint: string,
 	RewardEnergy: number,
 	RewardShards: number,
+}
+
+export type CareerMilestoneDef = {
+	Id: string,
+	Icon: string,
+	Title: string,
+	Description: string,
+	StatKey: string, -- "CreaturesCollected" | "TotalEnergyEarned" | "UpgradesPurchased" | "FusionsCompleted" | "RaidsOrDefends" | "CodexCount"
+	Target: number,
+	RewardEnergy: number,
+	RewardShards: number,
+	RewardBadge: string?,
 }
 
 local DAILY_POOL: { DailyQuestDef } = {
@@ -4507,7 +4556,100 @@ local DAILY_POOL: { DailyQuestDef } = {
 		RewardEnergy = 550,
 		RewardShards = 16,
 	},
+	{
+		Id = "dq_craft_1",
+		Title = "Rift Forgemaster",
+		Description = "Craft 1 deterministic item in the Crafting Forge.",
+		Metric = "CraftItem",
+		Target = 1,
+		RewardEnergy = 600,
+		RewardShards = 20,
+	},
+	{
+		Id = "dq_collect_5",
+		Title = "Nexus Hunter",
+		Description = "Catch & bring home 5 wild creatures.",
+		Metric = "CollectCreature",
+		Target = 5,
+		RewardEnergy = 720,
+		RewardShards = 24,
+	},
 }
+
+-- v2.1.0-rc1 Free permanent Career Milestones (100% free gameplay rewards, anti-replay!)
+local CAREER_MILESTONES: { CareerMilestoneDef } = {
+	{
+		Id = "ms_first_steps",
+		Icon = "🐾",
+		Title = "First Catch",
+		Description = "Collect 3 creatures total.",
+		StatKey = "CreaturesCollected",
+		Target = 3,
+		RewardEnergy = 300,
+		RewardShards = 10,
+		RewardBadge = nil,
+	},
+	{
+		Id = "ms_collector_15",
+		Icon = "🌟",
+		Title = "Rift Collector",
+		Description = "Collect 15 creatures total.",
+		StatKey = "CreaturesCollected",
+		Target = 15,
+		RewardEnergy = 1800,
+		RewardShards = 28,
+		RewardBadge = "rift_collector",
+	},
+	{
+		Id = "ms_energy_5k",
+		Icon = "⚡",
+		Title = "Energy Surge",
+		Description = "Earn 5,000 total Energy.",
+		StatKey = "TotalEnergyEarned",
+		Target = 5000,
+		RewardEnergy = 1200,
+		RewardShards = 20,
+		RewardBadge = nil,
+	},
+	{
+		Id = "ms_architect_5",
+		Icon = "🏗",
+		Title = "Base Architect",
+		Description = "Purchase 5 base upgrades.",
+		StatKey = "UpgradesPurchased",
+		Target = 5,
+		RewardEnergy = 1500,
+		RewardShards = 25,
+		RewardBadge = "base_architect",
+	},
+	{
+		Id = "ms_evolver_3",
+		Icon = "🧬",
+		Title = "Master Evolver",
+		Description = "Complete 3 creature fusions.",
+		StatKey = "FusionsCompleted",
+		Target = 3,
+		RewardEnergy = 2600,
+		RewardShards = 40,
+		RewardBadge = "master_evolver",
+	},
+	{
+		Id = "ms_codex_12",
+		Icon = "📘",
+		Title = "Codex Scholar",
+		Description = "Discover 12 unique creature species.",
+		StatKey = "CodexCount",
+		Target = 12,
+		RewardEnergy = 3200,
+		RewardShards = 50,
+		RewardBadge = "codex_scholar",
+	},
+}
+
+local MILESTONE_BY_ID: { [string]: CareerMilestoneDef } = {}
+for _, m in ipairs(CAREER_MILESTONES) do
+	MILESTONE_BY_ID[m.Id] = m
+end
 
 local DAILY_BY_ID: { [string]: DailyQuestDef } = {}
 for _, q in ipairs(DAILY_POOL) do
@@ -4649,6 +4791,8 @@ local Quests = {
 	PlaytimeById = PLAYTIME_BY_ID,
 	ServerMissions = SERVER_MISSIONS,
 	TutorialSteps = TUTORIAL_STEPS,
+	CareerMilestones = CAREER_MILESTONES,
+	MilestoneById = MILESTONE_BY_ID,
 }
 
 -- Deterministically selects 3 distinct daily challenges for a given UTC YYYY-MM-DD key
@@ -4699,7 +4843,7 @@ return table.freeze(Quests)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000015DA6BB30F">
+				<Item class="ModuleScript" referent="RBX00000015868D7C0B">
 					<Properties>
 						<string name="Name">Rarities</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4949,7 +5093,7 @@ return table.freeze(Rarities)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001667F418A2">
+				<Item class="ModuleScript" referent="RBX00000016B6623FA6">
 					<Properties>
 						<string name="Name">Seasons</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5056,7 +5200,644 @@ return table.freeze(Seasons)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000178DA764E2">
+				<Item class="ModuleScript" referent="RBX00000017D44060B6">
+					<Properties>
+						<string name="Name">TutorialData</string>
+						<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	TutorialData.luau
+	STEAL & SURVIVE 2027 (v2.1.0-rc1 — PREMIUM GAME DESIGN EDITION)
+	Rich bilingual (DE / EN) interactive tutorial catalog:
+	  • 6 guided interactive chapters (covering Base Claim, Catch, Deposit, Vault Income,
+	    First Upgrade, and Fair-Play Steal & Defense!)
+	  • Complete control mappings for PC, Smartphone, Tablet & Gamepad Controller
+	  • Full systems encyclopedia (every key, button, panel & mechanic explained clearly)
+	  • 3D Waypoint target metadata for TutorialController's animated direction arrow
+]]
+
+export type LocalizedText = {
+	de: string,
+	en: string,
+}
+
+export type TutorialChapter = {
+	Id: string,
+	Index: number,
+	Icon: string,
+	ServerStep: number, -- 0 = auto-claimed base intro; 1..5 = server-rewarded TutorialStep
+	Title: LocalizedText,
+	ShortGoal: LocalizedText,
+	Description: LocalizedText,
+	TipPC: LocalizedText,
+	TipTouch: LocalizedText,
+	TipGamepad: LocalizedText,
+	TargetKind: "OwnBase" | "WildCreature" | "DepositPad" | "Vault" | "BasePanel" | "ShieldOrRaid",
+	ActionId: string?, -- optional 1-click button inside the tutorial card
+	ActionLabel: LocalizedText?,
+	RewardEnergy: number,
+	RewardShards: number,
+	ColorRgb: { number },
+}
+
+export type ControlBindingEntry = {
+	Icon: string,
+	Action: LocalizedText,
+	PC: string,
+	Phone: string,
+	Tablet: string,
+	Gamepad: string,
+	Category: "Movement" | "Actions" | "Panels",
+}
+
+export type SystemGuideEntry = {
+	Id: string,
+	Icon: string,
+	Title: LocalizedText,
+	Summary: LocalizedText,
+	Bullets: { LocalizedText },
+	ColorRgb: { number },
+}
+
+local CHAPTERS: { TutorialChapter } = {
+	{
+		Id = "claim_base",
+		Index = 1,
+		Icon = "🏠",
+		ServerStep = 0,
+		Title = {
+			de = "1. Erste Basis beanspruchen",
+			en = "1. Claim Your First Base",
+		},
+		ShortGoal = {
+			de = "Lerne deine Basis kennen & teleportiere dich jederzeit heim",
+			en = "Visit your claimed base plot & use quick teleport",
+		},
+		Description = {
+			de = "Beim Betreten wird dir sofort ein eigener Plot mit 120s Neulings-Schild, Laser-Tor, Energie-Vault, Drop-Pad und deinem ersten Starter-Volt-Pup zugewiesen. Du kannst deine Basis auf bis zu 3 Etagen ausbauen!",
+			en = "When you join, an 8-plot personal base is automatically claimed for you with a 120s newcomer shield, laser gate, energy vault, drop-pad, and a starter Volt Pup. Expand up to 3 floors!",
+		},
+		TipPC = {
+			de = "Drücke [B] für den sofortigen Heim-Teleport.",
+			en = "Press [B] anytime to teleport straight home.",
+		},
+		TipTouch = {
+			de = "Tippe rechts auf [🏠 HOME], um heimzukehren.",
+			en = "Tap [🏠 HOME] on the right side to return home.",
+		},
+		TipGamepad = {
+			de = "Drücke [Steuerkreuz ▼] für den Heim-Teleport.",
+			en = "Press [D-Pad Down] to teleport home.",
+		},
+		TargetKind = "OwnBase",
+		ActionId = "TeleportHome",
+		ActionLabel = {
+			de = "🏠 ZUR BASIS",
+			en = "🏠 GO TO BASE",
+		},
+		RewardEnergy = 0,
+		RewardShards = 0,
+		ColorRgb = { 56, 224, 255 },
+	},
+	{
+		Id = "catch_creature",
+		Index = 2,
+		Icon = "🐾",
+		ServerStep = 1,
+		Title = {
+			de = "2. Erste Kreatur sammeln",
+			en = "2. Catch Your First Creature",
+		},
+		ShortGoal = {
+			de = "Folge dem Pfeil zur wilden Kreatur & hebe sie auf",
+			en = "Follow the arrow to a wild creature & pick it up",
+		},
+		Description = {
+			de = "Im zentralen Nexus und entlang der 8 Straßen spawnen 100 einzigartige Kreaturen mit 12 seltenen Mutationen (Golden, Frozen, Prismatic, Cosmic …). Folge dem grünen Richtungspfeil und schnapp dir deine erste Kreatur!",
+			en = "100 unique creatures with 12 rare mutations (Golden, Frozen, Prismatic, Cosmic…) spawn across the Central Nexus and 4 biomes. Follow the glowing arrow and grab your first wild creature!",
+		},
+		TipPC = {
+			de = "Lauf hin ([WASD]) und halte/drücke [E] zum Aufheben. [Q] = Dash!",
+			en = "Walk up ([WASD]) and press [E] to grab it. [Q] = Dash!",
+		},
+		TipTouch = {
+			de = "Lauf zur Kreatur & tippe auf den [Aufheben]-Prompt. Rechts: [⚡ DASH].",
+			en = "Walk close & tap the on-screen grab prompt. Right side: [⚡ DASH].",
+		},
+		TipGamepad = {
+			de = "Lauf hin & drücke [X] am Prompt. [L2] = Dash!",
+			en = "Walk close & press [X] at the prompt. [L2] = Dash!",
+		},
+		TargetKind = "WildCreature",
+		ActionId = "FocusArrow",
+		ActionLabel = {
+			de = "🧭 PFEIL ZEIGEN",
+			en = "🧭 SHOW ARROW",
+		},
+		RewardEnergy = 75,
+		RewardShards = 3,
+		ColorRgb = { 62, 238, 148 },
+	},
+	{
+		Id = "deposit_creature",
+		Index = 3,
+		Icon = "📦",
+		ServerStep = 2,
+		Title = {
+			de = "3. Kreatur heimbringen",
+			en = "3. Carry Creature Home",
+		},
+		ShortGoal = {
+			de = "Bringe deine Kreatur zum Home Drop-Pad deiner Basis",
+			en = "Bring your carried creature to your base Drop-Pad",
+		},
+		Description = {
+			de = "Während du eine Kreatur trägst, bist du etwas langsamer — nutze Dash, um sicher heimzukommen! Am grünen Drop-Pad wird sie automatisch auf einem freien Podest platziert und produziert ab sofort jede Sekunde Energie.",
+			en = "Carrying a creature slightly lowers walk speed — use Dash! Deposit it on your green Home Drop-Pad to place it on a pedestal and start generating passive Energy every second.",
+		},
+		TipPC = {
+			de = "Folge dem Leitstrahl zum Drop-Pad & drücke [E].",
+			en = "Follow the guide beam onto your Drop-Pad & press [E].",
+		},
+		TipTouch = {
+			de = "Folge dem Pfeil heim & tippe auf [Ablegen].",
+			en = "Follow the arrow home & tap [Deposit].",
+		},
+		TipGamepad = {
+			de = "Folge dem Pfeil & drücke [X] am Drop-Pad.",
+			en = "Follow the arrow & press [X] on your Drop-Pad.",
+		},
+		TargetKind = "DepositPad",
+		ActionId = "TeleportHome",
+		ActionLabel = {
+			de = "🏠 HEIM-WEG",
+			en = "🏠 WAY HOME",
+		},
+		RewardEnergy = 100,
+		RewardShards = 4,
+		ColorRgb = { 98, 248, 214 },
+	},
+	{
+		Id = "collect_vault",
+		Index = 4,
+		Icon = "⚡",
+		ServerStep = 3,
+		Title = {
+			de = "4. Erstes Geld verdienen",
+			en = "4. Earn & Bank Your First Energy",
+		},
+		ShortGoal = {
+			de = "Leere deinen Energie-Vault, um Guthaben zu sichern",
+			en = "Collect Energy from your Vault to bank it safely",
+		},
+		Description = {
+			de = "Deine platzierten Kreaturen füllen automatisch deinen Basis-Vault mit Energie (⚡). WICHTIG: Eingezahlte Energie auf deinem Konto kann NIEMALS gestohlen werden — leere deinen Vault regelmäßig!",
+			en = "Deployed creatures continuously fill your base Vault with Energy (⚡). IMPORTANT: Banked Energy on your balance can NEVER be stolen — collect your Vault often!",
+		},
+		TipPC = {
+			de = "Drücke [C] in deiner Basis oder klicke oben auf [🏦 VAULT].",
+			en = "Press [C] at your base or click [🏦 VAULT] in the top bar.",
+		},
+		TipTouch = {
+			de = "Tippe oben in der Leiste auf den grünen [VAULT]-Button.",
+			en = "Tap the green [VAULT] button in the top resource bar.",
+		},
+		TipGamepad = {
+			de = "Drücke [X], um deinen Vault einzusammeln.",
+			en = "Press [X] to collect your Vault Energy.",
+		},
+		TargetKind = "Vault",
+		ActionId = "CollectVault",
+		ActionLabel = {
+			de = "⚡ VAULT LEEREN",
+			en = "⚡ COLLECT VAULT",
+		},
+		RewardEnergy = 120,
+		RewardShards = 3,
+		ColorRgb = { 255, 206, 58 },
+	},
+	{
+		Id = "buy_upgrade",
+		Index = 5,
+		Icon = "🏗",
+		ServerStep = 4,
+		Title = {
+			de = "5. Erstes Upgrade kaufen",
+			en = "5. Buy Your First Upgrade",
+		},
+		ShortGoal = {
+			de = "Öffne [BASE] und verbessere deine Basis",
+			en = "Open [BASE] and purchase any first upgrade",
+		},
+		Description = {
+			de = "Investiere verdiente Energie in mehr Kreaturen-Slots, stärkeres Einkommen, größeren Vault, schnelleres Laufen, stärkere Laser-Tore oder Etage 2 & 3! Mit 3 gleichen Kreaturen kannst du außerdem in [🧬 FUSE] auf Mk.II & Mk.III entwickeln.",
+			en = "Spend earned Energy on more creature slots, higher income multiplier, larger Vault capacity, faster walk speed, stronger laser gates, or Floors 2 & 3! Fuse 3 matching creatures in [🧬 FUSE] for Mk.II & Mk.III.",
+		},
+		TipPC = {
+			de = "Drücke [1] oder klicke unten auf [🏗 BASE].",
+			en = "Press [1] or click [🏗 BASE] in the bottom dock.",
+		},
+		TipTouch = {
+			de = "Tippe unten links im Dock auf [🏗 BASE].",
+			en = "Tap [🏗 BASE] in the bottom navigation dock.",
+		},
+		TipGamepad = {
+			de = "Nutze [LB/RB] für Tabs & öffne [BASE].",
+			en = "Use [LB/RB] to cycle tabs & open [BASE].",
+		},
+		TargetKind = "BasePanel",
+		ActionId = "OpenBase",
+		ActionLabel = {
+			de = "🏗 BASE ÖFFNEN",
+			en = "🏗 OPEN BASE",
+		},
+		RewardEnergy = 180,
+		RewardShards = 5,
+		ColorRgb = { 204, 118, 255 },
+	},
+	{
+		Id = "heist_defense",
+		Index = 6,
+		Icon = "🛡",
+		ServerStep = 5,
+		Title = {
+			de = "6. Diebstahl & Verteidigung",
+			en = "6. Fair Heist & Base Defense",
+		},
+		ShortGoal = {
+			de = "Aktiviere deinen Dome-Schild [F] oder hole eine Quest ab",
+			en = "Activate your Dome Shield [F] or claim a Quest reward",
+		},
+		Description = {
+			de = "FAIR-PLAY-SYSTEM: Räuber können maximal 22 % deiner UNGESAMMELTEN Vault-Energie stehlen und kopieren nur ein Holo-Echo deiner Kreatur — gesperrte/entwickelte Originale gehen NIE verloren! Schütze dich mit Schild [F], Creature-Lock im Inventar [2], 120s-Neulings- & 90s-Nach-Raid-Schutz. Bei Alarm: [B] drücken & Dieb abfangen!",
+			en = "FAIR-PLAY SYSTEM: Raiders can steal at most 22% of UNCOLLECTED Vault energy and only copy a Holo-Echo of creatures — locked/evolved originals are NEVER deleted! Defend with Shield [F], Creature Lock in Bag [2], 120s newcomer & 90s post-raid immunity. On Raid Alert: teleport home [B] & intercept!",
+		},
+		TipPC = {
+			de = "Drücke [F] für deinen 35s Dome-Schild (oder [8] für Quests).",
+			en = "Press [F] for your 35s Dome Shield (or [8] for Quests).",
+		},
+		TipTouch = {
+			de = "Tippe rechts auf [🛡 SHIELD] oder unten auf [🎯 QUESTS].",
+			en = "Tap [🛡 SHIELD] on the right or [🎯 QUESTS] below.",
+		},
+		TipGamepad = {
+			de = "Drücke [Y] für deinen Dome-Schild!",
+			en = "Press [Y] to activate your Dome Shield!",
+		},
+		TargetKind = "ShieldOrRaid",
+		ActionId = "ActivateShield",
+		ActionLabel = {
+			de = "🛡 SCHILD TESTEN",
+			en = "🛡 TEST SHIELD",
+		},
+		RewardEnergy = 250,
+		RewardShards = 8,
+		ColorRgb = { 255, 112, 132 },
+	},
+}
+
+local CONTROLS: { ControlBindingEntry } = {
+	{
+		Icon = "🚶",
+		Action = { de = "Bewegen / Laufen", en = "Move / Run" },
+		PC = "W A S D / Pfeile",
+		Phone = "Linker Joystick",
+		Tablet = "Linker Joystick",
+		Gamepad = "Linker Stick",
+		Category = "Movement",
+	},
+	{
+		Icon = "⬆️",
+		Action = { de = "Springen", en = "Jump" },
+		PC = "Leertaste",
+		Phone = "Sprung-Button",
+		Tablet = "Sprung-Button",
+		Gamepad = "A / ✕",
+		Category = "Movement",
+	},
+	{
+		Icon = "🎥",
+		Action = { de = "Kamera drehen / Zoom", en = "Rotate Camera / Zoom" },
+		PC = "Rechtsklick + Mausrad",
+		Phone = "Wischen / Pinch",
+		Tablet = "Wischen / Pinch",
+		Gamepad = "Rechter Stick",
+		Category = "Movement",
+	},
+	{
+		Icon = "✋",
+		Action = { de = "Interagieren (Aufheben / Ablegen / Raiden)", en = "Interact (Grab / Deposit / Raid)" },
+		PC = "E (am Prompt)",
+		Phone = "Prompt antippen",
+		Tablet = "Prompt antippen",
+		Gamepad = "X (am Prompt)",
+		Category = "Actions",
+	},
+	{
+		Icon = "📖",
+		Action = { de = "Tutorial öffnen / schließen", en = "Toggle Tutorial Guide" },
+		PC = "H",
+		Phone = "[📖 HILFE] oben",
+		Tablet = "[📖 GUIDE] oben",
+		Gamepad = "View / Select",
+		Category = "Actions",
+	},
+	{
+		Icon = "⚡",
+		Action = { de = "Speed-Dash (Boost)", en = "Speed Dash (Boost)" },
+		PC = "Q",
+		Phone = "[⚡ DASH] rechts",
+		Tablet = "[⚡ DASH] rechts",
+		Gamepad = "L2 / B",
+		Category = "Actions",
+	},
+	{
+		Icon = "🛡",
+		Action = { de = "Dome-Schild aktivieren (35s)", en = "Activate Dome Shield (35s)" },
+		PC = "F",
+		Phone = "[🛡 SHIELD] rechts",
+		Tablet = "[🛡 SHIELD] rechts",
+		Gamepad = "Y",
+		Category = "Actions",
+	},
+	{
+		Icon = "🏠",
+		Action = { de = "Zur eigenen Basis teleportieren", en = "Teleport Home to Base" },
+		PC = "B",
+		Phone = "[🏠 HOME] rechts",
+		Tablet = "[🏠 HOME] rechts",
+		Gamepad = "Steuerkreuz ▼",
+		Category = "Actions",
+	},
+	{
+		Icon = "🏦",
+		Action = { de = "Vault-Energie einsammeln", en = "Collect Vault Energy" },
+		PC = "C",
+		Phone = "[VAULT] oben",
+		Tablet = "[VAULT] oben",
+		Gamepad = "X",
+		Category = "Actions",
+	},
+	{
+		Icon = "✖️",
+		Action = { de = "Offenes Fenster schließen", en = "Close Active Panel / Modal" },
+		PC = "Esc",
+		Phone = "[✕] Button",
+		Tablet = "[✕] Button",
+		Gamepad = "B",
+		Category = "Panels",
+	},
+	{
+		Icon = "🏗",
+		Action = { de = "Base / Upgrades / Prestige", en = "Base / Upgrades / Prestige" },
+		PC = "1",
+		Phone = "Dock: BASE",
+		Tablet = "Dock: BASE",
+		Gamepad = "LB / RB",
+		Category = "Panels",
+	},
+	{
+		Icon = "🎒",
+		Action = { de = "Inventar (Lock / Favorit / Sort)", en = "Inventory (Lock / Favorite / Sort)" },
+		PC = "2",
+		Phone = "Dock: BAG",
+		Tablet = "Dock: BAG",
+		Gamepad = "Steuerkreuz ◄",
+		Category = "Panels",
+	},
+	{
+		Icon = "🐾",
+		Action = { de = "Codex (100 Spezies + Mutationen)", en = "Codex (100 Species + Mutations)" },
+		PC = "3",
+		Phone = "Dock: CODEX",
+		Tablet = "Dock: CODEX",
+		Gamepad = "LB / RB",
+		Category = "Panels",
+	},
+	{
+		Icon = "🧬",
+		Action = { de = "Fusion-Labor (3 → 1 Evolution)", en = "Fusion Lab (3 → 1 Evolution)" },
+		PC = "4",
+		Phone = "Dock: FUSE",
+		Tablet = "Dock: FUSE",
+		Gamepad = "LB / RB",
+		Category = "Panels",
+	},
+	{
+		Icon = "⚒",
+		Action = { de = "Crafting-Schmiede (12 Rezepte)", en = "Crafting Forge (12 Recipes)" },
+		PC = "5",
+		Phone = "Dock: CRAFT",
+		Tablet = "Dock: CRAFT",
+		Gamepad = "Steuerkreuz ►",
+		Category = "Panels",
+	},
+	{
+		Icon = "🛡",
+		Action = { de = "Clans & Turniere", en = "Clans & Tournaments" },
+		PC = "6",
+		Phone = "Dock: CLAN",
+		Tablet = "Dock: CLAN",
+		Gamepad = "LB / RB",
+		Category = "Panels",
+	},
+	{
+		Icon = "🌌",
+		Action = { de = "Welten & Biom-Schnellreise", en = "Worlds & Biome Fast Travel" },
+		PC = "7",
+		Phone = "Dock: WORLDS",
+		Tablet = "Dock: WORLDS",
+		Gamepad = "Steuerkreuz ▲",
+		Category = "Panels",
+	},
+	{
+		Icon = "🎯",
+		Action = { de = "Quests, Geschenke & Meilensteine", en = "Quests, Gifts & Milestones" },
+		PC = "8",
+		Phone = "Dock: QUESTS",
+		Tablet = "Dock: QUESTS",
+		Gamepad = "LB / RB",
+		Category = "Panels",
+	},
+	{
+		Icon = "🛍",
+		Action = { de = "Shop (100% Fair, kein P2W)", en = "Shop (100% Fair, Zero P2W)" },
+		PC = "9",
+		Phone = "Dock: SHOP",
+		Tablet = "Dock: SHOP",
+		Gamepad = "LB / RB",
+		Category = "Panels",
+	},
+	{
+		Icon = "♿",
+		Action = { de = "Barrierefreiheit & 12 Sprachen", en = "Accessibility & 12 Languages" },
+		PC = "0",
+		Phone = "Dock: A11Y",
+		Tablet = "Dock: A11Y",
+		Gamepad = "LB / RB",
+		Category = "Panels",
+	},
+	{
+		Icon = "⚔",
+		Action = { de = "Opt-In PvP Duell-Arena", en = "Opt-In PvP Duel Arena" },
+		PC = "P",
+		Phone = "Dock: PVP",
+		Tablet = "Dock: PVP",
+		Gamepad = "LB / RB",
+		Category = "Panels",
+	},
+}
+
+local SYSTEMS: { SystemGuideEntry } = {
+	{
+		Id = "core_loop",
+		Icon = "🔄",
+		Title = { de = "Kern-Loop & Fortschritt", en = "Core Loop & Progression" },
+		Summary = {
+			de = "Sammeln → Heimbringen → Energie sichern → Upgraden → Fusionieren → Prestige!",
+			en = "Catch → Bring Home → Bank Energy → Upgrade → Fuse → Prestige!",
+		},
+		Bullets = {
+			{
+				de = "• 100 Kreaturen in 6 Seltenheiten + 12 kostenlose Welt-Mutationen.",
+				en = "• 100 creatures across 6 rarities + 12 free world mutations.",
+			},
+			{
+				de = "• Pity-Schutz: Garantiert Rare nach 12 und Epic nach 30 Spawns (100 % kostenlos).",
+				en = "• Fair pity timer: guaranteed Rare after 12 and Epic after 30 spawns (100% free).",
+			},
+			{
+				de = "• Offline-Einnahmen bis 2 Stunden (25 % Online-Rate) beim Wiederkommen.",
+				en = "• Offline earnings up to 2 hours (25% online rate) when you return.",
+			},
+		},
+		ColorRgb = { 56, 224, 255 },
+	},
+	{
+		Id = "steal_defend",
+		Icon = "⚔",
+		Title = { de = "Diebstahl- & Verteidigungssystem (Anti-Griefing)", en = "Steal & Defense System (Anti-Griefing)" },
+		Summary = {
+			de = "Spannende Raids — aber NIEMAND verliert jemals seinen echten Fortschritt!",
+			en = "Exciting fair heists — nobody EVER loses their real collection!",
+		},
+		Bullets = {
+			{
+				de = "• Vault-Raid: Max. 22 % der UNGESAMMELTEN Vault-Energie (nie dein Konto!).",
+				en = "• Vault Heist: Max 22% of UNCOLLECTED Vault energy (never your banked balance!).",
+			},
+			{
+				de = "• Kreatur-Raid: Kopiert nur ein Holo-Echo (+35 % Bonus). Originale bleiben sicher!",
+				en = "• Creature Heist: Copies a Holo-Echo (+35% bounty). Originals stay untouched!",
+			},
+			{
+				de = "• Verteidigung: Laser-Tor, Dome-Schild [F] (35s), Lock im Bag [2], 120s Neulings-Schutz & 90s Immunität nach jedem Raid.",
+				en = "• Defense: Laser Gate, Dome Shield [F] (35s), Bag Lock [2], 120s newcomer shield & 90s post-raid immunity.",
+			},
+			{
+				de = "• Abfangen: Erscheint der rote Alarm, drücke [B] und berühre/fange den Dieb für Kopfgeld!",
+				en = "• Intercept: On red Raid Alert, press [B] and tag the raider to reclaim loot + bonus bounty!",
+			},
+		},
+		ColorRgb = { 255, 112, 132 },
+	},
+	{
+		Id = "fusion_craft",
+		Icon = "🧬",
+		Title = { de = "Fusion, Crafting & Prestige", en = "Fusion, Crafting & Prestige" },
+		Summary = {
+			de = "100 % deterministisch — KEIN bezahltes Glücksspiel, KEINE Lootboxen!",
+			en = "100% deterministic — ZERO paid RNG, ZERO lootboxes!",
+		},
+		Bullets = {
+			{
+				de = "• Fusion [4]: 3 gleiche Kreaturen (Spezies + Stufe) → 1 stärkere Mk.II oder Mk.III!",
+				en = "• Fusion [4]: 3 identical creatures (species + stage) → 1 stronger Mk.II or Mk.III!",
+			},
+			{
+				de = "• Crafting [5]: 12 Rezepte aus kostenlosen Boss- & Biom-Ressourcen.",
+				en = "• Crafting [5]: 12 recipes forged from free boss & biome drops.",
+			},
+			{
+				de = "• Prestige [1]: +50 % dauerhaftes Einkommen + Bonus-Shards pro Prestige-Stufe.",
+				en = "• Prestige [1]: +50% permanent income + bonus Shards per Prestige rank.",
+			},
+		},
+		ColorRgb = { 204, 118, 255 },
+	},
+	{
+		Id = "events_social",
+		Icon = "🌍",
+		Title = { de = "Co-op Events, Bosse, Clans & Freunde", en = "Co-op Events, Bosses, Clans & Friends" },
+		Summary = {
+			de = "Gemeinsam spielen lohnt sich: 5 Co-op-Bosse & bis zu +40 % Gratis-Freundesbonus!",
+			en = "Team play pays off: 5 Co-op bosses & up to +40% free friend income bonus!",
+		},
+		Bullets = {
+			{
+				de = "• Server-Missionen: Alle tragen bei → bei Abschluss gibt es 30s lang 2× Hype für ALLE!",
+				en = "• Server Missions: Everyone contributes → triggers 30s 2× Energy Hype for ALL players!",
+			},
+			{
+				de = "• Co-op Bosse: Klicke auf [⚡ BEAM!] im Event-Banner für Schaden & Gratis-Ressourcen.",
+				en = "• Co-op Bosses: Tap [⚡ BEAM!] on the Event Banner to deal damage & earn free drops.",
+			},
+			{
+				de = "• Freundesbonus: +10 % Energie pro Roblox-Freund auf dem Server (max. +40 %, gratis!).",
+				en = "• Friend Bonus: +10% income per Roblox friend on your server (up to +40%, free!).",
+			},
+		},
+		ColorRgb = { 255, 206, 58 },
+	},
+}
+
+local TutorialData = {
+	Chapters = CHAPTERS,
+	Controls = CONTROLS,
+	Systems = SYSTEMS,
+}
+
+function TutorialData.Pick(text: LocalizedText, locale: string?): string
+	if locale == "en" then
+		return text.en
+	end
+	if type(locale) == "string" and string.sub(locale, 1, 2) == "de" then
+		return text.de
+	end
+	-- Default to German when locale is unset/auto-de, otherwise English for non-DE locales
+	if locale == nil or locale == "" or locale == "auto" then
+		return text.de
+	end
+	return text.en
+end
+
+function TutorialData.GetChapterForServerStep(onboardingStep: number, tutorialCompleted: boolean): TutorialChapter
+	if tutorialCompleted then
+		return CHAPTERS[#CHAPTERS]
+	end
+	local s = math.clamp(math.floor(onboardingStep), 1, 5)
+	for _, ch in ipairs(CHAPTERS) do
+		if ch.ServerStep == s then
+			return ch
+		end
+	end
+	return CHAPTERS[1]
+end
+
+function TutorialData.GetTotalRewards(): (number, number)
+	local totalE = 0
+	local totalS = 0
+	for _, ch in ipairs(CHAPTERS) do
+		totalE += ch.RewardEnergy
+		totalS += ch.RewardShards
+	end
+	return totalE, totalS
+end
+
+return table.freeze(TutorialData)
+]]></ProtectedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX000000183EF65201">
 					<Properties>
 						<string name="Name">Upgrades</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5436,7 +6217,7 @@ return table.freeze(Upgrades)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000018640934AD">
+				<Item class="ModuleScript" referent="RBX000000199B38CA35">
 					<Properties>
 						<string name="Name">Worlds</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5845,11 +6626,11 @@ return table.freeze(Worlds)
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX00000019564668EB">
+			<Item class="Folder" referent="RBX0000001AEF9CEFE8">
 				<Properties>
 					<string name="Name">Net</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001A940EC144">
+				<Item class="ModuleScript" referent="RBX0000001B86E20BFF">
 					<Properties>
 						<string name="Name">Remotes</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5918,6 +6699,9 @@ local EVENT_NAMES = {
 	RestorePurchases = "RestorePurchases",
 	FastTravelBiome = "FastTravelBiome",
 	ChallengePvpDuel = "ChallengePvpDuel",
+	-- v2.1.0-rc1 interactive tutorial replay & free career milestone rewards
+	RestartTutorial = "RestartTutorial",
+	ClaimMilestone = "ClaimMilestone",
 }
 
 local Remotes = {
@@ -5974,11 +6758,11 @@ return Remotes
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001BF3DC7462">
+			<Item class="Folder" referent="RBX0000001C9241FDE6">
 				<Properties>
 					<string name="Name">Procedural</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001CD7460FF2">
+				<Item class="ModuleScript" referent="RBX0000001D1005863B">
 					<Properties>
 						<string name="Name">CreatureModelBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7303,6 +8087,33 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 		end
 	end
 
+	-- v2.1.0-rc1: Premium evolution crown/crest & star rarity display for Mk.II / Mk.III creatures
+	if stage >= 2 then
+		local crownCol = if stage >= 3 then Color3.fromRGB(255, 214, 64) else Color3.fromRGB(116, 232, 255)
+		local crownY = 2.05 * scale
+		makePart(
+			model,
+			"EvolutionCrownBand",
+			Vector3.new(0.22 * scale, 1.15 * scale, 1.15 * scale),
+			originCF * CFrame.new(0, crownY, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			crownCol,
+			Enum.Material.Metal,
+			Enum.PartType.Cylinder
+		)
+		local jewelCount = if stage >= 3 then 3 else 2
+		for ji = 1, jewelCount do
+			local ang = ((ji - 1) / jewelCount) * math.pi * 2
+			makePart(
+				model,
+				`EvolutionSpire_{ji}`,
+				Vector3.new(0.20 * scale, 0.42 * scale, 0.20 * scale),
+				originCF * CFrame.new(math.cos(ang) * 0.48 * scale, crownY + 0.30 * scale, math.sin(ang) * 0.48 * scale),
+				if stage >= 3 then Color3.fromRGB(255, 244, 168) else accent,
+				Enum.Material.SmoothPlastic
+			)
+		end
+	end
+
 	-- Soft point light (capped range for mobile GPU performance)
 	local light = Instance.new("PointLight")
 	light.Name = "AuraLight"
@@ -7362,9 +8173,10 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 		subLbl.Font = Enum.Font.GothamBold
 		subLbl.TextScaled = true
 		local rName = if rarity then rarity.DisplayName else def.Rarity
+		local stars = string.rep("★", math.clamp(if rarity then rarity.Order else 1, 1, 6))
 		subLbl.Text = if options.ShowIncomeText
-			then `{rName} • {options.ShowIncomeText}`
-			else `{rName} • +{def.BaseIncome}/s`
+			then `{stars} {rName} • {options.ShowIncomeText}`
+			else `{stars} {rName} • +{def.BaseIncome}/s`
 		subLbl.TextColor3 = rarityColor
 		subLbl.TextStrokeTransparency = 0.25
 		subLbl.TextStrokeColor3 = Color3.fromRGB(8, 12, 22)
@@ -7379,11 +8191,11 @@ return CreatureModelBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001DD9543032">
+			<Item class="Folder" referent="RBX0000001EDB6975D4">
 				<Properties>
 					<string name="Name">Util</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001EC64C685B">
+				<Item class="ModuleScript" referent="RBX0000001F8040DF44">
 					<Properties>
 						<string name="Name">BudgetTracker</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7743,7 +8555,7 @@ return BudgetTracker
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001FEC555EF9">
+				<Item class="ModuleScript" referent="RBX00000020913D3BDD">
 					<Properties>
 						<string name="Name">EconomyCalc</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8087,7 +8899,7 @@ return EconomyCalc
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000020D23D488B">
+				<Item class="ModuleScript" referent="RBX00000021AF5B05E2">
 					<Properties>
 						<string name="Name">MathUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8224,7 +9036,7 @@ return MathUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000021D01A01EF">
+				<Item class="ModuleScript" referent="RBX00000022DD6C7ABC">
 					<Properties>
 						<string name="Name">ObjectPool</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8365,7 +9177,7 @@ return ObjectPool
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002215D3F71F">
+				<Item class="ModuleScript" referent="RBX000000237889637E">
 					<Properties>
 						<string name="Name">Resilience</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8831,7 +9643,7 @@ return Resilience
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000023E707A47E">
+				<Item class="ModuleScript" referent="RBX0000002400C3797A">
 					<Properties>
 						<string name="Name">Sanitizer</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8942,11 +9754,11 @@ return Sanitizer
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000247243C11B">
+			<Item class="Folder" referent="RBX000000250D6BF19A">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000025580688ED">
+				<Item class="ModuleScript" referent="RBX00000026D11ECB4F">
 					<Properties>
 						<string name="Name">Option</string>
 						<ProtectedString name="Source"><![CDATA[-- Option
@@ -9441,7 +10253,7 @@ return (Option :: any) :: {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000026C3DBFA54">
+				<Item class="ModuleScript" referent="RBX000000277B4D2A5E">
 					<Properties>
 						<string name="Name">PID</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -9642,7 +10454,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000027DF87D0C7">
+				<Item class="ModuleScript" referent="RBX0000002819263420">
 					<Properties>
 						<string name="Name">Shake</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -10180,7 +10992,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000282ACB170A">
+				<Item class="ModuleScript" referent="RBX00000029AAB0E2B5">
 					<Properties>
 						<string name="Name">Signal</string>
 						<ProtectedString name="Source"><![CDATA[-- -----------------------------------------------------------------------------
@@ -10618,7 +11430,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000029D496BF8A">
+				<Item class="ModuleScript" referent="RBX0000002A56CB43FB">
 					<Properties>
 						<string name="Name">spr</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -11462,7 +12274,7 @@ return table.freeze(spr)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002A52E3A264">
+				<Item class="ModuleScript" referent="RBX0000002B81C94C22">
 					<Properties>
 						<string name="Name">Spring</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -11565,7 +12377,7 @@ return Spring
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002B715CEA75">
+				<Item class="ModuleScript" referent="RBX0000002C97A07C71">
 					<Properties>
 						<string name="Name">TableUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -12509,7 +13321,7 @@ return TableUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002CB43BD6FE">
+				<Item class="ModuleScript" referent="RBX0000002DF2DEA207">
 					<Properties>
 						<string name="Name">TaskQueue</string>
 						<ProtectedString name="Source"><![CDATA[-- TaskQueue
@@ -12612,7 +13424,7 @@ return TaskQueue
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002DD0C8FBEA">
+				<Item class="ModuleScript" referent="RBX0000002E38BBA9B8">
 					<Properties>
 						<string name="Name">Trove</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13406,7 +14218,7 @@ return {
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBX0000002EADE61FB1">
+			<Item class="ModuleScript" referent="RBX0000002F9ECD24F3">
 				<Properties>
 					<string name="Name">Constants</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -13419,16 +14231,18 @@ return {
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "2.0.0-rc4",
+	GAME_VERSION = "2.1.0-rc1",
 	DATA_SCHEMA_VERSION = 4,
 
-	-- RC4 Visual Stability Defaults: clean, flicker-free baseline for Studio QA (re-enable individually later)
+	-- RC4+ Visual Stability Defaults: clean, flicker-free baseline for Studio QA (re-enable individually later)
 	VISUAL_STABILITY_MODE = true,
 	DEFAULT_BLOOM_ENABLED = false,
 	DEFAULT_DYNAMIC_WEATHER_ENABLED = false,
 	DEFAULT_CAMERA_SHAKE_ENABLED = false,
 	DEFAULT_PULSING_NEON_ENABLED = false,
 	DEFAULT_LIGHTING_ANIMATIONS_ENABLED = false,
+	DEFAULT_TUTORIAL_ARROW_ENABLED = true,
+	TUTORIAL_GRADUATE_NAMETAG = "rift_graduate",
 	DATASTORE_NAME = "StealAndSurvive2027_PlayerData_v1", -- preserved key prefix for seamless v1->v2->v3->v4 migration!
 	LEADERBOARD_STORE_ENERGY = "StealAndSurvive2027_LB_Energy_v1",
 	LEADERBOARD_STORE_PRESTIGE = "StealAndSurvive2027_LB_Prestige_v1",
@@ -13588,7 +14402,7 @@ return table.freeze(Constants)
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX0000002FA7DAADF6">
+			<Item class="ModuleScript" referent="RBX0000003075B4B26F">
 				<Properties>
 					<string name="Name">Types</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -13887,8 +14701,10 @@ export type ClientStateSnapshot = {
 	ClanTag: string?,
 	OnboardingStep: number,
 	TutorialCompleted: boolean,
+	TutorialRewardsClaimed: { [string]: boolean }?,
 	SessionSeconds: number,
 	ClaimedPlaytimeIds: { string },
+	ClaimedMilestones: { string }?,
 	Quests: PlayerQuestState,
 	ServerMission: ServerMissionState?,
 	ActiveSeason: SeasonInfo?,
@@ -13938,11 +14754,11 @@ return {}
 				</Properties>
 			</Item>
 		</Item>
-		<Item class="Folder" referent="RBX0000003020E8F8CA">
+		<Item class="Folder" referent="RBX000000319430D5AE">
 			<Properties>
 				<string name="Name">UI</string>
 			</Properties>
-			<Item class="ModuleScript" referent="RBX00000031502CD600">
+			<Item class="ModuleScript" referent="RBX00000032A3A7FD8E">
 				<Properties>
 					<string name="Name">Components</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -14149,7 +14965,47 @@ function Components.MakeProgressBar(parent: Instance, size: UDim2, fillColor: Co
 	fill.Parent = bg
 	Components.AddCorner(fill, Theme.Radii.Pill)
 
+	local grad = Instance.new("UIGradient")
+	grad.Rotation = 90
+	grad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(185, 205, 230)),
+	})
+	grad.Parent = fill
+
 	return bg, fill
+end
+
+function Components.MakeBadge(props: {
+	Name: string?,
+	Text: string,
+	Size: UDim2,
+	Position: UDim2?,
+	AnchorPoint: Vector2?,
+	Color: Color3?,
+	TextColor: Color3?,
+	StrokeColor: Color3?,
+	TextSize: number?,
+	Parent: Instance?,
+}): TextLabel
+	local badge = Instance.new("TextLabel")
+	badge.Name = props.Name or "Badge"
+	badge.Size = props.Size
+	badge.Position = props.Position or UDim2.fromOffset(0, 0)
+	badge.AnchorPoint = props.AnchorPoint or Vector2.new(0, 0)
+	badge.BackgroundColor3 = props.Color or Theme.Colors.PanelSurface
+	badge.BorderSizePixel = 0
+	badge.Font = Theme.Fonts.Heading
+	badge.Text = props.Text
+	badge.TextColor3 = props.TextColor or Theme.Colors.TextPrimary
+	badge.TextSize = props.TextSize or 11
+	badge.TextWrapped = true
+	Components.AddCorner(badge, Theme.Radii.Pill)
+	Components.AddStroke(badge, props.StrokeColor or Theme.Colors.StrokeSoft, 1.2, 0.3)
+	if props.Parent then
+		badge.Parent = props.Parent
+	end
+	return badge
 end
 
 function Components.AttachResponsiveScale(screenGui: ScreenGui): UIScale
@@ -14195,7 +15051,7 @@ return Components
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX00000032B79E7028">
+			<Item class="ModuleScript" referent="RBX00000033A589DA48">
 				<Properties>
 					<string name="Name">Theme</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -14259,12 +15115,12 @@ return table.freeze(Theme)
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerScriptService" referent="RBX000000338796ACD8">
+	<Item class="ServerScriptService" referent="RBX000000342CA4C7C1">
 		<Properties>
 			<string name="Name">ServerScriptService</string>
 			<bool name="LoadStringEnabled">false</bool>
 		</Properties>
-		<Item class="Script" referent="RBX00000034DA4E52DF">
+		<Item class="Script" referent="RBX000000357F2DEB55">
 			<Properties>
 				<string name="Name">Server</string>
 				<ProtectedString name="Source"><![CDATA[--!strict
@@ -14573,8 +15429,10 @@ local function buildStateSnapshot(player: Player): Types.ClientStateSnapshot?
 		ClanTag = if clan then clan.Tag else nil,
 		OnboardingStep = data.OnboardingStep,
 		TutorialCompleted = data.TutorialCompleted,
+		TutorialRewardsClaimed = data.TutorialRewardsClaimed,
 		SessionSeconds = QuestService.GetSessionSeconds(player.UserId),
 		ClaimedPlaytimeIds = QuestService.GetClaimedPlaytimeIds(player.UserId),
+		ClaimedMilestones = QuestService.GetClaimedMilestoneIds(data),
 		Quests = data.Quests,
 		ServerMission = QuestService.GetServerMissionState(),
 		ActiveSeason = season :: any,
@@ -14801,6 +15659,9 @@ bootStep("CreatureService.Init", function()
 			evSound:FireAllClients("rare_spawn")
 		end,
 		OnWalkSpeedRefresh = refreshWalkSpeed,
+		OnCreaturePickedUp = function(player: Player, _speciesId: string)
+			QuestService.CompleteTutorialStep(player, 1)
+		end,
 		GetActiveEventId = EventService.GetActiveEventId,
 		IsCarryingRaidLoot = RaidService.IsCarryingLoot,
 	})
@@ -15251,6 +16112,25 @@ bindRemote(Remotes.Names.SkipTutorial, function(player: Player)
 	end
 end)
 
+bindRemote(Remotes.Names.RestartTutorial, function(player: Player)
+	local ok, msg = QuestService.RestartTutorial(player)
+	sendToast(player.UserId, "Tutorial", msg, if ok then "gold" else "warning")
+end)
+
+bindRemote(Remotes.Names.ClaimMilestone, function(player: Player, rawMilestoneId: any)
+	local milestoneId = Sanitizer.ExpectString(rawMilestoneId, 32, 2)
+	if not milestoneId then
+		return
+	end
+	local ok, msg = QuestService.ClaimMilestone(player, milestoneId)
+	sendToast(
+		player.UserId,
+		if ok then "Milestone Claimed!" else "Career Milestone",
+		msg,
+		if ok then "gold" else "warning"
+	)
+end)
+
 bindRemote(Remotes.Names.EquipAudioMood, function(player: Player, rawMood: any)
 	local mood = Sanitizer.ExpectEnum(rawMood, { "cyber_chill", "solar_dusk", "cryo_aurora", "void_pulse" })
 	if not mood then
@@ -15286,6 +16166,7 @@ bindRemote(Remotes.Names.CraftItem, function(player: Player, rawRecipeId: any)
 	local ok, msg = CraftingService.Craft(player.UserId, data, recipeId)
 	sendToast(player.UserId, if ok then "Crafted!" else "Crafting", msg, if ok then "gold" else "warning")
 	if ok then
+		QuestService.RecordProgress(player, "CraftItem", 1)
 		ClanService.AddTournamentScore(player.UserId, 25)
 		sendSound(player.UserId, "craft_success")
 		pushStateToUser(player.UserId)
@@ -15854,11 +16735,11 @@ print(
 ]]></ProtectedString>
 				<bool name="Disabled">false</bool>
 			</Properties>
-			<Item class="Folder" referent="RBX000000357B311845">
+			<Item class="Folder" referent="RBX000000366BB285C7">
 				<Properties>
 					<string name="Name">Services</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000036DCAFD550">
+				<Item class="ModuleScript" referent="RBX000000372D5A2607">
 					<Properties>
 						<string name="Name">AnalyticsServiceWrapper</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -16020,7 +16901,7 @@ return AnalyticsWrapper
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000037F3C9A43E">
+				<Item class="ModuleScript" referent="RBX000000380E55E628">
 					<Properties>
 						<string name="Name">AuditLogService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -16185,7 +17066,7 @@ return AuditLogService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003877C42803">
+				<Item class="ModuleScript" referent="RBX0000003941563A0C">
 					<Properties>
 						<string name="Name">BaseService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -16697,6 +17578,19 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			Enum.PartType.Block,
 			false
 		)
+		-- v2.1.0-rc1: Sleek architectural cornice cap resting strictly on top of BackWall_f
+		makePart(
+			model,
+			`BackWallCap_{f}`,
+			Vector3.new(w - 5.6, 0.42, 1.45),
+			anchorCF * CFrame.new(0, slabTop + 6.8 + 0.21, d * 0.5 - 1.0),
+			neonCol,
+			accentMat(),
+			false,
+			0,
+			Enum.PartType.Block,
+			false
+		)
 
 		-- Side translucent walls for floor 1 (strictly between corner pillars, resting on slabTop)
 		if f == 1 then
@@ -16714,6 +17608,18 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			)
 			makePart(
 				model,
+				"SideWallCapL",
+				Vector3.new(1.45, 0.42, d - 6.0),
+				anchorCF * CFrame.new(-w * 0.5 + 0.8, slabTop + 6.2 + 0.21, 0),
+				neon2Col,
+				accentMat(),
+				false,
+				0,
+				Enum.PartType.Block,
+				false
+			)
+			makePart(
+				model,
 				"SideWallR",
 				Vector3.new(1.2, 6.2, d - 6.0),
 				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 3.1, 0),
@@ -16721,6 +17627,18 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 				translucentMat(),
 				true,
 				0.42,
+				Enum.PartType.Block,
+				false
+			)
+			makePart(
+				model,
+				"SideWallCapR",
+				Vector3.new(1.45, 0.42, d - 6.0),
+				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 6.2 + 0.21, 0),
+				neon2Col,
+				accentMat(),
+				false,
+				0,
 				Enum.PartType.Block,
 				false
 			)
@@ -17319,10 +18237,6 @@ function BaseService.CollectVault(player: Player): (boolean, number, string?)
 	data.Energy = MathUtil.SafeAdd(data.Energy, amount)
 	data.Stats.TotalEnergyEarned = MathUtil.SafeAdd(data.Stats.TotalEnergyEarned, amount)
 
-	if data.OnboardingStep < 4 then
-		data.OnboardingStep = 4
-		AnalyticsWrapper.LogOnboardingStep(player, 4)
-	end
 	AnalyticsWrapper.LogEconomy(player, true, "Energy", amount, data.Energy, "Gameplay", "VaultCollect")
 
 	BaseService.UpdateVaultVisual(player.UserId)
@@ -17371,10 +18285,6 @@ function BaseService.PurchaseUpgrade(player: Player, trackId: string): (boolean,
 	data.Energy = MathUtil.SafeAdd(data.Energy, -cost)
 	upgradesTbl[trackId] = currentLevel + 1
 
-	if data.OnboardingStep < 5 then
-		data.OnboardingStep = 5
-		AnalyticsWrapper.LogOnboardingStep(player, 5)
-	end
 	AnalyticsWrapper.LogEconomy(
 		player,
 		false,
@@ -17415,11 +18325,6 @@ function BaseService.ActivateManualShield(player: Player): (boolean, string)
 	rt.ShieldEndsAt = now + duration
 	rt.ShieldCooldownEndsAt = now + duration + cooldown
 	rt.GateUnlockedUntil = 0 -- Reseals any breached gate immediately!
-
-	if data.OnboardingStep < 6 then
-		data.OnboardingStep = 6
-		AnalyticsWrapper.LogOnboardingStep(player, 6)
-	end
 
 	BaseService.UpdateShieldVisual(rt)
 	if callbacks.OnSound then
@@ -17612,7 +18517,7 @@ return BaseService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000397E474B89">
+				<Item class="ModuleScript" referent="RBX0000003AF3E9ECCF">
 					<Properties>
 						<string name="Name">ClanService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -17879,7 +18784,7 @@ return ClanService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003A25788E41">
+				<Item class="ModuleScript" referent="RBX0000003BFD90E577">
 					<Properties>
 						<string name="Name">CraftingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18020,7 +18925,7 @@ return CraftingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003B0B747EB8">
+				<Item class="ModuleScript" referent="RBX0000003C6ABD8C0B">
 					<Properties>
 						<string name="Name">CreatureService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18072,6 +18977,7 @@ export type CreatureCallbacks = {
 	OnSound: ((userId: number, soundKey: string) -> ())?,
 	OnGlobalAnnounce: ((message: string, colorRgb: { number }) -> ())?,
 	OnWalkSpeedRefresh: ((player: Player) -> ())?,
+	OnCreaturePickedUp: ((player: Player, speciesId: string) -> ())?,
 	GetActiveEventId: (() -> string?)?,
 	IsCarryingRaidLoot: ((userId: number) -> boolean)?,
 }
@@ -18469,7 +19375,9 @@ function CreatureService.TryPickupWild(player: Player, spawnId: string): (boolea
 		TrailModel = trailModel,
 	}
 
-	if data.OnboardingStep < 2 then
+	if callbacks.OnCreaturePickedUp then
+		callbacks.OnCreaturePickedUp(player, speciesId)
+	elseif data.OnboardingStep < 2 then
 		data.OnboardingStep = 2
 		AnalyticsWrapper.LogOnboardingStep(player, 2)
 	end
@@ -18610,11 +19518,7 @@ function CreatureService.GrantCreatureToPlayer(
 		end
 	end
 
-	if assignedSlot ~= nil and data.OnboardingStep < 3 then
-		data.OnboardingStep = 3
-		AnalyticsWrapper.LogOnboardingStep(player, 3)
-	end
-
+	-- Do NOT silently bump OnboardingStep on starter creature grant; QuestService tracks deposit step 2 authoritatively!
 	BaseService.RefreshDeployedCreatures(player.UserId)
 	return instance, nil
 end
@@ -19009,7 +19913,7 @@ return CreatureService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003C74891131">
+				<Item class="ModuleScript" referent="RBX0000003D37154371">
 					<Properties>
 						<string name="Name">CrossServerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -20039,7 +20943,7 @@ return CrossServerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003DF2D1019D">
+				<Item class="ModuleScript" referent="RBX0000003ED5448B22">
 					<Properties>
 						<string name="Name">DataService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -20853,7 +21757,7 @@ return DataService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003E4B25AD44">
+				<Item class="ModuleScript" referent="RBX0000003FB6F188FA">
 					<Properties>
 						<string name="Name">EventService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21544,7 +22448,7 @@ return EventService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003FB1DFD3EA">
+				<Item class="ModuleScript" referent="RBX000000402A3EAF93">
 					<Properties>
 						<string name="Name">FeedbackService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21648,7 +22552,7 @@ return FeedbackService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000040A48DCEC9">
+				<Item class="ModuleScript" referent="RBX00000041D1F0ABD8">
 					<Properties>
 						<string name="Name">LeaderstatsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21821,7 +22725,7 @@ return LeaderstatsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004135ED1930">
+				<Item class="ModuleScript" referent="RBX00000042ADDF46E1">
 					<Properties>
 						<string name="Name">LiveOpsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22176,7 +23080,7 @@ return LiveOpsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000042BFAE5A45">
+				<Item class="ModuleScript" referent="RBX000000431B26C53A">
 					<Properties>
 						<string name="Name">MatchmakingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22698,7 +23602,7 @@ return MatchmakingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000043327F07DD">
+				<Item class="ModuleScript" referent="RBX000000442E2FFFFF">
 					<Properties>
 						<string name="Name">MonetizationService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -23305,7 +24209,7 @@ return MonetizationService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004473DAC5A0">
+				<Item class="ModuleScript" referent="RBX00000045D0B68DD7">
 					<Properties>
 						<string name="Name">QuestService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -23752,7 +24656,7 @@ function QuestService.ClaimPlaytimeReward(player: Player, rewardId: string): (bo
 	return true, `Claimed +{def.RewardEnergy} ⚡ and +{def.RewardShards} 💎!`
 end
 
--- Interactive 5-Step 10-Second Tutorial completion helper (server-authoritative, anti-replay!)
+-- Interactive 5-Step Tutorial completion helper (server-authoritative, anti-replay currency guard!)
 function QuestService.CompleteTutorialStep(player: Player, completedStep: number): boolean
 	local data = DataService.GetData(player.UserId)
 	if not data or data.TutorialCompleted then
@@ -23766,36 +24670,61 @@ function QuestService.CompleteTutorialStep(player: Player, completedStep: number
 	if completedStep ~= data.OnboardingStep then
 		return false
 	end
+
 	local stepKey = `step_{completedStep}`
-	if data.TutorialRewardsClaimed[stepKey] then
-		return false
+	local isReplay = data.TutorialRewardsClaimed[stepKey] == true
+	if not isReplay then
+		data.TutorialRewardsClaimed[stepKey] = true
+		data.Energy = MathUtil.SafeAdd(data.Energy, def.RewardEnergy)
+		data.Stats.TotalEnergyEarned = MathUtil.SafeAdd(data.Stats.TotalEnergyEarned, def.RewardEnergy)
+		data.Shards = MathUtil.SafeAdd(data.Shards, def.RewardShards)
+		AnalyticsWrapper.LogEconomy(
+			player,
+			true,
+			"Shards",
+			def.RewardShards,
+			data.Shards,
+			"TutorialStep",
+			stepKey
+		)
 	end
 
-	data.TutorialRewardsClaimed[stepKey] = true
-	data.Energy = MathUtil.SafeAdd(data.Energy, def.RewardEnergy)
-	data.Stats.TotalEnergyEarned = MathUtil.SafeAdd(data.Stats.TotalEnergyEarned, def.RewardEnergy)
-	data.Shards = MathUtil.SafeAdd(data.Shards, def.RewardShards)
 	data.OnboardingStep = completedStep + 1
-
 	AnalyticsWrapper.LogOnboardingStep(player, completedStep + 1)
 
 	if completedStep >= #QuestsConfig.TutorialSteps then
 		data.TutorialCompleted = true
+		if not isReplay then
+			data.Trophies["tutorial_graduate"] = true
+			ensureInList(data.Cosmetics.UnlockedNametags, Constants.TUTORIAL_GRADUATE_NAMETAG)
+		end
+		if callbacks.OnSound then
+			callbacks.OnSound(player.UserId, "tutorial_complete")
+		end
 		if callbacks.OnCelebration then
 			callbacks.OnCelebration(
 				player.UserId,
-				"TUTORIAL COMPLETE!",
-				`You're ready to dominate the Rift! +{def.RewardEnergy} ⚡  +{def.RewardShards} 💎`,
+				if isReplay then "TUTORIAL REPLAY DONE!" else "TUTORIAL COMPLETE!",
+				if isReplay
+					then "Refresher complete — press [H] anytime for the full guide!"
+					else `Unlocked 'Rift Graduate' badge! +{def.RewardEnergy} ⚡  +{def.RewardShards} 💎`,
 				{ 255, 220, 72 }
 			)
 		end
-	elseif callbacks.OnToast then
-		callbacks.OnToast(
-			player.UserId,
-			`Tutorial Step {completedStep}/5 Done!`,
-			`+{def.RewardEnergy} ⚡  +{def.RewardShards} 💎 — {def.Title}`,
-			"success"
-		)
+	else
+		if callbacks.OnSound then
+			callbacks.OnSound(player.UserId, "tutorial_step")
+		end
+		if callbacks.OnToast then
+			callbacks.OnToast(
+				player.UserId,
+				`Tutorial Step {completedStep}/5 Done!`,
+				if isReplay
+					then `Replay: {def.Title} (reward already earned)`
+					else `+{def.RewardEnergy} ⚡  +{def.RewardShards} 💎 — {def.Title}`,
+				"success"
+			)
+		end
 	end
 
 	if callbacks.OnStateChanged then
@@ -23818,14 +24747,130 @@ function QuestService.SkipTutorial(player: Player): (boolean, string)
 	if callbacks.OnStateChanged then
 		callbacks.OnStateChanged(player.UserId)
 	end
-	return true, "Tutorial guide hidden. Have fun exploring the Rift!"
+	return true, "Tutorial paused. Press [H] or tap [GUIDE] anytime to reopen or replay!"
+end
+
+-- v2.1.0-rc1: Safe Tutorial Replay (preserves TutorialRewardsClaimed so zero duplicate currency exploits!)
+function QuestService.RestartTutorial(player: Player): (boolean, string)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+	data.TutorialCompleted = false
+	data.OnboardingStep = 1
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "tutorial_open")
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	local hadRewards = data.TutorialRewardsClaimed["step_1"] == true
+	if hadRewards then
+		return true, "Tutorial restarted from Step 1 (previously claimed rewards stay locked)."
+	end
+	return true, "Tutorial started from Step 1 — follow the guide arrow!"
+end
+
+-- v2.1.0-rc1: Free permanent Career Milestone progression & claiming (100% free, zero P2W!)
+function QuestService.GetMilestoneProgress(
+	data: Types.PlayerProfileData,
+	def: QuestsConfig.CareerMilestoneDef
+): number
+	if def.StatKey == "CreaturesCollected" then
+		return math.max(data.Stats.TotalCreaturesCollected or 0, #data.Creatures)
+	elseif def.StatKey == "TotalEnergyEarned" then
+		return math.floor(data.Stats.TotalEnergyEarned or 0)
+	elseif def.StatKey == "UpgradesPurchased" then
+		local u = data.Upgrades
+		local sum = 0
+		for _, lvl in pairs(u :: { [string]: number }) do
+			if type(lvl) == "number" and lvl > 1 then
+				sum += math.floor(lvl - 1)
+			end
+		end
+		return sum
+	elseif def.StatKey == "FusionsCompleted" then
+		return data.Stats.TotalFusions or 0
+	elseif def.StatKey == "CodexCount" then
+		local count = 0
+		for _, discovered in pairs(data.Codex) do
+			if discovered then
+				count += 1
+			end
+		end
+		return count
+	end
+	return 0
+end
+
+function QuestService.GetClaimedMilestoneIds(data: Types.PlayerProfileData): { string }
+	local out: { string } = {}
+	for _, m in ipairs(QuestsConfig.CareerMilestones) do
+		if data.Trophies[`ms:{m.Id}`] == true then
+			table.insert(out, m.Id)
+		end
+	end
+	table.sort(out)
+	return out
+end
+
+function QuestService.ClaimMilestone(player: Player, milestoneId: string): (boolean, string)
+	local def = QuestsConfig.MilestoneById[milestoneId]
+	if not def then
+		return false, "Unknown career milestone."
+	end
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+	local key = `ms:{def.Id}`
+	if data.Trophies[key] == true then
+		return false, "Milestone already claimed!"
+	end
+	local progress = QuestService.GetMilestoneProgress(data, def)
+	if progress < def.Target then
+		return false, `Progress {MathUtil.FormatCompact(progress)}/{MathUtil.FormatCompact(def.Target)} — keep playing!`
+	end
+
+	data.Trophies[key] = true
+	data.Energy = MathUtil.SafeAdd(data.Energy, def.RewardEnergy)
+	data.Stats.TotalEnergyEarned = MathUtil.SafeAdd(data.Stats.TotalEnergyEarned, def.RewardEnergy)
+	data.Shards = MathUtil.SafeAdd(data.Shards, def.RewardShards)
+	if def.RewardBadge then
+		ensureInList(data.Cosmetics.UnlockedNametags, def.RewardBadge)
+	end
+
+	AnalyticsWrapper.LogEconomy(
+		player,
+		true,
+		"Shards",
+		def.RewardShards,
+		data.Shards,
+		"CareerMilestone",
+		def.Id
+	)
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "milestone_claim")
+	end
+	if callbacks.OnCelebration then
+		callbacks.OnCelebration(
+			player.UserId,
+			"MILESTONE UNLOCKED!",
+			`{def.Icon} {def.Title}: +{MathUtil.FormatCompact(def.RewardEnergy)} ⚡  +{def.RewardShards} 💎`,
+			{ 255, 206, 58 }
+		)
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	return true, `Claimed {def.Title}: +{MathUtil.FormatCompact(def.RewardEnergy)} ⚡ & +{def.RewardShards} 💎!`
 end
 
 return QuestService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000045C918B964">
+				<Item class="ModuleScript" referent="RBX0000004632A4493B">
 					<Properties>
 						<string name="Name">RaidService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24433,7 +25478,7 @@ return RaidService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004613CA4500">
+				<Item class="ModuleScript" referent="RBX000000472E0E8242">
 					<Properties>
 						<string name="Name">SecurityService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24907,7 +25952,7 @@ return SecurityService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000470E68EEB3">
+				<Item class="ModuleScript" referent="RBX00000048266AE3A7">
 					<Properties>
 						<string name="Name">WorldBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26479,6 +27524,272 @@ function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) 
 	buildSecretSkyIsland(root)
 	buildEasterEggs(root, onEasterEggFound)
 	buildAnimatedWorldPortalsAndPvpRing(root)
+	-- v2.1.0-rc1: Premium 2027 Wayfinders, Tutorial Welcome Kiosk & Stylized Plaza Details
+	-- All parts strictly vertically stacked on NexusRing_1 (topY = 0.50), ZERO Z-fighting, ZERO Neon!
+	local wayFolder = Instance.new("Folder")
+	wayFolder.Name = "Wayfinders"
+	wayFolder.Parent = root
+
+	-- 1) Tutorial Welcome Kiosk right next to LobbySpawn (0, 0.75, 34) — visible on Frame 1!
+	local kPos = Vector3.new(10.5, 0.50, 31.5)
+	local kLook = CFrame.lookAt(kPos, Vector3.new(0, 0.50, Constants.SAFE_LOBBY_SPAWN_Z))
+	local kBase = makePart(
+		wayFolder,
+		"TutorialKioskBase",
+		Vector3.new(4.2, 0.80, 2.4),
+		kLook * CFrame.new(0, 0.40, 0),
+		Color3.fromRGB(36, 46, 76),
+		Enum.Material.SmoothPlastic,
+		Enum.PartType.Block,
+		true,
+		0,
+		false
+	)
+	kBase.CanQuery = false
+	makePart(
+		wayFolder,
+		"TutorialKioskStem",
+		Vector3.new(1.1, 4.40, 0.9),
+		kLook * CFrame.new(0, 0.80 + 2.20, 0),
+		Color3.fromRGB(52, 66, 104),
+		Enum.Material.Metal,
+		Enum.PartType.Block,
+		true,
+		0,
+		false
+	)
+	local kBoard = makePart(
+		wayFolder,
+		"TutorialKioskBoard",
+		Vector3.new(6.8, 3.20, 0.70),
+		kLook * CFrame.new(0, 5.20 + 1.60, 0),
+		Color3.fromRGB(22, 30, 56),
+		Enum.Material.SmoothPlastic,
+		Enum.PartType.Block,
+		true,
+		0,
+		false
+	)
+	makePart(
+		wayFolder,
+		"TutorialKioskCap",
+		Vector3.new(7.2, 0.48, 0.96),
+		kLook * CFrame.new(0, 8.40 + 0.24, 0),
+		Color3.fromRGB(255, 202, 48),
+		accentMat(),
+		Enum.PartType.Block,
+		false,
+		0,
+		false
+	)
+	local kGui = Instance.new("BillboardGui")
+	kGui.Name = "TutorialKioskGui"
+	kGui.Size = UDim2.fromOffset(240, 74)
+	kGui.StudsOffset = Vector3.new(0, 3.3, 0)
+	kGui.MaxDistance = 95
+	kGui.Parent = kBoard
+	local kTitle = Instance.new("TextLabel")
+	kTitle.BackgroundColor3 = Color3.fromRGB(14, 19, 36)
+	kTitle.BackgroundTransparency = 0.14
+	kTitle.Size = UDim2.fromScale(1, 1)
+	kTitle.Font = Enum.Font.FredokaOne
+	kTitle.TextScaled = true
+	kTitle.Text = "📖 TUTORIAL & GUIDE\nDrücke [H] • Sammeln • Bauen • Raiden!"
+	kTitle.TextColor3 = Color3.fromRGB(255, 212, 68)
+	kTitle.TextStrokeTransparency = 0.25
+	kTitle.Parent = kGui
+	local kCorner = Instance.new("UICorner")
+	kCorner.CornerRadius = UDim.new(0, 12)
+	kCorner.Parent = kTitle
+
+	-- 2) 5 Directional Biome & PvP Wayfinder Signposts at r = 51.2 (clear of NexusPylons r=43 & edge r=56!)
+	local signDefs = {
+		{ Id = "Solar", Deg = 337.5, Label = "☀ SOLAR SPIRE ➜", Col = Color3.fromRGB(246, 178, 72) },
+		{ Id = "Cryo", Deg = 202.5, Label = "❄ CRYO VAULT ➜", Col = Color3.fromRGB(98, 216, 250) },
+		{ Id = "Verdant", Deg = 22.5, Label = "🌿 VERDANT DOME ➜", Col = Color3.fromRGB(78, 224, 146) },
+		{ Id = "Void", Deg = 157.5, Label = "🌌 VOID CALDERA ➜", Col = Color3.fromRGB(178, 114, 246) },
+		{ Id = "Pvp", Deg = 292.5, Label = "⚔ PVP ARENA ➜", Col = Color3.fromRGB(246, 102, 138) },
+	}
+	for _, sd in ipairs(signDefs) do
+		local rad = math.rad(sd.Deg)
+		local r = 51.2
+		local px, pz = math.cos(rad) * r, math.sin(rad) * r
+		local outward = CFrame.lookAt(Vector3.new(px, 0.50, pz), Vector3.new(px * 1.4, 0.50, pz * 1.4))
+		makePart(
+			wayFolder,
+			`WayfinderBase_{sd.Id}`,
+			Vector3.new(2.2, 0.60, 2.2),
+			outward * CFrame.new(0, 0.30, 0),
+			Color3.fromRGB(40, 50, 82),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`WayfinderPole_{sd.Id}`,
+			Vector3.new(0.65, 5.40, 0.65),
+			outward * CFrame.new(0, 0.60 + 2.70, 0),
+			Color3.fromRGB(58, 72, 112),
+			Enum.Material.Metal,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+		local blade = makePart(
+			wayFolder,
+			`WayfinderArrow_{sd.Id}`,
+			Vector3.new(0.60, 1.00, 3.60),
+			outward * CFrame.new(0, 6.00 + 0.50, 0),
+			sd.Col,
+			accentMat(),
+			Enum.PartType.Block,
+			false,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`WayfinderFinial_{sd.Id}`,
+			Vector3.new(1.10, 0.55, 1.10),
+			outward * CFrame.new(0, 7.00 + 0.275, 0),
+			Color3.fromRGB(238, 246, 255),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			false,
+			0,
+			false
+		)
+		local sbb = Instance.new("BillboardGui")
+		sbb.Name = "WayfinderTag"
+		sbb.Size = UDim2.fromOffset(175, 34)
+		sbb.StudsOffset = Vector3.new(0, 2.2, 0)
+		sbb.MaxDistance = 90
+		sbb.Parent = blade
+		local slbl = Instance.new("TextLabel")
+		slbl.BackgroundColor3 = Color3.fromRGB(16, 22, 42)
+		slbl.BackgroundTransparency = 0.2
+		slbl.Size = UDim2.fromScale(1, 1)
+		slbl.Font = Enum.Font.GothamBlack
+		slbl.TextScaled = true
+		slbl.Text = sd.Label
+		slbl.TextColor3 = sd.Col
+		slbl.TextStrokeTransparency = 0.25
+		slbl.Parent = sbb
+	end
+
+	-- 3) 3 Stylized Low-Poly Plaza Planter Trees on remaining mid-sectors (67.5°, 112.5°, 247.5°, r = 51.2)
+	local planterDefs = {
+		{ Id = "East", Deg = 67.5, Leaf = Color3.fromRGB(72, 198, 146) },
+		{ Id = "West", Deg = 112.5, Leaf = Color3.fromRGB(86, 188, 224) },
+		{ Id = "North", Deg = 247.5, Leaf = Color3.fromRGB(142, 138, 232) },
+	}
+	for _, pd in ipairs(planterDefs) do
+		local rad = math.rad(pd.Deg)
+		local px, pz = math.cos(rad) * 51.2, math.sin(rad) * 51.2
+		local baseCF = CFrame.new(px, 0.50, pz) * CFrame.Angles(0, -rad, 0)
+		makePart(
+			wayFolder,
+			`PlanterBox_{pd.Id}`,
+			Vector3.new(3.4, 0.90, 3.4),
+			baseCF * CFrame.new(0, 0.45, 0),
+			Color3.fromRGB(48, 58, 92),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`PlanterSoil_{pd.Id}`,
+			Vector3.new(2.8, 0.30, 2.8),
+			baseCF * CFrame.new(0, 0.90 + 0.15, 0),
+			Color3.fromRGB(68, 54, 46),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			false,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`PlanterTrunk_{pd.Id}`,
+			Vector3.new(0.95, 3.80, 0.95),
+			baseCF * CFrame.new(0, 1.20 + 1.90, 0),
+			Color3.fromRGB(98, 74, 58),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`PlanterCrownLow_{pd.Id}`,
+			Vector3.new(4.2, 2.10, 4.2),
+			baseCF * CFrame.new(0, 5.00 + 1.05, 0),
+			pd.Leaf,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			false,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`PlanterCrownTop_{pd.Id}`,
+			Vector3.new(2.6, 1.70, 2.6),
+			baseCF * CFrame.new(0, 7.10 + 0.85, 0),
+			Color3.fromRGB(
+				math.min(255, math.floor(pd.Leaf.R * 255) + 28),
+				math.min(255, math.floor(pd.Leaf.G * 255) + 24),
+				math.min(255, math.floor(pd.Leaf.B * 255) + 20)
+			),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			false,
+			0,
+			false
+		)
+	end
+
+	-- 4) 4 Sleek Plaza Seating Benches on open inner ring r = 34.0 (clear of NexusRing_2 r=27 & Pylons r=43!)
+	local benchDegs = { 22.5, 157.5, 202.5, 337.5 }
+	for bi, deg in ipairs(benchDegs) do
+		local rad = math.rad(deg)
+		local bx, bz = math.cos(rad) * 34.0, math.sin(rad) * 34.0
+		local bCF = CFrame.lookAt(Vector3.new(bx, 0.50, bz), Vector3.new(0, 0.50, 0))
+		makePart(
+			wayFolder,
+			`PlazaBenchBase_{bi}`,
+			Vector3.new(4.8, 0.62, 1.6),
+			bCF * CFrame.new(0, 0.31, 0),
+			Color3.fromRGB(40, 50, 80),
+			Enum.Material.Metal,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`PlazaBenchSeat_{bi}`,
+			Vector3.new(5.2, 0.42, 2.0),
+			bCF * CFrame.new(0, 0.62 + 0.21, 0),
+			Color3.fromRGB(68, 178, 214),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+	end
+
+	-- Deep, completely invisible catch net (topY = -25)
 	buildInvisibleCatchNet(root)
 
 	-- Same-frame atomic handoff: retire duplicate SS27_StarterSafeZone only after ground verification succeeds
@@ -26546,11 +27857,11 @@ return WorldBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000004812CA9D64">
+			<Item class="Folder" referent="RBX000000492340880C">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX000000494602540D">
+				<Item class="ModuleScript" referent="RBX0000004A750ABE72">
 					<Properties>
 						<string name="Name">ProfileStore</string>
 						<ProtectedString name="Source"><![CDATA[--[[
@@ -28801,29 +30112,29 @@ return ProfileStore]]></ProtectedString>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerStorage" referent="RBX0000004A99A18377">
+	<Item class="ServerStorage" referent="RBX0000004BFFD47DD6">
 		<Properties>
 			<string name="Name">ServerStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX0000004B24C58CBF">
+		<Item class="Folder" referent="RBX0000004C2EF635A6">
 			<Properties>
 				<string name="Name">Templates</string>
 			</Properties>
 		</Item>
-		<Item class="Folder" referent="RBX0000004C097924E0">
+		<Item class="Folder" referent="RBX0000004D83A5C8AA">
 			<Properties>
 				<string name="Name">BackupData</string>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="StarterGui" referent="RBX0000004DD64F98DA">
+	<Item class="StarterGui" referent="RBX0000004EF3489918">
 		<Properties>
 			<string name="Name">StarterGui</string>
 			<bool name="ShowDevelopmentGui">true</bool>
 			<token name="ScreenOrientation">2</token>
 		</Properties>
 	</Item>
-	<Item class="StarterPlayer" referent="RBX0000004EDC0EE10D">
+	<Item class="StarterPlayer" referent="RBX0000004F72EDAB03">
 		<Properties>
 			<string name="Name">StarterPlayer</string>
 			<bool name="AutoJumpEnabled">true</bool>
@@ -28836,11 +30147,11 @@ return ProfileStore]]></ProtectedString>
 			<float name="CameraMinZoomDistance">6</float>
 			<bool name="UserEmotesEnabled">true</bool>
 		</Properties>
-		<Item class="StarterPlayerScripts" referent="RBX0000004FF3A672DA">
+		<Item class="StarterPlayerScripts" referent="RBX00000050AB31B43C">
 			<Properties>
 				<string name="Name">StarterPlayerScripts</string>
 			</Properties>
-			<Item class="LocalScript" referent="RBX00000050888988BB">
+			<Item class="LocalScript" referent="RBX000000512809F08F">
 				<Properties>
 					<string name="Name">Client</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -28882,6 +30193,7 @@ local VisualEffectsController = require(Controllers:WaitForChild("VisualEffectsC
 local AtmosphereController = require(Controllers:WaitForChild("AtmosphereController"))
 local HudController = require(Controllers:WaitForChild("HudController"))
 local PanelsController = require(Controllers:WaitForChild("PanelsController"))
+local TutorialController = require(Controllers:WaitForChild("TutorialController"))
 local InputController = require(Controllers:WaitForChild("InputController"))
 
 local function clientStep(name: string, fn: () -> ()): boolean
@@ -28938,7 +30250,9 @@ local rEquipAudioMood = ev(Remotes.Names.EquipAudioMood)
 local rSubmitFeedback = ev(Remotes.Names.SubmitFeedback)
 local rClaimDailyQuest = ev(Remotes.Names.ClaimDailyQuest)
 local rClaimPlaytime = ev(Remotes.Names.ClaimPlaytimeReward)
+local rClaimMilestone = ev(Remotes.Names.ClaimMilestone)
 local rSkipTutorial = ev(Remotes.Names.SkipTutorial)
+local rRestartTutorial = ev(Remotes.Names.RestartTutorial)
 local rCraftItem = ev(Remotes.Names.CraftItem)
 local rClanAction = ev(Remotes.Names.ClanAction)
 local rWorldTeleport = ev(Remotes.Names.WorldTeleport)
@@ -28986,12 +30300,21 @@ clientStep("VisualEffectsController.Init", function()
 	VisualEffectsController.Init(screenGui)
 end)
 
--- Boot HUD
+-- Boot HUD (with permanent, always-visible [📖 TUTORIAL [H]] button!)
 clientStep("HudController.Init", function()
 	HudController.Init(screenGui, {
 		OnTogglePanel = function(name)
+			if name ~= "" and TutorialController.IsOpen() then
+				TutorialController.Close()
+			end
 			SoundController.Play("ui_tab")
 			PanelsController.Toggle(name)
+		end,
+		OnToggleTutorial = function()
+			if not TutorialController.IsOpen() and PanelsController.IsOpen() then
+				PanelsController.Toggle("")
+			end
+			TutorialController.Toggle()
 		end,
 		OnCollectVault = function()
 			rCollectVault:FireServer()
@@ -29007,6 +30330,37 @@ clientStep("HudController.Init", function()
 		end,
 		OnClickSound = function()
 			SoundController.Play("ui_click")
+		end,
+	})
+end)
+
+-- Boot interactive Tutorial Overlay + animated 3D floating direction arrow
+clientStep("TutorialController.Init", function()
+	TutorialController.Init(screenGui, {
+		OnSkipTutorial = function()
+			rSkipTutorial:FireServer()
+		end,
+		OnRestartTutorial = function()
+			rRestartTutorial:FireServer()
+		end,
+		OnOpenPanel = function(panelName)
+			SoundController.Play("ui_tab")
+			PanelsController.Toggle(panelName)
+		end,
+		OnTeleportHome = function()
+			rTeleportHome:FireServer()
+		end,
+		OnCollectVault = function()
+			rCollectVault:FireServer()
+		end,
+		OnActivateShield = function()
+			rActivateShield:FireServer()
+		end,
+		OnPlaySound = function(key)
+			SoundController.Play(key)
+		end,
+		OnOpenChanged = function(open)
+			HudController.SetTutorialOpenState(open)
 		end,
 	})
 end)
@@ -29080,6 +30434,15 @@ clientStep("PanelsController.Init", function()
 		end,
 		OnClaimPlaytimeReward = function(rewardId)
 			rClaimPlaytime:FireServer(rewardId)
+		end,
+		OnClaimMilestone = function(milestoneId)
+			rClaimMilestone:FireServer(milestoneId)
+		end,
+		OnOpenTutorial = function()
+			TutorialController.Open()
+		end,
+		OnRestartTutorial = function()
+			rRestartTutorial:FireServer()
 		end,
 		OnEquipAudioMood = function(moodId)
 			rEquipAudioMood:FireServer(moodId)
@@ -29161,8 +30524,20 @@ clientStep("InputController.Init", function()
 			rCollectVault:FireServer()
 		end,
 		OnTogglePanel = function(name)
+			if name ~= "" and TutorialController.IsOpen() then
+				TutorialController.Close()
+			end
 			SoundController.Play("ui_tab")
 			PanelsController.Toggle(name)
+		end,
+		OnToggleTutorial = function()
+			if not TutorialController.IsOpen() and PanelsController.IsOpen() then
+				PanelsController.Toggle("")
+			end
+			TutorialController.Toggle()
+		end,
+		IsTutorialOpen = function()
+			return TutorialController.IsOpen()
 		end,
 		OnCyclePanel = function(delta)
 			SoundController.Play("ui_tab")
@@ -29184,6 +30559,7 @@ rStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 	end
 	HudController.UpdateState(snap)
 	PanelsController.SetSnapshot(snap)
+	TutorialController.UpdateState(snap)
 	VisualEffectsController.UpdateHomeGuideBeam(
 		type(snap.CarryingText) == "string" and #snap.CarryingText > 0,
 		snap.PlotIndex or 0
@@ -29191,16 +30567,15 @@ rStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 	if snap.Settings then
 		local vol = if type(snap.Settings.SfxVolume) == "number" then snap.Settings.SfxVolume else 0.8
 		local mus = snap.Settings.MusicEnabled ~= false
-		SoundController.ApplySettings(vol, mus)
-		AnimationController.SetLowGraphics(snap.Settings.LowGraphicsMode == true)
-		VisualEffectsController.SetLowGraphics(snap.Settings.LowGraphicsMode == true)
-		VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled == true)
+		local lowGfx = snap.Settings.LowGraphicsMode == true
 		local reduced = snap.Accessibility ~= nil and snap.Accessibility.ReducedMotion == true
-		AtmosphereController.SyncPreferences(
-			snap.Settings.LowGraphicsMode == true,
-			reduced,
-			snap.Settings.PreferredLocale
-		)
+		SoundController.ApplySettings(vol, mus)
+		AnimationController.SetLowGraphics(lowGfx)
+		AnimationController.SetReducedMotion(reduced)
+		VisualEffectsController.SetLowGraphics(lowGfx)
+		VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled == true)
+		TutorialController.SetPreferences(lowGfx, reduced)
+		AtmosphereController.SyncPreferences(lowGfx, reduced, snap.Settings.PreferredLocale)
 	end
 	if snap.Accessibility then
 		subtitlesEnabled = snap.Accessibility.TextSubtitles ~= false
@@ -29296,24 +30671,24 @@ rRequestState:FireServer()
 -- Friendly first-second arrival toast (non-blocking — player can move immediately!)
 task.delay(1.0, function()
 	HudController.PushToast(
-		"Welcome to STEAL & SURVIVE 2027!",
-		`v{Constants.GAME_VERSION} • 100 Creatures • 12 Worlds • Zero P2W!`,
+		"Willkommen bei STEAL & SURVIVE 2027!",
+		`v{Constants.GAME_VERSION} • Drücke [H] oder tippe [📖 TUTORIAL] für deinen Guide!`,
 		"gold"
 	)
 end)
 
 local clientBootMs = math.floor((os.clock() - clientBootStart) * 1000 + 0.5)
 print(
-	`[SS27 Client] Ready in {clientBootMs} ms — v{Constants.GAME_VERSION} (12 UI Panels + Gamepad + 12 Locales + Weather)`
+	`[SS27 Client] Ready in {clientBootMs} ms — v{Constants.GAME_VERSION} (Tutorial [H] + 12 UI Panels + Gamepad + 12 Locales)`
 )
 ]]></ProtectedString>
 					<bool name="Disabled">false</bool>
 				</Properties>
-				<Item class="Folder" referent="RBX000000511717C1B9">
+				<Item class="Folder" referent="RBX000000523E8AE892">
 					<Properties>
 						<string name="Name">Controllers</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX00000052317BB162">
+					<Item class="ModuleScript" referent="RBX00000053BC4F902E">
 						<Properties>
 							<string name="Name">AnimationController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -29336,11 +30711,59 @@ local Constants = require(Shared:WaitForChild("Constants"))
 
 local AnimationController = {}
 
+export type PerfTier = "HIGH" | "BALANCED" | "LOW"
+
 local lowGraphicsMode = false
+local reducedMotionMode = false
 local frameCounter = 0
+local perfTier: PerfTier = "HIGH"
+local avgDt = 1 / 60
 
 function AnimationController.SetLowGraphics(enabled: boolean)
 	lowGraphicsMode = enabled
+	if enabled then
+		perfTier = "LOW"
+	elseif perfTier == "LOW" then
+		perfTier = "HIGH"
+	end
+end
+
+function AnimationController.SetReducedMotion(enabled: boolean)
+	reducedMotionMode = enabled
+end
+
+function AnimationController.GetPerformanceTier(): PerfTier
+	return if lowGraphicsMode then "LOW" else perfTier
+end
+
+function AnimationController.SampleFrameDelta(dt: number): PerfTier
+	if type(dt) ~= "number" or dt <= 0 or dt > 0.5 then
+		return AnimationController.GetPerformanceTier()
+	end
+	avgDt = avgDt * 0.92 + dt * 0.08
+	if lowGraphicsMode then
+		perfTier = "LOW"
+		return perfTier
+	end
+	local fps = 1 / math.max(avgDt, 0.001)
+	if fps < Constants.PERF_LOW_FPS_THRESHOLD then
+		perfTier = "LOW"
+	elseif fps < Constants.PERF_HIGH_FPS_THRESHOLD then
+		perfTier = "BALANCED"
+	else
+		perfTier = "HIGH"
+	end
+	return perfTier
+end
+
+function AnimationController.GetEffectiveCullDistance(): number
+	local tier = AnimationController.GetPerformanceTier()
+	if tier == "LOW" then
+		return 105
+	elseif tier == "BALANCED" then
+		return 165
+	end
+	return 225
 end
 
 local function animateCreatureModel(model: Instance, t: number, camPos: Vector3, maxDist: number)
@@ -29405,8 +30828,23 @@ local function animateCreatureModel(model: Instance, t: number, camPos: Vector3,
 		bobY = math.max(0, math.sin(t * 2.2 + ph)) * 0.42
 		yawSpeed = 0.38
 		tiltX = math.sin(t * 4.4 + ph) * 0.08
+	elseif style == "sprint" then
+		bobY = math.abs(math.sin(t * 4.8 + ph)) * 0.64
+		yawSpeed = 0.72
+		tiltX = math.sin(t * 4.8 + ph) * 0.14
+	elseif style == "majestic" then
+		bobY = math.sin(t * 1.45 + ph) * 0.85
+		yawSpeed = 0.28
+		tiltZ = math.sin(t * 1.1 + ph) * 0.06
 	else
 		bobY = math.sin(t * 2.2 + ph) * 0.55
+	end
+
+	-- Gentle amplitude scale for ReducedMotion accessibility
+	if reducedMotionMode then
+		bobY *= 0.25
+		tiltX *= 0.2
+		tiltZ *= 0.2
 	end
 
 	local nextCF = CFrame.new(pos.X, (baseY :: number) + bobY, pos.Z)
@@ -29415,10 +30853,16 @@ local function animateCreatureModel(model: Instance, t: number, camPos: Vector3,
 end
 
 function AnimationController.Start()
-	RunService.Heartbeat:Connect(function()
+	RunService.Heartbeat:Connect(function(dt: number?)
 		frameCounter += 1
-		-- On Low Graphics Mobile Mode, throttle ambient animations to half rate for battery & FPS!
-		if lowGraphicsMode and (frameCounter % 2 ~= 0) then
+		if type(dt) == "number" then
+			AnimationController.SampleFrameDelta(dt)
+		end
+		local tier = AnimationController.GetPerformanceTier()
+		-- Adaptive mobile / weak-PC throttle: LOW -> 1/3 rate, BALANCED -> 1/2 rate
+		if tier == "LOW" and (frameCounter % 3 ~= 0) then
+			return
+		elseif tier == "BALANCED" and (frameCounter % 2 ~= 0) then
 			return
 		end
 
@@ -29427,7 +30871,7 @@ function AnimationController.Start()
 			return
 		end
 		local camPos = cam.CFrame.Position
-		local maxDist = if lowGraphicsMode then 115 else 225
+		local maxDist = AnimationController.GetEffectiveCullDistance()
 		local t = os.clock()
 
 		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_WILD_CREATURE)) do
@@ -29510,7 +30954,7 @@ return AnimationController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000053454460A8">
+					<Item class="ModuleScript" referent="RBX0000005445EC86BC">
 						<Properties>
 							<string name="Name">AtmosphereController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -29802,7 +31246,7 @@ return AtmosphereController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000054457D7CB6">
+					<Item class="ModuleScript" referent="RBX0000005526DF0399">
 						<Properties>
 							<string name="Name">ExpansionPanels</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -30065,19 +31509,42 @@ function ExpansionPanels.RenderInventory(
 	local total = #snap.Creatures
 	local cap = Constants.MAX_INVENTORY_CREATURES
 	local deployed = 0
+	local lockedCount = 0
+	local favCount = 0
+	local mutatedCount = 0
 	for _, c in ipairs(snap.Creatures) do
 		if c.SlotIndex ~= nil then
 			deployed += 1
 		end
+		if c.Locked == true then
+			lockedCount += 1
+		end
+		if c.Favorite == true then
+			favCount += 1
+		end
+		if c.Variant ~= "Normal" then
+			mutatedCount += 1
+		end
 	end
 
-	local topCard = makeCard(scroll, 78, Theme.Colors.StrokeCyan)
+	local topCard = makeCard(scroll, 92, Theme.Colors.StrokeCyan)
 	Components.MakeLabel({
-		Text = `🎒 BAG CAPACITY: {total} / {cap}   •   DEPLOYED: {deployed} / {snap.MaxSlots}   •   CODEX: {Creatures.GetCount()} TOTAL SPECIES`,
-		Size = UDim2.new(1, 0, 0, 22),
+		Text = `🎒 BAG: {total}/{cap}  •  🏛 DEPLOYED: {deployed}/{snap.MaxSlots}  •  📈 +{MathUtil.FormatCompact(
+			snap.IncomePerSecond
+		)}/s`,
+		Size = UDim2.new(1, 0, 0, 20),
 		Font = Theme.Fonts.Heading,
 		TextSize = 12,
 		Color = Theme.Colors.AccentCyan,
+		Parent = topCard,
+	})
+	Components.MakeLabel({
+		Text = `🔒 Locked: {lockedCount}   •   ⭐ Favorites: {favCount}   •   ✨ Mutated: {mutatedCount}   •   📘 Codex: {Creatures.GetCount()} Species`,
+		Position = UDim2.fromOffset(0, 19),
+		Size = UDim2.new(1, 0, 0, 14),
+		Font = Theme.Fonts.Body,
+		TextSize = 10,
+		Color = Theme.Colors.TextSecondary,
 		Parent = topCard,
 	})
 
@@ -30092,7 +31559,7 @@ function ExpansionPanels.RenderInventory(
 	searchBox.PlaceholderColor3 = Theme.Colors.TextSecondary
 	searchBox.Font = Theme.Fonts.Body
 	searchBox.TextSize = 12
-	searchBox.Position = UDim2.fromOffset(0, 26)
+	searchBox.Position = UDim2.fromOffset(0, 38)
 	searchBox.Size = UDim2.new(0.56, 0, 0, 34)
 	searchBox.Parent = topCard
 	Components.AddCorner(searchBox, Theme.Radii.Small)
@@ -30105,7 +31572,7 @@ function ExpansionPanels.RenderInventory(
 		Name = "BtnLockRare",
 		Text = "🔒 RARE+",
 		Size = UDim2.new(0.20, -4, 0, 34),
-		Position = UDim2.new(0.58, 0, 0, 26),
+		Position = UDim2.new(0.58, 0, 0, 38),
 		Color = Theme.Colors.AccentEmerald,
 		TextSize = 11,
 		Parent = topCard,
@@ -30118,7 +31585,7 @@ function ExpansionPanels.RenderInventory(
 		Name = "BtnLockLeg",
 		Text = "🔒 LEG+",
 		Size = UDim2.new(0.20, -4, 0, 34),
-		Position = UDim2.new(0.79, 0, 0, 26),
+		Position = UDim2.new(0.79, 0, 0, 38),
 		Color = Theme.Colors.AccentGold,
 		TextSize = 11,
 		Parent = topCard,
@@ -31163,7 +32630,7 @@ return ExpansionPanels
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005515854CD9">
+					<Item class="ModuleScript" referent="RBX00000056E0D7126E">
 						<Properties>
 							<string name="Name">HudController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -31181,10 +32648,12 @@ return ExpansionPanels
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Types = require(Shared:WaitForChild("Types"))
 local QuestsConfig = require(Shared:WaitForChild("Config"):WaitForChild("Quests"))
+local TutorialData = require(Shared:WaitForChild("Config"):WaitForChild("TutorialData"))
 local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
 
 local UI = ReplicatedStorage:WaitForChild("UI")
@@ -31193,6 +32662,7 @@ local Components = require(UI:WaitForChild("Components"))
 
 export type HudCallbacks = {
 	OnTogglePanel: (name: string) -> (),
+	OnToggleTutorial: (() -> ())?,
 	OnCollectVault: () -> (),
 	OnTeleportHome: () -> (),
 	OnAttackBoss: () -> (),
@@ -31207,8 +32677,11 @@ local shardsLbl: TextLabel? = nil
 local incomeLbl: TextLabel? = nil
 local shieldLbl: TextLabel? = nil
 local vaultBtn: TextButton? = nil
+local tutorialHudBtn: TextButton? = nil
+local tutorialBadgeLbl: TextLabel? = nil
 local guideBanner: Frame? = nil
 local guideText: TextLabel? = nil
+local guideBarFill: Frame? = nil
 local goalPill: Frame? = nil
 local goalTitleLbl: TextLabel? = nil
 local goalFill: Frame? = nil
@@ -31225,6 +32698,7 @@ local raidBanner: Frame? = nil
 local raidText: TextLabel? = nil
 local announceLbl: TextLabel? = nil
 local toastStack: Frame? = nil
+local tutorialIsOpen = false
 
 function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	-- 1. Top Resource Bar
@@ -31288,10 +32762,10 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	})
 	vaultBtn = Components.MakeNeonButton({
 		Name = "CollectVaultBtn",
-		Text = "VAULT: 0",
+		Text = "🏦 VAULT: 0",
 		Size = UDim2.fromOffset(132, 38),
 		Color = Theme.Colors.AccentEmerald,
-		TextSize = 13,
+		TextSize = 12,
 		Parent = topBar,
 		OnClick = function()
 			cbs.OnClickSound()
@@ -31299,31 +32773,100 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		end,
 	})
 
-	-- 2. First-10-Seconds Interactive 5-Step Tutorial Pill (with voluntary Skip button)
+	-- 1b. PERMANENT, ALWAYS-VISIBLE Tutorial Button in Top-Right HUD (min 48px touch target!)
+	-- Never hides after tutorial completion or skip so players can reopen/replay anytime!
+	local isTouchDevice = UserInputService.TouchEnabled
+	local isGamepadDevice = UserInputService.GamepadEnabled and not isTouchDevice
+	local tutLabel = if isTouchDevice
+		then "📖 HILFE"
+		elseif isGamepadDevice then "📖 GUIDE"
+		else "📖 TUTORIAL [H]"
+
+	local tBtn = Components.MakeNeonButton({
+		Name = "TutorialHudBtn",
+		Text = tutLabel,
+		Size = UDim2.fromOffset(if isTouchDevice then 116 else 156, 48),
+		Position = UDim2.new(1, -14, 0, 12),
+		AnchorPoint = Vector2.new(1, 0),
+		Color = Theme.Colors.AccentGold,
+		TextColor = Theme.Colors.TextDark,
+		TextSize = 12,
+		Parent = parentGui,
+		OnClick = function()
+			cbs.OnClickSound()
+			if cbs.OnToggleTutorial then
+				cbs.OnToggleTutorial()
+			end
+		end,
+	})
+	tBtn.ZIndex = 12
+	tBtn.Visible = true
+	tutorialHudBtn = tBtn
+
+	tutorialBadgeLbl = Components.MakeBadge({
+		Name = "TutorialStepBadge",
+		Text = "1/6",
+		Size = UDim2.fromOffset(38, 18),
+		Position = UDim2.new(0, -10, 0, -6),
+		AnchorPoint = Vector2.new(0, 0),
+		Color = Theme.Colors.AccentCyan,
+		TextColor = Theme.Colors.TextDark,
+		StrokeColor = Theme.Colors.PanelBg,
+		TextSize = 10,
+		Parent = tBtn,
+	})
+
+	-- 2. Interactive Live Tutorial Banner (with direct GUIDE [H] button, progress bar & Skip)
 	guideBanner = Components.MakeGlassPanel({
 		Name = "OnboardingGuide",
-		Size = UDim2.fromOffset(610, 38),
+		Size = UDim2.fromOffset(650, 46),
 		Position = UDim2.new(0.5, 0, 0, 74),
 		AnchorPoint = Vector2.new(0.5, 0),
 		StrokeColor = Theme.Colors.StrokeGold,
-		Radius = Theme.Radii.Pill,
-		Transparency = 0.12,
+		Radius = Theme.Radii.Medium,
+		Transparency = 0.10,
 		Parent = parentGui,
 	})
 	guideText = Components.MakeLabel({
+		Name = "GuideStepText",
 		Text = QuestsConfig.TutorialSteps[1].Hint,
-		Position = UDim2.fromOffset(12, 0),
-		Size = UDim2.new(1, -76, 1, 0),
+		Position = UDim2.fromOffset(12, 3),
+		Size = UDim2.new(1, -158, 0, 28),
 		Font = Theme.Fonts.Body,
 		TextSize = 12,
 		Color = Theme.Colors.AccentGold,
-		AlignX = Enum.TextXAlignment.Center,
+		AlignX = Enum.TextXAlignment.Left,
 		Parent = guideBanner,
+	})
+	local gbBg, gbFill = Components.MakeProgressBar(
+		guideBanner,
+		UDim2.new(1, -162, 0, 6),
+		Theme.Colors.AccentEmerald
+	)
+	gbBg.Position = UDim2.new(0, 12, 1, -10)
+	guideBarFill = gbFill
+
+	Components.MakeNeonButton({
+		Name = "OpenTutGuideBtn",
+		Text = "GUIDE [H]",
+		Size = UDim2.fromOffset(76, 28),
+		Position = UDim2.new(1, -68, 0.5, 0),
+		AnchorPoint = Vector2.new(1, 0.5),
+		Color = Theme.Colors.AccentGold,
+		TextColor = Theme.Colors.TextDark,
+		TextSize = 10,
+		Parent = guideBanner,
+		OnClick = function()
+			cbs.OnClickSound()
+			if cbs.OnToggleTutorial then
+				cbs.OnToggleTutorial()
+			end
+		end,
 	})
 	Components.MakeNeonButton({
 		Name = "SkipTutBtn",
 		Text = "SKIP",
-		Size = UDim2.fromOffset(54, 24),
+		Size = UDim2.fromOffset(54, 28),
 		Position = UDim2.new(1, -8, 0.5, 0),
 		AnchorPoint = Vector2.new(1, 0.5),
 		Color = Theme.Colors.AccentMuted,
@@ -31363,12 +32906,12 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	gBg.Position = UDim2.new(0, 0, 1, -12)
 	goalFill = gFill
 
-	-- 2c. Compact Top-Right Season + Free Friend Bonus Badge
+	-- 2c. Compact Top-Right Season + Free Friend Bonus Badge (placed cleanly below TutorialHudBtn)
 	statusBadgesLbl = Components.MakeLabel({
 		Name = "SeasonFriendBadge",
 		Text = "❄ FROST SEASON",
-		Size = UDim2.fromOffset(270, 22),
-		Position = UDim2.new(1, -14, 0, 50),
+		Size = UDim2.fromOffset(270, 20),
+		Position = UDim2.new(1, -14, 0, 64),
 		AnchorPoint = Vector2.new(1, 0),
 		Font = Theme.Fonts.Heading,
 		TextSize = 11,
@@ -31539,17 +33082,17 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	dockLayout.Parent = dockScroll
 
 	local tabs = {
-		{ Id = "Base", Text = "🏗 BASE", Col = Theme.Colors.AccentCyan },
-		{ Id = "Inventory", Text = "🎒 BAG", Col = Color3.fromRGB(78, 224, 255) },
-		{ Id = "Codex", Text = "🐾 CODEX", Col = Theme.Colors.AccentEmerald },
-		{ Id = "Fusion", Text = "🧬 FUSE", Col = Theme.Colors.AccentMagenta },
-		{ Id = "Crafting", Text = "⚒ CRAFT", Col = Color3.fromRGB(255, 186, 84) },
-		{ Id = "Clans", Text = "🛡 CLAN", Col = Color3.fromRGB(134, 178, 255) },
-		{ Id = "Worlds", Text = "🌌 WORLDS", Col = Color3.fromRGB(168, 128, 255) },
-		{ Id = "Pvp", Text = "⚔ PVP", Col = Color3.fromRGB(255, 112, 132) },
-		{ Id = "Quests", Text = "🎯 QUESTS", Col = Color3.fromRGB(98, 248, 214) },
-		{ Id = "Shop", Text = "🛍 SHOP", Col = Theme.Colors.AccentGold },
-		{ Id = "Accessibility", Text = "♿ A11Y", Col = Color3.fromRGB(162, 232, 188) },
+		{ Id = "Base", Text = "🏗 BASE\n[1]", Col = Theme.Colors.AccentCyan },
+		{ Id = "Inventory", Text = "🎒 BAG\n[2]", Col = Color3.fromRGB(78, 224, 255) },
+		{ Id = "Codex", Text = "🐾 CODEX\n[3]", Col = Theme.Colors.AccentEmerald },
+		{ Id = "Fusion", Text = "🧬 FUSE\n[4]", Col = Theme.Colors.AccentMagenta },
+		{ Id = "Crafting", Text = "⚒ CRAFT\n[5]", Col = Color3.fromRGB(255, 186, 84) },
+		{ Id = "Clans", Text = "🛡 CLAN\n[6]", Col = Color3.fromRGB(134, 178, 255) },
+		{ Id = "Worlds", Text = "🌌 WORLDS\n[7]", Col = Color3.fromRGB(168, 128, 255) },
+		{ Id = "Pvp", Text = "⚔ PVP\n[P]", Col = Color3.fromRGB(255, 112, 132) },
+		{ Id = "Quests", Text = "🎯 QUESTS\n[8]", Col = Color3.fromRGB(98, 248, 214) },
+		{ Id = "Shop", Text = "🛍 SHOP\n[9]", Col = Theme.Colors.AccentGold },
+		{ Id = "Accessibility", Text = "♿ A11Y\n[0]", Col = Color3.fromRGB(162, 232, 188) },
 		{ Id = "Settings", Text = "⚙ MENU", Col = Theme.Colors.AccentMuted },
 	}
 	for _, tab in ipairs(tabs) do
@@ -31562,10 +33105,10 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Components.MakeNeonButton({
 			Name = `Nav_{tab.Id}`,
 			Text = tab.Text,
-			Size = UDim2.fromOffset(78, 48),
+			Size = UDim2.fromOffset(76, 48),
 			Color = tab.Col,
 			TextColor = if darkText then Theme.Colors.TextDark else Theme.Colors.TextPrimary,
-			TextSize = 11,
+			TextSize = 10,
 			Parent = dockScroll,
 			OnClick = function()
 				cbs.OnClickSound()
@@ -31574,12 +33117,12 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		})
 	end
 
-	-- 8. Toast Notification Stack (top-right)
+	-- 8. Toast Notification Stack (top-right, cleanly below permanent Tutorial button & Season badge)
 	local stack = Instance.new("Frame")
 	stack.Name = "ToastStack"
 	stack.BackgroundTransparency = 1
 	stack.AnchorPoint = Vector2.new(1, 0)
-	stack.Position = UDim2.new(1, -14, 0, 80)
+	stack.Position = UDim2.new(1, -14, 0, 90)
 	stack.Size = UDim2.fromOffset(290, 260)
 	stack.Parent = parentGui
 	local sLayout = Instance.new("UIListLayout")
@@ -31587,6 +33130,20 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	sLayout.VerticalAlignment = Enum.VerticalAlignment.Top
 	sLayout.Parent = stack
 	toastStack = stack
+end
+
+function HudController.GetTutorialButton(): TextButton?
+	return tutorialHudBtn
+end
+
+function HudController.SetTutorialOpenState(open: boolean)
+	tutorialIsOpen = open
+	if tutorialHudBtn then
+		tutorialHudBtn.Visible = true -- ALWAYS visible!
+		tutorialHudBtn.BackgroundColor3 = if tutorialIsOpen
+			then Theme.Colors.AccentCyan
+			else Theme.Colors.AccentGold
+	end
 end
 
 function HudController.UpdateState(snap: Types.ClientStateSnapshot)
@@ -31600,10 +33157,24 @@ function HudController.UpdateState(snap: Types.ClientStateSnapshot)
 		incomeLbl.Text = `+{MathUtil.FormatCompact(snap.IncomePerSecond)}/s`
 	end
 	if vaultBtn then
-		vaultBtn.Text = `VAULT: {MathUtil.FormatCompact(snap.VaultEnergy)}`
+		vaultBtn.Text = `🏦 VAULT: {MathUtil.FormatCompact(snap.VaultEnergy)}`
 		vaultBtn.BackgroundColor3 = if snap.VaultEnergy > 0
 			then Theme.Colors.AccentEmerald
 			else Theme.Colors.AccentMuted
+	end
+	if tutorialHudBtn then
+		tutorialHudBtn.Visible = true -- Permanent HUD button — NEVER hidden!
+	end
+	if tutorialBadgeLbl then
+		local totalCh = #TutorialData.Chapters
+		if snap.TutorialCompleted then
+			tutorialBadgeLbl.Text = "✓"
+			tutorialBadgeLbl.BackgroundColor3 = Theme.Colors.AccentEmerald
+		else
+			local curCh = TutorialData.GetChapterForServerStep(snap.OnboardingStep or 1, false)
+			tutorialBadgeLbl.Text = `{curCh.Index}/{totalCh}`
+			tutorialBadgeLbl.BackgroundColor3 = Theme.Colors.AccentCyan
+		end
 	end
 	if shieldLbl then
 		local activeRem = math.max(snap.ShieldRemaining, snap.ImmunityRemaining)
@@ -31623,7 +33194,14 @@ function HudController.UpdateState(snap: Types.ClientStateSnapshot)
 		local stepDef = QuestsConfig.GetTutorialStep(snap.OnboardingStep)
 		if not snap.TutorialCompleted and stepDef then
 			guideBanner.Visible = true
-			guideText.Text = stepDef.Hint
+			local locale = if snap.Settings then snap.Settings.PreferredLocale else "de"
+			local ch = TutorialData.GetChapterForServerStep(snap.OnboardingStep, false)
+			guideText.Text =
+				`{ch.Icon} {TutorialData.Pick(ch.Title, locale)}: {TutorialData.Pick(ch.ShortGoal, locale)} (+{stepDef.RewardEnergy} ⚡ +{stepDef.RewardShards} 💎)`
+			if guideBarFill then
+				local ratio = math.clamp((snap.OnboardingStep - 1) / math.max(1, #QuestsConfig.TutorialSteps), 0.08, 1)
+				guideBarFill.Size = UDim2.fromScale(ratio, 1)
+			end
 		else
 			guideBanner.Visible = false
 		end
@@ -31783,7 +33361,7 @@ return HudController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000056AEC04EFD">
+					<Item class="ModuleScript" referent="RBX00000057ACA44D15">
 						<Properties>
 							<string name="Name">InputController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -31810,6 +33388,8 @@ export type InputActions = {
 	OnActivateShield: () -> (),
 	OnCollectVault: () -> (),
 	OnTogglePanel: (panelName: string) -> (),
+	OnToggleTutorial: (() -> ())?,
+	IsTutorialOpen: (() -> boolean)?,
 	OnCyclePanel: ((delta: number) -> ())?,
 	IsPanelOpen: (() -> boolean)?,
 	OnCloseModal: (() -> boolean)?,
@@ -31903,8 +33483,8 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 	-- Gamepad hint bar (auto-visible when controller connected!)
 	local gpHint = Components.MakeLabel({
 		Name = "GamepadHint",
-		Text = "🎮 LB/RB Tabs • B Close • X Vault",
-		Size = UDim2.fromOffset(180, 18),
+		Text = "🎮 LB/RB Tabs • Select Guide • B Close • X Vault",
+		Size = UDim2.fromOffset(220, 18),
 		Font = Theme.Fonts.Body,
 		TextSize = 10,
 		Color = Theme.Colors.AccentCyan,
@@ -31950,11 +33530,19 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 			if actions.OnCloseModal and actions.OnCloseModal() then
 				return
 			end
+			if actions.IsTutorialOpen and actions.IsTutorialOpen() and actions.OnToggleTutorial then
+				actions.OnToggleTutorial()
+				return
+			end
 			actions.OnTogglePanel("")
 			return
 		end
 		if kc == Enum.KeyCode.ButtonB then
 			if actions.OnCloseModal and actions.OnCloseModal() then
+				return
+			end
+			if actions.IsTutorialOpen and actions.IsTutorialOpen() and actions.OnToggleTutorial then
+				actions.OnToggleTutorial()
 				return
 			end
 			if actions.IsPanelOpen and actions.IsPanelOpen() then
@@ -31971,7 +33559,11 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 			return
 		end
 
-		if kc == Enum.KeyCode.Q or kc == Enum.KeyCode.ButtonL2 then
+		if kc == Enum.KeyCode.H or kc == Enum.KeyCode.ButtonSelect then
+			if actions.OnToggleTutorial then
+				actions.OnToggleTutorial()
+			end
+		elseif kc == Enum.KeyCode.Q or kc == Enum.KeyCode.ButtonL2 then
 			actions.OnDash()
 		elseif kc == Enum.KeyCode.B or kc == Enum.KeyCode.DPadDown then
 			actions.OnTeleportHome()
@@ -32003,7 +33595,7 @@ return InputController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005710B136A0">
+					<Item class="ModuleScript" referent="RBX000000580B0C632C">
 						<Properties>
 							<string name="Name">PanelsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -32075,6 +33667,9 @@ export type PanelCallbacks = {
 	OnBuyProduct: (key: string) -> (),
 	OnClaimDailyQuest: ((questId: string) -> ())?,
 	OnClaimPlaytimeReward: ((rewardId: string) -> ())?,
+	OnClaimMilestone: ((milestoneId: string) -> ())?,
+	OnOpenTutorial: (() -> ())?,
+	OnRestartTutorial: (() -> ())?,
 	OnEquipAudioMood: ((moodId: string) -> ())?,
 	OnUpdateSetting: (key: string, val: any) -> (),
 	OnSubmitFeedback: (category: string, rating: number, note: string) -> (),
@@ -32740,6 +34335,86 @@ local function renderQuestsPanel(snap: Types.ClientStateSnapshot)
 			end,
 		})
 	end
+
+	-- v2.1.0-rc1: Free permanent Career Milestones (zero P2W!)
+	makeSectionHeader("🏆 CAREER MILESTONES (100% FREE)", Theme.Colors.AccentGold)
+	local claimedMsMap: { [string]: boolean } = {}
+	for _, id in ipairs(snap.ClaimedMilestones or {}) do
+		claimedMsMap[id] = true
+	end
+	local codexCount = 0
+	for _, disc in pairs(snap.Codex or {}) do
+		if disc then
+			codexCount += 1
+		end
+	end
+	local upgSum = 0
+	for _, lvl in pairs((snap.Upgrades or {}) :: { [string]: number }) do
+		if type(lvl) == "number" and lvl > 1 then
+			upgSum += math.floor(lvl - 1)
+		end
+	end
+	for _, ms in ipairs(QuestsConfig.CareerMilestones) do
+		local cur = 0
+		if ms.StatKey == "CreaturesCollected" then
+			cur = math.max(snap.Stats.TotalCreaturesCollected or 0, #snap.Creatures)
+		elseif ms.StatKey == "TotalEnergyEarned" then
+			cur = math.floor(snap.Stats.TotalEnergyEarned or 0)
+		elseif ms.StatKey == "UpgradesPurchased" then
+			cur = upgSum
+		elseif ms.StatKey == "FusionsCompleted" then
+			cur = snap.Stats.TotalFusions or 0
+		elseif ms.StatKey == "CodexCount" then
+			cur = codexCount
+		end
+		local claimed = claimedMsMap[ms.Id] == true
+			or (snap.Trophies ~= nil and snap.Trophies[`ms:{ms.Id}`] == true)
+		local ready = (not claimed) and (cur >= ms.Target)
+		local card = makeRowCard(66, if ready then Theme.Colors.StrokeGold else Theme.Colors.StrokeSoft)
+		Components.MakeLabel({
+			Text = `{ms.Icon} {ms.Title} — {ms.Description}`,
+			Size = UDim2.new(0.70, 0, 0, 22),
+			Font = Theme.Fonts.Heading,
+			TextSize = 12,
+			Color = if claimed then Theme.Colors.AccentEmerald else Theme.Colors.TextPrimary,
+			Parent = card,
+		})
+		Components.MakeLabel({
+			Text = `{MathUtil.FormatCompact(math.min(cur, ms.Target))} / {MathUtil.FormatCompact(ms.Target)}  •  +{MathUtil.FormatCompact(
+				ms.RewardEnergy
+			)} ⚡  +{ms.RewardShards} 💎{if ms.RewardBadge then `  •  🏷 {ms.RewardBadge}` else ""}`,
+			Position = UDim2.fromOffset(0, 22),
+			Size = UDim2.new(0.70, 0, 0, 16),
+			Font = Theme.Fonts.Body,
+			TextSize = 10,
+			Color = Theme.Colors.AccentGold,
+			Parent = card,
+		})
+		local mBg, mFill = Components.MakeProgressBar(
+			card,
+			UDim2.new(0.68, 0, 0, 8),
+			if claimed then Theme.Colors.AccentEmerald else Theme.Colors.AccentGold
+		)
+		mBg.Position = UDim2.new(0, 0, 1, -10)
+		mFill.Size = UDim2.fromScale(math.clamp(cur / math.max(1, ms.Target), 0, 1), 1)
+		Components.MakeNeonButton({
+			Name = `MS_{ms.Id}`,
+			Text = if claimed then "CLAIMED ✓" elseif ready then "CLAIM!" else "LOCKED",
+			Size = UDim2.new(0.25, 0, 0, 36),
+			Position = UDim2.new(1, 0, 0.5, 0),
+			AnchorPoint = Vector2.new(1, 0.5),
+			Color = if ready then Theme.Colors.AccentGold else Theme.Colors.AccentMuted,
+			TextColor = if ready then Theme.Colors.TextDark else Theme.Colors.TextPrimary,
+			TextSize = 11,
+			Parent = card,
+			OnClick = function()
+				if ready and cbs.OnClaimMilestone then
+					cbs.OnClickSound()
+					cbs.OnClaimMilestone(ms.Id)
+				end
+			end,
+		})
+	end
 end
 
 local function renderShopPanel(snap: Types.ClientStateSnapshot)
@@ -32753,12 +34428,14 @@ local function renderShopPanel(snap: Types.ClientStateSnapshot)
 		ownedPassMap[k] = true
 	end
 
-	local notice = makeRowCard(66, Theme.Colors.StrokeSuccess)
+	local notice = makeRowCard(74, Theme.Colors.StrokeSuccess)
 	Components.MakeLabel({
-		Text = `✓ FAIR PLAY PROMISE: 100% cosmetic & shared server fun  •  Zero Pay-to-Win  •  Zero paid lootboxes\n💠 Cosmetic Prisms: {MathUtil.FormatCompact(
+		Text = `✓ FAIR PLAY PROMISE: 100% cosmetic & shared server fun  •  Zero Pay-to-Win  •  Zero paid lootboxes\n⚡ {MathUtil.FormatCompact(
+			snap.Energy
+		)}  •  💎 {MathUtil.FormatCompact(snap.Shards)}  •  💠 {MathUtil.FormatCompact(
 			prisms
-		)}  •  Shared Events Used: {paidUsed}/2 hr{if paidCd > 0
-			then ` (Cooldown {MathUtil.FormatTimer(paidCd)})`
+		)} Prisms  •  Events: {paidUsed}/2 hr{if paidCd > 0
+			then ` (CD {MathUtil.FormatTimer(paidCd)})`
 			else " (Ready)"}`,
 		Size = UDim2.new(0.72, 0, 1, 0),
 		Font = Theme.Fonts.Body,
@@ -32987,6 +34664,54 @@ local function renderShopPanel(snap: Types.ClientStateSnapshot)
 end
 
 local function renderSettingsPanel(snap: Types.ClientStateSnapshot)
+	makeSectionHeader("📖 TUTORIAL & GUIDE [H]", Theme.Colors.AccentGold)
+	local tutCard = makeRowCard(58, Theme.Colors.StrokeGold)
+	Components.MakeLabel({
+		Text = if snap.TutorialCompleted
+			then "Interaktives Tutorial abgeschlossen ✓ — jederzeit erneut öffnen oder wiederholen!"
+			else `Interaktives Tutorial aktiv (Schritt {snap.OnboardingStep}/5) — Taste [H]`,
+		Size = UDim2.new(0.54, 0, 1, 0),
+		Font = Theme.Fonts.Body,
+		TextSize = 12,
+		Color = Theme.Colors.AccentGold,
+		Parent = tutCard,
+	})
+	Components.MakeNeonButton({
+		Name = "SettingsOpenTutBtn",
+		Text = "📖 GUIDE [H]",
+		Size = UDim2.new(0.21, 0, 0, 36),
+		Position = UDim2.new(0.77, 0, 0.5, 0),
+		AnchorPoint = Vector2.new(1, 0.5),
+		Color = Theme.Colors.AccentCyan,
+		TextColor = Theme.Colors.TextDark,
+		TextSize = 11,
+		Parent = tutCard,
+		OnClick = function()
+			cbs.OnClickSound()
+			PanelsController.Toggle("")
+			if cbs.OnOpenTutorial then
+				cbs.OnOpenTutorial()
+			end
+		end,
+	})
+	Components.MakeNeonButton({
+		Name = "SettingsReplayTutBtn",
+		Text = "↺ REPLAY",
+		Size = UDim2.new(0.21, 0, 0, 36),
+		Position = UDim2.new(1, 0, 0.5, 0),
+		AnchorPoint = Vector2.new(1, 0.5),
+		Color = Theme.Colors.AccentGold,
+		TextColor = Theme.Colors.TextDark,
+		TextSize = 11,
+		Parent = tutCard,
+		OnClick = function()
+			cbs.OnClickSound()
+			if cbs.OnRestartTutorial then
+				cbs.OnRestartTutorial()
+			end
+		end,
+	})
+
 	makeSectionHeader("⚙ SETTINGS & PERFORMANCE", Theme.Colors.AccentCyan)
 	local toggles = {
 		{ Key = "MusicEnabled", Label = "Ambient Music", Value = snap.Settings.MusicEnabled },
@@ -33391,7 +35116,7 @@ return PanelsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000058F7ADB56E">
+					<Item class="ModuleScript" referent="RBX0000005959ED293E">
 						<Properties>
 							<string name="Name">SoundController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -33488,7 +35213,1388 @@ return SoundController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000598F280314">
+					<Item class="ModuleScript" referent="RBX0000005ABA314CED">
+						<Properties>
+							<string name="Name">TutorialController</string>
+							<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	TutorialController.luau
+	STEAL & SURVIVE 2027 (v2.1.0-rc1 — PREMIUM GAME DESIGN EDITION)
+	Complete interactive tutorial overlay + animated 3D floating direction arrow & waypoint beam:
+	  • Toggleable anytime with [H] (PC), permanent HUD [📖 GUIDE] button (Phone/Tablet),
+	    or [View/Select] (Gamepad Controller). Closes cleanly with [Esc] / [B].
+	  • 3 rich tabs: Interactive Steps (6 chapters), Device Controls (PC/Phone/Tablet/Controller),
+	    and Game Systems Encyclopedia (incl. Fair-Play Steal & Defense!).
+	  • Automatic activation for brand-new players (non-blocking — move immediately!).
+	  • Live animated 3D chevron direction arrow + Beam inside workspace.CurrentCamera
+	    (client-only, SmoothPlastic, CanCollide=false, CastShadow=false -> ZERO Z-fighting!).
+	  • Replay or Skip anytime via server-authoritative RestartTutorial / SkipTutorial remotes.
+	  • Mobile Low-Graphics throttle & ReducedMotion compliance.
+]]
+
+local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+local Types = require(Shared:WaitForChild("Types"))
+local TutorialData = require(Shared:WaitForChild("Config"):WaitForChild("TutorialData"))
+
+local UI = ReplicatedStorage:WaitForChild("UI")
+local Theme = require(UI:WaitForChild("Theme"))
+local Components = require(UI:WaitForChild("Components"))
+
+-- Optional vendored fraktality/spr (MIT) for smooth spring panel transition
+local spr: any = nil
+do
+	local vendor = Shared:FindFirstChild("Vendor")
+	local sprMod = if vendor then vendor:FindFirstChild("spr") else nil
+	if sprMod and sprMod:IsA("ModuleScript") then
+		local ok, mod = pcall(require, sprMod)
+		if ok and type(mod) == "table" then
+			spr = mod
+		end
+	end
+end
+
+export type TutorialCallbacks = {
+	OnSkipTutorial: () -> (),
+	OnRestartTutorial: () -> (),
+	OnOpenPanel: (panelName: string) -> (),
+	OnTeleportHome: () -> (),
+	OnCollectVault: () -> (),
+	OnActivateShield: () -> (),
+	OnPlaySound: (key: string) -> (),
+	OnOpenChanged: ((isOpen: boolean) -> ())?,
+}
+
+export type DeviceKind = "PC" | "Phone" | "Tablet" | "Gamepad"
+export type TabKind = "Steps" | "Controls" | "Systems"
+
+local TutorialController = {}
+
+local localPlayer = Players.LocalPlayer
+local cbs: TutorialCallbacks = {} :: any
+
+local overlay: Frame? = nil
+local progressPillLbl: TextLabel? = nil
+local progressFill: Frame? = nil
+local contentScroll: ScrollingFrame? = nil
+local tabBtns: { [string]: TextButton } = {}
+local arrowToggleBtn: TextButton? = nil
+local langToggleBtn: TextButton? = nil
+local skipBtn: TextButton? = nil
+local replayBtn: TextButton? = nil
+local prevBtn: TextButton? = nil
+local nextBtn: TextButton? = nil
+local pagerLbl: TextLabel? = nil
+
+local isOpen = false
+local activeTab: TabKind = "Steps"
+local selectedChapterIdx = 1
+local deviceView: DeviceKind = "PC"
+local activeLocale = "de"
+local arrowEnabled = Constants.DEFAULT_TUTORIAL_ARROW_ENABLED
+local lowGraphicsMode = false
+local reducedMotion = false
+local autoGuidedOnce = false
+local lastSnapshot: Types.ClientStateSnapshot? = nil
+
+-- Client-only 3D animated direction arrow & waypoint beam (stored in CurrentCamera -> zero world pollution!)
+local guideFolder: Folder? = nil
+local arrowShaft: Part? = nil
+local arrowWingL: Part? = nil
+local arrowWingR: Part? = nil
+local targetPin: Part? = nil
+local guideBeam: Beam? = nil
+local distBillboard: BillboardGui? = nil
+local distLabel: TextLabel? = nil
+local hbConn: RBXScriptConnection? = nil
+local frameCount = 0
+
+local function detectDefaultDevice(): DeviceKind
+	if UserInputService.GamepadEnabled and not UserInputService.TouchEnabled then
+		return "Gamepad"
+	end
+	if UserInputService.TouchEnabled then
+		local cam = workspace.CurrentCamera
+		local vp = if cam then cam.ViewportSize else Vector2.new(800, 450)
+		if math.min(vp.X, vp.Y) >= 620 or vp.X >= 1000 then
+			return "Tablet"
+		end
+		return "Phone"
+	end
+	return "PC"
+end
+
+local function t(lt: TutorialData.LocalizedText): string
+	return TutorialData.Pick(lt, activeLocale)
+end
+
+local function loc(de: string, en: string): string
+	return if activeLocale == "en" then en else de
+end
+
+local function clearScroll()
+	if not contentScroll then
+		return
+	end
+	for _, child in ipairs(contentScroll:GetChildren()) do
+		if not child:IsA("UIListLayout") and not child:IsA("UIPadding") then
+			child:Destroy()
+		end
+	end
+end
+
+local function isChapterDone(ch: TutorialData.TutorialChapter, snap: Types.ClientStateSnapshot?): boolean
+	if not snap then
+		return false
+	end
+	if ch.ServerStep == 0 then
+		return (snap.PlotIndex or 0) > 0
+	end
+	if snap.TutorialCompleted then
+		return true
+	end
+	return (snap.OnboardingStep or 1) > ch.ServerStep
+end
+
+local function isChapterCurrent(ch: TutorialData.TutorialChapter, snap: Types.ClientStateSnapshot?): boolean
+	if not snap or snap.TutorialCompleted then
+		return false
+	end
+	if ch.ServerStep == 0 then
+		return (snap.PlotIndex or 0) <= 0
+	end
+	return (snap.OnboardingStep or 1) == ch.ServerStep
+end
+
+local function getCompletedChapterCount(snap: Types.ClientStateSnapshot?): number
+	if not snap then
+		return 0
+	end
+	local count = 0
+	for _, ch in ipairs(TutorialData.Chapters) do
+		if isChapterDone(ch, snap) then
+			count += 1
+		end
+	end
+	return count
+end
+
+local function findOwnBaseModel(plotIndex: number): Model?
+	local bases = workspace:FindFirstChild("SS27_Bases")
+	if bases then
+		local byUid = bases:FindFirstChild(`Base_{localPlayer.UserId}`)
+		if byUid and byUid:IsA("Model") then
+			return byUid
+		end
+		for _, child in ipairs(bases:GetChildren()) do
+			if child:IsA("Model") then
+				if
+					child:GetAttribute("OwnerUserId") == localPlayer.UserId
+					or (plotIndex > 0 and child:GetAttribute("PlotIndex") == plotIndex)
+				then
+					return child
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function findPlotPadPos(plotIndex: number): Vector3?
+	if plotIndex <= 0 then
+		return nil
+	end
+	local world = workspace:FindFirstChild("SS27_World")
+	if not world then
+		return nil
+	end
+	local plots = world:FindFirstChild("PlotPads") or world:FindFirstChild("PlayerPlots")
+	if plots then
+		local pad = plots:FindFirstChild(`PlotPad_{plotIndex}`)
+		if pad and pad:IsA("BasePart") then
+			return pad.Position + Vector3.new(0, 4.0, 0)
+		end
+	end
+	-- Fallback geometric ring position matching WorldBuilder plot layout
+	local ang = ((plotIndex - 1) / Constants.MAX_PLAYERS_PER_SERVER) * math.pi * 2
+	return Vector3.new(
+		math.cos(ang) * Constants.PLOT_RING_RADIUS,
+		4.0,
+		math.sin(ang) * Constants.PLOT_RING_RADIUS
+	)
+end
+
+local function findNearestWildCreaturePos(origin: Vector3): Vector3?
+	local bestPos: Vector3? = nil
+	local bestDist = math.huge
+	for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_WILD_CREATURE)) do
+		if inst:IsA("Model") and inst.Parent then
+			local pp = inst.PrimaryPart or inst:FindFirstChildWhichIsA("BasePart")
+			if pp then
+				local d = (pp.Position - origin).Magnitude
+				if d < bestDist then
+					bestDist = d
+					bestPos = pp.Position + Vector3.new(0, 3.0, 0)
+				end
+			end
+		end
+	end
+	return bestPos
+end
+
+--- Computes the active 3D objective position, display label & accent color for the direction arrow.
+function TutorialController.ComputeCurrentTargetPosition(
+	origin: Vector3?
+): (Vector3?, string, Color3)
+	local snap = lastSnapshot
+	local fromPos = origin or Vector3.new(0, 6, 34)
+	if not snap then
+		return Vector3.new(0, 4.5, 0), loc("🐾 NEXUS RIFT", "🐾 NEXUS RIFT"), Theme.Colors.AccentCyan
+	end
+
+	-- Priority override: while actively carrying a wild creature, ALWAYS point straight to own Drop-Pad!
+	if type(snap.CarryingText) == "string" and #snap.CarryingText > 0 then
+		local base = findOwnBaseModel(snap.PlotIndex or 0)
+		local dep = if base then base:FindFirstChild("DepositPad", true) else nil
+		if dep and dep:IsA("BasePart") then
+			return dep.Position + Vector3.new(0, 3.5, 0),
+				loc("📦 DROP-PAD (HEIM)", "📦 DROP-PAD (HOME)"),
+				Theme.Colors.AccentEmerald
+		end
+		local padPos = findPlotPadPos(snap.PlotIndex or 0)
+		if padPos then
+			return padPos, loc("🏠 DEINE BASIS", "🏠 YOUR BASE"), Theme.Colors.AccentEmerald
+		end
+	end
+
+	local ch = TutorialData.GetChapterForServerStep(snap.OnboardingStep or 1, snap.TutorialCompleted)
+	local col = Theme.FromRGBArray(ch.ColorRgb)
+	if snap.TutorialCompleted then
+		return nil, "", col
+	end
+
+	if ch.TargetKind == "WildCreature" then
+		local wildPos = findNearestWildCreaturePos(fromPos)
+		if wildPos then
+			return wildPos, loc("🐾 WILDE KREATUR [E]", "🐾 WILD CREATURE [E]"), col
+		end
+		return Vector3.new(0, 4.5, 0), loc("🐾 NEXUS-MITTE", "🐾 CENTRAL NEXUS"), col
+	elseif ch.TargetKind == "DepositPad" then
+		local base = findOwnBaseModel(snap.PlotIndex or 0)
+		local dep = if base then base:FindFirstChild("DepositPad", true) else nil
+		if dep and dep:IsA("BasePart") then
+			return dep.Position + Vector3.new(0, 3.5, 0), loc("📦 DROP-PAD", "📦 DROP-PAD"), col
+		end
+		return findPlotPadPos(snap.PlotIndex or 0), loc("🏠 DEINE BASIS", "🏠 YOUR BASE"), col
+	elseif ch.TargetKind == "Vault" then
+		local base = findOwnBaseModel(snap.PlotIndex or 0)
+		local v = if base
+			then (base:FindFirstChild("VaultGlass", true) or base:FindFirstChild("VaultBase", true))
+			else nil
+		if v and v:IsA("BasePart") then
+			return v.Position + Vector3.new(0, 4.0, 0), loc("⚡ VAULT [C]", "⚡ VAULT [C]"), col
+		end
+		return findPlotPadPos(snap.PlotIndex or 0), loc("⚡ BASIS-VAULT [C]", "⚡ BASE VAULT [C]"), col
+	elseif ch.TargetKind == "BasePanel" then
+		return findPlotPadPos(snap.PlotIndex or 0), loc("🏗 UPGRADE [1]", "🏗 UPGRADE [1]"), col
+	elseif ch.TargetKind == "ShieldOrRaid" then
+		return findPlotPadPos(snap.PlotIndex or 0), loc("🛡 SCHILD [F]", "🛡 SHIELD [F]"), col
+	end
+
+	return findPlotPadPos(snap.PlotIndex or 0), loc("🏠 DEINE BASIS", "🏠 YOUR BASE"), col
+end
+
+local function ensure3DGuide()
+	local cam = workspace.CurrentCamera
+	if not cam then
+		return
+	end
+	if guideFolder and guideFolder.Parent == cam then
+		return
+	end
+	if guideFolder then
+		guideFolder:Destroy()
+	end
+
+	local f = Instance.new("Folder")
+	f.Name = "SS27_TutorialGuide"
+	f.Parent = cam
+	guideFolder = f
+
+	local function mkChevronPart(name: string, size: Vector3): Part
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Size = size
+		p.Material = Enum.Material.SmoothPlastic -- Zero Neon/ForceField/Glass for flicker-free stability!
+		p.Color = Theme.Colors.AccentGold
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.CastShadow = false
+		p.Transparency = 0.08
+		p.TopSurface = Enum.SurfaceType.Smooth
+		p.BottomSurface = Enum.SurfaceType.Smooth
+		p.Parent = f
+		return p
+	end
+
+	arrowShaft = mkChevronPart("ArrowShaft", Vector3.new(0.45, 0.24, 1.85))
+	arrowWingL = mkChevronPart("ArrowWingL", Vector3.new(0.40, 0.24, 1.25))
+	arrowWingR = mkChevronPart("ArrowWingR", Vector3.new(0.40, 0.24, 1.25))
+
+	local att0 = Instance.new("Attachment")
+	att0.Name = "ArrowAtt"
+	att0.Parent = arrowShaft
+
+	local pin = Instance.new("Part")
+	pin.Name = "GuideTargetPin"
+	pin.Size = Vector3.new(0.5, 0.5, 0.5)
+	pin.Transparency = 1
+	pin.Anchored = true
+	pin.CanCollide = false
+	pin.CanQuery = false
+	pin.CanTouch = false
+	pin.CastShadow = false
+	pin.Parent = f
+	targetPin = pin
+
+	local att1 = Instance.new("Attachment")
+	att1.Name = "TargetAtt"
+	att1.Parent = pin
+
+	local beam = Instance.new("Beam")
+	beam.Name = "TutorialWaypointBeam"
+	beam.Attachment0 = att0
+	beam.Attachment1 = att1
+	beam.Width0 = 0.28
+	beam.Width1 = 0.55
+	beam.FaceCamera = true
+	beam.LightEmission = 0
+	beam.Segments = 8
+	beam.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.25),
+		NumberSequenceKeypoint.new(0.8, 0.45),
+		NumberSequenceKeypoint.new(1, 0.85),
+	})
+	beam.Color = ColorSequence.new(Theme.Colors.AccentGold)
+	beam.Parent = f
+	guideBeam = beam
+
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "GuideDistanceGui"
+	bb.Size = UDim2.fromOffset(210, 34)
+	bb.StudsOffset = Vector3.new(0, 1.65, 0)
+	bb.AlwaysOnTop = true
+	bb.MaxDistance = 260
+	bb.Parent = arrowShaft
+	distBillboard = bb
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Name = "DistanceText"
+	lbl.BackgroundColor3 = Theme.Colors.PanelBg
+	lbl.BackgroundTransparency = 0.18
+	lbl.Size = UDim2.fromScale(1, 1)
+	lbl.Font = Theme.Fonts.Heading
+	lbl.TextSize = 12
+	lbl.TextColor3 = Theme.Colors.AccentGold
+	lbl.TextStrokeTransparency = 0.35
+	lbl.Text = ""
+	lbl.Parent = bb
+	Components.AddCorner(lbl, Theme.Radii.Pill)
+	Components.AddStroke(lbl, Theme.Colors.StrokeGold, 1.4, 0.2)
+	distLabel = lbl
+end
+
+local function hide3DGuide()
+	if arrowShaft then
+		arrowShaft.Transparency = 1
+	end
+	if arrowWingL then
+		arrowWingL.Transparency = 1
+	end
+	if arrowWingR then
+		arrowWingR.Transparency = 1
+	end
+	if guideBeam then
+		guideBeam.Enabled = false
+	end
+	if distBillboard then
+		distBillboard.Enabled = false
+	end
+end
+
+function TutorialController.Update3DGuide(nowClock: number?)
+	if not arrowEnabled then
+		hide3DGuide()
+		return
+	end
+	local char = localPlayer.Character
+	local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
+	if not root or not root:IsA("BasePart") then
+		hide3DGuide()
+		return
+	end
+
+	local targetPos, label, color = TutorialController.ComputeCurrentTargetPosition(root.Position)
+	if not targetPos then
+		hide3DGuide()
+		return
+	end
+
+	ensure3DGuide()
+	if not arrowShaft or not arrowWingL or not arrowWingR or not targetPin then
+		return
+	end
+
+	local flatDelta = Vector3.new(targetPos.X - root.Position.X, 0, targetPos.Z - root.Position.Z)
+	local dist = flatDelta.Magnitude
+	if dist < 4.5 then
+		-- Already right at the objective — keep distance tag crisp without spinning jitter
+		hide3DGuide()
+		return
+	end
+
+	local dir = flatDelta.Unit
+	local tNow = nowClock or os.clock()
+	local bob = if reducedMotion then 0 else math.sin(tNow * 3.8) * 0.28
+	local forwardOffset = 4.6 + (if reducedMotion then 0 else math.sin(tNow * 3.8) * 0.22)
+	local arrowPos = root.Position + dir * forwardOffset + Vector3.new(0, 1.35 + bob, 0)
+	local aimCF = CFrame.lookAt(arrowPos, arrowPos + dir)
+
+	arrowShaft.Color = color
+	arrowWingL.Color = color
+	arrowWingR.Color = color
+	arrowShaft.Transparency = 0.08
+	arrowWingL.Transparency = 0.08
+	arrowWingR.Transparency = 0.08
+
+	arrowShaft.CFrame = aimCF
+	-- Cleanly separated chevron wings pointing forward along -Z
+	arrowWingL.CFrame = aimCF * CFrame.new(-0.52, 0, -0.78) * CFrame.Angles(0, math.rad(-42), 0)
+	arrowWingR.CFrame = aimCF * CFrame.new(0.52, 0, -0.78) * CFrame.Angles(0, math.rad(42), 0)
+	targetPin.CFrame = CFrame.new(targetPos)
+
+	if guideBeam then
+		guideBeam.Enabled = not lowGraphicsMode and dist > 10
+		guideBeam.Color = ColorSequence.new(color)
+	end
+	if distBillboard and distLabel then
+		distBillboard.Enabled = true
+		local meters = math.max(1, math.floor(dist * 0.28 + 0.5)) -- Roblox 1 stud ≈ 0.28 m
+		distLabel.Text = `➜ {meters}m • {label}`
+		distLabel.TextColor3 = color
+	end
+end
+
+local function runChapterAction(actionId: string?)
+	if not actionId then
+		return
+	end
+	if cbs.OnPlaySound then
+		cbs.OnPlaySound("ui_click")
+	end
+	if actionId == "TeleportHome" then
+		TutorialController.Close()
+		if cbs.OnTeleportHome then
+			cbs.OnTeleportHome()
+		end
+	elseif actionId == "FocusArrow" then
+		arrowEnabled = true
+		TutorialController.Close()
+		TutorialController.Update3DGuide()
+	elseif actionId == "CollectVault" then
+		if cbs.OnCollectVault then
+			cbs.OnCollectVault()
+		end
+	elseif actionId == "OpenBase" then
+		TutorialController.Close()
+		if cbs.OnOpenPanel then
+			cbs.OnOpenPanel("Base")
+		end
+	elseif actionId == "ActivateShield" then
+		TutorialController.Close()
+		if cbs.OnActivateShield then
+			cbs.OnActivateShield()
+		end
+	end
+end
+
+local function updateFooterAndTabs()
+	for id, btn in pairs(tabBtns) do
+		local isSel = (id == activeTab)
+		btn.BackgroundColor3 = if isSel then Theme.Colors.AccentCyan else Theme.Colors.PanelCard
+		btn.TextColor3 = if isSel then Theme.Colors.TextDark else Theme.Colors.TextPrimary
+	end
+	if arrowToggleBtn then
+		arrowToggleBtn.Text = if arrowEnabled
+			then loc("🧭 PFEIL: AN", "🧭 ARROW: ON")
+			else loc("🧭 PFEIL: AUS", "🧭 ARROW: OFF")
+		arrowToggleBtn.BackgroundColor3 = if arrowEnabled
+			then Theme.Colors.AccentEmerald
+			else Theme.Colors.AccentMuted
+	end
+	if langToggleBtn then
+		langToggleBtn.Text = if activeLocale == "en" then "🌐 EN" else "🌐 DE"
+	end
+	if skipBtn then
+		local done = lastSnapshot ~= nil and lastSnapshot.TutorialCompleted == true
+		skipBtn.Text = if done then loc("✓ SCHLIESSEN", "✓ DONE") else loc("⏭ ÜBERSPRINGEN", "⏭ SKIP")
+		skipBtn.BackgroundColor3 = if done then Theme.Colors.AccentEmerald else Theme.Colors.AccentMuted
+		skipBtn.TextColor3 = if done then Theme.Colors.TextDark else Theme.Colors.TextPrimary
+	end
+	if replayBtn then
+		replayBtn.Text = loc("↺ WIEDERHOLEN", "↺ REPLAY")
+	end
+
+	local totalCh = #TutorialData.Chapters
+	local doneCount = getCompletedChapterCount(lastSnapshot)
+	local totalE, totalS = TutorialData.GetTotalRewards()
+	if progressPillLbl then
+		progressPillLbl.Text = if lastSnapshot and lastSnapshot.TutorialCompleted
+			then loc(
+				`✅ ABGESCHLOSSEN ({totalCh}/{totalCh}) • [H] = Guide`,
+				`✅ COMPLETED ({totalCh}/{totalCh}) • [H] = Guide`
+			)
+			else loc(
+				`FORTSCHRITT {doneCount}/{totalCh} • GRATIS: +{totalE} ⚡ +{totalS} 💎`,
+				`PROGRESS {doneCount}/{totalCh} • FREE: +{totalE} ⚡ +{totalS} 💎`
+			)
+	end
+	if progressFill then
+		progressFill.Size = UDim2.fromScale(math.clamp(doneCount / math.max(1, totalCh), 0, 1), 1)
+	end
+
+	local showPager = (activeTab == "Steps")
+	if prevBtn then
+		prevBtn.Visible = showPager
+		prevBtn.Text = loc("◀ ZURÜCK", "◀ PREV")
+	end
+	if nextBtn then
+		nextBtn.Visible = showPager
+		nextBtn.Text = loc("WEITER ▶", "NEXT ▶")
+	end
+	if pagerLbl then
+		pagerLbl.Visible = showPager
+		pagerLbl.Text = `{selectedChapterIdx} / {totalCh}`
+	end
+end
+
+local function renderStepsTab()
+	if not contentScroll then
+		return
+	end
+	local snap = lastSnapshot
+	local isReplayAny = snap ~= nil
+		and snap.TutorialRewardsClaimed ~= nil
+		and snap.TutorialRewardsClaimed["step_1"] == true
+		and not snap.TutorialCompleted
+
+	if isReplayAny then
+		local banner = Components.MakeBadge({
+			Name = "ReplayNotice",
+			Text = loc(
+				"↺ WIEDERHOLUNGS-MODUS AKTIV — Bereits erhaltene Belohnungen bleiben gesperrt (Fair-Play).",
+				"↺ REPLAY MODE ACTIVE — Previously claimed step rewards stay locked (Fair-Play)."
+			),
+			Size = UDim2.new(1, 0, 0, 28),
+			Color = Color3.fromRGB(48, 42, 22),
+			TextColor = Theme.Colors.AccentGold,
+			StrokeColor = Theme.Colors.StrokeGold,
+			Parent = contentScroll,
+		})
+		banner.LayoutOrder = 0
+	end
+
+	for idx, ch in ipairs(TutorialData.Chapters) do
+		local done = isChapterDone(ch, snap)
+		local current = isChapterCurrent(ch, snap)
+		local isSelected = (idx == selectedChapterIdx)
+		local accent = Theme.FromRGBArray(ch.ColorRgb)
+		local claimedBefore = snap ~= nil
+			and snap.TutorialRewardsClaimed ~= nil
+			and ch.ServerStep > 0
+			and snap.TutorialRewardsClaimed[`step_{ch.ServerStep}`] == true
+
+		local cardH = if isSelected then 142 else 74
+		local card = Instance.new("Frame")
+		card.Name = `TutChapter_{ch.Id}`
+		card.Size = UDim2.new(1, 0, 0, cardH)
+		card.BackgroundColor3 = if isSelected then Theme.Colors.PanelSurface else Theme.Colors.PanelCard
+		card.BorderSizePixel = 0
+		card.LayoutOrder = idx
+		card.Parent = contentScroll
+		Components.AddCorner(card, Theme.Radii.Medium)
+		Components.AddStroke(
+			card,
+			if current
+				then Theme.Colors.StrokeGold
+				elseif done then Theme.Colors.StrokeSuccess
+				elseif isSelected then accent
+				else Theme.Colors.StrokeSoft,
+			if current or isSelected then 2.2 else 1.2,
+			if current or isSelected then 0.08 else 0.35
+		)
+		Components.AddPadding(card, 12, 8)
+
+		local statusTxt = if done
+			then loc("✅ ERLEDIGT", "✅ DONE")
+			elseif current then loc("▶ AKTIV", "▶ ACTIVE")
+			else loc("○ OFFEN", "○ NEXT")
+		local statusCol = if done
+			then Theme.Colors.AccentEmerald
+			elseif current then Theme.Colors.AccentGold
+			else Theme.Colors.TextSecondary
+
+		Components.MakeLabel({
+			Name = "ChapterTitle",
+			Text = `{ch.Icon} {t(ch.Title)}`,
+			Size = UDim2.new(1, -138, 0, 24),
+			Font = Theme.Fonts.Heading,
+			TextSize = 14,
+			Color = if isSelected then accent else Theme.Colors.TextPrimary,
+			Parent = card,
+		})
+
+		local rewardStr = if ch.RewardEnergy > 0
+			then (if claimedBefore
+				then loc("✓ Erhalten", "✓ Claimed")
+				else `+{ch.RewardEnergy} ⚡ +{ch.RewardShards} 💎`)
+			else loc("Auto-Start", "Auto-Start")
+
+		Components.MakeLabel({
+			Name = "StatusReward",
+			Text = `{statusTxt} • {rewardStr}`,
+			Size = UDim2.fromOffset(195, 22),
+			Position = UDim2.new(1, 0, 0, 1),
+			AnchorPoint = Vector2.new(1, 0),
+			Font = Theme.Fonts.Body,
+			TextSize = 11,
+			Color = statusCol,
+			AlignX = Enum.TextXAlignment.Right,
+			Parent = card,
+		})
+
+		Components.MakeLabel({
+			Name = "ShortGoal",
+			Text = t(ch.ShortGoal),
+			Position = UDim2.fromOffset(0, 24),
+			Size = UDim2.new(1, -96, 0, 20),
+			Font = Theme.Fonts.Regular,
+			TextSize = 12,
+			Color = Theme.Colors.TextSecondary,
+			Parent = card,
+		})
+
+		if not isSelected then
+			Components.MakeNeonButton({
+				Name = `Expand_{ch.Id}`,
+				Text = loc("DETAILS", "DETAILS"),
+				Size = UDim2.fromOffset(82, 30),
+				Position = UDim2.new(1, 0, 1, -4),
+				AnchorPoint = Vector2.new(1, 1),
+				Color = Theme.Colors.AccentMuted,
+				TextColor = Theme.Colors.TextPrimary,
+				TextSize = 10,
+				Parent = card,
+				OnClick = function()
+					if cbs.OnPlaySound then
+						cbs.OnPlaySound("ui_click")
+					end
+					selectedChapterIdx = idx
+					TutorialController.Refresh()
+				end,
+			})
+		else
+			Components.MakeLabel({
+				Name = "Description",
+				Text = t(ch.Description),
+				Position = UDim2.fromOffset(0, 46),
+				Size = UDim2.new(1, 0, 0, 48),
+				Font = Theme.Fonts.Regular,
+				TextSize = 11,
+				Color = Theme.Colors.TextPrimary,
+				Parent = card,
+			})
+
+			local tipText = if deviceView == "Gamepad"
+				then t(ch.TipGamepad)
+				elseif deviceView == "Phone" or deviceView == "Tablet" then t(ch.TipTouch)
+				else t(ch.TipPC)
+
+			Components.MakeLabel({
+				Name = "DeviceTip",
+				Text = `💡 {tipText}`,
+				Position = UDim2.new(0, 0, 1, -28),
+				Size = UDim2.new(1, -142, 0, 26),
+				Font = Theme.Fonts.Body,
+				TextSize = 11,
+				Color = Theme.Colors.AccentGold,
+				Parent = card,
+			})
+
+			if ch.ActionId and ch.ActionLabel then
+				local aid = ch.ActionId
+				Components.MakeNeonButton({
+					Name = `Act_{ch.Id}`,
+					Text = t(ch.ActionLabel),
+					Size = UDim2.fromOffset(132, 30),
+					Position = UDim2.new(1, 0, 1, -2),
+					AnchorPoint = Vector2.new(1, 1),
+					Color = accent,
+					TextColor = Theme.Colors.TextDark,
+					TextSize = 11,
+					Parent = card,
+					OnClick = function()
+						runChapterAction(aid)
+					end,
+				})
+			end
+		end
+	end
+end
+
+local function renderControlsTab()
+	if not contentScroll then
+		return
+	end
+
+	-- Device switcher row (PC / Smartphone / Tablet / Controller)
+	local devBar = Instance.new("Frame")
+	devBar.Name = "DeviceSwitcher"
+	devBar.BackgroundTransparency = 1
+	devBar.Size = UDim2.new(1, 0, 0, 38)
+	devBar.LayoutOrder = 0
+	devBar.Parent = contentScroll
+	local dl = Instance.new("UIListLayout")
+	dl.FillDirection = Enum.FillDirection.Horizontal
+	dl.Padding = UDim.new(0, 8)
+	dl.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	dl.Parent = devBar
+
+	local devices: { { Id: DeviceKind, Label: string } } = {
+		{ Id = "PC", Label = "🖥 PC" },
+		{ Id = "Phone", Label = loc("📱 HANDY", "📱 PHONE") },
+		{ Id = "Tablet", Label = "📲 TABLET" },
+		{ Id = "Gamepad", Label = "🎮 CONTROLLER" },
+	}
+	for _, d in ipairs(devices) do
+		local active = (deviceView == d.Id)
+		Components.MakeNeonButton({
+			Name = `Dev_{d.Id}`,
+			Text = d.Label,
+			Size = UDim2.fromOffset(118, 34),
+			Color = if active then Theme.Colors.AccentGold else Theme.Colors.PanelCard,
+			TextColor = if active then Theme.Colors.TextDark else Theme.Colors.TextPrimary,
+			TextSize = 11,
+			Parent = devBar,
+			OnClick = function()
+				if cbs.OnPlaySound then
+					cbs.OnPlaySound("ui_tab")
+				end
+				deviceView = d.Id
+				TutorialController.Refresh()
+			end,
+		})
+	end
+
+	local order = 1
+	local lastCat = ""
+	local catLabels: { [string]: { de: string, en: string } } = {
+		Movement = { de = "BEWEGUNG & KAMERA", en = "MOVEMENT & CAMERA" },
+		Actions = { de = "SCHNELLAKTIONEN & VERTEIDIGUNG", en = "QUICK ACTIONS & DEFENSE" },
+		Panels = { de = "MENÜS & SYSTEM-PANELS", en = "MENUS & SYSTEM PANELS" },
+	}
+
+	for _, bind in ipairs(TutorialData.Controls) do
+		if bind.Category ~= lastCat then
+			lastCat = bind.Category
+			order += 1
+			local header = Components.MakeLabel({
+				Name = `Cat_{lastCat}`,
+				Text = t(catLabels[lastCat] or { de = lastCat, en = lastCat }),
+				Size = UDim2.new(1, 0, 0, 22),
+				Font = Theme.Fonts.Heading,
+				TextSize = 12,
+				Color = Theme.Colors.AccentCyan,
+				Parent = contentScroll,
+			})
+			header.LayoutOrder = order
+		end
+
+		order += 1
+		local row = Instance.new("Frame")
+		row.Name = `Ctrl_{order}`
+		row.Size = UDim2.new(1, 0, 0, 34)
+		row.BackgroundColor3 = Theme.Colors.PanelCard
+		row.BorderSizePixel = 0
+		row.LayoutOrder = order
+		row.Parent = contentScroll
+		Components.AddCorner(row, Theme.Radii.Small)
+		Components.AddPadding(row, 10, 4)
+
+		Components.MakeLabel({
+			Text = `{bind.Icon} {t(bind.Action)}`,
+			Size = UDim2.new(1, -165, 1, 0),
+			Font = Theme.Fonts.Body,
+			TextSize = 12,
+			Color = Theme.Colors.TextPrimary,
+			Parent = row,
+		})
+
+		local keyText = if deviceView == "Phone"
+			then bind.Phone
+			elseif deviceView == "Tablet" then bind.Tablet
+			elseif deviceView == "Gamepad" then bind.Gamepad
+			else bind.PC
+
+		local keyBadge = Components.MakeBadge({
+			Text = keyText,
+			Size = UDim2.fromOffset(152, 24),
+			Position = UDim2.new(1, 0, 0.5, 0),
+			AnchorPoint = Vector2.new(1, 0.5),
+			Color = Theme.Colors.PanelBg,
+			TextColor = Theme.Colors.AccentGold,
+			StrokeColor = Theme.Colors.StrokeCyan,
+			Parent = row,
+		})
+		keyBadge.Name = "KeyGlyph"
+	end
+end
+
+local function renderSystemsTab()
+	if not contentScroll then
+		return
+	end
+	for idx, sys in ipairs(TutorialData.Systems) do
+		local col = Theme.FromRGBArray(sys.ColorRgb)
+		local card = Instance.new("Frame")
+		card.Name = `Sys_{sys.Id}`
+		card.Size = UDim2.new(1, 0, 0, 62 + #sys.Bullets * 22)
+		card.BackgroundColor3 = Theme.Colors.PanelCard
+		card.BorderSizePixel = 0
+		card.LayoutOrder = idx
+		card.Parent = contentScroll
+		Components.AddCorner(card, Theme.Radii.Medium)
+		Components.AddStroke(card, col, 1.6, 0.25)
+		Components.AddPadding(card, 12, 8)
+
+		Components.MakeLabel({
+			Text = `{sys.Icon} {t(sys.Title)}`,
+			Size = UDim2.new(1, 0, 0, 22),
+			Font = Theme.Fonts.Heading,
+			TextSize = 14,
+			Color = col,
+			Parent = card,
+		})
+		Components.MakeLabel({
+			Text = t(sys.Summary),
+			Position = UDim2.fromOffset(0, 22),
+			Size = UDim2.new(1, 0, 0, 20),
+			Font = Theme.Fonts.Body,
+			TextSize = 11,
+			Color = Theme.Colors.AccentGold,
+			Parent = card,
+		})
+		for bi, bullet in ipairs(sys.Bullets) do
+			Components.MakeLabel({
+				Text = t(bullet),
+				Position = UDim2.fromOffset(4, 42 + (bi - 1) * 21),
+				Size = UDim2.new(1, -4, 0, 20),
+				Font = Theme.Fonts.Regular,
+				TextSize = 11,
+				Color = Theme.Colors.TextPrimary,
+				Parent = card,
+			})
+		end
+	end
+end
+
+function TutorialController.Refresh()
+	updateFooterAndTabs()
+	if not isOpen then
+		return
+	end
+	clearScroll()
+	if activeTab == "Steps" then
+		renderStepsTab()
+	elseif activeTab == "Controls" then
+		renderControlsTab()
+	else
+		renderSystemsTab()
+	end
+end
+
+function TutorialController.IsOpen(): boolean
+	return isOpen
+end
+
+function TutorialController.GetActiveTab(): TabKind
+	return activeTab
+end
+
+function TutorialController.GetSelectedChapter(): number
+	return selectedChapterIdx
+end
+
+function TutorialController.GetDeviceView(): DeviceKind
+	return deviceView
+end
+
+function TutorialController.IsArrowEnabled(): boolean
+	return arrowEnabled
+end
+
+function TutorialController.SetArrowEnabled(enabled: boolean)
+	arrowEnabled = enabled
+	if not arrowEnabled then
+		hide3DGuide()
+	else
+		TutorialController.Update3DGuide()
+	end
+	updateFooterAndTabs()
+end
+
+function TutorialController.SetTab(tab: TabKind)
+	activeTab = tab
+	TutorialController.Refresh()
+end
+
+function TutorialController.SetDeviceView(dev: DeviceKind)
+	deviceView = dev
+	TutorialController.Refresh()
+end
+
+function TutorialController.SetLocale(localeCode: string?)
+	if localeCode == "en" then
+		activeLocale = "en"
+	elseif type(localeCode) == "string" and string.sub(localeCode, 1, 2) == "de" then
+		activeLocale = "de"
+	elseif localeCode == "auto" or localeCode == nil or localeCode == "" then
+		activeLocale = "de"
+	else
+		activeLocale = "en"
+	end
+	TutorialController.Refresh()
+end
+
+function TutorialController.SetPreferences(lowGfx: boolean, reduced: boolean)
+	lowGraphicsMode = lowGfx
+	reducedMotion = reduced
+end
+
+function TutorialController.Open(initialTab: TabKind?)
+	if not overlay then
+		return
+	end
+	if initialTab then
+		activeTab = initialTab
+	end
+	-- Auto-focus current active tutorial step chapter
+	if lastSnapshot and not lastSnapshot.TutorialCompleted then
+		local ch = TutorialData.GetChapterForServerStep(
+			lastSnapshot.OnboardingStep or 1,
+			lastSnapshot.TutorialCompleted
+		)
+		selectedChapterIdx = ch.Index
+	end
+	isOpen = true
+	overlay.Visible = true
+	if not reducedMotion and spr and type(spr.target) == "function" then
+		overlay.Position = UDim2.fromScale(0.5, 0.54)
+		pcall(function()
+			spr.target(overlay, 0.80, 7.5, { Position = UDim2.fromScale(0.5, 0.49) })
+		end)
+	else
+		overlay.Position = UDim2.fromScale(0.5, 0.49)
+	end
+	if cbs.OnPlaySound then
+		cbs.OnPlaySound("tutorial_open")
+	end
+	if cbs.OnOpenChanged then
+		cbs.OnOpenChanged(true)
+	end
+	TutorialController.Refresh()
+end
+
+function TutorialController.Close()
+	if not overlay then
+		return
+	end
+	if not isOpen then
+		return
+	end
+	isOpen = false
+	overlay.Visible = false
+	if cbs.OnOpenChanged then
+		cbs.OnOpenChanged(false)
+	end
+end
+
+function TutorialController.Toggle()
+	if isOpen then
+		TutorialController.Close()
+	else
+		TutorialController.Open()
+	end
+end
+
+function TutorialController.UpdateState(snap: Types.ClientStateSnapshot)
+	local prevStep = if lastSnapshot then lastSnapshot.OnboardingStep else nil
+	lastSnapshot = snap
+
+	if snap.Settings and snap.Settings.PreferredLocale and snap.Settings.PreferredLocale ~= "auto" then
+		local pLoc = snap.Settings.PreferredLocale
+		activeLocale = if string.sub(pLoc, 1, 2) == "de" then "de" else "en"
+	end
+
+	-- Automatic interactive activation for brand-new players (non-blocking 3D arrow + step focus!)
+	if not autoGuidedOnce and not snap.TutorialCompleted then
+		autoGuidedOnce = true
+		arrowEnabled = Constants.DEFAULT_TUTORIAL_ARROW_ENABLED
+		local ch = TutorialData.GetChapterForServerStep(snap.OnboardingStep or 1, false)
+		selectedChapterIdx = ch.Index
+	elseif prevStep ~= nil and prevStep ~= snap.OnboardingStep and not snap.TutorialCompleted then
+		local ch = TutorialData.GetChapterForServerStep(snap.OnboardingStep or 1, false)
+		selectedChapterIdx = ch.Index
+	end
+
+	TutorialController.Refresh()
+	TutorialController.Update3DGuide()
+end
+
+function TutorialController.DestroyGuide()
+	if hbConn then
+		hbConn:Disconnect()
+		hbConn = nil
+	end
+	if guideFolder then
+		guideFolder:Destroy()
+		guideFolder = nil
+	end
+	arrowShaft = nil
+	arrowWingL = nil
+	arrowWingR = nil
+	targetPin = nil
+	guideBeam = nil
+	distBillboard = nil
+	distLabel = nil
+end
+
+function TutorialController.Init(parentGui: ScreenGui, callbacks: TutorialCallbacks)
+	cbs = callbacks
+	isOpen = false
+	activeTab = "Steps"
+	selectedChapterIdx = 1
+	autoGuidedOnce = false
+	arrowEnabled = Constants.DEFAULT_TUTORIAL_ARROW_ENABLED
+	deviceView = detectDefaultDevice()
+	table.clear(tabBtns)
+
+	local panel = Components.MakeGlassPanel({
+		Name = "TutorialOverlay",
+		Size = UDim2.new(0.76, 0, 0.78, 0),
+		Position = UDim2.fromScale(0.5, 0.49),
+		StrokeColor = Theme.Colors.StrokeGold,
+		Radius = Theme.Radii.Large,
+		Transparency = 0.06,
+		Parent = parentGui,
+	})
+	panel.Visible = false
+	panel.ZIndex = 30
+	overlay = panel
+
+	local constraint = Instance.new("UISizeConstraint")
+	constraint.MinSize = Vector2.new(320, 300)
+	constraint.MaxSize = Vector2.new(820, 580)
+	constraint.Parent = panel
+
+	-- Header bar
+	local header = Instance.new("Frame")
+	header.Name = "TutorialHeader"
+	header.BackgroundColor3 = Theme.Colors.PanelSurface
+	header.Size = UDim2.new(1, 0, 0, 58)
+	header.BorderSizePixel = 0
+	header.Parent = panel
+	Components.AddCorner(header, Theme.Radii.Large)
+	Components.AddPadding(header, 14, 6)
+
+	Components.MakeLabel({
+		Name = "Title",
+		Text = "📖 TUTORIAL & GUIDE  [H]",
+		Size = UDim2.new(1, -56, 0, 26),
+		Font = Theme.Fonts.Display,
+		TextSize = 21,
+		Color = Theme.Colors.AccentGold,
+		Parent = header,
+	})
+
+	progressPillLbl = Components.MakeLabel({
+		Name = "ProgressText",
+		Text = "FORTSCHRITT 0/6",
+		Position = UDim2.fromOffset(0, 26),
+		Size = UDim2.new(1, -180, 0, 16),
+		Font = Theme.Fonts.Body,
+		TextSize = 10,
+		Color = Theme.Colors.AccentCyan,
+		Parent = header,
+	})
+
+	local pBg, pFill = Components.MakeProgressBar(header, UDim2.fromOffset(122, 8), Theme.Colors.AccentEmerald)
+	pBg.Position = UDim2.new(1, -52, 0, 30)
+	pBg.AnchorPoint = Vector2.new(1, 0)
+	progressFill = pFill
+
+	Components.MakeNeonButton({
+		Name = "CloseTutBtn",
+		Text = "✕",
+		Size = UDim2.fromOffset(40, 40),
+		Position = UDim2.new(1, 0, 0.5, 0),
+		AnchorPoint = Vector2.new(1, 0.5),
+		Color = Theme.Colors.AccentDanger,
+		TextColor = Theme.Colors.TextPrimary,
+		TextSize = 18,
+		Parent = header,
+		OnClick = function()
+			if cbs.OnPlaySound then
+				cbs.OnPlaySound("ui_click")
+			end
+			TutorialController.Close()
+		end,
+	})
+
+	-- Tab row (3 clear sections)
+	local tabBar = Instance.new("Frame")
+	tabBar.Name = "TutorialTabs"
+	tabBar.BackgroundTransparency = 1
+	tabBar.Position = UDim2.fromOffset(14, 64)
+	tabBar.Size = UDim2.new(1, -28, 0, 40)
+	tabBar.Parent = panel
+
+	local tl = Instance.new("UIListLayout")
+	tl.FillDirection = Enum.FillDirection.Horizontal
+	tl.Padding = UDim.new(0, 8)
+	tl.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	tl.VerticalAlignment = Enum.VerticalAlignment.Center
+	tl.Parent = tabBar
+
+	local tabDefs: { { Id: TabKind, Label: string } } = {
+		{ Id = "Steps", Label = "🎯 SCHRITTE" },
+		{ Id = "Controls", Label = "🎮 STEUERUNG" },
+		{ Id = "Systems", Label = "⚔ SYSTEME" },
+	}
+	for _, td in ipairs(tabDefs) do
+		tabBtns[td.Id] = Components.MakeNeonButton({
+			Name = `TutTab_{td.Id}`,
+			Text = td.Label,
+			Size = UDim2.new(0.31, 0, 0, 36),
+			Color = Theme.Colors.PanelCard,
+			TextColor = Theme.Colors.TextPrimary,
+			TextSize = 12,
+			Parent = tabBar,
+			OnClick = function()
+				if cbs.OnPlaySound then
+					cbs.OnPlaySound("ui_tab")
+				end
+				TutorialController.SetTab(td.Id)
+			end,
+		})
+	end
+
+	-- Scrollable content area
+	local scroll = Instance.new("ScrollingFrame")
+	scroll.Name = "TutorialScroll"
+	scroll.BackgroundTransparency = 1
+	scroll.Position = UDim2.fromOffset(0, 110)
+	scroll.Size = UDim2.new(1, 0, 1, -166)
+	scroll.CanvasSize = UDim2.fromOffset(0, 0)
+	scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	scroll.ScrollBarThickness = 6
+	scroll.ScrollBarImageColor3 = Theme.Colors.AccentGold
+	scroll.BorderSizePixel = 0
+	scroll.Parent = panel
+	Components.AddPadding(scroll, 14, 6)
+
+	local sl = Instance.new("UIListLayout")
+	sl.Padding = UDim.new(0, 8)
+	sl.SortOrder = Enum.SortOrder.LayoutOrder
+	sl.Parent = scroll
+	contentScroll = scroll
+
+	-- Footer action bar (Arrow toggle, DE/EN toggle, Pager, Replay, Skip)
+	local footer = Instance.new("Frame")
+	footer.Name = "TutorialFooter"
+	footer.BackgroundColor3 = Theme.Colors.PanelSurface
+	footer.Position = UDim2.new(0, 0, 1, -52)
+	footer.Size = UDim2.new(1, 0, 0, 52)
+	footer.BorderSizePixel = 0
+	footer.Parent = panel
+	Components.AddCorner(footer, Theme.Radii.Large)
+	Components.AddPadding(footer, 10, 8)
+
+	local fl = Instance.new("UIListLayout")
+	fl.FillDirection = Enum.FillDirection.Horizontal
+	fl.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	fl.VerticalAlignment = Enum.VerticalAlignment.Center
+	fl.Padding = UDim.new(0, 6)
+	fl.Parent = footer
+
+	arrowToggleBtn = Components.MakeNeonButton({
+		Name = "ToggleArrowBtn",
+		Text = "🧭 PFEIL: AN",
+		Size = UDim2.fromOffset(106, 36),
+		Color = Theme.Colors.AccentEmerald,
+		TextSize = 10,
+		Parent = footer,
+		OnClick = function()
+			if cbs.OnPlaySound then
+				cbs.OnPlaySound("ui_click")
+			end
+			TutorialController.SetArrowEnabled(not arrowEnabled)
+		end,
+	})
+
+	langToggleBtn = Components.MakeNeonButton({
+		Name = "ToggleLangBtn",
+		Text = "🌐 DE",
+		Size = UDim2.fromOffset(60, 36),
+		Color = Theme.Colors.PanelCard,
+		TextColor = Theme.Colors.TextPrimary,
+		TextSize = 10,
+		Parent = footer,
+		OnClick = function()
+			if cbs.OnPlaySound then
+				cbs.OnPlaySound("ui_click")
+			end
+			activeLocale = if activeLocale == "de" then "en" else "de"
+			TutorialController.Refresh()
+		end,
+	})
+
+	prevBtn = Components.MakeNeonButton({
+		Name = "PrevStepBtn",
+		Text = "◀ ZURÜCK",
+		Size = UDim2.fromOffset(82, 36),
+		Color = Theme.Colors.PanelCard,
+		TextColor = Theme.Colors.TextPrimary,
+		TextSize = 10,
+		Parent = footer,
+		OnClick = function()
+			if cbs.OnPlaySound then
+				cbs.OnPlaySound("ui_click")
+			end
+			selectedChapterIdx = math.max(1, selectedChapterIdx - 1)
+			TutorialController.Refresh()
+		end,
+	})
+
+	pagerLbl = Components.MakeLabel({
+		Name = "PagerLabel",
+		Text = "1 / 6",
+		Size = UDim2.fromOffset(42, 30),
+		Font = Theme.Fonts.Heading,
+		TextSize = 11,
+		Color = Theme.Colors.TextSecondary,
+		AlignX = Enum.TextXAlignment.Center,
+		Parent = footer,
+	})
+
+	nextBtn = Components.MakeNeonButton({
+		Name = "NextStepBtn",
+		Text = "WEITER ▶",
+		Size = UDim2.fromOffset(82, 36),
+		Color = Theme.Colors.AccentCyan,
+		TextSize = 10,
+		Parent = footer,
+		OnClick = function()
+			if cbs.OnPlaySound then
+				cbs.OnPlaySound("ui_click")
+			end
+			selectedChapterIdx = math.min(#TutorialData.Chapters, selectedChapterIdx + 1)
+			TutorialController.Refresh()
+		end,
+	})
+
+	replayBtn = Components.MakeNeonButton({
+		Name = "ReplayTutBtn",
+		Text = "↺ WIEDERHOLEN",
+		Size = UDim2.fromOffset(108, 36),
+		Color = Theme.Colors.AccentGold,
+		TextSize = 10,
+		Parent = footer,
+		OnClick = function()
+			if cbs.OnPlaySound then
+				cbs.OnPlaySound("ui_click")
+			end
+			selectedChapterIdx = 1
+			arrowEnabled = true
+			if cbs.OnRestartTutorial then
+				cbs.OnRestartTutorial()
+			end
+		end,
+	})
+
+	skipBtn = Components.MakeNeonButton({
+		Name = "SkipTutModalBtn",
+		Text = "⏭ ÜBERSPRINGEN",
+		Size = UDim2.fromOffset(112, 36),
+		Color = Theme.Colors.AccentMuted,
+		TextColor = Theme.Colors.TextPrimary,
+		TextSize = 10,
+		Parent = footer,
+		OnClick = function()
+			if cbs.OnPlaySound then
+				cbs.OnPlaySound("ui_click")
+			end
+			if lastSnapshot and lastSnapshot.TutorialCompleted then
+				TutorialController.Close()
+			else
+				if cbs.OnSkipTutorial then
+					cbs.OnSkipTutorial()
+				end
+				TutorialController.Close()
+			end
+		end,
+	})
+
+	-- Auto-update device view when a gamepad connects/disconnects
+	pcall(function()
+		UserInputService.GamepadConnected:Connect(function()
+			deviceView = "Gamepad"
+			TutorialController.Refresh()
+		end)
+		UserInputService.GamepadDisconnected:Connect(function()
+			deviceView = detectDefaultDevice()
+			TutorialController.Refresh()
+		end)
+	end)
+
+	-- Lightweight Heartbeat update for the animated 3D direction arrow (half-rate on Low GFX!)
+	if hbConn then
+		hbConn:Disconnect()
+	end
+	hbConn = RunService.Heartbeat:Connect(function()
+		frameCount += 1
+		if lowGraphicsMode and (frameCount % 2 ~= 0) then
+			return
+		end
+		TutorialController.Update3DGuide()
+	end)
+
+	updateFooterAndTabs()
+end
+
+return TutorialController
+]]></ProtectedString>
+						</Properties>
+					</Item>
+					<Item class="ModuleScript" referent="RBX0000005BCD0C5D0E">
 						<Properties>
 							<string name="Name">VisualEffectsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -34064,7 +37170,7 @@ return VisualEffectsController
 			</Item>
 		</Item>
 	</Item>
-	<Item class="Lighting" referent="RBX0000005A54DAB2AF">
+	<Item class="Lighting" referent="RBX0000005CEF29C3CE">
 		<Properties>
 			<string name="Name">Lighting</string>
 			<Color3 name="Ambient">
@@ -34097,14 +37203,14 @@ return VisualEffectsController
 			<token name="Technology">3</token>
 		</Properties>
 	</Item>
-	<Item class="SoundService" referent="RBX0000005B33F8F807">
+	<Item class="SoundService" referent="RBX0000005D4E35098D">
 		<Properties>
 			<string name="Name">SoundService</string>
 			<bool name="RespectFilteringEnabled">true</bool>
 			<token name="AmbientReverb">0</token>
 		</Properties>
 	</Item>
-	<Item class="HttpService" referent="RBX0000005C75BAECF4">
+	<Item class="HttpService" referent="RBX0000005E4F8AB48B">
 		<Properties>
 			<string name="Name">HttpService</string>
 			<bool name="HttpEnabled">false</bool>

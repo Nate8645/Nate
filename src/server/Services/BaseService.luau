@@ -507,6 +507,19 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			Enum.PartType.Block,
 			false
 		)
+		-- v2.1.0-rc1: Sleek architectural cornice cap resting strictly on top of BackWall_f
+		makePart(
+			model,
+			`BackWallCap_{f}`,
+			Vector3.new(w - 5.6, 0.42, 1.45),
+			anchorCF * CFrame.new(0, slabTop + 6.8 + 0.21, d * 0.5 - 1.0),
+			neonCol,
+			accentMat(),
+			false,
+			0,
+			Enum.PartType.Block,
+			false
+		)
 
 		-- Side translucent walls for floor 1 (strictly between corner pillars, resting on slabTop)
 		if f == 1 then
@@ -524,6 +537,18 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			)
 			makePart(
 				model,
+				"SideWallCapL",
+				Vector3.new(1.45, 0.42, d - 6.0),
+				anchorCF * CFrame.new(-w * 0.5 + 0.8, slabTop + 6.2 + 0.21, 0),
+				neon2Col,
+				accentMat(),
+				false,
+				0,
+				Enum.PartType.Block,
+				false
+			)
+			makePart(
+				model,
 				"SideWallR",
 				Vector3.new(1.2, 6.2, d - 6.0),
 				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 3.1, 0),
@@ -531,6 +556,18 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 				translucentMat(),
 				true,
 				0.42,
+				Enum.PartType.Block,
+				false
+			)
+			makePart(
+				model,
+				"SideWallCapR",
+				Vector3.new(1.45, 0.42, d - 6.0),
+				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 6.2 + 0.21, 0),
+				neon2Col,
+				accentMat(),
+				false,
+				0,
 				Enum.PartType.Block,
 				false
 			)
@@ -1129,10 +1166,6 @@ function BaseService.CollectVault(player: Player): (boolean, number, string?)
 	data.Energy = MathUtil.SafeAdd(data.Energy, amount)
 	data.Stats.TotalEnergyEarned = MathUtil.SafeAdd(data.Stats.TotalEnergyEarned, amount)
 
-	if data.OnboardingStep < 4 then
-		data.OnboardingStep = 4
-		AnalyticsWrapper.LogOnboardingStep(player, 4)
-	end
 	AnalyticsWrapper.LogEconomy(player, true, "Energy", amount, data.Energy, "Gameplay", "VaultCollect")
 
 	BaseService.UpdateVaultVisual(player.UserId)
@@ -1181,10 +1214,6 @@ function BaseService.PurchaseUpgrade(player: Player, trackId: string): (boolean,
 	data.Energy = MathUtil.SafeAdd(data.Energy, -cost)
 	upgradesTbl[trackId] = currentLevel + 1
 
-	if data.OnboardingStep < 5 then
-		data.OnboardingStep = 5
-		AnalyticsWrapper.LogOnboardingStep(player, 5)
-	end
 	AnalyticsWrapper.LogEconomy(
 		player,
 		false,
@@ -1225,11 +1254,6 @@ function BaseService.ActivateManualShield(player: Player): (boolean, string)
 	rt.ShieldEndsAt = now + duration
 	rt.ShieldCooldownEndsAt = now + duration + cooldown
 	rt.GateUnlockedUntil = 0 -- Reseals any breached gate immediately!
-
-	if data.OnboardingStep < 6 then
-		data.OnboardingStep = 6
-		AnalyticsWrapper.LogOnboardingStep(player, 6)
-	end
 
 	BaseService.UpdateShieldVisual(rt)
 	if callbacks.OnSound then

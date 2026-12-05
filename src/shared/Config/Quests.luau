@@ -47,6 +47,18 @@ export type TutorialStepDef = {
 	RewardShards: number,
 }
 
+export type CareerMilestoneDef = {
+	Id: string,
+	Icon: string,
+	Title: string,
+	Description: string,
+	StatKey: string, -- "CreaturesCollected" | "TotalEnergyEarned" | "UpgradesPurchased" | "FusionsCompleted" | "RaidsOrDefends" | "CodexCount"
+	Target: number,
+	RewardEnergy: number,
+	RewardShards: number,
+	RewardBadge: string?,
+}
+
 local DAILY_POOL: { DailyQuestDef } = {
 	{
 		Id = "dq_collect_3",
@@ -102,7 +114,100 @@ local DAILY_POOL: { DailyQuestDef } = {
 		RewardEnergy = 550,
 		RewardShards = 16,
 	},
+	{
+		Id = "dq_craft_1",
+		Title = "Rift Forgemaster",
+		Description = "Craft 1 deterministic item in the Crafting Forge.",
+		Metric = "CraftItem",
+		Target = 1,
+		RewardEnergy = 600,
+		RewardShards = 20,
+	},
+	{
+		Id = "dq_collect_5",
+		Title = "Nexus Hunter",
+		Description = "Catch & bring home 5 wild creatures.",
+		Metric = "CollectCreature",
+		Target = 5,
+		RewardEnergy = 720,
+		RewardShards = 24,
+	},
 }
+
+-- v2.1.0-rc1 Free permanent Career Milestones (100% free gameplay rewards, anti-replay!)
+local CAREER_MILESTONES: { CareerMilestoneDef } = {
+	{
+		Id = "ms_first_steps",
+		Icon = "🐾",
+		Title = "First Catch",
+		Description = "Collect 3 creatures total.",
+		StatKey = "CreaturesCollected",
+		Target = 3,
+		RewardEnergy = 300,
+		RewardShards = 10,
+		RewardBadge = nil,
+	},
+	{
+		Id = "ms_collector_15",
+		Icon = "🌟",
+		Title = "Rift Collector",
+		Description = "Collect 15 creatures total.",
+		StatKey = "CreaturesCollected",
+		Target = 15,
+		RewardEnergy = 1800,
+		RewardShards = 28,
+		RewardBadge = "rift_collector",
+	},
+	{
+		Id = "ms_energy_5k",
+		Icon = "⚡",
+		Title = "Energy Surge",
+		Description = "Earn 5,000 total Energy.",
+		StatKey = "TotalEnergyEarned",
+		Target = 5000,
+		RewardEnergy = 1200,
+		RewardShards = 20,
+		RewardBadge = nil,
+	},
+	{
+		Id = "ms_architect_5",
+		Icon = "🏗",
+		Title = "Base Architect",
+		Description = "Purchase 5 base upgrades.",
+		StatKey = "UpgradesPurchased",
+		Target = 5,
+		RewardEnergy = 1500,
+		RewardShards = 25,
+		RewardBadge = "base_architect",
+	},
+	{
+		Id = "ms_evolver_3",
+		Icon = "🧬",
+		Title = "Master Evolver",
+		Description = "Complete 3 creature fusions.",
+		StatKey = "FusionsCompleted",
+		Target = 3,
+		RewardEnergy = 2600,
+		RewardShards = 40,
+		RewardBadge = "master_evolver",
+	},
+	{
+		Id = "ms_codex_12",
+		Icon = "📘",
+		Title = "Codex Scholar",
+		Description = "Discover 12 unique creature species.",
+		StatKey = "CodexCount",
+		Target = 12,
+		RewardEnergy = 3200,
+		RewardShards = 50,
+		RewardBadge = "codex_scholar",
+	},
+}
+
+local MILESTONE_BY_ID: { [string]: CareerMilestoneDef } = {}
+for _, m in ipairs(CAREER_MILESTONES) do
+	MILESTONE_BY_ID[m.Id] = m
+end
 
 local DAILY_BY_ID: { [string]: DailyQuestDef } = {}
 for _, q in ipairs(DAILY_POOL) do
@@ -244,6 +349,8 @@ local Quests = {
 	PlaytimeById = PLAYTIME_BY_ID,
 	ServerMissions = SERVER_MISSIONS,
 	TutorialSteps = TUTORIAL_STEPS,
+	CareerMilestones = CAREER_MILESTONES,
+	MilestoneById = MILESTONE_BY_ID,
 }
 
 -- Deterministically selects 3 distinct daily challenges for a given UTC YYYY-MM-DD key

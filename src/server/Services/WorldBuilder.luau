@@ -1567,6 +1567,272 @@ function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) 
 	buildSecretSkyIsland(root)
 	buildEasterEggs(root, onEasterEggFound)
 	buildAnimatedWorldPortalsAndPvpRing(root)
+	-- v2.1.0-rc1: Premium 2027 Wayfinders, Tutorial Welcome Kiosk & Stylized Plaza Details
+	-- All parts strictly vertically stacked on NexusRing_1 (topY = 0.50), ZERO Z-fighting, ZERO Neon!
+	local wayFolder = Instance.new("Folder")
+	wayFolder.Name = "Wayfinders"
+	wayFolder.Parent = root
+
+	-- 1) Tutorial Welcome Kiosk right next to LobbySpawn (0, 0.75, 34) — visible on Frame 1!
+	local kPos = Vector3.new(10.5, 0.50, 31.5)
+	local kLook = CFrame.lookAt(kPos, Vector3.new(0, 0.50, Constants.SAFE_LOBBY_SPAWN_Z))
+	local kBase = makePart(
+		wayFolder,
+		"TutorialKioskBase",
+		Vector3.new(4.2, 0.80, 2.4),
+		kLook * CFrame.new(0, 0.40, 0),
+		Color3.fromRGB(36, 46, 76),
+		Enum.Material.SmoothPlastic,
+		Enum.PartType.Block,
+		true,
+		0,
+		false
+	)
+	kBase.CanQuery = false
+	makePart(
+		wayFolder,
+		"TutorialKioskStem",
+		Vector3.new(1.1, 4.40, 0.9),
+		kLook * CFrame.new(0, 0.80 + 2.20, 0),
+		Color3.fromRGB(52, 66, 104),
+		Enum.Material.Metal,
+		Enum.PartType.Block,
+		true,
+		0,
+		false
+	)
+	local kBoard = makePart(
+		wayFolder,
+		"TutorialKioskBoard",
+		Vector3.new(6.8, 3.20, 0.70),
+		kLook * CFrame.new(0, 5.20 + 1.60, 0),
+		Color3.fromRGB(22, 30, 56),
+		Enum.Material.SmoothPlastic,
+		Enum.PartType.Block,
+		true,
+		0,
+		false
+	)
+	makePart(
+		wayFolder,
+		"TutorialKioskCap",
+		Vector3.new(7.2, 0.48, 0.96),
+		kLook * CFrame.new(0, 8.40 + 0.24, 0),
+		Color3.fromRGB(255, 202, 48),
+		accentMat(),
+		Enum.PartType.Block,
+		false,
+		0,
+		false
+	)
+	local kGui = Instance.new("BillboardGui")
+	kGui.Name = "TutorialKioskGui"
+	kGui.Size = UDim2.fromOffset(240, 74)
+	kGui.StudsOffset = Vector3.new(0, 3.3, 0)
+	kGui.MaxDistance = 95
+	kGui.Parent = kBoard
+	local kTitle = Instance.new("TextLabel")
+	kTitle.BackgroundColor3 = Color3.fromRGB(14, 19, 36)
+	kTitle.BackgroundTransparency = 0.14
+	kTitle.Size = UDim2.fromScale(1, 1)
+	kTitle.Font = Enum.Font.FredokaOne
+	kTitle.TextScaled = true
+	kTitle.Text = "📖 TUTORIAL & GUIDE\nDrücke [H] • Sammeln • Bauen • Raiden!"
+	kTitle.TextColor3 = Color3.fromRGB(255, 212, 68)
+	kTitle.TextStrokeTransparency = 0.25
+	kTitle.Parent = kGui
+	local kCorner = Instance.new("UICorner")
+	kCorner.CornerRadius = UDim.new(0, 12)
+	kCorner.Parent = kTitle
+
+	-- 2) 5 Directional Biome & PvP Wayfinder Signposts at r = 51.2 (clear of NexusPylons r=43 & edge r=56!)
+	local signDefs = {
+		{ Id = "Solar", Deg = 337.5, Label = "☀ SOLAR SPIRE ➜", Col = Color3.fromRGB(246, 178, 72) },
+		{ Id = "Cryo", Deg = 202.5, Label = "❄ CRYO VAULT ➜", Col = Color3.fromRGB(98, 216, 250) },
+		{ Id = "Verdant", Deg = 22.5, Label = "🌿 VERDANT DOME ➜", Col = Color3.fromRGB(78, 224, 146) },
+		{ Id = "Void", Deg = 157.5, Label = "🌌 VOID CALDERA ➜", Col = Color3.fromRGB(178, 114, 246) },
+		{ Id = "Pvp", Deg = 292.5, Label = "⚔ PVP ARENA ➜", Col = Color3.fromRGB(246, 102, 138) },
+	}
+	for _, sd in ipairs(signDefs) do
+		local rad = math.rad(sd.Deg)
+		local r = 51.2
+		local px, pz = math.cos(rad) * r, math.sin(rad) * r
+		local outward = CFrame.lookAt(Vector3.new(px, 0.50, pz), Vector3.new(px * 1.4, 0.50, pz * 1.4))
+		makePart(
+			wayFolder,
+			`WayfinderBase_{sd.Id}`,
+			Vector3.new(2.2, 0.60, 2.2),
+			outward * CFrame.new(0, 0.30, 0),
+			Color3.fromRGB(40, 50, 82),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`WayfinderPole_{sd.Id}`,
+			Vector3.new(0.65, 5.40, 0.65),
+			outward * CFrame.new(0, 0.60 + 2.70, 0),
+			Color3.fromRGB(58, 72, 112),
+			Enum.Material.Metal,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+		local blade = makePart(
+			wayFolder,
+			`WayfinderArrow_{sd.Id}`,
+			Vector3.new(0.60, 1.00, 3.60),
+			outward * CFrame.new(0, 6.00 + 0.50, 0),
+			sd.Col,
+			accentMat(),
+			Enum.PartType.Block,
+			false,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`WayfinderFinial_{sd.Id}`,
+			Vector3.new(1.10, 0.55, 1.10),
+			outward * CFrame.new(0, 7.00 + 0.275, 0),
+			Color3.fromRGB(238, 246, 255),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			false,
+			0,
+			false
+		)
+		local sbb = Instance.new("BillboardGui")
+		sbb.Name = "WayfinderTag"
+		sbb.Size = UDim2.fromOffset(175, 34)
+		sbb.StudsOffset = Vector3.new(0, 2.2, 0)
+		sbb.MaxDistance = 90
+		sbb.Parent = blade
+		local slbl = Instance.new("TextLabel")
+		slbl.BackgroundColor3 = Color3.fromRGB(16, 22, 42)
+		slbl.BackgroundTransparency = 0.2
+		slbl.Size = UDim2.fromScale(1, 1)
+		slbl.Font = Enum.Font.GothamBlack
+		slbl.TextScaled = true
+		slbl.Text = sd.Label
+		slbl.TextColor3 = sd.Col
+		slbl.TextStrokeTransparency = 0.25
+		slbl.Parent = sbb
+	end
+
+	-- 3) 3 Stylized Low-Poly Plaza Planter Trees on remaining mid-sectors (67.5°, 112.5°, 247.5°, r = 51.2)
+	local planterDefs = {
+		{ Id = "East", Deg = 67.5, Leaf = Color3.fromRGB(72, 198, 146) },
+		{ Id = "West", Deg = 112.5, Leaf = Color3.fromRGB(86, 188, 224) },
+		{ Id = "North", Deg = 247.5, Leaf = Color3.fromRGB(142, 138, 232) },
+	}
+	for _, pd in ipairs(planterDefs) do
+		local rad = math.rad(pd.Deg)
+		local px, pz = math.cos(rad) * 51.2, math.sin(rad) * 51.2
+		local baseCF = CFrame.new(px, 0.50, pz) * CFrame.Angles(0, -rad, 0)
+		makePart(
+			wayFolder,
+			`PlanterBox_{pd.Id}`,
+			Vector3.new(3.4, 0.90, 3.4),
+			baseCF * CFrame.new(0, 0.45, 0),
+			Color3.fromRGB(48, 58, 92),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`PlanterSoil_{pd.Id}`,
+			Vector3.new(2.8, 0.30, 2.8),
+			baseCF * CFrame.new(0, 0.90 + 0.15, 0),
+			Color3.fromRGB(68, 54, 46),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			false,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`PlanterTrunk_{pd.Id}`,
+			Vector3.new(0.95, 3.80, 0.95),
+			baseCF * CFrame.new(0, 1.20 + 1.90, 0),
+			Color3.fromRGB(98, 74, 58),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`PlanterCrownLow_{pd.Id}`,
+			Vector3.new(4.2, 2.10, 4.2),
+			baseCF * CFrame.new(0, 5.00 + 1.05, 0),
+			pd.Leaf,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			false,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`PlanterCrownTop_{pd.Id}`,
+			Vector3.new(2.6, 1.70, 2.6),
+			baseCF * CFrame.new(0, 7.10 + 0.85, 0),
+			Color3.fromRGB(
+				math.min(255, math.floor(pd.Leaf.R * 255) + 28),
+				math.min(255, math.floor(pd.Leaf.G * 255) + 24),
+				math.min(255, math.floor(pd.Leaf.B * 255) + 20)
+			),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			false,
+			0,
+			false
+		)
+	end
+
+	-- 4) 4 Sleek Plaza Seating Benches on open inner ring r = 34.0 (clear of NexusRing_2 r=27 & Pylons r=43!)
+	local benchDegs = { 22.5, 157.5, 202.5, 337.5 }
+	for bi, deg in ipairs(benchDegs) do
+		local rad = math.rad(deg)
+		local bx, bz = math.cos(rad) * 34.0, math.sin(rad) * 34.0
+		local bCF = CFrame.lookAt(Vector3.new(bx, 0.50, bz), Vector3.new(0, 0.50, 0))
+		makePart(
+			wayFolder,
+			`PlazaBenchBase_{bi}`,
+			Vector3.new(4.8, 0.62, 1.6),
+			bCF * CFrame.new(0, 0.31, 0),
+			Color3.fromRGB(40, 50, 80),
+			Enum.Material.Metal,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+		makePart(
+			wayFolder,
+			`PlazaBenchSeat_{bi}`,
+			Vector3.new(5.2, 0.42, 2.0),
+			bCF * CFrame.new(0, 0.62 + 0.21, 0),
+			Color3.fromRGB(68, 178, 214),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			true,
+			0,
+			false
+		)
+	end
+
+	-- Deep, completely invisible catch net (topY = -25)
 	buildInvisibleCatchNet(root)
 
 	-- Same-frame atomic handoff: retire duplicate SS27_StarterSafeZone only after ground verification succeeds

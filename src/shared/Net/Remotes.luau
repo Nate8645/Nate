@@ -64,6 +64,9 @@ local EVENT_NAMES = {
 	RestorePurchases = "RestorePurchases",
 	FastTravelBiome = "FastTravelBiome",
 	ChallengePvpDuel = "ChallengePvpDuel",
+	-- v2.1.0-rc1 interactive tutorial replay & free career milestone rewards
+	RestartTutorial = "RestartTutorial",
+	ClaimMilestone = "ClaimMilestone",
 }
 
 local Remotes = {

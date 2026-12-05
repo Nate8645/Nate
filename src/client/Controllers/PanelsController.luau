@@ -67,6 +67,9 @@ export type PanelCallbacks = {
 	OnBuyProduct: (key: string) -> (),
 	OnClaimDailyQuest: ((questId: string) -> ())?,
 	OnClaimPlaytimeReward: ((rewardId: string) -> ())?,
+	OnClaimMilestone: ((milestoneId: string) -> ())?,
+	OnOpenTutorial: (() -> ())?,
+	OnRestartTutorial: (() -> ())?,
 	OnEquipAudioMood: ((moodId: string) -> ())?,
 	OnUpdateSetting: (key: string, val: any) -> (),
 	OnSubmitFeedback: (category: string, rating: number, note: string) -> (),
@@ -732,6 +735,86 @@ local function renderQuestsPanel(snap: Types.ClientStateSnapshot)
 			end,
 		})
 	end
+
+	-- v2.1.0-rc1: Free permanent Career Milestones (zero P2W!)
+	makeSectionHeader("🏆 CAREER MILESTONES (100% FREE)", Theme.Colors.AccentGold)
+	local claimedMsMap: { [string]: boolean } = {}
+	for _, id in ipairs(snap.ClaimedMilestones or {}) do
+		claimedMsMap[id] = true
+	end
+	local codexCount = 0
+	for _, disc in pairs(snap.Codex or {}) do
+		if disc then
+			codexCount += 1
+		end
+	end
+	local upgSum = 0
+	for _, lvl in pairs((snap.Upgrades or {}) :: { [string]: number }) do
+		if type(lvl) == "number" and lvl > 1 then
+			upgSum += math.floor(lvl - 1)
+		end
+	end
+	for _, ms in ipairs(QuestsConfig.CareerMilestones) do
+		local cur = 0
+		if ms.StatKey == "CreaturesCollected" then
+			cur = math.max(snap.Stats.TotalCreaturesCollected or 0, #snap.Creatures)
+		elseif ms.StatKey == "TotalEnergyEarned" then
+			cur = math.floor(snap.Stats.TotalEnergyEarned or 0)
+		elseif ms.StatKey == "UpgradesPurchased" then
+			cur = upgSum
+		elseif ms.StatKey == "FusionsCompleted" then
+			cur = snap.Stats.TotalFusions or 0
+		elseif ms.StatKey == "CodexCount" then
+			cur = codexCount
+		end
+		local claimed = claimedMsMap[ms.Id] == true
+			or (snap.Trophies ~= nil and snap.Trophies[`ms:{ms.Id}`] == true)
+		local ready = (not claimed) and (cur >= ms.Target)
+		local card = makeRowCard(66, if ready then Theme.Colors.StrokeGold else Theme.Colors.StrokeSoft)
+		Components.MakeLabel({
+			Text = `{ms.Icon} {ms.Title} — {ms.Description}`,
+			Size = UDim2.new(0.70, 0, 0, 22),
+			Font = Theme.Fonts.Heading,
+			TextSize = 12,
+			Color = if claimed then Theme.Colors.AccentEmerald else Theme.Colors.TextPrimary,
+			Parent = card,
+		})
+		Components.MakeLabel({
+			Text = `{MathUtil.FormatCompact(math.min(cur, ms.Target))} / {MathUtil.FormatCompact(ms.Target)}  •  +{MathUtil.FormatCompact(
+				ms.RewardEnergy
+			)} ⚡  +{ms.RewardShards} 💎{if ms.RewardBadge then `  •  🏷 {ms.RewardBadge}` else ""}`,
+			Position = UDim2.fromOffset(0, 22),
+			Size = UDim2.new(0.70, 0, 0, 16),
+			Font = Theme.Fonts.Body,
+			TextSize = 10,
+			Color = Theme.Colors.AccentGold,
+			Parent = card,
+		})
+		local mBg, mFill = Components.MakeProgressBar(
+			card,
+			UDim2.new(0.68, 0, 0, 8),
+			if claimed then Theme.Colors.AccentEmerald else Theme.Colors.AccentGold
+		)
+		mBg.Position = UDim2.new(0, 0, 1, -10)
+		mFill.Size = UDim2.fromScale(math.clamp(cur / math.max(1, ms.Target), 0, 1), 1)
+		Components.MakeNeonButton({
+			Name = `MS_{ms.Id}`,
+			Text = if claimed then "CLAIMED ✓" elseif ready then "CLAIM!" else "LOCKED",
+			Size = UDim2.new(0.25, 0, 0, 36),
+			Position = UDim2.new(1, 0, 0.5, 0),
+			AnchorPoint = Vector2.new(1, 0.5),
+			Color = if ready then Theme.Colors.AccentGold else Theme.Colors.AccentMuted,
+			TextColor = if ready then Theme.Colors.TextDark else Theme.Colors.TextPrimary,
+			TextSize = 11,
+			Parent = card,
+			OnClick = function()
+				if ready and cbs.OnClaimMilestone then
+					cbs.OnClickSound()
+					cbs.OnClaimMilestone(ms.Id)
+				end
+			end,
+		})
+	end
 end
 
 local function renderShopPanel(snap: Types.ClientStateSnapshot)
@@ -745,12 +828,14 @@ local function renderShopPanel(snap: Types.ClientStateSnapshot)
 		ownedPassMap[k] = true
 	end
 
-	local notice = makeRowCard(66, Theme.Colors.StrokeSuccess)
+	local notice = makeRowCard(74, Theme.Colors.StrokeSuccess)
 	Components.MakeLabel({
-		Text = `✓ FAIR PLAY PROMISE: 100% cosmetic & shared server fun  •  Zero Pay-to-Win  •  Zero paid lootboxes\n💠 Cosmetic Prisms: {MathUtil.FormatCompact(
+		Text = `✓ FAIR PLAY PROMISE: 100% cosmetic & shared server fun  •  Zero Pay-to-Win  •  Zero paid lootboxes\n⚡ {MathUtil.FormatCompact(
+			snap.Energy
+		)}  •  💎 {MathUtil.FormatCompact(snap.Shards)}  •  💠 {MathUtil.FormatCompact(
 			prisms
-		)}  •  Shared Events Used: {paidUsed}/2 hr{if paidCd > 0
-			then ` (Cooldown {MathUtil.FormatTimer(paidCd)})`
+		)} Prisms  •  Events: {paidUsed}/2 hr{if paidCd > 0
+			then ` (CD {MathUtil.FormatTimer(paidCd)})`
 			else " (Ready)"}`,
 		Size = UDim2.new(0.72, 0, 1, 0),
 		Font = Theme.Fonts.Body,
@@ -979,6 +1064,54 @@ local function renderShopPanel(snap: Types.ClientStateSnapshot)
 end
 
 local function renderSettingsPanel(snap: Types.ClientStateSnapshot)
+	makeSectionHeader("📖 TUTORIAL & GUIDE [H]", Theme.Colors.AccentGold)
+	local tutCard = makeRowCard(58, Theme.Colors.StrokeGold)
+	Components.MakeLabel({
+		Text = if snap.TutorialCompleted
+			then "Interaktives Tutorial abgeschlossen ✓ — jederzeit erneut öffnen oder wiederholen!"
+			else `Interaktives Tutorial aktiv (Schritt {snap.OnboardingStep}/5) — Taste [H]`,
+		Size = UDim2.new(0.54, 0, 1, 0),
+		Font = Theme.Fonts.Body,
+		TextSize = 12,
+		Color = Theme.Colors.AccentGold,
+		Parent = tutCard,
+	})
+	Components.MakeNeonButton({
+		Name = "SettingsOpenTutBtn",
+		Text = "📖 GUIDE [H]",
+		Size = UDim2.new(0.21, 0, 0, 36),
+		Position = UDim2.new(0.77, 0, 0.5, 0),
+		AnchorPoint = Vector2.new(1, 0.5),
+		Color = Theme.Colors.AccentCyan,
+		TextColor = Theme.Colors.TextDark,
+		TextSize = 11,
+		Parent = tutCard,
+		OnClick = function()
+			cbs.OnClickSound()
+			PanelsController.Toggle("")
+			if cbs.OnOpenTutorial then
+				cbs.OnOpenTutorial()
+			end
+		end,
+	})
+	Components.MakeNeonButton({
+		Name = "SettingsReplayTutBtn",
+		Text = "↺ REPLAY",
+		Size = UDim2.new(0.21, 0, 0, 36),
+		Position = UDim2.new(1, 0, 0.5, 0),
+		AnchorPoint = Vector2.new(1, 0.5),
+		Color = Theme.Colors.AccentGold,
+		TextColor = Theme.Colors.TextDark,
+		TextSize = 11,
+		Parent = tutCard,
+		OnClick = function()
+			cbs.OnClickSound()
+			if cbs.OnRestartTutorial then
+				cbs.OnRestartTutorial()
+			end
+		end,
+	})
+
 	makeSectionHeader("⚙ SETTINGS & PERFORMANCE", Theme.Colors.AccentCyan)
 	local toggles = {
 		{ Key = "MusicEnabled", Label = "Ambient Music", Value = snap.Settings.MusicEnabled },

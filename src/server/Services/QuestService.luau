@@ -442,7 +442,7 @@ function QuestService.ClaimPlaytimeReward(player: Player, rewardId: string): (bo
 	return true, `Claimed +{def.RewardEnergy} ⚡ and +{def.RewardShards} 💎!`
 end
 
--- Interactive 5-Step 10-Second Tutorial completion helper (server-authoritative, anti-replay!)
+-- Interactive 5-Step Tutorial completion helper (server-authoritative, anti-replay currency guard!)
 function QuestService.CompleteTutorialStep(player: Player, completedStep: number): boolean
 	local data = DataService.GetData(player.UserId)
 	if not data or data.TutorialCompleted then
@@ -456,36 +456,61 @@ function QuestService.CompleteTutorialStep(player: Player, completedStep: number
 	if completedStep ~= data.OnboardingStep then
 		return false
 	end
+
 	local stepKey = `step_{completedStep}`
-	if data.TutorialRewardsClaimed[stepKey] then
-		return false
+	local isReplay = data.TutorialRewardsClaimed[stepKey] == true
+	if not isReplay then
+		data.TutorialRewardsClaimed[stepKey] = true
+		data.Energy = MathUtil.SafeAdd(data.Energy, def.RewardEnergy)
+		data.Stats.TotalEnergyEarned = MathUtil.SafeAdd(data.Stats.TotalEnergyEarned, def.RewardEnergy)
+		data.Shards = MathUtil.SafeAdd(data.Shards, def.RewardShards)
+		AnalyticsWrapper.LogEconomy(
+			player,
+			true,
+			"Shards",
+			def.RewardShards,
+			data.Shards,
+			"TutorialStep",
+			stepKey
+		)
 	end
 
-	data.TutorialRewardsClaimed[stepKey] = true
-	data.Energy = MathUtil.SafeAdd(data.Energy, def.RewardEnergy)
-	data.Stats.TotalEnergyEarned = MathUtil.SafeAdd(data.Stats.TotalEnergyEarned, def.RewardEnergy)
-	data.Shards = MathUtil.SafeAdd(data.Shards, def.RewardShards)
 	data.OnboardingStep = completedStep + 1
-
 	AnalyticsWrapper.LogOnboardingStep(player, completedStep + 1)
 
 	if completedStep >= #QuestsConfig.TutorialSteps then
 		data.TutorialCompleted = true
+		if not isReplay then
+			data.Trophies["tutorial_graduate"] = true
+			ensureInList(data.Cosmetics.UnlockedNametags, Constants.TUTORIAL_GRADUATE_NAMETAG)
+		end
+		if callbacks.OnSound then
+			callbacks.OnSound(player.UserId, "tutorial_complete")
+		end
 		if callbacks.OnCelebration then
 			callbacks.OnCelebration(
 				player.UserId,
-				"TUTORIAL COMPLETE!",
-				`You're ready to dominate the Rift! +{def.RewardEnergy} ⚡  +{def.RewardShards} 💎`,
+				if isReplay then "TUTORIAL REPLAY DONE!" else "TUTORIAL COMPLETE!",
+				if isReplay
+					then "Refresher complete — press [H] anytime for the full guide!"
+					else `Unlocked 'Rift Graduate' badge! +{def.RewardEnergy} ⚡  +{def.RewardShards} 💎`,
 				{ 255, 220, 72 }
 			)
 		end
-	elseif callbacks.OnToast then
-		callbacks.OnToast(
-			player.UserId,
-			`Tutorial Step {completedStep}/5 Done!`,
-			`+{def.RewardEnergy} ⚡  +{def.RewardShards} 💎 — {def.Title}`,
-			"success"
-		)
+	else
+		if callbacks.OnSound then
+			callbacks.OnSound(player.UserId, "tutorial_step")
+		end
+		if callbacks.OnToast then
+			callbacks.OnToast(
+				player.UserId,
+				`Tutorial Step {completedStep}/5 Done!`,
+				if isReplay
+					then `Replay: {def.Title} (reward already earned)`
+					else `+{def.RewardEnergy} ⚡  +{def.RewardShards} 💎 — {def.Title}`,
+				"success"
+			)
+		end
 	end
 
 	if callbacks.OnStateChanged then
@@ -508,7 +533,123 @@ function QuestService.SkipTutorial(player: Player): (boolean, string)
 	if callbacks.OnStateChanged then
 		callbacks.OnStateChanged(player.UserId)
 	end
-	return true, "Tutorial guide hidden. Have fun exploring the Rift!"
+	return true, "Tutorial paused. Press [H] or tap [GUIDE] anytime to reopen or replay!"
+end
+
+-- v2.1.0-rc1: Safe Tutorial Replay (preserves TutorialRewardsClaimed so zero duplicate currency exploits!)
+function QuestService.RestartTutorial(player: Player): (boolean, string)
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+	data.TutorialCompleted = false
+	data.OnboardingStep = 1
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "tutorial_open")
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	local hadRewards = data.TutorialRewardsClaimed["step_1"] == true
+	if hadRewards then
+		return true, "Tutorial restarted from Step 1 (previously claimed rewards stay locked)."
+	end
+	return true, "Tutorial started from Step 1 — follow the guide arrow!"
+end
+
+-- v2.1.0-rc1: Free permanent Career Milestone progression & claiming (100% free, zero P2W!)
+function QuestService.GetMilestoneProgress(
+	data: Types.PlayerProfileData,
+	def: QuestsConfig.CareerMilestoneDef
+): number
+	if def.StatKey == "CreaturesCollected" then
+		return math.max(data.Stats.TotalCreaturesCollected or 0, #data.Creatures)
+	elseif def.StatKey == "TotalEnergyEarned" then
+		return math.floor(data.Stats.TotalEnergyEarned or 0)
+	elseif def.StatKey == "UpgradesPurchased" then
+		local u = data.Upgrades
+		local sum = 0
+		for _, lvl in pairs(u :: { [string]: number }) do
+			if type(lvl) == "number" and lvl > 1 then
+				sum += math.floor(lvl - 1)
+			end
+		end
+		return sum
+	elseif def.StatKey == "FusionsCompleted" then
+		return data.Stats.TotalFusions or 0
+	elseif def.StatKey == "CodexCount" then
+		local count = 0
+		for _, discovered in pairs(data.Codex) do
+			if discovered then
+				count += 1
+			end
+		end
+		return count
+	end
+	return 0
+end
+
+function QuestService.GetClaimedMilestoneIds(data: Types.PlayerProfileData): { string }
+	local out: { string } = {}
+	for _, m in ipairs(QuestsConfig.CareerMilestones) do
+		if data.Trophies[`ms:{m.Id}`] == true then
+			table.insert(out, m.Id)
+		end
+	end
+	table.sort(out)
+	return out
+end
+
+function QuestService.ClaimMilestone(player: Player, milestoneId: string): (boolean, string)
+	local def = QuestsConfig.MilestoneById[milestoneId]
+	if not def then
+		return false, "Unknown career milestone."
+	end
+	local data = DataService.GetData(player.UserId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+	local key = `ms:{def.Id}`
+	if data.Trophies[key] == true then
+		return false, "Milestone already claimed!"
+	end
+	local progress = QuestService.GetMilestoneProgress(data, def)
+	if progress < def.Target then
+		return false, `Progress {MathUtil.FormatCompact(progress)}/{MathUtil.FormatCompact(def.Target)} — keep playing!`
+	end
+
+	data.Trophies[key] = true
+	data.Energy = MathUtil.SafeAdd(data.Energy, def.RewardEnergy)
+	data.Stats.TotalEnergyEarned = MathUtil.SafeAdd(data.Stats.TotalEnergyEarned, def.RewardEnergy)
+	data.Shards = MathUtil.SafeAdd(data.Shards, def.RewardShards)
+	if def.RewardBadge then
+		ensureInList(data.Cosmetics.UnlockedNametags, def.RewardBadge)
+	end
+
+	AnalyticsWrapper.LogEconomy(
+		player,
+		true,
+		"Shards",
+		def.RewardShards,
+		data.Shards,
+		"CareerMilestone",
+		def.Id
+	)
+	if callbacks.OnSound then
+		callbacks.OnSound(player.UserId, "milestone_claim")
+	end
+	if callbacks.OnCelebration then
+		callbacks.OnCelebration(
+			player.UserId,
+			"MILESTONE UNLOCKED!",
+			`{def.Icon} {def.Title}: +{MathUtil.FormatCompact(def.RewardEnergy)} ⚡  +{def.RewardShards} 💎`,
+			{ 255, 206, 58 }
+		)
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(player.UserId)
+	end
+	return true, `Claimed {def.Title}: +{MathUtil.FormatCompact(def.RewardEnergy)} ⚡ & +{def.RewardShards} 💎!`
 end
 
 return QuestService

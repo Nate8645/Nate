@@ -162,6 +162,38 @@
       "channels": 1,
       "durationSeconds": 0.48,
       "sizeBytes": 42380
+    },
+    {
+      "file": "assets/audio/tutorial_open.wav",
+      "key": "tutorial_open",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.255,
+      "sizeBytes": 22534
+    },
+    {
+      "file": "assets/audio/tutorial_step.wav",
+      "key": "tutorial_step",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.4,
+      "sizeBytes": 35324
+    },
+    {
+      "file": "assets/audio/tutorial_complete.wav",
+      "key": "tutorial_complete",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.96,
+      "sizeBytes": 84716
+    },
+    {
+      "file": "assets/audio/milestone_claim.wav",
+      "key": "milestone_claim",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.66,
+      "sizeBytes": 58256
     }
   ]
 }

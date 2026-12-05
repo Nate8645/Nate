@@ -18,11 +18,59 @@ local Constants = require(Shared:WaitForChild("Constants"))
 
 local AnimationController = {}
 
+export type PerfTier = "HIGH" | "BALANCED" | "LOW"
+
 local lowGraphicsMode = false
+local reducedMotionMode = false
 local frameCounter = 0
+local perfTier: PerfTier = "HIGH"
+local avgDt = 1 / 60
 
 function AnimationController.SetLowGraphics(enabled: boolean)
 	lowGraphicsMode = enabled
+	if enabled then
+		perfTier = "LOW"
+	elseif perfTier == "LOW" then
+		perfTier = "HIGH"
+	end
+end
+
+function AnimationController.SetReducedMotion(enabled: boolean)
+	reducedMotionMode = enabled
+end
+
+function AnimationController.GetPerformanceTier(): PerfTier
+	return if lowGraphicsMode then "LOW" else perfTier
+end
+
+function AnimationController.SampleFrameDelta(dt: number): PerfTier
+	if type(dt) ~= "number" or dt <= 0 or dt > 0.5 then
+		return AnimationController.GetPerformanceTier()
+	end
+	avgDt = avgDt * 0.92 + dt * 0.08
+	if lowGraphicsMode then
+		perfTier = "LOW"
+		return perfTier
+	end
+	local fps = 1 / math.max(avgDt, 0.001)
+	if fps < Constants.PERF_LOW_FPS_THRESHOLD then
+		perfTier = "LOW"
+	elseif fps < Constants.PERF_HIGH_FPS_THRESHOLD then
+		perfTier = "BALANCED"
+	else
+		perfTier = "HIGH"
+	end
+	return perfTier
+end
+
+function AnimationController.GetEffectiveCullDistance(): number
+	local tier = AnimationController.GetPerformanceTier()
+	if tier == "LOW" then
+		return 105
+	elseif tier == "BALANCED" then
+		return 165
+	end
+	return 225
 end
 
 local function animateCreatureModel(model: Instance, t: number, camPos: Vector3, maxDist: number)
@@ -87,8 +135,23 @@ local function animateCreatureModel(model: Instance, t: number, camPos: Vector3,
 		bobY = math.max(0, math.sin(t * 2.2 + ph)) * 0.42
 		yawSpeed = 0.38
 		tiltX = math.sin(t * 4.4 + ph) * 0.08
+	elseif style == "sprint" then
+		bobY = math.abs(math.sin(t * 4.8 + ph)) * 0.64
+		yawSpeed = 0.72
+		tiltX = math.sin(t * 4.8 + ph) * 0.14
+	elseif style == "majestic" then
+		bobY = math.sin(t * 1.45 + ph) * 0.85
+		yawSpeed = 0.28
+		tiltZ = math.sin(t * 1.1 + ph) * 0.06
 	else
 		bobY = math.sin(t * 2.2 + ph) * 0.55
+	end
+
+	-- Gentle amplitude scale for ReducedMotion accessibility
+	if reducedMotionMode then
+		bobY *= 0.25
+		tiltX *= 0.2
+		tiltZ *= 0.2
 	end
 
 	local nextCF = CFrame.new(pos.X, (baseY :: number) + bobY, pos.Z)
@@ -97,10 +160,16 @@ local function animateCreatureModel(model: Instance, t: number, camPos: Vector3,
 end
 
 function AnimationController.Start()
-	RunService.Heartbeat:Connect(function()
+	RunService.Heartbeat:Connect(function(dt: number?)
 		frameCounter += 1
-		-- On Low Graphics Mobile Mode, throttle ambient animations to half rate for battery & FPS!
-		if lowGraphicsMode and (frameCounter % 2 ~= 0) then
+		if type(dt) == "number" then
+			AnimationController.SampleFrameDelta(dt)
+		end
+		local tier = AnimationController.GetPerformanceTier()
+		-- Adaptive mobile / weak-PC throttle: LOW -> 1/3 rate, BALANCED -> 1/2 rate
+		if tier == "LOW" and (frameCounter % 3 ~= 0) then
+			return
+		elseif tier == "BALANCED" and (frameCounter % 2 ~= 0) then
 			return
 		end
 
@@ -109,7 +178,7 @@ function AnimationController.Start()
 			return
 		end
 		local camPos = cam.CFrame.Position
-		local maxDist = if lowGraphicsMode then 115 else 225
+		local maxDist = AnimationController.GetEffectiveCullDistance()
 		local t = os.clock()
 
 		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_WILD_CREATURE)) do

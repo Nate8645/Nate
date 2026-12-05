@@ -358,10 +358,16 @@ local function createInstance(className, name)
 		end
 		return false
 	end
-	function methods:FindFirstChild(childName)
+	function methods:FindFirstChild(childName, recursive)
 		for _, c in ipairs(children) do
 			if c.Name == childName then
 				return c
+			end
+			if recursive then
+				local hit = c:FindFirstChild(childName, true)
+				if hit then
+					return hit
+				end
 			end
 		end
 		return nil

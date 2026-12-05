@@ -182,7 +182,7 @@ return function(MockRoblox, SourceBundle)
 		end
 	end)
 
-	test("Audio config maps 20 original WAV files with safe nil placeholders", function()
+	test("Audio config maps 24 original WAV files with safe nil placeholders", function()
 		local n = 0
 		for _, def in pairs(AudioConfig) do
 			n += 1
@@ -192,7 +192,7 @@ return function(MockRoblox, SourceBundle)
 			)
 			assertEq(def.AssetId, nil, `Audio {def.Key} should start nil until uploaded`)
 		end
-		assertEq(n, 20, "audio count")
+		assertEq(n, 24, "audio count")
 	end)
 
 	-- ============================================================

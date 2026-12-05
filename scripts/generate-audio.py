@@ -163,6 +163,11 @@ def main() -> None:
     manifest.append(write_wav("weather_shift.wav", synth_sweep(0.65, 420, 260, add_noise=0.06)))
     manifest.append(write_wav("boss_phase.wav", synth_meteor(0.65)))
     manifest.append(write_wav("pvp_duel.wav", synth_tone_seq([(0.0, 0.12, 440.0), (0.09, 0.12, 587.3), (0.18, 0.26, 880.0)], "synth")))
+    # Phase 5 (v2.1.0-rc1) — 4 additional tutorial & progression SFX (total: 24 WAVs)
+    manifest.append(write_wav("tutorial_open.wav", synth_tone_seq([(0.0, 0.11, 587.3), (0.055, 0.16, 880.0)], "bell")))
+    manifest.append(write_wav("tutorial_step.wav", synth_tone_seq([(0.0, 0.12, 523.3), (0.06, 0.14, 659.3), (0.12, 0.24, 987.8)], "bell")))
+    manifest.append(write_wav("tutorial_complete.wav", synth_tone_seq([(0.0, 0.22, 523.3), (0.08, 0.24, 659.3), (0.16, 0.28, 784.0), (0.24, 0.34, 1046.5), (0.34, 0.58, 1318.5)], "bell")))
+    manifest.append(write_wav("milestone_claim.wav", synth_tone_seq([(0.0, 0.15, 659.3), (0.07, 0.18, 880.0), (0.15, 0.22, 1174.7), (0.24, 0.38, 1318.5)], "bell")))
 
     manifest_path = os.path.join(OUT_DIR, "MANIFEST.json")
     with open(manifest_path, "w", encoding="utf-8") as mf:

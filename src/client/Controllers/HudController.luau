@@ -13,10 +13,12 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Types = require(Shared:WaitForChild("Types"))
 local QuestsConfig = require(Shared:WaitForChild("Config"):WaitForChild("Quests"))
+local TutorialData = require(Shared:WaitForChild("Config"):WaitForChild("TutorialData"))
 local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
 
 local UI = ReplicatedStorage:WaitForChild("UI")
@@ -25,6 +27,7 @@ local Components = require(UI:WaitForChild("Components"))
 
 export type HudCallbacks = {
 	OnTogglePanel: (name: string) -> (),
+	OnToggleTutorial: (() -> ())?,
 	OnCollectVault: () -> (),
 	OnTeleportHome: () -> (),
 	OnAttackBoss: () -> (),
@@ -39,8 +42,11 @@ local shardsLbl: TextLabel? = nil
 local incomeLbl: TextLabel? = nil
 local shieldLbl: TextLabel? = nil
 local vaultBtn: TextButton? = nil
+local tutorialHudBtn: TextButton? = nil
+local tutorialBadgeLbl: TextLabel? = nil
 local guideBanner: Frame? = nil
 local guideText: TextLabel? = nil
+local guideBarFill: Frame? = nil
 local goalPill: Frame? = nil
 local goalTitleLbl: TextLabel? = nil
 local goalFill: Frame? = nil
@@ -57,6 +63,7 @@ local raidBanner: Frame? = nil
 local raidText: TextLabel? = nil
 local announceLbl: TextLabel? = nil
 local toastStack: Frame? = nil
+local tutorialIsOpen = false
 
 function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	-- 1. Top Resource Bar
@@ -120,10 +127,10 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	})
 	vaultBtn = Components.MakeNeonButton({
 		Name = "CollectVaultBtn",
-		Text = "VAULT: 0",
+		Text = "🏦 VAULT: 0",
 		Size = UDim2.fromOffset(132, 38),
 		Color = Theme.Colors.AccentEmerald,
-		TextSize = 13,
+		TextSize = 12,
 		Parent = topBar,
 		OnClick = function()
 			cbs.OnClickSound()
@@ -131,31 +138,100 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		end,
 	})
 
-	-- 2. First-10-Seconds Interactive 5-Step Tutorial Pill (with voluntary Skip button)
+	-- 1b. PERMANENT, ALWAYS-VISIBLE Tutorial Button in Top-Right HUD (min 48px touch target!)
+	-- Never hides after tutorial completion or skip so players can reopen/replay anytime!
+	local isTouchDevice = UserInputService.TouchEnabled
+	local isGamepadDevice = UserInputService.GamepadEnabled and not isTouchDevice
+	local tutLabel = if isTouchDevice
+		then "📖 HILFE"
+		elseif isGamepadDevice then "📖 GUIDE"
+		else "📖 TUTORIAL [H]"
+
+	local tBtn = Components.MakeNeonButton({
+		Name = "TutorialHudBtn",
+		Text = tutLabel,
+		Size = UDim2.fromOffset(if isTouchDevice then 116 else 156, 48),
+		Position = UDim2.new(1, -14, 0, 12),
+		AnchorPoint = Vector2.new(1, 0),
+		Color = Theme.Colors.AccentGold,
+		TextColor = Theme.Colors.TextDark,
+		TextSize = 12,
+		Parent = parentGui,
+		OnClick = function()
+			cbs.OnClickSound()
+			if cbs.OnToggleTutorial then
+				cbs.OnToggleTutorial()
+			end
+		end,
+	})
+	tBtn.ZIndex = 12
+	tBtn.Visible = true
+	tutorialHudBtn = tBtn
+
+	tutorialBadgeLbl = Components.MakeBadge({
+		Name = "TutorialStepBadge",
+		Text = "1/6",
+		Size = UDim2.fromOffset(38, 18),
+		Position = UDim2.new(0, -10, 0, -6),
+		AnchorPoint = Vector2.new(0, 0),
+		Color = Theme.Colors.AccentCyan,
+		TextColor = Theme.Colors.TextDark,
+		StrokeColor = Theme.Colors.PanelBg,
+		TextSize = 10,
+		Parent = tBtn,
+	})
+
+	-- 2. Interactive Live Tutorial Banner (with direct GUIDE [H] button, progress bar & Skip)
 	guideBanner = Components.MakeGlassPanel({
 		Name = "OnboardingGuide",
-		Size = UDim2.fromOffset(610, 38),
+		Size = UDim2.fromOffset(650, 46),
 		Position = UDim2.new(0.5, 0, 0, 74),
 		AnchorPoint = Vector2.new(0.5, 0),
 		StrokeColor = Theme.Colors.StrokeGold,
-		Radius = Theme.Radii.Pill,
-		Transparency = 0.12,
+		Radius = Theme.Radii.Medium,
+		Transparency = 0.10,
 		Parent = parentGui,
 	})
 	guideText = Components.MakeLabel({
+		Name = "GuideStepText",
 		Text = QuestsConfig.TutorialSteps[1].Hint,
-		Position = UDim2.fromOffset(12, 0),
-		Size = UDim2.new(1, -76, 1, 0),
+		Position = UDim2.fromOffset(12, 3),
+		Size = UDim2.new(1, -158, 0, 28),
 		Font = Theme.Fonts.Body,
 		TextSize = 12,
 		Color = Theme.Colors.AccentGold,
-		AlignX = Enum.TextXAlignment.Center,
+		AlignX = Enum.TextXAlignment.Left,
 		Parent = guideBanner,
+	})
+	local gbBg, gbFill = Components.MakeProgressBar(
+		guideBanner,
+		UDim2.new(1, -162, 0, 6),
+		Theme.Colors.AccentEmerald
+	)
+	gbBg.Position = UDim2.new(0, 12, 1, -10)
+	guideBarFill = gbFill
+
+	Components.MakeNeonButton({
+		Name = "OpenTutGuideBtn",
+		Text = "GUIDE [H]",
+		Size = UDim2.fromOffset(76, 28),
+		Position = UDim2.new(1, -68, 0.5, 0),
+		AnchorPoint = Vector2.new(1, 0.5),
+		Color = Theme.Colors.AccentGold,
+		TextColor = Theme.Colors.TextDark,
+		TextSize = 10,
+		Parent = guideBanner,
+		OnClick = function()
+			cbs.OnClickSound()
+			if cbs.OnToggleTutorial then
+				cbs.OnToggleTutorial()
+			end
+		end,
 	})
 	Components.MakeNeonButton({
 		Name = "SkipTutBtn",
 		Text = "SKIP",
-		Size = UDim2.fromOffset(54, 24),
+		Size = UDim2.fromOffset(54, 28),
 		Position = UDim2.new(1, -8, 0.5, 0),
 		AnchorPoint = Vector2.new(1, 0.5),
 		Color = Theme.Colors.AccentMuted,
@@ -195,12 +271,12 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	gBg.Position = UDim2.new(0, 0, 1, -12)
 	goalFill = gFill
 
-	-- 2c. Compact Top-Right Season + Free Friend Bonus Badge
+	-- 2c. Compact Top-Right Season + Free Friend Bonus Badge (placed cleanly below TutorialHudBtn)
 	statusBadgesLbl = Components.MakeLabel({
 		Name = "SeasonFriendBadge",
 		Text = "❄ FROST SEASON",
-		Size = UDim2.fromOffset(270, 22),
-		Position = UDim2.new(1, -14, 0, 50),
+		Size = UDim2.fromOffset(270, 20),
+		Position = UDim2.new(1, -14, 0, 64),
 		AnchorPoint = Vector2.new(1, 0),
 		Font = Theme.Fonts.Heading,
 		TextSize = 11,
@@ -371,17 +447,17 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	dockLayout.Parent = dockScroll
 
 	local tabs = {
-		{ Id = "Base", Text = "🏗 BASE", Col = Theme.Colors.AccentCyan },
-		{ Id = "Inventory", Text = "🎒 BAG", Col = Color3.fromRGB(78, 224, 255) },
-		{ Id = "Codex", Text = "🐾 CODEX", Col = Theme.Colors.AccentEmerald },
-		{ Id = "Fusion", Text = "🧬 FUSE", Col = Theme.Colors.AccentMagenta },
-		{ Id = "Crafting", Text = "⚒ CRAFT", Col = Color3.fromRGB(255, 186, 84) },
-		{ Id = "Clans", Text = "🛡 CLAN", Col = Color3.fromRGB(134, 178, 255) },
-		{ Id = "Worlds", Text = "🌌 WORLDS", Col = Color3.fromRGB(168, 128, 255) },
-		{ Id = "Pvp", Text = "⚔ PVP", Col = Color3.fromRGB(255, 112, 132) },
-		{ Id = "Quests", Text = "🎯 QUESTS", Col = Color3.fromRGB(98, 248, 214) },
-		{ Id = "Shop", Text = "🛍 SHOP", Col = Theme.Colors.AccentGold },
-		{ Id = "Accessibility", Text = "♿ A11Y", Col = Color3.fromRGB(162, 232, 188) },
+		{ Id = "Base", Text = "🏗 BASE\n[1]", Col = Theme.Colors.AccentCyan },
+		{ Id = "Inventory", Text = "🎒 BAG\n[2]", Col = Color3.fromRGB(78, 224, 255) },
+		{ Id = "Codex", Text = "🐾 CODEX\n[3]", Col = Theme.Colors.AccentEmerald },
+		{ Id = "Fusion", Text = "🧬 FUSE\n[4]", Col = Theme.Colors.AccentMagenta },
+		{ Id = "Crafting", Text = "⚒ CRAFT\n[5]", Col = Color3.fromRGB(255, 186, 84) },
+		{ Id = "Clans", Text = "🛡 CLAN\n[6]", Col = Color3.fromRGB(134, 178, 255) },
+		{ Id = "Worlds", Text = "🌌 WORLDS\n[7]", Col = Color3.fromRGB(168, 128, 255) },
+		{ Id = "Pvp", Text = "⚔ PVP\n[P]", Col = Color3.fromRGB(255, 112, 132) },
+		{ Id = "Quests", Text = "🎯 QUESTS\n[8]", Col = Color3.fromRGB(98, 248, 214) },
+		{ Id = "Shop", Text = "🛍 SHOP\n[9]", Col = Theme.Colors.AccentGold },
+		{ Id = "Accessibility", Text = "♿ A11Y\n[0]", Col = Color3.fromRGB(162, 232, 188) },
 		{ Id = "Settings", Text = "⚙ MENU", Col = Theme.Colors.AccentMuted },
 	}
 	for _, tab in ipairs(tabs) do
@@ -394,10 +470,10 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Components.MakeNeonButton({
 			Name = `Nav_{tab.Id}`,
 			Text = tab.Text,
-			Size = UDim2.fromOffset(78, 48),
+			Size = UDim2.fromOffset(76, 48),
 			Color = tab.Col,
 			TextColor = if darkText then Theme.Colors.TextDark else Theme.Colors.TextPrimary,
-			TextSize = 11,
+			TextSize = 10,
 			Parent = dockScroll,
 			OnClick = function()
 				cbs.OnClickSound()
@@ -406,12 +482,12 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		})
 	end
 
-	-- 8. Toast Notification Stack (top-right)
+	-- 8. Toast Notification Stack (top-right, cleanly below permanent Tutorial button & Season badge)
 	local stack = Instance.new("Frame")
 	stack.Name = "ToastStack"
 	stack.BackgroundTransparency = 1
 	stack.AnchorPoint = Vector2.new(1, 0)
-	stack.Position = UDim2.new(1, -14, 0, 80)
+	stack.Position = UDim2.new(1, -14, 0, 90)
 	stack.Size = UDim2.fromOffset(290, 260)
 	stack.Parent = parentGui
 	local sLayout = Instance.new("UIListLayout")
@@ -419,6 +495,20 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	sLayout.VerticalAlignment = Enum.VerticalAlignment.Top
 	sLayout.Parent = stack
 	toastStack = stack
+end
+
+function HudController.GetTutorialButton(): TextButton?
+	return tutorialHudBtn
+end
+
+function HudController.SetTutorialOpenState(open: boolean)
+	tutorialIsOpen = open
+	if tutorialHudBtn then
+		tutorialHudBtn.Visible = true -- ALWAYS visible!
+		tutorialHudBtn.BackgroundColor3 = if tutorialIsOpen
+			then Theme.Colors.AccentCyan
+			else Theme.Colors.AccentGold
+	end
 end
 
 function HudController.UpdateState(snap: Types.ClientStateSnapshot)
@@ -432,10 +522,24 @@ function HudController.UpdateState(snap: Types.ClientStateSnapshot)
 		incomeLbl.Text = `+{MathUtil.FormatCompact(snap.IncomePerSecond)}/s`
 	end
 	if vaultBtn then
-		vaultBtn.Text = `VAULT: {MathUtil.FormatCompact(snap.VaultEnergy)}`
+		vaultBtn.Text = `🏦 VAULT: {MathUtil.FormatCompact(snap.VaultEnergy)}`
 		vaultBtn.BackgroundColor3 = if snap.VaultEnergy > 0
 			then Theme.Colors.AccentEmerald
 			else Theme.Colors.AccentMuted
+	end
+	if tutorialHudBtn then
+		tutorialHudBtn.Visible = true -- Permanent HUD button — NEVER hidden!
+	end
+	if tutorialBadgeLbl then
+		local totalCh = #TutorialData.Chapters
+		if snap.TutorialCompleted then
+			tutorialBadgeLbl.Text = "✓"
+			tutorialBadgeLbl.BackgroundColor3 = Theme.Colors.AccentEmerald
+		else
+			local curCh = TutorialData.GetChapterForServerStep(snap.OnboardingStep or 1, false)
+			tutorialBadgeLbl.Text = `{curCh.Index}/{totalCh}`
+			tutorialBadgeLbl.BackgroundColor3 = Theme.Colors.AccentCyan
+		end
 	end
 	if shieldLbl then
 		local activeRem = math.max(snap.ShieldRemaining, snap.ImmunityRemaining)
@@ -455,7 +559,14 @@ function HudController.UpdateState(snap: Types.ClientStateSnapshot)
 		local stepDef = QuestsConfig.GetTutorialStep(snap.OnboardingStep)
 		if not snap.TutorialCompleted and stepDef then
 			guideBanner.Visible = true
-			guideText.Text = stepDef.Hint
+			local locale = if snap.Settings then snap.Settings.PreferredLocale else "de"
+			local ch = TutorialData.GetChapterForServerStep(snap.OnboardingStep, false)
+			guideText.Text =
+				`{ch.Icon} {TutorialData.Pick(ch.Title, locale)}: {TutorialData.Pick(ch.ShortGoal, locale)} (+{stepDef.RewardEnergy} ⚡ +{stepDef.RewardShards} 💎)`
+			if guideBarFill then
+				local ratio = math.clamp((snap.OnboardingStep - 1) / math.max(1, #QuestsConfig.TutorialSteps), 0.08, 1)
+				guideBarFill.Size = UDim2.fromScale(ratio, 1)
+			end
 		else
 			guideBanner.Visible = false
 		end

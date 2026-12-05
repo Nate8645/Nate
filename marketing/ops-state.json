@@ -1,0 +1,66 @@
+{
+  "project": "STEAL & SURVIVE 2027",
+  "version": "2.5.0-rc1",
+  "codename": "GLOBAL GROWTH EDITION",
+  "updated_utc": "2026-12-05",
+  "authorized_budget_chf": 0,
+  "auto_publish_enabled": false,
+  "autonomous_24_7_daemon": false,
+  "note": "Persistent project-level marketing workflow state. External publishing, outreach, paid ads, and Roblox releases strictly require explicit human approval.",
+  "content_backlog_summary": {
+    "tiktok_concepts_total": 50,
+    "trailer_scripts_total": 3,
+    "calendar_days_planned": 30,
+    "roadmap_months_2027": 12,
+    "video_production_status": "PENDING_REAL_STUDIO_FOOTAGE_AND_FFMPEG"
+  },
+  "asset_status": {
+    "promotional_concept_thumbnails_v25": 6,
+    "concept_art_disclaimer": "Generated promotional concept artwork — NOT in-game Roblox Studio screenshots.",
+    "roblox_spec_max_bytes": 3145728,
+    "brand_icon_512x512": "assets/marketing/roblox_ready_v25/game_icon_v25_512x512.png"
+  },
+  "experiments_registry": {
+    "defined_count": 7,
+    "enabled_in_production": 0,
+    "policy": "Zero spending-manipulation experiments; all default to control until creator authorizes."
+  },
+  "approval_queue": [
+    {
+      "id": "apr_001",
+      "type": "ROBLOX_EXPERIENCE_LISTING",
+      "title": "Upload custom 16:9 thumbnails & winning title variant (after Studio Gates 11-13)",
+      "status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "apr_002",
+      "type": "CREATOR_LOCALIZATION_CSV",
+      "title": "Import localization/StealAndSurvive2027_RobloxLocalization.csv (13 languages; schedule native QA)",
+      "status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "apr_003",
+      "type": "LAUNCH_TRAILER_CAPTURE",
+      "title": "Record genuine 1080p60 gameplay footage in Roblox Studio via OBS Studio",
+      "status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "id": "apr_004",
+      "type": "ORGANIC_TIKTOK_BATCH_1",
+      "title": "Produce first 7 launch-week short-form clips from TIKTOK-CONTENT-FACTORY.md",
+      "status": "DRAFT"
+    },
+    {
+      "id": "apr_005",
+      "type": "CREATOR_OUTREACH_PILOT",
+      "title": "Send 5 personalized, zero-spam preview invites ONLY after private beta is stable",
+      "status": "HOLD"
+    }
+  ],
+  "weekly_review_cadence": [
+    "Review Roblox Creator Hub 28-day Discovery metrics (PTR, <60s bounce, D1/D7/D28, co-play days)",
+    "Audit RevenueAnalyticsService REAL_RUNTIME snapshot (never mix with SIMULATED_PROJECTION)",
+    "Triage top 5 player bug reports & UX suggestions from Roblox Community wall",
+    "Rotate 1-2 active Home thumbnails only after >= 7 days & >= 1,000 daily players"
+  ]
+}

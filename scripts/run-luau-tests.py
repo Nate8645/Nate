@@ -88,6 +88,7 @@ def main() -> int:
         'local runV22 = require("./run_v22_infra_suite")\n'
         'local runV23 = require("./run_v23_visual_suite")\n'
         'local runV24 = require("./run_v24_monetization_suite")\n'
+        'local runV25 = require("./run_v25_growth_suite")\n'
         "runAll(MockRoblox, SourceBundle)\n"
         "local v2Passed = runV2(MockRoblox, SourceBundle)\n"
         "local rc2Passed = runRc2(MockRoblox, SourceBundle)\n"
@@ -97,7 +98,8 @@ def main() -> int:
         "local v22Passed = runV22(MockRoblox, SourceBundle)\n"
         "local v23Passed = runV23(MockRoblox, SourceBundle)\n"
         "local v24Passed = runV24(MockRoblox, SourceBundle)\n"
-        'print(string.format("\\n[COMBINED TOTAL] %d baseline + %d v2.0 + %d v2.0-rc2 + %d v2.0-rc3 + %d v2.0-rc4 + %d v2.1.0-rc1 + %d v2.2.0-rc1 + %d v2.3.0-rc1 + %d v2.4.0-rc1 = %d PASSED (0 FAILED)", 55, v2Passed, rc2Passed, rc3Passed, rc4Passed, v21Passed, v22Passed, v23Passed, v24Passed, 55 + v2Passed + rc2Passed + rc3Passed + rc4Passed + v21Passed + v22Passed + v23Passed + v24Passed))\n',
+        "local v25Passed = runV25(MockRoblox, SourceBundle)\n"
+        'print(string.format("\\n[COMBINED TOTAL] %d baseline + %d v2.0 + %d v2.0-rc2 + %d v2.0-rc3 + %d v2.0-rc4 + %d v2.1.0-rc1 + %d v2.2.0-rc1 + %d v2.3.0-rc1 + %d v2.4.0-rc1 + %d v2.5.0-rc1 = %d PASSED (0 FAILED)", 55, v2Passed, rc2Passed, rc3Passed, rc4Passed, v21Passed, v22Passed, v23Passed, v24Passed, v25Passed, 55 + v2Passed + rc2Passed + rc3Passed + rc4Passed + v21Passed + v22Passed + v23Passed + v24Passed + v25Passed))\n',
         encoding="utf-8",
     )
 

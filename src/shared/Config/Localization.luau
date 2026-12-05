@@ -28,6 +28,7 @@ local SUPPORTED_ORDER: { string } = {
 	"pt",
 	"it",
 	"tr",
+	"pl",
 	"sq",
 	"ar",
 	"ja",
@@ -84,6 +85,13 @@ local LOCALE_META: { [string]: LocaleMeta } = {
 		EnglishName = "Turkish",
 		IsRTL = false,
 		RobloxPrefixes = { "tr" },
+	},
+	pl = {
+		Code = "pl",
+		NativeName = "Polski",
+		EnglishName = "Polish",
+		IsRTL = false,
+		RobloxPrefixes = { "pl" },
 	},
 	sq = {
 		Code = "sq",
@@ -448,13 +456,119 @@ local STRINGS: { [string]: { [string]: string } } = {
 		access_reduced_motion = "Kurangi Gerakan",
 		access_ui_scale = "Skala UI",
 	},
+	pl = {
+		nav_base = "BAZA",
+		nav_codex = "KODEKS",
+		nav_fuse = "FUZJA",
+		nav_quests = "MISJE",
+		nav_shop = "SKLEP",
+		nav_menu = "MENU",
+		hud_vault = "SKARBIEC",
+		hud_shield_ready = "GOTOWA (F)",
+		hud_defend = "BROŃ",
+		hud_skip = "POMIŃ",
+		hud_goal = "CEL",
+		hud_friends_bonus = "+{pct}% ZNAJOMI",
+		hud_hype_active = "HYPE SERWERA 2X!",
+		shop_fair_promise = "100% kosmetyki i wspólna zabawa. Zero Pay-to-Win • Zero płatnych lootboxów!",
+		tut_welcome = "Złap świecącego Złotego Glowfina tuż za swoją bramą!",
+		quest_claim = "ODBIERZ!",
+		quest_claimed = "ODEBRANO ✓",
+		pvp_opt_in = "Arena PvP (Opcjonalna)",
+		clan_title = "KLAN I DRUŻYNA",
+		craft_title = "KUŹNIA CRAFT",
+		world_title = "ŚWIATY (12)",
+		access_title = "DOSTĘPNOŚĆ",
+		access_colorblind = "Tryb dla daltonistów",
+		access_reduced_motion = "Mniej ruchu",
+		access_ui_scale = "Skala UI",
+	},
+}
+
+-- Phase 9 (v2.5.0-rc1): Growth, Social, Co-op, Live Event & Discovery keys across all 13 languages
+local GROWTH_STRINGS: { [string]: { [string]: string } } = {
+	en = { social_invite = "INVITE FRIENDS", social_party = "PARTY", highlight_capture = "SAVE MOMENT", event_global = "GLOBAL EVENT", coop_title = "CO-OP MISSIONS", challenge_weekly = "WEEKLY", challenge_monthly = "MONTHLY", desc_tagline = "Collect 100 creatures, evolve & build — 0% Pay-to-Win!" },
+	de = { social_invite = "FREUNDE EINLADEN", social_party = "GRUPPE", highlight_capture = "MOMENT SPEICHERN", event_global = "WELT-EVENT", coop_title = "KOOP-MISSIONEN", challenge_weekly = "WÖCHENTLICH", challenge_monthly = "MONATLICH", desc_tagline = "Sammle 100 Kreaturen, entwickle & baue — 0 % Pay-to-Win!" },
+	es = { social_invite = "INVITAR AMIGOS", social_party = "GRUPO", highlight_capture = "GUARDAR FOTO", event_global = "EVENTO GLOBAL", coop_title = "MISIONES COOP", challenge_weekly = "SEMANAL", challenge_monthly = "MENSUAL", desc_tagline = "¡Colecciona 100 criaturas y evoluciona — 0% Pay-to-Win!" },
+	pt = { social_invite = "CONVIDAR AMIGOS", social_party = "GRUPO", highlight_capture = "SALVAR MOMENTO", event_global = "EVENTO GLOBAL", coop_title = "MISSÕES COOP", challenge_weekly = "SEMANAL", challenge_monthly = "MENSAL", desc_tagline = "Colecione 100 criaturas e evolua — 0% Pay-to-Win!" },
+	fr = { social_invite = "INVITER DES AMIS", social_party = "GROUPE", highlight_capture = "CAPTURER", event_global = "ÉVÉNEMENT MONDIAL", coop_title = "MISSIONS COOP", challenge_weekly = "HEBDO", challenge_monthly = "MENSUEL", desc_tagline = "Collectionnez 100 créatures et évoluez — 0% Pay-to-Win !" },
+	it = { social_invite = "INVITA AMICI", social_party = "SQUADRA", highlight_capture = "SALVA MOMENTO", event_global = "EVENTO GLOBALE", coop_title = "MISSIONI COOP", challenge_weekly = "SETTIMANALE", challenge_monthly = "MENSILE", desc_tagline = "Colleziona 100 creature ed evolvi — 0% Pay-to-Win!" },
+	tr = { social_invite = "ARKADAŞ DAVET ET", social_party = "GRUP", highlight_capture = "ANI KAYDET", event_global = "KÜRESEL ETKİNLİK", coop_title = "İŞBİRLİĞİ", challenge_weekly = "HAFTALIK", challenge_monthly = "AYLIK", desc_tagline = "100 yaratık topla ve geliştir — %0 Pay-to-Win!" },
+	pl = { social_invite = "ZAPROŚ ZNAJOMYCH", social_party = "DRUŻYNA", highlight_capture = "ZAPISZ CHWILĘ", event_global = "WYDARZENIE", coop_title = "MISJE KOOP", challenge_weekly = "TYGODNIOWE", challenge_monthly = "MIESIĘCZNE", desc_tagline = "Zbierz 100 stworzeń i ewoluuj — 0% Pay-to-Win!" },
+	sq = { social_invite = "FTO MIQ", social_party = "GRUPI", highlight_capture = "RUAJ MOMENTIN", event_global = "EVENT GLOBAL", coop_title = "MISIONE KOOP", challenge_weekly = "JAVORE", challenge_monthly = "MUJORE", desc_tagline = "Mblidh 100 krijesa dhe evoluo — 0% Pay-to-Win!" },
+	ar = { social_invite = "دعوة أصدقاء", social_party = "فريق", highlight_capture = "حفظ اللحظة", event_global = "حدث عالمي", coop_title = "مهام تعاونية", challenge_weekly = "أسبوعي", challenge_monthly = "شهري", desc_tagline = "اجمع 100 مخلوق وطوّر قاعدتك — بدون دفع للفوز!" },
+	ja = { social_invite = "フレンド招待", social_party = "パーティ", highlight_capture = "瞬間を保存", event_global = "グローバルイベント", coop_title = "協力ミッション", challenge_weekly = "週間", challenge_monthly = "月間", desc_tagline = "100体のクリーチャーを集めて進化 — 無課金で完全公平！" },
+	ko = { social_invite = "친구 초대", social_party = "파티", highlight_capture = "순간 저장", event_global = "글로벌 이벤트", coop_title = "협동 미션", challenge_weekly = "주간", challenge_monthly = "월간", desc_tagline = "100종의 크리처를 수집하고 진화 — 0% Pay-to-Win!" },
+	id = { social_invite = "UNDANG TEMAN", social_party = "GRUP", highlight_capture = "SIMPAN MOMEN", event_global = "ACARA GLOBAL", coop_title = "MISI KOOP", challenge_weekly = "MINGGUAN", challenge_monthly = "BULANAN", desc_tagline = "Kumpulkan 100 makhluk & evolusi — 0% Pay-to-Win!" },
+}
+for code, extras in pairs(GROWTH_STRINGS) do
+	local bucket = STRINGS[code]
+	if bucket then
+		for k, v in pairs(extras) do
+			bucket[k] = v
+		end
+	end
+end
+
+-- Locales transparently flagged for native-speaker QA review before final launch
+local NATIVE_REVIEW_REQUIRED: { [string]: boolean } = {
+	en = false,
+	de = false,
+	es = true,
+	pt = true,
+	fr = true,
+	it = true,
+	tr = true,
+	pl = true,
+	sq = true,
+	ar = true,
+	ja = true,
+	ko = true,
+	id = true,
 }
 
 local Localization = {
 	SupportedOrder = SUPPORTED_ORDER,
 	Meta = LOCALE_META,
 	Strings = STRINGS,
+	NativeReviewRequired = NATIVE_REVIEW_REQUIRED,
 }
+
+function Localization.NeedsNativeReview(code: string): boolean
+	return NATIVE_REVIEW_REQUIRED[code] == true
+end
+
+local function csvEscape(val: string): string
+	local escaped = string.gsub(val, '"', '""')
+	return `"{escaped}"`
+end
+
+--- Exports an RFC-4180 UTF-8 CSV compatible with Roblox Creator Hub LocalizationTable import!
+function Localization.ExportRobloxCsv(): string
+	local header = { "Key", "Context", "Example", "Source" }
+	for _, code in ipairs(SUPPORTED_ORDER) do
+		if code ~= "en" then
+			table.insert(header, code)
+		end
+	end
+	local lines = { table.concat(header, ",") }
+	local keys = {}
+	for k in pairs(STRINGS.en) do
+		table.insert(keys, k)
+	end
+	table.sort(keys)
+	for _, k in ipairs(keys) do
+		local row = { csvEscape(k), csvEscape("UI"), csvEscape(""), csvEscape(STRINGS.en[k] or "") }
+		for _, code in ipairs(SUPPORTED_ORDER) do
+			if code ~= "en" then
+				local v = (STRINGS[code] and STRINGS[code][k]) or STRINGS.en[k] or ""
+				table.insert(row, csvEscape(v))
+			end
+		end
+		table.insert(lines, table.concat(row, ","))
+	end
+	return table.concat(lines, "\n") .. "\n"
+end
 
 function Localization.IsSupported(code: string): boolean
 	return LOCALE_META[code] ~= nil

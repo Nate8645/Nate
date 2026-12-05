@@ -41,6 +41,7 @@ local PanelsController = require(Controllers:WaitForChild("PanelsController"))
 local TutorialController = require(Controllers:WaitForChild("TutorialController"))
 local DevDiagnosticsController = require(Controllers:WaitForChild("DevDiagnosticsController"))
 local InputController = require(Controllers:WaitForChild("InputController"))
+local CaptureAndInviteController = require(Controllers:WaitForChild("CaptureAndInviteController"))
 
 local function clientStep(name: string, fn: () -> ()): boolean
 	local t0 = os.clock()
@@ -532,6 +533,11 @@ clientStep("DevDiagnosticsController.Init", function()
 	DevDiagnosticsController.Init()
 end)
 
+-- Passive player-initiated invite & capture helper (zero unsolicited popups on spawn!)
+clientStep("CaptureAndInviteController.Init", function()
+	CaptureAndInviteController.Init()
+end)
+
 -- Pull initial authoritative state immediately so HUD is never empty if StateSync fired during client load
 rRequestState:FireServer()
 
@@ -546,5 +552,5 @@ end)
 
 local clientBootMs = math.floor((os.clock() - clientBootStart) * 1000 + 0.5)
 print(
-	`[SS27 Client] Ready in {clientBootMs} ms — v{Constants.GAME_VERSION} (Tutorial [H] + 12 UI Panels + Gamepad + 12 Locales)`
+	`[SS27 Client] Ready in {clientBootMs} ms — v{Constants.GAME_VERSION} (Tutorial [H] + 12 UI Panels + Gamepad + 13 Locales)`
 )

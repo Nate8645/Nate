@@ -322,6 +322,128 @@ function SocialService.GetAllowedPingKinds(): { string }
 	return { "wave", "gg", "help_boss", "visit_base", "nice_creature" }
 end
 
+-- Phase 9 (v2.5.0-rc1): Abuse-resistant friend invite rewards & 2P/4P coop objectives
+local invitePairsRewarded: { [string]: boolean } = {}
+local dailyInviteRewards: { [string]: number } = {} -- key = `{userId}:{dayBucket}`
+local coopObjectives: {
+	[string]: {
+		Id: string,
+		GoalId: string,
+		PartyId: string,
+		Target: number,
+		Progress: number,
+		RewardEnergy: number,
+		RewardShards: number,
+		ClaimedBy: { [number]: boolean },
+	},
+} = {}
+local coopSeq = 0
+
+function SocialService.RegisterVerifiedInviteJoin(
+	inviterUid: number,
+	inviteeUid: number,
+	inviteeAccountAgeDays: number,
+	inviteePlaytimeSec: number,
+	utcDayBucket: number?
+): (boolean, string, number, number)
+	if type(inviterUid) ~= "number" or type(inviteeUid) ~= "number" or inviterUid <= 0 or inviteeUid <= 0 then
+		return false, "Invalid user IDs", 0, 0
+	end
+	if inviterUid == inviteeUid then
+		return false, "Self-invites are not eligible", 0, 0
+	end
+	if type(inviteeAccountAgeDays) ~= "number" or inviteeAccountAgeDays < Constants.INVITE_ACCOUNT_MIN_AGE_DAYS then
+		return false, `Invited account must be at least {Constants.INVITE_ACCOUNT_MIN_AGE_DAYS} days old`, 0, 0
+	end
+	if type(inviteePlaytimeSec) ~= "number" or inviteePlaytimeSec < Constants.INVITE_MIN_PLAYTIME_SECONDS then
+		return false, `Invited friend must play at least {Constants.INVITE_MIN_PLAYTIME_SECONDS}s`, 0, 0
+	end
+	local pk = `{inviterUid}->{inviteeUid}`
+	if invitePairsRewarded[pk] then
+		return false, "Referral reward already granted for this friend", 0, 0
+	end
+	local dayB = utcDayBucket or math.floor(os.time() / 86400)
+	local capKey = `{inviterUid}:{dayB}`
+	local used = dailyInviteRewards[capKey] or 0
+	if used >= Constants.INVITE_MAX_DAILY_REWARDS then
+		return false, `Daily invite reward cap reached ({Constants.INVITE_MAX_DAILY_REWARDS}/day)`, 0, 0
+	end
+
+	invitePairsRewarded[pk] = true
+	dailyInviteRewards[capKey] = used + 1
+	return true, "Verified co-play invite bonus unlocked!", 250, 8
+end
+
+function SocialService.GetDailyInviteRewardCount(inviterUid: number, utcDayBucket: number?): number
+	local dayB = utcDayBucket or math.floor(os.time() / 86400)
+	return dailyInviteRewards[`{inviterUid}:{dayB}`] or 0
+end
+
+function SocialService.CreateCoopObjective(
+	partyId: string,
+	goalId: string,
+	target: number,
+	rewardEnergy: number,
+	rewardShards: number
+): (boolean, string?)
+	local party = parties[partyId]
+	if not party or #party.Members < 2 then
+		return false, nil
+	end
+	coopSeq += 1
+	local id = `coop_{coopSeq}`
+	coopObjectives[id] = {
+		Id = id,
+		GoalId = goalId,
+		PartyId = partyId,
+		Target = math.max(1, math.floor(target)),
+		Progress = 0,
+		RewardEnergy = math.max(0, math.floor(rewardEnergy)),
+		RewardShards = math.max(0, math.floor(rewardShards)),
+		ClaimedBy = {},
+	}
+	return true, id
+end
+
+function SocialService.RecordCoopProgress(objectiveId: string, userId: number, delta: number): (boolean, number, boolean)
+	local obj = coopObjectives[objectiveId]
+	if not obj or type(delta) ~= "number" or delta <= 0 then
+		return false, 0, false
+	end
+	local party = parties[obj.PartyId]
+	if not party or table.find(party.Members, userId) == nil then
+		return false, obj.Progress, false
+	end
+	obj.Progress = math.min(obj.Target, obj.Progress + math.min(math.floor(delta), 10))
+	return true, obj.Progress, obj.Progress >= obj.Target
+end
+
+function SocialService.ClaimCoopReward(objectiveId: string, userId: number): (boolean, number, number, string)
+	local obj = coopObjectives[objectiveId]
+	if not obj then
+		return false, 0, 0, "Objective not found"
+	end
+	local party = parties[obj.PartyId]
+	if not party or table.find(party.Members, userId) == nil then
+		return false, 0, 0, "Not a member of this party"
+	end
+	if obj.Progress < obj.Target then
+		return false, 0, 0, "Objective not complete yet"
+	end
+	if obj.ClaimedBy[userId] then
+		return false, 0, 0, "Reward already claimed"
+	end
+	obj.ClaimedBy[userId] = true
+	return true, obj.RewardEnergy, obj.RewardShards, "Co-op objective reward claimed!"
+end
+
+function SocialService.ResetPhase9ForTesting()
+	table.clear(invitePairsRewarded)
+	table.clear(dailyInviteRewards)
+	table.clear(coopObjectives)
+	coopSeq = 0
+end
+
 function SocialService.CleanupPlayer(userId: number)
 	SocialService.LeaveParty(userId)
 	lastPingAt[userId] = nil

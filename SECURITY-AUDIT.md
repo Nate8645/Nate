@@ -1,6 +1,6 @@
-# SECURITY AUDIT — STEAL & SURVIVE 2027 (`v2.4.0-rc1`)
+# SECURITY AUDIT — STEAL & SURVIVE 2027 (`v2.5.0-rc1`)
 
-**Audit-Datum:** 2026-12-05 · **Tools:** `scripts/static-security-audit.py` (Source + `--audit-rbxlx`), `luau-compile` (`0.748`), `luau-analyze --mode=strict` (`0.748`), 9 Luau-VM-Test-Suiten (`979` Tests).
+**Audit-Datum:** 2026-12-05 · **Tools:** `scripts/static-security-audit.py` (Source + `--audit-rbxlx`), `luau-compile` (`0.748`), `luau-analyze --mode=strict` (`0.748`), 10 Luau-VM-Test-Suiten (`1,106` Tests), `scripts/marketing-ops.py --validate`.
 
 ---
 
@@ -8,15 +8,16 @@
 
 | Prüfungsbereich | Umfang | Errors | Warnings | Status |
 |---|---|---:|---:|---|
-| Erster-Partei Luau-Quellcode | **`68` `.luau`-Dateien** (`src/`) | **0** | **0** | **PASS** |
+| Erster-Partei Luau-Quellcode | **`73` `.luau`-Dateien** (`src/`) | **0** | **0** | **PASS** |
 | Vendored Open-Source-Bibliotheken | **`10` `.luau`-Dateien** (`Sleitnick/RbxUtil` MIT, `ProfileStore`) | **0** | **0** | **PASS** |
-| RemoteEvent-Vertrag & Client-Methoden | **`56` Keys (`55` in `Remotes.Names`), `11` Client-Controller** | **0** | **0** | **PASS** |
-| Gepackte `.rbxlx`-XML-Datei (`--audit-rbxlx`) | **`78` eingebettete Scripts (`104` Instanzen)** | **0** | **0** | **PASS** |
-| Bytecode-Kompilierung (`luau-compile`) | **`91` `.luau`-Dateien** | **0** | **0** | **PASS** |
-| Strikte Typprüfung (`luau-analyze --mode=strict`) | **`12` pure Module** (inkl. `ArtPalette.luau` & `CosmeticsCatalog.luau`) | **0** | **0** | **PASS** |
-| **Phase-8-Kauf-Rollback-Audit (`HandleReceipt`)** | **`MonetizationService.luau` + `DataService.UnrecordProcessedReceipt`** | **0** | **0** | **FIXED & VERIFIED (`V24-036/037`)** |
+| RemoteEvent-Vertrag & Client-Methoden | **`56` Keys (`55` in `Remotes.Names`), `12` Client-Controller** | **0** | **0** | **PASS** |
+| Gepackte `.rbxlx`-XML-Datei (`--audit-rbxlx`) | **`83` eingebettete Scripts (`109` Instanzen)** | **0** | **0** | **PASS** |
+| Bytecode-Kompilierung (`luau-compile`) | **`97` `.luau`-Dateien** | **0** | **0** | **PASS** |
+| Strikte Typprüfung (`luau-analyze --mode=strict`) | **`14` pure Module** *(+`GrowthExperiments`, `RetentionGoals`)* | **0** | **0** | **PASS** |
+| **Phase-8-Kauf-Rollback-Audit (`HandleReceipt`)** | **`MonetizationService` + `DataService.UnrecordProcessedReceipt`** | **0** | **0** | **FIXED & VERIFIED** |
+| **Phase-9-Growth/Privacy/Invite/Capture-Audit** | No auto-invites, no auto-captures, no scraped emails, `0` In-Game external links, Creator-only analytics | **0** | **0** | **PASS (`V25-023..119`)** |
 
-*(Vollständige Kauf-Sicherheits- und Compliance-Details siehe `COMPLIANCE-AND-SECURITY.md`.)*
+*(Vollständige Kauf-Sicherheits-, Plattform- & Datenschutz-Details siehe `COMPLIANCE-AND-SECURITY.md` & `COMMUNITY-PLAYBOOK.md`.)*
 
 ---
 

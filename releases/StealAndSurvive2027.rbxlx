@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Workspace" referent="RBX000000012FC4A5AA">
+	<Item class="Workspace" referent="RBX00000001610B21DB">
 		<Properties>
 			<string name="Name">Workspace</string>
 			<bool name="FilteringEnabled">true</bool>
@@ -11,12 +11,12 @@
 			<int name="StreamingTargetRadius">512</int>
 			<float name="FallenPartsDestroyHeight">-250</float>
 		</Properties>
-		<Item class="Model" referent="RBX0000000276B68317">
+		<Item class="Model" referent="RBX0000000299507FD8">
 			<Properties>
 				<string name="Name">SS27_StarterSafeZone</string>
 				<token name="ModelStreamingMode">2</token>
 			</Properties>
-			<Item class="Part" referent="RBX00000003C83D4094">
+			<Item class="Part" referent="RBX0000000353E6D0A2">
 				<Properties>
 					<string name="Name">StarterSafeFloor</string>
 					<bool name="Anchored">true</bool>
@@ -53,7 +53,7 @@
 					</CoordinateFrame>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBX00000004B4D05CAF">
+			<Item class="SpawnLocation" referent="RBX000000043EFE5B73">
 				<Properties>
 					<string name="Name">StarterSpawnLocation</string>
 					<bool name="Anchored">true</bool>
@@ -94,23 +94,23 @@
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ReplicatedStorage" referent="RBX00000005E9883D4D">
+	<Item class="ReplicatedStorage" referent="RBX000000056575B5BE">
 		<Properties>
 			<string name="Name">ReplicatedStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX0000000618D72A25">
+		<Item class="Folder" referent="RBX000000069608AF1B">
 			<Properties>
 				<string name="Name">Shared</string>
 			</Properties>
-			<Item class="Folder" referent="RBX00000007F77C5BA1">
+			<Item class="Folder" referent="RBX00000007815ACFF6">
 				<Properties>
 					<string name="Name">Config</string>
 				</Properties>
-				<Item class="Folder" referent="RBX0000000874010DB6">
+				<Item class="Folder" referent="RBX000000082C99390D">
 					<Properties>
 						<string name="Name">CreaturePacks</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX000000096A1EFB78">
+					<Item class="ModuleScript" referent="RBX0000000987DCB07C">
 						<Properties>
 							<string name="Name">Pack02_Realms</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -458,7 +458,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000ABBBD0540">
+					<Item class="ModuleScript" referent="RBX0000000AE310BFDB">
 						<Properties>
 							<string name="Name">Pack03_Cosmos</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -810,7 +810,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000B55127425">
+					<Item class="ModuleScript" referent="RBX0000000B05525963">
 						<Properties>
 							<string name="Name">Pack04_WavesAndSkies</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1168,7 +1168,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000CB5374A8F">
+					<Item class="ModuleScript" referent="RBX0000000CF73AFDBB">
 						<Properties>
 							<string name="Name">Pack05_CyberAndRuins</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1547,7 +1547,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000DDBEE9E0F">
+					<Item class="ModuleScript" referent="RBX0000000DDDB54240">
 						<Properties>
 							<string name="Name">Pack06_LunarAndVoid</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1928,7 +1928,7 @@ return PACK
 						</Properties>
 					</Item>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000E0CD75731">
+				<Item class="ModuleScript" referent="RBX0000000ED0A9EDDC">
 					<Properties>
 						<string name="Name">ArtPalette</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2309,7 +2309,7 @@ return table.freeze(ArtPalette)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000F724AD8CF">
+				<Item class="ModuleScript" referent="RBX0000000F24E6605B">
 					<Properties>
 						<string name="Name">AudioConfig</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2667,7 +2667,7 @@ return table.freeze(SOUNDS)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000108D0EAFC6">
+				<Item class="ModuleScript" referent="RBX00000010771F3C0D">
 					<Properties>
 						<string name="Name">CosmeticsCatalog</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2827,7 +2827,7 @@ return table.freeze(CosmeticsCatalog)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001169BF849C">
+				<Item class="ModuleScript" referent="RBX00000011097C6AD5">
 					<Properties>
 						<string name="Name">Crafting</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3116,7 +3116,7 @@ return table.freeze(Crafting)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000012C1BB5901">
+				<Item class="ModuleScript" referent="RBX00000012F931F077">
 					<Properties>
 						<string name="Name">Creatures</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3678,7 +3678,7 @@ return Creatures
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000013FF2A4200">
+				<Item class="ModuleScript" referent="RBX00000013554031FF">
 					<Properties>
 						<string name="Name">Events</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4283,7 +4283,213 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000145BDFEE21">
+				<Item class="ModuleScript" referent="RBX00000014C0F864C3">
+					<Properties>
+						<string name="Name">GrowthExperiments</string>
+						<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	GrowthExperiments.luau
+	STEAL & SURVIVE 2027 (v2.5.0-rc1 — GLOBAL GROWTH EDITION)
+	Controlled, ethical, non-manipulative A/B experimentation framework (--!strict standalone).
+
+	SAFETY & ETHICS GUARANTEES:
+	  • ALL experiments start with `EnabledInProduction = false` (require explicit creator approval!).
+	  • ZERO monetization-manipulation, spending-pressure, or dark-pattern experiments.
+	  • Stable deterministic variant assignment via pure-Luau FNV-1a integer hash
+	    (`bit32.bxor` + prime mix) so a given player always receives the same variant across servers!
+]]
+
+export type ExperimentArea =
+	"Tutorial"
+	| "Spawn"
+	| "Objective"
+	| "RewardFeedback"
+	| "Navigation"
+	| "Events"
+	| "Discovery"
+
+export type ExperimentDef = {
+	Id: string,
+	Name: string,
+	Area: ExperimentArea,
+	Hypothesis: string,
+	Variants: { string }, -- First entry is always "control"
+	PrimaryMetric: string,
+	GuardrailMetric: string,
+	MinimumSamplePerVariant: number,
+	EnabledInProduction: boolean, -- MUST remain false until authorized!
+	ManipulatesSpending: boolean, -- MUST always be false!
+}
+
+local EXPERIMENTS: { ExperimentDef } = {
+	{
+		Id = "exp_tutorial_presentation_v1",
+		Name = "Tutorial Step Card Compactness",
+		Area = "Tutorial",
+		Hypothesis = "Showing a 1-line visual icon hint beside the golden starter creature raises tutorial completion without crowding mobile screens.",
+		Variants = { "control", "compact_icon_hint" },
+		PrimaryMetric = "tutorial_completion_rate",
+		GuardrailMetric = "bounce_rate_under_60s",
+		MinimumSamplePerVariant = 500,
+		EnabledInProduction = false,
+		ManipulatesSpending = false,
+	},
+	{
+		Id = "exp_spawn_layout_v1",
+		Name = "First-10-Second Spawn Facing & Guide Beam",
+		Area = "Spawn",
+		Hypothesis = "Orienting newcomer camera sightline directly toward the golden Glowfin and base gate lowers <60s first-play bounce rate.",
+		Variants = { "control", "direct_sightline_guide" },
+		PrimaryMetric = "bounce_rate_under_60s",
+		GuardrailMetric = "first_creature_time_sec",
+		MinimumSamplePerVariant = 500,
+		EnabledInProduction = false,
+		ManipulatesSpending = false,
+	},
+	{
+		Id = "exp_objective_clarity_v1",
+		Name = "Next-Goal Tracker Wording",
+		Area = "Objective",
+		Hypothesis = "Action-verb labels ('Grab Creature -> Bring Home') outperform abstract labels in first 5 minutes.",
+		Variants = { "control", "action_verb_labels", "numbered_checklist" },
+		PrimaryMetric = "first_upgrade_within_5m_rate",
+		GuardrailMetric = "avg_session_duration_sec",
+		MinimumSamplePerVariant = 600,
+		EnabledInProduction = false,
+		ManipulatesSpending = false,
+	},
+	{
+		Id = "exp_reward_feedback_v1",
+		Name = "Milestone Celebration Timing",
+		Area = "RewardFeedback",
+		Hypothesis = "Crisp 0.8s burst + gentle chime on first discovery increases Day-1 return intention without motion discomfort.",
+		Variants = { "control", "crisp_fanfare_banner" },
+		PrimaryMetric = "first_session_duration_sec",
+		GuardrailMetric = "reduced_motion_toggle_rate",
+		MinimumSamplePerVariant = 500,
+		EnabledInProduction = false,
+		ManipulatesSpending = false,
+	},
+	{
+		Id = "exp_navigation_guidance_v1",
+		Name = "Biome Waypoint Distance Labels",
+		Area = "Navigation",
+		Hypothesis = "Showing compact stud distance badges toward nearby biomes increases exploration of 2+ biomes in first 15 min.",
+		Variants = { "control", "stud_distance_pills" },
+		PrimaryMetric = "biomes_visited_first_15m",
+		GuardrailMetric = "client_fps_p10",
+		MinimumSamplePerVariant = 500,
+		EnabledInProduction = false,
+		ManipulatesSpending = false,
+	},
+	{
+		Id = "exp_event_presentation_v1",
+		Name = "Live Event Pre-Warning Lead Time",
+		Area = "Events",
+		Hypothesis = "A calm 20-second neutral heads-up banner yields higher cooperative boss participation than a 10-second start notice.",
+		Variants = { "control", "calm_20s_notice" },
+		PrimaryMetric = "event_participation_rate",
+		GuardrailMetric = "avg_session_duration_sec",
+		MinimumSamplePerVariant = 500,
+		EnabledInProduction = false,
+		ManipulatesSpending = false,
+	},
+	{
+		Id = "exp_creature_discovery_fx_v1",
+		Name = "Codex Discovery Preview Badge",
+		Area = "Discovery",
+		Hypothesis = "Displaying a clean 'NEW SPECIES #X/100' badge on catch encourages longer codex collection runs.",
+		Variants = { "control", "codex_counter_badge" },
+		PrimaryMetric = "d1_retention_rate",
+		GuardrailMetric = "client_fps_p10",
+		MinimumSamplePerVariant = 800,
+		EnabledInProduction = false,
+		ManipulatesSpending = false,
+	},
+}
+
+local BY_ID: { [string]: ExperimentDef } = {}
+for _, exp in ipairs(EXPERIMENTS) do
+	BY_ID[exp.Id] = exp
+end
+
+--- Deterministic 32-bit FNV-1a hash (pure integer math, identical across servers & runs).
+local function fnv1a32(input: string): number
+	local hash = 2166136261
+	for i = 1, #input do
+		hash = bit32.bxor(hash, string.byte(input, i))
+		-- Multiply by FNV prime 16777619 mod 2^32 safely without float precision loss
+		local lo = bit32.band(hash, 0xFFFF) * 16777619
+		local hi = bit32.band(bit32.rshift(hash, 16) * 16777619, 0xFFFF) * 65536
+		hash = bit32.band(lo + hi, 0xFFFFFFFF)
+	end
+	return hash
+end
+
+local GrowthExperiments = {
+	All = EXPERIMENTS,
+}
+
+function GrowthExperiments.Get(experimentId: string): ExperimentDef?
+	return BY_ID[experimentId]
+end
+
+function GrowthExperiments.GetActiveCount(): number
+	local n = 0
+	for _, exp in ipairs(EXPERIMENTS) do
+		if exp.EnabledInProduction then
+			n += 1
+		end
+	end
+	return n
+end
+
+--- Returns the deterministic variant for `(userId, experimentId)`.
+--- When `allowInactiveForTesting` is false/omitted and `EnabledInProduction == false`,
+--- ALWAYS returns `"control"` so unauthorized experiments never affect live players!
+function GrowthExperiments.AssignVariant(
+	userId: number,
+	experimentId: string,
+	allowInactiveForTesting: boolean?
+): string
+	local exp = BY_ID[experimentId]
+	if not exp or #exp.Variants == 0 then
+		return "control"
+	end
+	if not exp.EnabledInProduction and allowInactiveForTesting ~= true then
+		return exp.Variants[1] -- Always safe "control"
+	end
+	if type(userId) ~= "number" or userId ~= userId then
+		return exp.Variants[1]
+	end
+	local bucket = fnv1a32(`{experimentId}:{math.floor(userId)}`)
+	local idx = (bucket % #exp.Variants) + 1
+	return exp.Variants[idx]
+end
+
+function GrowthExperiments.ValidateEthicalRules(): (boolean, string?)
+	for _, exp in ipairs(EXPERIMENTS) do
+		if exp.ManipulatesSpending then
+			return false, `Experiment {exp.Id} violates non-manipulation rule`
+		end
+		if exp.Variants[1] ~= "control" then
+			return false, `Experiment {exp.Id} must have 'control' as first variant`
+		end
+		if #exp.Variants < 2 then
+			return false, `Experiment {exp.Id} requires at least 2 variants`
+		end
+		if exp.MinimumSamplePerVariant < 100 then
+			return false, `Experiment {exp.Id} sample size too low for valid inference`
+		end
+	end
+	return true, nil
+end
+
+return table.freeze(GrowthExperiments)
+]]></ProtectedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX00000015DB58B270">
 					<Properties>
 						<string name="Name">Localization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4316,6 +4522,7 @@ local SUPPORTED_ORDER: { string } = {
 	"pt",
 	"it",
 	"tr",
+	"pl",
 	"sq",
 	"ar",
 	"ja",
@@ -4372,6 +4579,13 @@ local LOCALE_META: { [string]: LocaleMeta } = {
 		EnglishName = "Turkish",
 		IsRTL = false,
 		RobloxPrefixes = { "tr" },
+	},
+	pl = {
+		Code = "pl",
+		NativeName = "Polski",
+		EnglishName = "Polish",
+		IsRTL = false,
+		RobloxPrefixes = { "pl" },
 	},
 	sq = {
 		Code = "sq",
@@ -4736,13 +4950,119 @@ local STRINGS: { [string]: { [string]: string } } = {
 		access_reduced_motion = "Kurangi Gerakan",
 		access_ui_scale = "Skala UI",
 	},
+	pl = {
+		nav_base = "BAZA",
+		nav_codex = "KODEKS",
+		nav_fuse = "FUZJA",
+		nav_quests = "MISJE",
+		nav_shop = "SKLEP",
+		nav_menu = "MENU",
+		hud_vault = "SKARBIEC",
+		hud_shield_ready = "GOTOWA (F)",
+		hud_defend = "BROŃ",
+		hud_skip = "POMIŃ",
+		hud_goal = "CEL",
+		hud_friends_bonus = "+{pct}% ZNAJOMI",
+		hud_hype_active = "HYPE SERWERA 2X!",
+		shop_fair_promise = "100% kosmetyki i wspólna zabawa. Zero Pay-to-Win • Zero płatnych lootboxów!",
+		tut_welcome = "Złap świecącego Złotego Glowfina tuż za swoją bramą!",
+		quest_claim = "ODBIERZ!",
+		quest_claimed = "ODEBRANO ✓",
+		pvp_opt_in = "Arena PvP (Opcjonalna)",
+		clan_title = "KLAN I DRUŻYNA",
+		craft_title = "KUŹNIA CRAFT",
+		world_title = "ŚWIATY (12)",
+		access_title = "DOSTĘPNOŚĆ",
+		access_colorblind = "Tryb dla daltonistów",
+		access_reduced_motion = "Mniej ruchu",
+		access_ui_scale = "Skala UI",
+	},
+}
+
+-- Phase 9 (v2.5.0-rc1): Growth, Social, Co-op, Live Event & Discovery keys across all 13 languages
+local GROWTH_STRINGS: { [string]: { [string]: string } } = {
+	en = { social_invite = "INVITE FRIENDS", social_party = "PARTY", highlight_capture = "SAVE MOMENT", event_global = "GLOBAL EVENT", coop_title = "CO-OP MISSIONS", challenge_weekly = "WEEKLY", challenge_monthly = "MONTHLY", desc_tagline = "Collect 100 creatures, evolve & build — 0% Pay-to-Win!" },
+	de = { social_invite = "FREUNDE EINLADEN", social_party = "GRUPPE", highlight_capture = "MOMENT SPEICHERN", event_global = "WELT-EVENT", coop_title = "KOOP-MISSIONEN", challenge_weekly = "WÖCHENTLICH", challenge_monthly = "MONATLICH", desc_tagline = "Sammle 100 Kreaturen, entwickle & baue — 0 % Pay-to-Win!" },
+	es = { social_invite = "INVITAR AMIGOS", social_party = "GRUPO", highlight_capture = "GUARDAR FOTO", event_global = "EVENTO GLOBAL", coop_title = "MISIONES COOP", challenge_weekly = "SEMANAL", challenge_monthly = "MENSUAL", desc_tagline = "¡Colecciona 100 criaturas y evoluciona — 0% Pay-to-Win!" },
+	pt = { social_invite = "CONVIDAR AMIGOS", social_party = "GRUPO", highlight_capture = "SALVAR MOMENTO", event_global = "EVENTO GLOBAL", coop_title = "MISSÕES COOP", challenge_weekly = "SEMANAL", challenge_monthly = "MENSAL", desc_tagline = "Colecione 100 criaturas e evolua — 0% Pay-to-Win!" },
+	fr = { social_invite = "INVITER DES AMIS", social_party = "GROUPE", highlight_capture = "CAPTURER", event_global = "ÉVÉNEMENT MONDIAL", coop_title = "MISSIONS COOP", challenge_weekly = "HEBDO", challenge_monthly = "MENSUEL", desc_tagline = "Collectionnez 100 créatures et évoluez — 0% Pay-to-Win !" },
+	it = { social_invite = "INVITA AMICI", social_party = "SQUADRA", highlight_capture = "SALVA MOMENTO", event_global = "EVENTO GLOBALE", coop_title = "MISSIONI COOP", challenge_weekly = "SETTIMANALE", challenge_monthly = "MENSILE", desc_tagline = "Colleziona 100 creature ed evolvi — 0% Pay-to-Win!" },
+	tr = { social_invite = "ARKADAŞ DAVET ET", social_party = "GRUP", highlight_capture = "ANI KAYDET", event_global = "KÜRESEL ETKİNLİK", coop_title = "İŞBİRLİĞİ", challenge_weekly = "HAFTALIK", challenge_monthly = "AYLIK", desc_tagline = "100 yaratık topla ve geliştir — %0 Pay-to-Win!" },
+	pl = { social_invite = "ZAPROŚ ZNAJOMYCH", social_party = "DRUŻYNA", highlight_capture = "ZAPISZ CHWILĘ", event_global = "WYDARZENIE", coop_title = "MISJE KOOP", challenge_weekly = "TYGODNIOWE", challenge_monthly = "MIESIĘCZNE", desc_tagline = "Zbierz 100 stworzeń i ewoluuj — 0% Pay-to-Win!" },
+	sq = { social_invite = "FTO MIQ", social_party = "GRUPI", highlight_capture = "RUAJ MOMENTIN", event_global = "EVENT GLOBAL", coop_title = "MISIONE KOOP", challenge_weekly = "JAVORE", challenge_monthly = "MUJORE", desc_tagline = "Mblidh 100 krijesa dhe evoluo — 0% Pay-to-Win!" },
+	ar = { social_invite = "دعوة أصدقاء", social_party = "فريق", highlight_capture = "حفظ اللحظة", event_global = "حدث عالمي", coop_title = "مهام تعاونية", challenge_weekly = "أسبوعي", challenge_monthly = "شهري", desc_tagline = "اجمع 100 مخلوق وطوّر قاعدتك — بدون دفع للفوز!" },
+	ja = { social_invite = "フレンド招待", social_party = "パーティ", highlight_capture = "瞬間を保存", event_global = "グローバルイベント", coop_title = "協力ミッション", challenge_weekly = "週間", challenge_monthly = "月間", desc_tagline = "100体のクリーチャーを集めて進化 — 無課金で完全公平！" },
+	ko = { social_invite = "친구 초대", social_party = "파티", highlight_capture = "순간 저장", event_global = "글로벌 이벤트", coop_title = "협동 미션", challenge_weekly = "주간", challenge_monthly = "월간", desc_tagline = "100종의 크리처를 수집하고 진화 — 0% Pay-to-Win!" },
+	id = { social_invite = "UNDANG TEMAN", social_party = "GRUP", highlight_capture = "SIMPAN MOMEN", event_global = "ACARA GLOBAL", coop_title = "MISI KOOP", challenge_weekly = "MINGGUAN", challenge_monthly = "BULANAN", desc_tagline = "Kumpulkan 100 makhluk & evolusi — 0% Pay-to-Win!" },
+}
+for code, extras in pairs(GROWTH_STRINGS) do
+	local bucket = STRINGS[code]
+	if bucket then
+		for k, v in pairs(extras) do
+			bucket[k] = v
+		end
+	end
+end
+
+-- Locales transparently flagged for native-speaker QA review before final launch
+local NATIVE_REVIEW_REQUIRED: { [string]: boolean } = {
+	en = false,
+	de = false,
+	es = true,
+	pt = true,
+	fr = true,
+	it = true,
+	tr = true,
+	pl = true,
+	sq = true,
+	ar = true,
+	ja = true,
+	ko = true,
+	id = true,
 }
 
 local Localization = {
 	SupportedOrder = SUPPORTED_ORDER,
 	Meta = LOCALE_META,
 	Strings = STRINGS,
+	NativeReviewRequired = NATIVE_REVIEW_REQUIRED,
 }
+
+function Localization.NeedsNativeReview(code: string): boolean
+	return NATIVE_REVIEW_REQUIRED[code] == true
+end
+
+local function csvEscape(val: string): string
+	local escaped = string.gsub(val, '"', '""')
+	return `"{escaped}"`
+end
+
+--- Exports an RFC-4180 UTF-8 CSV compatible with Roblox Creator Hub LocalizationTable import!
+function Localization.ExportRobloxCsv(): string
+	local header = { "Key", "Context", "Example", "Source" }
+	for _, code in ipairs(SUPPORTED_ORDER) do
+		if code ~= "en" then
+			table.insert(header, code)
+		end
+	end
+	local lines = { table.concat(header, ",") }
+	local keys = {}
+	for k in pairs(STRINGS.en) do
+		table.insert(keys, k)
+	end
+	table.sort(keys)
+	for _, k in ipairs(keys) do
+		local row = { csvEscape(k), csvEscape("UI"), csvEscape(""), csvEscape(STRINGS.en[k] or "") }
+		for _, code in ipairs(SUPPORTED_ORDER) do
+			if code ~= "en" then
+				local v = (STRINGS[code] and STRINGS[code][k]) or STRINGS.en[k] or ""
+				table.insert(row, csvEscape(v))
+			end
+		end
+		table.insert(lines, table.concat(row, ","))
+	end
+	return table.concat(lines, "\n") .. "\n"
+end
 
 function Localization.IsSupported(code: string): boolean
 	return LOCALE_META[code] ~= nil
@@ -4791,7 +5111,7 @@ return table.freeze(Localization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000158B8182D7">
+				<Item class="ModuleScript" referent="RBX00000016991B31DE">
 					<Properties>
 						<string name="Name">Monetization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5303,7 +5623,7 @@ return table.freeze(Monetization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000016CE0571A4">
+				<Item class="ModuleScript" referent="RBX0000001725B6D540">
 					<Properties>
 						<string name="Name">Quests</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5709,7 +6029,7 @@ return table.freeze(Quests)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000017F2D34949">
+				<Item class="ModuleScript" referent="RBX000000185999DD87">
 					<Properties>
 						<string name="Name">Rarities</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5959,7 +6279,142 @@ return table.freeze(Rarities)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000018466E9C1C">
+				<Item class="ModuleScript" referent="RBX000000197253EC9B">
+					<Properties>
+						<string name="Name">RetentionGoals</string>
+						<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	RetentionGoals.luau
+	STEAL & SURVIVE 2027 (v2.5.0-rc1 — GLOBAL GROWTH EDITION)
+	Sustainable, 100% Free-to-Play long-term retention goals & First-Session 30-Minute Blueprint
+	(--!strict standalone).
+
+	Covers:
+	  • Weekly Challenges (fair 7-day window, zero spending requirement)
+	  • Monthly Collection Objectives (seasonal exploration & codex goals)
+	  • Career Milestones, Exploration Achievements, Evolution & Base Goals
+	  • Cooperative Missions (2-Player & 4-Player optional — solo players never blocked!)
+	  • First-Session 30-Minute Funnel (10s / 60s / 5m / 15m / 30m — aligned with Roblox
+	    June 2026 Discovery bounce-rate & 28-day retention signals!)
+]]
+
+export type GoalCadence =
+	"Weekly"
+	| "Monthly"
+	| "Career"
+	| "Exploration"
+	| "Evolution"
+	| "Base"
+	| "Coop2P"
+	| "Coop4P"
+
+export type RetentionGoalDef = {
+	Id: string,
+	Cadence: GoalCadence,
+	Title: string,
+	Description: string,
+	TargetCount: number,
+	RewardEnergy: number,
+	RewardShards: number,
+	RequiresRobux: boolean, -- MUST always be false!
+	SoloCompletable: boolean,
+}
+
+export type FunnelStageDef = {
+	Id: string,
+	WindowLabel: string,
+	TargetMaxSeconds: number,
+	Objective: string,
+	TelemetryKey: string,
+}
+
+local GOALS: { RetentionGoalDef } = {
+	-- Weekly challenges
+	{ Id = "wk_collect_15", Cadence = "Weekly", Title = "Weekly Collector", Description = "Bring 15 wild creatures back to your base this week.", TargetCount = 15, RewardEnergy = 1800, RewardShards = 25, RequiresRobux = false, SoloCompletable = true },
+	{ Id = "wk_evolve_2", Cadence = "Weekly", Title = "Weekly Evolutionist", Description = "Complete 2 deterministic 3-to-1 evolutions.", TargetCount = 2, RewardEnergy = 2400, RewardShards = 35, RequiresRobux = false, SoloCompletable = true },
+	{ Id = "wk_events_3", Cadence = "Weekly", Title = "Storm Survivor", Description = "Participate in 3 server live events.", TargetCount = 3, RewardEnergy = 2000, RewardShards = 30, RequiresRobux = false, SoloCompletable = true },
+
+	-- Monthly collection objectives
+	{ Id = "mo_codex_20", Cadence = "Monthly", Title = "Monthly Codex Scholar", Description = "Register 20 unique creature species in your Codex.", TargetCount = 20, RewardEnergy = 5000, RewardShards = 70, RequiresRobux = false, SoloCompletable = true },
+	{ Id = "mo_biomes_all", Cadence = "Monthly", Title = "Four-Biome Explorer", Description = "Collect creatures across all 4 main biomes.", TargetCount = 4, RewardEnergy = 4000, RewardShards = 55, RequiresRobux = false, SoloCompletable = true },
+
+	-- Career milestones
+	{ Id = "car_codex_50", Cadence = "Career", Title = "Halfway Legend (50/100)", Description = "Discover 50 of the 100 original creature species.", TargetCount = 50, RewardEnergy = 12000, RewardShards = 120, RequiresRobux = false, SoloCompletable = true },
+	{ Id = "car_codex_100", Cadence = "Career", Title = "Grand Archivist (100/100)", Description = "Complete the entire 100-species Creature Codex.", TargetCount = 100, RewardEnergy = 35000, RewardShards = 300, RequiresRobux = false, SoloCompletable = true },
+
+	-- Exploration achievements
+	{ Id = "exp_relics_4", Cadence = "Exploration", Title = "Relic Seeker", Description = "Find all 4 hidden cliffside exploration relics.", TargetCount = 4, RewardEnergy = 3200, RewardShards = 45, RequiresRobux = false, SoloCompletable = true },
+	{ Id = "exp_skybridges", Cadence = "Exploration", Title = "Skybridge Runner", Description = "Cross elevated skybridges connecting biome ridges.", TargetCount = 4, RewardEnergy = 1500, RewardShards = 20, RequiresRobux = false, SoloCompletable = true },
+
+	-- Evolution & Base customization goals
+	{ Id = "evo_mk3_first", Cadence = "Evolution", Title = "Apex Awakening", Description = "Evolve any creature all the way to Stage 3 (Mk.III).", TargetCount = 1, RewardEnergy = 4500, RewardShards = 60, RequiresRobux = false, SoloCompletable = true },
+	{ Id = "base_floor_3", Cadence = "Base", Title = "Citadel Architect", Description = "Expand your HQ base to Floor 3 (Citadel tier).", TargetCount = 3, RewardEnergy = 6000, RewardShards = 75, RequiresRobux = false, SoloCompletable = true },
+	{ Id = "base_theme_swap", Cadence = "Base", Title = "Fresh Coat of Paint", Description = "Unlock & equip any earnable visual base theme.", TargetCount = 1, RewardEnergy = 1200, RewardShards = 15, RequiresRobux = false, SoloCompletable = true },
+
+	-- Optional Cooperative Missions (2-Player & 4-Player — bonus fun, never blocks solo!)
+	{ Id = "coop2_duo_hunt", Cadence = "Coop2P", Title = "Duo Creature Hunt", Description = "Team up with 1 friend to deposit 6 creatures together.", TargetCount = 6, RewardEnergy = 1600, RewardShards = 22, RequiresRobux = false, SoloCompletable = false },
+	{ Id = "coop2_shield_watch", Cadence = "Coop2P", Title = "Neighborhood Watch", Description = "Defend bases during a shared server storm together.", TargetCount = 2, RewardEnergy = 1400, RewardShards = 18, RequiresRobux = false, SoloCompletable = false },
+	{ Id = "coop4_squad_boss", Cadence = "Coop4P", Title = "Four-Player Titan Takedown", Description = "Clear a co-op Void Titan encounter in a 4-player party.", TargetCount = 4, RewardEnergy = 3500, RewardShards = 48, RequiresRobux = false, SoloCompletable = false },
+	{ Id = "coop4_biome_rally", Cadence = "Coop4P", Title = "Grand Biome Rally", Description = "Party members visit 4 distinct biomes in one session.", TargetCount = 4, RewardEnergy = 2800, RewardShards = 36, RequiresRobux = false, SoloCompletable = false },
+}
+
+-- First-Session 30-Minute Optimization Blueprint (measured server-side; zero fabricated retention!)
+local FIRST_SESSION_FUNNEL: { FunnelStageDef } = {
+	{ Id = "fs_10s", WindowLabel = "First 10 Seconds", TargetMaxSeconds = 10, Objective = "Attractive daylight spawn, safe movement, clear sightline to starter creature & base.", TelemetryKey = "spawn_ready" },
+	{ Id = "fs_60s", WindowLabel = "First 60 Seconds", TargetMaxSeconds = 60, Objective = "Pick up glowing starter Golden Glowfin, first meaningful reward, tutorial step 1.", TelemetryKey = "first_creature_collected" },
+	{ Id = "fs_5m", WindowLabel = "First 5 Minutes", TargetMaxSeconds = 300, Objective = "Collect vault income, buy first base upgrade, deploy 2nd creature, discover first biome.", TelemetryKey = "first_base_upgrade" },
+	{ Id = "fs_15m", WindowLabel = "First 15 Minutes", TargetMaxSeconds = 900, Objective = "Multiple new species, first live event or 10-min Explorer Milestone, optional wave/party.", TelemetryKey = "session_10m_milestone" },
+	{ Id = "fs_30m", WindowLabel = "First 30 Minutes", TargetMaxSeconds = 1800, Objective = "Visible base progression, first 3-to-1 evolution preview, clear weekly/codex goals.", TelemetryKey = "session_30m_engaged" },
+}
+
+local BY_ID: { [string]: RetentionGoalDef } = {}
+for _, g in ipairs(GOALS) do
+	BY_ID[g.Id] = g
+end
+
+local RetentionGoals = {
+	All = GOALS,
+	FirstSessionFunnel = FIRST_SESSION_FUNNEL,
+}
+
+function RetentionGoals.Get(id: string): RetentionGoalDef?
+	return BY_ID[id]
+end
+
+function RetentionGoals.GetByCadence(cadence: GoalCadence): { RetentionGoalDef }
+	local out: { RetentionGoalDef } = {}
+	for _, g in ipairs(GOALS) do
+		if g.Cadence == cadence then
+			table.insert(out, g)
+		end
+	end
+	return out
+end
+
+function RetentionGoals.ValidateAllFreeAndFair(): (boolean, string?)
+	local soloCount = 0
+	for _, g in ipairs(GOALS) do
+		if g.RequiresRobux then
+			return false, `Goal {g.Id} must NEVER require Robux`
+		end
+		if g.TargetCount <= 0 or g.RewardEnergy <= 0 or g.RewardShards <= 0 then
+			return false, `Goal {g.Id} has invalid target or reward`
+		end
+		if g.SoloCompletable then
+			soloCount += 1
+		end
+	end
+	if soloCount < 10 then
+		return false, "Solo players must have full core progression goals"
+	end
+	return true, nil
+end
+
+return table.freeze(RetentionGoals)
+]]></ProtectedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX0000001A80C9DA3A">
 					<Properties>
 						<string name="Name">Seasons</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6066,7 +6521,7 @@ return table.freeze(Seasons)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000019F9F7576D">
+				<Item class="ModuleScript" referent="RBX0000001B76699B49">
 					<Properties>
 						<string name="Name">TutorialData</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6834,7 +7289,7 @@ return table.freeze(TutorialData)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001AA9968E79">
+				<Item class="ModuleScript" referent="RBX0000001C6E3E3E6E">
 					<Properties>
 						<string name="Name">Upgrades</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7303,7 +7758,7 @@ return table.freeze(Upgrades)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001B7921E72B">
+				<Item class="ModuleScript" referent="RBX0000001D3EE344D3">
 					<Properties>
 						<string name="Name">Worlds</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7712,11 +8167,11 @@ return table.freeze(Worlds)
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001CF728FEBC">
+			<Item class="Folder" referent="RBX0000001EFFEDBBA4">
 				<Properties>
 					<string name="Name">Net</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001D1E87AF5D">
+				<Item class="ModuleScript" referent="RBX0000001FC6F21931">
 					<Properties>
 						<string name="Name">Remotes</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7849,11 +8304,11 @@ return Remotes
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001E97A39B18">
+			<Item class="Folder" referent="RBX00000020D45AFA7F">
 				<Properties>
 					<string name="Name">Procedural</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001FBF8E102E">
+				<Item class="ModuleScript" referent="RBX00000021B8325041">
 					<Properties>
 						<string name="Name">CreatureModelBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9434,11 +9889,11 @@ return CreatureModelBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000209420B1A7">
+			<Item class="Folder" referent="RBX000000224005DA93">
 				<Properties>
 					<string name="Name">Util</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000021BC5379B5">
+				<Item class="ModuleScript" referent="RBX0000002393B14079">
 					<Properties>
 						<string name="Name">BudgetTracker</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9798,7 +10253,7 @@ return BudgetTracker
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000022ADD259B5">
+				<Item class="ModuleScript" referent="RBX0000002476FD1AEE">
 					<Properties>
 						<string name="Name">EconomyCalc</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10142,7 +10597,7 @@ return EconomyCalc
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000233C3A1964">
+				<Item class="ModuleScript" referent="RBX000000257B082E25">
 					<Properties>
 						<string name="Name">MathUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10279,7 +10734,7 @@ return MathUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000024758690CE">
+				<Item class="ModuleScript" referent="RBX0000002605D6135F">
 					<Properties>
 						<string name="Name">ObjectPool</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10420,7 +10875,7 @@ return ObjectPool
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000025277C9EA5">
+				<Item class="ModuleScript" referent="RBX000000270FD2833D">
 					<Properties>
 						<string name="Name">Resilience</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10886,7 +11341,7 @@ return Resilience
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000026BCF9C69D">
+				<Item class="ModuleScript" referent="RBX000000285017991A">
 					<Properties>
 						<string name="Name">Sanitizer</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10997,11 +11452,11 @@ return Sanitizer
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX00000027E2AB6B78">
+			<Item class="Folder" referent="RBX0000002916A221DF">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000028D5A3D2C4">
+				<Item class="ModuleScript" referent="RBX0000002AA30932B5">
 					<Properties>
 						<string name="Name">Option</string>
 						<ProtectedString name="Source"><![CDATA[-- Option
@@ -11496,7 +11951,7 @@ return (Option :: any) :: {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000298640AE18">
+				<Item class="ModuleScript" referent="RBX0000002BB6CFA2F1">
 					<Properties>
 						<string name="Name">PID</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -11697,7 +12152,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002A64A3598C">
+				<Item class="ModuleScript" referent="RBX0000002C51DE010C">
 					<Properties>
 						<string name="Name">Shake</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -12235,7 +12690,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002B5B38128E">
+				<Item class="ModuleScript" referent="RBX0000002DD6C74228">
 					<Properties>
 						<string name="Name">Signal</string>
 						<ProtectedString name="Source"><![CDATA[-- -----------------------------------------------------------------------------
@@ -12673,7 +13128,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002CABC05A51">
+				<Item class="ModuleScript" referent="RBX0000002E745D23E2">
 					<Properties>
 						<string name="Name">spr</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13517,7 +13972,7 @@ return table.freeze(spr)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002D8168EAA9">
+				<Item class="ModuleScript" referent="RBX0000002F02E8075B">
 					<Properties>
 						<string name="Name">Spring</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13620,7 +14075,7 @@ return Spring
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002E3CC8805D">
+				<Item class="ModuleScript" referent="RBX00000030BE514111">
 					<Properties>
 						<string name="Name">TableUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -14564,7 +15019,7 @@ return TableUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002F51192E62">
+				<Item class="ModuleScript" referent="RBX00000031AC8B1DCB">
 					<Properties>
 						<string name="Name">TaskQueue</string>
 						<ProtectedString name="Source"><![CDATA[-- TaskQueue
@@ -14667,7 +15122,7 @@ return TaskQueue
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000307BB9C5B4">
+				<Item class="ModuleScript" referent="RBX000000322DA1C1CE">
 					<Properties>
 						<string name="Name">Trove</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -15461,7 +15916,7 @@ return {
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBX00000031EE8E2244">
+			<Item class="ModuleScript" referent="RBX00000033D2E22357">
 				<Properties>
 					<string name="Name">Constants</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -15474,8 +15929,18 @@ return {
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "2.4.0-rc1",
+	GAME_VERSION = "2.5.0-rc1",
 	DATA_SCHEMA_VERSION = 4,
+
+	-- Phase 9 (v2.5.0-rc1): Safe, abuse-resistant friend invite & capture limits
+	INVITE_MAX_DAILY_REWARDS = 3, -- Anti-abuse cap: max 3 rewarded invite joins per day
+	INVITE_MIN_PLAYTIME_SECONDS = 300, -- Invited friend must genuinely play >= 5 min
+	INVITE_ACCOUNT_MIN_AGE_DAYS = 7, -- Discourages throwaway alt accounts
+	INVITE_PROMPT_COOLDOWN_SECONDS = 30, -- Prevents accidental invite spam
+	INVITE_LAUNCH_DATA_MAX_CHARS = 200, -- Official Roblox ExperienceInviteOptions limit
+	CAPTURE_COOLDOWN_SECONDS = 15, -- Optional player-initiated CaptureService throttle
+	HIGHLIGHT_COOLDOWN_SECONDS = 8, -- Server highlight broadcast throttle (zero spam)
+	MAX_ACTIVE_LIVE_CAMPAIGNS = 3, -- Performance guardrail for concurrent global events
 
 	-- Official 2026 Roblox monetization reference constants (verified 2026-12-04; non-guaranteed rates!)
 	ROBLOX_MARKETPLACE_FEE_RATE = 0.30, -- 30% flat fee -> creator nets 70%
@@ -15667,7 +16132,7 @@ return table.freeze(Constants)
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX00000032C9DEE4E6">
+			<Item class="ModuleScript" referent="RBX0000003439503E23">
 				<Properties>
 					<string name="Name">Types</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -16019,11 +16484,11 @@ return {}
 				</Properties>
 			</Item>
 		</Item>
-		<Item class="Folder" referent="RBX000000334ADEE443">
+		<Item class="Folder" referent="RBX00000035CB8685F4">
 			<Properties>
 				<string name="Name">UI</string>
 			</Properties>
-			<Item class="ModuleScript" referent="RBX00000034F61D4862">
+			<Item class="ModuleScript" referent="RBX00000036C54D28CD">
 				<Properties>
 					<string name="Name">Components</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -16623,7 +17088,7 @@ return Components
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX00000035D78F6643">
+			<Item class="ModuleScript" referent="RBX00000037E1A3A909">
 				<Properties>
 					<string name="Name">Theme</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -16714,12 +17179,12 @@ return table.freeze(Theme)
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerScriptService" referent="RBX00000036953A93BD">
+	<Item class="ServerScriptService" referent="RBX000000384E54E400">
 		<Properties>
 			<string name="Name">ServerScriptService</string>
 			<bool name="LoadStringEnabled">false</bool>
 		</Properties>
-		<Item class="Script" referent="RBX0000003714099C9C">
+		<Item class="Script" referent="RBX000000397ADDF687">
 			<Properties>
 				<string name="Name">Server</string>
 				<ProtectedString name="Source"><![CDATA[--!strict
@@ -16755,6 +17220,8 @@ local Services = script:WaitForChild("Services")
 local AuditLogService = require(Services:WaitForChild("AuditLogService"))
 local RevenueAnalyticsService = require(Services:WaitForChild("RevenueAnalyticsService"))
 local RetentionService = require(Services:WaitForChild("RetentionService"))
+local HighlightService = require(Services:WaitForChild("HighlightService"))
+local LiveEventCampaignService = require(Services:WaitForChild("LiveEventCampaignService"))
 local SecurityService = require(Services:WaitForChild("SecurityService"))
 local DataService = require(Services:WaitForChild("DataService"))
 local AnalyticsWrapper = require(Services:WaitForChild("AnalyticsServiceWrapper"))
@@ -18204,6 +18671,7 @@ local function onPlayerRemoving(player: Player)
 	MonetizationService.CleanupPlayer(uid)
 	RevenueAnalyticsService.RecordPlayerLeave(uid)
 	RetentionService.CleanupPlayer(uid)
+	HighlightService.CleanupPlayer(uid)
 	QuestService.CleanupPlayer(uid)
 	FeedbackService.CleanupPlayer(uid)
 	MatchmakingService.CleanupPlayer(uid)
@@ -18462,11 +18930,11 @@ print(
 ]]></ProtectedString>
 				<bool name="Disabled">false</bool>
 			</Properties>
-			<Item class="Folder" referent="RBX00000038A8F6EE91">
+			<Item class="Folder" referent="RBX0000003A4971734D">
 				<Properties>
 					<string name="Name">Services</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000003990697D3C">
+				<Item class="ModuleScript" referent="RBX0000003BE06A61EE">
 					<Properties>
 						<string name="Name">AnalyticsServiceWrapper</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18628,7 +19096,7 @@ return AnalyticsWrapper
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003ADC10E2EA">
+				<Item class="ModuleScript" referent="RBX0000003C3D2E3DFB">
 					<Properties>
 						<string name="Name">AuditLogService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18793,7 +19261,7 @@ return AuditLogService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003B67A1C090">
+				<Item class="ModuleScript" referent="RBX0000003D2839780A">
 					<Properties>
 						<string name="Name">BaseService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -20375,7 +20843,7 @@ return BaseService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003CB226B044">
+				<Item class="ModuleScript" referent="RBX0000003E8D11EB61">
 					<Properties>
 						<string name="Name">ClanService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -20642,7 +21110,7 @@ return ClanService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003DA8C8D32F">
+				<Item class="ModuleScript" referent="RBX0000003FDBCC58E9">
 					<Properties>
 						<string name="Name">CraftingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -20783,7 +21251,7 @@ return CraftingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003E191B710F">
+				<Item class="ModuleScript" referent="RBX0000004014F72249">
 					<Properties>
 						<string name="Name">CreatureService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21771,7 +22239,7 @@ return CreatureService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003F63EC0C06">
+				<Item class="ModuleScript" referent="RBX000000412C42E0C2">
 					<Properties>
 						<string name="Name">CrossServerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22986,7 +23454,7 @@ return CrossServerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000040BCBE0261">
+				<Item class="ModuleScript" referent="RBX000000421ADF1557">
 					<Properties>
 						<string name="Name">DataService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24086,7 +24554,7 @@ return DataService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000041E3D07202">
+				<Item class="ModuleScript" referent="RBX00000043172A0EC3">
 					<Properties>
 						<string name="Name">EconomyLedgerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24448,7 +24916,7 @@ return EconomyLedgerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000042ED5ED858">
+				<Item class="ModuleScript" referent="RBX000000441785A3CA">
 					<Properties>
 						<string name="Name">EventService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25286,7 +25754,7 @@ return EventService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004361F1D534">
+				<Item class="ModuleScript" referent="RBX00000045FA771BDA">
 					<Properties>
 						<string name="Name">FeedbackService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25390,7 +25858,265 @@ return FeedbackService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000044CB67DCD3">
+				<Item class="ModuleScript" referent="RBX000000463E830BF9">
+					<Properties>
+						<string name="Name">HighlightService</string>
+						<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	HighlightService.luau
+	STEAL & SURVIVE 2027 (v2.5.0-rc1 — GLOBAL GROWTH EDITION)
+	Server-authoritative Viral Gameplay Moment & Shareable Highlight Engine.
+
+	Tracks memorable organic gameplay events across 9 categories:
+	  1. LegendaryDiscovery     2. RareMutation          3. SpectacularEvolution
+	  4. BaseDefenseVictory     5. CoopBossVictory       6. HiddenBiomeDiscovery
+	  7. CollectionMilestone    8. SeasonalReward        9. BaseUpgradeMilestone
+
+	ETHICS & PERFORMANCE GUARANTEES:
+	  • Rate-limited per player (`Constants.HIGHLIGHT_COOLDOWN_SECONDS = 8s`) — zero spam or network flood!
+	  • Ring-buffered history (max 40 recent server highlights) — bounded O(1) memory.
+	  • NEVER records players or publishes screenshots automatically! Only sets
+	    `CaptureSuggested = true` so the client may show an optional screenshot button.
+]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+
+export type HighlightKind =
+	"LegendaryDiscovery"
+	| "RareMutation"
+	| "SpectacularEvolution"
+	| "BaseDefenseVictory"
+	| "CoopBossVictory"
+	| "HiddenBiomeDiscovery"
+	| "CollectionMilestone"
+	| "SeasonalReward"
+	| "BaseUpgradeMilestone"
+
+export type HighlightMeta = {
+	Kind: HighlightKind,
+	Title: string,
+	SoundKey: string,
+	VfxKey: string,
+	ServerBroadcast: boolean,
+	CaptureSuggested: boolean,
+	ColorRgb: { number },
+}
+
+export type HighlightEventRecord = {
+	Id: string,
+	Kind: HighlightKind,
+	UserId: number,
+	DisplayName: string,
+	Detail: string,
+	Timestamp: number,
+	SoundKey: string,
+	VfxKey: string,
+	ServerBroadcast: boolean,
+	CaptureSuggested: boolean,
+}
+
+local CATALOG: { [string]: HighlightMeta } = {
+	LegendaryDiscovery = {
+		Kind = "LegendaryDiscovery",
+		Title = "LEGENDARY DISCOVERY!",
+		SoundKey = "fanfare_legendary",
+		VfxKey = "rare_discovery",
+		ServerBroadcast = true,
+		CaptureSuggested = true,
+		ColorRgb = { 255, 214, 68 },
+	},
+	RareMutation = {
+		Kind = "RareMutation",
+		Title = "RARE MUTATION FOUND!",
+		SoundKey = "fanfare_legendary",
+		VfxKey = "mutation_flash",
+		ServerBroadcast = true,
+		CaptureSuggested = true,
+		ColorRgb = { 188, 108, 255 },
+	},
+	SpectacularEvolution = {
+		Kind = "SpectacularEvolution",
+		Title = "APEX EVOLUTION!",
+		SoundKey = "fanfare_evolution",
+		VfxKey = "evolution_burst",
+		ServerBroadcast = true,
+		CaptureSuggested = true,
+		ColorRgb = { 84, 232, 255 },
+	},
+	BaseDefenseVictory = {
+		Kind = "BaseDefenseVictory",
+		Title = "VAULT DEFENDED!",
+		SoundKey = "fanfare_victory",
+		VfxKey = "shield_pulse",
+		ServerBroadcast = false,
+		CaptureSuggested = true,
+		ColorRgb = { 76, 224, 152 },
+	},
+	CoopBossVictory = {
+		Kind = "CoopBossVictory",
+		Title = "CO-OP TITAN DEFEATED!",
+		SoundKey = "fanfare_victory",
+		VfxKey = "boss_victory",
+		ServerBroadcast = true,
+		CaptureSuggested = true,
+		ColorRgb = { 255, 156, 62 },
+	},
+	HiddenBiomeDiscovery = {
+		Kind = "HiddenBiomeDiscovery",
+		Title = "SECRET RELIC DISCOVERED!",
+		SoundKey = "fanfare_discovery",
+		VfxKey = "relic_sparkle",
+		ServerBroadcast = false,
+		CaptureSuggested = true,
+		ColorRgb = { 98, 218, 246 },
+	},
+	CollectionMilestone = {
+		Kind = "CollectionMilestone",
+		Title = "CODEX MILESTONE!",
+		SoundKey = "fanfare_milestone",
+		VfxKey = "confetti_burst",
+		ServerBroadcast = true,
+		CaptureSuggested = true,
+		ColorRgb = { 255, 224, 102 },
+	},
+	SeasonalReward = {
+		Kind = "SeasonalReward",
+		Title = "SEASONAL REWARD UNLOCKED!",
+		SoundKey = "fanfare_milestone",
+		VfxKey = "aurora_ring",
+		ServerBroadcast = false,
+		CaptureSuggested = true,
+		ColorRgb = { 124, 238, 232 },
+	},
+	BaseUpgradeMilestone = {
+		Kind = "BaseUpgradeMilestone",
+		Title = "CITADEL BASE UPGRADED!",
+		SoundKey = "fanfare_victory",
+		VfxKey = "upgrade_spark",
+		ServerBroadcast = false,
+		CaptureSuggested = true,
+		ColorRgb = { 248, 198, 72 },
+	},
+}
+
+local MAX_FEED_SIZE = 40
+
+local HighlightService = {}
+
+local nowFn: () -> number = os.clock
+local seq = 0
+local lastByUser: { [number]: number } = {}
+local feed: { HighlightEventRecord } = {}
+local countByUser: { [number]: number } = {}
+local onEmitCallback: ((HighlightEventRecord) -> ())? = nil
+
+function HighlightService.Init(onEmit: ((HighlightEventRecord) -> ())?)
+	onEmitCallback = onEmit
+end
+
+function HighlightService.SetClockForTesting(fn: () -> number)
+	nowFn = fn
+end
+
+function HighlightService.ResetForTesting()
+	seq = 0
+	table.clear(lastByUser)
+	table.clear(feed)
+	table.clear(countByUser)
+	onEmitCallback = nil
+	nowFn = os.clock
+end
+
+function HighlightService.GetCatalog(): { [string]: HighlightMeta }
+	return CATALOG
+end
+
+function HighlightService.GetSupportedKinds(): { HighlightKind }
+	local out: { HighlightKind } = {}
+	for _, meta in pairs(CATALOG) do
+		table.insert(out, meta.Kind)
+	end
+	table.sort(out)
+	return out
+end
+
+function HighlightService.RecordHighlight(
+	userId: number,
+	displayName: string,
+	kind: string,
+	detail: string
+): (boolean, HighlightEventRecord?, string?)
+	if type(userId) ~= "number" or userId <= 0 then
+		return false, nil, "Invalid userId"
+	end
+	local meta = CATALOG[kind]
+	if not meta then
+		return false, nil, `Unknown highlight kind: {tostring(kind)}`
+	end
+	local t = nowFn()
+	local prev = lastByUser[userId]
+	if prev and (t - prev) < Constants.HIGHLIGHT_COOLDOWN_SECONDS then
+		return false, nil, "Highlight rate limit active"
+	end
+	lastByUser[userId] = t
+	seq += 1
+
+	local safeName = if type(displayName) == "string" and #displayName > 0
+		then string.sub(displayName, 1, 32)
+		else "Explorer"
+	local safeDetail = if type(detail) == "string" then string.sub(detail, 1, 96) else ""
+
+	local rec: HighlightEventRecord = {
+		Id = `hl_{seq}`,
+		Kind = meta.Kind,
+		UserId = userId,
+		DisplayName = safeName,
+		Detail = safeDetail,
+		Timestamp = t,
+		SoundKey = meta.SoundKey,
+		VfxKey = meta.VfxKey,
+		ServerBroadcast = meta.ServerBroadcast,
+		CaptureSuggested = meta.CaptureSuggested,
+	}
+
+	table.insert(feed, rec)
+	while #feed > MAX_FEED_SIZE do
+		table.remove(feed, 1)
+	end
+	countByUser[userId] = (countByUser[userId] or 0) + 1
+
+	if onEmitCallback then
+		pcall(onEmitCallback, rec)
+	end
+	return true, rec, nil
+end
+
+function HighlightService.GetRecentHighlights(limit: number?): { HighlightEventRecord }
+	local cap = if type(limit) == "number" and limit > 0 then math.min(math.floor(limit), #feed) else #feed
+	local out: { HighlightEventRecord } = {}
+	for i = #feed - cap + 1, #feed do
+		table.insert(out, feed[i])
+	end
+	return out
+end
+
+function HighlightService.GetUserHighlightCount(userId: number): number
+	return countByUser[userId] or 0
+end
+
+function HighlightService.CleanupPlayer(userId: number)
+	lastByUser[userId] = nil
+	countByUser[userId] = nil
+end
+
+return HighlightService
+]]></ProtectedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX00000047352D9347">
 					<Properties>
 						<string name="Name">LeaderstatsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25563,7 +26289,220 @@ return LeaderstatsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004554769C4A">
+				<Item class="ModuleScript" referent="RBX0000004897BBC236">
+					<Properties>
+						<string name="Name">LiveEventCampaignService</string>
+						<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	LiveEventCampaignService.luau
+	STEAL & SURVIVE 2027 (v2.5.0-rc1 — GLOBAL GROWTH EDITION)
+	Server-authoritative Global Live Event Campaign scheduler & reward validator.
+
+	Includes ALL 10 Phase 9 Global Live Event templates:
+	  1. legendary_rift_invasion    — Legendary Rift Invasion
+	  2. golden_creature_festival   — Golden Creature Festival
+	  3. frozen_dimension           — Frozen Dimension
+	  4. meteor_storm_global        — Meteor Storm
+	  5. community_boss_battle      — Community Boss Battle
+	  6. secret_portal_weekend      — Secret Portal Weekend
+	  7. mutation_festival          — Mutation Festival
+	  8. galactic_treasure_hunt     — Galactic Treasure Hunt
+	  9. creator_celebration        — Creator Celebration
+	 10. global_collection_challenge — Global Collection Challenge
+
+	GUARANTEES:
+	  • Server-authoritative UTC start/end timestamps (NO fake countdowns or false scarcity!).
+	  • Strict anti-duplicate reward claim protection (`claimedUsers[campaignId][userId]`).
+	  • Performance safeguard: max `Constants.MAX_ACTIVE_LIVE_CAMPAIGNS` (3) active simultaneously.
+	  • Graceful failure handling on invalid input, missing profile, or expired windows.
+]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+
+export type CampaignTemplate = {
+	Id: string,
+	Name: string,
+	Summary: string,
+	ObjectiveLabel: string,
+	RequiredScore: number,
+	RewardEnergy: number,
+	RewardShards: number,
+	FreeCosmeticBadge: string?,
+	DefaultDurationHours: number,
+	FakeScarcity: boolean, -- Always false!
+}
+
+export type ActiveCampaign = {
+	TemplateId: string,
+	StartUtc: number,
+	EndUtc: number,
+	GlobalScore: number,
+	PlayerScores: { [number]: number },
+	ClaimedUsers: { [number]: boolean },
+}
+
+local TEMPLATES: { CampaignTemplate } = {
+	{ Id = "legendary_rift_invasion", Name = "Legendary Rift Invasion", Summary = "Calmly scheduled rift portals bring rare creatures across all 4 biomes.", ObjectiveLabel = "Collect 5 rift creatures", RequiredScore = 5, RewardEnergy = 1800, RewardShards = 30, FreeCosmeticBadge = "badge_rift_defender", DefaultDurationHours = 72, FakeScarcity = false },
+	{ Id = "golden_creature_festival", Name = "Golden Creature Festival", Summary = "Celebrate gleaming golden spawns across the sunny Central Nexus.", ObjectiveLabel = "Deposit 6 creatures during the festival", RequiredScore = 6, RewardEnergy = 1600, RewardShards = 25, FreeCosmeticBadge = "badge_golden_fest", DefaultDurationHours = 48, FakeScarcity = false },
+	{ Id = "frozen_dimension", Name = "Frozen Dimension", Summary = "Wintery aurora breezes refresh Cryo Vault with frosty cosmetic goals.", ObjectiveLabel = "Explore Cryo Vault & gather 4 creatures", RequiredScore = 4, RewardEnergy = 1500, RewardShards = 25, FreeCosmeticBadge = "badge_frost_walker", DefaultDurationHours = 96, FakeScarcity = false },
+	{ Id = "meteor_storm_global", Name = "Meteor Storm", Summary = "Cooperative starfall event — dodge rings and gather Starlight Shards.", ObjectiveLabel = "Survive 3 starfall waves", RequiredScore = 3, RewardEnergy = 1400, RewardShards = 24, FreeCosmeticBadge = "badge_starfall", DefaultDurationHours = 48, FakeScarcity = false },
+	{ Id = "community_boss_battle", Name = "Community Boss Battle", Summary = "All players team up equally against the Void Titan for shared rewards.", ObjectiveLabel = "Land 10 co-op boss hits", RequiredScore = 10, RewardEnergy = 2200, RewardShards = 38, FreeCosmeticBadge = "badge_titan_ally", DefaultDurationHours = 72, FakeScarcity = false },
+	{ Id = "secret_portal_weekend", Name = "Secret Portal Weekend", Summary = "Elevated sky island portals open regularly throughout the weekend.", ObjectiveLabel = "Visit Sky Island & collect 3 creatures", RequiredScore = 3, RewardEnergy = 1700, RewardShards = 28, FreeCosmeticBadge = "badge_sky_voyager", DefaultDurationHours = 48, FakeScarcity = false },
+	{ Id = "mutation_festival", Name = "Mutation Festival", Summary = "Elevated free in-game mutation chances — 100% earnable by playing.", ObjectiveLabel = "Discover 2 mutated creatures", RequiredScore = 2, RewardEnergy = 1900, RewardShards = 32, FreeCosmeticBadge = "badge_prism_finder", DefaultDurationHours = 72, FakeScarcity = false },
+	{ Id = "galactic_treasure_hunt", Name = "Galactic Treasure Hunt", Summary = "Follow friendly exploration hints across cliffs & skybridges.", ObjectiveLabel = "Find 4 hidden festival beacons", RequiredScore = 4, RewardEnergy = 1600, RewardShards = 26, FreeCosmeticBadge = "badge_star_scout", DefaultDurationHours = 120, FakeScarcity = false },
+	{ Id = "creator_celebration", Name = "Creator Celebration", Summary = "Thank-you community festival showcasing favorite fan-voted creatures.", ObjectiveLabel = "Play 1 session & wave to 2 players", RequiredScore = 2, RewardEnergy = 1200, RewardShards = 20, FreeCosmeticBadge = "badge_community_star", DefaultDurationHours = 168, FakeScarcity = false },
+	{ Id = "global_collection_challenge", Name = "Global Collection Challenge", Summary = "Community-wide shared codex milestone benefiting every participant.", ObjectiveLabel = "Contribute 8 collected creatures", RequiredScore = 8, RewardEnergy = 2500, RewardShards = 45, FreeCosmeticBadge = "badge_global_keeper", DefaultDurationHours = 168, FakeScarcity = false },
+}
+
+local TEMPLATE_BY_ID: { [string]: CampaignTemplate } = {}
+for _, tpl in ipairs(TEMPLATES) do
+	TEMPLATE_BY_ID[tpl.Id] = tpl
+end
+
+local LiveEventCampaignService = {}
+
+local clockFn: () -> number = os.time
+local active: { [string]: ActiveCampaign } = {}
+
+function LiveEventCampaignService.SetClockForTesting(fn: () -> number)
+	clockFn = fn
+end
+
+function LiveEventCampaignService.ResetForTesting()
+	table.clear(active)
+	clockFn = os.time
+end
+
+function LiveEventCampaignService.GetTemplates(): { CampaignTemplate }
+	return TEMPLATES
+end
+
+function LiveEventCampaignService.GetTemplate(templateId: string): CampaignTemplate?
+	return TEMPLATE_BY_ID[templateId]
+end
+
+local function countCurrentlyActive(t: number): number
+	local n = 0
+	for _, c in pairs(active) do
+		if t >= c.StartUtc and t <= c.EndUtc then
+			n += 1
+		end
+	end
+	return n
+end
+
+function LiveEventCampaignService.ScheduleCampaign(
+	templateId: string,
+	startUtc: number,
+	endUtc: number
+): (boolean, string)
+	local tpl = TEMPLATE_BY_ID[templateId]
+	if not tpl then
+		return false, `Unknown event template: {tostring(templateId)}`
+	end
+	if type(startUtc) ~= "number" or type(endUtc) ~= "number" or endUtc <= startUtc then
+		return false, "Invalid start/end UTC window"
+	end
+	local t = clockFn()
+	if not active[templateId] and countCurrentlyActive(t) >= Constants.MAX_ACTIVE_LIVE_CAMPAIGNS then
+		return false, `Performance cap: max {Constants.MAX_ACTIVE_LIVE_CAMPAIGNS} concurrent live campaigns`
+	end
+	active[templateId] = {
+		TemplateId = templateId,
+		StartUtc = math.floor(startUtc),
+		EndUtc = math.floor(endUtc),
+		GlobalScore = 0,
+		PlayerScores = {},
+		ClaimedUsers = {},
+	}
+	return true, `Scheduled {tpl.Name}`
+end
+
+function LiveEventCampaignService.IsActive(templateId: string): boolean
+	local c = active[templateId]
+	if not c then
+		return false
+	end
+	local t = clockFn()
+	return t >= c.StartUtc and t <= c.EndUtc
+end
+
+function LiveEventCampaignService.GetActiveCampaigns(): { ActiveCampaign }
+	local out: { ActiveCampaign } = {}
+	local t = clockFn()
+	for _, c in pairs(active) do
+		if t >= c.StartUtc and t <= c.EndUtc then
+			table.insert(out, c)
+		end
+	end
+	return out
+end
+
+function LiveEventCampaignService.RecordProgress(
+	userId: number,
+	templateId: string,
+	delta: number
+): (boolean, number, string?)
+	if type(userId) ~= "number" or userId <= 0 then
+		return false, 0, "Invalid userId"
+	end
+	if type(delta) ~= "number" or delta ~= delta or delta <= 0 then
+		return false, 0, "Invalid progress delta"
+	end
+	if not LiveEventCampaignService.IsActive(templateId) then
+		return false, 0, "Campaign is not currently active"
+	end
+	local c = active[templateId]
+	local safeDelta = math.min(math.floor(delta), 25) -- Anti-exploit single-call clamp
+	local nextScore = (c.PlayerScores[userId] or 0) + safeDelta
+	c.PlayerScores[userId] = nextScore
+	c.GlobalScore += safeDelta
+	return true, nextScore, nil
+end
+
+function LiveEventCampaignService.ClaimReward(userId: number, templateId: string): (boolean, string)
+	local tpl = TEMPLATE_BY_ID[templateId]
+	local c = active[templateId]
+	if not tpl or not c then
+		return false, "Campaign not found"
+	end
+	if not LiveEventCampaignService.IsActive(templateId) then
+		return false, "Campaign window has closed"
+	end
+	if c.ClaimedUsers[userId] then
+		return false, "Campaign reward already claimed"
+	end
+	local score = c.PlayerScores[userId] or 0
+	if score < tpl.RequiredScore then
+		return false, `Progress {score}/{tpl.RequiredScore} — keep playing to unlock!`
+	end
+	local data = DataService.GetData(userId)
+	if not data then
+		return false, "Player profile not loaded"
+	end
+
+	-- Mark claimed BEFORE crediting to stay duplicate-safe
+	c.ClaimedUsers[userId] = true
+	data.Energy = MathUtil.SafeAdd(data.Energy, tpl.RewardEnergy)
+	data.Shards = MathUtil.SafeAdd(data.Shards, tpl.RewardShards)
+	return true, `Claimed {tpl.Name} reward! (+{tpl.RewardEnergy} Energy, +{tpl.RewardShards} Shards)`
+end
+
+function LiveEventCampaignService.EndCampaign(templateId: string)
+	active[templateId] = nil
+end
+
+return LiveEventCampaignService
+]]></ProtectedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX000000494901ACEE">
 					<Properties>
 						<string name="Name">LiveOpsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25918,7 +26857,7 @@ return LiveOpsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000462DF52EF9">
+				<Item class="ModuleScript" referent="RBX0000004AE76E790E">
 					<Properties>
 						<string name="Name">MatchmakingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26440,7 +27379,7 @@ return MatchmakingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000471AA4765B">
+				<Item class="ModuleScript" referent="RBX0000004BE1B7FE63">
 					<Properties>
 						<string name="Name">MonetizationService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -27280,7 +28219,7 @@ return MonetizationService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000048D0D87914">
+				<Item class="ModuleScript" referent="RBX0000004CFC6BBCA7">
 					<Properties>
 						<string name="Name">QuestService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -27941,7 +28880,7 @@ return QuestService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000049F6FE32CD">
+				<Item class="ModuleScript" referent="RBX0000004D227B09E7">
 					<Properties>
 						<string name="Name">RaidService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -28679,7 +29618,7 @@ return RaidService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004AD8672332">
+				<Item class="ModuleScript" referent="RBX0000004E5EADFFDC">
 					<Properties>
 						<string name="Name">RetentionService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -28881,7 +29820,7 @@ return RetentionService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004B375625AC">
+				<Item class="ModuleScript" referent="RBX0000004FCECF8F99">
 					<Properties>
 						<string name="Name">RevenueAnalyticsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -28918,16 +29857,33 @@ export type ProductStat = {
 
 export type AnalyticsDashboard = {
 	DataOrigin: "REAL_RUNTIME",
+	EnvironmentMode: "STUDIO_TEST" | "PRODUCTION",
 	UtcDayKey: string,
 	UtcMonthKey: string,
+	NewPlayers: number,
 	DAU: number,
 	MAU: number,
 	ReturningPlayers: number,
 	ReturnRate: number,
+	D1Retained: number,
+	D7Retained: number,
+	D30Retained: number,
+	BounceUnder60s: number,
+	Bounce61To180s: number,
+	BounceRateUnder60s: number,
 	CompletedSessions: number,
 	AvgSessionDurationSec: number,
 	TutorialCompletions: number,
 	TutorialCompletionRate: number,
+	FirstCreatureCollections: number,
+	FirstBaseUpgrades: number,
+	FriendInvitesSent: number,
+	VerifiedInviteJoins: number,
+	CoopObjectivesCompleted: number,
+	LiveEventParticipants: number,
+	HighlightsTriggered: number,
+	TechnicalErrors: number,
+	AvgServerFrameMs: number,
 	ShopVisitsTotal: number,
 	UniqueShopVisitors: number,
 	PurchaseAttempts: number,
@@ -28961,6 +29917,23 @@ local payingUsersSet: { [number]: boolean } = {}
 local grossRobuxTotal = 0
 local productStats: { [string]: ProductStat } = {}
 local failureCounts: { [string]: number } = {}
+-- Phase 9 (v2.5.0-rc1): Growth, Discovery (June 2026 28-day signals) & Health telemetry
+local newPlayersSet: { [number]: boolean } = {}
+local d1Set: { [number]: boolean } = {}
+local d7Set: { [number]: boolean } = {}
+local d30Set: { [number]: boolean } = {}
+local firstCreatureSet: { [number]: boolean } = {}
+local firstUpgradeSet: { [number]: boolean } = {}
+local bounceUnder60s = 0
+local bounce61To180s = 0
+local friendInvitesSent = 0
+local verifiedInviteJoins = 0
+local coopObjectivesCompleted = 0
+local liveEventParticipantsSet: { [number]: boolean } = {}
+local highlightsTriggered = 0
+local technicalErrors = 0
+local frameSamplesCount = 0
+local frameSamplesTotalMs = 0
 
 local function getUtcKeys(): (string, string)
 	local t = math.floor(clockFn())
@@ -29000,6 +29973,22 @@ function RevenueAnalyticsService.ResetForTesting()
 	grossRobuxTotal = 0
 	table.clear(productStats)
 	table.clear(failureCounts)
+	table.clear(newPlayersSet)
+	table.clear(d1Set)
+	table.clear(d7Set)
+	table.clear(d30Set)
+	table.clear(firstCreatureSet)
+	table.clear(firstUpgradeSet)
+	bounceUnder60s = 0
+	bounce61To180s = 0
+	friendInvitesSent = 0
+	verifiedInviteJoins = 0
+	coopObjectivesCompleted = 0
+	table.clear(liveEventParticipantsSet)
+	highlightsTriggered = 0
+	technicalErrors = 0
+	frameSamplesCount = 0
+	frameSamplesTotalMs = 0
 	clockFn = os.time
 end
 
@@ -29024,6 +30013,8 @@ function RevenueAnalyticsService.RecordPlayerJoin(userId: number, isReturning: b
 	mauSet[monthKey][userId] = true
 	if isReturning then
 		returningSet[userId] = true
+	else
+		newPlayersSet[userId] = true
 	end
 	activeSessionStart[userId] = clockFn()
 end
@@ -29032,9 +30023,74 @@ function RevenueAnalyticsService.RecordPlayerLeave(userId: number)
 	local startT = activeSessionStart[userId]
 	if startT then
 		local dur = math.max(0, clockFn() - startT)
+		if dur < 60 then
+			bounceUnder60s += 1
+		elseif dur <= 180 then
+			bounce61To180s += 1
+		end
 		totalSessionSeconds += math.min(dur, 43200) -- Clamp aberrant >12h timers
 		completedSessions += 1
 		activeSessionStart[userId] = nil
+	end
+end
+
+function RevenueAnalyticsService.RecordRetentionCohort(userId: number, daysSinceFirstJoin: number)
+	if type(userId) ~= "number" or userId <= 0 or type(daysSinceFirstJoin) ~= "number" then
+		return
+	end
+	if daysSinceFirstJoin >= 1 then
+		d1Set[userId] = true
+	end
+	if daysSinceFirstJoin >= 7 then
+		d7Set[userId] = true
+	end
+	if daysSinceFirstJoin >= 30 then
+		d30Set[userId] = true
+	end
+end
+
+function RevenueAnalyticsService.RecordFirstCreature(userId: number)
+	if type(userId) == "number" and userId > 0 then
+		firstCreatureSet[userId] = true
+	end
+end
+
+function RevenueAnalyticsService.RecordFirstUpgrade(userId: number)
+	if type(userId) == "number" and userId > 0 then
+		firstUpgradeSet[userId] = true
+	end
+end
+
+function RevenueAnalyticsService.RecordFriendInviteSent()
+	friendInvitesSent += 1
+end
+
+function RevenueAnalyticsService.RecordVerifiedInviteJoin()
+	verifiedInviteJoins += 1
+end
+
+function RevenueAnalyticsService.RecordCoopObjectiveCompleted()
+	coopObjectivesCompleted += 1
+end
+
+function RevenueAnalyticsService.RecordLiveEventParticipant(userId: number)
+	if type(userId) == "number" and userId > 0 then
+		liveEventParticipantsSet[userId] = true
+	end
+end
+
+function RevenueAnalyticsService.RecordHighlightTriggered()
+	highlightsTriggered += 1
+end
+
+function RevenueAnalyticsService.RecordTechnicalError()
+	technicalErrors += 1
+end
+
+function RevenueAnalyticsService.RecordServerFrameMs(ms: number)
+	if type(ms) == "number" and ms >= 0 and ms == ms and ms <= 5000 then
+		frameSamplesCount += 1
+		frameSamplesTotalMs += ms
 	end
 end
 
@@ -29120,16 +30176,33 @@ function RevenueAnalyticsService.GetDashboardSnapshot(requesterUserId: number?):
 
 	return {
 		DataOrigin = "REAL_RUNTIME",
+		EnvironmentMode = if RunService:IsStudio() then "STUDIO_TEST" else "PRODUCTION",
 		UtcDayKey = dayKey,
 		UtcMonthKey = monthKey,
+		NewPlayers = countSet(newPlayersSet),
 		DAU = dau,
 		MAU = mau,
 		ReturningPlayers = retCount,
 		ReturnRate = if dau > 0 then retCount / dau else 0,
+		D1Retained = countSet(d1Set),
+		D7Retained = countSet(d7Set),
+		D30Retained = countSet(d30Set),
+		BounceUnder60s = bounceUnder60s,
+		Bounce61To180s = bounce61To180s,
+		BounceRateUnder60s = if completedSessions > 0 then bounceUnder60s / completedSessions else 0,
 		CompletedSessions = completedSessions,
 		AvgSessionDurationSec = if completedSessions > 0 then totalSessionSeconds / completedSessions else 0,
 		TutorialCompletions = tutCount,
 		TutorialCompletionRate = if dau > 0 then tutCount / dau else 0,
+		FirstCreatureCollections = countSet(firstCreatureSet),
+		FirstBaseUpgrades = countSet(firstUpgradeSet),
+		FriendInvitesSent = friendInvitesSent,
+		VerifiedInviteJoins = verifiedInviteJoins,
+		CoopObjectivesCompleted = coopObjectivesCompleted,
+		LiveEventParticipants = countSet(liveEventParticipantsSet),
+		HighlightsTriggered = highlightsTriggered,
+		TechnicalErrors = technicalErrors,
+		AvgServerFrameMs = if frameSamplesCount > 0 then frameSamplesTotalMs / frameSamplesCount else 0,
 		ShopVisitsTotal = shopVisitsTotal,
 		UniqueShopVisitors = shopUniq,
 		PurchaseAttempts = purchaseAttempts,
@@ -29150,7 +30223,7 @@ return RevenueAnalyticsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004C1E48176B">
+				<Item class="ModuleScript" referent="RBX0000005028BB9BF2">
 					<Properties>
 						<string name="Name">SecurityService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29681,7 +30754,7 @@ return SecurityService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004DC0F096A8">
+				<Item class="ModuleScript" referent="RBX0000005184504090">
 					<Properties>
 						<string name="Name">ServerHealthService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29913,7 +30986,7 @@ return ServerHealthService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004E1BCF0F5F">
+				<Item class="ModuleScript" referent="RBX000000529C29243F">
 					<Properties>
 						<string name="Name">SocialService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30240,6 +31313,128 @@ function SocialService.GetAllowedPingKinds(): { string }
 	return { "wave", "gg", "help_boss", "visit_base", "nice_creature" }
 end
 
+-- Phase 9 (v2.5.0-rc1): Abuse-resistant friend invite rewards & 2P/4P coop objectives
+local invitePairsRewarded: { [string]: boolean } = {}
+local dailyInviteRewards: { [string]: number } = {} -- key = `{userId}:{dayBucket}`
+local coopObjectives: {
+	[string]: {
+		Id: string,
+		GoalId: string,
+		PartyId: string,
+		Target: number,
+		Progress: number,
+		RewardEnergy: number,
+		RewardShards: number,
+		ClaimedBy: { [number]: boolean },
+	},
+} = {}
+local coopSeq = 0
+
+function SocialService.RegisterVerifiedInviteJoin(
+	inviterUid: number,
+	inviteeUid: number,
+	inviteeAccountAgeDays: number,
+	inviteePlaytimeSec: number,
+	utcDayBucket: number?
+): (boolean, string, number, number)
+	if type(inviterUid) ~= "number" or type(inviteeUid) ~= "number" or inviterUid <= 0 or inviteeUid <= 0 then
+		return false, "Invalid user IDs", 0, 0
+	end
+	if inviterUid == inviteeUid then
+		return false, "Self-invites are not eligible", 0, 0
+	end
+	if type(inviteeAccountAgeDays) ~= "number" or inviteeAccountAgeDays < Constants.INVITE_ACCOUNT_MIN_AGE_DAYS then
+		return false, `Invited account must be at least {Constants.INVITE_ACCOUNT_MIN_AGE_DAYS} days old`, 0, 0
+	end
+	if type(inviteePlaytimeSec) ~= "number" or inviteePlaytimeSec < Constants.INVITE_MIN_PLAYTIME_SECONDS then
+		return false, `Invited friend must play at least {Constants.INVITE_MIN_PLAYTIME_SECONDS}s`, 0, 0
+	end
+	local pk = `{inviterUid}->{inviteeUid}`
+	if invitePairsRewarded[pk] then
+		return false, "Referral reward already granted for this friend", 0, 0
+	end
+	local dayB = utcDayBucket or math.floor(os.time() / 86400)
+	local capKey = `{inviterUid}:{dayB}`
+	local used = dailyInviteRewards[capKey] or 0
+	if used >= Constants.INVITE_MAX_DAILY_REWARDS then
+		return false, `Daily invite reward cap reached ({Constants.INVITE_MAX_DAILY_REWARDS}/day)`, 0, 0
+	end
+
+	invitePairsRewarded[pk] = true
+	dailyInviteRewards[capKey] = used + 1
+	return true, "Verified co-play invite bonus unlocked!", 250, 8
+end
+
+function SocialService.GetDailyInviteRewardCount(inviterUid: number, utcDayBucket: number?): number
+	local dayB = utcDayBucket or math.floor(os.time() / 86400)
+	return dailyInviteRewards[`{inviterUid}:{dayB}`] or 0
+end
+
+function SocialService.CreateCoopObjective(
+	partyId: string,
+	goalId: string,
+	target: number,
+	rewardEnergy: number,
+	rewardShards: number
+): (boolean, string?)
+	local party = parties[partyId]
+	if not party or #party.Members < 2 then
+		return false, nil
+	end
+	coopSeq += 1
+	local id = `coop_{coopSeq}`
+	coopObjectives[id] = {
+		Id = id,
+		GoalId = goalId,
+		PartyId = partyId,
+		Target = math.max(1, math.floor(target)),
+		Progress = 0,
+		RewardEnergy = math.max(0, math.floor(rewardEnergy)),
+		RewardShards = math.max(0, math.floor(rewardShards)),
+		ClaimedBy = {},
+	}
+	return true, id
+end
+
+function SocialService.RecordCoopProgress(objectiveId: string, userId: number, delta: number): (boolean, number, boolean)
+	local obj = coopObjectives[objectiveId]
+	if not obj or type(delta) ~= "number" or delta <= 0 then
+		return false, 0, false
+	end
+	local party = parties[obj.PartyId]
+	if not party or table.find(party.Members, userId) == nil then
+		return false, obj.Progress, false
+	end
+	obj.Progress = math.min(obj.Target, obj.Progress + math.min(math.floor(delta), 10))
+	return true, obj.Progress, obj.Progress >= obj.Target
+end
+
+function SocialService.ClaimCoopReward(objectiveId: string, userId: number): (boolean, number, number, string)
+	local obj = coopObjectives[objectiveId]
+	if not obj then
+		return false, 0, 0, "Objective not found"
+	end
+	local party = parties[obj.PartyId]
+	if not party or table.find(party.Members, userId) == nil then
+		return false, 0, 0, "Not a member of this party"
+	end
+	if obj.Progress < obj.Target then
+		return false, 0, 0, "Objective not complete yet"
+	end
+	if obj.ClaimedBy[userId] then
+		return false, 0, 0, "Reward already claimed"
+	end
+	obj.ClaimedBy[userId] = true
+	return true, obj.RewardEnergy, obj.RewardShards, "Co-op objective reward claimed!"
+end
+
+function SocialService.ResetPhase9ForTesting()
+	table.clear(invitePairsRewarded)
+	table.clear(dailyInviteRewards)
+	table.clear(coopObjectives)
+	coopSeq = 0
+end
+
 function SocialService.CleanupPlayer(userId: number)
 	SocialService.LeaveParty(userId)
 	lastPingAt[userId] = nil
@@ -30251,7 +31446,7 @@ return SocialService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004F716835B3">
+				<Item class="ModuleScript" referent="RBX00000053B8B97931">
 					<Properties>
 						<string name="Name">WorldBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -32160,7 +33355,7 @@ return WorldBuilder
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000500143958F">
+				<Item class="ModuleScript" referent="RBX000000549AD6111A">
 					<Properties>
 						<string name="Name">WorldLandmarkBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -32807,11 +34002,11 @@ return WorldLandmarkBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000512472E152">
+			<Item class="Folder" referent="RBX00000055679560AF">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000005284845E88">
+				<Item class="ModuleScript" referent="RBX000000566CAEC8AF">
 					<Properties>
 						<string name="Name">ProfileStore</string>
 						<ProtectedString name="Source"><![CDATA[--[[
@@ -35062,29 +36257,29 @@ return ProfileStore]]></ProtectedString>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerStorage" referent="RBX00000053C1C4BBA1">
+	<Item class="ServerStorage" referent="RBX00000057EF7D5F79">
 		<Properties>
 			<string name="Name">ServerStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX0000005420B7314A">
+		<Item class="Folder" referent="RBX000000581D6D2A14">
 			<Properties>
 				<string name="Name">Templates</string>
 			</Properties>
 		</Item>
-		<Item class="Folder" referent="RBX00000055F87F6D4C">
+		<Item class="Folder" referent="RBX00000059B3128F1A">
 			<Properties>
 				<string name="Name">BackupData</string>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="StarterGui" referent="RBX000000568A32B99A">
+	<Item class="StarterGui" referent="RBX0000005A6BEF7E91">
 		<Properties>
 			<string name="Name">StarterGui</string>
 			<bool name="ShowDevelopmentGui">true</bool>
 			<token name="ScreenOrientation">2</token>
 		</Properties>
 	</Item>
-	<Item class="StarterPlayer" referent="RBX000000578AE789A8">
+	<Item class="StarterPlayer" referent="RBX0000005BD61AFC56">
 		<Properties>
 			<string name="Name">StarterPlayer</string>
 			<bool name="AutoJumpEnabled">true</bool>
@@ -35097,11 +36292,11 @@ return ProfileStore]]></ProtectedString>
 			<float name="CameraMinZoomDistance">6</float>
 			<bool name="UserEmotesEnabled">true</bool>
 		</Properties>
-		<Item class="StarterPlayerScripts" referent="RBX000000584B5F159C">
+		<Item class="StarterPlayerScripts" referent="RBX0000005C88CBA0F3">
 			<Properties>
 				<string name="Name">StarterPlayerScripts</string>
 			</Properties>
-			<Item class="LocalScript" referent="RBX000000590DC5426E">
+			<Item class="LocalScript" referent="RBX0000005D5ED2BA5E">
 				<Properties>
 					<string name="Name">Client</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -35147,6 +36342,7 @@ local PanelsController = require(Controllers:WaitForChild("PanelsController"))
 local TutorialController = require(Controllers:WaitForChild("TutorialController"))
 local DevDiagnosticsController = require(Controllers:WaitForChild("DevDiagnosticsController"))
 local InputController = require(Controllers:WaitForChild("InputController"))
+local CaptureAndInviteController = require(Controllers:WaitForChild("CaptureAndInviteController"))
 
 local function clientStep(name: string, fn: () -> ()): boolean
 	local t0 = os.clock()
@@ -35638,6 +36834,11 @@ clientStep("DevDiagnosticsController.Init", function()
 	DevDiagnosticsController.Init()
 end)
 
+-- Passive player-initiated invite & capture helper (zero unsolicited popups on spawn!)
+clientStep("CaptureAndInviteController.Init", function()
+	CaptureAndInviteController.Init()
+end)
+
 -- Pull initial authoritative state immediately so HUD is never empty if StateSync fired during client load
 rRequestState:FireServer()
 
@@ -35652,16 +36853,16 @@ end)
 
 local clientBootMs = math.floor((os.clock() - clientBootStart) * 1000 + 0.5)
 print(
-	`[SS27 Client] Ready in {clientBootMs} ms — v{Constants.GAME_VERSION} (Tutorial [H] + 12 UI Panels + Gamepad + 12 Locales)`
+	`[SS27 Client] Ready in {clientBootMs} ms — v{Constants.GAME_VERSION} (Tutorial [H] + 12 UI Panels + Gamepad + 13 Locales)`
 )
 ]]></ProtectedString>
 					<bool name="Disabled">false</bool>
 				</Properties>
-				<Item class="Folder" referent="RBX0000005A509F06A8">
+				<Item class="Folder" referent="RBX0000005EA351908B">
 					<Properties>
 						<string name="Name">Controllers</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX0000005BA26C4F87">
+					<Item class="ModuleScript" referent="RBX0000005F86CF0200">
 						<Properties>
 							<string name="Name">AnimationController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -36039,7 +37240,7 @@ return AnimationController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005CB36EDC26">
+					<Item class="ModuleScript" referent="RBX00000060CCF10AF3">
 						<Properties>
 							<string name="Name">AtmosphereController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -36384,7 +37585,7 @@ return AtmosphereController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005D21370EB5">
+					<Item class="ModuleScript" referent="RBX0000006127957452">
 						<Properties>
 							<string name="Name">CameraController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -36552,7 +37753,195 @@ return CameraController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005E5DD288F1">
+					<Item class="ModuleScript" referent="RBX00000062F06DA0C0">
+						<Properties>
+							<string name="Name">CaptureAndInviteController</string>
+							<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	CaptureAndInviteController.luau
+	STEAL & SURVIVE 2027 (v2.5.0-rc1 — GLOBAL GROWTH EDITION)
+	Player-initiated, consent-strict Roblox SocialService Invite & CaptureService Screenshot helper.
+
+	COMPLIANCE & PRIVACY GUARANTEES:
+	  • NEVER sends friend invitations automatically — strictly triggered by player click!
+	  • NEVER records video or publishes screenshots without explicit player confirmation!
+	  • Enforces cooldown windows (`Constants.INVITE_PROMPT_COOLDOWN_SECONDS`,
+	    `Constants.CAPTURE_COOLDOWN_SECONDS`) to prevent accidental spam.
+	  • Caps `ExperienceInviteOptions.LaunchData` strictly to 200 characters (official Roblox limit).
+	  • Honors player opt-out (`userRejectedGallerySave`) so players are never nagged.
+]]
+
+local Players = game:GetService("Players")
+local HttpService = game:GetService("HttpService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+
+local CaptureAndInviteController = {}
+
+local clockFn: () -> number = os.clock
+local lastInvitePromptAt = -9999
+local lastCaptureAt = -9999
+local userRejectedGallerySave = false
+local invitesPromptedCount = 0
+local capturesRequestedCount = 0
+
+function CaptureAndInviteController.Init()
+	-- Passive helper controller: zero unsolicited popups on spawn!
+end
+
+function CaptureAndInviteController.SetClockForTesting(fn: () -> number)
+	clockFn = fn
+end
+
+function CaptureAndInviteController.ResetForTesting()
+	clockFn = os.clock
+	lastInvitePromptAt = -9999
+	lastCaptureAt = -9999
+	userRejectedGallerySave = false
+	invitesPromptedCount = 0
+	capturesRequestedCount = 0
+end
+
+--- Builds safe JSON launch data (strictly <= 200 characters per Roblox docs).
+function CaptureAndInviteController.BuildSafeLaunchData(inviterUserId: number, contextTag: string?): string
+	local payload = {
+		ref = math.floor(inviterUserId),
+		src = string.sub(contextTag or "invite", 1, 24),
+	}
+	local ok, encoded = pcall(function()
+		return HttpService:JSONEncode(payload)
+	end)
+	local out = if ok and type(encoded) == "string" then encoded else `ref={math.floor(inviterUserId)}`
+	if #out > Constants.INVITE_LAUNCH_DATA_MAX_CHARS then
+		out = string.sub(out, 1, Constants.INVITE_LAUNCH_DATA_MAX_CHARS)
+	end
+	return out
+end
+
+--- Official Roblox friend invitation prompt — MUST only be called from an explicit button click!
+function CaptureAndInviteController.RequestFriendInvite(
+	playerInitiated: boolean,
+	promptMessage: string?
+): (boolean, string)
+	if playerInitiated ~= true then
+		return false, "Blocked: friend invites must be explicitly player-initiated."
+	end
+	local t = clockFn()
+	if (t - lastInvitePromptAt) < Constants.INVITE_PROMPT_COOLDOWN_SECONDS then
+		local rem = math.ceil(Constants.INVITE_PROMPT_COOLDOWN_SECONDS - (t - lastInvitePromptAt))
+		return false, `Please wait {rem}s before opening the invite prompt again.`
+	end
+	local lp = Players.LocalPlayer
+	if not lp then
+		return false, "LocalPlayer unavailable."
+	end
+
+	local okSvc, socialSvc = pcall(function()
+		return game:GetService("SocialService")
+	end)
+	if not okSvc or not socialSvc then
+		return false, "SocialService unavailable on this platform."
+	end
+
+	local okCan, canSend = pcall(function()
+		return (socialSvc :: any):CanSendGameInviteAsync(lp)
+	end)
+	if not okCan or canSend ~= true then
+		return false, "Friend invites are currently unavailable for this account/region."
+	end
+
+	lastInvitePromptAt = t
+	invitesPromptedCount += 1
+
+	local okPrompt = pcall(function()
+		local optsAny: any = Instance.new("ExperienceInviteOptions")
+		local socialAny: any = socialSvc
+		optsAny.PromptMessage = string.sub(
+			promptMessage or "Invite friends to explore & collect creatures together!",
+			1,
+			100
+		)
+		optsAny.LaunchData = CaptureAndInviteController.BuildSafeLaunchData(lp.UserId, "party_btn")
+		socialAny:PromptGameInvite(lp, optsAny)
+	end)
+	if not okPrompt then
+		return false, "Invite dialog could not be displayed."
+	end
+	return true, "Opened Roblox invite dialog."
+end
+
+--- Optional, player-initiated screenshot capture via official Roblox CaptureService.
+--- NEVER saves or shares without explicit player confirmation inside Roblox's native dialog!
+function CaptureAndInviteController.RequestOptionalScreenshot(
+	playerInitiated: boolean,
+	onReady: ((contentId: any) -> ())?
+): (boolean, string)
+	if playerInitiated ~= true then
+		return false, "Blocked: screenshots must be explicitly player-initiated."
+	end
+	if userRejectedGallerySave then
+		return false, "Player previously declined gallery saves this session."
+	end
+	local t = clockFn()
+	if (t - lastCaptureAt) < Constants.CAPTURE_COOLDOWN_SECONDS then
+		local rem = math.ceil(Constants.CAPTURE_COOLDOWN_SECONDS - (t - lastCaptureAt))
+		return false, `Please wait {rem}s before taking another capture.`
+	end
+
+	local okSvc, capSvc = pcall(function()
+		return game:GetService("CaptureService")
+	end)
+	if not okSvc or not capSvc or type((capSvc :: any).CaptureScreenshot) ~= "function" then
+		return false, "CaptureService not supported in this environment."
+	end
+
+	lastCaptureAt = t
+	capturesRequestedCount += 1
+
+	local okCap = pcall(function()
+		local capAny: any = capSvc
+		capAny:CaptureScreenshot(function(contentId: any)
+			if onReady then
+				onReady(contentId)
+			end
+			if type(capAny.PromptSaveCapturesToGallery) == "function" then
+				capAny:PromptSaveCapturesToGallery({ contentId }, function(results: { [any]: boolean })
+					local acceptedAny = false
+					if type(results) == "table" then
+						for _, accepted in pairs(results) do
+							if accepted then
+								acceptedAny = true
+							end
+						end
+					end
+					if not acceptedAny then
+						userRejectedGallerySave = true
+					end
+				end)
+			end
+		end)
+	end)
+	if not okCap then
+		return false, "Screenshot capture unavailable."
+	end
+	return true, "Capture requested — awaiting player confirmation."
+end
+
+function CaptureAndInviteController.GetStats()
+	return {
+		InvitesPrompted = invitesPromptedCount,
+		CapturesRequested = capturesRequestedCount,
+		UserRejectedGallerySave = userRejectedGallerySave,
+	}
+end
+
+return CaptureAndInviteController
+]]></ProtectedString>
+						</Properties>
+					</Item>
+					<Item class="ModuleScript" referent="RBX000000637CD1CDA7">
 						<Properties>
 							<string name="Name">DevDiagnosticsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -36782,7 +38171,7 @@ return DevDiagnosticsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005FA96BF169">
+					<Item class="ModuleScript" referent="RBX000000640543C56D">
 						<Properties>
 							<string name="Name">ExpansionPanels</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -38166,7 +39555,7 @@ return ExpansionPanels
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000060861AE9EE">
+					<Item class="ModuleScript" referent="RBX00000065C4F0890F">
 						<Properties>
 							<string name="Name">HudController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -38897,7 +40286,7 @@ return HudController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000061E4CD74B5">
+					<Item class="ModuleScript" referent="RBX00000066DF4FC8F1">
 						<Properties>
 							<string name="Name">InputController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -39131,7 +40520,7 @@ return InputController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000626F487043">
+					<Item class="ModuleScript" referent="RBX000000675834EE61">
 						<Properties>
 							<string name="Name">PanelsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -40652,7 +42041,7 @@ return PanelsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000637BD22A3C">
+					<Item class="ModuleScript" referent="RBX0000006803E14736">
 						<Properties>
 							<string name="Name">SoundController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -40876,7 +42265,7 @@ return SoundController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000064135B89A9">
+					<Item class="ModuleScript" referent="RBX00000069A1F967F9">
 						<Properties>
 							<string name="Name">TutorialController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -42257,7 +43646,7 @@ return TutorialController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000658E890CD4">
+					<Item class="ModuleScript" referent="RBX0000006ADCA96B39">
 						<Properties>
 							<string name="Name">VisualEffectsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -42918,7 +44307,7 @@ return VisualEffectsController
 			</Item>
 		</Item>
 	</Item>
-	<Item class="Lighting" referent="RBX00000066A7E6DBF1">
+	<Item class="Lighting" referent="RBX0000006B81B36290">
 		<Properties>
 			<string name="Name">Lighting</string>
 			<Color3 name="Ambient">
@@ -42951,14 +44340,14 @@ return VisualEffectsController
 			<token name="Technology">3</token>
 		</Properties>
 	</Item>
-	<Item class="SoundService" referent="RBX000000675C99891C">
+	<Item class="SoundService" referent="RBX0000006C73BF3A5F">
 		<Properties>
 			<string name="Name">SoundService</string>
 			<bool name="RespectFilteringEnabled">true</bool>
 			<token name="AmbientReverb">0</token>
 		</Properties>
 	</Item>
-	<Item class="HttpService" referent="RBX000000680AD8D14D">
+	<Item class="HttpService" referent="RBX0000006DF97CF222">
 		<Properties>
 			<string name="Name">HttpService</string>
 			<bool name="HttpEnabled">false</bool>

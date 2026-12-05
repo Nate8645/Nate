@@ -32,16 +32,33 @@ export type ProductStat = {
 
 export type AnalyticsDashboard = {
 	DataOrigin: "REAL_RUNTIME",
+	EnvironmentMode: "STUDIO_TEST" | "PRODUCTION",
 	UtcDayKey: string,
 	UtcMonthKey: string,
+	NewPlayers: number,
 	DAU: number,
 	MAU: number,
 	ReturningPlayers: number,
 	ReturnRate: number,
+	D1Retained: number,
+	D7Retained: number,
+	D30Retained: number,
+	BounceUnder60s: number,
+	Bounce61To180s: number,
+	BounceRateUnder60s: number,
 	CompletedSessions: number,
 	AvgSessionDurationSec: number,
 	TutorialCompletions: number,
 	TutorialCompletionRate: number,
+	FirstCreatureCollections: number,
+	FirstBaseUpgrades: number,
+	FriendInvitesSent: number,
+	VerifiedInviteJoins: number,
+	CoopObjectivesCompleted: number,
+	LiveEventParticipants: number,
+	HighlightsTriggered: number,
+	TechnicalErrors: number,
+	AvgServerFrameMs: number,
 	ShopVisitsTotal: number,
 	UniqueShopVisitors: number,
 	PurchaseAttempts: number,
@@ -75,6 +92,23 @@ local payingUsersSet: { [number]: boolean } = {}
 local grossRobuxTotal = 0
 local productStats: { [string]: ProductStat } = {}
 local failureCounts: { [string]: number } = {}
+-- Phase 9 (v2.5.0-rc1): Growth, Discovery (June 2026 28-day signals) & Health telemetry
+local newPlayersSet: { [number]: boolean } = {}
+local d1Set: { [number]: boolean } = {}
+local d7Set: { [number]: boolean } = {}
+local d30Set: { [number]: boolean } = {}
+local firstCreatureSet: { [number]: boolean } = {}
+local firstUpgradeSet: { [number]: boolean } = {}
+local bounceUnder60s = 0
+local bounce61To180s = 0
+local friendInvitesSent = 0
+local verifiedInviteJoins = 0
+local coopObjectivesCompleted = 0
+local liveEventParticipantsSet: { [number]: boolean } = {}
+local highlightsTriggered = 0
+local technicalErrors = 0
+local frameSamplesCount = 0
+local frameSamplesTotalMs = 0
 
 local function getUtcKeys(): (string, string)
 	local t = math.floor(clockFn())
@@ -114,6 +148,22 @@ function RevenueAnalyticsService.ResetForTesting()
 	grossRobuxTotal = 0
 	table.clear(productStats)
 	table.clear(failureCounts)
+	table.clear(newPlayersSet)
+	table.clear(d1Set)
+	table.clear(d7Set)
+	table.clear(d30Set)
+	table.clear(firstCreatureSet)
+	table.clear(firstUpgradeSet)
+	bounceUnder60s = 0
+	bounce61To180s = 0
+	friendInvitesSent = 0
+	verifiedInviteJoins = 0
+	coopObjectivesCompleted = 0
+	table.clear(liveEventParticipantsSet)
+	highlightsTriggered = 0
+	technicalErrors = 0
+	frameSamplesCount = 0
+	frameSamplesTotalMs = 0
 	clockFn = os.time
 end
 
@@ -138,6 +188,8 @@ function RevenueAnalyticsService.RecordPlayerJoin(userId: number, isReturning: b
 	mauSet[monthKey][userId] = true
 	if isReturning then
 		returningSet[userId] = true
+	else
+		newPlayersSet[userId] = true
 	end
 	activeSessionStart[userId] = clockFn()
 end
@@ -146,9 +198,74 @@ function RevenueAnalyticsService.RecordPlayerLeave(userId: number)
 	local startT = activeSessionStart[userId]
 	if startT then
 		local dur = math.max(0, clockFn() - startT)
+		if dur < 60 then
+			bounceUnder60s += 1
+		elseif dur <= 180 then
+			bounce61To180s += 1
+		end
 		totalSessionSeconds += math.min(dur, 43200) -- Clamp aberrant >12h timers
 		completedSessions += 1
 		activeSessionStart[userId] = nil
+	end
+end
+
+function RevenueAnalyticsService.RecordRetentionCohort(userId: number, daysSinceFirstJoin: number)
+	if type(userId) ~= "number" or userId <= 0 or type(daysSinceFirstJoin) ~= "number" then
+		return
+	end
+	if daysSinceFirstJoin >= 1 then
+		d1Set[userId] = true
+	end
+	if daysSinceFirstJoin >= 7 then
+		d7Set[userId] = true
+	end
+	if daysSinceFirstJoin >= 30 then
+		d30Set[userId] = true
+	end
+end
+
+function RevenueAnalyticsService.RecordFirstCreature(userId: number)
+	if type(userId) == "number" and userId > 0 then
+		firstCreatureSet[userId] = true
+	end
+end
+
+function RevenueAnalyticsService.RecordFirstUpgrade(userId: number)
+	if type(userId) == "number" and userId > 0 then
+		firstUpgradeSet[userId] = true
+	end
+end
+
+function RevenueAnalyticsService.RecordFriendInviteSent()
+	friendInvitesSent += 1
+end
+
+function RevenueAnalyticsService.RecordVerifiedInviteJoin()
+	verifiedInviteJoins += 1
+end
+
+function RevenueAnalyticsService.RecordCoopObjectiveCompleted()
+	coopObjectivesCompleted += 1
+end
+
+function RevenueAnalyticsService.RecordLiveEventParticipant(userId: number)
+	if type(userId) == "number" and userId > 0 then
+		liveEventParticipantsSet[userId] = true
+	end
+end
+
+function RevenueAnalyticsService.RecordHighlightTriggered()
+	highlightsTriggered += 1
+end
+
+function RevenueAnalyticsService.RecordTechnicalError()
+	technicalErrors += 1
+end
+
+function RevenueAnalyticsService.RecordServerFrameMs(ms: number)
+	if type(ms) == "number" and ms >= 0 and ms == ms and ms <= 5000 then
+		frameSamplesCount += 1
+		frameSamplesTotalMs += ms
 	end
 end
 
@@ -234,16 +351,33 @@ function RevenueAnalyticsService.GetDashboardSnapshot(requesterUserId: number?):
 
 	return {
 		DataOrigin = "REAL_RUNTIME",
+		EnvironmentMode = if RunService:IsStudio() then "STUDIO_TEST" else "PRODUCTION",
 		UtcDayKey = dayKey,
 		UtcMonthKey = monthKey,
+		NewPlayers = countSet(newPlayersSet),
 		DAU = dau,
 		MAU = mau,
 		ReturningPlayers = retCount,
 		ReturnRate = if dau > 0 then retCount / dau else 0,
+		D1Retained = countSet(d1Set),
+		D7Retained = countSet(d7Set),
+		D30Retained = countSet(d30Set),
+		BounceUnder60s = bounceUnder60s,
+		Bounce61To180s = bounce61To180s,
+		BounceRateUnder60s = if completedSessions > 0 then bounceUnder60s / completedSessions else 0,
 		CompletedSessions = completedSessions,
 		AvgSessionDurationSec = if completedSessions > 0 then totalSessionSeconds / completedSessions else 0,
 		TutorialCompletions = tutCount,
 		TutorialCompletionRate = if dau > 0 then tutCount / dau else 0,
+		FirstCreatureCollections = countSet(firstCreatureSet),
+		FirstBaseUpgrades = countSet(firstUpgradeSet),
+		FriendInvitesSent = friendInvitesSent,
+		VerifiedInviteJoins = verifiedInviteJoins,
+		CoopObjectivesCompleted = coopObjectivesCompleted,
+		LiveEventParticipants = countSet(liveEventParticipantsSet),
+		HighlightsTriggered = highlightsTriggered,
+		TechnicalErrors = technicalErrors,
+		AvgServerFrameMs = if frameSamplesCount > 0 then frameSamplesTotalMs / frameSamplesCount else 0,
 		ShopVisitsTotal = shopVisitsTotal,
 		UniqueShopVisitors = shopUniq,
 		PurchaseAttempts = purchaseAttempts,

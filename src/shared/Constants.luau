@@ -8,8 +8,18 @@
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "2.4.0-rc1",
+	GAME_VERSION = "2.5.0-rc1",
 	DATA_SCHEMA_VERSION = 4,
+
+	-- Phase 9 (v2.5.0-rc1): Safe, abuse-resistant friend invite & capture limits
+	INVITE_MAX_DAILY_REWARDS = 3, -- Anti-abuse cap: max 3 rewarded invite joins per day
+	INVITE_MIN_PLAYTIME_SECONDS = 300, -- Invited friend must genuinely play >= 5 min
+	INVITE_ACCOUNT_MIN_AGE_DAYS = 7, -- Discourages throwaway alt accounts
+	INVITE_PROMPT_COOLDOWN_SECONDS = 30, -- Prevents accidental invite spam
+	INVITE_LAUNCH_DATA_MAX_CHARS = 200, -- Official Roblox ExperienceInviteOptions limit
+	CAPTURE_COOLDOWN_SECONDS = 15, -- Optional player-initiated CaptureService throttle
+	HIGHLIGHT_COOLDOWN_SECONDS = 8, -- Server highlight broadcast throttle (zero spam)
+	MAX_ACTIVE_LIVE_CAMPAIGNS = 3, -- Performance guardrail for concurrent global events
 
 	-- Official 2026 Roblox monetization reference constants (verified 2026-12-04; non-guaranteed rates!)
 	ROBLOX_MARKETPLACE_FEE_RATE = 0.30, -- 30% flat fee -> creator nets 70%

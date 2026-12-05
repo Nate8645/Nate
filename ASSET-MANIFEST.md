@@ -77,3 +77,23 @@
 2. **Prozedurale 3D-Landmarks:** Neue Strukturen in `WorldLandmarkBuilder.luau` über `stackBox()` (exaktes `bottomY`, `>= 0.25` Studs Stufenhöhe, kein `Neon`/`ForceField`/`Glass`) hinzufügen → `bash scripts/run-tests.sh` prüft automatisch per 3D-SAT-OBB-Solver auf `0` Überlappungen!
 3. **Optionale künftige Blender-`MeshPart`s (auf Desktop des Creators):** Modellieren in Blender (kostenlos, GPL) → Export `.fbx`/`.glb` (OpenGL tangent-space Normal Maps, max. `1024×1024` PBR-Karten von Poly Haven/ambientCG CC0) → Import über Roblox Studio *3D Importer*.
 4. **Roblox-Ready Branding:** `convert src.png -resize 1920x1080^ -gravity center -extent 1920x1080 -quality 88 out.jpg` (und `512x512` PNG für Icons/Badges).
+
+---
+
+## 6. Phase-9-Marketing- & Marken-Assets (`v2.5.0-rc1`, `2026-12-05` — Promotional Concept Art!)
+
+> ⚠️ **Ehrliches Label:** Alle Dateien unter `assets/marketing/concepts_v25/` (7 JPGs, `1.4 MB`) und `assets/marketing/roblox_ready_v25/` (11 Exporte, `3.0 MB`) sind **generierte originale Promotional Concept Artworks — KEINE In-Game-Screenshots aus Roblox Studio**. Alle Roblox/Social-Exporte liegen weit unter dem `3 MB` Home-Testing-Limit (`< 435 KB`).
+
+| Datei (`assets/marketing/roblox_ready_v25/`) | Auflösung | Bytes | SHA-256 |
+|---|---|---:|---|
+| `game_icon_v25_512x512.png` | `512x512` | `434809` | `4dd3d65bf6129af7f739852fa84fcd166ad44b1b22165d01d58b8b5d356680f4` |
+| `icon_readability_150x150.png` | `150x150` | `48158` | `d03df4da672f17ba839a818170fcdd2ee9edd9363ae91f78dead418fe876e3c8` |
+| `social_avatar_1080x1080.jpg` | `1080x1080` | `255370` | `307aaea769f6b5a4e325083d6ce3bec06494d84f050892eceb1947f402000990` |
+| `thumb_1_legendary_discovery_1920x1080.jpg` | `1920x1080` | `297172` | `d19dccfc98a34ea1b6c49e95441cf162ef80ef74587c1625858a65d90211a2f9` |
+| `thumb_2_epic_base_defense_1920x1080.jpg` | `1920x1080` | `326299` | `53f5005da968ab08b62f6f377ecab295ec4aca36713df0b3d5cb73ee76850c7f` |
+| `thumb_3_rare_evolution_1920x1080.jpg` | `1920x1080` | `286709` | `8ebd21a63c64b9cf91be60aecabd17c7f413eb04a362638bd2cb2fbba37bba89` |
+| `thumb_4_multiplayer_collection_1920x1080.jpg` | `1920x1080` | `373524` | `d8e89bde0454940764ceffbb8e8a07aa45d0d70cba6f5461fec8dc08527a5074` |
+| `thumb_5_massive_rift_event_1920x1080.jpg` | `1920x1080` | `329635` | `372dcc57b0956aeddb7f68e4898f762be543389c74ebb4109dcbffca8a96385c` |
+| `thumb_6_ultimate_base_progression_1920x1080.jpg` | `1920x1080` | `221337` | `c4b7a10b670c9644dbab3eb2ea7794dc184fa1e0958eaa6e9ad52119a89bfbc5` |
+| `update_announcement_banner_1920x1080.jpg` | `1920x1080` | `309034` | `702f0dd8fa01a29d3cfd5cfa523f7cf0d94ff8278e32a4e61b626b0fe08fc856` |
+| `vertical_9x16_template_1080x1920.jpg` | `1080x1920` | `215056` | `95a443d5c286f9534bbc8b24ccb0f2ac0357efecd977427e4617bd6fa15b2602` |

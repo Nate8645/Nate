@@ -1,5 +1,28 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[2.5.0-rc1]` — 2026-12-05 (`GLOBAL GROWTH EDITION` — Viral Highlights, Safe Friend Invites & 2P/4P-Koop, 10 Global Live-Event-Kampagnen, 13 Sprachen + Roblox CSV, 7 Ethische A/B-Experimente, 6 Konzept-Thumbnails & Marketing-OS)
+
+> **Status:** Pre-Release / Release Candidate (`1,106 / 1,106 PASS` in Luau `0.748` CLI VM, `97/97` Compile, `14/14` Strict, `0` Security-Errors/Warnings). **Gates 11–14 (Studio Visuell, Multiplayer `2/4/8`, Testkäufe & Private Beta)** sind **`PENDING`**. Budget **`CHF 0`**, **0 Fake-IDs**, **0 Auto-Publish**.
+
+### Neue `--!strict` Produktiv-Module (`+5` Module + `1` Test-Suite + `2` Python-CLI-Tools → `97` `.luau`, `83` `.rbxlx`-Scripts)
+- **`src/shared/Config/GrowthExperiments.luau` (NEU, strict PASS):** 7 ethische A/B-Experimente (Tutorial, Spawn, Objective, RewardFeedback, Navigation, Events, Discovery), deterministischer 32-Bit FNV-1a-Hash, **alle `EnabledInProduction = false`**, `ValidateEthicalRules()` verbietet Spending-Manipulation.
+- **`src/shared/Config/RetentionGoals.luau` (NEU, strict PASS):** 16 kostenlose Ziele (Weekly, Monthly, Career, Exploration, Evolution, Base, Coop2P, Coop4P) + 5-stufiger 30-Minuten-Erst-Session-Funnel (`10s / 60s / 5m / 15m / 30m`).
+- **`src/server/Services/HighlightService.luau` (NEU):** 9 organische Highlight-Kategorien, `8 s` Cooldown, `<= 40` Ring-Buffer, rein optionales `CaptureSuggested = true`.
+- **`src/server/Services/LiveEventCampaignService.luau` (NEU):** Alle 10 globalen Live-Event-Templates, echte UTC-Zeitfenster (`FakeScarcity = false`), Anti-Duplikat-Claims, max. `3` gleichzeitige Kampagnen.
+- **`src/client/Controllers/CaptureAndInviteController.luau` (NEU):** Spieler-initiierte Roblox `SocialService:PromptGameInvite` (`LaunchData <= 200`) & `CaptureService:CaptureScreenshot` / `PromptSaveCapturesToGallery` mit strenger Consent-Prüfung & Cooldowns.
+- **`tests/run_v25_growth_suite.luau` (NEU, `125` Tests):** Verifiziert alle neuen Phase-9-Systeme, Sicherheit, Lokalisierung, Experimente, Performance & Regressionen.
+
+### Erweiterte Kern-Systeme, Assets & Automation
+- **`src/shared/Config/Localization.luau`:** **Polnisch (`pl`) hinzugefügt → `13` Sprachen** (`en, de, es, pt, fr, it, tr, pl, sq, ar RTL, ja, ko, id`), `8` neue Growth-Keys (`33` gesamt), `NeedsNativeReview`-Flags, `ExportRobloxCsv()`.
+- **`src/server/Services/SocialService.luau`:** `RegisterVerifiedInviteJoin` (Anti-Abuse: kein Self-Invite, `>= 7d` Account, `>= 300s` Spielzeit, `1×`/Paar, max. `3/Tag`) + 2P/4P-Koop-Missionen (`CreateCoopObjective`, `RecordCoopProgress`, `ClaimCoopReward`).
+- **`src/server/Services/RevenueAnalyticsService.luau`:** Juni-2026-Discovery-Signale (`NewPlayers`, `D1/D7/D30`, `<60s` & `61–180s` Bounce Rate, `FirstCreature`, `FirstUpgrade`, Invites, Koop, Live-Events, Highlights, `TechnicalErrors`, `AvgServerFrameMs`, `EnvironmentMode`).
+- **`assets/marketing/concepts_v25/` & `roblox_ready_v25/`:** 6 neue `1920×1080` Promotional Concept Thumbnails (`< 375 KB`), neues Volt-Pup-Icon (`512×512` + `150×150`), `1080×1080` Social-Avatar, `1080×1920` 9:16-Vorlage & Update-Banner *(ehrlich als Concept Art gekennzeichnet!)*.
+- **`scripts/export-localization-csv.py` + `localization/StealAndSurvive2027_RobloxLocalization.csv`** (`33 × 13`, `8,904 B`).
+- **`scripts/marketing-ops.py` + `marketing/{ops-state.json, competitor-tracker.json, creator-partnerships.csv}`**.
+- **13 neue Phase-9-Root-Dokumente:** `GLOBAL-GROWTH-STRATEGY.md`, `ROBLOX-DISCOVERY-PLAN.md`, `BRAND-GUIDELINES.md`, `TIKTOK-CONTENT-FACTORY.md` (50 Konzepte + Trailer-Plan), `CONTENT-CALENDAR-30-DAYS.md`, `LAUNCH-WEEK-PLAN.md`, `CONTENT-ROADMAP-2027.md`, `COMMUNITY-PLAYBOOK.md`, `CREATOR-OUTREACH-TEMPLATES.md`, `LOCALIZATION-GUIDE.md`, `ANALYTICS-ARCHITECTURE.md`, `GROWTH-EXPERIMENTS.md`, `ROAD-TO-ONE-MILLION.md`.
+
+---
+
 ## `[2.4.0-rc1]` — 2026-12-05 (`ROBUX MONETIZATION & BUSINESS EMPIRE` — 21 faire Produkte, Atomarer Receipt-Rollback, Regional Pricing, VIP Social Lounge, 24 Kreaturen-Kosmetiken, 15 Basis-Themes, Zero-PII-Analytics, Ethische Retention & DevEx-Simulator)
 
 > **Status:** Pre-Release / Release Candidate (`979 / 979 PASS` in Luau `0.748` CLI VM, `91/91` Compile, `12/12` Strict, `0` Security-Errors/Warnings). **Gates 10, 11 & 12 (echte Roblox Studio Visuell-/Multiplayer-/Testkauf-Verifikation)** sind **`PENDING STUDIO VERIFICATION`**. **Alle 21 Produkt-IDs stehen auf `0` (`TODO_CREATOR_HUB`).**

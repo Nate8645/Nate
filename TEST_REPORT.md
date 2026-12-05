@@ -1,28 +1,41 @@
-# TEST_REPORT — Verifizierungsbericht (`v2.0.0-rc3` — CRITICAL STUDIO HOTFIX)
+# TEST_REPORT — Verifizierungsbericht (`v2.0.0-rc4` — VISUAL STABILITY & ZERO-Z-FIGHTING)
 
 > **Datum:** `2026-12-04` · **Umgebung:** Linux Debian 12 (`x86_64`, Luau `0.748` aus offiziellem Source gebaut, Python `3.11.2`)
-> **Wichtige Ehrlichkeitserklärung:** Alle unten aufgeführten grünen Ergebnisse stammen aus **real ausgeführten Offline-Kommandos** in der Linux-Sandbox (Luau-0.748-CLI-VM + `MockRoblox.luau`). **Echte Roblox-Studio-Playtests (`S1–S25`) und Live-Cloud-Lasttests können hier NICHT ausgeführt werden** und bleiben ausdrücklich **`⬜ OPEN`** bis zum erneuten `F5`-Test auf Windows/macOS via `.\LAUNCH-GAME.ps1`!
+> **Wichtige Ehrlichkeitserklärung:** Alle unten aufgeführten grünen Ergebnisse stammen aus **real ausgeführten Offline-Kommandos** in der Linux-Sandbox (Luau-0.748-CLI-VM + `MockRoblox.luau` mit exakter 3×3-`CFrame`-Rotationsmathematik). **Echte Roblox-Studio-Playtests (`S1–S25`) können hier NICHT ausgeführt werden** — der RC3-Studio-Test bestätigte sauberen Boot (7/7 Client-Controller in `124 ms`), meldete aber Z-Fighting; der erneute RC4-`F5`-Test auf Windows/macOS steht noch aus!
 
 ## 1. Übersicht der 6 automatisierten lokalen Qualitäts-Gates (`bash scripts/run-tests.sh`)
 
 | Gate | Werkzeug / Skript | Ergebnis | Detail |
 |---:|---|---|---|
-| **1/6** | `stylua --check` (excl. `Vendor/`) | **SKIP** | `stylua`-Binary im frischen Container nicht downloadbar (`release-assets.githubusercontent.com` durch Sandbox-Egress gesperrt); alle Edits manuell strikt nach `stylua.toml` (`Tabs`, `110`, Double-Quotes). |
-| **2/6** | `luau-compile --binary` (`0.748`) | **PASS** | **`73`** `.luau`-Dateien kompiliert, `0` Syntaxfehler |
+| **1/6** | `stylua --check` (excl. `Vendor/`) | **SKIP** | `stylua`-Binary im Container nicht downloadbar (`release-assets.githubusercontent.com` durch Sandbox-Egress gesperrt); alle Edits manuell nach `stylua.toml` formatiert. |
+| **2/6** | `luau-compile --binary` (`0.748`) | **PASS** | **`74`** `.luau`-Dateien kompiliert, `0` Syntaxfehler |
 | **3/6** | `luau-analyze --mode=strict` (`0.748`) | **PASS** | **`9 / 9`** reine Module, `0` TypeErrors |
 | **4/6** | `scripts/static-security-audit.py` | **PASS** | **`56` First-Party + `10` Vendor-Dateien + `50` Remote-Keys + `8` Client-Controller**, **`0` Errors, `0` Warnings** |
-| **5/6** | `scripts/run-luau-tests.py` (Luau `0.748` VM) | **PASS** | **`594 / 594` PASSED (`0` FAILED)** |
-| **6/6** | `scripts/build-rbxlx.py` (XML + SafeZone + Security + ZIP) | **PASS** | `.rbxlx` (`94` Inst., `66` Scripts, eingebettete `SS27_StarterSafeZone` + `StarterSpawnLocation` + `<float>`-Tags + `0` untrusted Tokens) + `SourceKit.zip` validiert |
+| **5/6** | `scripts/run-luau-tests.py` (Luau `0.748` VM) | **PASS** | **`604 / 604` PASSED (`0` FAILED)** |
+| **6/6** | `scripts/build-rbxlx.py` (XML + SafeZone + Z-Fight + Security + ZIP) | **PASS** | `.rbxlx` (`92` Inst., `66` Scripts, genau 2 überlappungsfreie Edit-Mode-Teile in `SS27_StarterSafeZone`, `ShadowMap`, `<float>`-Tags, `0` untrusted Tokens) + `SourceKit.zip` (`220` Dateien) validiert |
 
-## 2. Aufschlüsselung der `594` Luau-VM-Tests
+## 2. Aufschlüsselung der `604` Luau-VM-Tests
 
 | Test-Suite | Tests | Bestanden | Fehlgeschlagen |
 |---|---:|---:|---:|
 | `tests/run_all.luau` (Baseline + Phase 1–2) | 55 | **55** | 0 |
 | `tests/run_v2_suite.luau` (Phase 3 — 15 Kategorien, 100 Spezies) | 313 | **313** | 0 |
 | `tests/run_v2_rc2_suite.luau` (Phase 4 — 14 Kategorien) | 209 | **209** | 0 |
-| `tests/run_v2_rc3_hotfix_suite.luau` (Phase 5 — **End-to-End Studio Hotfix**) | **17** | **17** | **0** |
-| **GESAMT** | **594** | **594** | **0** |
+| `tests/run_v2_rc3_hotfix_suite.luau` (Phase 5 — End-to-End Studio Hotfix) | 17 | **17** | 0 |
+| `tests/run_v2_rc4_visual_suite.luau` (Phase 6 — **3D Z-Fighting, Safe Handoff & Static FX**) | **10** | **10** | **0** |
+| **GESAMT** | **604** | **604** | **0** |
+
+### Phase-6-Visual-Suite (`tests/run_v2_rc4_visual_suite.luau` — `10` Tests)
+- `RC4-01`: `0` koplanare oder nahe Top-Flächen (`< 0,14` Studs) über alle `>=220` sichtbaren `SS27_World`-Teile (echte 3×3-`CFrame`-OBB/Zylinder-Geometrie).
+- `RC4-02`: `0` koplanare Top-Flächen **UND `0` 3D-Volumen-Durchdringungen** über alle `>=500` sichtbaren Teile aus `SS27_World` + allen 8 belegten Spielerbasen (inkl. Floor 3 + aller 4 Dekorationen!).
+- `RC4-03`: Strikte `(X, Z)`-Trennung zwischen `NexusRing_1`, allen 4 Biomen, `OptInPvpDuelRing`, allen 4 `WorldPortalFrame`s, allen 8 `Road`s & allen 8 `PlotPad`s.
+- `RC4-04`: Atomare `SS27_StarterSafeZone`-Übergabe hebt frühe Spieler an (`Y >= 5`), zerstört den temporären Starter-Boden nach Prüfung und hält `SafetySubFloor/BackupArenaFloor` (`Transparency = 1`, `topY = -25`) als unsichtbares Fangnetz bereit.
+- `RC4-05`: Fail-Safe-Verweigerung — bei fehlendem oder nicht verankertem `MainIslandSlab` bleibt `SS27_StarterSafeZone` zwingend erhalten.
+- `RC4-06`: Exakt **1** sichtbare Bodenplatte `>= 300` Studs im gesamten `Workspace` (auch wenn `Baseplate` & `SS27_StarterSafeZone` zuvor existierten).
+- `RC4-07`: Alle 5 `Constants.DEFAULT_*`-Stabilitäts-Flags `false`, `SS27_Bloom`/`SunRays`/`ColorCorrection`/`NexusRiftPlume` aus, `ClockTime == 14.0`.
+- `RC4-08`: Strikt `0` `Neon`-, `ForceField`- oder `Glass`-Materialien in `SS27_World` & Spielerbasen im Standardmodus.
+- `RC4-09`: `CameraShakeEnabled == false` als Profil-Standard; `SetLowGraphics(false)` schaltet `SS27_Bloom`/`SunRays` **nie** wieder ein.
+- `RC4-10`: `AtmosphereController` hat `0` `ClockTime`-Drift über 120 `Heartbeat`-Frames & ignoriert `WeatherChanged`; `AnimationController` pulsiert weder `WorldPortal` noch dreht er `Astrolabe`.
 
 ### Phase-5-Hotfix-Suite (`tests/run_v2_rc3_hotfix_suite.luau` — `17` Tests)
 - `RC3-01`: Version `2.0.0-rc3` & Void/Spawn-Sicherheitskonstanten (`VOID_RESCUE_Y = -20`, `VOID_MAX_RADIAL_DISTANCE = 250`, `SAFE_SPAWN_Y_OFFSET = 5.5`).

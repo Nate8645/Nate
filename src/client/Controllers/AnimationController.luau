@@ -124,62 +124,65 @@ function AnimationController.Start()
 			animateCreatureModel(inst, t * 0.78, camPos, 380)
 		end
 
-		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_FLOATING_CRYSTAL)) do
-			if inst:IsA("BasePart") then
-				if (inst.Position - camPos).Magnitude <= maxDist then
-					local baseY = inst:GetAttribute("BaseY")
-					if type(baseY) == "number" then
-						local ph = inst:GetAttribute("PhaseOffset") or 0
-						local y = baseY + math.sin(t * 1.8 + (ph :: number)) * 1.15
-						inst.CFrame = CFrame.new(inst.Position.X, y, inst.Position.Z)
-							* CFrame.Angles(math.rad(16), t * 0.65 + (ph :: number), math.rad(16))
+		-- Pulsing/ambient decorative world VFX stay paused by default in RC4 visual stability mode
+		if Constants.DEFAULT_PULSING_NEON_ENABLED then
+			for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_FLOATING_CRYSTAL)) do
+				if inst:IsA("BasePart") then
+					if (inst.Position - camPos).Magnitude <= maxDist then
+						local baseY = inst:GetAttribute("BaseY")
+						if type(baseY) == "number" then
+							local ph = inst:GetAttribute("PhaseOffset") or 0
+							local y = baseY + math.sin(t * 1.8 + (ph :: number)) * 1.15
+							inst.CFrame = CFrame.new(inst.Position.X, y, inst.Position.Z)
+								* CFrame.Angles(math.rad(16), t * 0.65 + (ph :: number), math.rad(16))
+						end
 					end
 				end
 			end
-		end
 
-		-- Grand Central Nexus orbital astrolabe & biome halo rings
-		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_SPIN_RING)) do
-			if inst:IsA("BasePart") and (inst.Position - camPos).Magnitude <= 360 then
-				local speed = inst:GetAttribute("SpinSpeed")
-				local sp = if type(speed) == "number" then speed else 0.5
-				local tx = inst:GetAttribute("TiltX")
-				local tz = inst:GetAttribute("TiltZ")
-				local rx = math.rad(if type(tx) == "number" then tx else 18)
-				local rz = math.rad(90 + (if type(tz) == "number" then tz else 0))
-				inst.CFrame = CFrame.new(inst.Position) * CFrame.Angles(rx, t * sp, rz)
-			end
-		end
-
-		-- Rainbow HSV shimmer on rare Prismatic mutated creatures
-		if not lowGraphicsMode or (frameCounter % 4 == 0) then
-			local hue = (t * 0.28) % 1
-			local rainbow = Color3.fromHSV(hue, 0.78, 1)
-			for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_PRISMATIC_PART)) do
-				if inst:IsA("BasePart") then
-					inst.Color = rainbow
+			-- Grand Central Nexus orbital astrolabe & biome halo rings
+			for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_SPIN_RING)) do
+				if inst:IsA("BasePart") and (inst.Position - camPos).Magnitude <= 360 then
+					local speed = inst:GetAttribute("SpinSpeed")
+					local sp = if type(speed) == "number" then speed else 0.5
+					local tx = inst:GetAttribute("TiltX")
+					local tz = inst:GetAttribute("TiltZ")
+					local rx = math.rad(if type(tx) == "number" then tx else 18)
+					local rz = math.rad(90 + (if type(tz) == "number" then tz else 0))
+					inst.CFrame = CFrame.new(inst.Position) * CFrame.Angles(rx, t * sp, rz)
 				end
 			end
-		end
 
-		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_SECRET_PORTAL)) do
-			if inst:IsA("BasePart") then
-				inst.CFrame = CFrame.new(inst.Position) * CFrame.Angles(t * 1.8, math.rad(90), 0)
+			-- Rainbow HSV shimmer on rare Prismatic mutated creatures
+			if not lowGraphicsMode or (frameCounter % 4 == 0) then
+				local hue = (t * 0.28) % 1
+				local rainbow = Color3.fromHSV(hue, 0.78, 1)
+				for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_PRISMATIC_PART)) do
+					if inst:IsA("BasePart") then
+						inst.Color = rainbow
+					end
+				end
 			end
-		end
 
-		-- Animated World Gateway Portals around Nexus plaza (v2.0.0-rc2)
-		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_WORLD_PORTAL)) do
-			if inst:IsA("BasePart") and (inst.Position - camPos).Magnitude <= maxDist then
-				local baseTrans = 0.25 + math.sin(t * 2.4) * 0.12
-				inst.Transparency = math.clamp(baseTrans, 0.10, 0.45)
+			for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_SECRET_PORTAL)) do
+				if inst:IsA("BasePart") then
+					inst.CFrame = CFrame.new(inst.Position) * CFrame.Angles(t * 1.8, math.rad(90), 0)
+				end
 			end
-		end
 
-		-- Counter-rotating Celestial / Cosmic orbital halo rings
-		for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_CELESTIAL_RING)) do
-			if inst:IsA("BasePart") and (inst.Position - camPos).Magnitude <= maxDist then
-				inst.CFrame = inst.CFrame * CFrame.Angles(0, 0.03, 0.015)
+			-- Animated World Gateway Portals around Nexus plaza (v2.0.0-rc2)
+			for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_WORLD_PORTAL)) do
+				if inst:IsA("BasePart") and (inst.Position - camPos).Magnitude <= maxDist then
+					local baseTrans = 0.25 + math.sin(t * 2.4) * 0.12
+					inst.Transparency = math.clamp(baseTrans, 0.10, 0.45)
+				end
+			end
+
+			-- Counter-rotating Celestial / Cosmic orbital halo rings
+			for _, inst in ipairs(CollectionService:GetTagged(Constants.TAG_CELESTIAL_RING)) do
+				if inst:IsA("BasePart") and (inst.Position - camPos).Magnitude <= maxDist then
+					inst.CFrame = inst.CFrame * CFrame.Angles(0, 0.03, 0.015)
+				end
 			end
 		end
 	end)

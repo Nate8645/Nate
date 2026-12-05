@@ -63,11 +63,11 @@ return function(MockRoblox, SourceBundle)
 	-- ============================================================
 	-- 1. CrossServerService non-blocking & Studio PlaceId=0 safety
 	-- ============================================================
-	test("RC3-01: Version bumped to 2.0.0-rc3 with safe void/spawn constants", function()
+	test("RC3-01: Version bumped to 2.0.0-rc4 with safe void/spawn constants", function()
 		local rbx = makeFreshEnv(true, 0)
 		local Shared = rbx.game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 		local Constants = rbx.require(Shared:WaitForChild("Constants"))
-		assertEq(Constants.GAME_VERSION, "2.0.0-rc3", "GAME_VERSION")
+		assertEq(Constants.GAME_VERSION, "2.0.0-rc4", "GAME_VERSION")
 		assert(Constants.VOID_RESCUE_Y < 0 and Constants.VOID_RESCUE_Y > -100, "VOID_RESCUE_Y safe")
 		assert(Constants.VOID_MAX_RADIAL_DISTANCE >= 220, "VOID_MAX_RADIAL_DISTANCE outside island")
 		assert(Constants.SAFE_SPAWN_Y_OFFSET >= 4.5, "SAFE_SPAWN_Y_OFFSET clears R15 hip height")
@@ -168,7 +168,7 @@ return function(MockRoblox, SourceBundle)
 	-- ============================================================
 	-- 3. WorldBuilder geometry, 8 visible base pads & safe floor
 	-- ============================================================
-	test("RC3-07: WorldBuilder preserves embedded SS27_StarterSafeZone and creates LobbySpawn + 8 visible PlotPads", function()
+	test("RC3-07: WorldBuilder safely hands off SS27_StarterSafeZone and creates LobbySpawn + 8 visible PlotPads", function()
 		local rbx = makeFreshEnv(true, 0)
 		local ws = rbx.workspace
 
@@ -181,7 +181,7 @@ return function(MockRoblox, SourceBundle)
 		sf.Anchored = true
 		sf.CanCollide = true
 		sf.Size = rbx.Vector3.new(420, 12, 420)
-		sf.CFrame = rbx.CFrame.new(0, -6.25, 0)
+		sf.CFrame = rbx.CFrame.new(0, -6, 0)
 		sf.Parent = sz
 		local ss = rbx.env.Instance.new("SpawnLocation")
 		ss.Name = "StarterSpawnLocation"
@@ -198,14 +198,15 @@ return function(MockRoblox, SourceBundle)
 
 		local root = WorldBuilder.Build(nil)
 		assertEq(WorldBuilder.IsBuilt(), true, "WorldBuilder.IsBuilt()")
-		assert(ws:FindFirstChild("SS27_StarterSafeZone") ~= nil, "SS27_StarterSafeZone MUST be preserved!")
-		assert(sz:FindFirstChild("StarterSafeFloor") ~= nil, "StarterSafeFloor preserved as permanent sub-floor")
-		assertEq(ss.Enabled, false, "duplicate StarterSpawnLocation cleanly disabled after LobbySpawn mounts")
+		assertEq(WorldBuilder.IsStarterSafeZoneRetired(), true, "SS27_StarterSafeZone safely retired after verification")
+		assertEq(ws:FindFirstChild("SS27_StarterSafeZone"), nil, "no duplicate StarterSafeFloor left behind (prevents Z-fighting!)")
+		assertEq(ss.Enabled, false, "StarterSpawnLocation disabled prior to retirement")
 
 		local nexus = assert(root:FindFirstChild("CentralNexus"), "CentralNexus exists")
 		local slab = assert(nexus:FindFirstChild("MainIslandSlab"), "MainIslandSlab exists")
 		assertEq(slab.Anchored, true, "MainIslandSlab anchored")
 		assertEq(slab.CanCollide, true, "MainIslandSlab collidable")
+		assert(slab.Size.X >= 420 and slab.Size.Z >= 420, "MainIslandSlab covers full 420x420 footprint")
 
 		local lobby = assert(nexus:FindFirstChild("LobbySpawn"), "LobbySpawn exists")
 		assertEq(lobby.ClassName, "SpawnLocation")

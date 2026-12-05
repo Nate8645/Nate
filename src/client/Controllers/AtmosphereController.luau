@@ -221,7 +221,19 @@ function AtmosphereController.Start()
 	end
 	started = true
 	AtmosphereController.SyncPreferences(false, false, "auto")
-	AtmosphereController.ApplyWeather(currentWeather)
+	if Constants.DEFAULT_DYNAMIC_WEATHER_ENABLED then
+		AtmosphereController.ApplyWeather(currentWeather)
+	else
+		-- RC4 static flicker-free daylight baseline (no dynamic weather tint shifts or clock drift)
+		currentWeather = "ClearAurora"
+		pcall(function()
+			Lighting.ClockTime = 14.0
+			Lighting.Brightness = 2.0
+			Lighting.Ambient = Color3.fromRGB(108, 118, 142)
+			Lighting.OutdoorAmbient = Color3.fromRGB(122, 134, 162)
+			Lighting.FogEnd = 1600
+		end)
+	end
 
 	task.spawn(function()
 		local ok, ev = pcall(function()
@@ -229,7 +241,7 @@ function AtmosphereController.Start()
 		end)
 		if ok and ev then
 			ev.OnClientEvent:Connect(function(weatherName: any)
-				if type(weatherName) == "string" then
+				if Constants.DEFAULT_DYNAMIC_WEATHER_ENABLED and type(weatherName) == "string" then
 					AtmosphereController.ApplyWeather(weatherName)
 				end
 			end)
@@ -256,8 +268,8 @@ function AtmosphereController.Start()
 			end
 		end
 
-		-- Subtle, calming day-night sky drift (paused when ReducedMotion enabled)
-		if not reducedMotion then
+		-- Subtle day-night sky drift (disabled when lighting animations OFF or ReducedMotion enabled)
+		if Constants.DEFAULT_LIGHTING_ANIMATIONS_ENABLED and not reducedMotion then
 			dayPhase += dt * 0.008
 			local preset = WEATHER_PRESETS[currentWeather]
 			if preset then

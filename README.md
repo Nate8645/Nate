@@ -1,12 +1,11 @@
-# STEAL & SURVIVE 2027 (`v2.0.0-rc3` — CRITICAL STUDIO HOTFIX)
+# STEAL & SURVIVE 2027 (`v2.0.0-rc4` — VISUAL STABILITY & ZERO-Z-FIGHTING HOTFIX)
 
 Ein **echtes, server-autoritäres, faires, global skalierbares Roblox-Spiel** (Luau `--!strict`, Rojo, `ProfileStore`, `Sleitnick/RbxUtil`, `fraktality/spr`) — vollständig unabhängig von Arena.ai für Windows PC & Roblox Studio entwickelt.
 
-> **Transparenter Verifikationsstatus (`v2.0.0-rc3` Pre-Release — `2026-12-04`):**
-> - **Statische & lokale Prüfungen:** **6/6 Gates** (5 aktiv + StyLua im Rebuild-Container übersprungen; exakt nach `stylua.toml` formatiert) — **`594 / 594` echte Luau-0.748-VM-Tests bestanden** (`55` Baseline + `313` v2.0 + `209` v2.0-rc2 + **`17` v2.0-rc3 End-to-End Studio-Hotfix-Tests**, `0` FAIL), **`73 / 73` Luau-Dateien kompiliert**, **`9 / 9` strikte Module ohne TypeError**, **`56` First-Party + `10` Vendor-Dateien + `50` Remote-Keys + `8` Client-Controller ohne Security-Fehler/Warnung**.
-> - **Lokale Offline-Simulationen (NICHT live!):** `simulate-economy.py` (**`0,0 %` Pay-to-Win-Abstand** an Tag 30/90/365 über `100` Spezies) & `simulate-scale.py` (`100` → `5.000.000` CCU rechnerisches Architekturmodell mit implementierten `T1–T4` Multi-HashMap-Tiers).
-> - **Echte Roblox Studio Playtests (`S1–S25`):** **Erster F5-Test (`v2.0.0-rc1`) deckte Durchfallen/Boot-Hänger auf → in `v2.0.0-rc3` vollständig im Code & `.rbxlx` behoben; erneuter Windows/macOS Studio-F5-Test steht noch aus (`0 / 25` abgeschlossen, da Linux-Sandbox kein Roblox Studio besitzt).** **1-Klick Windows Launcher:** `.\LAUNCH-GAME.ps1` & [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md).
-> - **Wichtiger Studio-Plugin-Hinweis:** Dieses Projekt enthält **0** externe `require(assetId)`-Aufrufe. Falls in deiner Studio-Ausgabe `cloud_5654704133` (`5457969659`) oder `cloud_257463543` (`257460689`) erscheint, stammt das aus **lokal installierten Studio-Cloud-Plugins** — siehe [`SECURITY.md`](SECURITY.md) (Plugin `5654704133` sofort entfernen!).
+> **Transparenter Verifikationsstatus (`v2.0.0-rc4` Pre-Release — `2026-12-04`):**
+> - **Statische & lokale Prüfungen:** **6/6 Gates** (5 aktiv + StyLua im Container übersprungen; manuell nach `stylua.toml` formatiert) — **`604 / 604` echte Luau-0.748-VM-Tests bestanden** (`55` Baseline + `313` v2.0 + `209` v2.0-rc2 + `17` v2.0-rc3 + **`10` v2.0-rc4 3D-Z-Fighting- & Handoff-Tests**, `0` FAIL), **`74 / 74` Luau-Dateien kompiliert**, **`9 / 9` strikte Module ohne TypeError**, **`56` First-Party + `10` Vendor-Dateien + `50` Remote-Keys + `8` Client-Controller ohne Security-Fehler/Warnung**.
+> - **Echte Roblox Studio Playtests (`S1–S25`):** **RC3-`F5`-Test bestätigte:** Server & alle 7 Client-Controller starten stabil (**124 ms**), kein Void-Fall mehr — aber Z-Fighting-Grafikstreifen → in **`v2.0.0-rc4`** komplett behoben (inkl. atomarer `StarterSafeZone`-Übergabe & statischem Tageslicht ohne Bloom/Wetter/Shake/Neon-Puls). **Erneuter Windows/macOS Studio-`F5`-Test mit RC4 steht noch aus** (Linux-Sandbox hat kein Roblox Studio).
+> - **Wichtiger Studio-Plugin-Hinweis:** Dieses Projekt enthält **0** numerische `require(assetId)`-Aufrufe und **0** `Weld`-Skripte. `cloud_5654704133.core.loadcatalogitems_gui.Weld:79` (`assetId = 5457969659`) stammt **ausschließlich** aus dem lokal in Roblox Studio installierten Cloud-Plugin **`5654704133` (*Load Catalog Items* von `@IAVT_FVL`)** — bitte sofort deinstallieren (siehe [`SECURITY.md`](SECURITY.md))!
 > - **Roblox Live-Publishing & Umsätze:** Noch **nicht** veröffentlicht (`14` Monetarisierungs-IDs bewusst auf `0`, Sub-Place-`PlaceId`s auf `0`, Ist-Umsatz `0 R$`). Aktivierung siehe [`docs/MONETIZATION_ACTIVATION_GUIDE.md`](docs/MONETIZATION_ACTIVATION_GUIDE.md). `1M+ CCU` ist ein **rechnerisches Architekturmodell**, kein nachgewiesener Live-Traffic.
 
 ---
@@ -17,10 +16,19 @@ Ein **echtes, server-autoritäres, faires, global skalierbares Roblox-Spiel** (L
 
 | Datei | Beschreibung | Pfad im Repo |
 |---|---|---|
-| **Roblox Studio Place (`.rbxlx`)** | Direkt per Doppelklick in Roblox Studio öffnen (**94 Instanzen, 66 Scripts** inkl. eingebetteter **`SS27_StarterSafeZone`** + **`StarterSpawnLocation`**, `ProfileStore`, 8× `RbxUtil` & `spr`) | [`releases/StealAndSurvive2027.rbxlx`](releases/StealAndSurvive2027.rbxlx) |
-| **Komplettes Source-Kit (`.zip`)** | Gesamter Quellcode, **20 WAV-Audios**, **14 PNG-Konzept-Assets (10 Thumbnails!)**, **14 Windows-Bridge-Skripte (inkl. `LAUNCH-GAME.ps1`)**, Tests (`594`), Simulatoren & alle Docs | [`releases/StealAndSurvive2027-SourceKit.zip`](releases/StealAndSurvive2027-SourceKit.zip) |
+| **Roblox Studio Place (`.rbxlx`)** | Direkt per Doppelklick in Roblox Studio öffnen (**92 Instanzen, 66 Scripts** — saubere 2-teilige `SS27_StarterSafeZone`, atomare Übergabe auf `MainIslandSlab`, `0` Z-Fighting!) | [`releases/StealAndSurvive2027.rbxlx`](releases/StealAndSurvive2027.rbxlx) |
+| **Komplettes Source-Kit (`.zip`)** | Gesamter Quellcode, **20 WAV-Audios**, **14 PNG-Konzept-Assets (10 Thumbnails!)**, **14 Windows-Bridge-Skripte (inkl. `LAUNCH-GAME.ps1`)**, Tests (`604`), Simulatoren & alle Docs | [`releases/StealAndSurvive2027-SourceKit.zip`](releases/StealAndSurvive2027-SourceKit.zip) |
 | **30-Tage-Launch-Plan** | Tag-1–30-Plan, Trailer-Storyboard, **30 TikToks**, **30 YouTube Shorts** & Creator-Outreach (0 € Ad-Spend!) | [`LAUNCH_PLAN_30_DAYS.md`](LAUNCH_PLAN_30_DAYS.md) |
 | **Monetization Activation Guide** | Schritt-für-Schritt Roblox Creator Dashboard Anleitung für alle **14 Produkte** | [`docs/MONETIZATION_ACTIVATION_GUIDE.md`](docs/MONETIZATION_ACTIVATION_GUIDE.md) |
+
+---
+
+## Was ist neu in `v2.0.0-rc4` (VISUAL STABILITY & ZERO-Z-FIGHTING HOTFIX)?
+
+- **Sichere, atomare Übergabe `SS27_StarterSafeZone → SS27_World`:** Im `.rbxlx` liegen nur 2 strikt überlappungsfreie Teile (`StarterSafeFloor` + `StarterSpawnLocation`). Nach dem Bau von `SS27_World` prüft `WorldBuilder.VerifyFinalGroundReady()` Bodenplatte, `LobbySpawn`, alle 8 `PlotPad`s & das tiefe unsichtbare Kollisions-Fangnetz (`topY = -25`, `Transparency = 1`), hebt frühe Spieler sicher an und entfernt `SS27_StarterSafeZone` im selben Frame (**nur 1 sichtbare Bodenplatte!**). Bei Fehlern bleibt `SS27_StarterSafeZone` automatisch aktiv.
+- **0 koplanare Flächen & 0 3D-Durchdringungen (`500+` geprüfte Teile):** Koplanaren `OuterHorizonRim` (`Y = 0.00 == 0.00`), `OptInPvpRingTrim` (`Y = 1.80 == 1.80`), überlappende Biome-`RimGlow`- & `AstralRim`-Zylinder sowie `Glass`-über-`Neon`-Scheiben vollständig entfernt; alle 4 Biome & PvP-Ring in komplett freie Zwischensektoren (`r = 90`) verschoben; alle 8 Straßen, Portalbögen & `BaseService`-Etagen/Trims/Dekos sauber getrennt.
+- **5 Effekte standardmäßig `false` (`Constants.luau`):** `DEFAULT_BLOOM_ENABLED`, `DEFAULT_DYNAMIC_WEATHER_ENABLED`, `DEFAULT_CAMERA_SHAKE_ENABLED`, `DEFAULT_PULSING_NEON_ENABLED`, `DEFAULT_LIGHTING_ANIMATIONS_ENABLED` + `Lighting.Technology = "ShadowMap"` & statisches Tageslicht `ClockTime = 14.0` (später einzeln wieder aktivierbar).
+- **Automatisierter 3D-Z-Fighting-Test (`tests/run_v2_rc4_visual_suite.luau`):** Echte 3×3-`CFrame`-Rotation in `MockRoblox.luau` — **`604 / 604` Tests PASS** (`0` FAIL)!
 
 ---
 

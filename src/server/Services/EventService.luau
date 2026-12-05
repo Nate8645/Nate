@@ -169,17 +169,21 @@ local function spawnMeteorImpact()
 	end
 	local ang = math.random() * math.pi * 2
 	local r = math.random() * 72
-	local impactPos = Vector3.new(math.cos(ang) * r, 0.9, math.sin(ang) * r)
+	-- Raised cleanly above highest Nexus tier (topY = 1.40) so meteor rings NEVER Z-fight ground slabs!
+	local impactPos = Vector3.new(math.cos(ang) * r, 1.65, math.sin(ang) * r)
 
 	-- Warning ring (clear visual telegraph for skill-based dodging!)
 	local ring = Instance.new("Part")
 	ring.Name = "MeteorWarning"
 	ring.Shape = Enum.PartType.Cylinder
-	ring.Size = Vector3.new(0.4, 16, 16)
+	ring.Size = Vector3.new(0.35, 16, 16)
 	ring.CFrame = CFrame.new(impactPos) * CFrame.Angles(0, 0, math.rad(90))
 	ring.Color = Color3.fromRGB(255, 78, 58)
-	ring.Material = Enum.Material.Neon
+	ring.Material = if Constants.DEFAULT_PULSING_NEON_ENABLED
+		then Enum.Material.Neon
+		else Enum.Material.SmoothPlastic
 	ring.Transparency = 0.35
+	ring.CastShadow = false
 	ring.Anchored = true
 	ring.CanCollide = false
 	ring.Parent = eventFolder

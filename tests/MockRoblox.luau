@@ -78,8 +78,14 @@ local Vector2Lib = {
 	end,
 }
 
--- CFrame (position-accurate lightweight transform)
+-- CFrame (accurate 3D rigid transform with 3x3 rotation matrix!)
 local CFrameMT = {}
+local function makeCF(x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22)
+	return setmetatable({
+		_pos = Vector3Lib.new(x, y, z),
+		_r = { r00 or 1, r01 or 0, r02 or 0, r10 or 0, r11 or 1, r12 or 0, r20 or 0, r21 or 0, r22 or 1 },
+	}, CFrameMT)
+end
 CFrameMT.__index = function(self, k)
 	if k == "Position" then
 		return self._pos
@@ -89,28 +95,88 @@ CFrameMT.__index = function(self, k)
 		return self._pos.Y
 	elseif k == "Z" then
 		return self._pos.Z
+	elseif k == "RightVector" then
+		local r = self._r
+		return Vector3Lib.new(r[1], r[4], r[7])
+	elseif k == "UpVector" then
+		local r = self._r
+		return Vector3Lib.new(r[2], r[5], r[8])
+	elseif k == "LookVector" then
+		local r = self._r
+		return Vector3Lib.new(-r[3], -r[6], -r[9])
 	end
 	return nil
 end
 CFrameMT.__mul = function(a, b)
 	if getmetatable(b) == CFrameMT then
-		local p = a._pos + b._pos
-		return setmetatable({ _pos = p }, CFrameMT)
+		local ar, br = a._r, b._r
+		local bp = b._pos
+		local px = a._pos.X + ar[1] * bp.X + ar[2] * bp.Y + ar[3] * bp.Z
+		local py = a._pos.Y + ar[4] * bp.X + ar[5] * bp.Y + ar[6] * bp.Z
+		local pz = a._pos.Z + ar[7] * bp.X + ar[8] * bp.Y + ar[9] * bp.Z
+		return makeCF(
+			px,
+			py,
+			pz,
+			ar[1] * br[1] + ar[2] * br[4] + ar[3] * br[7],
+			ar[1] * br[2] + ar[2] * br[5] + ar[3] * br[8],
+			ar[1] * br[3] + ar[2] * br[6] + ar[3] * br[9],
+			ar[4] * br[1] + ar[5] * br[4] + ar[6] * br[7],
+			ar[4] * br[2] + ar[5] * br[5] + ar[6] * br[8],
+			ar[4] * br[3] + ar[5] * br[6] + ar[6] * br[9],
+			ar[7] * br[1] + ar[8] * br[4] + ar[9] * br[7],
+			ar[7] * br[2] + ar[8] * br[5] + ar[9] * br[8],
+			ar[7] * br[3] + ar[8] * br[6] + ar[9] * br[9]
+		)
 	end
 	return a
 end
 local CFrameLib = {
 	new = function(a, b, c)
 		if type(a) == "table" and a.X ~= nil then
-			return setmetatable({ _pos = Vector3Lib.new(a.X, a.Y, a.Z) }, CFrameMT)
+			return makeCF(a.X, a.Y, a.Z)
 		end
-		return setmetatable({ _pos = Vector3Lib.new(a or 0, b or 0, c or 0) }, CFrameMT)
+		return makeCF(a or 0, b or 0, c or 0)
 	end,
-	Angles = function(_rx, _ry, _rz)
-		return setmetatable({ _pos = Vector3Lib.new(0, 0, 0) }, CFrameMT)
+	Angles = function(rx, ry, rz)
+		rx = rx or 0
+		ry = ry or 0
+		rz = rz or 0
+		local cx, sx = math.cos(rx), math.sin(rx)
+		local cy, sy = math.cos(ry), math.sin(ry)
+		local cz, sz = math.cos(rz), math.sin(rz)
+		-- Roblox CFrame.Angles applies Rx * Ry * Rz
+		local mx = makeCF(0, 0, 0, 1, 0, 0, 0, cx, -sx, 0, sx, cx)
+		local my = makeCF(0, 0, 0, cy, 0, sy, 0, 1, 0, -sy, 0, cy)
+		local mz = makeCF(0, 0, 0, cz, -sz, 0, sz, cz, 0, 0, 0, 1)
+		return mx * my * mz
 	end,
-	lookAt = function(at, _target)
-		return setmetatable({ _pos = Vector3Lib.new(at.X, at.Y, at.Z) }, CFrameMT)
+	lookAt = function(at, target, up)
+		local dx = target.X - at.X
+		local dy = target.Y - at.Y
+		local dz = target.Z - at.Z
+		local len = math.sqrt(dx * dx + dy * dy + dz * dz)
+		if len < 1e-6 then
+			return makeCF(at.X, at.Y, at.Z)
+		end
+		-- Roblox forward = -Z axis
+		local zx, zy, zz = -dx / len, -dy / len, -dz / len
+		local ux, uy, uz = 0, 1, 0
+		if up then
+			ux, uy, uz = up.X, up.Y, up.Z
+		end
+		local rx = uy * zz - uz * zy
+		local ry = uz * zx - ux * zz
+		local rz = ux * zy - uy * zx
+		local rlen = math.sqrt(rx * rx + ry * ry + rz * rz)
+		if rlen < 1e-6 then
+			return makeCF(at.X, at.Y, at.Z)
+		end
+		rx, ry, rz = rx / rlen, ry / rlen, rz / rlen
+		local vx = zy * rz - zz * ry
+		local vy = zz * rx - zx * rz
+		local vz = zx * ry - zy * rx
+		return makeCF(at.X, at.Y, at.Z, rx, vx, zx, ry, vy, zy, rz, vz, zz)
 	end,
 }
 

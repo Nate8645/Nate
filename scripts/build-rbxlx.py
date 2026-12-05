@@ -13,15 +13,16 @@ Reads default.project.json and mirrors Rojo 7.7.1 tree conventions:
   - *.luau            -> ModuleScript
   - directories       -> Folder
 
-v2.0.0-rc3 CRITICAL STUDIO HOTFIX:
-  - Embeds a solid, anchored, persistent SS27_StarterSafeZone directly inside Workspace:
-      * StarterSafeFloor (420 x 12 x 420 Slate Block, top Y = -0.25, Anchored=true, CanCollide=true)
-      * StarterCenterPad (90 x 0.5 x 90 SmoothPlastic Block, center visual landmark)
-      * StarterSpawnLocation (12 x 1 x 12 SpawnLocation at (0, 0.25, 34), Enabled=true, Neutral=true)
-      * StarterSpawnGlowFrame (neon trim visible immediately in Studio Edit Mode)
-    Guarantees players NEVER spawn into empty void on frame 0 even before scripts execute!
+v2.0.0-rc4 VISUAL STABILITY & SAFE HANDOFF:
+  - Embeds a minimal, zero-overlap 2-part SS27_StarterSafeZone directly inside Workspace:
+      * StarterSafeFloor (420 x 12 x 420 SmoothPlastic Block, top Y = 0.0, Anchored=true, CanCollide=true)
+      * StarterSpawnLocation (12 x 1 x 12 SmoothPlastic SpawnLocation at (0, 0.5, 34), bottomY = 0.0, topY = 1.0)
+    Guarantees players NEVER spawn into void on frame 0 and Edit Mode has ZERO Z-fighting!
+    During server boot, WorldBuilder mounts & verifies MainIslandSlab + LobbySpawn + 8 PlotPads +
+    deep invisible SafetyCatchFloor (topY = -25) FIRST, then cleanly retires SS27_StarterSafeZone
+    so only ONE visible arena floor slab exists during gameplay.
   - Enforces proper `<float>` XML tags for Roblox float reflection properties.
-  - Runs strict post-build XML & security integrity verification on the exported `.rbxlx`.
+  - Runs strict post-build XML, Edit-Mode overlap & security integrity verification on `.rbxlx`.
 
 Outputs:
   - releases/StealAndSurvive2027.rbxlx  (double-click openable directly in Roblox Studio!)
@@ -233,7 +234,15 @@ class RbxlxBuilder:
         self.lines.append(f"{ind}</Item>")
 
     def emit_starter_safe_zone(self, depth: int) -> None:
-        """Embed a solid anchored persistent floor & SpawnLocation directly in Workspace."""
+        """Embed a clean, zero-overlap anchored persistent floor & SpawnLocation in Workspace.
+
+        NOTE (v2.0.0-rc4 safe handoff):
+        Only 2 strictly non-overlapping parts are embedded here so Edit Mode and Frame 0 have
+        ZERO Z-fighting. During server boot, WorldBuilder builds and verifies MainIslandSlab +
+        LobbySpawn + all 8 PlotPads + deep invisible SafetyCatchFloor first, lifts any early
+        character safely above ground, and then retires SS27_StarterSafeZone so ONLY ONE
+        visible arena floor exists during gameplay!
+        """
         self.open_item(
             depth,
             "Model",
@@ -241,7 +250,7 @@ class RbxlxBuilder:
             extra_props={"ModelStreamingMode": "Persistent"},
         )
 
-        # Permanent 420x12x420 solid sub-floor (top surface at Y = -0.25, right below MainIslandSlab Y = 0.0)
+        # Frame-0 solid floor (420x12x420 SmoothPlastic Block, bottomY=-12.0, topY=0.0)
         self.open_item(
             depth + 1,
             "Part",
@@ -251,46 +260,22 @@ class RbxlxBuilder:
                 "CanCollide": True,
                 "CanQuery": True,
                 "CanTouch": True,
-                "CastShadow": True,
-                "Locked": True,
-                "Transparency": 0.0,
-                "Reflectance": 0.0,
-                "Material": "Slate",
-                "shape": "Block",
-                "TopSurface": "Smooth",
-                "BottomSurface": "Smooth",
-                "Color3uint8": rgb_to_color3uint8(20, 26, 46),
-                "size": {"__type": "Vector3", "value": [420.0, 12.0, 420.0]},
-                "CFrame": {"__type": "CFrame", "pos": [0.0, -6.25, 0.0]},
-            },
-        )
-        self.close_item(depth + 1)
-
-        # Central subtle edit-mode visual pad (covered cleanly once WorldBuilder constructs CentralNexus)
-        self.open_item(
-            depth + 1,
-            "Part",
-            "StarterCenterPad",
-            extra_props={
-                "Anchored": True,
-                "CanCollide": True,
-                "CanQuery": True,
-                "CanTouch": True,
                 "CastShadow": False,
                 "Locked": True,
                 "Transparency": 0.0,
+                "Reflectance": 0.0,
                 "Material": "SmoothPlastic",
                 "shape": "Block",
                 "TopSurface": "Smooth",
                 "BottomSurface": "Smooth",
-                "Color3uint8": rgb_to_color3uint8(30, 42, 74),
-                "size": {"__type": "Vector3", "value": [88.0, 0.4, 88.0]},
-                "CFrame": {"__type": "CFrame", "pos": [0.0, -0.35, 0.0]},
+                "Color3uint8": rgb_to_color3uint8(28, 36, 56),
+                "size": {"__type": "Vector3", "value": [420.0, 12.0, 420.0]},
+                "CFrame": {"__type": "CFrame", "pos": [0.0, -6.0, 0.0]},
             },
         )
         self.close_item(depth + 1)
 
-        # Guaranteed frame-0 SpawnLocation so players ALWAYS spawn on solid ground even before boot completes
+        # Frame-0 SpawnLocation resting cleanly ON TOP of StarterSafeFloor (bottomY=0.0, topY=1.0)
         self.open_item(
             depth + 1,
             "SpawnLocation",
@@ -305,37 +290,14 @@ class RbxlxBuilder:
                 "Neutral": True,
                 "AllowTeamChangeOnTouch": False,
                 "Duration": 0,
-                "Transparency": 0.15,
-                "Material": "Neon",
+                "Transparency": 0.0,
+                "Material": "SmoothPlastic",
                 "shape": "Block",
                 "TopSurface": "Smooth",
                 "BottomSurface": "Smooth",
-                "Color3uint8": rgb_to_color3uint8(38, 218, 255),
+                "Color3uint8": rgb_to_color3uint8(52, 186, 224),
                 "size": {"__type": "Vector3", "value": [12.0, 1.0, 12.0]},
-                "CFrame": {"__type": "CFrame", "pos": [0.0, 0.25, 34.0]},
-            },
-        )
-        self.close_item(depth + 1)
-
-        # Edit-mode neon accent rim around StarterSpawnLocation
-        self.open_item(
-            depth + 1,
-            "Part",
-            "StarterSpawnGlowFrame",
-            extra_props={
-                "Anchored": True,
-                "CanCollide": False,
-                "CanQuery": False,
-                "CanTouch": False,
-                "CastShadow": False,
-                "Transparency": 0.3,
-                "Material": "Neon",
-                "shape": "Block",
-                "TopSurface": "Smooth",
-                "BottomSurface": "Smooth",
-                "Color3uint8": rgb_to_color3uint8(192, 74, 255),
-                "size": {"__type": "Vector3", "value": [14.5, 0.35, 14.5]},
-                "CFrame": {"__type": "CFrame", "pos": [0.0, -0.1, 34.0]},
+                "CFrame": {"__type": "CFrame", "pos": [0.0, 0.5, 34.0]},
             },
         )
         self.close_item(depth + 1)
@@ -473,6 +435,19 @@ def validate_rbxlx(root_el: ET.Element, xml_text: str) -> None:
         bel = spawn_loc.find(f"./Properties/bool[@name='{req_bool}']")
         if bel is None or bel.text != "true":
             raise RuntimeError(f"StarterSpawnLocation.{req_bool} must be true!")
+
+    # RC4 anti-Z-fighting check: SS27_StarterSafeZone must have ONLY 2 non-overlapping parts in Edit Mode
+    sz_children = safe_zone.findall("./Item")
+    if len(sz_children) != 2:
+        raise RuntimeError(
+            f"SS27_StarterSafeZone must contain exactly 2 clean parts (got {len(sz_children)}) to prevent Edit-Mode Z-fighting!"
+        )
+    fl_cf_y = float(floor.find("./Properties/CoordinateFrame[@name='CFrame']").findtext("Y", "0"))
+    fl_h = float(sz.findtext("Y", "0"))
+    sp_cf_y = float(spawn_loc.find("./Properties/CoordinateFrame[@name='CFrame']").findtext("Y", "0"))
+    sp_h = float(spawn_loc.find("./Properties/Vector3[@name='size']").findtext("Y", "0"))
+    if (sp_cf_y - sp_h * 0.5) < (fl_cf_y + fl_h * 0.5) - 1e-4:
+        raise RuntimeError("StarterSpawnLocation intersects StarterSafeFloor vertically (Z-fighting risk)!")
 
     # Verify zero untrusted external asset requires / backdoor patterns anywhere in exported XML
     for rule_id, pat in FORBIDDEN_RBXLX_PATTERNS:

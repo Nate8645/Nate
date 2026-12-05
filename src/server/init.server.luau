@@ -624,7 +624,7 @@ if earlyHoldConn then
 	earlyHoldConn:Disconnect()
 end
 print(
-	`[SS27 Boot] World gate OPEN (WorldBuilt={tostring(WorldBuilder.IsBuilt())}, Plots={#WorldBuilder.GetPlotAnchors()}, FailedSteps={#bootFailedSteps}).`
+	`[SS27 Boot] World gate OPEN (WorldBuilt={tostring(WorldBuilder.IsBuilt())}, StarterSafeZoneRetired={tostring(WorldBuilder.IsStarterSafeZoneRetired())}, Plots={#WorldBuilder.GetPlotAnchors()}, FailedSteps={#bootFailedSteps}, VisualStability={tostring(Constants.VISUAL_STABILITY_MODE)}, Bloom={tostring(Constants.DEFAULT_BLOOM_ENABLED)}, DynamicWeather={tostring(Constants.DEFAULT_DYNAMIC_WEATHER_ENABLED)}, CameraShake={tostring(Constants.DEFAULT_CAMERA_SHAKE_ENABLED)}, PulsingNeon={tostring(Constants.DEFAULT_PULSING_NEON_ENABLED)}, LightingAnim={tostring(Constants.DEFAULT_LIGHTING_ANIMATIONS_ENABLED)}).`
 )
 
 -- 3. Bind Rate-Limited, Strictly Validated RemoteEvent Handlers
@@ -1497,7 +1497,11 @@ task.spawn(function()
 		end
 
 		weatherTick += 1
-		if weatherTick >= 240 and LiveOpsService.IsFlagEnabled("DynamicWeather") then
+		if
+			Constants.DEFAULT_DYNAMIC_WEATHER_ENABLED
+			and weatherTick >= 240
+			and LiveOpsService.IsFlagEnabled("DynamicWeather")
+		then
 			weatherTick = 0
 			weatherIdx = (weatherIdx % #WEATHER_CYCLE) + 1
 			activeWeather = WEATHER_CYCLE[weatherIdx]

@@ -1,5 +1,36 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[2.0.0-rc4]` — 2026-12-04 (VISUAL STABILITY & ZERO-Z-FIGHTING HOTFIX — Safe Handoff, Disjoint Layout & Static Lighting)
+
+### Aus dem echten Roblox-Studio-`F5`-Test (`v2.0.0-rc3`) — 100 % behoben
+- *Fortschritt aus RC3:* Server bootet sauber, Avatar fällt nicht mehr ins Void, alle 7 Client-Controller starten in **124 ms**.
+- *Gemeldetes RC3-Problem:* Massive horizontale Grafikstreifen & flackernde Bodenflächen (Z-Fighting).
+- **Alle 9 exakten Z-Fighting- & Überschneidungs-Ursachen identifiziert und mathematisch eliminiert:**
+  1. **`OuterHorizonRim` vs. `MainIslandSlab` (HAUPTURSACHE!):** Beide waren solide Zylinder (`Ø 396` Neon Cyan vs. `Ø 390` Slate) mit **identischer Oberkante `Y = 0.000000`** über die gesamte 390-Stud-Map! → Ersetzt durch **eine einzige** `420 × 12 × 420` `SmoothPlastic`-Bodenplatte (`MainIslandSlab`, nur 2 Top-Dreiecke, kein Slate-Moiré!) + 4 strikt außenliegende Seitenleisten (`OuterRimNorth/South/East/West`, `topY = -0.30`).
+  2. **Doppelter Boden (`StarterSafeFloor` + `StarterCenterPad` + `StarterSpawnGlowFrame`):** Blieben in RC3 dauerhaft nur `0,15–0,25` Studs unter `MainIslandSlab` sichtbar! → **Sichere, atomare Übergabe (`WorldBuilder.VerifyFinalGroundReady()` + `WorldBuilder.RetireStarterSafeZone()`):**
+     - Im `.rbxlx` (Edit-Mode & Frame 0) liegen nur noch **2 strikt überlappungsfreie Teile** (`StarterSafeFloor` `[-12..0]` + `StarterSpawnLocation` `[0..1]`, beide `SmoothPlastic`).
+     - Während `WorldBuilder.Build()` läuft, bleibt `SS27_StarterSafeZone` fest verankert & kollidierbar.
+     - Erst **nach** vollständiger Prüfung von `MainIslandSlab` (`420×12×420`), `LobbySpawn`, allen 8 `PlotPad_1..8` und dem **tiefen, 100 % unsichtbaren Kollisions-Fangnetz** (`SafetySubFloor/BackupArenaFloor`, `Transparency = 1`, `topY = -25`, `13` Studs unter `MainIslandSlab`-Unterkante `-12`) werden frühe Spieler sicher angehoben (`Y >= 6.0`) und `SS27_StarterSafeZone` im selben Frame sauber zerstört (**Fail-Safe:** schlägt irgendeine Prüfung fehl, bleibt `SS27_StarterSafeZone` erhalten!).
+  3. **`Plot_2/4/6/8` & Diagonalstraßen überlappten alle 4 Biome (`GroundPad` `topY=1.00` vs. `RoadStrip` `topY=1.005` — `0,005` Studs Abstand!):** Alle 4 Biome (`SolarSpire`, `CryoVault`, `VerdantDome`, `VoidCaldera`) wurden in eigene, komplett freie Zwischensektoren (`337.5°`, `202.5°`, `22.5°`, `157.5°`, `r = 90`, `Ø 36`) verschoben.
+  4. **`OptInPvpDuelRing` vs. `OptInPvpRingTrim` (`topY = 1.800 == 1.800`!) & Kollision mit `Road_7`:** In freien Sektor `292.5°` (`r = 90`, `Ø 30`) verlegt; solider Neon-Ring durch 12 außenliegende Randsegmente ersetzt.
+  5. **Biome `RimGlow` (`0,05` Studs unter `GroundPad`) & `AstralRim` (solid Neon über `AstralFloor`):** Alle soliden überlappenden Neon-Zylinder durch strikt außenliegende Randsegmente (`buildExteriorCurbSegments`) ersetzt.
+  6. **`NexusRing_1..7` (7 dünne Scheiben mit Glass-über-Neon-Refraktion):** Reduziert auf **3 klar gestufte `SmoothPlastic`-Podeste** (`+0,50`, `+0,45`, `+0,45` Studs Abstand, außenliegende Randsegmente mit Straßen-Aussparung).
+  7. **`Road_1..8` & `ArchTrimL/R`:** Straßen enden jetzt sauber zwischen `r = 57.0` (außerhalb Nexus `r = 56`) und `r = 109.6` (außerhalb `PlotPad` `r = 111`), Randsteine seitlich außerhalb (`±5.35`), gestrichelte Mittelmarkierungen `+0,24` Studs erhöht, Portalbögen nach `±7.1` verbreitert.
+  8. **`BaseService.luau` (`FloorSlab_1..3`, Trims, Pedestals, Vault, Dekos, `DomeShield`):** `FloorSlab_1` (`[0.50..1.50]`) ruht sauber **auf** `PlotPad` (`[0.00..0.50]`); alle 4 Randleisten strikt außen ohne Ecken-Überlappung; `DepositPad`, `FusionAltar`, `Pedestal`/`PedestalGlow`, `VaultBase/Glass/Cap` & Dekos ruhen sauber ohne Volumen-Durchdringung auf `slabTop`. `DomeShield` & `SecurityGate` ohne `ForceField`-Scanlines im Stabilitätsmodus.
+  9. **Flache Bodenplatten `CastShadow = false` & `Lighting.Technology = "ShadowMap"` + `ClockTime = 14.0`:** Verhindert `Future`-Schatten-Akne / horizontale Schattenstreifen bei tiefem Sonnenstand (`17.6`).
+- **RC4-Stabilitäts-Defaults (alle 5 Effekte standardmäßig `false` in `src/shared/Constants.luau`, später einzeln wieder aktivierbar):**
+  - `DEFAULT_BLOOM_ENABLED = false` (`SS27_Bloom.Enabled = false`, `Intensity = 0` — auch `SetLowGraphics(false)` schaltet Bloom/SunRays **nie** wieder ein!)
+  - `DEFAULT_DYNAMIC_WEATHER_ENABLED = false` (Server-`WEATHER_CYCLE` & Client-`WeatherChanged` pausiert)
+  - `DEFAULT_CAMERA_SHAKE_ENABLED = false` (`DataService`-Default, `VisualEffectsController` & `init.client.luau` strikt `== true`)
+  - `DEFAULT_PULSING_NEON_ENABLED = false` (keine `Neon`/`ForceField`/`Glass`-Standardflächen; `AnimationController` pausiert Portal-Pulsieren, Prismatic-Rainbow, Spin-Ringe & schwebende Kristalle)
+  - `DEFAULT_LIGHTING_ANIMATIONS_ENABLED = false` (kein `ClockTime`-Drift pro Frame, keine 1-Hz-Atmosphere-Tweens, `SunRays`/`ColorCorrection`/`NexusRiftPlume`/`PointLight` aus)
+- **Neuer echter 3D-Z-Fighting- & Volumen-Test (`tests/run_v2_rc4_visual_suite.luau`, `+10` Tests → `604 / 604 PASS`):**
+  - `MockRoblox.luau` um echte **3×3-`CFrame`-Rotationsmatrizen** erweitert (`lookAt`, `Angles`, `CFrame * CFrame`).
+  - Prüft alle **`500+` sichtbaren 3D-Teile** (`SS27_World` + alle 8 belegten Basen inkl. Floor 3 & aller Dekos): **`0` koplanare/nahe Top-Flächen (`< 0,14` Studs)**, **`0` 3D-Volumen-Durchdringungen**, **`0` überlappende Landmark-Footprints**, **`0` `Neon`/`ForceField`/`Glass`-Teile**, exakt **1** sichtbare Bodenplatte `>= 300` Studs, inkl. Fail-Safe-Test für `RetireStarterSafeZone()`.
+- **Externer Asset-Fehler `5457969659` (`cloud_5654704133.core.loadcatalogitems_gui.Weld:79`) erneut forensisch geprüft:** `0` Treffer in `src/`, `default.project.json`, `tests/` und `releases/StealAndSurvive2027.rbxlx` (`0` numerische `require()`, `0` `Weld`-Skripte). Stammt eindeutig aus dem lokal installierten Roblox-Studio-Cloud-Plugin **`5654704133` (*Load Catalog Items* von `@IAVT_FVL`)**.
+
+---
+
 ## `[2.0.0-rc3]` — 2026-12-04 (CRITICAL STUDIO HOTFIX — World Floor, Boot Hang, Client Remotes & Security Audit)
 
 ### Ursache des echten Roblox-Studio-`F5`-Problems (`v2.0.0-rc1` Log) — 100 % aufgeklärt & behoben

@@ -28,7 +28,7 @@ local VisualEffectsController = {}
 
 local localPlayer = Players.LocalPlayer
 local screenGui: ScreenGui? = nil
-local cameraShakeEnabled = true
+local cameraShakeEnabled = Constants.DEFAULT_CAMERA_SHAKE_ENABLED
 local lowGraphicsMode = false
 local guideBeam: Beam? = nil
 local guideAtt0: Attachment? = nil
@@ -40,28 +40,28 @@ local activeEventId: string? = nil
 local BIOME_ZONES = {
 	{
 		Id = "SolarSpire",
-		Center = Vector3.new(84, 0, -84),
+		Center = Vector3.new(83.1, 0, -34.4),
 		Color = Color3.fromRGB(228, 162, 92),
 		Decay = Color3.fromRGB(96, 48, 34),
 		Bloom = 0.62,
 	},
 	{
 		Id = "CryoVault",
-		Center = Vector3.new(-84, 0, -84),
+		Center = Vector3.new(-83.1, 0, -34.4),
 		Color = Color3.fromRGB(112, 198, 242),
 		Decay = Color3.fromRGB(28, 56, 98),
 		Bloom = 0.56,
 	},
 	{
 		Id = "VerdantDome",
-		Center = Vector3.new(84, 0, 84),
+		Center = Vector3.new(83.1, 0, 34.4),
 		Color = Color3.fromRGB(88, 188, 146),
 		Decay = Color3.fromRGB(22, 68, 52),
 		Bloom = 0.54,
 	},
 	{
 		Id = "VoidCaldera",
-		Center = Vector3.new(-84, 0, 84),
+		Center = Vector3.new(-83.1, 0, 34.4),
 		Color = Color3.fromRGB(132, 68, 206),
 		Decay = Color3.fromRGB(34, 14, 58),
 		Bloom = 0.72,
@@ -69,6 +69,9 @@ local BIOME_ZONES = {
 }
 
 local function applyDynamicLighting(tag: string, atmoCol: Color3, decayCol: Color3, bloomInt: number)
+	if not Constants.DEFAULT_LIGHTING_ANIMATIONS_ENABLED then
+		return
+	end
 	if tag == currentLightingTag or lowGraphicsMode then
 		return
 	end
@@ -80,11 +83,13 @@ local function applyDynamicLighting(tag: string, atmoCol: Color3, decayCol: Colo
 			Decay = decayCol,
 		}):Play()
 	end
-	local bloom = Lighting:FindFirstChild("SS27_Bloom")
-	if bloom and bloom:IsA("BloomEffect") then
-		TweenService:Create(bloom, TweenInfo.new(1.2, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {
-			Intensity = bloomInt,
-		}):Play()
+	if Constants.DEFAULT_BLOOM_ENABLED then
+		local bloom = Lighting:FindFirstChild("SS27_Bloom")
+		if bloom and bloom:IsA("BloomEffect") then
+			TweenService:Create(bloom, TweenInfo.new(1.2, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {
+				Intensity = bloomInt,
+			}):Play()
+		end
 	end
 end
 
@@ -148,7 +153,23 @@ end
 function VisualEffectsController.Init(parentGui: ScreenGui)
 	screenGui = parentGui
 
-	-- Smooth 1 Hz biome/event dynamic atmosphere loop
+	-- Enforce static RC4 visual defaults right at client start
+	local bloom = Lighting:FindFirstChild("SS27_Bloom")
+	if bloom and bloom:IsA("BloomEffect") and not Constants.DEFAULT_BLOOM_ENABLED then
+		bloom.Enabled = false
+		bloom.Intensity = 0
+	end
+	local rays = Lighting:FindFirstChild("SS27_SunRays")
+	if rays and rays:IsA("SunRaysEffect") and not Constants.DEFAULT_LIGHTING_ANIMATIONS_ENABLED then
+		rays.Enabled = false
+		rays.Intensity = 0
+	end
+
+	if not Constants.DEFAULT_LIGHTING_ANIMATIONS_ENABLED then
+		return
+	end
+
+	-- Smooth 1 Hz biome/event dynamic atmosphere loop (only active when lighting animations enabled)
 	task.spawn(function()
 		while screenGui and screenGui.Parent do
 			task.wait(1.0)
@@ -226,11 +247,17 @@ function VisualEffectsController.SetLowGraphics(enabled: boolean)
 	lowGraphicsMode = enabled
 	local rays = Lighting:FindFirstChild("SS27_SunRays")
 	if rays and rays:IsA("SunRaysEffect") then
-		rays.Enabled = not enabled
+		rays.Enabled = Constants.DEFAULT_LIGHTING_ANIMATIONS_ENABLED and not enabled
 	end
 	local bloom = Lighting:FindFirstChild("SS27_Bloom")
 	if bloom and bloom:IsA("BloomEffect") then
-		bloom.Intensity = if enabled then 0.2 else 0.54
+		if Constants.DEFAULT_BLOOM_ENABLED then
+			bloom.Enabled = true
+			bloom.Intensity = if enabled then 0.2 else 0.54
+		else
+			bloom.Enabled = false
+			bloom.Intensity = 0
+		end
 	end
 end
 
@@ -396,8 +423,11 @@ function VisualEffectsController.SpawnMeteorBurst(x: number, y: number, z: numbe
 	ring.Size = Vector3.new(4, 4, 4)
 	ring.CFrame = CFrame.new(pos)
 	ring.Color = Color3.fromRGB(255, 128, 56)
-	ring.Material = Enum.Material.Neon
+	ring.Material = if Constants.DEFAULT_PULSING_NEON_ENABLED
+		then Enum.Material.Neon
+		else Enum.Material.SmoothPlastic
 	ring.Transparency = 0.25
+	ring.CastShadow = false
 	ring.Anchored = true
 	ring.CanCollide = false
 	ring.Parent = workspace

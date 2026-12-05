@@ -349,7 +349,7 @@ rStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 		SoundController.ApplySettings(vol, mus)
 		AnimationController.SetLowGraphics(snap.Settings.LowGraphicsMode == true)
 		VisualEffectsController.SetLowGraphics(snap.Settings.LowGraphicsMode == true)
-		VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled ~= false)
+		VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled == true)
 		local reduced = snap.Accessibility ~= nil and snap.Accessibility.ReducedMotion == true
 		AtmosphereController.SyncPreferences(
 			snap.Settings.LowGraphicsMode == true,

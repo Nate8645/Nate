@@ -64,6 +64,24 @@ local function toColor3(rgb: { number }): Color3
 	return Color3.fromRGB(rgb[1] or 255, rgb[2] or 255, rgb[3] or 255)
 end
 
+local function accentMat(): Enum.Material
+	return if Constants.DEFAULT_PULSING_NEON_ENABLED
+		then Enum.Material.Neon
+		else Enum.Material.SmoothPlastic
+end
+
+local function translucentMat(): Enum.Material
+	return if Constants.VISUAL_STABILITY_MODE
+		then Enum.Material.SmoothPlastic
+		else Enum.Material.Glass
+end
+
+local function shieldMat(): Enum.Material
+	return if Constants.DEFAULT_PULSING_NEON_ENABLED
+		then Enum.Material.ForceField
+		else Enum.Material.SmoothPlastic
+end
+
 local function makePart(
 	parent: Instance,
 	name: string,
@@ -73,7 +91,8 @@ local function makePart(
 	material: Enum.Material?,
 	canCollide: boolean?,
 	transparency: number?,
-	shape: Enum.PartType?
+	shape: Enum.PartType?,
+	castShadow: boolean?
 ): Part
 	local p = Instance.new("Part")
 	p.Name = name
@@ -87,7 +106,11 @@ local function makePart(
 	p.Transparency = transparency or 0
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
-	p.CastShadow = material ~= Enum.Material.Neon and (transparency or 0) < 0.4
+	if castShadow ~= nil then
+		p.CastShadow = castShadow
+	else
+		p.CastShadow = material ~= Enum.Material.Neon and (transparency or 0) < 0.4
+	end
 	p.Parent = parent
 	return p
 end
@@ -202,7 +225,8 @@ local function computePedestalOffset(slotIndex: number): (number, Vector3)
 	-- 4 slots per floor: Floor 1 (1..4), Floor 2 (5..8), Floor 3 (9..12)
 	local floorIdx = math.floor((slotIndex - 1) / 4) + 1
 	local localIdx = ((slotIndex - 1) % 4) + 1
-	local y = (floorIdx - 1) * Constants.FLOOR_HEIGHT + 1.6
+	-- FloorSlab_f spans local Y [fy, fy+1.0]; Pedestal (height=1.4) rests cleanly on slabTop -> center at fy+1.70
+	local y = (floorIdx - 1) * Constants.FLOOR_HEIGHT + 1.70
 	local positions = {
 		Vector3.new(-13, y, -4),
 		Vector3.new(13, y, -4),
@@ -226,7 +250,8 @@ function BaseService.UpdateShieldVisual(rt: BaseRuntime)
 	local isImmunity = now < rt.ImmunityEndsAt and now >= rt.ShieldEndsAt
 	local shield = rt.ShieldPart
 	if shield then
-		shield.Transparency = if active then 0.68 else 1.0
+		local activeTrans = if Constants.DEFAULT_PULSING_NEON_ENABLED then 0.68 else 0.90
+		shield.Transparency = if active then activeTrans else 1.0
 		shield.CanCollide = false -- Owners pass freely; RaidService enforces hard pushback & server validation
 		if active then
 			local data = DataService.GetData(rt.OwnerUserId)
@@ -275,7 +300,7 @@ function BaseService.UpdateVaultVisual(ownerUserId: number)
 		local maxH = 7.5
 		local h = math.max(0.25, maxH * ratio)
 		rt.VaultFillPart.Size = Vector3.new(4.2, h, 4.2)
-		local baseCF = rt.Anchor.CFrame * CFrame.new(0, 1.5 + h * 0.5, 17)
+		local baseCF = rt.Anchor.CFrame * CFrame.new(0, 2.25 + h * 0.5, 17)
 		rt.VaultFillPart.CFrame = baseCF
 		rt.VaultFillPart.Color = if ratio > 0.85
 			then Color3.fromRGB(255, 212, 58)
@@ -363,70 +388,88 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 	end
 	rt.Model = model
 
-	-- Build floors (visible dramatic progression as players upgrade!)
+	-- Build floors resting cleanly ON TOP of PlotPad (anchorY=0.50 -> FloorSlab_1 spans world [0.50, 1.50]!)
 	for f = 1, numFloors do
 		local fy = (f - 1) * Constants.FLOOR_HEIGHT
+		local slabTop = fy + 1.0
 		local w = Constants.PLOT_SIZE_X - (f - 1) * 4
 		local d = Constants.PLOT_SIZE_Z - (f - 1) * 4
 
 		makePart(
 			model,
 			`FloorSlab_{f}`,
-			Vector3.new(w, 1.5, d),
-			anchorCF * CFrame.new(0, fy, 0),
+			Vector3.new(w, 1.0, d),
+			anchorCF * CFrame.new(0, fy + 0.5, 0),
 			floorCol,
-			Enum.Material.SmoothPlastic
+			Enum.Material.SmoothPlastic,
+			true,
+			0,
+			Enum.PartType.Block,
+			f > 1
 		)
-		-- Glowing perimeter neon strips
+		-- 4 strictly exterior perimeter edge trims (ZERO corner overlap, ZERO top-face overlap!)
 		makePart(
 			model,
 			`TrimFront_{f}`,
-			Vector3.new(w + 0.6, 0.45, 0.55),
-			anchorCF * CFrame.new(0, fy + 0.75, -d * 0.5),
+			Vector3.new(w, 0.45, 0.42),
+			anchorCF * CFrame.new(0, fy + 0.52, -(d * 0.5 + 0.21)),
 			neonCol,
-			Enum.Material.Neon,
+			accentMat(),
+			false,
+			0,
+			Enum.PartType.Block,
 			false
 		)
 		makePart(
 			model,
 			`TrimBack_{f}`,
-			Vector3.new(w + 0.6, 0.45, 0.55),
-			anchorCF * CFrame.new(0, fy + 0.75, d * 0.5),
+			Vector3.new(w, 0.45, 0.42),
+			anchorCF * CFrame.new(0, fy + 0.52, d * 0.5 + 0.21),
 			neon2Col,
-			Enum.Material.Neon,
+			accentMat(),
+			false,
+			0,
+			Enum.PartType.Block,
 			false
 		)
 		makePart(
 			model,
 			`TrimLeft_{f}`,
-			Vector3.new(0.55, 0.45, d + 0.6),
-			anchorCF * CFrame.new(-w * 0.5, fy + 0.75, 0),
+			Vector3.new(0.42, 0.45, d),
+			anchorCF * CFrame.new(-(w * 0.5 + 0.21), fy + 0.52, 0),
 			neonCol,
-			Enum.Material.Neon,
+			accentMat(),
+			false,
+			0,
+			Enum.PartType.Block,
 			false
 		)
 		makePart(
 			model,
 			`TrimRight_{f}`,
-			Vector3.new(0.55, 0.45, d + 0.6),
-			anchorCF * CFrame.new(w * 0.5, fy + 0.75, 0),
+			Vector3.new(0.42, 0.45, d),
+			anchorCF * CFrame.new(w * 0.5 + 0.21, fy + 0.52, 0),
 			neonCol,
-			Enum.Material.Neon,
+			accentMat(),
+			false,
+			0,
+			Enum.PartType.Block,
 			false
 		)
 
-		-- Corner futuristic columns & low holographic railings
+		-- Corner futuristic columns resting cleanly ON TOP of FloorSlab_f (bottom = slabTop)
+		local pillarH = Constants.FLOOR_HEIGHT * 0.72
 		for _, sx in ipairs({ -1, 1 }) do
 			for _, sz in ipairs({ -1, 1 }) do
 				makePart(
 					model,
 					`Pillar_{f}_{sx}_{sz}`,
-					Vector3.new(2.6, Constants.FLOOR_HEIGHT * 0.72, 2.6),
+					Vector3.new(2.4, pillarH, 2.4),
 					anchorCF
 						* CFrame.new(
-							sx * (w * 0.5 - 1.5),
-							fy + Constants.FLOOR_HEIGHT * 0.36,
-							sz * (d * 0.5 - 1.5)
+							sx * (w * 0.5 - 1.4),
+							slabTop + pillarH * 0.5,
+							sz * (d * 0.5 - 1.4)
 						),
 					wallCol,
 					Enum.Material.Metal
@@ -434,68 +477,78 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 				makePart(
 					model,
 					`PillarGlow_{f}_{sx}_{sz}`,
-					Vector3.new(0.45, Constants.FLOOR_HEIGHT * 0.64, 0.45),
+					Vector3.new(0.36, pillarH - 0.8, 0.36),
 					anchorCF
 						* CFrame.new(
-							sx * (w * 0.5 - 0.1),
-							fy + Constants.FLOOR_HEIGHT * 0.36,
-							sz * (d * 0.5 - 0.1)
+							sx * (w * 0.5 - 0.02),
+							slabTop + pillarH * 0.5,
+							sz * (d * 0.5 - 0.02)
 						),
 					if sz < 0 then neonCol else neon2Col,
-					Enum.Material.Neon,
+					accentMat(),
+					false,
+					0,
+					Enum.PartType.Block,
 					false
 				)
 			end
 		end
 
-		-- Back accent wall
+		-- Back accent wall resting cleanly on slabTop, strictly between corner pillars
 		makePart(
 			model,
 			`BackWall_{f}`,
-			Vector3.new(w - 5, 7, 1.4),
-			anchorCF * CFrame.new(0, fy + 4.2, d * 0.5 - 1),
+			Vector3.new(w - 5.6, 6.8, 1.2),
+			anchorCF * CFrame.new(0, slabTop + 3.4, d * 0.5 - 1.0),
 			wallCol,
-			Enum.Material.Glass,
+			translucentMat(),
 			true,
-			0.25
+			0.30,
+			Enum.PartType.Block,
+			false
 		)
 
-		-- Side translucent walls for floor 1 (clear heist sightlines)
+		-- Side translucent walls for floor 1 (strictly between corner pillars, resting on slabTop)
 		if f == 1 then
 			makePart(
 				model,
 				"SideWallL",
-				Vector3.new(1.2, 6.5, d - 6),
-				anchorCF * CFrame.new(-w * 0.5 + 0.8, 3.8, 0),
+				Vector3.new(1.2, 6.2, d - 6.0),
+				anchorCF * CFrame.new(-w * 0.5 + 0.8, slabTop + 3.1, 0),
 				wallCol,
-				Enum.Material.Glass,
+				translucentMat(),
 				true,
-				0.4
+				0.42,
+				Enum.PartType.Block,
+				false
 			)
 			makePart(
 				model,
 				"SideWallR",
-				Vector3.new(1.2, 6.5, d - 6),
-				anchorCF * CFrame.new(w * 0.5 - 0.8, 3.8, 0),
+				Vector3.new(1.2, 6.2, d - 6.0),
+				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 3.1, 0),
 				wallCol,
-				Enum.Material.Glass,
+				translucentMat(),
 				true,
-				0.4
+				0.42,
+				Enum.PartType.Block,
+				false
 			)
 		end
 
-		-- Glowing jump-pad elevator to reach upper floors smoothly!
+		-- Holo-lift jump pad resting cleanly ON TOP of FloorSlab_f ([slabTop, slabTop + 0.45])
 		if f < numFloors then
 			local pad = makePart(
 				model,
 				`JumpPad_{f}`,
-				Vector3.new(0.7, 6.5, 6.5),
-				anchorCF * CFrame.new(0, fy + 1.1, 6) * CFrame.Angles(0, 0, math.rad(90)),
+				Vector3.new(0.45, 6.5, 6.5),
+				anchorCF * CFrame.new(0, slabTop + 0.225, 6) * CFrame.Angles(0, 0, math.rad(90)),
 				neon2Col,
-				Enum.Material.Neon,
+				accentMat(),
 				true,
-				0.1,
-				Enum.PartType.Cylinder
+				0,
+				Enum.PartType.Cylinder,
+				false
 			)
 			local prompt = Instance.new("ProximityPrompt")
 			prompt.ActionText = `Ascend to Floor {f + 1}`
@@ -510,51 +563,56 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		end
 	end
 
-	-- Holographic Entrance Arch & Laser Security Gate
-	local gateZ = -Constants.PLOT_SIZE_Z * 0.5 + 1.2
+	-- Entrance Arch & Security Gate (resting cleanly ON TOP of FloorSlab_1 local Y = 1.0)
+	local gateZ = -Constants.PLOT_SIZE_Z * 0.5 + 1.4
 	makePart(
 		model,
 		"GateFrameL",
-		Vector3.new(2.2, 12, 2.2),
-		anchorCF * CFrame.new(-7.2, 6, gateZ),
+		Vector3.new(2.2, 11.0, 2.2),
+		anchorCF * CFrame.new(-7.2, 6.5, gateZ),
 		wallCol,
 		Enum.Material.Metal
 	)
 	makePart(
 		model,
 		"GateFrameR",
-		Vector3.new(2.2, 12, 2.2),
-		anchorCF * CFrame.new(7.2, 6, gateZ),
+		Vector3.new(2.2, 11.0, 2.2),
+		anchorCF * CFrame.new(7.2, 6.5, gateZ),
 		wallCol,
 		Enum.Material.Metal
 	)
 	makePart(
 		model,
 		"GateTopBar",
-		Vector3.new(17.5, 2.4, 2.6),
-		anchorCF * CFrame.new(0, 12.6, gateZ),
+		Vector3.new(17.5, 2.2, 2.4),
+		anchorCF * CFrame.new(0, 13.1, gateZ),
 		wallCol,
 		Enum.Material.Metal
 	)
 	makePart(
 		model,
 		"GateTopNeon",
-		Vector3.new(16.8, 0.65, 2.9),
-		anchorCF * CFrame.new(0, 12.6, gateZ),
+		Vector3.new(16.6, 0.55, 0.35),
+		anchorCF * CFrame.new(0, 13.1, gateZ - 1.38),
 		neonCol,
-		Enum.Material.Neon,
+		accentMat(),
+		false,
+		0,
+		Enum.PartType.Block,
 		false
 	)
 
 	local gate = makePart(
 		model,
 		"SecurityGate",
-		Vector3.new(12.2, 10.2, 0.5),
-		anchorCF * CFrame.new(0, 5.8, gateZ),
+		Vector3.new(12.0, 10.6, 0.4),
+		anchorCF * CFrame.new(0, 6.4, gateZ),
 		neonCol,
-		Enum.Material.ForceField,
+		shieldMat(),
 		false,
-		0.25
+		0.42,
+		Enum.PartType.Block,
+		false
 	)
 	rt.GatePart = gate
 
@@ -571,14 +629,14 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		end
 	end)
 
-	-- Visitor Welcome Bell beside the gate
+	-- Visitor Welcome Bell beside the gate (resting cleanly on FloorSlab_1 local Y = 1.0)
 	local bell = makePart(
 		model,
 		"VisitorBell",
-		Vector3.new(1.5, 4.2, 1.5),
-		anchorCF * CFrame.new(10.5, 2.8, gateZ - 1.2),
-		Color3.fromRGB(255, 214, 72),
-		Enum.Material.Neon
+		Vector3.new(1.5, 4.0, 1.5),
+		anchorCF * CFrame.new(10.5, 3.0, gateZ),
+		Color3.fromRGB(242, 198, 68),
+		accentMat()
 	)
 	local bellPrompt = Instance.new("ProximityPrompt")
 	bellPrompt.ActionText = "Ring Bell (Say Hi!)"
@@ -597,17 +655,18 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		end
 	end)
 
-	-- Deposit Pad right inside the entrance (carry wild creatures or raid loot right onto it!)
+	-- Deposit Pad right inside the entrance (resting cleanly ON TOP of FloorSlab_1 [1.00, 1.40])
 	local depositPad = makePart(
 		model,
 		"DepositPad",
-		Vector3.new(0.6, 10, 10),
-		anchorCF * CFrame.new(0, 0.95, -14) * CFrame.Angles(0, 0, math.rad(90)),
-		Color3.fromRGB(64, 245, 162),
-		Enum.Material.Neon,
+		Vector3.new(0.40, 10, 10),
+		anchorCF * CFrame.new(0, 1.20, -14) * CFrame.Angles(0, 0, math.rad(90)),
+		Color3.fromRGB(64, 218, 152),
+		accentMat(),
 		true,
-		0.12,
-		Enum.PartType.Cylinder
+		0,
+		Enum.PartType.Cylinder,
+		false
 	)
 	local depPrompt = Instance.new("ProximityPrompt")
 	depPrompt.Name = "DepositPrompt"
@@ -661,30 +720,32 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 	subLbl.Parent = bb
 	rt.SignSubLabel = subLbl
 
-	-- Energy Vault Silo (at rear center of floor 1)
+	-- Energy Vault Silo resting cleanly ON TOP of FloorSlab_1 (local Y = 1.00)
 	makePart(
 		model,
 		"VaultBase",
-		Vector3.new(7.4, 1.4, 7.4),
-		anchorCF * CFrame.new(0, 1.1, 17),
+		Vector3.new(7.4, 1.2, 7.4),
+		anchorCF * CFrame.new(0, 1.60, 17),
 		wallCol,
 		Enum.Material.Metal
 	)
 	local vaultGlass = makePart(
 		model,
 		"VaultGlass",
-		Vector3.new(5.4, 8.2, 5.4),
-		anchorCF * CFrame.new(0, 5.6, 17),
+		Vector3.new(5.4, 8.0, 5.4),
+		anchorCF * CFrame.new(0, 6.20, 17),
 		neonCol,
-		Enum.Material.Glass,
+		translucentMat(),
 		true,
-		0.62
+		0.65,
+		Enum.PartType.Block,
+		false
 	)
 	makePart(
 		model,
 		"VaultCap",
 		Vector3.new(6.8, 1.2, 6.8),
-		anchorCF * CFrame.new(0, 10.1, 17),
+		anchorCF * CFrame.new(0, 10.80, 17),
 		wallCol,
 		Enum.Material.Metal
 	)
@@ -692,9 +753,12 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		model,
 		"VaultFill",
 		Vector3.new(4.2, 0.4, 4.2),
-		anchorCF * CFrame.new(0, 2.0, 17),
-		Color3.fromRGB(56, 238, 168),
-		Enum.Material.Neon,
+		anchorCF * CFrame.new(0, 2.45, 17),
+		Color3.fromRGB(56, 218, 158),
+		accentMat(),
+		false,
+		0,
+		Enum.PartType.Block,
 		false
 	)
 
@@ -727,20 +791,21 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		end
 	end)
 
-	-- Fusion Altar (center of floor 1, glowing tri-ring marker)
+	-- Fusion Altar resting cleanly ON TOP of FloorSlab_1 ([1.00, 1.45])
 	makePart(
 		model,
 		"FusionAltar",
-		Vector3.new(0.8, 7.2, 7.2),
-		anchorCF * CFrame.new(0, 1.0, -2) * CFrame.Angles(0, 0, math.rad(90)),
+		Vector3.new(0.45, 7.2, 7.2),
+		anchorCF * CFrame.new(0, 1.225, -2) * CFrame.Angles(0, 0, math.rad(90)),
 		neon2Col,
-		Enum.Material.Neon,
+		accentMat(),
 		true,
-		0.25,
-		Enum.PartType.Cylinder
+		0,
+		Enum.PartType.Cylinder,
+		false
 	)
 
-	-- Creature Display Pedestals (visible slots matching player's SlotsLevel!)
+	-- Creature Display Pedestals (visible slots resting cleanly ON TOP of FloorSlab_f, zero glow overlap!)
 	local pedFolder = Instance.new("Folder")
 	pedFolder.Name = "Pedestals"
 	pedFolder.Parent = model
@@ -752,7 +817,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			makePart(
 				pedFolder,
 				`Pedestal_{slot}`,
-				Vector3.new(1.5, 6.2, 6.2),
+				Vector3.new(1.4, 6.2, 6.2),
 				anchorCF * CFrame.new(offset) * CFrame.Angles(0, 0, math.rad(90)),
 				wallCol,
 				Enum.Material.Metal,
@@ -763,23 +828,24 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			makePart(
 				pedFolder,
 				`PedestalGlow_{slot}`,
-				Vector3.new(0.35, 6.6, 6.6),
-				anchorCF * CFrame.new(offset + Vector3.new(0, 0.8, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+				Vector3.new(0.30, 5.8, 5.8),
+				anchorCF * CFrame.new(offset + Vector3.new(0, 0.85, 0)) * CFrame.Angles(0, 0, math.rad(90)),
 				neonCol,
-				Enum.Material.Neon,
+				accentMat(),
 				false,
-				0.1,
-				Enum.PartType.Cylinder
+				0,
+				Enum.PartType.Cylinder,
+				false
 			)
 		end
 	end
 
-	-- Unlocked & placed decorations
+	-- Unlocked & placed decorations (resting cleanly ON TOP of FloorSlab_1 local Y = 1.00)
 	local decorSpots = {
-		holo_palm = CFrame.new(-19, 1.5, -18),
-		neon_fountain = CFrame.new(19, 1.5, -18),
-		star_arch = CFrame.new(0, 1.5, -24),
-		solar_obelisk = CFrame.new(-19, 1.5, 18),
+		holo_palm = CFrame.new(-19, 1.0, -18),
+		neon_fountain = CFrame.new(19, 1.0, -18),
+		star_arch = CFrame.new(0, 1.0, -24),
+		solar_obelisk = CFrame.new(-19, 1.0, 18),
 	}
 	for _, decorId in ipairs(data.Cosmetics.PlacedDecorations) do
 		local dDef = Upgrades.Decorations[decorId]
@@ -800,12 +866,13 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 					model,
 					`Decor_{decorId}_Crown`,
 					Vector3.new(5.5, 4.2, 5.5),
-					dCF * CFrame.new(0, 7.6, 0),
+					dCF * CFrame.new(0, 9.1, 0),
 					col,
-					Enum.Material.Neon,
+					accentMat(),
 					false,
-					0.18,
-					Enum.PartType.Ball
+					0,
+					Enum.PartType.Ball,
+					false
 				)
 			elseif dDef.Style == "fountain" then
 				makePart(
@@ -825,10 +892,11 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 					Vector3.new(2.6, 2.6, 2.6),
 					dCF * CFrame.new(0, 4.4, 0),
 					col,
-					Enum.Material.Neon,
+					accentMat(),
 					false,
-					0.1,
-					Enum.PartType.Ball
+					0,
+					Enum.PartType.Ball,
+					false
 				)
 			elseif dDef.Style == "obelisk" then
 				makePart(
@@ -843,9 +911,12 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 					model,
 					`Decor_{decorId}_Apex`,
 					Vector3.new(2.4, 2.4, 2.4),
-					dCF * CFrame.new(0, 14, 0) * CFrame.Angles(math.rad(45), math.rad(45), 0),
-					Color3.fromRGB(255, 245, 160),
-					Enum.Material.Neon,
+					dCF * CFrame.new(0, 14.5, 0) * CFrame.Angles(math.rad(45), math.rad(45), 0),
+					Color3.fromRGB(242, 224, 136),
+					accentMat(),
+					false,
+					0,
+					Enum.PartType.Block,
 					false
 				)
 			else
@@ -853,16 +924,19 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 					model,
 					`Decor_{decorId}_Arch`,
 					Vector3.new(18, 1.1, 1.1),
-					dCF * CFrame.new(0, 15.2, 0),
+					dCF * CFrame.new(0, 15.8, 0),
 					col,
-					Enum.Material.Neon,
+					accentMat(),
+					false,
+					0,
+					Enum.PartType.Block,
 					false
 				)
 			end
 		end
 	end
 
-	-- Trophy Shelf (displays glowing earned trophies along right back wall!)
+	-- Trophy Shelf (displays earned trophies along right back wall!)
 	local trophyIdx = 0
 	for trophyId, earned in pairs(data.Trophies) do
 		if earned then
@@ -875,10 +949,11 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 					Vector3.new(1.6, 2.4, 1.6),
 					anchorCF * CFrame.new(8 + trophyIdx * 2.4, 3.2, 21),
 					toColor3(tDef.Color),
-					Enum.Material.Neon,
+					accentMat(),
 					false,
 					0,
-					Enum.PartType.Ball
+					Enum.PartType.Ball,
+					false
 				)
 			end
 		end
@@ -892,29 +967,31 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			"PrestigeCrown",
 			Vector3.new(1.2, 10, 10),
 			anchorCF * CFrame.new(0, topY, 0) * CFrame.Angles(0, 0, math.rad(90)),
-			Color3.fromRGB(255, 218, 66),
-			Enum.Material.Neon,
+			Color3.fromRGB(242, 206, 76),
+			accentMat(),
 			false,
-			0.15,
-			Enum.PartType.Cylinder
+			0,
+			Enum.PartType.Cylinder,
+			false
 		)
 		crown:SetAttribute("BaseY", topY)
 		crown:SetAttribute("PhaseOffset", rt.PlotIndex)
 		CollectionService:AddTag(crown, Constants.TAG_FLOATING_CRYSTAL)
 	end
 
-	-- Translucent Dome Energy Shield enveloping the entire base
+	-- Translucent Dome Energy Shield enveloping the base (clean non-ForceField shell in stability mode!)
 	local domeDia = 64 + (numFloors - 1) * 14
 	local shield = makePart(
 		model,
 		"DomeShield",
 		Vector3.new(domeDia, domeDia * 0.85, domeDia),
 		anchorCF * CFrame.new(0, domeDia * 0.12, 0),
-		Color3.fromRGB(54, 224, 255),
-		Enum.Material.ForceField,
+		Color3.fromRGB(54, 204, 240),
+		shieldMat(),
 		false,
-		0.68,
-		Enum.PartType.Ball
+		if Constants.DEFAULT_PULSING_NEON_ENABLED then 0.68 else 0.90,
+		Enum.PartType.Ball,
+		false
 	)
 	CollectionService:AddTag(shield, Constants.TAG_BASE_SHIELD)
 	rt.ShieldPart = shield

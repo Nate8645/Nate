@@ -27,3 +27,11 @@
 - ◆ Finance (pricing-margins.md): transparente Margen (ESTIMATE), alle >45%.
 - ◆ Ops (launch-readiness.md): Checkout-Audit (read-only), Connector-Fix (Routines-UI), Vercel-Fix (Root Directory in Vercel-Settings).
 - ⚠ Offen für Inhaber: Gelato verbinden, Zahlung/Versand/Steuer aktivieren, Impressum/Datenschutz mit echten Daten, finale Freigabe vor Veröffentlichung.
+
+## 2026-12-05 — Phase 10: Pivot zu Viral Dropshipping
+- ⚖ Geschäftsmodell gewechselt: Fauna Atelier/Pet-POD **eingestellt** (Daten gesichert, nicht gelöscht). Neu: autonomes Viral-Dropshipping, EIN Hauptprodukt.
+- ○ Produktrecherche: 50+ gescreent, 12 bewertet (Scoring-Matrix). Alle Marktzahlen = aggregierte Signale, keine verifizierten Verkaufsdaten.
+- ⚖ CEO-Entscheid Hauptprodukt: **Aurora-/Sternenprojektor** (Ambiente-Licht). Alt1 Flamme-/Aurora-Luftbefeuchter, Alt2 Heatless-Curler-Set.
+- ⚠ Echte Marge/Lieferant = Day-2-Validierung (braucht CJ/AliExpress/DSers-Account oder Connector; derzeit nicht verfügbar).
+- ◆ Phase-10-Queue geseedet (15 Agenten-Aufgaben), Launchplan + 7-Tage-Plan dokumentiert.
+- 🔒 Gesperrt: Ads/Zahlungen/Refunds/Abos/Publish/Live-Produktänderungen/Bestellungen — alles nur vorbereitet.

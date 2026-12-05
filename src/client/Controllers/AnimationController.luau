@@ -188,7 +188,7 @@ local lightDistSq: { number } = {}
 -- Real rolling telemetry counters (never fabricated!)
 local peakDtWindow = 1 / 60
 local peakResetAt = 0
-local lastCreatureUpdateMs = 0
+local _lastCreatureUpdateMs = 0
 local avgCreatureUpdateMs = 0
 local lastRenderedCount = 0
 local lastSteppedCount = 0
@@ -2094,7 +2094,7 @@ function AnimationController.StepFrame(dt: number, nowOverride: number?): PerfDi
 
 	-- Update real rolling telemetry windows
 	local elapsedMs = (os.clock() - tStart) * 1000
-	lastCreatureUpdateMs = elapsedMs
+	_lastCreatureUpdateMs = elapsedMs
 	avgCreatureUpdateMs = if avgCreatureUpdateMs == 0
 		then elapsedMs
 		else (avgCreatureUpdateMs * 0.85 + elapsedMs * 0.15)
@@ -2238,7 +2238,7 @@ function AnimationController.ResetForTesting()
 	avgDt = 1 / 60
 	peakDtWindow = 1 / 60
 	peakResetAt = 0
-	lastCreatureUpdateMs = 0
+	_lastCreatureUpdateMs = 0
 	avgCreatureUpdateMs = 0
 	lastRenderedCount = 0
 	lastSteppedCount = 0

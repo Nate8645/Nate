@@ -112,7 +112,7 @@ function ClanService.CreateClan(
 		return false, "Invalid clan name or tag.", 0
 	end
 	local cleanName = sanitizeInput(rawName)
-	local cleanTag = string.upper(string.gsub(sanitizeInput(rawTag), "%s+", ""))
+	local cleanTag = string.upper((string.gsub(sanitizeInput(rawTag), "%s+", "")))
 
 	if #cleanName < Constants.CLAN_NAME_MIN_LEN or #cleanName > Constants.CLAN_NAME_MAX_LEN then
 		return false,

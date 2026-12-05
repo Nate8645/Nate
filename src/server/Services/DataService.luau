@@ -279,15 +279,39 @@ function DataService.MigrateData(raw: { [string]: any }): Types.PlayerProfileDat
 	else
 		data.Prestige = math.floor(data.Prestige)
 	end
-	data.Accessibility.UiScale = math.clamp(tonumber(data.Accessibility.UiScale) or 1.0, 0.85, 1.30)
+	local function sanitizeFiniteClamp(
+		rawVal: any,
+		defaultVal: number,
+		minVal: number,
+		maxVal: number,
+		floorInt: boolean
+	): number
+		local n = tonumber(rawVal)
+		if not MathUtil.IsFiniteNumber(n) then
+			return defaultVal
+		end
+		local v = n :: number
+		if floorInt then
+			v = math.floor(v)
+		end
+		return math.clamp(v, minVal, maxVal)
+	end
 
-	-- Clamp upgrade levels strictly to valid integer bounds
-	data.Upgrades.SlotsLevel = math.clamp(math.floor(data.Upgrades.SlotsLevel or 1), 1, 9)
-	data.Upgrades.ShieldLevel = math.clamp(math.floor(data.Upgrades.ShieldLevel or 1), 1, 8)
-	data.Upgrades.GateLevel = math.clamp(math.floor(data.Upgrades.GateLevel or 1), 1, 8)
-	data.Upgrades.VaultLevel = math.clamp(math.floor(data.Upgrades.VaultLevel or 1), 1, 10)
-	data.Upgrades.FloorLevel = math.clamp(math.floor(data.Upgrades.FloorLevel or 1), 1, 3)
-	data.Upgrades.SpeedLevel = math.clamp(math.floor(data.Upgrades.SpeedLevel or 1), 1, 8)
+	data.Accessibility.UiScale = sanitizeFiniteClamp(data.Accessibility.UiScale, 1.0, 0.85, 1.30, false)
+
+	-- Sanitize audio volume settings strictly against NaN/Inf/out-of-range corruption
+	data.Settings.SfxVolume = sanitizeFiniteClamp(data.Settings.SfxVolume, 0.85, 0, 1, false)
+	data.Settings.MusicVolume = sanitizeFiniteClamp(data.Settings.MusicVolume, 0.65, 0, 1, false)
+	data.Settings.UiVolume = sanitizeFiniteClamp(data.Settings.UiVolume, 0.80, 0, 1, false)
+	data.Settings.EnvVolume = sanitizeFiniteClamp(data.Settings.EnvVolume, 0.70, 0, 1, false)
+
+	-- Clamp upgrade levels strictly to valid finite integer bounds (guards against NaN/Inf!)
+	data.Upgrades.SlotsLevel = sanitizeFiniteClamp(data.Upgrades.SlotsLevel, 1, 1, 9, true)
+	data.Upgrades.ShieldLevel = sanitizeFiniteClamp(data.Upgrades.ShieldLevel, 1, 1, 8, true)
+	data.Upgrades.GateLevel = sanitizeFiniteClamp(data.Upgrades.GateLevel, 1, 1, 8, true)
+	data.Upgrades.VaultLevel = sanitizeFiniteClamp(data.Upgrades.VaultLevel, 1, 1, 10, true)
+	data.Upgrades.FloorLevel = sanitizeFiniteClamp(data.Upgrades.FloorLevel, 1, 1, 3, true)
+	data.Upgrades.SpeedLevel = sanitizeFiniteClamp(data.Upgrades.SpeedLevel, 1, 1, 8, true)
 
 	data.SchemaVersion = Constants.DATA_SCHEMA_VERSION
 	return data

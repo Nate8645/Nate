@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
   "branch": "arena/b75b80b7-nate",
-  "current_checkpoint": "v3.0.0-rc7",
+  "current_checkpoint": "v3.0.0-rc8",
   "checkpoints": [
     {
       "tag": "v0.9.0-rc1",
@@ -126,20 +126,33 @@
       "phase": 12,
       "status": "ACTIVE_CANDIDATE",
       "studio_verified": false,
-      "note": "Final Visual Transformation (combined RC4 + RC5 — PREMIUM QUALITY EDITION): All 5 worlds upgraded with signature architecture (Nexus Windmill, Solar Sun-Pyramid Temple, Cryo Alpine Lodge + Snowman, Verdant Druid Treehouse, Void Astral Observatory), 5 hidden exploration nooks, 5 animated SS27_AnimatedEnvProp sculptures; ALL 100/100 creatures given unique non-recolor individual visual identities in Luau + 100 optimized GLB models (89,416 total tris, 1.03 MB split ZIP + 10x10 catalog sheet); all 8 player bases upgraded to VillaPremium_rc5 with unique heraldic plot colors, side lantern tables, VaultPediment & TrophyGalleryShelf; all 12 modal panels polished (ModalBackdrop scrim, gradient header, HeaderAccentBar, UIScale spring); fast branded non-blocking loading splash, cinematic creature discovery cards & currency popups. Real Roblox Studio verification remains PENDING OWNER VERIFICATION."
+      "note": "Final Visual Transformation (combined RC4 + RC5 \u2014 PREMIUM QUALITY EDITION): All 5 worlds upgraded with signature architecture (Nexus Windmill, Solar Sun-Pyramid Temple, Cryo Alpine Lodge + Snowman, Verdant Druid Treehouse, Void Astral Observatory), 5 hidden exploration nooks, 5 animated SS27_AnimatedEnvProp sculptures; ALL 100/100 creatures given unique non-recolor individual visual identities in Luau + 100 optimized GLB models (89,416 total tris, 1.03 MB split ZIP + 10x10 catalog sheet); all 8 player bases upgraded to VillaPremium_rc5 with unique heraldic plot colors, side lantern tables, VaultPediment & TrophyGalleryShelf; all 12 modal panels polished (ModalBackdrop scrim, gradient header, HeaderAccentBar, UIScale spring); fast branded non-blocking loading splash, cinematic creature discovery cards & currency popups. Real Roblox Studio verification remains PENDING OWNER VERIFICATION."
     },
     {
       "id": "v3.0.0-rc7",
       "phase": "Final Autonomous Completion & Hardening",
       "version": "3.0.0-rc7",
       "date_utc": "2026-12-05",
-      "tests_passed": 1246,
+      "tests_passed": 1261,
       "tests_failed": 0,
       "studio_verified": false,
       "public_published": false,
       "budget_spent_chf": 0,
-      "summary": "Fixed all technically actionable audio/VFX/UI/security bugs; 124/124 GLBs pass Khronos gltf-validator (0 errors/warnings/infos/hints); StyLua 2.6.0 clean; MeshAssetCatalog (100 creatures + 24 env + 20 PBR maps, nil-guarded); 4-channel audio mixer UI; dynamic 5-world biome ambience; 1-click [F8] Studio Auto-QA + studio-auto-qa.luau + Open Cloud CLI (roblox-open-cloud.py) + Nov-2026 built-in Studio MCP config."
+      "summary": "Fixed all technically actionable audio/VFX/UI/security bugs; 124/124 GLBs pass Khronos gltf-validator (0 errors/warnings/infos/hints); StyLua 2.6.0 clean; MeshAssetCatalog (100 creatures + 24 env + 20 PBR maps, nil-guarded); 4-channel audio mixer UI; dynamic 5-world biome ambience; 1-click [F8] Studio Auto-QA + studio-auto-qa.luau + Open Cloud CLI (roblox-open-cloud.py) + Nov-2026 built-in Studio MCP config.",
+      "commit": "1c620966ba"
+    },
+    {
+      "id": "v3.0.0-rc8",
+      "phase": "Ultimate Final Master Mission Audit & Hardening",
+      "version": "3.0.0-rc8",
+      "date_utc": "2026-12-04",
+      "tests_passed": 1286,
+      "tests_failed": 0,
+      "studio_verified": false,
+      "public_published": false,
+      "budget_spent_chf": 0,
+      "summary": "Fixed 2 CRITICAL runtime bugs (MA-01 Sanitizer.ExpectEnum breaking 9 server remotes; MA-02 WorldVisualRebuild 3x 4-arg addShopSign causing 15 Studio property-type crashes), 6 HIGH defects (Holo-Lift access isolation, Raid distance & deleted-HRP anti-exploit, async DataStore disconnect session leak, NaN/Inf survival in MigrateAndSanitize, Prestige mid-raid/carry guard, SourceKit cross-project report leak), and 8 MEDIUM/LOW polish & economy defects (MA-08..MA-15). Added 25 regression & 2/4/8-player tests (V30-156..180); expanded release gates to 24 strict criteria (G01-G24). Real Roblox Studio verification remains PENDING OWNER EXECUTION."
     }
   ],
-  "updated_utc": "2026-12-05"
+  "updated_utc": "2026-12-04"
 }

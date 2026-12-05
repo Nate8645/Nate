@@ -12,6 +12,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
 local Types = require(Shared:WaitForChild("Types"))
 local Upgrades = require(Shared:WaitForChild("Config"):WaitForChild("Upgrades"))
+local Creatures = require(Shared:WaitForChild("Config"):WaitForChild("Creatures"))
 local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
 local EconomyCalc = require(Shared:WaitForChild("Util"):WaitForChild("EconomyCalc"))
 local CreatureModelBuilder = require(Shared:WaitForChild("Procedural"):WaitForChild("CreatureModelBuilder"))
@@ -422,10 +423,12 @@ function BaseService.RefreshDeployedCreatures(ownerUserId: number)
 			keptUids[inst.Uid] = true
 
 			if model.PrimaryPart then
+				local speciesDef = Creatures.Get(inst.SpeciesId)
+				local displayName = if speciesDef then speciesDef.Name else inst.SpeciesId
 				local prompt = Instance.new("ProximityPrompt")
 				prompt.Name = "PedestalCreaturePrompt"
 				prompt.ActionText = if inst.Locked then "Locked (Inspect)" else "Manage / Echo-Raid"
-				prompt.ObjectText = inst.SpeciesId
+				prompt.ObjectText = displayName
 				prompt.HoldDuration = 0.8
 				prompt.MaxActivationDistance = 11
 				prompt.Parent = model.PrimaryPart
@@ -1017,6 +1020,15 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			prompt.Parent = pad
 			local targetY = f * Constants.FLOOR_HEIGHT + 4.5
 			prompt.Triggered:Connect(function(p: Player)
+				if p.UserId ~= ownerUserId then
+					local ownerData = DataService.GetData(ownerUserId)
+					local visitorsOk = ownerData ~= nil and ownerData.Settings.VisitorsAllowed == true
+					local allowed = BaseService.IsGateBreached(ownerUserId)
+						or (not BaseService.IsShieldActive(ownerUserId) and visitorsOk)
+					if not allowed then
+						return
+					end
+				end
 				BaseService.SafeTeleportCharacter(p, anchorCF * CFrame.new(0, targetY, -2), 1.5)
 			end)
 		end
@@ -1631,7 +1643,7 @@ function BaseService.AssignPlot(player: Player): BaseRuntime?
 		ShieldCooldownEndsAt = 0,
 		ImmunityEndsAt = now + Constants.NEWCOMER_SHIELD_SECONDS, -- Anti-spawn-camp protection!
 		GateUnlockedUntil = 0,
-		LastBellRingAt = 0,
+		LastBellRingAt = -1e9,
 	}
 
 	-- Reserve BOTH maps BEFORE rebuilding 3D geometry so yields can never interleave another claim!

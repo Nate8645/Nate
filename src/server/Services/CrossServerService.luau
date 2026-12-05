@@ -45,7 +45,7 @@ local TOPIC_PREFIX = "SS27_V2_"
 local TOPIC_ANNOUNCE = `{TOPIC_PREFIX}ANNOUNCE`
 local TOPIC_LIVEOPS = `{TOPIC_PREFIX}LIVEOPS`
 local TOPIC_GLOBAL_EVENT = `{TOPIC_PREFIX}GEVENT`
-local COMMUNITY_GOAL_SHARDS = 64 -- default baseline tier (<= 100K CCU); scales adaptively up to 2,048!
+local _COMMUNITY_GOAL_SHARDS = 64 -- default baseline tier (<= 100K CCU); scales adaptively up to 2,048!
 local HASHMAP_BASE_NAME = "SS27_CommunityGoals"
 local DEFAULT_CACHE_TTL = 20
 local MAX_NONCES = 256
@@ -280,7 +280,7 @@ end
 function CrossServerService.SetEstimatedCCU(ccu: number): AdaptiveShardPolicy
 	estimatedCCU = math.max(0, math.floor(tonumber(ccu) or 0))
 	activePolicy = resolvePolicyForCCU(estimatedCCU)
-	COMMUNITY_GOAL_SHARDS = activePolicy.TotalShards
+	_COMMUNITY_GOAL_SHARDS = activePolicy.TotalShards
 	return activePolicy
 end
 
@@ -351,7 +351,7 @@ function CrossServerService.ResetForTesting()
 	serverRegion = "global"
 	estimatedCCU = 100
 	activePolicy = ADAPTIVE_TIERS[1]
-	COMMUNITY_GOAL_SHARDS = activePolicy.TotalShards
+	_COMMUNITY_GOAL_SHARDS = activePolicy.TotalShards
 	rebuildBreakers()
 end
 

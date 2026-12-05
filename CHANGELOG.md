@@ -1,5 +1,27 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## [3.0.0-rc8] — 2026-12-04 — ULTIMATE FINAL MASTER MISSION RELEASE CANDIDATE
+> **Status:** `studio_verified: false` · `public_launch_allowed: false` · **Budget:** `CHF 0` · **`1.286 / 1.286` automatisierte Luau-VM-Tests PASS (`+25` neue Regressionstests `V30-156..180`).** Strikte **24-Gate-Abnahme (`G01–G24`)**: `11 PASS · 0 FAIL · 9 BLOCKED · 0 NOT IMPLEMENTED · 4 NOT TESTED`. Tiefen-Audit deckte **2 CRITICAL Live-Bugs** (`Sanitizer.ExpectEnum` & `WorldVisualRebuild.addShopSign`), **6 HIGH Sicherheits-/Lifecycle-/Packaging-Defekte** und **8 MEDIUM/LOW Bugs** auf (`MA-01..MA-16`) — alle behoben, per Live-VM-Property-Audit & Second-Pass-QA verifiziert.
+
+### Behobene CRITICAL / HIGH / MEDIUM / LOW Bugs (`MA-01..MA-16`)
+- **CRITICAL (`MA-01`, `Sanitizer.luau` + `init.server.luau`):** `Sanitizer.ExpectEnum` erwartete ein Dictionary (`allowed[s]`), während **alle 9 Server-Remotes** (`GraphicsProfile`, `TriggerEmote`, `EquipAudioMood`, `ClanAction`, `WorldTeleport`, `ColorblindMode`, `SetInventorySort`, `PartyAction`, `SocialPing`) Arrays übergaben und immer `nil` zurückgaben! Rückwärtskompatiblen Array-Support ergänzt **und** alle 9 Aufrufer auf eingefrorene `table.freeze`-Dictionaries umgestellt.
+- **CRITICAL (`MA-02`, `WorldVisualRebuild.luau`):** 3 defekte 4-Argument-Aufrufe von `addShopSign` (`WindmillDoor`, `BazaarCounter`, `LodgeDoor` — **15 ungültige Property-Zuweisungen**, u. a. `SurfaceGui.Face = string` & `Color3 = nil`, harter Boot-Crash im echten Roblox Studio!) auf vollständige 6 typisierte Argumente + Nil-Guard korrigiert → **`0` Property-Typfehler über alle `4.188` Welt-Instanzen, `300` Kreaturenmodelle & `8` Spielerbasen**.
+- **HIGH (`MA-03`, `BaseService.luau`):** Holo-Lift-Zutrittsisolation ergänzt (Fremde können verschlossene Tore, aktive Dome-Shields oder `VisitorsAllowed = false` nicht mehr umgehen).
+- **HIGH (`MA-04`, `RaidService.luau` + `init.server.luau`):** Distanzprüfungen (`46` Studs zum Basiszentrum) für `TryStealVaultCore` & `TryStealCreatureEcho` ergänzt, Deleted-`HumanoidRootPart`-Exploit in allen Raid-Funktionen blockiert, Live-Position in `InterceptRaider` erzwungen.
+- **HIGH (`MA-05`, `init.server.luau`):** Asynchroner Disconnect-Guard (`if not player.Parent then ReleasePlayerProfile`) direkt nach `DataService.LoadPlayerProfile` — verhindert Ghost-Plots & hängende Session-Locks.
+- **HIGH (`MA-06`, `DataService.luau`):** `NaN`/`Inf`-sicheres `sanitizeFiniteClamp` für `UiScale`, alle 4 Audio-Lautstärken und alle 6 `Upgrades.*Level`.
+- **HIGH (`MA-07`, `init.server.luau`):** `TriggerPrestige` blockiert aktiven Loot-/Kreatur-Carry und ruft `RaidService.AbortRaidsAgainstVictim` auf; `TeleportHome` blockiert Wild-Carry; `UnequipCreature` blockiert `IsCreatureEchoLocked`.
+- **HIGH (`MA-16`, `scripts/build-rbxlx.py`):** Projektfremde `OMNI WORLD`-Dateien (`reports/SUPREME_VERIFICATION_REPORT.md`, `reports/logs/`) explizit aus `StealAndSurvive2027-SourceKit.zip` ausgeschlossen (`0` geleakte Dateien).
+- **MEDIUM (`MA-08`, `init.client.luau` + `SoundController.luau`):** Unregistrierten Sound `"event_fanfare"` auf `"event_victory_fanfare"` (+ Alias) korrigiert, doppeltes `boss_phase` entfernt, Floating-Damage `-{dmg} 💥` bei regulären Boss-Treffern aktiviert.
+- **MEDIUM (`MA-09`, `init.server.luau`):** `base_tier_upgrade`-Sound von toten Keys (`BaseTier`/`Floors`) auf echte `Upgrades`-Keys (`FloorLevel`/`SlotsLevel`) umgestellt.
+- **MEDIUM (`MA-10`, `init.server.luau`, `BaseService.luau`, `CraftingService.luau`):** Clan-Gründung (`ApplyDebit` + Rollback) & PvP-Duell-Shards (`ApplyCredit`) über `EconomyLedgerService` verbucht; `MathUtil.SafeAdd` in `CraftingService`; `BulkLockRarity` auf `ExpectInt`; `lastDuelAt` & `LastBellRingAt` auf `-1e9`; UserId-Cap auf `1e12` vereinheitlicht.
+- **MEDIUM (`MA-11`, `init.server.luau`):** `FastTravelBiome` mit `2.0s`-Server-Cooldown & Spawn-Positionscheck abgesichert.
+- **MEDIUM (`MA-12`, `BaseService.luau`):** `PedestalCreaturePrompt.ObjectText` zeigt lesbaren `def.Name` statt roher `SpeciesId`.
+- **MEDIUM (`MA-13`, `MonetizationService.luau`):** Internen Dateinamen `MONETIZATION.md` aus Spieler-Toasts entfernt (`Id = 0`-Sperre bleibt intakt).
+- **MEDIUM (`MA-14`, `HudController.luau`):** `EventBanner` & `RaidAlert` mit `UDim2.new(0.92, ...)` + `UISizeConstraint` mobil-responsiv gemacht.
+- **LOW (`MA-15`):** `3×` Multi-Return `(string.gsub(...))` geklammert; `3` ungenutzte Locals bereinigt.
+- **Doku & Gates:** `RELEASE-CHECKLIST.md` & `studio/blockers.json` auf **24 strikte Gates (`G01–G24`)** erweitert; `studio/checkpoints.json` auf **17 Checkpoints** fortgeschrieben; neue Berichte `reports/FINAL_MASTER_AUDIT.md`, `reports/FINAL_TEST_RESULTS.md` und `reports/FINAL_MASTER_COMPLETION_REPORT.md` (DE, alle 20 Pflichtfragen).
+
 ## [3.0.0-rc7] — 2026-12-04 — ULTIMATE FINAL AUDIT & HARDENING CANDIDATE
 > **Status:** `studio_verified: false` · `public_launch_allowed: false` · **Budget:** `CHF 0` · **`1.261 / 1.261` automatisierte Luau-VM-Tests PASS (`+15` neue Regressionstests `V30-141..155`).** Unabhängiges Tiefen-Audit über alle `85` Skripte, `100×3` Kreaturenmodelle, `5` Welten, `8` Basen, `12+` UI-Panels, `36` WAVs, `20` PBR-Maps und `124` `.glb`-Dateien; alle technisch ausführbaren P1/P2/P3-Funde (`AUD-01..AUD-15`) autonom behoben.
 

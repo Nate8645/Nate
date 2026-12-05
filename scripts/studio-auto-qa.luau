@@ -1,7 +1,7 @@
 --!strict
 --[[
 	studio-auto-qa.luau
-	STEAL & SURVIVE 2027 (v3.0.0-rc7 — FINAL AUTONOMOUS COMPLETION CANDIDATE)
+	STEAL & SURVIVE 2027 (v3.0.0-rc8 — FINAL AUTONOMOUS COMPLETION CANDIDATE)
 	Comprehensive 17-Gate In-Engine Roblox Studio & Open Cloud Luau Execution QA Runner.
 
 	USAGE OPTION A — Roblox Studio (Server Command Bar during Play Solo / Local Server):
@@ -58,7 +58,7 @@ local function recordWarn(id: string, category: string, detail: string)
 end
 
 print("=========================================================================")
-print("  STEAL & SURVIVE 2027 — AUTOMATED IN-ENGINE QA RUNNER (v3.0.0-rc7)")
+print("  STEAL & SURVIVE 2027 — AUTOMATED IN-ENGINE QA RUNNER (v3.0.0-rc8)")
 print("=========================================================================")
 print(
 	`[SS27-AUTO-QA] IsServer={RunService:IsServer()} IsStudio={RunService:IsStudio()} PlaceId={game.PlaceId} Players={#Players:GetPlayers()}`
@@ -86,7 +86,7 @@ local Monetization = require(shared:WaitForChild("Config"):WaitForChild("Monetiz
 local CreatureModelBuilder =
 	require(shared:WaitForChild("Procedural"):WaitForChild("CreatureModelBuilder") :: ModuleScript)
 
-record("QA-02", "Version", Constants.GAME_VERSION == "3.0.0-rc7", `GAME_VERSION={Constants.GAME_VERSION}`)
+record("QA-02", "Version", Constants.GAME_VERSION == "3.0.0-rc8", `GAME_VERSION={Constants.GAME_VERSION}`)
 
 -- 2. LogService runtime error inspection
 local runtimeErrors = 0

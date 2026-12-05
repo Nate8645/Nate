@@ -207,13 +207,16 @@ local function makeWedge(
 end
 
 local function addShopSign(
-	parent: Part,
+	parent: Part?,
 	face: Enum.NormalId,
 	title: string,
 	subtitle: string,
 	bgCol: Color3,
 	accentCol: Color3
 )
+	if not parent then
+		return
+	end
 	local sg = Instance.new("SurfaceGui")
 	sg.Name = "SignGui"
 	sg.Face = face
@@ -2755,7 +2758,14 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 			false,
 			false
 		)
-		addShopSign(signDoor, "🌬 SANCTUARY MILL", "NEXUS PLAZA", Color3.fromRGB(48, 86, 126))
+		addShopSign(
+			signDoor,
+			Enum.NormalId.Front,
+			"🌬 SANCTUARY MILL",
+			"NEXUS PLAZA",
+			Color3.fromRGB(32, 46, 72),
+			Color3.fromRGB(118, 212, 248)
+		)
 		lastStats.WorldLandmarksRC5 += 1
 
 		-- Hidden Exploration Nook #1: Secret Blossom Wishing Well (-102, 0, 178)
@@ -3028,9 +3038,11 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 			false
 		)
 		addShopSign(
-			bazModel:FindFirstChild("BazaarCounter") :: Part,
+			bazModel:FindFirstChild("BazaarCounter") :: Part?,
+			Enum.NormalId.Front,
 			"☀ OASIS BAZAAR",
 			"SOLAR SPIRE",
+			Color3.fromRGB(68, 38, 24),
 			terracotta
 		)
 		lastStats.HiddenNooks += 1
@@ -3121,9 +3133,11 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 			)
 		end
 		addShopSign(
-			cryoModel:FindFirstChild("LodgeDoor") :: Part,
+			cryoModel:FindFirstChild("LodgeDoor") :: Part?,
+			Enum.NormalId.Front,
 			"❄ ALPINE LODGE",
 			"CRYO VAULT",
+			Color3.fromRGB(26, 44, 68),
 			slateBlue
 		)
 		-- Friendly Snow-Guardian Snowman on left front corner of LodgeDeck!

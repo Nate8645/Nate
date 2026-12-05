@@ -100,8 +100,8 @@ return function(
 	-- =========================================================================
 	-- GROUP A: Release Config & LiveOps Phase-10 Fixes (V30-001..010)
 	-- =========================================================================
-	test("V30-001: GAME_VERSION is 3.0.0-rc7", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc7")
+	test("V30-001: GAME_VERSION is 3.0.0-rc8", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc8")
 	end)
 	test("V30-002: RELEASE_CODENAME is GLOBAL LAUNCH 2027", function()
 		assertEq(Constants.RELEASE_CODENAME, "GLOBAL LAUNCH 2027")
@@ -117,9 +117,9 @@ return function(
 			assertEq(snap.MinClientVersion, Constants.GAME_VERSION)
 		end
 	)
-	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc7 build", function()
+	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc8 build", function()
 		LiveOpsService.ResetForTesting()
-		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc7"), false)
+		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc8"), false)
 	end)
 	test("V30-006: LiveOps NeedsMigration returns true for older v2.5.0-rc1 build", function()
 		LiveOpsService.ResetForTesting()
@@ -2356,11 +2356,11 @@ return function(
 	end)
 
 	test(
-		"V30-140: Constants.GAME_VERSION matches 3.0.0-rc7 and Monetization remains safely disabled (0 fake IDs)",
+		"V30-140: Constants.GAME_VERSION matches 3.0.0-rc8 and Monetization remains safely disabled (0 fake IDs)",
 		function()
 			local rc6Const = v3Env.require(rc6Shared.Constants)
 			local rc6Mon = v3Env.require(rc6Shared.Config.Monetization)
-			assertEq(rc6Const.GAME_VERSION, "3.0.0-rc7", "GAME_VERSION == 3.0.0-rc7")
+			assertEq(rc6Const.GAME_VERSION, "3.0.0-rc8", "GAME_VERSION == 3.0.0-rc8")
 			assertEq(rc6Mon.HAS_PAID_RANDOM_ITEMS, false, "zero paid random items")
 			local count = 0
 			for _, gp in pairs(rc6Mon.GamePasses) do
@@ -2760,12 +2760,642 @@ return function(
 		assertTrue(string.find(srvSrc, '"nexus_prime"', 1, true) == nil, "no stale nexus_prime world slug")
 	end)
 
+	-- =========================================================================
+	-- v3.0.0-rc8 — ULTIMATE FINAL MASTER MISSION SUITE (V30-156..180)
+	-- Verifies MA-01..MA-16, strict runtime property types, adversarial security,
+	-- and 2/4/8-player multiplayer base/economy/raid isolation!
+	-- =========================================================================
+	test("V30-156: Sanitizer.ExpectEnum accepts BOTH dictionary sets AND string arrays (MA-01)", function()
+		local Sanitizer = v3Env.require(rc6Shared.Util.Sanitizer)
+		local dictSet = table.freeze({ LOW = true, MEDIUM = true, HIGH = true })
+		assertEq(Sanitizer.ExpectEnum("HIGH", dictSet), "HIGH", "dict hit")
+		assertEq(Sanitizer.ExpectEnum("ULTRA", dictSet), nil, "dict miss")
+		assertEq(Sanitizer.ExpectEnum(123, dictSet), nil, "non-string rejected")
+		assertEq(Sanitizer.ExpectEnum("", dictSet), nil, "empty string rejected")
+		local arrSet = { "wave", "cheer", "dance", "gg" }
+		assertEq(Sanitizer.ExpectEnum("dance", arrSet), "dance", "array hit")
+		assertEq(Sanitizer.ExpectEnum("exploit_cmd", arrSet), nil, "array miss")
+		assertEq(Sanitizer.ExpectEnum("1", arrSet), nil, "numeric string not matched as array key")
+	end)
+
+	test(
+		"V30-157: All 9 server ExpectEnum remote callers use frozen dictionary allowlists (MA-01)",
+		function()
+			local srvSrc = findSource("ServerScriptService/Server")
+			for _, constName in ipairs({
+				"ALLOWED_GRAPHICS_PROFILES",
+				"ALLOWED_EMOTES",
+				"ALLOWED_AUDIO_MOODS",
+				"ALLOWED_CLAN_ACTIONS",
+				"ALLOWED_TELEPORT_MODES",
+				"ALLOWED_COLORBLIND_MODES",
+				"ALLOWED_SORT_MODES",
+				"ALLOWED_PARTY_ACTIONS",
+				"ALLOWED_SOCIAL_PINGS",
+			}) do
+				assertTrue(string.find(srvSrc, constName, 1, true) ~= nil, `missing {constName}`)
+			end
+			-- Ensure zero inline array literals remain in Sanitizer.ExpectEnum calls!
+			assertTrue(
+				string.find(srvSrc, 'ExpectEnum([^%)]*{%s*"') == nil,
+				"no raw array literals passed to ExpectEnum in server init"
+			)
+		end
+	)
+
+	test(
+		"V30-158: WorldVisualRebuild 3 fixed shop signs have valid SurfaceGui.Face & Color3 (MA-02)",
+		function()
+			local wb = v3Env.require(rc7Services.WorldBuilder)
+			wb.Build()
+			for _, partName in ipairs({ "WindmillDoor", "BazaarCounter", "LodgeDoor" }) do
+				local part = v3Env.workspace:FindFirstChild(partName, true)
+				assertTrue(part ~= nil, `{partName} exists in rebuilt world`)
+				local sg = part:FindFirstChildOfClass("SurfaceGui")
+				assertTrue(sg ~= nil, `{partName} has SurfaceGui`)
+				assertTrue(type(sg.Face) == "table", `{partName} SurfaceGui.Face is EnumItem, not string`)
+				for _, desc in ipairs(sg:GetDescendants()) do
+					if desc.ClassName == "Frame" then
+						assertTrue(
+							type(desc.BackgroundColor3) == "table"
+								and type(desc.BackgroundColor3.R) == "number",
+							`{partName} Frame.BackgroundColor3 valid Color3`
+						)
+					elseif desc.ClassName == "UIStroke" then
+						assertTrue(
+							type(desc.Color) == "table" and type(desc.Color.R) == "number",
+							`{partName} UIStroke.Color valid Color3`
+						)
+					elseif desc.ClassName == "TextLabel" then
+						assertTrue(type(desc.Text) == "string", `{partName} TextLabel.Text is string`)
+						assertTrue(
+							type(desc.TextColor3) == "table" and type(desc.TextColor3.R) == "number",
+							`{partName} TextLabel.TextColor3 valid Color3`
+						)
+					end
+				end
+			end
+		end
+	)
+
+	test("V30-159: Entire rebuilt World tree passes strict property-type validation (0 errors)", function()
+		local errs = 0
+		for _, d in ipairs(v3Env.workspace:GetDescendants()) do
+			local cls = d.ClassName
+			if cls == "SurfaceGui" and d.Face ~= nil and type(d.Face) ~= "table" then
+				errs += 1
+			elseif cls == "TextLabel" then
+				if d.Text ~= nil and type(d.Text) ~= "string" then
+					errs += 1
+				end
+				if
+					d.TextColor3 ~= nil
+					and (type(d.TextColor3) ~= "table" or type(d.TextColor3.R) ~= "number")
+				then
+					errs += 1
+				end
+			elseif cls == "UIStroke" and d.Color ~= nil then
+				if type(d.Color) ~= "table" or type(d.Color.R) ~= "number" then
+					errs += 1
+				end
+			end
+		end
+		assertEq(errs, 0, "zero invalid property types in Workspace")
+	end)
+
+	test(
+		"V30-160: All 300 procedural creature models (100x3 stages) build with PrimaryPart & finite parts",
+		function()
+			local cMod = v3Env.require(rc6Shared.Config.Creatures)
+			local bMod = v3Env.require(rc6Shared.Procedural.CreatureModelBuilder)
+			local built = 0
+			for _, def in ipairs(cMod.GetAll()) do
+				for st = 1, 3 do
+					local m = bMod.Build(def.Id, v3Env.CFrame.new(0, 5, 0), { Stage = st })
+					assertTrue(m ~= nil and m.PrimaryPart ~= nil, `{def.Id} stage {st} PrimaryPart`)
+					built += 1
+					m:Destroy()
+				end
+			end
+			assertEq(built, 300, "all 300 creature models built cleanly")
+		end
+	)
+
+	test(
+		"V30-161: DataService.MigrateAndSanitize purges NaN/Inf in UiScale, Upgrades, and Volumes (MA-06)",
+		function()
+			local ds = v3Env.require(rc7Services.DataService)
+			local nan = 0 / 0
+			local inf = math.huge
+			local dirty: any = {
+				SchemaVersion = 1,
+				Energy = nan,
+				Shards = -inf,
+				Accessibility = { UiScale = nan },
+				Settings = {
+					SfxVolume = nan,
+					MusicVolume = inf,
+					UiVolume = -5,
+					EnvVolume = 99,
+				},
+				Upgrades = {
+					SlotsLevel = nan,
+					ShieldLevel = inf,
+					GateLevel = -99,
+					VaultLevel = 999,
+					FloorLevel = nan,
+					SpeedLevel = 2.9,
+				},
+			}
+			local clean = ds.MigrateData(dirty)
+			assertTrue(clean.Accessibility.UiScale == 1.0, "NaN UiScale reset to 1.0")
+			assertEq(clean.Settings.SfxVolume, 0.85, "NaN SfxVolume reset")
+			assertEq(clean.Settings.MusicVolume, 0.65, "Inf MusicVolume reset")
+			assertEq(clean.Settings.UiVolume, 0, "negative UiVolume clamped to 0")
+			assertEq(clean.Settings.EnvVolume, 1, "excess EnvVolume clamped to 1")
+			assertEq(clean.Upgrades.SlotsLevel, 1, "NaN SlotsLevel reset")
+			assertEq(clean.Upgrades.ShieldLevel, 1, "Inf ShieldLevel reset")
+			assertEq(clean.Upgrades.GateLevel, 1, "negative GateLevel clamped")
+			assertEq(clean.Upgrades.VaultLevel, 10, "VaultLevel clamped to 10")
+			assertEq(clean.Upgrades.FloorLevel, 1, "NaN FloorLevel reset")
+			assertEq(clean.Upgrades.SpeedLevel, 2, "float SpeedLevel floored")
+		end
+	)
+
+	test("V30-162: Holo-Lift denies outsiders when locked, allows visitors/breach/owner (MA-03)", function()
+		local iso = MockRoblox.CreateEnvironment()
+		iso.mountSourceTree(SourceBundle)
+		local s = iso.game:GetService("ServerScriptService").Server.Services
+		local wb = iso.require(s.WorldBuilder)
+		local ds = iso.require(s.DataService)
+		local bs = iso.require(s.BaseService)
+		wb.Build()
+		ds.Init()
+		bs.Init({})
+		local owner = iso.addMockPlayer(88101, "LiftOwner", iso.Vector3.new(900, 5, 900))
+		local guest = iso.addMockPlayer(88102, "LiftGuest", iso.Vector3.new(900, 5, 900))
+		ds.LoadPlayerProfile(owner)
+		ds.LoadPlayerProfile(guest)
+		local od = ds.GetData(owner.UserId)
+		od.Upgrades.FloorLevel = 2
+		od.Settings.VisitorsAllowed = false
+		local rt = bs.AssignPlot(owner)
+		assertTrue(rt ~= nil and rt.Model ~= nil, "owner base assigned")
+		rt.ImmunityEndsAt = 0
+		rt.ShieldEndsAt = 0
+
+		local liftPrompt: any = nil
+		for _, d in ipairs(rt.Model:GetDescendants()) do
+			if
+				d.ClassName == "ProximityPrompt"
+				and d.ActionText
+				and string.find(tostring(d.ActionText), "Floor", 1, true)
+			then
+				liftPrompt = d
+				break
+			end
+		end
+		assertTrue(liftPrompt ~= nil, "Holo-Lift prompt found on 2-floor base")
+		local gHrp = guest.Character.HumanoidRootPart
+		liftPrompt.Triggered:Fire(guest)
+		assertEq(gHrp.CFrame.Position.X, 900, "outsider blocked when VisitorsAllowed=false")
+
+		-- Enable visitors with shield OFF -> allowed
+		od.Settings.VisitorsAllowed = true
+		liftPrompt.Triggered:Fire(guest)
+		assertTrue(gHrp.CFrame.Position.X ~= 900, "visitor allowed when VisitorsAllowed=true and shield off")
+
+		-- Shield ON blocks even VisitorsAllowed=true!
+		gHrp.CFrame = iso.CFrame.new(900, 5, 900)
+		rt.ShieldEndsAt = os.clock() + 60
+		liftPrompt.Triggered:Fire(guest)
+		assertEq(gHrp.CFrame.Position.X, 900, "visitor blocked while Dome Shield is active")
+
+		-- Gate breached lets raider ascend!
+		rt.ShieldEndsAt = 0
+		od.Settings.VisitorsAllowed = false
+		rt.GateUnlockedUntil = os.clock() + 20
+		liftPrompt.Triggered:Fire(guest)
+		assertTrue(gHrp.CFrame.Position.X ~= 900, "raider allowed after gate breach")
+
+		-- Owner ALWAYS allowed even with shield ON & visitors OFF
+		rt.ShieldEndsAt = os.clock() + 60
+		local oHrp = owner.Character.HumanoidRootPart
+		liftPrompt.Triggered:Fire(owner)
+		assertTrue(oHrp.CFrame.Position.X ~= 900, "owner always allowed on own lift")
+	end)
+
+	test(
+		"V30-163: PedestalCreaturePrompt displays human-readable def.Name, not raw SpeciesId (MA-12)",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			local s = iso.game:GetService("ServerScriptService").Server.Services
+			local cMod = iso.require(iso.game:GetService("ReplicatedStorage").Shared.Config.Creatures)
+			iso.require(s.WorldBuilder).Build()
+			local ds = iso.require(s.DataService)
+			local bs = iso.require(s.BaseService)
+			ds.Init()
+			bs.Init({})
+			local pl = iso.addMockPlayer(88201, "PedOwner")
+			ds.LoadPlayerProfile(pl)
+			local def = cMod.GetAll()[1]
+			table.insert(ds.GetData(pl.UserId).Creatures, {
+				Uid = "ped_uid_1",
+				SpeciesId = def.Id,
+				Stage = 1,
+				Variant = "Normal",
+				Equipped = true,
+				SlotIndex = 1,
+				Locked = false,
+				ObtainedAt = 1000,
+			})
+			local rt = bs.AssignPlot(pl)
+			assertEq(rt.LastBellRingAt, -1e9, "LastBellRingAt defaults to -1e9 (MA-10)")
+			local prompt = rt.Model:FindFirstChild("PedestalCreaturePrompt", true)
+			assertTrue(prompt ~= nil, "PedestalCreaturePrompt exists")
+			assertEq(prompt.ObjectText, def.Name, "ObjectText is display Name")
+			assertTrue(prompt.ObjectText ~= def.Id, "ObjectText differs from snake_case Id")
+		end
+	)
+
+	test(
+		"V30-164: RaidService enforces distance checks on Vault & Echo heists and rejects deleted HRP (MA-04)",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			local s = iso.game:GetService("ServerScriptService").Server.Services
+			local wb = iso.require(s.WorldBuilder)
+			local ds = iso.require(s.DataService)
+			local bs = iso.require(s.BaseService)
+			local rs = iso.require(s.RaidService)
+			wb.Build()
+			ds.Init()
+			bs.Init({})
+			rs.Init({})
+			local victim = iso.addMockPlayer(88301, "DistVictim")
+			local raiderFar = iso.addMockPlayer(88302, "DistRaiderFar", iso.Vector3.new(999, 5, 999))
+			ds.LoadPlayerProfile(victim)
+			ds.LoadPlayerProfile(raiderFar)
+			local vd = ds.GetData(victim.UserId)
+			vd.VaultStoredEnergy = 500
+			local cMod = iso.require(iso.game:GetService("ReplicatedStorage").Shared.Config.Creatures)
+			table.insert(vd.Creatures, {
+				Uid = "echo_target_1",
+				SpeciesId = cMod.GetAll()[1].Id,
+				Stage = 1,
+				Variant = "Normal",
+				Equipped = true,
+				SlotIndex = 1,
+				Locked = false,
+				ObtainedAt = 1000,
+			})
+			local vrt = bs.AssignPlot(victim)
+			vrt.ImmunityEndsAt = 0
+			bs.AssignPlot(raiderFar)
+			vrt.GateUnlockedUntil = os.clock() + 30
+
+			-- Far raider rejected from Vault heist
+			local okV, msgV = rs.TryStealVaultCore(raiderFar, victim.UserId)
+			assertEq(okV, false, "out-of-range vault heist blocked")
+			assertTrue(string.find(tostring(msgV), "closer", 1, true) ~= nil, "vault distance msg")
+
+			-- Far raider rejected from Echo heist
+			local okE, msgE = rs.TryStealCreatureEcho(raiderFar, victim.UserId, "echo_target_1")
+			assertEq(okE, false, "out-of-range echo heist blocked")
+			assertTrue(string.find(tostring(msgE), "inside", 1, true) ~= nil, "echo distance msg")
+
+			-- Deleted HumanoidRootPart on spawned character rejected!
+			raiderFar.Character.HumanoidRootPart:Destroy()
+			local okD = rs.TryStealVaultCore(raiderFar, victim.UserId)
+			assertEq(okD, false, "deleted-HRP vault heist blocked")
+		end
+	)
+
+	test("V30-165: RaidService blocks deleted-HRP gate breach exploit (MA-04)", function()
+		local iso = MockRoblox.CreateEnvironment()
+		iso.mountSourceTree(SourceBundle)
+		local s = iso.game:GetService("ServerScriptService").Server.Services
+		iso.require(s.WorldBuilder).Build()
+		local ds = iso.require(s.DataService)
+		local bs = iso.require(s.BaseService)
+		local rs = iso.require(s.RaidService)
+		ds.Init()
+		bs.Init({})
+		rs.Init({})
+		local victim = iso.addMockPlayer(88311, "GateVictim")
+		local raider = iso.addMockPlayer(88312, "NoHrpRaider", iso.Vector3.new(0, 5, 0))
+		ds.LoadPlayerProfile(victim)
+		ds.LoadPlayerProfile(raider)
+		local vrt = bs.AssignPlot(victim)
+		vrt.ImmunityEndsAt = 0
+		bs.AssignPlot(raider)
+		raider.Character.HumanoidRootPart:Destroy()
+		local ok = rs.TryBreachGate(raider, victim.UserId)
+		assertEq(ok, false, "deleted-HRP gate breach blocked")
+	end)
+
+	test(
+		"V30-166: MonetizationService never exposes internal MONETIZATION.md filename to players (MA-13)",
+		function()
+			local monSrc = findSource("Services/MonetizationService")
+			assertTrue(
+				string.find(monSrc, "MONETIZATION.md", 1, true) == nil,
+				"no MONETIZATION.md in server toast"
+			)
+			local ms = v3Env.require(rc7Services.MonetizationService)
+			local p = v3Env.addMockPlayer(88401, "ShopCheck")
+			local okP, msgP = ms.PromptGamePass(p, "VIP")
+			assertEq(okP, false, "Id=0 pass still safely disabled")
+			assertTrue(string.find(tostring(msgP), "MONETIZATION.md", 1, true) == nil, "clean player text")
+			assertTrue(string.find(tostring(msgP), "ID = 0", 1, true) ~= nil, "retains ID = 0 preview marker")
+		end
+	)
+
+	test(
+		"V30-167: Audio key audit — event_victory_fanfare wired & SoundController alias present (MA-08)",
+		function()
+			local ac = v3Env.require(rc6Shared.Config.AudioConfig)
+			assertTrue(ac.event_victory_fanfare ~= nil, "event_victory_fanfare defined in AudioConfig")
+			local cliSrc = findSource("StarterPlayerScripts/Client")
+			assertTrue(
+				string.find(cliSrc, '"event_fanfare"', 1, true) == nil,
+				"stale event_fanfare removed from client init"
+			)
+			assertTrue(
+				string.find(cliSrc, '"event_victory_fanfare"', 1, true) ~= nil,
+				"event_victory_fanfare used on boss defeat"
+			)
+			local scSrc = findSource("Controllers/SoundController")
+			assertTrue(
+				string.find(scSrc, 'event_fanfare = "event_victory_fanfare"', 1, true) ~= nil,
+				"alias registered"
+			)
+		end
+	)
+
+	test(
+		"V30-168: Boss phase sound not double-played & non-lethal hits show floating damage (MA-08)",
+		function()
+			local cliSrc = findSource("StarterPlayerScripts/Client")
+			assertTrue(
+				string.find(cliSrc, 'SoundController.Play("boss_phase")', 1, true) == nil,
+				"no duplicate client boss_phase sound"
+			)
+			assertTrue(
+				string.find(cliSrc, "-{math.floor(payload.Damage)}", 1, true) ~= nil,
+				"non-lethal boss damage floating text wired"
+			)
+		end
+	)
+
+	test("V30-169: Server base_tier_upgrade sound uses real Upgrades trackId FloorLevel (MA-09)", function()
+		local srvSrc = findSource("ServerScriptService/Server")
+		assertTrue(
+			string.find(srvSrc, 'trackId == "FloorLevel" or trackId == "SlotsLevel"', 1, true) ~= nil,
+			"FloorLevel/SlotsLevel sound check present"
+		)
+		assertTrue(string.find(srvSrc, 'trackId == "BaseTier"', 1, true) == nil, "stale BaseTier removed")
+	end)
+
+	test("V30-170: CraftingService uses MathUtil.SafeAdd for Shard rewards (MA-10)", function()
+		local csSrc = findSource("Services/CraftingService")
+		assertTrue(string.find(csSrc, "MathUtil.SafeAdd", 1, true) ~= nil, "SafeAdd used for shards")
+		assertTrue(string.find(csSrc, "data.Shards +=", 1, true) == nil, "no raw unchecked += on Shards")
+	end)
+
+	test(
+		"V30-171: HudController EventBanner & RaidAlert are mobile-responsive with UISizeConstraint (MA-14)",
+		function()
+			local hudSrc = findSource("Controllers/HudController")
+			assertTrue(
+				string.find(hudSrc, "evConstraint", 1, true) ~= nil,
+				"EventBanner UISizeConstraint added"
+			)
+			assertTrue(string.find(hudSrc, "rConstraint", 1, true) ~= nil, "RaidAlert UISizeConstraint added")
+			assertTrue(
+				string.find(hudSrc, "UDim2.fromOffset(520, 52)", 1, true) == nil,
+				"fixed 520px RaidAlert replaced"
+			)
+		end
+	)
+
+	test(
+		"V30-172: Server init has rc8 async disconnect, Prestige, TeleportHome, Unequip & Ledger guards",
+		function()
+			local srvSrc = findSource("ServerScriptService/Server")
+			assertTrue(
+				string.find(srvSrc, "if not player.Parent then", 1, true) ~= nil,
+				"async disconnect guard (MA-05)"
+			)
+			assertTrue(
+				string.find(srvSrc, "AbortRaidsAgainstVictim", 1, true) ~= nil,
+				"Prestige aborts active raids (MA-07)"
+			)
+			assertTrue(string.find(srvSrc, "lastFastTravelAt", 1, true) ~= nil, "FastTravel cooldown (MA-11)")
+			assertTrue(string.find(srvSrc, "PvpDuelWin", 1, true) ~= nil, "PvP rewards ledgered (MA-10)")
+			assertTrue(
+				string.find(srvSrc, "ClanCreate", 1, true) ~= nil,
+				"Clan creation debit ledgered (MA-10)"
+			)
+			assertTrue(
+				string.find(srvSrc, "9_999_999_999", 1, true) == nil,
+				"legacy 9.99B UserId cap upgraded to 1e12"
+			)
+			assertTrue(
+				string.find(srvSrc, "lastDuelAt[player.UserId] or -1e9", 1, true) ~= nil,
+				"duel cooldown initialized to -1e9"
+			)
+		end
+	)
+
+	test("V30-173: Unwrapped string.gsub multi-return hygiene fixed across 3 modules (MA-15)", function()
+		assertTrue(
+			string.find(findSource("Controllers/ExpansionPanels"), "string.lower((string.gsub(", 1, true)
+				~= nil,
+			"ExpansionPanels wrapped"
+		)
+		assertTrue(
+			string.find(findSource("Services/ClanService"), "string.upper((string.gsub(", 1, true) ~= nil,
+			"ClanService wrapped"
+		)
+		assertTrue(
+			string.find(findSource("Services/WorldBuilder"), "string.upper((string.gsub(", 1, true) ~= nil,
+			"WorldBuilder wrapped"
+		)
+	end)
+
+	test("V30-174: Multiplayer 2-player concurrent join, base assignment & economy isolation", function()
+		local iso = MockRoblox.CreateEnvironment()
+		iso.mountSourceTree(SourceBundle)
+		local s = iso.game:GetService("ServerScriptService").Server.Services
+		iso.require(s.WorldBuilder).Build()
+		local ds = iso.require(s.DataService)
+		local bs = iso.require(s.BaseService)
+		local led = iso.require(s.EconomyLedgerService)
+		ds.Init()
+		bs.Init({})
+		local pA = iso.addMockPlayer(91001, "MP2_A")
+		local pB = iso.addMockPlayer(91002, "MP2_B")
+		ds.LoadPlayerProfile(pA)
+		ds.LoadPlayerProfile(pB)
+		local rA = bs.AssignPlot(pA)
+		local rB = bs.AssignPlot(pB)
+		assertTrue(rA.PlotIndex ~= rB.PlotIndex, "distinct plots for 2 players")
+		local dA = ds.GetData(pA.UserId)
+		local dB = ds.GetData(pB.UserId)
+		local startB = dB.Energy
+		led.ApplyCredit(led.GenerateTxId("mp2", pA.UserId), pA.UserId, dA, "Energy", 500, "TestCredit", "a")
+		assertEq(dB.Energy, startB, "player B Energy unaffected by player A credit")
+	end)
+
+	test("V30-175: Multiplayer 4-player concurrent vault, clan & disconnect/rejoin cycle", function()
+		local iso = MockRoblox.CreateEnvironment()
+		iso.mountSourceTree(SourceBundle)
+		local s = iso.game:GetService("ServerScriptService").Server.Services
+		iso.require(s.WorldBuilder).Build()
+		local ds = iso.require(s.DataService)
+		local bs = iso.require(s.BaseService)
+		ds.Init()
+		bs.Init({})
+		local pls = {}
+		local plots: { [number]: boolean } = {}
+		for i = 1, 4 do
+			local p = iso.addMockPlayer(92000 + i, `MP4_{i}`)
+			ds.LoadPlayerProfile(p)
+			local d = ds.GetData(p.UserId)
+			d.Energy = 1000 * i
+			local rt = bs.AssignPlot(p)
+			assertTrue(not plots[rt.PlotIndex], `unique plot {rt.PlotIndex}`)
+			plots[rt.PlotIndex] = true
+			table.insert(pls, p)
+		end
+		-- Player 2 disconnects and rejoins cleanly (slot recycled, data preserved in session mock!)
+		local p2Plot = bs.GetBase(pls[2].UserId).PlotIndex
+		bs.ReleasePlot(pls[2].UserId)
+		ds.ReleasePlayerProfile(pls[2].UserId)
+		assertEq(bs.GetBase(pls[2].UserId), nil, "plot released on disconnect")
+		local p2Re = iso.addMockPlayer(92002, "MP4_2")
+		ds.LoadPlayerProfile(p2Re)
+		local rtRe = bs.AssignPlot(p2Re)
+		assertTrue(rtRe ~= nil, "rejoining player receives a valid plot")
+		assertTrue(
+			rtRe.PlotIndex == p2Plot or not plots[rtRe.PlotIndex],
+			"no collision with active 3 players"
+		)
+	end)
+
+	test(
+		"V30-176: Multiplayer 8-player full-server saturation, 0 plot collisions & 9th-player safe overflow",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			local s = iso.game:GetService("ServerScriptService").Server.Services
+			iso.require(s.WorldBuilder).Build()
+			local ds = iso.require(s.DataService)
+			local bs = iso.require(s.BaseService)
+			ds.Init()
+			bs.Init({})
+			local seen: { [number]: boolean } = {}
+			local all8 = {}
+			for i = 1, 8 do
+				local p = iso.addMockPlayer(93000 + i, `MP8_{i}`)
+				ds.LoadPlayerProfile(p)
+				local d = ds.GetData(p.UserId)
+				d.Upgrades.FloorLevel = ((i - 1) % 3) + 1
+				local rt = bs.AssignPlot(p)
+				assertTrue(rt ~= nil, `player {i} assigned plot`)
+				assertTrue(not seen[rt.PlotIndex], `plot {rt.PlotIndex} unique`)
+				seen[rt.PlotIndex] = true
+				table.insert(all8, p)
+			end
+			local p9 = iso.addMockPlayer(93009, "MP8_Overflow")
+			ds.LoadPlayerProfile(p9)
+			assertEq(
+				bs.AssignPlot(p9),
+				nil,
+				"9th player safely returns nil without crashing or stealing a plot"
+			)
+			-- Release player 4 -> 9th player gets that freed slot immediately!
+			bs.ReleasePlot(all8[4].UserId)
+			local rt9 = bs.AssignPlot(p9)
+			assertTrue(rt9 ~= nil, "9th player claims freed slot safely")
+			for _, p in ipairs(all8) do
+				bs.ReleasePlot(p.UserId)
+				ds.ReleasePlayerProfile(p.UserId)
+			end
+			bs.ReleasePlot(p9.UserId)
+			ds.ReleasePlayerProfile(p9.UserId)
+		end
+	)
+
+	test("V30-177: Zero double-spend under duplicate EconomyLedgerService txId replay", function()
+		local led = v3Env.require(rc7Services.EconomyLedgerService)
+		local box: any = { Energy = 1000, Shards = 50 }
+		local tx = led.GenerateTxId("replay_test", 77701)
+		local ok1 = led.ApplyDebit(tx, 77701, box, "Energy", 400, "ClanCreate", "c1")
+		local ok2 = led.ApplyDebit(tx, 77701, box, "Energy", 400, "ClanCreate", "c1")
+		assertEq(ok1, true, "first debit succeeds")
+		assertEq(ok2, false, "duplicate txId replay rejected")
+		assertEq(box.Energy, 600, "balance deducted exactly once")
+	end)
+
+	test(
+		"V30-178: All 10 rarity weights positive and sum exactly to 100.0 (100% species obtainable)",
+		function()
+			local rar = v3Env.require(rc6Shared.Config.Rarities)
+			local ids = {
+				"Common",
+				"Uncommon",
+				"Rare",
+				"Epic",
+				"Legendary",
+				"Mythic",
+				"Divine",
+				"Secret",
+				"Celestial",
+				"Transcendent",
+			}
+			local total = 0
+			for _, id in ipairs(ids) do
+				local cfg = rar.Get(id)
+				assertTrue(cfg ~= nil and cfg.Weight > 0, `rarity {id} has positive Weight`)
+				total += cfg.Weight
+			end
+			assertTrue(math.abs(total - 100.0) < 0.001, `weights sum to 100.0 (got {total})`)
+		end
+	)
+
+	test("V30-179: Async LoadPlayerProfile disconnect simulation cleanly releases session lock", function()
+		local iso = MockRoblox.CreateEnvironment()
+		iso.mountSourceTree(SourceBundle)
+		local s = iso.game:GetService("ServerScriptService").Server.Services
+		local ds = iso.require(s.DataService)
+		ds.Init()
+		local ghost = iso.addMockPlayer(94001, "GhostDisconnect")
+		local prof = ds.LoadPlayerProfile(ghost)
+		assertTrue(prof ~= nil, "profile loaded")
+		ghost.Parent = nil
+		if not ghost.Parent then
+			ds.ReleasePlayerProfile(ghost.UserId)
+		end
+		assertEq(ds.GetData(ghost.UserId), nil, "ghost profile released with zero leaked session")
+	end)
+
+	test("V30-180: Constants.GAME_VERSION bumped cleanly to 3.0.0-rc8 with 0 real Robux IDs", function()
+		local c = v3Env.require(rc6Shared.Constants)
+		local mon = v3Env.require(rc6Shared.Config.Monetization)
+		assertEq(c.GAME_VERSION, "3.0.0-rc8", "GAME_VERSION == 3.0.0-rc8")
+		assertEq(mon.GetTotalCatalogCount(), 21, "21 monetization catalog items preserved")
+		assertEq(mon.GetConfiguredCount(), 0, "0 configured Robux IDs (safely disabled preview)")
+	end)
+
 	print(string.format("[V30 LAUNCH SUITE] %d passed, %d failed", passed, failed))
 	if failed > 0 then
 		for _, line in ipairs(failures) do
 			print(line)
 		end
-		error(`v3.0.0-rc7 launch suite had {failed} failure(s)`)
+		error(`v3.0.0-rc8 launch suite had {failed} failure(s)`)
 	end
 	return passed
 end

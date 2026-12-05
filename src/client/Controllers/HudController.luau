@@ -309,15 +309,19 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = parentGui,
 	})
 
-	-- 3. Global Viral Event / Co-op Boss Banner
+	-- 3. Global Viral Event / Co-op Boss Banner (responsive for mobile screens!)
 	local evPanel = Components.MakeGlassPanel({
 		Name = "EventBanner",
-		Size = UDim2.fromOffset(420, 76),
+		Size = UDim2.new(0.92, 0, 0, 76),
 		Position = UDim2.new(0, 14, 0, 82),
 		AnchorPoint = Vector2.new(0, 0),
 		StrokeColor = Theme.Colors.StrokeMagenta,
 		Parent = parentGui,
 	})
+	local evConstraint = Instance.new("UISizeConstraint")
+	evConstraint.MaxSize = Vector2.new(420, 76)
+	evConstraint.MinSize = Vector2.new(240, 68)
+	evConstraint.Parent = evPanel
 	evPanel.Visible = false
 	Components.AddPadding(evPanel, 12, 8)
 	eventBanner = evPanel
@@ -363,15 +367,19 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	fireBtn.Visible = false
 	bossFireBtn = fireBtn
 
-	-- 4. Raid Alert Bar (flashes when your base is under attack!)
+	-- 4. Raid Alert Bar (flashes when your base is under attack! Responsive on mobile!)
 	local rPanel = Components.MakeGlassPanel({
 		Name = "RaidAlert",
-		Size = UDim2.fromOffset(520, 52),
+		Size = UDim2.new(0.92, 0, 0, 52),
 		Position = UDim2.new(0.5, 0, 0, 118),
 		AnchorPoint = Vector2.new(0.5, 0),
 		StrokeColor = Theme.Colors.StrokeDanger,
 		Parent = parentGui,
 	})
+	local rConstraint = Instance.new("UISizeConstraint")
+	rConstraint.MaxSize = Vector2.new(520, 52)
+	rConstraint.MinSize = Vector2.new(260, 48)
+	rConstraint.Parent = rPanel
 	rPanel.Visible = false
 	Components.AddPadding(rPanel, 14, 6)
 	raidBanner = rPanel

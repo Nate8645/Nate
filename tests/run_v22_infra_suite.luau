@@ -113,8 +113,8 @@ return function(
 	-- =========================================================================
 	-- SECTION A: Version, Constants, Remotes, Tutorial & Visual Stability (15)
 	-- =========================================================================
-	test("V22-001: GAME_VERSION bumped to 3.0.0-rc7", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc7")
+	test("V22-001: GAME_VERSION bumped to 3.0.0-rc8", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc8")
 	end)
 	test("V22-002: DATA_SCHEMA_VERSION preserved at 4 for seamless migration", function()
 		assertEq(Constants.DATA_SCHEMA_VERSION, 4)
@@ -550,17 +550,41 @@ return function(
 		DataService.LoadPlayerProfile(r2)
 		hv.Data.Energy = 50000 -- banked energy MUST stay 100% safe!
 		hv.Data.VaultEnergy = 1000 -- uncollected vault (max 22% = 220!)
-		BaseService.AssignPlot(victim)
+		local vb = BaseService.AssignPlot(victim)
 		BaseService.AssignPlot(r1)
 		BaseService.AssignPlot(r2)
+		if vb then
+			local insideCF = vb.Anchor.CFrame * env.CFrame.new(0, 4, 8)
+			if victim.Character then
+				victim.Character:PivotTo(insideCF)
+			end
+			if r1.Character then
+				r1.Character:PivotTo(insideCF)
+			end
+			if r2.Character then
+				r2.Character:PivotTo(insideCF)
+			end
+		end
 		return victim, r1, r2
 	end
 
-	local function breachAndExpireShield(victim: any, raider: any)
+	local function breachAndExpireShield(victim: any, raider: any, raider2: any?)
 		fakeTime += 200 -- past 120s newcomer shield
 		local b = BaseService.GetBase(victim.UserId)
 		assertTrue(b ~= nil)
 		b.GateUnlockedUntil = fakeTime + 60
+		-- Position raiders inside the breached victim plot so real MA-04 distance anti-exploit passes legitimately
+		local insideCF = b.Anchor.CFrame * env.CFrame.new(0, 4, 8)
+		if raider and raider.Character then
+			raider.Character:PivotTo(insideCF)
+		end
+		if raider2 and raider2.Character then
+			raider2.Character:PivotTo(insideCF)
+		end
+		-- Also place victim nearby inside own base for defender intercept tests
+		if victim and victim.Character then
+			victim.Character:PivotTo(insideCF)
+		end
 	end
 
 	test("V22-049: Raid blocked during 120s Newcomer Shield", function()

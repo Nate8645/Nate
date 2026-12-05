@@ -33,7 +33,7 @@ local AuditLogService = require(Services:WaitForChild("AuditLogService"))
 local RevenueAnalyticsService = require(Services:WaitForChild("RevenueAnalyticsService"))
 local RetentionService = require(Services:WaitForChild("RetentionService"))
 local HighlightService = require(Services:WaitForChild("HighlightService"))
-local LiveEventCampaignService = require(Services:WaitForChild("LiveEventCampaignService"))
+local _LiveEventCampaignService = require(Services:WaitForChild("LiveEventCampaignService"))
 local SecurityService = require(Services:WaitForChild("SecurityService"))
 local DataService = require(Services:WaitForChild("DataService"))
 local AnalyticsWrapper = require(Services:WaitForChild("AnalyticsServiceWrapper"))
@@ -752,6 +752,33 @@ print(
 	)}, LightingAnim={tostring(Constants.DEFAULT_LIGHTING_ANIMATIONS_ENABLED)}).`
 )
 
+-- Pre-allocated frozen dictionary allowlists for Sanitizer.ExpectEnum (O(1) lookup, zero per-call alloc!)
+local ALLOWED_GRAPHICS_PROFILES: { [string]: boolean } =
+	table.freeze({ LOW = true, MEDIUM = true, HIGH = true })
+local ALLOWED_EMOTES: { [string]: boolean } = table.freeze({
+	wave = true,
+	cheer = true,
+	dance = true,
+	sparkle = true,
+	flex = true,
+	sit = true,
+	gg = true,
+})
+local ALLOWED_AUDIO_MOODS: { [string]: boolean } =
+	table.freeze({ cyber_chill = true, solar_dusk = true, cryo_aurora = true, void_pulse = true })
+local ALLOWED_CLAN_ACTIONS: { [string]: boolean } = table.freeze({ create = true, join = true, leave = true })
+local ALLOWED_TELEPORT_MODES: { [string]: boolean } = table.freeze({ Public = true, Reserved = true })
+local ALLOWED_COLORBLIND_MODES: { [string]: boolean } =
+	table.freeze({ None = true, Deuteranopia = true, Protanopia = true, Tritanopia = true })
+local ALLOWED_SORT_MODES: { [string]: boolean } =
+	table.freeze({ income = true, rarity = true, stage = true, name = true, newest = true })
+local ALLOWED_PARTY_ACTIONS: { [string]: boolean } =
+	table.freeze({ create = true, join = true, leave = true, prep_travel = true })
+local ALLOWED_SOCIAL_PINGS: { [string]: boolean } =
+	table.freeze({ wave = true, gg = true, help_boss = true, visit_base = true, nice_creature = true })
+
+local lastFastTravelAt: { [number]: number } = {}
+
 -- 3. Bind Rate-Limited, Strictly Validated RemoteEvent Handlers
 local function bindRemote(eventName: string, handler: (Player, ...any) -> ())
 	local remote = Remotes.GetServerEvent(eventName)
@@ -814,7 +841,7 @@ bindRemote(Remotes.Names.PurchaseUpgrade, function(player: Player, rawTrackId: a
 		QuestService.CompleteTutorialStep(player, 4)
 		RevenueAnalyticsService.RecordFirstUpgrade(player.UserId)
 		evVfx:FireClient(player, "NamedEffect", { EffectName = "upgrade" })
-		if trackId == "BaseTier" or trackId == "Floors" then
+		if trackId == "FloorLevel" or trackId == "SlotsLevel" then
 			sendSound(player.UserId, "base_tier_upgrade")
 		end
 		sendToast(player.UserId, "Upgraded!", msg, "success")
@@ -863,6 +890,15 @@ end)
 bindRemote(Remotes.Names.UnequipCreature, function(player: Player, rawUid: any)
 	local uid = Sanitizer.ExpectString(rawUid, 64, 4)
 	if not uid then
+		return
+	end
+	if RaidService.IsCreatureEchoLocked(player.UserId, uid) then
+		sendToast(
+			player.UserId,
+			"Echo Heist Active",
+			"This creature is locked until the active Holo-Echo heist ends!",
+			"warning"
+		)
 		return
 	end
 	local ok, msg = CreatureService.UnequipCreature(player, uid)
@@ -950,8 +986,21 @@ bindRemote(Remotes.Names.ApplyCreatureSkin, function(player: Player, rawUid: any
 end)
 
 bindRemote(Remotes.Names.TriggerPrestige, function(player: Player)
+	if RaidService.IsCarryingLoot(player.UserId) or CreatureService.IsCarrying(player.UserId) then
+		sendToast(
+			player.UserId,
+			"Prestige Blocked",
+			"Deposit what you're carrying before ascending in Prestige!",
+			"warning"
+		)
+		return
+	end
 	local ok, msg = BaseService.TriggerPrestige(player)
 	if ok then
+		RaidService.AbortRaidsAgainstVictim(
+			player.UserId,
+			"Owner ascended in Prestige — loot returned safely!"
+		)
 		refreshWalkSpeed(player)
 		evVfx:FireClient(player, "PrestigeBurst", {})
 		sendCelebration(player.UserId, "PRESTIGE ASCENSION!", msg, { 255, 215, 64 })
@@ -969,12 +1018,12 @@ bindRemote(Remotes.Names.TriggerPrestige, function(player: Player)
 end)
 
 bindRemote(Remotes.Names.TeleportHome, function(player: Player)
-	-- Fair rule: raiders CANNOT teleport home while carrying heist loot (must actually sprint!)
-	if RaidService.IsCarryingLoot(player.UserId) then
+	-- Fair rule: players CANNOT teleport home while carrying heist loot or a wild creature (must sprint!)
+	if RaidService.IsCarryingLoot(player.UserId) or CreatureService.IsCarrying(player.UserId) then
 		sendToast(
 			player.UserId,
 			"Cannot Teleport!",
-			"Sprint back to your base to secure heist loot!",
+			"Sprint back to your base to secure what you're carrying!",
 			"warning"
 		)
 		return
@@ -1064,7 +1113,7 @@ bindRemote(Remotes.Names.UpdateSettings, function(player: Player, rawKey: any, r
 			end
 		end
 	elseif key == "GraphicsProfile" then
-		local prof = Sanitizer.ExpectEnum(rawVal, { "LOW", "MEDIUM", "HIGH" })
+		local prof = Sanitizer.ExpectEnum(rawVal, ALLOWED_GRAPHICS_PROFILES)
 		if prof then
 			data.Settings.GraphicsProfile = prof :: "LOW" | "MEDIUM" | "HIGH"
 			data.Settings.LowGraphicsMode = (prof == "LOW")
@@ -1132,6 +1181,10 @@ bindRemote(Remotes.Names.InterceptRaider, function(player: Player, rawThiefId: a
 	if not thiefId then
 		return
 	end
+	if not SecurityService.GetCharacterPosition(player) then
+		sendToast(player.UserId, "Intercept", "Wait until your character spawns to tag a raider!", "warning")
+		return
+	end
 	local intercepted = RaidService.TryIntercept(player, thiefId)
 	if intercepted and LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId) then
 		if
@@ -1149,7 +1202,7 @@ end)
 
 bindRemote(Remotes.Names.TriggerEmote, function(player: Player, rawEmote: any)
 	-- Strict allowlist prevents broadcasting arbitrary unmoderated client strings
-	local emote = Sanitizer.ExpectEnum(rawEmote, { "wave", "cheer", "dance", "sparkle", "flex", "sit", "gg" })
+	local emote = Sanitizer.ExpectEnum(rawEmote, ALLOWED_EMOTES)
 	if not emote then
 		return
 	end
@@ -1217,7 +1270,7 @@ bindRemote(Remotes.Names.ClaimMilestone, function(player: Player, rawMilestoneId
 end)
 
 bindRemote(Remotes.Names.EquipAudioMood, function(player: Player, rawMood: any)
-	local mood = Sanitizer.ExpectEnum(rawMood, { "cyber_chill", "solar_dusk", "cryo_aurora", "void_pulse" })
+	local mood = Sanitizer.ExpectEnum(rawMood, ALLOWED_AUDIO_MOODS)
 	if not mood then
 		return
 	end
@@ -1264,7 +1317,7 @@ bindRemote(Remotes.Names.ClanAction, function(player: Player, rawAction: any, ra
 		sendToast(player.UserId, "Clans", "Clans are temporarily paused.", "info")
 		return
 	end
-	local action = Sanitizer.ExpectEnum(rawAction, { "create", "join", "leave" })
+	local action = Sanitizer.ExpectEnum(rawAction, ALLOWED_CLAN_ACTIONS)
 	if not action then
 		return
 	end
@@ -1281,7 +1334,23 @@ bindRemote(Remotes.Names.ClanAction, function(player: Player, rawAction: any, ra
 		end
 		local ok, res, cost = ClanService.CreateClan(player.UserId, name, tag, data.Energy)
 		if ok and type(res) == "table" then
-			data.Energy = math.max(0, data.Energy - cost)
+			if cost > 0 then
+				local txId = EconomyLedgerService.GenerateTxId("clan_create", player.UserId)
+				local debOk = EconomyLedgerService.ApplyDebit(
+					txId,
+					player.UserId,
+					data :: any,
+					"Energy",
+					cost,
+					"ClanCreate",
+					res.ClanId
+				)
+				if not debOk then
+					ClanService.LeaveClan(player.UserId)
+					sendToast(player.UserId, "Clans", "Insufficient Energy to found clan.", "warning")
+					return
+				end
+			end
 			data.ClanId = res.ClanId
 			sendSound(player.UserId, "clan_fanfare")
 			sendToast(player.UserId, "Clan Founded!", `Welcome to [{res.Tag}] {res.Name}!`, "gold")
@@ -1339,7 +1408,7 @@ bindRemote(Remotes.Names.WorldTeleport, function(player: Player, rawWorldId: any
 		sendToast(player.UserId, w.Name, "This flagship world is right here in the Start Place!", "info")
 		return
 	end
-	local mode = Sanitizer.ExpectEnum(rawMode, { "Public", "Reserved" }) or "Public"
+	local mode = Sanitizer.ExpectEnum(rawMode, ALLOWED_TELEPORT_MODES) or "Public"
 	local res = MatchmakingService.TeleportPartyToWorld(player, worldId, mode :: any, function(p: Player)
 		local prof = DataService.GetProfile(p.UserId)
 		if prof and prof:IsActive() then
@@ -1362,7 +1431,7 @@ bindRemote(Remotes.Names.UpdateAccessibility, function(player: Player, rawKey: a
 		return
 	end
 	if key == "ColorblindMode" then
-		local mode = Sanitizer.ExpectEnum(rawVal, { "None", "Deuteranopia", "Protanopia", "Tritanopia" })
+		local mode = Sanitizer.ExpectEnum(rawVal, ALLOWED_COLORBLIND_MODES)
 		if mode then
 			data.Accessibility.ColorblindMode = mode :: any
 		end
@@ -1428,7 +1497,7 @@ bindRemote(Remotes.Names.ToggleCreatureFavorite, function(player: Player, rawUid
 end)
 
 bindRemote(Remotes.Names.BulkLockRarity, function(player: Player, rawMinOrder: any)
-	local minOrder = Sanitizer.ExpectNumber(rawMinOrder, 1, 10)
+	local minOrder = Sanitizer.ExpectInt(rawMinOrder, 1, 10)
 	if not minOrder then
 		return
 	end
@@ -1438,7 +1507,7 @@ bindRemote(Remotes.Names.BulkLockRarity, function(player: Player, rawMinOrder: a
 end)
 
 bindRemote(Remotes.Names.SetInventorySort, function(player: Player, rawMode: any)
-	local mode = Sanitizer.ExpectEnum(rawMode, { "income", "rarity", "stage", "name", "newest" })
+	local mode = Sanitizer.ExpectEnum(rawMode, ALLOWED_SORT_MODES)
 	local data = DataService.GetData(player.UserId)
 	if mode and data then
 		data.InventorySortMode = mode
@@ -1484,7 +1553,17 @@ bindRemote(Remotes.Names.FastTravelBiome, function(player: Player, rawWorldId: a
 		)
 		return
 	end
+	local nowFt = os.clock()
+	if (nowFt - (lastFastTravelAt[player.UserId] or -1e9)) < 2.0 then
+		sendToast(player.UserId, "Portal Cooldown", "Hold on a moment before jumping again!", "info")
+		return
+	end
+	if not SecurityService.GetCharacterPosition(player) then
+		sendToast(player.UserId, "Portal Jump", "Wait for your character to spawn first!", "warning")
+		return
+	end
 	if BaseService.SafeTeleportCharacter(player, destCF, 2.5) then
+		lastFastTravelAt[player.UserId] = nowFt
 		sendSound(player.UserId, "portal_whoosh")
 		local label = BIOME_DISPLAY_NAMES[worldId] or worldId
 		sendToast(player.UserId, "Portal Jump!", `Arrived at {label}!`, "success")
@@ -1525,12 +1604,12 @@ bindRemote(Remotes.Names.ChallengePvpDuel, function(player: Player, rawTargetUse
 		return
 	end
 	local now = os.clock()
-	if (now - (lastDuelAt[player.UserId] or 0)) < 20 then
+	if (now - (lastDuelAt[player.UserId] or -1e9)) < 20 then
 		sendToast(player.UserId, "Duel Cooldown", "Wait a few seconds between friendly duels.", "info")
 		return
 	end
 	local target: Player? = nil
-	local requestedUid = Sanitizer.ExpectInt(rawTargetUserId, 1, 9_999_999_999)
+	local requestedUid = Sanitizer.ExpectInt(rawTargetUserId, 1, 1e12)
 	if requestedUid and requestedUid ~= player.UserId then
 		local cand = Players:GetPlayerByUserId(requestedUid)
 		local cd = if cand then DataService.GetData(cand.UserId) else nil
@@ -1585,9 +1664,27 @@ bindRemote(Remotes.Names.ChallengePvpDuel, function(player: Player, rawTargetUse
 	local wData = if iWon then myData else tData
 	local lData = if iWon then tData else myData
 	wData.Stats.TotalPvpWins += 1
-	wData.Shards = MathUtil.SafeAdd(wData.Shards, 3)
+	local winTx = EconomyLedgerService.GenerateTxId("pvp_win", winner.UserId)
+	EconomyLedgerService.ApplyCredit(
+		winTx,
+		winner.UserId,
+		wData :: any,
+		"Shards",
+		3,
+		"PvpDuelWin",
+		tostring(loser.UserId)
+	)
 	lData.Stats.TotalPvpLosses = (lData.Stats.TotalPvpLosses or 0) + 1
-	lData.Shards = MathUtil.SafeAdd(lData.Shards, 1) -- friendly participation shard!
+	local partTx = EconomyLedgerService.GenerateTxId("pvp_part", loser.UserId)
+	EconomyLedgerService.ApplyCredit(
+		partTx,
+		loser.UserId,
+		lData :: any,
+		"Shards",
+		1,
+		"PvpDuelParticipate",
+		tostring(winner.UserId)
+	)
 	ClanService.AddTournamentScore(winner.UserId, 15)
 	sendSound(winner.UserId, "pvp_duel")
 	sendSound(loser.UserId, "pvp_duel")
@@ -1621,6 +1718,11 @@ local function onPlayerAdded(player: Player)
 	if not profile then
 		warn(`[SS27 Server] Failed to load profile for {player.Name}: {tostring(loadErr)}`)
 		player:Kick("We couldn't load your save data safely. Please rejoin in a moment.")
+		return
+	end
+	-- Guard async disconnect during slow DataStore load (prevents ghost plots & stuck session locks!)
+	if not player.Parent then
+		DataService.ReleasePlayerProfile(player.UserId)
 		return
 	end
 
@@ -1741,6 +1843,7 @@ local function onPlayerRemoving(player: Player)
 	dashCooldownUntil[uid] = nil
 	dashBoostUntil[uid] = nil
 	lastDuelAt[uid] = nil
+	lastFastTravelAt[uid] = nil
 	lastVoidRescueAt[uid] = nil
 	visitedVoidBiome[uid] = nil
 	SocialService.CleanupPlayer(uid)
@@ -1927,7 +2030,7 @@ end)
 
 -- Safe private party actions (create / join / leave / prep_travel)
 bindRemote(Remotes.Names.PartyAction, function(player: Player, rawAction: any, rawArg: any)
-	local act = Sanitizer.ExpectEnum(rawAction, { "create", "join", "leave", "prep_travel" })
+	local act = Sanitizer.ExpectEnum(rawAction, ALLOWED_PARTY_ACTIONS)
 	if not act then
 		return
 	end
@@ -1953,13 +2056,13 @@ end)
 
 -- Preset social interaction pings (ZERO unmoderated custom free-text chat!)
 bindRemote(Remotes.Names.SocialPing, function(player: Player, rawKind: any, rawTargetUid: any)
-	local kind = Sanitizer.ExpectEnum(rawKind, { "wave", "gg", "help_boss", "visit_base", "nice_creature" })
+	local kind = Sanitizer.ExpectEnum(rawKind, ALLOWED_SOCIAL_PINGS)
 	if not kind then
 		return
 	end
 	local targetUid: number? = nil
 	if rawTargetUid ~= nil then
-		targetUid = Sanitizer.ExpectInt(rawTargetUid, 1, 9_999_999_999)
+		targetUid = Sanitizer.ExpectInt(rawTargetUid, 1, 1e12)
 	end
 	local ok, msg = SocialService.SendPresetPing(player, kind, targetUid)
 	if not ok then

@@ -586,7 +586,6 @@ end)
 
 rBossPhaseUpdate.OnClientEvent:Connect(function(payload: any)
 	if type(payload) == "table" then
-		SoundController.Play("boss_phase")
 		local pNum = payload.Phase or 2
 		local label = payload.Label or `PHASE {pNum}!`
 		HudController.ShowGlobalAnnouncement(`⚡ BOSS {label}`, { 255, 86, 132 })
@@ -599,9 +598,14 @@ end)
 rBossDamageFeedback.OnClientEvent:Connect(function(payload: any)
 	if type(payload) == "table" and type(payload.Damage) == "number" and payload.Damage > 0 then
 		if payload.Defeated then
-			SoundController.Play("event_fanfare")
+			SoundController.Play("event_victory_fanfare")
 			VisualEffectsController.ShowFloatingGain("🏆 BOSS DEFEATED!", Color3.fromRGB(255, 220, 88))
 			VisualEffectsController.TriggerCameraShake(0.75, 0.05, 0.55)
+		else
+			VisualEffectsController.ShowFloatingGain(
+				`-{math.floor(payload.Damage)} 💥`,
+				Color3.fromRGB(255, 132, 168)
+			)
 		end
 	end
 end)

@@ -185,7 +185,7 @@ print("ALLPARTS|" .. tostring(allParts))
     fs = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
     fl = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 11)
     st = stats_line.split("|")
-    draw.text((16, 10), "STEAL & SURVIVE 2027 (v3.0.0-rc7) — Rebuilt 5-World True-Color Top-Down Map + Terrain", fill=(252, 252, 248), font=ft)
+    draw.text((16, 10), "STEAL & SURVIVE 2027 (v3.0.0-rc8) — Rebuilt 5-World True-Color Top-Down Map + Terrain", fill=(252, 252, 248), font=ft)
     draw.text((16, 36), f"OFFLINE LUAU VM GEOMETRY PROJECTION (NOT a Roblox Studio render) | {all_parts:,} visible parts | {st[2]} trees | {st[3]} buildings | {st[4]} habitats | {st[11]} Terrain ops", fill=(176, 222, 252), font=fs)
 
     labels = [

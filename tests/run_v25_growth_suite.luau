@@ -75,8 +75,8 @@ return function(MockRoblox: any, SourceBundle: any): number
 	-- =========================================================================
 	-- GROUP A: Version & Phase 9 Constants (6 tests)
 	-- =========================================================================
-	test("V25-001: GAME_VERSION bumped to 3.0.0-rc7", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc7")
+	test("V25-001: GAME_VERSION bumped to 3.0.0-rc8", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc8")
 	end)
 	test("V25-002: Daily invite reward cap is strictly bounded (3/day)", function()
 		assertEq(Constants.INVITE_MAX_DAILY_REWARDS, 3)

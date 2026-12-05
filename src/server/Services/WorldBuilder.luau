@@ -978,7 +978,7 @@ local function buildBiomes(parent: Folder)
 		lbl.Size = UDim2.fromScale(1, 1)
 		lbl.Font = Enum.Font.FredokaOne
 		lbl.TextScaled = true
-		lbl.Text = string.upper(string.gsub(b.Name, "(%l)(%u)", "%1 %2"))
+		lbl.Text = string.upper((string.gsub(b.Name, "(%l)(%u)", "%1 %2")))
 		lbl.TextColor3 = b.Accent
 		lbl.TextStrokeTransparency = 0.2
 		lbl.Parent = bb

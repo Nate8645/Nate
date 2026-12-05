@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "version": "3.0.0-rc7",
-  "updated_utc": "2026-12-05",
+  "version": "3.0.0-rc8",
+  "updated_utc": "2026-12-04",
   "public_launch_allowed": false,
-  "reason": "All technically actionable code, asset-validation, security & offline QA work is complete (1,246/1,246 PASS, 124/124 GLBs 0-hint Khronos valid, StyLua 2.6.0 clean). Mandatory real-world gates (G07-G14, G17-G18, G21, G23) require Windows/macOS Roblox Studio execution, apis.roblox.com owner auth, private beta & explicit publication approval.",
+  "reason": "All offline-verifiable audit defects (MA-01..MA-16) fixed and verified (1,286/1,286 PASS, 0/0 security audit, 0 property-type errors across World + 300 creature models + 8 bases, 124/124 GLBs Khronos-valid, StyLua 2.6.0 clean). 9 BLOCKED and 4 NOT TESTED gates require real Windows/macOS Roblox Studio execution, target PC/mobile hardware, Roblox Cloud asset uploads, live DataStore, closed beta, and explicit owner launch approval.",
   "blockers": [
     {
       "id": "BLK-01",
       "severity": "P0",
       "gate": "GATE_16",
       "status": "OPEN_PENDING_OWNER",
-      "title": "Real Roblox Studio F5 solo playtest & visual inspection pending for v3.0.0-rc7",
+      "title": "Real Roblox Studio F5 solo playtest & visual inspection pending for v3.0.0-rc8",
       "impact": "Headless Linux sandbox has no Roblox Studio GUI/GPU binary and blocks apis.roblox.com egress.",
       "resolution": "Owner opens releases/StealAndSurvive2027.rbxlx in Roblox Studio, presses F5, clicks [F8] -> [RUN AUTO-QA] and follows STUDIO-VISUAL-TEST-GUIDE-DE.md (or runs Open Cloud Luau Execution via scripts/roblox-open-cloud.py)."
     },
@@ -19,7 +19,7 @@
       "severity": "P1",
       "gate": "GATE_17",
       "status": "OPEN_PENDING_OWNER",
-      "title": "Real Roblox Studio 2/4/8-player Local Server multiplayer test pending for v3.0.0-rc7",
+      "title": "Real Roblox Studio 2/4/8-player Local Server multiplayer test pending for v3.0.0-rc8",
       "impact": "Offline Luau VM tests do not prove live Roblox network replication or physics under 8 concurrent clients.",
       "resolution": "Owner runs Local Server (2, 4, 8 clients) + scripts/studio-auto-qa.luau & scripts/studio-multiplayer-qa.luau."
     },
@@ -107,141 +107,147 @@
   ],
   "gates": [
     {
-      "id": 1,
-      "name": "Previous phases verified",
+      "id": "G01",
+      "name": "Repo integrity",
       "status": "PASS",
       "scope": "offline"
     },
     {
-      "id": 2,
-      "name": "Core gameplay verified",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 3,
-      "name": "All 100 creature species preserved",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 4,
-      "name": "Visual improvements implemented",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 5,
-      "name": "Tutorial verified ([H] + anti-replay rewards)",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 6,
-      "name": "Automated tests pass",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 7,
-      "name": "Multiplayer simulations pass",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 8,
-      "name": "DataStore simulations pass",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 9,
-      "name": "Economy integrity verified",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 10,
-      "name": "Purchase security verified",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 11,
-      "name": "Security audit passes",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 12,
-      "name": "Geometry audit passes (RC4 zero Z-fighting)",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 13,
-      "name": "Export integrity verified (.rbxlx + SourceKit.zip)",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 14,
-      "name": "Branding assets prepared (concept art labeled)",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 15,
-      "name": "Marketing infrastructure prepared (CHF 0)",
-      "status": "PASS",
-      "scope": "offline"
-    },
-    {
-      "id": 16,
-      "name": "Real Studio solo test passed",
-      "status": "PENDING_OWNER_VERIFICATION",
+      "id": "G02",
+      "name": "Project opens in Roblox Studio",
+      "status": "BLOCKED",
       "scope": "real_world"
     },
     {
-      "id": 17,
-      "name": "Real Studio multiplayer test passed (2/4/8p)",
-      "status": "PENDING_OWNER_VERIFICATION",
+      "id": "G03",
+      "name": "Luau compile & formatting",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": "G04",
+      "name": "Runtime errors (live Studio playtest)",
+      "status": "BLOCKED",
       "scope": "real_world"
     },
     {
-      "id": 18,
-      "name": "Private published experience verified",
-      "status": "PENDING_OWNER_VERIFICATION",
+      "id": "G05",
+      "name": "Spawning (live physics & Studio)",
+      "status": "BLOCKED",
       "scope": "real_world"
     },
     {
-      "id": 19,
-      "name": "Production data persistence verified",
-      "status": "PENDING_OWNER_VERIFICATION",
+      "id": "G06",
+      "name": "Gameplay loop (live interactive)",
+      "status": "BLOCKED",
       "scope": "real_world"
     },
     {
-      "id": 20,
-      "name": "Genuine product config & purchase verification (if monetization enabled)",
-      "status": "PENDING_OWNER_VERIFICATION",
+      "id": "G07",
+      "name": "100 creatures (catalog, 300 procedural models, 100 GLBs valid)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": "G08",
+      "name": "Collection (Codex, sort, lock, deploy, unequip)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": "G09",
+      "name": "Ownership security (server authority, anti-dupe, echo lock)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": "G10",
+      "name": "8 player bases (isolation, Holo-Lift, floors 1-3, overflow)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": "G11",
+      "name": "UI visual layout (rendered Studio viewport)",
+      "status": "NOT TESTED",
       "scope": "real_world"
     },
     {
-      "id": 21,
-      "name": "Closed beta completed",
-      "status": "PENDING_OWNER_VERIFICATION",
+      "id": "G12",
+      "name": "Mobile touch & narrow-screen verification",
+      "status": "NOT TESTED",
       "scope": "real_world"
     },
     {
-      "id": 22,
-      "name": "No unresolved P0/P1 blockers",
-      "status": "BLOCKED_BY_PENDING_REAL_TESTS",
+      "id": "G13",
+      "name": "Gamepad controller verification",
+      "status": "NOT TESTED",
       "scope": "real_world"
     },
     {
-      "id": 23,
-      "name": "Owner explicitly approves public publication",
-      "status": "PENDING_OWNER_APPROVAL",
+      "id": "G14",
+      "name": "Audio/VFX (36 WAVs uploaded to Creator Hub & playback)",
+      "status": "BLOCKED",
+      "scope": "real_world"
+    },
+    {
+      "id": "G15",
+      "name": "Economy integrity & CHF 0 / Id=0 monetization safety",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": "G16",
+      "name": "Raids, combat, boss co-op & fair opt-in PvP logic",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": "G17",
+      "name": "Live production DataStore persistence",
+      "status": "BLOCKED",
+      "scope": "real_world"
+    },
+    {
+      "id": "G18",
+      "name": "Live 2/4/8-player Roblox Studio Local Server sync",
+      "status": "BLOCKED",
+      "scope": "real_world"
+    },
+    {
+      "id": "G19",
+      "name": "Security audit (static + 41 rate-limited remotes + anti-exploit)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": "G20",
+      "name": "Automated regression test suite (1,286 tests)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": "G21",
+      "name": "Target hardware FPS (Athlon 3000G / GT 1030 & mobile)",
+      "status": "NOT TESTED",
+      "scope": "real_world"
+    },
+    {
+      "id": "G22",
+      "name": "Release package integrity (.rbxlx + SourceKit + GLB zip)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": "G23",
+      "name": "Actual Roblox Studio QA (F5 solo + Local Server + Auto-QA)",
+      "status": "BLOCKED",
+      "scope": "real_world"
+    },
+    {
+      "id": "G24",
+      "name": "Owner explicit launch approval",
+      "status": "BLOCKED",
       "scope": "real_world"
     }
   ]

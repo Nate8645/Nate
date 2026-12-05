@@ -293,7 +293,7 @@ function MonetizationService.PromptGamePass(player: Player, passKey: string): (b
 		return false, "Unknown Game Pass."
 	end
 	if def.GamePassId <= 0 then
-		return false, `{def.Name} is not yet linked to a Creator Dashboard ID (ID = 0). See MONETIZATION.md.`
+		return false, `{def.Name} is coming soon (preview mode, ID = 0).`
 	end
 	local ok, err = pcall(function()
 		MarketplaceService:PromptGamePassPurchase(player, def.GamePassId)
@@ -320,7 +320,7 @@ function MonetizationService.PromptDevProduct(player: Player, productKey: string
 		end
 	end
 	if def.ProductId <= 0 then
-		return false, `{def.Name} is not yet linked to a Creator Dashboard ID (ID = 0). See MONETIZATION.md.`
+		return false, `{def.Name} is coming soon (preview mode, ID = 0).`
 	end
 	local ok, err = pcall(function()
 		MarketplaceService:PromptProductPurchase(player, def.ProductId)

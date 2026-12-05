@@ -57,15 +57,22 @@ function Sanitizer.ExpectBool(value: any): boolean?
 	return value
 end
 
-function Sanitizer.ExpectEnum(value: any, allowed: { [string]: boolean }): string?
+function Sanitizer.ExpectEnum(value: any, allowed: { [string]: boolean } | { string }): string?
 	local s = Sanitizer.ExpectString(value, 64, 1)
 	if not s then
 		return nil
 	end
-	if not allowed[s] then
-		return nil
+	local tbl = allowed :: { [any]: any }
+	if tbl[s] == true then
+		return s
 	end
-	return s
+	-- Backward-compatible support for sequence allowlists (e.g. { "LOW", "MEDIUM", "HIGH" })
+	for i = 1, #tbl do
+		if tbl[i] == s then
+			return s
+		end
+	end
+	return nil
 end
 
 function Sanitizer.ExpectStringArray(value: any, exactOrMaxLen: number, maxItemLen: number): { string }?

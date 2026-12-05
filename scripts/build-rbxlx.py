@@ -484,7 +484,11 @@ def build_source_zip() -> None:
                 if fn.endswith((".pyc", ".tmp", ".log")):
                     continue
                 rel = full.relative_to(ROOT)
-                zf.write(full, arcname=f"StealAndSurvive2027/{rel.as_posix()}")
+                rel_posix = rel.as_posix()
+                # Never bundle unrelated cross-project scratch reports/logs into Roblox SourceKit
+                if rel_posix == "reports/SUPREME_VERIFICATION_REPORT.md" or rel_posix.startswith("reports/logs/"):
+                    continue
+                zf.write(full, arcname=f"StealAndSurvive2027/{rel_posix}")
                 count += 1
     size_mb = OUT_ZIP.stat().st_size / (1024 * 1024)
     print(f"[build-rbxlx] Packaged portable archive: {OUT_ZIP.relative_to(ROOT)} ({count} files, {size_mb:.2f} MB)")

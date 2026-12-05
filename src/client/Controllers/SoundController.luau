@@ -123,6 +123,7 @@ local SOUND_KEY_ALIASES: { [string]: string } = {
 	fanfare_legendary = "rare_discovery_fanfare",
 	fanfare_evolution = "evolution_cinematic",
 	fanfare_victory = "event_victory_fanfare",
+	event_fanfare = "event_victory_fanfare",
 	fanfare_discovery = "rare_discovery_fanfare",
 	fanfare_milestone = "milestone_claim",
 }

@@ -142,7 +142,7 @@ function ExpansionPanels.FilterAndSortCreatures(
 	filterMode: string,
 	sortMode: string
 ): { Types.CreatureInstance }
-	local needle = string.lower(string.gsub(searchText or "", "^%s*(.-)%s*$", "%1"))
+	local needle = string.lower((string.gsub(searchText or "", "^%s*(.-)%s*$", "%1")))
 	local out: { Types.CreatureInstance } = {}
 
 	for _, inst in ipairs(creatures) do

@@ -15,6 +15,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Crafting = require(Shared:WaitForChild("Config"):WaitForChild("Crafting"))
+local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
 local Types = require(Shared:WaitForChild("Types"))
 
 local AuditLogService = require(script.Parent:WaitForChild("AuditLogService"))
@@ -104,7 +105,10 @@ function CraftingService.Craft(userId: number, data: PlayerProfileData, recipeId
 	-- Deterministic reward application
 	local rv = recipe.RewardValue
 	if recipe.RewardType == "GrantShards" then
-		data.Shards += math.floor(tonumber(rv) or 0)
+		local shardGain = tonumber(rv)
+		if MathUtil.IsNonNegativeFinite(shardGain) then
+			data.Shards = MathUtil.SafeAdd(data.Shards, math.floor(shardGain :: number))
+		end
 	elseif recipe.RewardType == "UnlockDecor" then
 		appendUnique(data.Cosmetics.UnlockedDecorations, tostring(rv))
 	elseif recipe.RewardType == "UnlockTrail" then

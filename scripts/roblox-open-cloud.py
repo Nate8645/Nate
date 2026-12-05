@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 roblox-open-cloud.py
-STEAL & SURVIVE 2027 (v3.0.0-rc7) — Official Roblox Open Cloud Automation CLI (CHF 0, stdlib only).
+STEAL & SURVIVE 2027 (v3.0.0-rc8) — Official Roblox Open Cloud Automation CLI (CHF 0, stdlib only).
 
 Capabilities:
   1. `upload-assets`  — Batch-upload all 36 WAV audio files, 20 PBR PNG texture maps,

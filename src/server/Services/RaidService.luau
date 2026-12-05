@@ -183,8 +183,12 @@ function RaidService.TryBreachGate(raider: Player, victimUserId: number): (boole
 		return false, "Target base unavailable."
 	end
 
-	-- Distance verification against gate position
+	-- Distance verification against gate position (also rejects missing HRP on spawned characters)
 	local raiderPos = SecurityService.GetCharacterPosition(raider)
+	if raider.Character ~= nil and not raiderPos then
+		SecurityService.RecordStrike(raider, raider.UserId, "Gate breach missing HumanoidRootPart", 2)
+		return false, "Wait for your character to finish spawning."
+	end
 	local gatePos = (victimBase.Anchor.CFrame * CFrame.new(0, 4, -Constants.PLOT_SIZE_Z * 0.5 + 1.2)).Position
 	if raiderPos and not SecurityService.IsWithinDistance(raiderPos, gatePos, 15) then
 		SecurityService.RecordStrike(raider, raider.UserId, "Gate breach out of range", 2)
@@ -290,6 +294,21 @@ function RaidService.TryStealVaultCore(raider: Player, victimUserId: number): (b
 		return false, "Target player left."
 	end
 
+	-- Distance verification against target vault (also blocks deleted-HRP exploits on spawned rigs)
+	local victimBase = BaseService.GetBase(victimUserId)
+	if victimBase then
+		local raiderPos = SecurityService.GetCharacterPosition(raider)
+		if raider.Character ~= nil and not raiderPos then
+			SecurityService.RecordStrike(raider, raider.UserId, "Vault heist missing HumanoidRootPart", 2)
+			return false, "Wait for your character to finish spawning."
+		end
+		local baseCenter = victimBase.Anchor.CFrame.Position + Vector3.new(0, 6, 0)
+		if raiderPos and not SecurityService.IsWithinDistance(raiderPos, baseCenter, 46) then
+			SecurityService.RecordStrike(raider, raider.UserId, "Vault heist out of range", 2)
+			return false, "Move closer to the Energy Vault."
+		end
+	end
+
 	-- Atomic vault lock: blocks simultaneous double-raids against the exact same vault!
 	if vaultLocks[victimUserId] ~= nil then
 		return false, "Another raider is already draining this vault!"
@@ -364,6 +383,21 @@ function RaidService.TryStealCreatureEcho(
 	local victimData = DataService.GetData(victimUserId)
 	if not victimData then
 		return false, "Target player left."
+	end
+
+	-- Distance verification against target base perimeter (blocks remote pedestal echoing!)
+	local victimBase = BaseService.GetBase(victimUserId)
+	if victimBase then
+		local raiderPos = SecurityService.GetCharacterPosition(raider)
+		if raider.Character ~= nil and not raiderPos then
+			SecurityService.RecordStrike(raider, raider.UserId, "Echo heist missing HumanoidRootPart", 2)
+			return false, "Wait for your character to finish spawning."
+		end
+		local baseCenter = victimBase.Anchor.CFrame.Position + Vector3.new(0, 12, 0)
+		if raiderPos and not SecurityService.IsWithinDistance(raiderPos, baseCenter, 46) then
+			SecurityService.RecordStrike(raider, raider.UserId, "Echo heist out of range", 2)
+			return false, "Move inside the base to copy that Holo-Echo."
+		end
 	end
 
 	local target: Types.CreatureInstance? = nil
@@ -469,6 +503,9 @@ function RaidService.TryIntercept(defender: Player, thiefUserId: number): (boole
 	if thiefPlayer then
 		local dPos = SecurityService.GetCharacterPosition(defender)
 		local tPos = SecurityService.GetCharacterPosition(thiefPlayer)
+		if defender.Character ~= nil and not dPos then
+			return false, "Wait for your character to respawn before intercepting!"
+		end
 		if
 			dPos
 			and tPos

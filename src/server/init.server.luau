@@ -49,12 +49,125 @@ local QuestService = require(Services:WaitForChild("QuestService"))
 
 local WEATHER_CYCLE = { "ClearAurora", "SunbeamHaze", "AuroraSnow", "PrismSpores", "Starfall" }
 local activeWeather = "ClearAurora"
+local bootStartedAt = os.clock()
+local isWorldReady = false
+local bootFailedSteps: { string } = {}
+local lastVoidRescueAt: { [number]: number } = {}
+
+local function bootStep(stepName: string, fn: () -> (), isCritical: boolean?): boolean
+	local t0 = os.clock()
+	print(`[SS27 Boot] [START] {stepName}`)
+	local ok, err = pcall(fn)
+	local elapsedMs = math.floor((os.clock() - t0) * 1000 + 0.5)
+	if ok then
+		print(`[SS27 Boot] [OK]    {stepName} ({elapsedMs} ms)`)
+		return true
+	end
+	table.insert(bootFailedSteps, stepName)
+	warn(`[SS27 Boot] [ERROR] {stepName} ({elapsedMs} ms): {tostring(err)}`)
+	if isCritical then
+		warn(`[SS27 Boot] Critical step '{stepName}' failed — emergency fallback guards stay active.`)
+	end
+	return false
+end
+
+--- Hold any player who joins before WorldBuilder finishes safely on the embedded starter floor
+local function holdEarlyCharacterOnSafePad(char: Model)
+	if isWorldReady then
+		return
+	end
+	local hrp = char:FindFirstChild("HumanoidRootPart") or char:WaitForChild("HumanoidRootPart", 5)
+	if hrp and hrp:IsA("BasePart") and not isWorldReady then
+		pcall(function()
+			hrp.Anchored = true
+			local anyHrp: any = hrp
+			anyHrp.AssemblyLinearVelocity = Vector3.zero
+			anyHrp.AssemblyAngularVelocity = Vector3.zero
+		end)
+		char:PivotTo(WorldBuilder.GetSafeSpawnCFrame())
+		local waitStart = os.clock()
+		while not isWorldReady and (os.clock() - waitStart) < 15 do
+			task.wait(0.05)
+		end
+		if hrp.Parent then
+			pcall(function()
+				hrp.Anchored = false
+			end)
+		end
+	end
+end
+
+local function ensureEmergencyFloorIfMissing()
+	local hasStarter = workspace:FindFirstChild("SS27_StarterSafeZone") ~= nil
+	local worldFolder = workspace:FindFirstChild("SS27_World")
+	local hasNexus = worldFolder ~= nil and worldFolder:FindFirstChild("CentralNexus") ~= nil
+	if hasStarter or hasNexus then
+		return
+	end
+	warn("[SS27 Boot] Emergency floor triggered: no starter floor or CentralNexus found in Workspace!")
+	local fallback = Instance.new("Model")
+	fallback.Name = "SS27_EmergencySafeZone"
+	fallback.Parent = workspace
+
+	local floor = Instance.new("Part")
+	floor.Name = "EmergencyFloor"
+	floor.Size = Vector3.new(420, 12, 420)
+	floor.CFrame = CFrame.new(0, -6, 0)
+	floor.Anchored = true
+	floor.CanCollide = true
+	floor.Color = Color3.fromRGB(22, 28, 48)
+	floor.Material = Enum.Material.Slate
+	floor.Parent = fallback
+
+	local spawnLoc = Instance.new("SpawnLocation")
+	spawnLoc.Name = "EmergencySpawn"
+	spawnLoc.Size = Vector3.new(12, 1, 12)
+	spawnLoc.CFrame = CFrame.new(0, 0.5, 34)
+	spawnLoc.Anchored = true
+	spawnLoc.CanCollide = true
+	spawnLoc.Neutral = true
+	spawnLoc.Enabled = true
+	spawnLoc.Duration = 0
+	spawnLoc.Color = Color3.fromRGB(38, 218, 255)
+	spawnLoc.Material = Enum.Material.Neon
+	spawnLoc.Parent = fallback
+end
+
 local serverIdentity = MatchmakingService.DetectServerIdentity(Constants.MAX_PLAYERS_PER_SERVER)
 
-print(`[SS27 Server] Booting {Constants.GAME_NAME} v{Constants.GAME_VERSION}...`)
+print(
+	`[SS27 Server] Booting {Constants.GAME_NAME} v{Constants.GAME_VERSION} (PlaceId={tostring(
+		(game :: any).PlaceId or 0
+	)}, Type={serverIdentity.ServerType}, Region={serverIdentity.Region})...`
+)
+
+-- Immediately verify a solid safety floor exists even BEFORE services initialize
+ensureEmergencyFloorIfMissing()
+
+-- Hold any early-spawned player character safely on the starter pad until WorldBuilder completes
+local earlyHoldConn = Players.PlayerAdded:Connect(function(p: Player)
+	if isWorldReady then
+		return
+	end
+	if p.Character then
+		task.spawn(holdEarlyCharacterOnSafePad, p.Character)
+	end
+	p.CharacterAdded:Connect(function(c: Model)
+		if not isWorldReady then
+			task.spawn(holdEarlyCharacterOnSafePad, c)
+		end
+	end)
+end)
+for _, p in ipairs(Players:GetPlayers()) do
+	if p.Character and not isWorldReady then
+		task.spawn(holdEarlyCharacterOnSafePad, p.Character)
+	end
+end
 
 -- 1. Provision Remotes
-Remotes.EnsureServerRemotes()
+bootStep("Remotes.EnsureServerRemotes", function()
+	Remotes.EnsureServerRemotes()
+end, true)
 local evStateSync = Remotes.GetServerEvent(Remotes.Names.StateSync)
 local evToast = Remotes.GetServerEvent(Remotes.Names.Toast)
 local evSound = Remotes.GetServerEvent(Remotes.Names.SoundEvent)
@@ -242,229 +355,277 @@ local function pushStateToUser(userId: number)
 	end
 end
 
--- 2. Initialize Core Data, Distributed Infra, World & Gameplay Services
-BudgetTracker.Configure({
-	PlayerCountFn = function()
-		return #Players:GetPlayers()
-	end,
-})
-DataService.Init(false)
-LeaderstatsService.Init()
-MatchmakingService.Init()
-MatchmakingService.SetWorldPlaceIds(Worlds.GetPlaceIdMap())
-CrossServerService.Init({
-	OnGlobalAnnouncement = function(msg)
-		local evGlobal = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
-		evGlobal:FireAllClients(msg.Text, msg.Color or { 120, 255, 248 })
-	end,
-	OnMaintenanceNotice = function(_enabled, text)
-		local evGlobal = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
-		evGlobal:FireAllClients(`🛠️ {text}`, { 255, 212, 64 })
-	end,
-})
+-- 2. Initialize Core Data, Distributed Infra, World & Gameplay Services (timed per-service boot logs!)
+bootStep("BudgetTracker.Configure", function()
+	BudgetTracker.Configure({
+		PlayerCountFn = function()
+			return #Players:GetPlayers()
+		end,
+	})
+end)
+
+bootStep("DataService.Init", function()
+	DataService.Init(false)
+end, true)
+
+bootStep("LeaderstatsService.Init", function()
+	LeaderstatsService.Init()
+end)
+
+bootStep("MatchmakingService.Init", function()
+	MatchmakingService.Init()
+	MatchmakingService.SetWorldPlaceIds(Worlds.GetPlaceIdMap())
+end)
+
+bootStep("CrossServerService.Init", function()
+	CrossServerService.Init({
+		OnGlobalAnnouncement = function(msg)
+			local evGlobal = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
+			evGlobal:FireAllClients(msg.Text, msg.Color or { 120, 255, 248 })
+		end,
+		OnMaintenanceNotice = function(_enabled, text)
+			local evGlobal = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
+			evGlobal:FireAllClients(`🛠️ {text}`, { 255, 212, 64 })
+		end,
+	})
+end)
+
 AuditLogService.Record(
 	"LIVEOPS",
 	"INFO",
 	"SERVER_BOOT",
 	0,
-	`v{Constants.GAME_VERSION} type={serverIdentity.ServerType} region={serverIdentity.Region}`
+	`v{Constants.GAME_VERSION} type={serverIdentity.ServerType} region={serverIdentity.Region} data={DataService.GetBackendMode()}`
 )
 
-WorldBuilder.Build(function(player: Player, eggId: string, shardReward: number, eggName: string)
-	local ok, msg = EventService.ClaimEasterEgg(player, eggId, shardReward, eggName)
-	if not ok then
-		sendToast(player.UserId, "Secret Relic", msg, "info")
+bootStep("WorldBuilder.Build", function()
+	WorldBuilder.Build(function(player: Player, eggId: string, shardReward: number, eggName: string)
+		local ok, msg = EventService.ClaimEasterEgg(player, eggId, shardReward, eggName)
+		if not ok then
+			sendToast(player.UserId, "Secret Relic", msg, "info")
+		end
+	end)
+end, true)
+
+-- Double-verify solid floor exists after WorldBuilder.Build (safety belt against partial failure)
+ensureEmergencyFloorIfMissing()
+
+bootStep("BaseService.Init", function()
+	BaseService.Init({
+		OnVaultPrompt = function(player: Player, ownerUserId: number)
+			if player.UserId == ownerUserId then
+				local ok, amount, err = BaseService.CollectVault(player)
+				if ok then
+					QuestService.RecordProgress(player, "CollectVault", 1)
+					QuestService.ContributeServerMission("ServerVaultEnergy", amount)
+					QuestService.CompleteTutorialStep(player, 3)
+					evVfx:FireClient(player, "FloatingGain", { Text = `+{MathUtil.FormatCompact(amount)} ⚡` })
+				elseif err then
+					sendToast(player.UserId, "Vault", err, "info")
+				end
+			else
+				local ok, msg = RaidService.TryStealVaultCore(player, ownerUserId)
+				sendToast(
+					player.UserId,
+					if ok then "Vault Heist!" else "Blocked",
+					msg,
+					if ok then "warning" else "danger"
+				)
+			end
+		end,
+		OnGateBreachPrompt = function(raider: Player, ownerUserId: number)
+			if raider.UserId == ownerUserId then
+				sendToast(raider.UserId, "Your Gate", "You walk right through your own Laser Gate!", "info")
+				return
+			end
+			local ok, msg = RaidService.TryBreachGate(raider, ownerUserId)
+			if not ok then
+				sendToast(raider.UserId, "Gate Locked", msg, "danger")
+			end
+		end,
+		OnCreaturePedestalPrompt = function(player: Player, ownerUserId: number, creatureUid: string)
+			if player.UserId == ownerUserId then
+				local ok, msg = CreatureService.ToggleLock(player, creatureUid)
+				sendToast(player.UserId, "Creature Lock", msg, if ok then "info" else "danger")
+			else
+				local ok, msg = RaidService.TryStealCreatureEcho(player, ownerUserId, creatureUid)
+				sendToast(
+					player.UserId,
+					if ok then "Holo-Echo Copied!" else "Blocked",
+					msg,
+					if ok then "warning" else "danger"
+				)
+			end
+		end,
+		OnDepositPrompt = function(player: Player, ownerUserId: number)
+			if player.UserId ~= ownerUserId then
+				sendToast(player.UserId, "Wrong Base", "Carry your loot back to YOUR own base!", "warning")
+				return
+			end
+			if RaidService.IsCarryingLoot(player.UserId) then
+				local ok, msg = RaidService.TryCompleteHeist(player)
+				if ok then
+					QuestService.RecordProgress(player, "RaidOrDefend", 1)
+				else
+					sendToast(player.UserId, "Heist", msg, "danger")
+				end
+			elseif CreatureService.IsCarrying(player.UserId) then
+				local ok, msg = CreatureService.TryDepositCarried(player)
+				if ok then
+					QuestService.RecordProgress(player, "CollectCreature", 1)
+					QuestService.ContributeServerMission("ServerCreatures", 1)
+					CrossServerService.QueueCommunityGoalDelta("global_creatures_s1", 1)
+					QuestService.CompleteTutorialStep(player, 2)
+				end
+				sendToast(
+					player.UserId,
+					if ok then "Creature Deposited!" else "Notice",
+					msg,
+					if ok then "success" else "warning"
+				)
+			else
+				sendToast(
+					player.UserId,
+					"Home Drop-Pad",
+					"Grab a creature in the Central Nexus Rift and bring it here!",
+					"info"
+				)
+			end
+		end,
+		OnVisitorBell = function(visitor: Player, ownerUserId: number)
+			if visitor.UserId == ownerUserId then
+				sendToast(visitor.UserId, "Ding-Dong!", "Your Visitor Chime sounds crisp!", "info")
+			else
+				local ownerData = DataService.GetData(ownerUserId)
+				if ownerData and not ownerData.Settings.VisitorsAllowed then
+					sendToast(visitor.UserId, "Do Not Disturb", "This player has visitor bells muted.", "info")
+					return
+				end
+				sendToast(
+					ownerUserId,
+					"Visitor at Gate!",
+					`{visitor.DisplayName or visitor.Name} waved at your base!`,
+					"info"
+				)
+				sendToast(
+					visitor.UserId,
+					"Chime Rung!",
+					"You sent a friendly wave to the base owner.",
+					"success"
+				)
+				sendSound(ownerUserId, "ui_click")
+			end
+		end,
+		OnStateChanged = pushStateToUser,
+		OnToast = sendToast,
+		OnSound = sendSound,
+	})
+end, true)
+
+bootStep("CreatureService.Init", function()
+	CreatureService.Init({
+		OnStateChanged = pushStateToUser,
+		OnToast = sendToast,
+		OnSound = sendSound,
+		OnGlobalAnnounce = function(msg: string, colorRgb: { number })
+			evGlobalAnnounce:FireAllClients(msg, colorRgb)
+			evSound:FireAllClients("rare_spawn")
+		end,
+		OnWalkSpeedRefresh = refreshWalkSpeed,
+		GetActiveEventId = EventService.GetActiveEventId,
+		IsCarryingRaidLoot = RaidService.IsCarryingLoot,
+	})
+end, true)
+
+bootStep("RaidService.Init", function()
+	RaidService.Init({
+		OnStateChanged = pushStateToUser,
+		OnToast = sendToast,
+		OnSound = sendSound,
+		OnRaidAlert = function(victimUserId: number, raiderName: string, message: string, active: boolean)
+			local p = Players:GetPlayerByUserId(victimUserId)
+			if p then
+				evRaidAlert:FireClient(p, raiderName, message, active)
+			end
+		end,
+		OnWalkSpeedRefresh = refreshWalkSpeed,
+		IsCarryingWild = CreatureService.IsCarrying,
+	})
+end)
+
+bootStep("EventService.Init", function()
+	EventService.Init({
+		OnEventUpdate = function(state: Types.ActiveEventState?)
+			evEventUpdate:FireAllClients(state)
+		end,
+		OnGlobalAnnounce = function(msg: string, colorRgb: { number })
+			evGlobalAnnounce:FireAllClients(msg, colorRgb)
+		end,
+		OnToast = sendToast,
+		OnSoundAll = function(soundKey: string)
+			evSound:FireAllClients(soundKey)
+		end,
+		OnSoundPlayer = sendSound,
+		OnVisualEffectAll = function(effectType: string, payload: any)
+			evVfx:FireAllClients(effectType, payload)
+		end,
+		OnBossPhaseChanged = function(eventId: string, phase: number, label: string)
+			local evBossPhase = Remotes.GetServerEvent(Remotes.Names.BossPhaseUpdate)
+			evBossPhase:FireAllClients({ EventId = eventId, Phase = phase, Label = label })
+			evSound:FireAllClients("boss_phase")
+		end,
+		OnStateChanged = pushStateToUser,
+	})
+
+	CrossServerService.SetOnGlobalEventSync(function(payload)
+		local evSync = Remotes.GetServerEvent(Remotes.Names.GlobalEventSync)
+		evSync:FireAllClients(payload)
+	end)
+end)
+
+bootStep("MonetizationService.Init", function()
+	MonetizationService.Init({
+		OnStateChanged = pushStateToUser,
+		OnToast = sendToast,
+		OnSound = sendSound,
+		OnCelebration = sendCelebration,
+	})
+end)
+
+bootStep("QuestService.Init", function()
+	QuestService.Init({
+		OnStateChanged = pushStateToUser,
+		OnToast = sendToast,
+		OnSound = sendSound,
+		OnCelebration = sendCelebration,
+		OnGlobalAnnounce = function(msg: string, colorRgb: { number })
+			evGlobalAnnounce:FireAllClients(msg, colorRgb)
+		end,
+		OnMissionUpdate = function(state: Types.ServerMissionState)
+			evMissionUpdate:FireAllClients(state)
+		end,
+	})
+end)
+
+-- Seed the Nexus & Biomes immediately so the very first player sees vibrant creatures within 1 second!
+bootStep("CreatureService.SeedInitialSpawns", function()
+	for _ = 1, 10 do
+		CreatureService.SpawnWildCreature("Nexus", nil)
+	end
+	for _, biome in ipairs({ "SolarSpire", "CryoVault", "VerdantDome", "VoidCaldera" }) do
+		CreatureService.SpawnWildCreature(biome, nil)
+		CreatureService.SpawnWildCreature(biome, nil)
 	end
 end)
 
-BaseService.Init({
-	OnVaultPrompt = function(player: Player, ownerUserId: number)
-		if player.UserId == ownerUserId then
-			local ok, amount, err = BaseService.CollectVault(player)
-			if ok then
-				QuestService.RecordProgress(player, "CollectVault", 1)
-				QuestService.ContributeServerMission("ServerVaultEnergy", amount)
-				QuestService.CompleteTutorialStep(player, 3)
-				evVfx:FireClient(player, "FloatingGain", { Text = `+{MathUtil.FormatCompact(amount)} ⚡` })
-			elseif err then
-				sendToast(player.UserId, "Vault", err, "info")
-			end
-		else
-			local ok, msg = RaidService.TryStealVaultCore(player, ownerUserId)
-			sendToast(
-				player.UserId,
-				if ok then "Vault Heist!" else "Blocked",
-				msg,
-				if ok then "warning" else "danger"
-			)
-		end
-	end,
-	OnGateBreachPrompt = function(raider: Player, ownerUserId: number)
-		if raider.UserId == ownerUserId then
-			sendToast(raider.UserId, "Your Gate", "You walk right through your own Laser Gate!", "info")
-			return
-		end
-		local ok, msg = RaidService.TryBreachGate(raider, ownerUserId)
-		if not ok then
-			sendToast(raider.UserId, "Gate Locked", msg, "danger")
-		end
-	end,
-	OnCreaturePedestalPrompt = function(player: Player, ownerUserId: number, creatureUid: string)
-		if player.UserId == ownerUserId then
-			local ok, msg = CreatureService.ToggleLock(player, creatureUid)
-			sendToast(player.UserId, "Creature Lock", msg, if ok then "info" else "danger")
-		else
-			local ok, msg = RaidService.TryStealCreatureEcho(player, ownerUserId, creatureUid)
-			sendToast(
-				player.UserId,
-				if ok then "Holo-Echo Copied!" else "Blocked",
-				msg,
-				if ok then "warning" else "danger"
-			)
-		end
-	end,
-	OnDepositPrompt = function(player: Player, ownerUserId: number)
-		if player.UserId ~= ownerUserId then
-			sendToast(player.UserId, "Wrong Base", "Carry your loot back to YOUR own base!", "warning")
-			return
-		end
-		if RaidService.IsCarryingLoot(player.UserId) then
-			local ok, msg = RaidService.TryCompleteHeist(player)
-			if ok then
-				QuestService.RecordProgress(player, "RaidOrDefend", 1)
-			else
-				sendToast(player.UserId, "Heist", msg, "danger")
-			end
-		elseif CreatureService.IsCarrying(player.UserId) then
-			local ok, msg = CreatureService.TryDepositCarried(player)
-			if ok then
-				QuestService.RecordProgress(player, "CollectCreature", 1)
-				QuestService.ContributeServerMission("ServerCreatures", 1)
-				CrossServerService.QueueCommunityGoalDelta("global_creatures_s1", 1)
-				QuestService.CompleteTutorialStep(player, 2)
-			end
-			sendToast(
-				player.UserId,
-				if ok then "Creature Deposited!" else "Notice",
-				msg,
-				if ok then "success" else "warning"
-			)
-		else
-			sendToast(
-				player.UserId,
-				"Home Drop-Pad",
-				"Grab a creature in the Central Nexus Rift and bring it here!",
-				"info"
-			)
-		end
-	end,
-	OnVisitorBell = function(visitor: Player, ownerUserId: number)
-		if visitor.UserId == ownerUserId then
-			sendToast(visitor.UserId, "Ding-Dong!", "Your Visitor Chime sounds crisp!", "info")
-		else
-			local ownerData = DataService.GetData(ownerUserId)
-			if ownerData and not ownerData.Settings.VisitorsAllowed then
-				sendToast(visitor.UserId, "Do Not Disturb", "This player has visitor bells muted.", "info")
-				return
-			end
-			sendToast(
-				ownerUserId,
-				"Visitor at Gate!",
-				`{visitor.DisplayName or visitor.Name} waved at your base!`,
-				"info"
-			)
-			sendToast(visitor.UserId, "Chime Rung!", "You sent a friendly wave to the base owner.", "success")
-			sendSound(ownerUserId, "ui_click")
-		end
-	end,
-	OnStateChanged = pushStateToUser,
-	OnToast = sendToast,
-	OnSound = sendSound,
-})
-
-CreatureService.Init({
-	OnStateChanged = pushStateToUser,
-	OnToast = sendToast,
-	OnSound = sendSound,
-	OnGlobalAnnounce = function(msg: string, colorRgb: { number })
-		evGlobalAnnounce:FireAllClients(msg, colorRgb)
-		evSound:FireAllClients("rare_spawn")
-	end,
-	OnWalkSpeedRefresh = refreshWalkSpeed,
-	GetActiveEventId = EventService.GetActiveEventId,
-	IsCarryingRaidLoot = RaidService.IsCarryingLoot,
-})
-
-RaidService.Init({
-	OnStateChanged = pushStateToUser,
-	OnToast = sendToast,
-	OnSound = sendSound,
-	OnRaidAlert = function(victimUserId: number, raiderName: string, message: string, active: boolean)
-		local p = Players:GetPlayerByUserId(victimUserId)
-		if p then
-			evRaidAlert:FireClient(p, raiderName, message, active)
-		end
-	end,
-	OnWalkSpeedRefresh = refreshWalkSpeed,
-	IsCarryingWild = CreatureService.IsCarrying,
-})
-
-EventService.Init({
-	OnEventUpdate = function(state: Types.ActiveEventState?)
-		evEventUpdate:FireAllClients(state)
-	end,
-	OnGlobalAnnounce = function(msg: string, colorRgb: { number })
-		evGlobalAnnounce:FireAllClients(msg, colorRgb)
-	end,
-	OnToast = sendToast,
-	OnSoundAll = function(soundKey: string)
-		evSound:FireAllClients(soundKey)
-	end,
-	OnSoundPlayer = sendSound,
-	OnVisualEffectAll = function(effectType: string, payload: any)
-		evVfx:FireAllClients(effectType, payload)
-	end,
-	OnBossPhaseChanged = function(eventId: string, phase: number, label: string)
-		local evBossPhase = Remotes.GetServerEvent(Remotes.Names.BossPhaseUpdate)
-		evBossPhase:FireAllClients({ EventId = eventId, Phase = phase, Label = label })
-		evSound:FireAllClients("boss_phase")
-	end,
-	OnStateChanged = pushStateToUser,
-})
-
-CrossServerService.SetOnGlobalEventSync(function(payload)
-	local evSync = Remotes.GetServerEvent(Remotes.Names.GlobalEventSync)
-	evSync:FireAllClients(payload)
-end)
-
-MonetizationService.Init({
-	OnStateChanged = pushStateToUser,
-	OnToast = sendToast,
-	OnSound = sendSound,
-	OnCelebration = sendCelebration,
-})
-
-QuestService.Init({
-	OnStateChanged = pushStateToUser,
-	OnToast = sendToast,
-	OnSound = sendSound,
-	OnCelebration = sendCelebration,
-	OnGlobalAnnounce = function(msg: string, colorRgb: { number })
-		evGlobalAnnounce:FireAllClients(msg, colorRgb)
-	end,
-	OnMissionUpdate = function(state: Types.ServerMissionState)
-		evMissionUpdate:FireAllClients(state)
-	end,
-})
-
--- Seed the Nexus & Biomes immediately so the very first player sees vibrant creatures within 1 second!
-for _ = 1, 10 do
-	CreatureService.SpawnWildCreature("Nexus", nil)
+-- Mark world ready ONLY after floor, bases, remotes & initial creature spawns are complete!
+isWorldReady = true
+if earlyHoldConn then
+	earlyHoldConn:Disconnect()
 end
-for _, biome in ipairs({ "SolarSpire", "CryoVault", "VerdantDome", "VoidCaldera" }) do
-	CreatureService.SpawnWildCreature(biome, nil)
-	CreatureService.SpawnWildCreature(biome, nil)
-end
+print(
+	`[SS27 Boot] World gate OPEN (WorldBuilt={tostring(WorldBuilder.IsBuilt())}, Plots={#WorldBuilder.GetPlotAnchors()}, FailedSteps={#bootFailedSteps}).`
+)
 
 -- 3. Bind Rate-Limited, Strictly Validated RemoteEvent Handlers
 local function bindRemote(eventName: string, handler: (Player, ...any) -> ())
@@ -1069,10 +1230,7 @@ bindRemote(Remotes.Names.FastTravelBiome, function(player: Player, rawWorldId: a
 		)
 		return
 	end
-	local char = player.Character
-	if char and char.PrimaryPart then
-		SecurityService.GrantTeleportGrace(player.UserId, 2.5)
-		char:PivotTo(destCF)
+	if BaseService.SafeTeleportCharacter(player, destCF, 2.5) then
 		sendSound(player.UserId, "portal_whoosh")
 		sendToast(player.UserId, "Portal Jump!", `Arrived at {worldId}!`, "success")
 		local data = DataService.GetData(player.UserId)
@@ -1214,19 +1372,45 @@ local function onPlayerAdded(player: Player)
 	QuestService.OnPlayerJoined(player)
 	AnalyticsWrapper.LogOnboardingStep(player, 1)
 
-	local function onCharacterAdded(char: Model)
-		local hrp = char:WaitForChild("HumanoidRootPart", 8)
-		if hrp then
-			task.wait(0.1)
-			BaseService.TeleportPlayerHome(player)
+	local function placeCharacterSafely(char: Model)
+		if not isWorldReady then
+			holdEarlyCharacterOnSafePad(char)
+		end
+		local hrp = char:FindFirstChild("HumanoidRootPart") or char:WaitForChild("HumanoidRootPart", 8)
+		if hrp and hrp:IsA("BasePart") then
+			task.wait(0.08)
+			pcall(function()
+				hrp.Anchored = false
+			end)
+			local placed = BaseService.TeleportPlayerHome(player)
+			if not placed then
+				BaseService.SafeTeleportCharacter(player, WorldBuilder.GetSafeSpawnCFrame(), 2.5)
+			end
 			refreshWalkSpeed(player)
+			-- Safety re-check after physics settle in case Studio's initial frame pushed the rig below Y=0
+			task.delay(0.45, function()
+				if player.Parent and player.Character == char and hrp.Parent then
+					if hrp.Position.Y < -2 then
+						local reok = BaseService.TeleportPlayerHome(player)
+						if not reok then
+							BaseService.SafeTeleportCharacter(player, WorldBuilder.GetSafeSpawnCFrame(), 2.5)
+						end
+					end
+				end
+			end)
 		end
 	end
 
 	if player.Character then
-		task.spawn(onCharacterAdded, player.Character)
+		task.spawn(placeCharacterSafely, player.Character)
 	end
-	player.CharacterAdded:Connect(onCharacterAdded)
+	player.CharacterAdded:Connect(placeCharacterSafely)
+
+	print(
+		`[SS27 Server] Player joined: {player.Name} (UserId={player.UserId}, Plot={if assignedBase
+			then assignedBase.PlotIndex
+			else 0}, New={tostring(isBrandNew)}, Backend={DataService.GetBackendMode()})`
+	)
 
 	pushStateToUser(player.UserId)
 
@@ -1254,6 +1438,7 @@ local function onPlayerRemoving(player: Player)
 	dashCooldownUntil[uid] = nil
 	dashBoostUntil[uid] = nil
 	lastDuelAt[uid] = nil
+	lastVoidRescueAt[uid] = nil
 	RaidService.CleanupPlayer(uid)
 	CreatureService.CleanupPlayer(uid)
 	BaseService.ReleasePlot(uid)
@@ -1321,12 +1506,54 @@ task.spawn(function()
 	end
 end)
 
--- Fast 4 Hz active carry, deposit, raid intercept & event animation tick
+-- Fast 4 Hz active carry, deposit, raid intercept, event animation & UNDER-MAP VOID RESCUE tick
+local function stepVoidRescueWatchdog(playerList: { Player })
+	local now = os.clock()
+	for _, player in ipairs(playerList) do
+		local char = player.Character
+		if not char then
+			continue
+		end
+		local hrp = char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart
+		if not hrp or not hrp:IsA("BasePart") then
+			continue
+		end
+		local pos = hrp.Position
+		local radialDist = MathUtil.DistanceXZ(pos.X, pos.Z, 0, 0)
+		local fellUnderMap = pos.Y < Constants.VOID_RESCUE_Y
+		local driftedOutOfArena = (pos.Y < 100) and (radialDist > Constants.VOID_MAX_RADIAL_DISTANCE)
+		if fellUnderMap or driftedOutOfArena then
+			local uid = player.UserId
+			local rescued = BaseService.TeleportPlayerHome(player)
+			if not rescued then
+				BaseService.SafeTeleportCharacter(player, WorldBuilder.GetSafeSpawnCFrame(), 2.5)
+			end
+			if (now - (lastVoidRescueAt[uid] or 0)) >= 3.0 then
+				lastVoidRescueAt[uid] = now
+				AuditLogService.Record(
+					"LIVEOPS",
+					"INFO",
+					"VOID_RESCUE",
+					uid,
+					string.format("y=%.1f r=%.1f", pos.Y, radialDist)
+				)
+				sendToast(
+					uid,
+					"Safe Respawn",
+					"You slipped off the arena — returned safely to solid ground!",
+					"info"
+				)
+			end
+		end
+	end
+end
+
 task.spawn(function()
 	local spawnAccum = 0
 	while true do
 		local dt = task.wait(0.25)
 		local playerList = Players:GetPlayers()
+		stepVoidRescueWatchdog(playerList)
 		spawnAccum += dt
 		if spawnAccum >= Constants.CREATURE_SPAWN_INTERVAL then
 			spawnAccum = 0
@@ -1347,4 +1574,7 @@ game:BindToClose(function()
 	print("[SS27 Server] All profiles & deltas flushed cleanly.")
 end)
 
-print(`[SS27 Server] {Constants.GAME_NAME} v{Constants.GAME_VERSION} is LIVE and ready!`)
+local totalBootMs = math.floor((os.clock() - bootStartedAt) * 1000 + 0.5)
+print(
+	`[SS27 Server] {Constants.GAME_NAME} v{Constants.GAME_VERSION} is LIVE and ready in {totalBootMs} ms (Data={DataService.GetBackendMode()}, CrossServer={CrossServerService.GetHealth().Backend}, Plots={#WorldBuilder.GetPlotAnchors()}, FailedSteps={#bootFailedSteps})!`
+)

@@ -361,6 +361,8 @@ local function buildCentralNexus(parent: Folder)
 	lobbySpawn.Material = Enum.Material.Neon
 	lobbySpawn.Duration = 0
 	lobbySpawn.Neutral = true
+	lobbySpawn.Enabled = true
+	lobbySpawn.AllowTeamChangeOnTouch = false
 	lobbySpawn.Transparency = 0.25
 	lobbySpawn.Parent = nexus
 
@@ -721,9 +723,107 @@ local function buildPlotSpeedwaysAndAnchors(parent: Folder)
 		table.insert(plotAnchors, {
 			Index = i,
 			CFrame = lookAtCenter,
-			SpawnPosition = (lookAtCenter * CFrame.new(0, 4, -20)).Position,
+			SpawnPosition = (lookAtCenter * CFrame.new(0, Constants.SAFE_SPAWN_Y_OFFSET, -20)).Position,
 			AccentColor = accent,
 		})
+
+		-- Visible, solid, anchored base foundation pad for EVERY plot (1..8) so all 8 bases
+		-- are clearly visible and walkable even in single-player Studio Play Solo (F5)!
+		local padW = Constants.PLOT_SIZE_X + 2
+		local padD = Constants.PLOT_SIZE_Z + 2
+		makePart(
+			roads,
+			`PlotPad_{i}`,
+			Vector3.new(padW, 0.8, padD),
+			lookAtCenter * CFrame.new(0, -0.35, 0),
+			Color3.fromRGB(24, 32, 56),
+			Enum.Material.Slate
+		)
+		-- Glowing perimeter frame around each plot pad
+		makePart(
+			roads,
+			`PlotPadTrimF_{i}`,
+			Vector3.new(padW + 0.5, 0.3, 0.6),
+			lookAtCenter * CFrame.new(0, 0.1, -padD * 0.5),
+			accent,
+			Enum.Material.Neon,
+			nil,
+			false,
+			0.18
+		)
+		makePart(
+			roads,
+			`PlotPadTrimB_{i}`,
+			Vector3.new(padW + 0.5, 0.3, 0.6),
+			lookAtCenter * CFrame.new(0, 0.1, padD * 0.5),
+			accent,
+			Enum.Material.Neon,
+			nil,
+			false,
+			0.18
+		)
+		makePart(
+			roads,
+			`PlotPadTrimL_{i}`,
+			Vector3.new(0.6, 0.3, padD + 0.5),
+			lookAtCenter * CFrame.new(-padW * 0.5, 0.1, 0),
+			accent,
+			Enum.Material.Neon,
+			nil,
+			false,
+			0.18
+		)
+		makePart(
+			roads,
+			`PlotPadTrimR_{i}`,
+			Vector3.new(0.6, 0.3, padD + 0.5),
+			lookAtCenter * CFrame.new(padW * 0.5, 0.1, 0),
+			accent,
+			Enum.Material.Neon,
+			nil,
+			false,
+			0.18
+		)
+		-- Subtle corner beacon markers so empty plots are unmistakable landmarks from the Nexus
+		for _, sx in ipairs({ -1, 1 }) do
+			for _, sz in ipairs({ -1, 1 }) do
+				makePart(
+					roads,
+					`PlotMarker_{i}_{sx}_{sz}`,
+					Vector3.new(1.1, 4.2, 1.1),
+					lookAtCenter * CFrame.new(sx * (padW * 0.5 - 0.8), 2.1, sz * (padD * 0.5 - 0.8)),
+					accent,
+					Enum.Material.Neon,
+					nil,
+					false,
+					0.32
+				)
+			end
+		end
+		local plotSignAnchor = makePart(
+			roads,
+			`PlotSignAnchor_{i}`,
+			Vector3.new(1, 1, 1),
+			lookAtCenter * CFrame.new(0, 7.5, padD * 0.42),
+			accent,
+			Enum.Material.Neon,
+			nil,
+			false,
+			1
+		)
+		local pbb = Instance.new("BillboardGui")
+		pbb.Size = UDim2.fromOffset(150, 32)
+		pbb.MaxDistance = 175
+		pbb.Parent = plotSignAnchor
+		local plbl = Instance.new("TextLabel")
+		plbl.BackgroundTransparency = 1
+		plbl.Size = UDim2.fromScale(1, 1)
+		plbl.Font = Enum.Font.FredokaOne
+		plbl.TextScaled = true
+		plbl.Text = `BASE PLOT #{i}`
+		plbl.TextColor3 = accent
+		plbl.TextStrokeTransparency = 0.25
+		plbl.Parent = pbb
 
 		-- Illuminated neon speedway straight from plot gate to Central Nexus!
 		local roadStart = (lookAtCenter * CFrame.new(0, 0.15, -26)).Position
@@ -866,8 +966,19 @@ local function buildSecretSkyIsland(parent: Folder)
 	prompt.Parent = retPad
 	prompt.Triggered:Connect(function(player: Player)
 		local char = player.Character
-		if char and char.PrimaryPart then
-			char:PivotTo(CFrame.new(0, 5, 32))
+		if not char then
+			return
+		end
+		local hrp = char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart
+		if hrp and hrp:IsA("BasePart") then
+			pcall(function()
+				local anyPlayer: any = player
+				anyPlayer:RequestStreamAroundAsync(Vector3.new(0, Constants.SAFE_LOBBY_SPAWN_Y, 32))
+				local anyHrp: any = hrp
+				anyHrp.AssemblyLinearVelocity = Vector3.zero
+				anyHrp.AssemblyAngularVelocity = Vector3.zero
+			end)
+			char:PivotTo(CFrame.lookAt(Vector3.new(0, Constants.SAFE_LOBBY_SPAWN_Y, 32), Vector3.new(0, Constants.SAFE_LOBBY_SPAWN_Y, 0)))
 		end
 	end)
 end
@@ -1043,12 +1154,57 @@ function WorldBuilder.GetBiomeFastTravelCFrame(worldId: string): CFrame?
 	return map[worldId]
 end
 
+local function ensurePersistentSafetySubFloor(root: Folder)
+	-- Keep the .rbxlx-embedded SS27_StarterSafeZone INTACT as a permanent backup sub-floor (top Y = -0.25)
+	-- so there is never a single frame without solid anchored ground beneath the entire 420x420 arena!
+	local existingSafe = workspace:FindFirstChild("SS27_StarterSafeZone")
+	if existingSafe then
+		-- Once LobbySpawn is built inside SS27_World (Y=1.2), keep StarterSafeFloor solid & disable duplicate spawn
+		local starterSpawn = existingSafe:FindFirstChild("StarterSpawnLocation")
+		if starterSpawn and starterSpawn:IsA("SpawnLocation") then
+			(starterSpawn :: any).Enabled = false
+			starterSpawn.Transparency = 1
+		end
+		return
+	end
+
+	-- When running via Rojo serve on a blank place (no embedded SS27_StarterSafeZone), create a solid
+	-- backup rectangular sub-floor underneath the circular MainIslandSlab so zero void-gaps exist.
+	local safetyModel = Instance.new("Model")
+	safetyModel.Name = "SafetySubFloor"
+	pcall(function()
+		(safetyModel :: any).ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+	end)
+	safetyModel.Parent = root
+
+	makePart(
+		safetyModel,
+		"BackupArenaFloor",
+		Vector3.new(420, 12, 420),
+		CFrame.new(0, -6.25, 0),
+		Color3.fromRGB(20, 26, 46),
+		Enum.Material.Slate,
+		Enum.PartType.Block,
+		true,
+		0
+	)
+end
+
+function WorldBuilder.GetSafeSpawnCFrame(): CFrame
+	local pos = Vector3.new(0, Constants.SAFE_LOBBY_SPAWN_Y, Constants.SAFE_LOBBY_SPAWN_Z)
+	return CFrame.lookAt(pos, Vector3.new(0, Constants.SAFE_LOBBY_SPAWN_Y, 0))
+end
+
+function WorldBuilder.IsBuilt(): boolean
+	return worldRoot ~= nil and worldRoot.Parent == workspace and #plotAnchors == Constants.MAX_PLAYERS_PER_SERVER
+end
+
 function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) -> ())?): Folder
 	local existing = workspace:FindFirstChild("SS27_World")
 	if existing then
 		existing:Destroy()
 	end
-	-- Hide/remove default empty Baseplate if present in Studio template
+	-- Hide/remove default empty Baseplate if present in Studio template (NEVER touch SS27_StarterSafeZone!)
 	local defaultBaseplate = workspace:FindFirstChild("Baseplate")
 	if defaultBaseplate then
 		defaultBaseplate:Destroy()
@@ -1067,6 +1223,7 @@ function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) 
 	buildSecretSkyIsland(root)
 	buildEasterEggs(root, onEasterEggFound)
 	buildAnimatedWorldPortalsAndPvpRing(root)
+	ensurePersistentSafetySubFloor(root)
 
 	return root
 end

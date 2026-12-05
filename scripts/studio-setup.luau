@@ -18,7 +18,24 @@ print("====================================================")
 print("  STEAL & SURVIVE 2027 — Studio Readiness Audit")
 print("====================================================")
 
+local safeZone = workspace:FindFirstChild("SS27_StarterSafeZone")
+local safeFloor = if safeZone then safeZone:FindFirstChild("StarterSafeFloor") else nil
+local safeSpawn = if safeZone then safeZone:FindFirstChild("StarterSpawnLocation") else nil
+
 local checks = {
+	{ "Workspace.SS27_StarterSafeZone", safeZone ~= nil },
+	{
+		"StarterSafeFloor (Anchored + CanCollide)",
+		safeFloor ~= nil
+			and safeFloor:IsA("BasePart")
+			and safeFloor.Anchored
+			and safeFloor.CanCollide,
+	},
+	{
+		"StarterSpawnLocation (Anchored + Enabled)",
+		safeSpawn ~= nil and safeSpawn:IsA("SpawnLocation") and safeSpawn.Anchored,
+	},
+	{ "Workspace.StreamingEnabled == false (Start Place safe)", not workspace.StreamingEnabled },
 	{ "ReplicatedStorage.Shared", ReplicatedStorage:FindFirstChild("Shared") ~= nil },
 	{ "ReplicatedStorage.UI", ReplicatedStorage:FindFirstChild("UI") ~= nil },
 	{ "ServerScriptService.Server", ServerScriptService:FindFirstChild("Server") ~= nil },

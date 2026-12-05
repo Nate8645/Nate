@@ -17,6 +17,7 @@ local HttpService = game:GetService("HttpService")
 local MessagingService = game:GetService("MessagingService")
 local MemoryStoreService = game:GetService("MemoryStoreService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Resilience = require(Shared:WaitForChild("Util"):WaitForChild("Resilience"))
@@ -968,21 +969,50 @@ function CrossServerService.Init(cbs: CrossServerCallbacks?, forceMemoryMode: bo
 	if forceMemoryMode == true then
 		useMemoryBackend = true
 	else
-		local canCloud = pcall(function()
-			return type((MessagingService :: any).SubscribeAsync) == "function"
+		-- CRITICAL (v2.0.0-rc3 fix): capture BOTH return values of pcall(ok, result)!
+		-- Previously `local canCloud = pcall(...)` discarded the inner `false` when PlaceId == 0,
+		-- causing synchronous MessagingService:SubscribeAsync calls in unpublished Studio Play Solo
+		-- to stall server boot before WorldBuilder.Build() ever executed!
+		local okCheck, canCloud = pcall(function()
+			local isStudio = RunService:IsStudio()
+			local placeId = (game :: any).PlaceId
+			return not isStudio
+				and type((MessagingService :: any).SubscribeAsync) == "function"
 				and type((MemoryStoreService :: any).GetHashMap) == "function"
-				and (game :: any).PlaceId ~= nil
-				and (game :: any).PlaceId > 0
+				and type(placeId) == "number"
+				and placeId > 0
 		end)
-		useMemoryBackend = not canCloud
+		useMemoryBackend = not (okCheck and canCloud == true)
 	end
 
-	CrossServerService.Subscribe(TOPIC_ANNOUNCE, handleIncomingAnnouncement)
-	CrossServerService.Subscribe(TOPIC_LIVEOPS, handleIncomingLiveOps)
-	CrossServerService.Subscribe(
-		CrossServerService.GetRegionalTopic(TOPIC_GLOBAL_EVENT),
-		handleIncomingGlobalEvent
-	)
+	local regionalEventTopic = CrossServerService.GetRegionalTopic(TOPIC_GLOBAL_EVENT)
+	if useMemoryBackend then
+		-- Instant, zero-yield local loopback subscriptions for Studio / offline / VM tests
+		CrossServerService.Subscribe(TOPIC_ANNOUNCE, handleIncomingAnnouncement)
+		CrossServerService.Subscribe(TOPIC_LIVEOPS, handleIncomingLiveOps)
+		CrossServerService.Subscribe(regionalEventTopic, handleIncomingGlobalEvent)
+		print(
+			"[CrossServerService] Initialized in local MemoryFallback mode (Studio / offline-safe, non-blocking)."
+		)
+	else
+		-- In live Roblox cloud servers, NEVER block main server boot / WorldBuilder on MessagingService I/O!
+		print("[CrossServerService] Scheduling async RobloxCloud MessagingService subscriptions...")
+		local subsToRegister: { { topic: string, fn: (any) -> () } } = {
+			{ topic = TOPIC_ANNOUNCE, fn = handleIncomingAnnouncement },
+			{ topic = TOPIC_LIVEOPS, fn = handleIncomingLiveOps },
+			{ topic = regionalEventTopic, fn = handleIncomingGlobalEvent },
+		}
+		for _, entry in ipairs(subsToRegister) do
+			task.spawn(function()
+				local okSub, errSub = CrossServerService.Subscribe(entry.topic, entry.fn)
+				if not okSub then
+					warn(
+						`[CrossServerService] Async subscribe failed for '{entry.topic}': {tostring(errSub)} (server remains playable)`
+					)
+				end
+			end)
+		end
+	end
 end
 
 CrossServerService.Topics = table.freeze({

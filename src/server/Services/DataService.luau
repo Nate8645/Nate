@@ -310,6 +310,22 @@ function DataService.Init(forceMemoryMode: boolean?)
 		return
 	end
 
+	-- v2.0.0-rc3: Unpublished local .rbxlx / Studio files (PlaceId == 0) cannot access live DataStores.
+	-- Switch immediately to instant, zero-latency session-locked local Studio mock storage so F5 playtesting
+	-- works offline with zero DataStore probe delay or API-access errors.
+	local okStudioCheck, isUnpublishedStudio = pcall(function()
+		local placeId = (game :: any).PlaceId
+		return RunService:IsStudio() and (type(placeId) ~= "number" or placeId <= 0)
+	end)
+	if okStudioCheck and isUnpublishedStudio == true then
+		useMemoryFallback = true
+		profileStoreInstance = nil
+		print(
+			"[DataService] Unpublished Studio place (PlaceId=0) — using instant local session-locked mock storage (no DataStore API needed for F5 testing)."
+		)
+		return
+	end
+
 	local vendorFolder = script.Parent.Parent:FindFirstChild("Vendor")
 	local psModule = if vendorFolder then vendorFolder:FindFirstChild("ProfileStore") else nil
 	if psModule and psModule:IsA("ModuleScript") then
@@ -341,6 +357,13 @@ function DataService.Init(forceMemoryMode: boolean?)
 
 	useMemoryFallback = true
 	warn("[DataService] Running in session-locked in-memory fallback mode (no live DataStore persistence).")
+end
+
+function DataService.GetBackendMode(): string
+	if useMemoryFallback or profileStoreInstance == nil then
+		return "LocalStudioMock"
+	end
+	return "ProfileStore"
 end
 
 function DataService.IsUsingMemoryFallback(): boolean

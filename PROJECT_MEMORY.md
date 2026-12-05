@@ -1,6 +1,6 @@
-# PROJECT_MEMORY.md — Zentrale Wissensdatenbank (`v2.0.0-rc2`)
+# PROJECT_MEMORY.md — Zentrale Wissensdatenbank (`v2.0.0-rc3`)
 
-> **Zuletzt synchronisiert:** 2026-12-04 · **Branch:** `arena/b75b80b7-nate` (fest!) · **Releases:** `v0.9.0-rc1` (`59b5360`), `v1.0.0-rc2` (`befc0ac`), `v2.0.0-rc1` (`ba140e7`), **`v2.0.0-rc2`** (*GLOBAL PRODUCTION & LAUNCH EDITION*).
+> **Zuletzt synchronisiert:** 2026-12-04 · **Branch:** `arena/b75b80b7-nate` (fest!) · **Releases:** `v0.9.0-rc1` (`59b5360`), `v1.0.0-rc2` (`befc0ac`), `v2.0.0-rc1` (`ba140e7`), `v2.0.0-rc2` (`08242a6`), **`v2.0.0-rc3`** (*CRITICAL STUDIO HOTFIX*).
 
 ## 1. Projekt-Steckbrief
 - **Titel:** **STEAL & SURVIVE 2027**
@@ -10,13 +10,13 @@
 - **Skalierungsziel:** `1.000.000+ CCU` **Architektur- & mathematisches Modell** (KEIN nachgewiesener Live-Traffic ohne echten Produktionsbetrieb!)
 - **Budget / Lizenz:** 100 % Zero-Cost; vendored Bibliotheken: **Apache-2.0** (`ProfileStore@45c9847`) + **MIT** (`RbxUtil@5437776` × 8 Module inkl. `PID.luau` + `fraktality/spr@665be17` `spr.luau`). **Keine GPL-3.0-Runtime-Deps!**
 
-## 2. Kanonische Kennzahlen (`v2.0.0-rc2`)
+## 2. Kanonische Kennzahlen (`v2.0.0-rc3`)
 - **Luau-Quellcode (`src/`):** **`66`** `.luau`-Dateien (inkl. `Pack04–06`, `ExpansionPanels.luau`, `PID.luau`, `spr.luau`)
-- **Gesamt Luau kompiliert:** **`72`** Dateien (`66` `src/` + `5` `tests/` + `1` `scripts/studio-setup.luau`)
-- **Automatisierte Luau-0.748-VM-Tests:** **`577 / 577` PASS (`0` FAILED)** — `55` Baseline + `313` v2.0 + `209` v2.0-rc2
-- **Static Security Audit:** **`56`** First-Party-Dateien, **`0` Fehler, `0` Warnungen**
+- **Gesamt Luau kompiliert:** **`73`** Dateien (`66` `src/` + `6` `tests/` + `1` `scripts/studio-setup.luau`)
+- **Automatisierte Luau-0.748-VM-Tests:** **`594 / 594` PASS (`0` FAILED)** — `55` Baseline + `313` v2.0 + `209` v2.0-rc2 + **`17` v2.0-rc3 End-to-End Studio-Hotfix**
+- **Static Security Audit:** **`56` First-Party + `10` Vendor-Dateien + `50` Remote-Keys + `8` Client-Controller**, **`0` Fehler, `0` Warnungen**
 - **Strict Type Check (`luau-analyze --mode=strict`):** `9 / 9` reine Module, `0` TypeErrors
-- **StyLua 2.6.0:** `0` Format-Abweichungen (Vendor ausgeschlossen)
+- **RBXLX Place (`releases/StealAndSurvive2027.rbxlx`):** **`94` Instanzen, `66` Scripts** inkl. eingebetteter `SS27_StarterSafeZone` (`420×12×420` `StarterSafeFloor` + `StarterSpawnLocation`, `ModelStreamingMode=Persistent`), `StreamingEnabled=false`, strikte `<float>`-Tags, `0` untrusted Tokens!
 - **Content-Katalog:** **`100`** einzigartige Kreaturen (`300` Evolutionsnamen, **`24`** `BodyShape`-Silhouetten, **`10`** `AnimStyle`s inkl. `coil`/`stalk`, **`0`** fehlende `NativeCreatures`), `10` Raritäten (`100,0%`), `12` Mutationen (`1×→10×`), `12` Welten (`PlaceId=0`, Start Place = `8` Plots, `12/12` Wetter-Presets!), `36` Server-Events (**`5` 3-Phasen-Koop-Bosse**), `6` Easter Eggs, `7` Welt-Ressourcen, `12` Zero-RNG-Crafting-Rezepte, `12` Sprachen (`ar` RTL, je `24` Keys)
 - **Client UI & Input:** **`12` vollständige Modal-Panels** (scrollbares Mobile-Bottom-Dock, `MinTouchSize >= 48px`, **0 tote Buttons!**) + volle **Gamepad-Controller-Steuerung** (`LB/RB`, `B`, `X`, `Y`, `L2`, `DPad`, Live-Glyphs)
 - **Save Schema:** **v4** (Inv-Cap `200`, `Favorite`, `TotalPvpLosses`, `InventorySortMode`, `LastVisitedWorld`, Outage-Snapshot-Buffer, DSGVO RTBF)

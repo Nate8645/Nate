@@ -1,5 +1,49 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[2.0.0-rc3]` — 2026-12-04 (CRITICAL STUDIO HOTFIX — World Floor, Boot Hang, Client Remotes & Security Audit)
+
+### Ursache des echten Roblox-Studio-`F5`-Problems (`v2.0.0-rc1` Log) — 100 % aufgeklärt & behoben
+1. **Server-Boot-Hänger direkt nach `DataService.Init` (`CrossServerService.luau:971`):**
+   - `local canCloud = pcall(function() return ... and PlaceId > 0 end)` verwarf den **2. Rückgabewert** von `pcall`! Dadurch war `canCloud` in unveröffentlichtem Studio (`PlaceId == 0`) **immer `true`**, `useMemoryBackend` wurde `false`, und `CrossServerService.Init()` rief **`MessagingService:SubscribeAsync` 3× synchron auf dem Haupt-Boot-Thread** *vor* `WorldBuilder.Build()` auf.
+   - **Fix:** Beide Rückgabewerte (`okCheck, canCloud`) auswerten, `not RunService:IsStudio()` + `placeId > 0` erzwingen, und Live-Cloud-Subscriptions in `task.spawn(...)` asynchron ausführen — Cloud-Latenz kann `WorldBuilder.Build()` **nie wieder blockieren**.
+2. **Leerer `Workspace` im exportierten `.rbxlx` (`scripts/build-rbxlx.py` & `default.project.json`):**
+   - Zuvor enthielt `<Item class="Workspace">` weder Boden noch `SpawnLocation`, sodass Spieler auf Frame 0 ins Leere spawnten und endlos fielen.
+   - **Fix:** Festes, verankertes, persistentes Model **`SS27_StarterSafeZone`** (`ModelStreamingMode = Persistent [2]`) direkt in `releases/StealAndSurvive2027.rbxlx` eingebettet:
+     - `StarterSafeFloor` (`420 × 12 × 420` Slate Block, Top `Y = -0.25`, `Anchored = true`, `CanCollide = true`, permanent als Sub-Floor unter `MainIslandSlab` `Y = 0.0` erhalten — kein Z-Fighting!)
+     - `StarterCenterPad` (`88 × 0.4 × 88` SmoothPlastic Orientierungsfläche im Studio-Edit-Mode)
+     - `StarterSpawnLocation` (`12 × 1 × 12` `SpawnLocation` bei `(0, 0.25, 34)`, `Anchored = true`, `CanCollide = true`, `Enabled = true`, `Neutral = true`, `Duration = 0`)
+     - `StarterSpawnGlowFrame` (Neon-Rahmen im Edit-Mode)
+   - **`Workspace.StreamingEnabled = false`** im kompakten 400×400-Start-Place (verhindert Durchfallen durch noch nicht gestreamte Plot-Böden bei Radius `138` Studs!), plus **`ModelStreamingMode.Persistent`** & **`RequestStreamAroundAsync`** als doppelte Absicherung.
+   - **XML `<float>`-Fix (`build-rbxlx.py`):** `FallenPartsDestroyHeight`, `CharacterWalkSpeed`, `CharacterJumpPower`, `CameraMaxZoomDistance`, `CameraMinZoomDistance` werden jetzt strikt als `<float>` (nicht `<int>`) exportiert.
+3. **Alle 8 Basen sofort sichtbar (`WorldBuilder.luau`):**
+   - `PlotPad_1..8` (`50 × 0.8 × 54`, `Anchored = true`, `CanCollide = true`, Neon-Rand, 4 Eck-Pylone, `BASE PLOT #N` Billboard) werden bereits beim Weltbau erzeugt — auch unbesetzte Plots 2–8 sind im Solo-Test (`F5`) sofort sichtbar & begehbar!
+   - `WorldBuilder.Build()` erhält `SS27_StarterSafeZone` dauerhaft (und erzeugt bei Rojo-Sync ohne `.rbxlx`-Safe-Zone automatisch `SafetySubFloor/BackupArenaFloor`).
+   - `SAFE_SPAWN_Y_OFFSET = 5.5` (sauberer Abstand über `FloorSlab_1` für R15/Rthro-Avatare), `LobbySpawn.Enabled = true`.
+4. **Boot-Gate, Safe-Teleport & Under-Map-Respawn-Watchdog (`init.server.luau`, `BaseService.luau`, `EventService.luau`):**
+   - Frühe Spieler werden auf dem sicheren Starter-Pad gehalten (`holdEarlyCharacterOnSafePad`), bis `isWorldReady == true`.
+   - Automatischer Notfall-Boden (`ensureEmergencyFloorIfMissing`), falls ein leerer Place ohne Safe-Zone geladen wird.
+   - **`BaseService.SafeTeleportCharacter()`:** funktioniert auch bei `Character.PrimaryPart == nil` (`HumanoidRootPart`-Fallback), ruft `RequestStreamAroundAsync`, setzt `AssemblyLinearVelocity` & `AssemblyAngularVelocity` auf `Vector3.zero`, erholt `Humanoid:ChangeState(GettingUp)`, gewährt `TeleportGrace` und richtet den Spieler Richtung Central Nexus aus.
+   - **Kontinuierlicher 4-Hz Void-Rescue-Watchdog (`stepVoidRescueWatchdog`):** fängt Spieler bei `Y < -20` (`VOID_RESCUE_Y`) oder radialem Abdriften `> 250` Studs sofort auf und setzt sie sicher auf ihrer Home-Base / `LobbySpawn` ab (inkl. Toast & Audit-Log `VOID_RESCUE`).
+   - **Detaillierte Service-Boot-Logs (`bootStep`):** jeder einzelne Service loggt `[START]` / `[OK]` / `[ERROR]` inkl. Millisekunden in Studio Output.
+5. **5 kaputte Remote-Namen + 6 fehlende Controller-Methoden im Client (`src/client/init.client.luau`, `v2.0.0-rc2`-Regression!):**
+   - Behobene Remote-Namen: `DashRequest → RequestDash`, `ApplyBaseTheme → ApplyTheme`, `ToggleDecor → ToggleDecoration`, `UpdateSetting → UpdateSettings`, `PlaySound → SoundEvent`.
+   - Neu verdrahtet: `RequestState` (sofortiger Initial-Sync!), `EquipAudioMood`, `VisualEffect`, `Celebration`, `ServerMissionUpdate`, `UpdateHomeGuideBeam`, `SetActiveEventId`.
+   - Behobene Controller-Aufrufe: `VisualEffectsController.Start → Init(screenGui)`, `PlayDashBurst → HandleServerEffect("DashBurst", nil)`, `SetSettings → SetLowGraphics + SetCameraShake`, `PlayRaidAlarmEffect → TriggerCameraShake`, `OnSoundCue` entfernt, `SoundController.SetSettings(music, SfxEnabled) → ApplySettings(SfxVolume, MusicEnabled)`.
+   - `src/ui/Theme.luau`: `Theme.FromRGBArray(nil)` sicher auf Weiß abgefangen.
+   - Zeitgestempelte Client-Boot-Logs (`clientStep`) für alle 7 Controller.
+6. **Sofortiger Offline-Studio-DataStore-Modus (`DataService.luau`):**
+   - Bei unveröffentlichten `.rbxlx`-Dateien in Studio (`IsStudio() and PlaceId == 0`) schaltet `DataService.Init(false)` ohne blockierenden DataStore-Netzwerkprobe sofort in den lokalen, Session-gelockten Studio-Mock-Speicher (`LocalStudioMock`). Bei veröffentlichten Places (`PlaceId > 0`) bleibt `ProfileStore` voll aktiv.
+7. **Sicherheits-Forensik & Audit (`scripts/static-security-audit.py`, `SECURITY.md`):**
+   - Bestätigt: **0 Vorkommen** von `5457969659` (`0x1455201FB`), `257460689`, `5654704133`, `257463543`, `loadcatalogitems`, `SkyboxInserter`, numerischem `require(<id>)`, `InsertService`, `GetObjects`, `loadstring`, `HttpGet` oder `getfenv`/`setfenv` im gesamten Repo (`v2.0.0-rc1`, `rc2`, `rc3`) inkl. `.rbxlx`!
+   - Die Meldungen stammen aus **lokalen Roblox Studio Cloud Plugins** des Test-PCs (`cloud_<PluginId>`):
+     - **`5654704133` (*Load Catalog Items* von `@IAVT_FVL`)** → lädt `5457969659` (`0x1455201FB`), im Roblox DevForum als kompromittiertes Fake-Replica-Plugin mit Backdoor-`Weld`-Skript gemeldet — **unbedingt sofort deinstallieren!**
+     - **`257463543` (*Skybox Inserter* von `@EchoReaper`)** → lädt `257460689` (Skyboxes-Plugin, nicht Teil dieses Spiels).
+   - `static-security-audit.py` erweitert um: `NO_NUMERIC_REQUIRE`, `NO_INSERT_SERVICE`, `NO_HTTP_GET`, `PCALL_DROPPED_RETURN`, Vendor-Backdoor-Scan, Cross-File-Prüfung aller `Remotes.Names.*` & aller Client-Controller-Methoden; `build-rbxlx.py` prüft `.rbxlx` zusätzlich auf Safe-Zone, `<float>`-Tags & verbotene Muster.
+8. **Neue Hotfix-Test-Suite (`tests/run_v2_rc3_hotfix_suite.luau` — `+17` Tests → `594 / 594 PASS`):**
+   - Führt erstmals **echtes `init.server.luau` + echtes `init.client.luau` End-to-End** zusammen mit striktem `WaitForChild(string)` in Luau `0.748` aus (inkl. aller 12 S2C-Events, aller 12 UI-Panels, Tastatur-Shortcuts `Q/B/F/C/1/Esc`, `CrossServerService`-Studio-Guard, `DataService`-Offline-Guard, 8 `PlotPad`s, `PrimaryPart == nil`-Teleport & Void-Rescue).
+
+---
+
 ## `[2.0.0-rc2]` — 2026-12-04 (Phase 4: GLOBAL PRODUCTION & LAUNCH EDITION)
 
 ### Hinzugefügt & Behoben (ALLE offenen Feature-Blocker `B4`, `B5`, `B8`, `B10` geschlossen!)

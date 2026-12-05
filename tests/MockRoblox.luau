@@ -149,15 +149,36 @@ local UDimLib = {
 		return { Scale = s or 0, Offset = o or 0 }
 	end,
 }
+local UDim2MT = {}
+local function makeUDim2(xs, xo, ys, yo)
+	return setmetatable(
+		{ X = { Scale = xs or 0, Offset = xo or 0 }, Y = { Scale = ys or 0, Offset = yo or 0 } },
+		UDim2MT
+	)
+end
+UDim2MT.__add = function(a, b)
+	return makeUDim2(
+		a.X.Scale + b.X.Scale,
+		a.X.Offset + b.X.Offset,
+		a.Y.Scale + b.Y.Scale,
+		a.Y.Offset + b.Y.Offset
+	)
+end
+UDim2MT.__sub = function(a, b)
+	return makeUDim2(
+		a.X.Scale - b.X.Scale,
+		a.X.Offset - b.X.Offset,
+		a.Y.Scale - b.Y.Scale,
+		a.Y.Offset - b.Y.Offset
+	)
+end
 local UDim2Lib = {
-	new = function(xs, xo, ys, yo)
-		return { X = { Scale = xs or 0, Offset = xo or 0 }, Y = { Scale = ys or 0, Offset = yo or 0 } }
-	end,
+	new = makeUDim2,
 	fromOffset = function(x, y)
-		return { X = { Scale = 0, Offset = x or 0 }, Y = { Scale = 0, Offset = y or 0 } }
+		return makeUDim2(0, x or 0, 0, y or 0)
 	end,
 	fromScale = function(x, y)
-		return { X = { Scale = x or 0, Offset = 0 }, Y = { Scale = y or 0, Offset = 0 } }
+		return makeUDim2(x or 0, 0, y or 0, 0)
 	end,
 }
 local ColorSequenceLib = {
@@ -237,6 +258,9 @@ local function createInstance(className, name)
 		Visible = true,
 		WalkSpeed = 20,
 		AssemblyLinearVelocity = Vector3Lib.new(0, 0, 0),
+		AssemblyAngularVelocity = Vector3Lib.new(0, 0, 0),
+		Anchored = false,
+		CanCollide = true,
 	}
 
 	if className == "RemoteEvent" then
@@ -250,6 +274,9 @@ local function createInstance(className, name)
 		props.MouseLeave = newSignal()
 		props.MouseButton1Down = newSignal()
 		props.MouseButton1Up = newSignal()
+	elseif className == "TextBox" then
+		props.FocusLost = newSignal()
+		props.Focused = newSignal()
 	elseif className == "Sound" then
 		props.Ended = newSignal()
 		props.IsPlaying = false
@@ -282,6 +309,10 @@ local function createInstance(className, name)
 		return nil
 	end
 	function methods:WaitForChild(childName, _timeout)
+		-- Mirrors real Roblox Engine: WaitForChild(nil) or non-string throws immediately!
+		if type(childName) ~= "string" then
+			error(`Unable to cast value to string in WaitForChild (got {type(childName)})`)
+		end
 		return methods.FindFirstChild(self, childName)
 	end
 	function methods:GetChildren()
@@ -323,12 +354,18 @@ local function createInstance(className, name)
 		if props.PrimaryPart then
 			props.PrimaryPart.CFrame = cf
 			props.PrimaryPart.Position = cf.Position
+		else
+			local hrp = methods.FindFirstChild(self, "HumanoidRootPart")
+			if hrp then
+				hrp.CFrame = cf
+				hrp.Position = cf.Position
+			end
 		end
 	end
 	function methods:GetPropertyChangedSignal(_prop)
 		return newSignal()
 	end
-	function methods:FireClient(...)
+	function methods:FireClient(_targetPlayer, ...)
 		if props.OnClientEvent then
 			props.OnClientEvent:Fire(...)
 		end
@@ -339,8 +376,13 @@ local function createInstance(className, name)
 		end
 	end
 	function methods:FireServer(...)
+		props._lastServerFire = { ... }
+		props._serverFireCount = (props._serverFireCount or 0) + 1
 		if props.OnServerEvent then
-			props.OnServerEvent:Fire(...)
+			local sender = props._mockSender
+			if sender then
+				props.OnServerEvent:Fire(sender, ...)
+			end
 		end
 	end
 	function methods:Play()
@@ -566,6 +608,18 @@ function MockRoblox.CreateEnvironment()
 			Play = function() end,
 		}
 	end
+
+	local uisSvc = makeService("UserInputService")
+	uisSvc.InputBegan = newSignal()
+	uisSvc.InputEnded = newSignal()
+	uisSvc.GamepadConnected = newSignal()
+	uisSvc.GamepadDisconnected = newSignal()
+	uisSvc.TouchEnabled = false
+	uisSvc.KeyboardEnabled = true
+	uisSvc.GamepadEnabled = false
+	function uisSvc:GetGamepadConnected()
+		return false
+	end
 	function tweenSvc:SmoothDamp(current, target, velocity, smoothTime, maxSpeed, dt)
 		local st = math.max(0.0001, smoothTime or 0.1)
 		local delta = dt or 0.016
@@ -586,11 +640,12 @@ function MockRoblox.CreateEnvironment()
 	local runSvc = makeService("RunService")
 	runSvc.Heartbeat = newSignal()
 	runSvc.RenderStepped = newSignal()
+	runSvc._isStudio = false
 	function runSvc:IsRunning()
 		return true
 	end
 	function runSvc:IsStudio()
-		return false
+		return runSvc._isStudio == true
 	end
 	function runSvc:IsClient()
 		return false
@@ -748,6 +803,13 @@ function MockRoblox.CreateEnvironment()
 		function p:SetFriendForTesting(otherUserId, isFriend)
 			p._friends[otherUserId] = isFriend == true
 		end
+		p._streamRequests = {}
+		function p:RequestStreamAroundAsync(targetPos)
+			table.insert(p._streamRequests, targetPos)
+		end
+
+		local pgui = createInstance("PlayerGui", "PlayerGui")
+		pgui.Parent = p
 
 		local char = createInstance("Model", name)
 		local hrp = createInstance("Part", "HumanoidRootPart")
@@ -756,6 +818,10 @@ function MockRoblox.CreateEnvironment()
 		hrp.Parent = char
 		local hum = createInstance("Humanoid", "Humanoid")
 		hum.WalkSpeed = 20
+		hum._lastState = nil
+		function hum:ChangeState(st)
+			hum._lastState = st
+		end
 		hum.Parent = char
 		char.PrimaryPart = hrp
 		char.Parent = ws
@@ -793,10 +859,31 @@ function MockRoblox.CreateEnvironment()
 				parent = child
 			end
 			local leafName = parts[#parts]
-			local inst = createInstance(entry.className, leafName)
-			inst.Source = entry.source
-			inst.Parent = parent
+			local existing = parent:FindFirstChild(leafName)
+			if existing and existing.ClassName == "Folder" and entry.className ~= "Folder" then
+				existing.ClassName = entry.className
+				existing.Source = entry.source
+			else
+				local inst = createInstance(entry.className, leafName)
+				inst.Source = entry.source
+				inst.Parent = parent
+			end
 		end
+	end
+
+	local function runScript(scriptInst)
+		assert(
+			type(scriptInst) == "table"
+				and (scriptInst.ClassName == "Script" or scriptInst.ClassName == "LocalScript"),
+			`Invalid script target: {tostring(scriptInst)}`
+		)
+		local chunk, err = loadstring(scriptInst.Source, `@{scriptInst.Name}.luau`)
+		if not chunk then
+			error(`Syntax error compiling {scriptInst.Name}: {tostring(err)}`)
+		end
+		local sEnv = setmetatable({ script = scriptInst }, { __index = customEnv })
+		setfenv(chunk, sEnv)
+		return chunk()
 	end
 
 	return {
@@ -804,9 +891,16 @@ function MockRoblox.CreateEnvironment()
 		workspace = ws,
 		env = customEnv,
 		require = rbxRequire,
+		runScript = runScript,
 		mountSourceTree = mountSourceTree,
 		addMockPlayer = addMockPlayer,
 		removeMockPlayer = removeMockPlayer,
+		getDelayedTasks = function()
+			return delayedTasks
+		end,
+		clearDelayedTasks = function()
+			table.clear(delayedTasks)
+		end,
 		getWarns = function()
 			return capturedWarns
 		end,

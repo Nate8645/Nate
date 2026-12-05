@@ -243,9 +243,23 @@ local function spawnSecretPortalVisual()
 	prompt.Parent = portal
 	prompt.Triggered:Connect(function(player: Player)
 		local char = player.Character
-		if char and char.PrimaryPart then
-			SecurityService.GrantTeleportGrace(player.UserId, 2.0)
-			char:PivotTo(CFrame.new(WorldBuilder.GetSecretIslandSpawn()))
+		if not char then
+			return
+		end
+		local hrp = char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart
+		if hrp and hrp:IsA("BasePart") then
+			local dest = WorldBuilder.GetSecretIslandSpawn()
+			pcall(function()
+				local reqFn = (player :: any).RequestStreamAroundAsync
+				if type(reqFn) == "function" then
+					reqFn(player, dest)
+				end
+				local anyHrp: any = hrp
+				anyHrp.AssemblyLinearVelocity = Vector3.zero
+				anyHrp.AssemblyAngularVelocity = Vector3.zero
+			end)
+			SecurityService.GrantTeleportGrace(player.UserId, 2.5)
+			char:PivotTo(CFrame.new(dest))
 			if callbacks.OnToast then
 				callbacks.OnToast(
 					player.UserId,
@@ -490,9 +504,16 @@ function EventService.EndEvent(bossDefeated: boolean?)
 		for _, player in ipairs(Players:GetPlayers()) do
 			local pos = SecurityService.GetCharacterPosition(player)
 			if pos and pos.Y > Constants.SECRET_ISLAND_HEIGHT - 20 then
-				if player.Character and player.Character.PrimaryPart then
-					SecurityService.GrantTeleportGrace(player.UserId, 2.0)
-					player.Character:PivotTo(CFrame.new(0, 5, 32))
+				local char = player.Character
+				local hrp = if char then (char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart) else nil
+				if char and hrp and hrp:IsA("BasePart") then
+					pcall(function()
+						local anyHrp: any = hrp
+						anyHrp.AssemblyLinearVelocity = Vector3.zero
+						anyHrp.AssemblyAngularVelocity = Vector3.zero
+					end)
+					SecurityService.GrantTeleportGrace(player.UserId, 2.5)
+					char:PivotTo(WorldBuilder.GetSafeSpawnCFrame())
 				end
 			end
 		end

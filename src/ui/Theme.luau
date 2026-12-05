@@ -46,7 +46,10 @@ local Theme = {
 	MinTouchSize = 48,
 }
 
-function Theme.FromRGBArray(rgb: { number }): Color3
+function Theme.FromRGBArray(rgb: { number }?): Color3
+	if type(rgb) ~= "table" then
+		return Color3.fromRGB(255, 255, 255)
+	end
 	return Color3.fromRGB(rgb[1] or 255, rgb[2] or 255, rgb[3] or 255)
 end
 

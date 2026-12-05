@@ -1,34 +1,187 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Workspace" referent="RBX000000014BDC97E8">
+	<Item class="Workspace" referent="RBX00000001A0A53492">
 		<Properties>
 			<string name="Name">Workspace</string>
 			<bool name="FilteringEnabled">true</bool>
 			<float name="Gravity">196.2</float>
-			<bool name="StreamingEnabled">true</bool>
+			<bool name="StreamingEnabled">false</bool>
 			<int name="StreamingMinRadius">96</int>
 			<int name="StreamingTargetRadius">512</int>
-			<int name="FallenPartsDestroyHeight">-250</int>
+			<float name="FallenPartsDestroyHeight">-250</float>
 		</Properties>
+		<Item class="Model" referent="RBX00000002C7B13A6A">
+			<Properties>
+				<string name="Name">SS27_StarterSafeZone</string>
+				<token name="ModelStreamingMode">2</token>
+			</Properties>
+			<Item class="Part" referent="RBX000000033B84DF01">
+				<Properties>
+					<string name="Name">StarterSafeFloor</string>
+					<bool name="Anchored">true</bool>
+					<bool name="CanCollide">true</bool>
+					<bool name="CanQuery">true</bool>
+					<bool name="CanTouch">true</bool>
+					<bool name="CastShadow">true</bool>
+					<bool name="Locked">true</bool>
+					<float name="Transparency">0</float>
+					<float name="Reflectance">0</float>
+					<token name="Material">800</token>
+					<token name="shape">1</token>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<Color3uint8 name="Color3uint8">4279507502</Color3uint8>
+					<Vector3 name="size">
+						<X>420</X>
+						<Y>12</Y>
+						<Z>420</Z>
+					</Vector3>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-6.25</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Part" referent="RBX0000000436CFA9EF">
+				<Properties>
+					<string name="Name">StarterCenterPad</string>
+					<bool name="Anchored">true</bool>
+					<bool name="CanCollide">true</bool>
+					<bool name="CanQuery">true</bool>
+					<bool name="CanTouch">true</bool>
+					<bool name="CastShadow">false</bool>
+					<bool name="Locked">true</bool>
+					<float name="Transparency">0</float>
+					<token name="Material">272</token>
+					<token name="shape">1</token>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<Color3uint8 name="Color3uint8">4280166986</Color3uint8>
+					<Vector3 name="size">
+						<X>88</X>
+						<Y>0.4</Y>
+						<Z>88</Z>
+					</Vector3>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.35</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="SpawnLocation" referent="RBX0000000528B1DFE3">
+				<Properties>
+					<string name="Name">StarterSpawnLocation</string>
+					<bool name="Anchored">true</bool>
+					<bool name="CanCollide">true</bool>
+					<bool name="CanQuery">true</bool>
+					<bool name="CanTouch">true</bool>
+					<bool name="CastShadow">false</bool>
+					<bool name="Enabled">true</bool>
+					<bool name="Neutral">true</bool>
+					<bool name="AllowTeamChangeOnTouch">false</bool>
+					<int name="Duration">0</int>
+					<float name="Transparency">0.15</float>
+					<token name="Material">288</token>
+					<token name="shape">1</token>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<Color3uint8 name="Color3uint8">4280736511</Color3uint8>
+					<Vector3 name="size">
+						<X>12</X>
+						<Y>1</Y>
+						<Z>12</Z>
+					</Vector3>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.25</Y>
+						<Z>34</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Part" referent="RBX000000061211CF00">
+				<Properties>
+					<string name="Name">StarterSpawnGlowFrame</string>
+					<bool name="Anchored">true</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="CanQuery">false</bool>
+					<bool name="CanTouch">false</bool>
+					<bool name="CastShadow">false</bool>
+					<float name="Transparency">0.3</float>
+					<token name="Material">288</token>
+					<token name="shape">1</token>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<Color3uint8 name="Color3uint8">4290792191</Color3uint8>
+					<Vector3 name="size">
+						<X>14.5</X>
+						<Y>0.35</Y>
+						<Z>14.5</Z>
+					</Vector3>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.1</Y>
+						<Z>34</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
 	</Item>
-	<Item class="ReplicatedStorage" referent="RBX0000000220B0D340">
+	<Item class="ReplicatedStorage" referent="RBX00000007E5165CC7">
 		<Properties>
 			<string name="Name">ReplicatedStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX0000000337F090AB">
+		<Item class="Folder" referent="RBX00000008BE65EE5A">
 			<Properties>
 				<string name="Name">Shared</string>
 			</Properties>
-			<Item class="Folder" referent="RBX00000004FE252360">
+			<Item class="Folder" referent="RBX000000094AC8828D">
 				<Properties>
 					<string name="Name">Config</string>
 				</Properties>
-				<Item class="Folder" referent="RBX0000000554EF23CA">
+				<Item class="Folder" referent="RBX0000000AE4263122">
 					<Properties>
 						<string name="Name">CreaturePacks</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX0000000672F6A625">
+					<Item class="ModuleScript" referent="RBX0000000BFCDF0FDB">
 						<Properties>
 							<string name="Name">Pack02_Realms</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -376,7 +529,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000071ABC489B">
+					<Item class="ModuleScript" referent="RBX0000000CBB1499B7">
 						<Properties>
 							<string name="Name">Pack03_Cosmos</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -728,7 +881,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000888D5A5D7">
+					<Item class="ModuleScript" referent="RBX0000000D227A77F0">
 						<Properties>
 							<string name="Name">Pack04_WavesAndSkies</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1086,7 +1239,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000092B097C5B">
+					<Item class="ModuleScript" referent="RBX0000000ED50E2FEC">
 						<Properties>
 							<string name="Name">Pack05_CyberAndRuins</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1465,7 +1618,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000AC2AE8654">
+					<Item class="ModuleScript" referent="RBX0000000FDC46CEEE">
 						<Properties>
 							<string name="Name">Pack06_LunarAndVoid</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1846,7 +1999,7 @@ return PACK
 						</Properties>
 					</Item>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000B36EC4A1E">
+				<Item class="ModuleScript" referent="RBX00000010E1892C70">
 					<Properties>
 						<string name="Name">AudioConfig</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2058,7 +2211,7 @@ return table.freeze(SOUNDS)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000CA9DA397A">
+				<Item class="ModuleScript" referent="RBX00000011F8D04E80">
 					<Properties>
 						<string name="Name">Crafting</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2347,7 +2500,7 @@ return table.freeze(Crafting)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000D0DFCDB08">
+				<Item class="ModuleScript" referent="RBX00000012170BD2D9">
 					<Properties>
 						<string name="Name">Creatures</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2909,7 +3062,7 @@ return Creatures
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000EAC2A3ADF">
+				<Item class="ModuleScript" referent="RBX00000013CECD5971">
 					<Properties>
 						<string name="Name">Events</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3514,7 +3667,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000F36FA52D7">
+				<Item class="ModuleScript" referent="RBX0000001444E8DFA1">
 					<Properties>
 						<string name="Name">Localization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4022,7 +4175,7 @@ return table.freeze(Localization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000010AB680E86">
+				<Item class="ModuleScript" referent="RBX0000001597729DBA">
 					<Properties>
 						<string name="Name">Monetization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4318,7 +4471,7 @@ return table.freeze(Monetization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000115D6F1820">
+				<Item class="ModuleScript" referent="RBX0000001663D7FCCE">
 					<Properties>
 						<string name="Name">Quests</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4617,7 +4770,7 @@ return table.freeze(Quests)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001215C15A6C">
+				<Item class="ModuleScript" referent="RBX00000017D99353E1">
 					<Properties>
 						<string name="Name">Rarities</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4867,7 +5020,7 @@ return table.freeze(Rarities)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000013AD5A9570">
+				<Item class="ModuleScript" referent="RBX0000001838EA2828">
 					<Properties>
 						<string name="Name">Seasons</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4974,7 +5127,7 @@ return table.freeze(Seasons)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001433163AB5">
+				<Item class="ModuleScript" referent="RBX0000001957132B37">
 					<Properties>
 						<string name="Name">Upgrades</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5354,7 +5507,7 @@ return table.freeze(Upgrades)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000015C5076DA4">
+				<Item class="ModuleScript" referent="RBX0000001AA744BB2D">
 					<Properties>
 						<string name="Name">Worlds</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5763,11 +5916,11 @@ return table.freeze(Worlds)
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000162E7F5F23">
+			<Item class="Folder" referent="RBX0000001B5F699754">
 				<Properties>
 					<string name="Name">Net</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000017BC4BD67E">
+				<Item class="ModuleScript" referent="RBX0000001CA12A2DD8">
 					<Properties>
 						<string name="Name">Remotes</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5892,11 +6045,11 @@ return Remotes
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001873154B45">
+			<Item class="Folder" referent="RBX0000001D83CAF529">
 				<Properties>
 					<string name="Name">Procedural</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000019D7E38EF9">
+				<Item class="ModuleScript" referent="RBX0000001E5DD0EBB4">
 					<Properties>
 						<string name="Name">CreatureModelBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7297,11 +7450,11 @@ return CreatureModelBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001A2713996B">
+			<Item class="Folder" referent="RBX0000001FEF88FCF7">
 				<Properties>
 					<string name="Name">Util</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001B2F76855B">
+				<Item class="ModuleScript" referent="RBX00000020B3932EF6">
 					<Properties>
 						<string name="Name">BudgetTracker</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7661,7 +7814,7 @@ return BudgetTracker
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001C748AA094">
+				<Item class="ModuleScript" referent="RBX00000021C656FA08">
 					<Properties>
 						<string name="Name">EconomyCalc</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8005,7 +8158,7 @@ return EconomyCalc
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001D872985DC">
+				<Item class="ModuleScript" referent="RBX00000022EAC8B325">
 					<Properties>
 						<string name="Name">MathUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8142,7 +8295,7 @@ return MathUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001E0CEFC53A">
+				<Item class="ModuleScript" referent="RBX0000002359EFDE74">
 					<Properties>
 						<string name="Name">ObjectPool</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8283,7 +8436,7 @@ return ObjectPool
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001F1A6FBC88">
+				<Item class="ModuleScript" referent="RBX00000024B83F6EF2">
 					<Properties>
 						<string name="Name">Resilience</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8749,7 +8902,7 @@ return Resilience
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000020DAC0F885">
+				<Item class="ModuleScript" referent="RBX000000257765AEF0">
 					<Properties>
 						<string name="Name">Sanitizer</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8860,11 +9013,11 @@ return Sanitizer
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000211C124621">
+			<Item class="Folder" referent="RBX0000002652D201FC">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000022E561AF42">
+				<Item class="ModuleScript" referent="RBX0000002767745C84">
 					<Properties>
 						<string name="Name">Option</string>
 						<ProtectedString name="Source"><![CDATA[-- Option
@@ -9359,7 +9512,7 @@ return (Option :: any) :: {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000023EC032AC0">
+				<Item class="ModuleScript" referent="RBX0000002840DDDA68">
 					<Properties>
 						<string name="Name">PID</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -9560,7 +9713,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000024C49C8D01">
+				<Item class="ModuleScript" referent="RBX0000002946C55EA4">
 					<Properties>
 						<string name="Name">Shake</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -10098,7 +10251,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002599C7EC9A">
+				<Item class="ModuleScript" referent="RBX0000002AEB1EA92D">
 					<Properties>
 						<string name="Name">Signal</string>
 						<ProtectedString name="Source"><![CDATA[-- -----------------------------------------------------------------------------
@@ -10536,7 +10689,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000026F596E1FB">
+				<Item class="ModuleScript" referent="RBX0000002B24A3A286">
 					<Properties>
 						<string name="Name">spr</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -11380,7 +11533,7 @@ return table.freeze(spr)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000270F7F2FAF">
+				<Item class="ModuleScript" referent="RBX0000002CB7EAFED8">
 					<Properties>
 						<string name="Name">Spring</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -11483,7 +11636,7 @@ return Spring
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000028D7BE0750">
+				<Item class="ModuleScript" referent="RBX0000002DA15B48CD">
 					<Properties>
 						<string name="Name">TableUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -12427,7 +12580,7 @@ return TableUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000029FBD6E21B">
+				<Item class="ModuleScript" referent="RBX0000002E65E6865C">
 					<Properties>
 						<string name="Name">TaskQueue</string>
 						<ProtectedString name="Source"><![CDATA[-- TaskQueue
@@ -12530,7 +12683,7 @@ return TaskQueue
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002A543E118E">
+				<Item class="ModuleScript" referent="RBX0000002F842C509E">
 					<Properties>
 						<string name="Name">Trove</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13324,7 +13477,7 @@ return {
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBX0000002BC1CD05F1">
+			<Item class="ModuleScript" referent="RBX00000030A45A4E3F">
 				<Properties>
 					<string name="Name">Constants</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -13337,7 +13490,7 @@ return {
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "2.0.0-rc2",
+	GAME_VERSION = "2.0.0-rc3",
 	DATA_SCHEMA_VERSION = 4,
 	DATASTORE_NAME = "StealAndSurvive2027_PlayerData_v1", -- preserved key prefix for seamless v1->v2->v3->v4 migration!
 	LEADERBOARD_STORE_ENERGY = "StealAndSurvive2027_LB_Energy_v1",
@@ -13357,6 +13510,11 @@ local Constants = {
 	SECRET_ISLAND_HEIGHT = 175,
 	SECRET_ISLAND_POS_X = 0,
 	SECRET_ISLAND_POS_Z = 0,
+	VOID_RESCUE_Y = -20, -- Rescue characters long before FallenPartsDestroyHeight (-250)
+	VOID_MAX_RADIAL_DISTANCE = 250, -- Rescue characters pushed outside the outer island edge
+	SAFE_SPAWN_Y_OFFSET = 5.5, -- Safe clearance above FloorSlab_1 top (Y=1.25) for tall R15 avatars
+	SAFE_LOBBY_SPAWN_Y = 6.0,
+	SAFE_LOBBY_SPAWN_Z = 34,
 	TOTAL_WORLDS = 12,
 	ACTIVE_FLAGSHIP_WORLDS = 3,
 
@@ -13493,7 +13651,7 @@ return table.freeze(Constants)
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX0000002CCB76D7F0">
+			<Item class="ModuleScript" referent="RBX00000031491A6CCB">
 				<Properties>
 					<string name="Name">Types</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -13843,11 +14001,11 @@ return {}
 				</Properties>
 			</Item>
 		</Item>
-		<Item class="Folder" referent="RBX0000002D2BDBA5F1">
+		<Item class="Folder" referent="RBX00000032BC4EB4A7">
 			<Properties>
 				<string name="Name">UI</string>
 			</Properties>
-			<Item class="ModuleScript" referent="RBX0000002E62038C7A">
+			<Item class="ModuleScript" referent="RBX00000033DFD4D887">
 				<Properties>
 					<string name="Name">Components</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -14100,7 +14258,7 @@ return Components
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX0000002FA2EFA27D">
+			<Item class="ModuleScript" referent="RBX00000034EFF4565C">
 				<Properties>
 					<string name="Name">Theme</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -14151,7 +14309,10 @@ local Theme = {
 	MinTouchSize = 48,
 }
 
-function Theme.FromRGBArray(rgb: { number }): Color3
+function Theme.FromRGBArray(rgb: { number }?): Color3
+	if type(rgb) ~= "table" then
+		return Color3.fromRGB(255, 255, 255)
+	end
 	return Color3.fromRGB(rgb[1] or 255, rgb[2] or 255, rgb[3] or 255)
 end
 
@@ -14161,12 +14322,12 @@ return table.freeze(Theme)
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerScriptService" referent="RBX000000302E297E26">
+	<Item class="ServerScriptService" referent="RBX00000035571E0BC8">
 		<Properties>
 			<string name="Name">ServerScriptService</string>
 			<bool name="LoadStringEnabled">false</bool>
 		</Properties>
-		<Item class="Script" referent="RBX000000316F81DEF5">
+		<Item class="Script" referent="RBX0000003637ADD8A3">
 			<Properties>
 				<string name="Name">Server</string>
 				<ProtectedString name="Source"><![CDATA[--!strict
@@ -14220,12 +14381,125 @@ local QuestService = require(Services:WaitForChild("QuestService"))
 
 local WEATHER_CYCLE = { "ClearAurora", "SunbeamHaze", "AuroraSnow", "PrismSpores", "Starfall" }
 local activeWeather = "ClearAurora"
+local bootStartedAt = os.clock()
+local isWorldReady = false
+local bootFailedSteps: { string } = {}
+local lastVoidRescueAt: { [number]: number } = {}
+
+local function bootStep(stepName: string, fn: () -> (), isCritical: boolean?): boolean
+	local t0 = os.clock()
+	print(`[SS27 Boot] [START] {stepName}`)
+	local ok, err = pcall(fn)
+	local elapsedMs = math.floor((os.clock() - t0) * 1000 + 0.5)
+	if ok then
+		print(`[SS27 Boot] [OK]    {stepName} ({elapsedMs} ms)`)
+		return true
+	end
+	table.insert(bootFailedSteps, stepName)
+	warn(`[SS27 Boot] [ERROR] {stepName} ({elapsedMs} ms): {tostring(err)}`)
+	if isCritical then
+		warn(`[SS27 Boot] Critical step '{stepName}' failed — emergency fallback guards stay active.`)
+	end
+	return false
+end
+
+--- Hold any player who joins before WorldBuilder finishes safely on the embedded starter floor
+local function holdEarlyCharacterOnSafePad(char: Model)
+	if isWorldReady then
+		return
+	end
+	local hrp = char:FindFirstChild("HumanoidRootPart") or char:WaitForChild("HumanoidRootPart", 5)
+	if hrp and hrp:IsA("BasePart") and not isWorldReady then
+		pcall(function()
+			hrp.Anchored = true
+			local anyHrp: any = hrp
+			anyHrp.AssemblyLinearVelocity = Vector3.zero
+			anyHrp.AssemblyAngularVelocity = Vector3.zero
+		end)
+		char:PivotTo(WorldBuilder.GetSafeSpawnCFrame())
+		local waitStart = os.clock()
+		while not isWorldReady and (os.clock() - waitStart) < 15 do
+			task.wait(0.05)
+		end
+		if hrp.Parent then
+			pcall(function()
+				hrp.Anchored = false
+			end)
+		end
+	end
+end
+
+local function ensureEmergencyFloorIfMissing()
+	local hasStarter = workspace:FindFirstChild("SS27_StarterSafeZone") ~= nil
+	local worldFolder = workspace:FindFirstChild("SS27_World")
+	local hasNexus = worldFolder ~= nil and worldFolder:FindFirstChild("CentralNexus") ~= nil
+	if hasStarter or hasNexus then
+		return
+	end
+	warn("[SS27 Boot] Emergency floor triggered: no starter floor or CentralNexus found in Workspace!")
+	local fallback = Instance.new("Model")
+	fallback.Name = "SS27_EmergencySafeZone"
+	fallback.Parent = workspace
+
+	local floor = Instance.new("Part")
+	floor.Name = "EmergencyFloor"
+	floor.Size = Vector3.new(420, 12, 420)
+	floor.CFrame = CFrame.new(0, -6, 0)
+	floor.Anchored = true
+	floor.CanCollide = true
+	floor.Color = Color3.fromRGB(22, 28, 48)
+	floor.Material = Enum.Material.Slate
+	floor.Parent = fallback
+
+	local spawnLoc = Instance.new("SpawnLocation")
+	spawnLoc.Name = "EmergencySpawn"
+	spawnLoc.Size = Vector3.new(12, 1, 12)
+	spawnLoc.CFrame = CFrame.new(0, 0.5, 34)
+	spawnLoc.Anchored = true
+	spawnLoc.CanCollide = true
+	spawnLoc.Neutral = true
+	spawnLoc.Enabled = true
+	spawnLoc.Duration = 0
+	spawnLoc.Color = Color3.fromRGB(38, 218, 255)
+	spawnLoc.Material = Enum.Material.Neon
+	spawnLoc.Parent = fallback
+end
+
 local serverIdentity = MatchmakingService.DetectServerIdentity(Constants.MAX_PLAYERS_PER_SERVER)
 
-print(`[SS27 Server] Booting {Constants.GAME_NAME} v{Constants.GAME_VERSION}...`)
+print(
+	`[SS27 Server] Booting {Constants.GAME_NAME} v{Constants.GAME_VERSION} (PlaceId={tostring(
+		(game :: any).PlaceId or 0
+	)}, Type={serverIdentity.ServerType}, Region={serverIdentity.Region})...`
+)
+
+-- Immediately verify a solid safety floor exists even BEFORE services initialize
+ensureEmergencyFloorIfMissing()
+
+-- Hold any early-spawned player character safely on the starter pad until WorldBuilder completes
+local earlyHoldConn = Players.PlayerAdded:Connect(function(p: Player)
+	if isWorldReady then
+		return
+	end
+	if p.Character then
+		task.spawn(holdEarlyCharacterOnSafePad, p.Character)
+	end
+	p.CharacterAdded:Connect(function(c: Model)
+		if not isWorldReady then
+			task.spawn(holdEarlyCharacterOnSafePad, c)
+		end
+	end)
+end)
+for _, p in ipairs(Players:GetPlayers()) do
+	if p.Character and not isWorldReady then
+		task.spawn(holdEarlyCharacterOnSafePad, p.Character)
+	end
+end
 
 -- 1. Provision Remotes
-Remotes.EnsureServerRemotes()
+bootStep("Remotes.EnsureServerRemotes", function()
+	Remotes.EnsureServerRemotes()
+end, true)
 local evStateSync = Remotes.GetServerEvent(Remotes.Names.StateSync)
 local evToast = Remotes.GetServerEvent(Remotes.Names.Toast)
 local evSound = Remotes.GetServerEvent(Remotes.Names.SoundEvent)
@@ -14413,229 +14687,277 @@ local function pushStateToUser(userId: number)
 	end
 end
 
--- 2. Initialize Core Data, Distributed Infra, World & Gameplay Services
-BudgetTracker.Configure({
-	PlayerCountFn = function()
-		return #Players:GetPlayers()
-	end,
-})
-DataService.Init(false)
-LeaderstatsService.Init()
-MatchmakingService.Init()
-MatchmakingService.SetWorldPlaceIds(Worlds.GetPlaceIdMap())
-CrossServerService.Init({
-	OnGlobalAnnouncement = function(msg)
-		local evGlobal = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
-		evGlobal:FireAllClients(msg.Text, msg.Color or { 120, 255, 248 })
-	end,
-	OnMaintenanceNotice = function(_enabled, text)
-		local evGlobal = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
-		evGlobal:FireAllClients(`🛠️ {text}`, { 255, 212, 64 })
-	end,
-})
+-- 2. Initialize Core Data, Distributed Infra, World & Gameplay Services (timed per-service boot logs!)
+bootStep("BudgetTracker.Configure", function()
+	BudgetTracker.Configure({
+		PlayerCountFn = function()
+			return #Players:GetPlayers()
+		end,
+	})
+end)
+
+bootStep("DataService.Init", function()
+	DataService.Init(false)
+end, true)
+
+bootStep("LeaderstatsService.Init", function()
+	LeaderstatsService.Init()
+end)
+
+bootStep("MatchmakingService.Init", function()
+	MatchmakingService.Init()
+	MatchmakingService.SetWorldPlaceIds(Worlds.GetPlaceIdMap())
+end)
+
+bootStep("CrossServerService.Init", function()
+	CrossServerService.Init({
+		OnGlobalAnnouncement = function(msg)
+			local evGlobal = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
+			evGlobal:FireAllClients(msg.Text, msg.Color or { 120, 255, 248 })
+		end,
+		OnMaintenanceNotice = function(_enabled, text)
+			local evGlobal = Remotes.GetServerEvent(Remotes.Names.GlobalAnnouncement)
+			evGlobal:FireAllClients(`🛠️ {text}`, { 255, 212, 64 })
+		end,
+	})
+end)
+
 AuditLogService.Record(
 	"LIVEOPS",
 	"INFO",
 	"SERVER_BOOT",
 	0,
-	`v{Constants.GAME_VERSION} type={serverIdentity.ServerType} region={serverIdentity.Region}`
+	`v{Constants.GAME_VERSION} type={serverIdentity.ServerType} region={serverIdentity.Region} data={DataService.GetBackendMode()}`
 )
 
-WorldBuilder.Build(function(player: Player, eggId: string, shardReward: number, eggName: string)
-	local ok, msg = EventService.ClaimEasterEgg(player, eggId, shardReward, eggName)
-	if not ok then
-		sendToast(player.UserId, "Secret Relic", msg, "info")
+bootStep("WorldBuilder.Build", function()
+	WorldBuilder.Build(function(player: Player, eggId: string, shardReward: number, eggName: string)
+		local ok, msg = EventService.ClaimEasterEgg(player, eggId, shardReward, eggName)
+		if not ok then
+			sendToast(player.UserId, "Secret Relic", msg, "info")
+		end
+	end)
+end, true)
+
+-- Double-verify solid floor exists after WorldBuilder.Build (safety belt against partial failure)
+ensureEmergencyFloorIfMissing()
+
+bootStep("BaseService.Init", function()
+	BaseService.Init({
+		OnVaultPrompt = function(player: Player, ownerUserId: number)
+			if player.UserId == ownerUserId then
+				local ok, amount, err = BaseService.CollectVault(player)
+				if ok then
+					QuestService.RecordProgress(player, "CollectVault", 1)
+					QuestService.ContributeServerMission("ServerVaultEnergy", amount)
+					QuestService.CompleteTutorialStep(player, 3)
+					evVfx:FireClient(player, "FloatingGain", { Text = `+{MathUtil.FormatCompact(amount)} ⚡` })
+				elseif err then
+					sendToast(player.UserId, "Vault", err, "info")
+				end
+			else
+				local ok, msg = RaidService.TryStealVaultCore(player, ownerUserId)
+				sendToast(
+					player.UserId,
+					if ok then "Vault Heist!" else "Blocked",
+					msg,
+					if ok then "warning" else "danger"
+				)
+			end
+		end,
+		OnGateBreachPrompt = function(raider: Player, ownerUserId: number)
+			if raider.UserId == ownerUserId then
+				sendToast(raider.UserId, "Your Gate", "You walk right through your own Laser Gate!", "info")
+				return
+			end
+			local ok, msg = RaidService.TryBreachGate(raider, ownerUserId)
+			if not ok then
+				sendToast(raider.UserId, "Gate Locked", msg, "danger")
+			end
+		end,
+		OnCreaturePedestalPrompt = function(player: Player, ownerUserId: number, creatureUid: string)
+			if player.UserId == ownerUserId then
+				local ok, msg = CreatureService.ToggleLock(player, creatureUid)
+				sendToast(player.UserId, "Creature Lock", msg, if ok then "info" else "danger")
+			else
+				local ok, msg = RaidService.TryStealCreatureEcho(player, ownerUserId, creatureUid)
+				sendToast(
+					player.UserId,
+					if ok then "Holo-Echo Copied!" else "Blocked",
+					msg,
+					if ok then "warning" else "danger"
+				)
+			end
+		end,
+		OnDepositPrompt = function(player: Player, ownerUserId: number)
+			if player.UserId ~= ownerUserId then
+				sendToast(player.UserId, "Wrong Base", "Carry your loot back to YOUR own base!", "warning")
+				return
+			end
+			if RaidService.IsCarryingLoot(player.UserId) then
+				local ok, msg = RaidService.TryCompleteHeist(player)
+				if ok then
+					QuestService.RecordProgress(player, "RaidOrDefend", 1)
+				else
+					sendToast(player.UserId, "Heist", msg, "danger")
+				end
+			elseif CreatureService.IsCarrying(player.UserId) then
+				local ok, msg = CreatureService.TryDepositCarried(player)
+				if ok then
+					QuestService.RecordProgress(player, "CollectCreature", 1)
+					QuestService.ContributeServerMission("ServerCreatures", 1)
+					CrossServerService.QueueCommunityGoalDelta("global_creatures_s1", 1)
+					QuestService.CompleteTutorialStep(player, 2)
+				end
+				sendToast(
+					player.UserId,
+					if ok then "Creature Deposited!" else "Notice",
+					msg,
+					if ok then "success" else "warning"
+				)
+			else
+				sendToast(
+					player.UserId,
+					"Home Drop-Pad",
+					"Grab a creature in the Central Nexus Rift and bring it here!",
+					"info"
+				)
+			end
+		end,
+		OnVisitorBell = function(visitor: Player, ownerUserId: number)
+			if visitor.UserId == ownerUserId then
+				sendToast(visitor.UserId, "Ding-Dong!", "Your Visitor Chime sounds crisp!", "info")
+			else
+				local ownerData = DataService.GetData(ownerUserId)
+				if ownerData and not ownerData.Settings.VisitorsAllowed then
+					sendToast(visitor.UserId, "Do Not Disturb", "This player has visitor bells muted.", "info")
+					return
+				end
+				sendToast(
+					ownerUserId,
+					"Visitor at Gate!",
+					`{visitor.DisplayName or visitor.Name} waved at your base!`,
+					"info"
+				)
+				sendToast(
+					visitor.UserId,
+					"Chime Rung!",
+					"You sent a friendly wave to the base owner.",
+					"success"
+				)
+				sendSound(ownerUserId, "ui_click")
+			end
+		end,
+		OnStateChanged = pushStateToUser,
+		OnToast = sendToast,
+		OnSound = sendSound,
+	})
+end, true)
+
+bootStep("CreatureService.Init", function()
+	CreatureService.Init({
+		OnStateChanged = pushStateToUser,
+		OnToast = sendToast,
+		OnSound = sendSound,
+		OnGlobalAnnounce = function(msg: string, colorRgb: { number })
+			evGlobalAnnounce:FireAllClients(msg, colorRgb)
+			evSound:FireAllClients("rare_spawn")
+		end,
+		OnWalkSpeedRefresh = refreshWalkSpeed,
+		GetActiveEventId = EventService.GetActiveEventId,
+		IsCarryingRaidLoot = RaidService.IsCarryingLoot,
+	})
+end, true)
+
+bootStep("RaidService.Init", function()
+	RaidService.Init({
+		OnStateChanged = pushStateToUser,
+		OnToast = sendToast,
+		OnSound = sendSound,
+		OnRaidAlert = function(victimUserId: number, raiderName: string, message: string, active: boolean)
+			local p = Players:GetPlayerByUserId(victimUserId)
+			if p then
+				evRaidAlert:FireClient(p, raiderName, message, active)
+			end
+		end,
+		OnWalkSpeedRefresh = refreshWalkSpeed,
+		IsCarryingWild = CreatureService.IsCarrying,
+	})
+end)
+
+bootStep("EventService.Init", function()
+	EventService.Init({
+		OnEventUpdate = function(state: Types.ActiveEventState?)
+			evEventUpdate:FireAllClients(state)
+		end,
+		OnGlobalAnnounce = function(msg: string, colorRgb: { number })
+			evGlobalAnnounce:FireAllClients(msg, colorRgb)
+		end,
+		OnToast = sendToast,
+		OnSoundAll = function(soundKey: string)
+			evSound:FireAllClients(soundKey)
+		end,
+		OnSoundPlayer = sendSound,
+		OnVisualEffectAll = function(effectType: string, payload: any)
+			evVfx:FireAllClients(effectType, payload)
+		end,
+		OnBossPhaseChanged = function(eventId: string, phase: number, label: string)
+			local evBossPhase = Remotes.GetServerEvent(Remotes.Names.BossPhaseUpdate)
+			evBossPhase:FireAllClients({ EventId = eventId, Phase = phase, Label = label })
+			evSound:FireAllClients("boss_phase")
+		end,
+		OnStateChanged = pushStateToUser,
+	})
+
+	CrossServerService.SetOnGlobalEventSync(function(payload)
+		local evSync = Remotes.GetServerEvent(Remotes.Names.GlobalEventSync)
+		evSync:FireAllClients(payload)
+	end)
+end)
+
+bootStep("MonetizationService.Init", function()
+	MonetizationService.Init({
+		OnStateChanged = pushStateToUser,
+		OnToast = sendToast,
+		OnSound = sendSound,
+		OnCelebration = sendCelebration,
+	})
+end)
+
+bootStep("QuestService.Init", function()
+	QuestService.Init({
+		OnStateChanged = pushStateToUser,
+		OnToast = sendToast,
+		OnSound = sendSound,
+		OnCelebration = sendCelebration,
+		OnGlobalAnnounce = function(msg: string, colorRgb: { number })
+			evGlobalAnnounce:FireAllClients(msg, colorRgb)
+		end,
+		OnMissionUpdate = function(state: Types.ServerMissionState)
+			evMissionUpdate:FireAllClients(state)
+		end,
+	})
+end)
+
+-- Seed the Nexus & Biomes immediately so the very first player sees vibrant creatures within 1 second!
+bootStep("CreatureService.SeedInitialSpawns", function()
+	for _ = 1, 10 do
+		CreatureService.SpawnWildCreature("Nexus", nil)
+	end
+	for _, biome in ipairs({ "SolarSpire", "CryoVault", "VerdantDome", "VoidCaldera" }) do
+		CreatureService.SpawnWildCreature(biome, nil)
+		CreatureService.SpawnWildCreature(biome, nil)
 	end
 end)
 
-BaseService.Init({
-	OnVaultPrompt = function(player: Player, ownerUserId: number)
-		if player.UserId == ownerUserId then
-			local ok, amount, err = BaseService.CollectVault(player)
-			if ok then
-				QuestService.RecordProgress(player, "CollectVault", 1)
-				QuestService.ContributeServerMission("ServerVaultEnergy", amount)
-				QuestService.CompleteTutorialStep(player, 3)
-				evVfx:FireClient(player, "FloatingGain", { Text = `+{MathUtil.FormatCompact(amount)} ⚡` })
-			elseif err then
-				sendToast(player.UserId, "Vault", err, "info")
-			end
-		else
-			local ok, msg = RaidService.TryStealVaultCore(player, ownerUserId)
-			sendToast(
-				player.UserId,
-				if ok then "Vault Heist!" else "Blocked",
-				msg,
-				if ok then "warning" else "danger"
-			)
-		end
-	end,
-	OnGateBreachPrompt = function(raider: Player, ownerUserId: number)
-		if raider.UserId == ownerUserId then
-			sendToast(raider.UserId, "Your Gate", "You walk right through your own Laser Gate!", "info")
-			return
-		end
-		local ok, msg = RaidService.TryBreachGate(raider, ownerUserId)
-		if not ok then
-			sendToast(raider.UserId, "Gate Locked", msg, "danger")
-		end
-	end,
-	OnCreaturePedestalPrompt = function(player: Player, ownerUserId: number, creatureUid: string)
-		if player.UserId == ownerUserId then
-			local ok, msg = CreatureService.ToggleLock(player, creatureUid)
-			sendToast(player.UserId, "Creature Lock", msg, if ok then "info" else "danger")
-		else
-			local ok, msg = RaidService.TryStealCreatureEcho(player, ownerUserId, creatureUid)
-			sendToast(
-				player.UserId,
-				if ok then "Holo-Echo Copied!" else "Blocked",
-				msg,
-				if ok then "warning" else "danger"
-			)
-		end
-	end,
-	OnDepositPrompt = function(player: Player, ownerUserId: number)
-		if player.UserId ~= ownerUserId then
-			sendToast(player.UserId, "Wrong Base", "Carry your loot back to YOUR own base!", "warning")
-			return
-		end
-		if RaidService.IsCarryingLoot(player.UserId) then
-			local ok, msg = RaidService.TryCompleteHeist(player)
-			if ok then
-				QuestService.RecordProgress(player, "RaidOrDefend", 1)
-			else
-				sendToast(player.UserId, "Heist", msg, "danger")
-			end
-		elseif CreatureService.IsCarrying(player.UserId) then
-			local ok, msg = CreatureService.TryDepositCarried(player)
-			if ok then
-				QuestService.RecordProgress(player, "CollectCreature", 1)
-				QuestService.ContributeServerMission("ServerCreatures", 1)
-				CrossServerService.QueueCommunityGoalDelta("global_creatures_s1", 1)
-				QuestService.CompleteTutorialStep(player, 2)
-			end
-			sendToast(
-				player.UserId,
-				if ok then "Creature Deposited!" else "Notice",
-				msg,
-				if ok then "success" else "warning"
-			)
-		else
-			sendToast(
-				player.UserId,
-				"Home Drop-Pad",
-				"Grab a creature in the Central Nexus Rift and bring it here!",
-				"info"
-			)
-		end
-	end,
-	OnVisitorBell = function(visitor: Player, ownerUserId: number)
-		if visitor.UserId == ownerUserId then
-			sendToast(visitor.UserId, "Ding-Dong!", "Your Visitor Chime sounds crisp!", "info")
-		else
-			local ownerData = DataService.GetData(ownerUserId)
-			if ownerData and not ownerData.Settings.VisitorsAllowed then
-				sendToast(visitor.UserId, "Do Not Disturb", "This player has visitor bells muted.", "info")
-				return
-			end
-			sendToast(
-				ownerUserId,
-				"Visitor at Gate!",
-				`{visitor.DisplayName or visitor.Name} waved at your base!`,
-				"info"
-			)
-			sendToast(visitor.UserId, "Chime Rung!", "You sent a friendly wave to the base owner.", "success")
-			sendSound(ownerUserId, "ui_click")
-		end
-	end,
-	OnStateChanged = pushStateToUser,
-	OnToast = sendToast,
-	OnSound = sendSound,
-})
-
-CreatureService.Init({
-	OnStateChanged = pushStateToUser,
-	OnToast = sendToast,
-	OnSound = sendSound,
-	OnGlobalAnnounce = function(msg: string, colorRgb: { number })
-		evGlobalAnnounce:FireAllClients(msg, colorRgb)
-		evSound:FireAllClients("rare_spawn")
-	end,
-	OnWalkSpeedRefresh = refreshWalkSpeed,
-	GetActiveEventId = EventService.GetActiveEventId,
-	IsCarryingRaidLoot = RaidService.IsCarryingLoot,
-})
-
-RaidService.Init({
-	OnStateChanged = pushStateToUser,
-	OnToast = sendToast,
-	OnSound = sendSound,
-	OnRaidAlert = function(victimUserId: number, raiderName: string, message: string, active: boolean)
-		local p = Players:GetPlayerByUserId(victimUserId)
-		if p then
-			evRaidAlert:FireClient(p, raiderName, message, active)
-		end
-	end,
-	OnWalkSpeedRefresh = refreshWalkSpeed,
-	IsCarryingWild = CreatureService.IsCarrying,
-})
-
-EventService.Init({
-	OnEventUpdate = function(state: Types.ActiveEventState?)
-		evEventUpdate:FireAllClients(state)
-	end,
-	OnGlobalAnnounce = function(msg: string, colorRgb: { number })
-		evGlobalAnnounce:FireAllClients(msg, colorRgb)
-	end,
-	OnToast = sendToast,
-	OnSoundAll = function(soundKey: string)
-		evSound:FireAllClients(soundKey)
-	end,
-	OnSoundPlayer = sendSound,
-	OnVisualEffectAll = function(effectType: string, payload: any)
-		evVfx:FireAllClients(effectType, payload)
-	end,
-	OnBossPhaseChanged = function(eventId: string, phase: number, label: string)
-		local evBossPhase = Remotes.GetServerEvent(Remotes.Names.BossPhaseUpdate)
-		evBossPhase:FireAllClients({ EventId = eventId, Phase = phase, Label = label })
-		evSound:FireAllClients("boss_phase")
-	end,
-	OnStateChanged = pushStateToUser,
-})
-
-CrossServerService.SetOnGlobalEventSync(function(payload)
-	local evSync = Remotes.GetServerEvent(Remotes.Names.GlobalEventSync)
-	evSync:FireAllClients(payload)
-end)
-
-MonetizationService.Init({
-	OnStateChanged = pushStateToUser,
-	OnToast = sendToast,
-	OnSound = sendSound,
-	OnCelebration = sendCelebration,
-})
-
-QuestService.Init({
-	OnStateChanged = pushStateToUser,
-	OnToast = sendToast,
-	OnSound = sendSound,
-	OnCelebration = sendCelebration,
-	OnGlobalAnnounce = function(msg: string, colorRgb: { number })
-		evGlobalAnnounce:FireAllClients(msg, colorRgb)
-	end,
-	OnMissionUpdate = function(state: Types.ServerMissionState)
-		evMissionUpdate:FireAllClients(state)
-	end,
-})
-
--- Seed the Nexus & Biomes immediately so the very first player sees vibrant creatures within 1 second!
-for _ = 1, 10 do
-	CreatureService.SpawnWildCreature("Nexus", nil)
+-- Mark world ready ONLY after floor, bases, remotes & initial creature spawns are complete!
+isWorldReady = true
+if earlyHoldConn then
+	earlyHoldConn:Disconnect()
 end
-for _, biome in ipairs({ "SolarSpire", "CryoVault", "VerdantDome", "VoidCaldera" }) do
-	CreatureService.SpawnWildCreature(biome, nil)
-	CreatureService.SpawnWildCreature(biome, nil)
-end
+print(
+	`[SS27 Boot] World gate OPEN (WorldBuilt={tostring(WorldBuilder.IsBuilt())}, Plots={#WorldBuilder.GetPlotAnchors()}, FailedSteps={#bootFailedSteps}).`
+)
 
 -- 3. Bind Rate-Limited, Strictly Validated RemoteEvent Handlers
 local function bindRemote(eventName: string, handler: (Player, ...any) -> ())
@@ -15240,10 +15562,7 @@ bindRemote(Remotes.Names.FastTravelBiome, function(player: Player, rawWorldId: a
 		)
 		return
 	end
-	local char = player.Character
-	if char and char.PrimaryPart then
-		SecurityService.GrantTeleportGrace(player.UserId, 2.5)
-		char:PivotTo(destCF)
+	if BaseService.SafeTeleportCharacter(player, destCF, 2.5) then
 		sendSound(player.UserId, "portal_whoosh")
 		sendToast(player.UserId, "Portal Jump!", `Arrived at {worldId}!`, "success")
 		local data = DataService.GetData(player.UserId)
@@ -15385,19 +15704,45 @@ local function onPlayerAdded(player: Player)
 	QuestService.OnPlayerJoined(player)
 	AnalyticsWrapper.LogOnboardingStep(player, 1)
 
-	local function onCharacterAdded(char: Model)
-		local hrp = char:WaitForChild("HumanoidRootPart", 8)
-		if hrp then
-			task.wait(0.1)
-			BaseService.TeleportPlayerHome(player)
+	local function placeCharacterSafely(char: Model)
+		if not isWorldReady then
+			holdEarlyCharacterOnSafePad(char)
+		end
+		local hrp = char:FindFirstChild("HumanoidRootPart") or char:WaitForChild("HumanoidRootPart", 8)
+		if hrp and hrp:IsA("BasePart") then
+			task.wait(0.08)
+			pcall(function()
+				hrp.Anchored = false
+			end)
+			local placed = BaseService.TeleportPlayerHome(player)
+			if not placed then
+				BaseService.SafeTeleportCharacter(player, WorldBuilder.GetSafeSpawnCFrame(), 2.5)
+			end
 			refreshWalkSpeed(player)
+			-- Safety re-check after physics settle in case Studio's initial frame pushed the rig below Y=0
+			task.delay(0.45, function()
+				if player.Parent and player.Character == char and hrp.Parent then
+					if hrp.Position.Y < -2 then
+						local reok = BaseService.TeleportPlayerHome(player)
+						if not reok then
+							BaseService.SafeTeleportCharacter(player, WorldBuilder.GetSafeSpawnCFrame(), 2.5)
+						end
+					end
+				end
+			end)
 		end
 	end
 
 	if player.Character then
-		task.spawn(onCharacterAdded, player.Character)
+		task.spawn(placeCharacterSafely, player.Character)
 	end
-	player.CharacterAdded:Connect(onCharacterAdded)
+	player.CharacterAdded:Connect(placeCharacterSafely)
+
+	print(
+		`[SS27 Server] Player joined: {player.Name} (UserId={player.UserId}, Plot={if assignedBase
+			then assignedBase.PlotIndex
+			else 0}, New={tostring(isBrandNew)}, Backend={DataService.GetBackendMode()})`
+	)
 
 	pushStateToUser(player.UserId)
 
@@ -15425,6 +15770,7 @@ local function onPlayerRemoving(player: Player)
 	dashCooldownUntil[uid] = nil
 	dashBoostUntil[uid] = nil
 	lastDuelAt[uid] = nil
+	lastVoidRescueAt[uid] = nil
 	RaidService.CleanupPlayer(uid)
 	CreatureService.CleanupPlayer(uid)
 	BaseService.ReleasePlot(uid)
@@ -15492,12 +15838,54 @@ task.spawn(function()
 	end
 end)
 
--- Fast 4 Hz active carry, deposit, raid intercept & event animation tick
+-- Fast 4 Hz active carry, deposit, raid intercept, event animation & UNDER-MAP VOID RESCUE tick
+local function stepVoidRescueWatchdog(playerList: { Player })
+	local now = os.clock()
+	for _, player in ipairs(playerList) do
+		local char = player.Character
+		if not char then
+			continue
+		end
+		local hrp = char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart
+		if not hrp or not hrp:IsA("BasePart") then
+			continue
+		end
+		local pos = hrp.Position
+		local radialDist = MathUtil.DistanceXZ(pos.X, pos.Z, 0, 0)
+		local fellUnderMap = pos.Y < Constants.VOID_RESCUE_Y
+		local driftedOutOfArena = (pos.Y < 100) and (radialDist > Constants.VOID_MAX_RADIAL_DISTANCE)
+		if fellUnderMap or driftedOutOfArena then
+			local uid = player.UserId
+			local rescued = BaseService.TeleportPlayerHome(player)
+			if not rescued then
+				BaseService.SafeTeleportCharacter(player, WorldBuilder.GetSafeSpawnCFrame(), 2.5)
+			end
+			if (now - (lastVoidRescueAt[uid] or 0)) >= 3.0 then
+				lastVoidRescueAt[uid] = now
+				AuditLogService.Record(
+					"LIVEOPS",
+					"INFO",
+					"VOID_RESCUE",
+					uid,
+					string.format("y=%.1f r=%.1f", pos.Y, radialDist)
+				)
+				sendToast(
+					uid,
+					"Safe Respawn",
+					"You slipped off the arena — returned safely to solid ground!",
+					"info"
+				)
+			end
+		end
+	end
+end
+
 task.spawn(function()
 	local spawnAccum = 0
 	while true do
 		local dt = task.wait(0.25)
 		local playerList = Players:GetPlayers()
+		stepVoidRescueWatchdog(playerList)
 		spawnAccum += dt
 		if spawnAccum >= Constants.CREATURE_SPAWN_INTERVAL then
 			spawnAccum = 0
@@ -15518,15 +15906,18 @@ game:BindToClose(function()
 	print("[SS27 Server] All profiles & deltas flushed cleanly.")
 end)
 
-print(`[SS27 Server] {Constants.GAME_NAME} v{Constants.GAME_VERSION} is LIVE and ready!`)
+local totalBootMs = math.floor((os.clock() - bootStartedAt) * 1000 + 0.5)
+print(
+	`[SS27 Server] {Constants.GAME_NAME} v{Constants.GAME_VERSION} is LIVE and ready in {totalBootMs} ms (Data={DataService.GetBackendMode()}, CrossServer={CrossServerService.GetHealth().Backend}, Plots={#WorldBuilder.GetPlotAnchors()}, FailedSteps={#bootFailedSteps})!`
+)
 ]]></ProtectedString>
 				<bool name="Disabled">false</bool>
 			</Properties>
-			<Item class="Folder" referent="RBX00000032A3A8E939">
+			<Item class="Folder" referent="RBX00000037226194C4">
 				<Properties>
 					<string name="Name">Services</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000003356464A7D">
+				<Item class="ModuleScript" referent="RBX000000380FCDA2EF">
 					<Properties>
 						<string name="Name">AnalyticsServiceWrapper</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -15688,7 +16079,7 @@ return AnalyticsWrapper
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000340C9E8420">
+				<Item class="ModuleScript" referent="RBX000000397FB0BB55">
 					<Properties>
 						<string name="Name">AuditLogService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -15853,7 +16244,7 @@ return AuditLogService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000355051FFF4">
+				<Item class="ModuleScript" referent="RBX0000003A5B9B8482">
 					<Properties>
 						<string name="Name">BaseService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -16212,6 +16603,10 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 	model.Name = `Base_Plot{rt.PlotIndex}_{ownerUserId}`
 	model:SetAttribute("OwnerUserId", ownerUserId)
 	model:SetAttribute("PlotIndex", rt.PlotIndex)
+	-- Keep assigned player base geometry persistent even if a creator re-enables Workspace.StreamingEnabled
+	pcall(function()
+		(model :: any).ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+	end)
 	if basesFolder then
 		model.Parent = basesFolder
 	end
@@ -16359,11 +16754,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			prompt.Parent = pad
 			local targetY = f * Constants.FLOOR_HEIGHT + 4.5
 			prompt.Triggered:Connect(function(p: Player)
-				local char = p.Character
-				if char and char.PrimaryPart then
-					SecurityService.GrantTeleportGrace(p.UserId, 1.5)
-					char:PivotTo(anchorCF * CFrame.new(0, targetY, -2))
-				end
+				BaseService.SafeTeleportCharacter(p, anchorCF * CFrame.new(0, targetY, -2), 1.5)
 			end)
 		end
 	end
@@ -16844,18 +17235,56 @@ function BaseService.ReleasePlot(userId: number)
 	basesByOwner[userId] = nil
 end
 
+function BaseService.SafeTeleportCharacter(player: Player, targetCF: CFrame, graceSec: number?): boolean
+	local char = player.Character
+	if not char then
+		return false
+	end
+	local hrp = char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart
+	if not hrp or not hrp:IsA("BasePart") then
+		return false
+	end
+
+	-- Stream-safe pre-fetch (no-op when StreamingEnabled=false; prevents falling through floor if enabled!)
+	pcall(function()
+		local reqFn = (player :: any).RequestStreamAroundAsync
+		if type(reqFn) == "function" then
+			reqFn(player, targetCF.Position)
+		end
+	end)
+
+	SecurityService.GrantTeleportGrace(player.UserId, graceSec or 2.5)
+
+	-- Zero accumulated fall momentum so rescued/spawned players land softly on solid ground
+	pcall(function()
+		local anyHrp: any = hrp
+		anyHrp.AssemblyLinearVelocity = Vector3.zero
+		anyHrp.AssemblyAngularVelocity = Vector3.zero
+	end)
+
+	char:PivotTo(targetCF)
+
+	-- Recover Humanoid from Freefall/FallingDown if rescued mid-fall
+	pcall(function()
+		local hum = char:FindFirstChildOfClass("Humanoid")
+		local anyHum: any = hum
+		if anyHum and type(anyHum.ChangeState) == "function" then
+			anyHum:ChangeState(Enum.HumanoidStateType.GettingUp)
+		end
+	end)
+
+	return true
+end
+
 function BaseService.TeleportPlayerHome(player: Player): boolean
 	local rt = basesByOwner[player.UserId]
 	if not rt then
 		return false
 	end
-	local char = player.Character
-	if char and char.PrimaryPart then
-		SecurityService.GrantTeleportGrace(player.UserId, 2.0)
-		char:PivotTo(CFrame.new(rt.Anchor.SpawnPosition))
-		return true
-	end
-	return false
+	local spawnPos = rt.Anchor.SpawnPosition
+	local lookTarget = Vector3.new(0, spawnPos.Y, 0)
+	local cf = CFrame.lookAt(spawnPos, lookTarget)
+	return BaseService.SafeTeleportCharacter(player, cf, 2.5)
 end
 
 function BaseService.CollectVault(player: Player): (boolean, number, string?)
@@ -17165,7 +17594,7 @@ return BaseService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000036CFF19F6F">
+				<Item class="ModuleScript" referent="RBX0000003B54DC6A53">
 					<Properties>
 						<string name="Name">ClanService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -17432,7 +17861,7 @@ return ClanService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000037C76629AE">
+				<Item class="ModuleScript" referent="RBX0000003C6910FD7B">
 					<Properties>
 						<string name="Name">CraftingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -17573,7 +18002,7 @@ return CraftingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000038E1779984">
+				<Item class="ModuleScript" referent="RBX0000003DD799D2A6">
 					<Properties>
 						<string name="Name">CreatureService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18562,7 +18991,7 @@ return CreatureService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000395A781B3A">
+				<Item class="ModuleScript" referent="RBX0000003E8041A126">
 					<Properties>
 						<string name="Name">CrossServerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18584,6 +19013,7 @@ local HttpService = game:GetService("HttpService")
 local MessagingService = game:GetService("MessagingService")
 local MemoryStoreService = game:GetService("MemoryStoreService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Resilience = require(Shared:WaitForChild("Util"):WaitForChild("Resilience"))
@@ -19535,21 +19965,50 @@ function CrossServerService.Init(cbs: CrossServerCallbacks?, forceMemoryMode: bo
 	if forceMemoryMode == true then
 		useMemoryBackend = true
 	else
-		local canCloud = pcall(function()
-			return type((MessagingService :: any).SubscribeAsync) == "function"
+		-- CRITICAL (v2.0.0-rc3 fix): capture BOTH return values of pcall(ok, result)!
+		-- Previously `local canCloud = pcall(...)` discarded the inner `false` when PlaceId == 0,
+		-- causing synchronous MessagingService:SubscribeAsync calls in unpublished Studio Play Solo
+		-- to stall server boot before WorldBuilder.Build() ever executed!
+		local okCheck, canCloud = pcall(function()
+			local isStudio = RunService:IsStudio()
+			local placeId = (game :: any).PlaceId
+			return not isStudio
+				and type((MessagingService :: any).SubscribeAsync) == "function"
 				and type((MemoryStoreService :: any).GetHashMap) == "function"
-				and (game :: any).PlaceId ~= nil
-				and (game :: any).PlaceId > 0
+				and type(placeId) == "number"
+				and placeId > 0
 		end)
-		useMemoryBackend = not canCloud
+		useMemoryBackend = not (okCheck and canCloud == true)
 	end
 
-	CrossServerService.Subscribe(TOPIC_ANNOUNCE, handleIncomingAnnouncement)
-	CrossServerService.Subscribe(TOPIC_LIVEOPS, handleIncomingLiveOps)
-	CrossServerService.Subscribe(
-		CrossServerService.GetRegionalTopic(TOPIC_GLOBAL_EVENT),
-		handleIncomingGlobalEvent
-	)
+	local regionalEventTopic = CrossServerService.GetRegionalTopic(TOPIC_GLOBAL_EVENT)
+	if useMemoryBackend then
+		-- Instant, zero-yield local loopback subscriptions for Studio / offline / VM tests
+		CrossServerService.Subscribe(TOPIC_ANNOUNCE, handleIncomingAnnouncement)
+		CrossServerService.Subscribe(TOPIC_LIVEOPS, handleIncomingLiveOps)
+		CrossServerService.Subscribe(regionalEventTopic, handleIncomingGlobalEvent)
+		print(
+			"[CrossServerService] Initialized in local MemoryFallback mode (Studio / offline-safe, non-blocking)."
+		)
+	else
+		-- In live Roblox cloud servers, NEVER block main server boot / WorldBuilder on MessagingService I/O!
+		print("[CrossServerService] Scheduling async RobloxCloud MessagingService subscriptions...")
+		local subsToRegister: { { topic: string, fn: (any) -> () } } = {
+			{ topic = TOPIC_ANNOUNCE, fn = handleIncomingAnnouncement },
+			{ topic = TOPIC_LIVEOPS, fn = handleIncomingLiveOps },
+			{ topic = regionalEventTopic, fn = handleIncomingGlobalEvent },
+		}
+		for _, entry in ipairs(subsToRegister) do
+			task.spawn(function()
+				local okSub, errSub = CrossServerService.Subscribe(entry.topic, entry.fn)
+				if not okSub then
+					warn(
+						`[CrossServerService] Async subscribe failed for '{entry.topic}': {tostring(errSub)} (server remains playable)`
+					)
+				end
+			end)
+		end
+	end
 end
 
 CrossServerService.Topics = table.freeze({
@@ -19562,7 +20021,7 @@ return CrossServerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003A4604B1EB">
+				<Item class="ModuleScript" referent="RBX0000003F333D20A9">
 					<Properties>
 						<string name="Name">DataService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -19877,6 +20336,22 @@ function DataService.Init(forceMemoryMode: boolean?)
 		return
 	end
 
+	-- v2.0.0-rc3: Unpublished local .rbxlx / Studio files (PlaceId == 0) cannot access live DataStores.
+	-- Switch immediately to instant, zero-latency session-locked local Studio mock storage so F5 playtesting
+	-- works offline with zero DataStore probe delay or API-access errors.
+	local okStudioCheck, isUnpublishedStudio = pcall(function()
+		local placeId = (game :: any).PlaceId
+		return RunService:IsStudio() and (type(placeId) ~= "number" or placeId <= 0)
+	end)
+	if okStudioCheck and isUnpublishedStudio == true then
+		useMemoryFallback = true
+		profileStoreInstance = nil
+		print(
+			"[DataService] Unpublished Studio place (PlaceId=0) — using instant local session-locked mock storage (no DataStore API needed for F5 testing)."
+		)
+		return
+	end
+
 	local vendorFolder = script.Parent.Parent:FindFirstChild("Vendor")
 	local psModule = if vendorFolder then vendorFolder:FindFirstChild("ProfileStore") else nil
 	if psModule and psModule:IsA("ModuleScript") then
@@ -19908,6 +20383,13 @@ function DataService.Init(forceMemoryMode: boolean?)
 
 	useMemoryFallback = true
 	warn("[DataService] Running in session-locked in-memory fallback mode (no live DataStore persistence).")
+end
+
+function DataService.GetBackendMode(): string
+	if useMemoryFallback or profileStoreInstance == nil then
+		return "LocalStudioMock"
+	end
+	return "ProfileStore"
 end
 
 function DataService.IsUsingMemoryFallback(): boolean
@@ -20353,7 +20835,7 @@ return DataService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003BC6A312C8">
+				<Item class="ModuleScript" referent="RBX0000004056F700DE">
 					<Properties>
 						<string name="Name">EventService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -20601,9 +21083,23 @@ local function spawnSecretPortalVisual()
 	prompt.Parent = portal
 	prompt.Triggered:Connect(function(player: Player)
 		local char = player.Character
-		if char and char.PrimaryPart then
-			SecurityService.GrantTeleportGrace(player.UserId, 2.0)
-			char:PivotTo(CFrame.new(WorldBuilder.GetSecretIslandSpawn()))
+		if not char then
+			return
+		end
+		local hrp = char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart
+		if hrp and hrp:IsA("BasePart") then
+			local dest = WorldBuilder.GetSecretIslandSpawn()
+			pcall(function()
+				local reqFn = (player :: any).RequestStreamAroundAsync
+				if type(reqFn) == "function" then
+					reqFn(player, dest)
+				end
+				local anyHrp: any = hrp
+				anyHrp.AssemblyLinearVelocity = Vector3.zero
+				anyHrp.AssemblyAngularVelocity = Vector3.zero
+			end)
+			SecurityService.GrantTeleportGrace(player.UserId, 2.5)
+			char:PivotTo(CFrame.new(dest))
 			if callbacks.OnToast then
 				callbacks.OnToast(
 					player.UserId,
@@ -20848,9 +21344,16 @@ function EventService.EndEvent(bossDefeated: boolean?)
 		for _, player in ipairs(Players:GetPlayers()) do
 			local pos = SecurityService.GetCharacterPosition(player)
 			if pos and pos.Y > Constants.SECRET_ISLAND_HEIGHT - 20 then
-				if player.Character and player.Character.PrimaryPart then
-					SecurityService.GrantTeleportGrace(player.UserId, 2.0)
-					player.Character:PivotTo(CFrame.new(0, 5, 32))
+				local char = player.Character
+				local hrp = if char then (char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart) else nil
+				if char and hrp and hrp:IsA("BasePart") then
+					pcall(function()
+						local anyHrp: any = hrp
+						anyHrp.AssemblyLinearVelocity = Vector3.zero
+						anyHrp.AssemblyAngularVelocity = Vector3.zero
+					end)
+					SecurityService.GrantTeleportGrace(player.UserId, 2.5)
+					char:PivotTo(WorldBuilder.GetSafeSpawnCFrame())
 				end
 			end
 		end
@@ -21019,7 +21522,7 @@ return EventService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003C642B142A">
+				<Item class="ModuleScript" referent="RBX00000041A3DF42B5">
 					<Properties>
 						<string name="Name">FeedbackService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21123,7 +21626,7 @@ return FeedbackService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003D58CDF771">
+				<Item class="ModuleScript" referent="RBX0000004212C192EA">
 					<Properties>
 						<string name="Name">LeaderstatsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21296,7 +21799,7 @@ return LeaderstatsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003E569061C7">
+				<Item class="ModuleScript" referent="RBX000000430FB2A2AD">
 					<Properties>
 						<string name="Name">LiveOpsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21651,7 +22154,7 @@ return LiveOpsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003FC1DF809B">
+				<Item class="ModuleScript" referent="RBX000000445258931F">
 					<Properties>
 						<string name="Name">MatchmakingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22173,7 +22676,7 @@ return MatchmakingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000400347D8A2">
+				<Item class="ModuleScript" referent="RBX00000045F8943B01">
 					<Properties>
 						<string name="Name">MonetizationService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22780,7 +23283,7 @@ return MonetizationService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000041CD1283A1">
+				<Item class="ModuleScript" referent="RBX00000046D87B0147">
 					<Properties>
 						<string name="Name">QuestService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -23300,7 +23803,7 @@ return QuestService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000429453A231">
+				<Item class="ModuleScript" referent="RBX00000047A26DAE74">
 					<Properties>
 						<string name="Name">RaidService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -23908,7 +24411,7 @@ return RaidService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000043B591A0C7">
+				<Item class="ModuleScript" referent="RBX00000048C8EA2E0E">
 					<Properties>
 						<string name="Name">SecurityService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24382,7 +24885,7 @@ return SecurityService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000449AD913A7">
+				<Item class="ModuleScript" referent="RBX00000049AE8CA7D2">
 					<Properties>
 						<string name="Name">WorldBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24748,6 +25251,8 @@ local function buildCentralNexus(parent: Folder)
 	lobbySpawn.Material = Enum.Material.Neon
 	lobbySpawn.Duration = 0
 	lobbySpawn.Neutral = true
+	lobbySpawn.Enabled = true
+	lobbySpawn.AllowTeamChangeOnTouch = false
 	lobbySpawn.Transparency = 0.25
 	lobbySpawn.Parent = nexus
 
@@ -25108,9 +25613,107 @@ local function buildPlotSpeedwaysAndAnchors(parent: Folder)
 		table.insert(plotAnchors, {
 			Index = i,
 			CFrame = lookAtCenter,
-			SpawnPosition = (lookAtCenter * CFrame.new(0, 4, -20)).Position,
+			SpawnPosition = (lookAtCenter * CFrame.new(0, Constants.SAFE_SPAWN_Y_OFFSET, -20)).Position,
 			AccentColor = accent,
 		})
+
+		-- Visible, solid, anchored base foundation pad for EVERY plot (1..8) so all 8 bases
+		-- are clearly visible and walkable even in single-player Studio Play Solo (F5)!
+		local padW = Constants.PLOT_SIZE_X + 2
+		local padD = Constants.PLOT_SIZE_Z + 2
+		makePart(
+			roads,
+			`PlotPad_{i}`,
+			Vector3.new(padW, 0.8, padD),
+			lookAtCenter * CFrame.new(0, -0.35, 0),
+			Color3.fromRGB(24, 32, 56),
+			Enum.Material.Slate
+		)
+		-- Glowing perimeter frame around each plot pad
+		makePart(
+			roads,
+			`PlotPadTrimF_{i}`,
+			Vector3.new(padW + 0.5, 0.3, 0.6),
+			lookAtCenter * CFrame.new(0, 0.1, -padD * 0.5),
+			accent,
+			Enum.Material.Neon,
+			nil,
+			false,
+			0.18
+		)
+		makePart(
+			roads,
+			`PlotPadTrimB_{i}`,
+			Vector3.new(padW + 0.5, 0.3, 0.6),
+			lookAtCenter * CFrame.new(0, 0.1, padD * 0.5),
+			accent,
+			Enum.Material.Neon,
+			nil,
+			false,
+			0.18
+		)
+		makePart(
+			roads,
+			`PlotPadTrimL_{i}`,
+			Vector3.new(0.6, 0.3, padD + 0.5),
+			lookAtCenter * CFrame.new(-padW * 0.5, 0.1, 0),
+			accent,
+			Enum.Material.Neon,
+			nil,
+			false,
+			0.18
+		)
+		makePart(
+			roads,
+			`PlotPadTrimR_{i}`,
+			Vector3.new(0.6, 0.3, padD + 0.5),
+			lookAtCenter * CFrame.new(padW * 0.5, 0.1, 0),
+			accent,
+			Enum.Material.Neon,
+			nil,
+			false,
+			0.18
+		)
+		-- Subtle corner beacon markers so empty plots are unmistakable landmarks from the Nexus
+		for _, sx in ipairs({ -1, 1 }) do
+			for _, sz in ipairs({ -1, 1 }) do
+				makePart(
+					roads,
+					`PlotMarker_{i}_{sx}_{sz}`,
+					Vector3.new(1.1, 4.2, 1.1),
+					lookAtCenter * CFrame.new(sx * (padW * 0.5 - 0.8), 2.1, sz * (padD * 0.5 - 0.8)),
+					accent,
+					Enum.Material.Neon,
+					nil,
+					false,
+					0.32
+				)
+			end
+		end
+		local plotSignAnchor = makePart(
+			roads,
+			`PlotSignAnchor_{i}`,
+			Vector3.new(1, 1, 1),
+			lookAtCenter * CFrame.new(0, 7.5, padD * 0.42),
+			accent,
+			Enum.Material.Neon,
+			nil,
+			false,
+			1
+		)
+		local pbb = Instance.new("BillboardGui")
+		pbb.Size = UDim2.fromOffset(150, 32)
+		pbb.MaxDistance = 175
+		pbb.Parent = plotSignAnchor
+		local plbl = Instance.new("TextLabel")
+		plbl.BackgroundTransparency = 1
+		plbl.Size = UDim2.fromScale(1, 1)
+		plbl.Font = Enum.Font.FredokaOne
+		plbl.TextScaled = true
+		plbl.Text = `BASE PLOT #{i}`
+		plbl.TextColor3 = accent
+		plbl.TextStrokeTransparency = 0.25
+		plbl.Parent = pbb
 
 		-- Illuminated neon speedway straight from plot gate to Central Nexus!
 		local roadStart = (lookAtCenter * CFrame.new(0, 0.15, -26)).Position
@@ -25253,8 +25856,19 @@ local function buildSecretSkyIsland(parent: Folder)
 	prompt.Parent = retPad
 	prompt.Triggered:Connect(function(player: Player)
 		local char = player.Character
-		if char and char.PrimaryPart then
-			char:PivotTo(CFrame.new(0, 5, 32))
+		if not char then
+			return
+		end
+		local hrp = char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart
+		if hrp and hrp:IsA("BasePart") then
+			pcall(function()
+				local anyPlayer: any = player
+				anyPlayer:RequestStreamAroundAsync(Vector3.new(0, Constants.SAFE_LOBBY_SPAWN_Y, 32))
+				local anyHrp: any = hrp
+				anyHrp.AssemblyLinearVelocity = Vector3.zero
+				anyHrp.AssemblyAngularVelocity = Vector3.zero
+			end)
+			char:PivotTo(CFrame.lookAt(Vector3.new(0, Constants.SAFE_LOBBY_SPAWN_Y, 32), Vector3.new(0, Constants.SAFE_LOBBY_SPAWN_Y, 0)))
 		end
 	end)
 end
@@ -25430,12 +26044,57 @@ function WorldBuilder.GetBiomeFastTravelCFrame(worldId: string): CFrame?
 	return map[worldId]
 end
 
+local function ensurePersistentSafetySubFloor(root: Folder)
+	-- Keep the .rbxlx-embedded SS27_StarterSafeZone INTACT as a permanent backup sub-floor (top Y = -0.25)
+	-- so there is never a single frame without solid anchored ground beneath the entire 420x420 arena!
+	local existingSafe = workspace:FindFirstChild("SS27_StarterSafeZone")
+	if existingSafe then
+		-- Once LobbySpawn is built inside SS27_World (Y=1.2), keep StarterSafeFloor solid & disable duplicate spawn
+		local starterSpawn = existingSafe:FindFirstChild("StarterSpawnLocation")
+		if starterSpawn and starterSpawn:IsA("SpawnLocation") then
+			(starterSpawn :: any).Enabled = false
+			starterSpawn.Transparency = 1
+		end
+		return
+	end
+
+	-- When running via Rojo serve on a blank place (no embedded SS27_StarterSafeZone), create a solid
+	-- backup rectangular sub-floor underneath the circular MainIslandSlab so zero void-gaps exist.
+	local safetyModel = Instance.new("Model")
+	safetyModel.Name = "SafetySubFloor"
+	pcall(function()
+		(safetyModel :: any).ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+	end)
+	safetyModel.Parent = root
+
+	makePart(
+		safetyModel,
+		"BackupArenaFloor",
+		Vector3.new(420, 12, 420),
+		CFrame.new(0, -6.25, 0),
+		Color3.fromRGB(20, 26, 46),
+		Enum.Material.Slate,
+		Enum.PartType.Block,
+		true,
+		0
+	)
+end
+
+function WorldBuilder.GetSafeSpawnCFrame(): CFrame
+	local pos = Vector3.new(0, Constants.SAFE_LOBBY_SPAWN_Y, Constants.SAFE_LOBBY_SPAWN_Z)
+	return CFrame.lookAt(pos, Vector3.new(0, Constants.SAFE_LOBBY_SPAWN_Y, 0))
+end
+
+function WorldBuilder.IsBuilt(): boolean
+	return worldRoot ~= nil and worldRoot.Parent == workspace and #plotAnchors == Constants.MAX_PLAYERS_PER_SERVER
+end
+
 function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) -> ())?): Folder
 	local existing = workspace:FindFirstChild("SS27_World")
 	if existing then
 		existing:Destroy()
 	end
-	-- Hide/remove default empty Baseplate if present in Studio template
+	-- Hide/remove default empty Baseplate if present in Studio template (NEVER touch SS27_StarterSafeZone!)
 	local defaultBaseplate = workspace:FindFirstChild("Baseplate")
 	if defaultBaseplate then
 		defaultBaseplate:Destroy()
@@ -25454,6 +26113,7 @@ function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) 
 	buildSecretSkyIsland(root)
 	buildEasterEggs(root, onEasterEggFound)
 	buildAnimatedWorldPortalsAndPvpRing(root)
+	ensurePersistentSafetySubFloor(root)
 
 	return root
 end
@@ -25513,11 +26173,11 @@ return WorldBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000452DBD43F5">
+			<Item class="Folder" referent="RBX0000004AF7A7E05D">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000004622F91A62">
+				<Item class="ModuleScript" referent="RBX0000004BE206C523">
 					<Properties>
 						<string name="Name">ProfileStore</string>
 						<ProtectedString name="Source"><![CDATA[--[[
@@ -27768,52 +28428,52 @@ return ProfileStore]]></ProtectedString>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerStorage" referent="RBX00000047AD9D9793">
+	<Item class="ServerStorage" referent="RBX0000004CACF8413B">
 		<Properties>
 			<string name="Name">ServerStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX000000482036746B">
+		<Item class="Folder" referent="RBX0000004D70297C94">
 			<Properties>
 				<string name="Name">Templates</string>
 			</Properties>
 		</Item>
-		<Item class="Folder" referent="RBX00000049B779F501">
+		<Item class="Folder" referent="RBX0000004EA7462FD1">
 			<Properties>
 				<string name="Name">BackupData</string>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="StarterGui" referent="RBX0000004A0CFF025A">
+	<Item class="StarterGui" referent="RBX0000004F2B5F649E">
 		<Properties>
 			<string name="Name">StarterGui</string>
 			<bool name="ShowDevelopmentGui">true</bool>
 			<token name="ScreenOrientation">2</token>
 		</Properties>
 	</Item>
-	<Item class="StarterPlayer" referent="RBX0000004BA02D2F4E">
+	<Item class="StarterPlayer" referent="RBX000000507B21DFA9">
 		<Properties>
 			<string name="Name">StarterPlayer</string>
 			<bool name="AutoJumpEnabled">true</bool>
-			<int name="CharacterWalkSpeed">20</int>
-			<int name="CharacterJumpPower">54</int>
+			<float name="CharacterWalkSpeed">20</float>
+			<float name="CharacterJumpPower">54</float>
 			<bool name="CharacterUseJumpPower">true</bool>
 			<bool name="EnableMouseLockOption">true</bool>
 			<bool name="LoadCharacterAppearance">true</bool>
-			<int name="CameraMaxZoomDistance">75</int>
-			<int name="CameraMinZoomDistance">6</int>
+			<float name="CameraMaxZoomDistance">75</float>
+			<float name="CameraMinZoomDistance">6</float>
 			<bool name="UserEmotesEnabled">true</bool>
 		</Properties>
-		<Item class="StarterPlayerScripts" referent="RBX0000004CBBC60FF3">
+		<Item class="StarterPlayerScripts" referent="RBX000000516FAB7C96">
 			<Properties>
 				<string name="Name">StarterPlayerScripts</string>
 			</Properties>
-			<Item class="LocalScript" referent="RBX0000004D145C57F1">
+			<Item class="LocalScript" referent="RBX0000005241174DD2">
 				<Properties>
 					<string name="Name">Client</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
 --[[
 	init.client.luau
-	STEAL & SURVIVE 2027 (v2.0.0-rc2) — Master Client Entrypoint.
+	STEAL & SURVIVE 2027 (v2.0.0-rc3) — Master Client Entrypoint.
 	Wires EVERY server RemoteEvent (zero dead buttons, zero unwired channels!):
 	  • HUD, 12 Modal Panels (Base, Inventory, Codex, Fusion, Crafting, Clans,
 	    Worlds, PvP, Quests, Shop w/ Confirm Modal + Restore Purchases, Accessibility
@@ -27821,13 +28481,16 @@ return ProfileStore]]></ProtectedString>
 	  • Full Keyboard, Mobile Touch & Gamepad Controller input (L1/R1 tab cycling!)
 	  • Dynamic WeatherChanged listener + subtitle cue + weather_shift SFX
 	  • Co-op Boss Phase transitions (BossPhaseUpdate) + GlobalEventSync banner
+	  • Celebration overlays, server VisualEffect triggers & carry-home guide beam
 	  • Mobile Adaptive Graphics, Colorblind/HighContrast, UI Scale & Reduced Motion
+	  • Timed per-controller boot logging for transparent Studio F5 diagnostics
 ]]
 
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local clientBootStart = os.clock()
 local localPlayer = Players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
 
@@ -27837,6 +28500,8 @@ local Remotes = require(Shared:WaitForChild("Net"):WaitForChild("Remotes"))
 local Monetization = require(Shared:WaitForChild("Config"):WaitForChild("Monetization"))
 local Types = require(Shared:WaitForChild("Types"))
 
+print(`[SS27 Client] Booting {Constants.GAME_NAME} v{Constants.GAME_VERSION} HUD & Controllers...`)
+
 local Controllers = script:WaitForChild("Controllers")
 local SoundController = require(Controllers:WaitForChild("SoundController"))
 local AnimationController = require(Controllers:WaitForChild("AnimationController"))
@@ -27845,6 +28510,18 @@ local AtmosphereController = require(Controllers:WaitForChild("AtmosphereControl
 local HudController = require(Controllers:WaitForChild("HudController"))
 local PanelsController = require(Controllers:WaitForChild("PanelsController"))
 local InputController = require(Controllers:WaitForChild("InputController"))
+
+local function clientStep(name: string, fn: () -> ()): boolean
+	local t0 = os.clock()
+	local ok, err = pcall(fn)
+	local ms = math.floor((os.clock() - t0) * 1000 + 0.5)
+	if ok then
+		print(`[SS27 Client] [OK]    {name} ({ms} ms)`)
+		return true
+	end
+	warn(`[SS27 Client] [ERROR] {name} ({ms} ms): {tostring(err)}`)
+	return false
+end
 
 -- Create root ScreenGui with dynamic UIScale (responsive for phones + Accessibility scaler!)
 local screenGui = Instance.new("ScreenGui")
@@ -27859,15 +28536,17 @@ rootUiScale.Name = "SS27_UiScale"
 rootUiScale.Scale = 1.0
 rootUiScale.Parent = screenGui
 
--- Resolve all remotes cleanly
+-- Resolve all remotes cleanly against verified Remotes.Names keys
 local function ev(name: string): RemoteEvent
-	return Remotes.WaitForClientEvent(name, 20)
+	assert(type(name) == "string" and #name > 0, "[SS27 Client] Attempted to bind nil/empty RemoteEvent name!")
+	return Remotes.WaitForClientEvent(name, 30)
 end
 
+local rRequestState = ev(Remotes.Names.RequestState)
 local rCollectVault = ev(Remotes.Names.CollectVault)
 local rPurchaseUpgrade = ev(Remotes.Names.PurchaseUpgrade)
 local rActivateShield = ev(Remotes.Names.ActivateShield)
-local rDashRequest = ev(Remotes.Names.DashRequest)
+local rRequestDash = ev(Remotes.Names.RequestDash)
 local rTeleportHome = ev(Remotes.Names.TeleportHome)
 local rToggleLock = ev(Remotes.Names.ToggleCreatureLock)
 local rToggleFavorite = ev(Remotes.Names.ToggleCreatureFavorite)
@@ -27877,11 +28556,12 @@ local rDeploy = ev(Remotes.Names.DeployCreature)
 local rUnequip = ev(Remotes.Names.UnequipCreature)
 local rApplySkin = ev(Remotes.Names.ApplyCreatureSkin)
 local rFuse = ev(Remotes.Names.FuseCreatures)
-local rApplyTheme = ev(Remotes.Names.ApplyBaseTheme)
-local rToggleDecor = ev(Remotes.Names.ToggleDecor)
+local rApplyTheme = ev(Remotes.Names.ApplyTheme)
+local rToggleDecor = ev(Remotes.Names.ToggleDecoration)
 local rTriggerPrestige = ev(Remotes.Names.TriggerPrestige)
 local rAttackBoss = ev(Remotes.Names.AttackBoss)
-local rUpdateSetting = ev(Remotes.Names.UpdateSetting)
+local rUpdateSettings = ev(Remotes.Names.UpdateSettings)
+local rEquipAudioMood = ev(Remotes.Names.EquipAudioMood)
 local rSubmitFeedback = ev(Remotes.Names.SubmitFeedback)
 local rClaimDailyQuest = ev(Remotes.Names.ClaimDailyQuest)
 local rClaimPlaytime = ev(Remotes.Names.ClaimPlaytimeReward)
@@ -27900,7 +28580,10 @@ local rToast = ev(Remotes.Names.Toast)
 local rRaidAlert = ev(Remotes.Names.RaidAlert)
 local rEventUpdate = ev(Remotes.Names.EventUpdate)
 local rGlobalAnnounce = ev(Remotes.Names.GlobalAnnouncement)
-local rPlaySound = ev(Remotes.Names.PlaySound)
+local rSoundEvent = ev(Remotes.Names.SoundEvent)
+local rVisualEffect = ev(Remotes.Names.VisualEffect)
+local rCelebration = ev(Remotes.Names.Celebration)
+local rMissionUpdate = ev(Remotes.Names.ServerMissionUpdate)
 local rWeatherChanged = ev(Remotes.Names.WeatherChanged)
 local rGlobalEventSync = ev(Remotes.Names.GlobalEventSync)
 local rBossPhaseUpdate = ev(Remotes.Names.BossPhaseUpdate)
@@ -27908,214 +28591,240 @@ local rBossPhaseUpdate = ev(Remotes.Names.BossPhaseUpdate)
 local subtitlesEnabled = true
 
 -- Boot audio, adaptive atmosphere & procedural animation + VFX engines
-SoundController.Init()
-AnimationController.Start()
-AtmosphereController.Start()
-VisualEffectsController.Start()
+clientStep("SoundController.Init", function()
+	SoundController.Init()
+end)
 
-AtmosphereController.SetOnWeatherChanged(function(weatherName: string)
-	SoundController.Play("weather_shift")
-	if subtitlesEnabled then
-		HudController.PushToast("🌦 Weather Shift", `Sky shifted to {weatherName}`, "info")
-	end
+clientStep("AnimationController.Start", function()
+	AnimationController.Start()
+end)
+
+clientStep("AtmosphereController.Start", function()
+	AtmosphereController.Start()
+	AtmosphereController.SetOnWeatherChanged(function(weatherName: string)
+		SoundController.Play("weather_shift")
+		if subtitlesEnabled then
+			HudController.PushToast("🌦 Weather Shift", `Sky shifted to {weatherName}`, "info")
+		end
+	end)
+end)
+
+clientStep("VisualEffectsController.Init", function()
+	VisualEffectsController.Init(screenGui)
 end)
 
 -- Boot HUD
-HudController.Init(screenGui, {
-	OnTogglePanel = function(name)
-		SoundController.Play("ui_tab")
-		PanelsController.Toggle(name)
-	end,
-	OnCollectVault = function()
-		rCollectVault:FireServer()
-	end,
-	OnTeleportHome = function()
-		rTeleportHome:FireServer()
-	end,
-	OnAttackBoss = function()
-		rAttackBoss:FireServer()
-	end,
-	OnSkipTutorial = function()
-		rSkipTutorial:FireServer()
-	end,
-	OnClickSound = function()
-		SoundController.Play("ui_click")
-	end,
-})
+clientStep("HudController.Init", function()
+	HudController.Init(screenGui, {
+		OnTogglePanel = function(name)
+			SoundController.Play("ui_tab")
+			PanelsController.Toggle(name)
+		end,
+		OnCollectVault = function()
+			rCollectVault:FireServer()
+		end,
+		OnTeleportHome = function()
+			rTeleportHome:FireServer()
+		end,
+		OnAttackBoss = function()
+			rAttackBoss:FireServer()
+		end,
+		OnSkipTutorial = function()
+			rSkipTutorial:FireServer()
+		end,
+		OnClickSound = function()
+			SoundController.Play("ui_click")
+		end,
+	})
+end)
 
 -- Boot all 12 Interactive Modal Panels (zero dead buttons!)
-PanelsController.Init(screenGui, {
-	OnPurchaseUpgrade = function(trackId)
-		rPurchaseUpgrade:FireServer(trackId)
-	end,
-	OnApplyTheme = function(themeId)
-		rApplyTheme:FireServer(themeId)
-	end,
-	OnToggleDecor = function(decorId)
-		rToggleDecor:FireServer(decorId)
-	end,
-	OnTriggerPrestige = function()
-		rTriggerPrestige:FireServer()
-	end,
-	OnToggleLock = function(uid)
-		rToggleLock:FireServer(uid)
-	end,
-	OnToggleFavorite = function(uid)
-		rToggleFavorite:FireServer(uid)
-	end,
-	OnBulkLockRarity = function(minOrder)
-		rBulkLockRarity:FireServer(minOrder)
-	end,
-	OnSetInventorySort = function(mode)
-		rSetInventorySort:FireServer(mode)
-	end,
-	OnDeploy = function(uid)
-		rDeploy:FireServer(uid)
-	end,
-	OnUnequip = function(uid)
-		rUnequip:FireServer(uid)
-	end,
-	OnApplyCreatureSkin = function(uid, skinId)
-		rApplySkin:FireServer(uid, skinId)
-	end,
-	OnFuse = function(uids)
-		rFuse:FireServer(uids)
-	end,
-	OnCraftItem = function(recipeId)
-		rCraftItem:FireServer(recipeId)
-	end,
-	OnClanAction = function(action, a1, a2)
-		rClanAction:FireServer(action, a1, a2)
-	end,
-	OnWorldTeleport = function(worldId, mode)
-		rWorldTeleport:FireServer(worldId, mode)
-	end,
-	OnFastTravelBiome = function(worldId)
-		PanelsController.Toggle("")
-		rFastTravelBiome:FireServer(worldId)
-	end,
-	OnUpdateAccessibility = function(key, val)
-		rUpdateAccessibility:FireServer(key, val)
-	end,
-	OnTogglePvpOptIn = function(enabled)
-		rTogglePvpOptIn:FireServer(enabled)
-	end,
-	OnChallengePvpDuel = function(targetUid)
-		rChallengePvpDuel:FireServer(targetUid)
-	end,
-	OnRestorePurchases = function()
-		rRestorePurchases:FireServer()
-	end,
-	OnClaimDailyQuest = function(questId)
-		rClaimDailyQuest:FireServer(questId)
-	end,
-	OnClaimPlaytimeReward = function(rewardId)
-		rClaimPlaytime:FireServer(rewardId)
-	end,
-	OnEquipAudioMood = function(moodId)
-		rUpdateSetting:FireServer("ActiveAudioMood", moodId)
-	end,
-	OnBuyPass = function(key)
-		local def = Monetization.GamePasses[key]
-		if not def then
-			return
-		end
-		if def.GamePassId <= 0 then
-			HudController.PushToast(
-				"Creator Setup Needed",
-				`Set GamePassId for "{def.Name}" in Config/Monetization.luau (see MONETIZATION_ACTIVATION_GUIDE.md).`,
-				"warning"
-			)
-			return
-		end
-		local ok, err = pcall(function()
-			MarketplaceService:PromptGamePassPurchase(localPlayer, def.GamePassId)
-		end)
-		if not ok then
-			HudController.PushToast(
-				"Purchase Prompt Unavailable",
-				`Please try again shortly ({tostring(err)}).`,
-				"warning"
-			)
-		end
-	end,
-	OnBuyProduct = function(key)
-		local def = Monetization.DevProducts[key]
-		if not def then
-			return
-		end
-		if def.ProductId <= 0 then
-			HudController.PushToast(
-				"Creator Setup Needed",
-				`Set ProductId for "{def.Name}" in Config/Monetization.luau (see MONETIZATION_ACTIVATION_GUIDE.md).`,
-				"warning"
-			)
-			return
-		end
-		local ok, err = pcall(function()
-			MarketplaceService:PromptProductPurchase(localPlayer, def.ProductId)
-		end)
-		if not ok then
-			HudController.PushToast(
-				"Purchase Prompt Unavailable",
-				`Please try again shortly ({tostring(err)}).`,
-				"warning"
-			)
-		end
-	end,
-	OnUpdateSetting = function(key, val)
-		rUpdateSetting:FireServer(key, val)
-	end,
-	OnSubmitFeedback = function(cat, rating, note)
-		rSubmitFeedback:FireServer(cat, rating, note)
-	end,
-	OnClickSound = function()
-		SoundController.Play("ui_click")
-	end,
-})
+clientStep("PanelsController.Init", function()
+	PanelsController.Init(screenGui, {
+		OnPurchaseUpgrade = function(trackId)
+			rPurchaseUpgrade:FireServer(trackId)
+		end,
+		OnApplyTheme = function(themeId)
+			rApplyTheme:FireServer(themeId)
+		end,
+		OnToggleDecor = function(decorId)
+			rToggleDecor:FireServer(decorId)
+		end,
+		OnTriggerPrestige = function()
+			rTriggerPrestige:FireServer()
+		end,
+		OnToggleLock = function(uid)
+			rToggleLock:FireServer(uid)
+		end,
+		OnToggleFavorite = function(uid)
+			rToggleFavorite:FireServer(uid)
+		end,
+		OnBulkLockRarity = function(minOrder)
+			rBulkLockRarity:FireServer(minOrder)
+		end,
+		OnSetInventorySort = function(mode)
+			rSetInventorySort:FireServer(mode)
+		end,
+		OnDeploy = function(uid)
+			rDeploy:FireServer(uid)
+		end,
+		OnUnequip = function(uid)
+			rUnequip:FireServer(uid)
+		end,
+		OnApplyCreatureSkin = function(uid, skinId)
+			rApplySkin:FireServer(uid, skinId)
+		end,
+		OnFuse = function(uids)
+			rFuse:FireServer(uids)
+		end,
+		OnCraftItem = function(recipeId)
+			rCraftItem:FireServer(recipeId)
+		end,
+		OnClanAction = function(action, a1, a2)
+			rClanAction:FireServer(action, a1, a2)
+		end,
+		OnWorldTeleport = function(worldId, mode)
+			rWorldTeleport:FireServer(worldId, mode)
+		end,
+		OnFastTravelBiome = function(worldId)
+			PanelsController.Toggle("")
+			rFastTravelBiome:FireServer(worldId)
+		end,
+		OnUpdateAccessibility = function(key, val)
+			rUpdateAccessibility:FireServer(key, val)
+		end,
+		OnTogglePvpOptIn = function(enabled)
+			rTogglePvpOptIn:FireServer(enabled)
+		end,
+		OnChallengePvpDuel = function(targetUid)
+			rChallengePvpDuel:FireServer(targetUid)
+		end,
+		OnRestorePurchases = function()
+			rRestorePurchases:FireServer()
+		end,
+		OnClaimDailyQuest = function(questId)
+			rClaimDailyQuest:FireServer(questId)
+		end,
+		OnClaimPlaytimeReward = function(rewardId)
+			rClaimPlaytime:FireServer(rewardId)
+		end,
+		OnEquipAudioMood = function(moodId)
+			rEquipAudioMood:FireServer(moodId)
+		end,
+		OnBuyPass = function(key)
+			local def = Monetization.GamePasses[key]
+			if not def then
+				return
+			end
+			if def.GamePassId <= 0 then
+				HudController.PushToast(
+					"Creator Setup Needed",
+					`Set GamePassId for "{def.Name}" in Config/Monetization.luau (see MONETIZATION_ACTIVATION_GUIDE.md).`,
+					"warning"
+				)
+				return
+			end
+			local ok, err = pcall(function()
+				MarketplaceService:PromptGamePassPurchase(localPlayer, def.GamePassId)
+			end)
+			if not ok then
+				HudController.PushToast(
+					"Purchase Prompt Unavailable",
+					`Please try again shortly ({tostring(err)}).`,
+					"warning"
+				)
+			end
+		end,
+		OnBuyProduct = function(key)
+			local def = Monetization.DevProducts[key]
+			if not def then
+				return
+			end
+			if def.ProductId <= 0 then
+				HudController.PushToast(
+					"Creator Setup Needed",
+					`Set ProductId for "{def.Name}" in Config/Monetization.luau (see MONETIZATION_ACTIVATION_GUIDE.md).`,
+					"warning"
+				)
+				return
+			end
+			local ok, err = pcall(function()
+				MarketplaceService:PromptProductPurchase(localPlayer, def.ProductId)
+			end)
+			if not ok then
+				HudController.PushToast(
+					"Purchase Prompt Unavailable",
+					`Please try again shortly ({tostring(err)}).`,
+					"warning"
+				)
+			end
+		end,
+		OnUpdateSetting = function(key, val)
+			rUpdateSettings:FireServer(key, val)
+		end,
+		OnSubmitFeedback = function(cat, rating, note)
+			rSubmitFeedback:FireServer(cat, rating, note)
+		end,
+		OnClickSound = function()
+			SoundController.Play("ui_click")
+		end,
+	})
+end)
 
 -- Boot PC Keyboard, Mobile Touch & FULL Gamepad Controller Input
-InputController.Init(screenGui, {
-	OnDash = function()
-		rDashRequest:FireServer()
-		VisualEffectsController.PlayDashBurst()
-	end,
-	OnTeleportHome = function()
-		rTeleportHome:FireServer()
-	end,
-	OnActivateShield = function()
-		rActivateShield:FireServer()
-	end,
-	OnCollectVault = function()
-		rCollectVault:FireServer()
-	end,
-	OnTogglePanel = function(name)
-		SoundController.Play("ui_tab")
-		PanelsController.Toggle(name)
-	end,
-	OnCyclePanel = function(delta)
-		SoundController.Play("ui_tab")
-		PanelsController.CyclePanel(delta)
-	end,
-	IsPanelOpen = function()
-		return PanelsController.IsOpen()
-	end,
-	OnCloseModal = function()
-		return PanelsController.CloseConfirmModal()
-	end,
-})
+clientStep("InputController.Init", function()
+	InputController.Init(screenGui, {
+		OnDash = function()
+			rRequestDash:FireServer()
+			VisualEffectsController.HandleServerEffect("DashBurst", nil)
+		end,
+		OnTeleportHome = function()
+			rTeleportHome:FireServer()
+		end,
+		OnActivateShield = function()
+			rActivateShield:FireServer()
+		end,
+		OnCollectVault = function()
+			rCollectVault:FireServer()
+		end,
+		OnTogglePanel = function(name)
+			SoundController.Play("ui_tab")
+			PanelsController.Toggle(name)
+		end,
+		OnCyclePanel = function(delta)
+			SoundController.Play("ui_tab")
+			PanelsController.CyclePanel(delta)
+		end,
+		IsPanelOpen = function()
+			return PanelsController.IsOpen()
+		end,
+		OnCloseModal = function()
+			return PanelsController.CloseConfirmModal()
+		end,
+	})
+end)
 
--- Server → Client event bindings
+-- Server -> Client event bindings
 rStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
+	if type(snap) ~= "table" then
+		return
+	end
 	HudController.UpdateState(snap)
 	PanelsController.SetSnapshot(snap)
+	VisualEffectsController.UpdateHomeGuideBeam(
+		type(snap.CarryingText) == "string" and #snap.CarryingText > 0,
+		snap.PlotIndex or 0
+	)
 	if snap.Settings then
-		SoundController.SetSettings(snap.Settings.MusicEnabled, snap.Settings.SfxEnabled)
-		AnimationController.SetLowGraphics(snap.Settings.LowGraphicsMode)
-		VisualEffectsController.SetSettings(snap.Settings.LowGraphicsMode, snap.Settings.CameraShakeEnabled)
+		local vol = if type(snap.Settings.SfxVolume) == "number" then snap.Settings.SfxVolume else 0.8
+		local mus = snap.Settings.MusicEnabled ~= false
+		SoundController.ApplySettings(vol, mus)
+		AnimationController.SetLowGraphics(snap.Settings.LowGraphicsMode == true)
+		VisualEffectsController.SetLowGraphics(snap.Settings.LowGraphicsMode == true)
+		VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled ~= false)
 		local reduced = snap.Accessibility ~= nil and snap.Accessibility.ReducedMotion == true
 		AtmosphereController.SyncPreferences(
-			snap.Settings.LowGraphicsMode,
+			snap.Settings.LowGraphicsMode == true,
 			reduced,
 			snap.Settings.PreferredLocale
 		)
@@ -28138,7 +28847,7 @@ rRaidAlert.OnClientEvent:Connect(function(a: any, b: any, c: any)
 	local active = if type(c) == "boolean" then c else (b == true)
 	HudController.SetRaidAlert(msg, active)
 	if active then
-		VisualEffectsController.PlayRaidAlarmEffect()
+		VisualEffectsController.TriggerCameraShake(0.65, 0.08, 0.45)
 		if subtitlesEnabled then
 			HudController.PushToast("🚨 [AUDIO: RAID ALARM]", msg, "danger")
 		end
@@ -28147,15 +28856,41 @@ end)
 
 rEventUpdate.OnClientEvent:Connect(function(evt: Types.ActiveEventState?)
 	HudController.UpdateEvent(evt)
+	VisualEffectsController.SetActiveEventId(if evt then evt.Id else nil)
 end)
 
 rGlobalAnnounce.OnClientEvent:Connect(function(msg: string, rgb: { number }?)
 	HudController.ShowGlobalAnnouncement(msg, rgb)
 end)
 
-rPlaySound.OnClientEvent:Connect(function(soundKey: string)
+rSoundEvent.OnClientEvent:Connect(function(soundKey: string)
+	if type(soundKey) ~= "string" then
+		return
+	end
 	SoundController.Play(soundKey)
-	VisualEffectsController.OnSoundCue(soundKey)
+	if soundKey == "prestige" then
+		VisualEffectsController.TriggerCameraShake(0.85, 0.05, 0.65)
+	elseif soundKey == "boss_phase" then
+		VisualEffectsController.TriggerCameraShake(0.55, 0.07, 0.4)
+	end
+end)
+
+rVisualEffect.OnClientEvent:Connect(function(effectType: string, payload: any)
+	if type(effectType) == "string" then
+		VisualEffectsController.HandleServerEffect(effectType, payload)
+	end
+end)
+
+rCelebration.OnClientEvent:Connect(function(title: string, subtitle: string, colorRgb: { number }?)
+	if type(title) == "string" then
+		VisualEffectsController.ShowCelebration(title, tostring(subtitle or ""), colorRgb)
+	end
+end)
+
+rMissionUpdate.OnClientEvent:Connect(function(state: any)
+	if type(state) == "table" and state.Completed == true and type(state.Title) == "string" then
+		HudController.PushToast("🤝 Co-op Mission Complete!", state.Title, "gold")
+	end
 end)
 
 rWeatherChanged.OnClientEvent:Connect(function(weatherName: any)
@@ -28182,6 +28917,9 @@ rBossPhaseUpdate.OnClientEvent:Connect(function(payload: any)
 	end
 end)
 
+-- Pull initial authoritative state immediately so HUD is never empty if StateSync fired during client load
+rRequestState:FireServer()
+
 -- Friendly first-second arrival toast (non-blocking — player can move immediately!)
 task.delay(1.0, function()
 	HudController.PushToast(
@@ -28191,15 +28929,18 @@ task.delay(1.0, function()
 	)
 end)
 
-print(`[SS27 Client] Ready — v{Constants.GAME_VERSION} (12 UI Panels + Gamepad + 12 Locales + Weather)`)
+local clientBootMs = math.floor((os.clock() - clientBootStart) * 1000 + 0.5)
+print(
+	`[SS27 Client] Ready in {clientBootMs} ms — v{Constants.GAME_VERSION} (12 UI Panels + Gamepad + 12 Locales + Weather)`
+)
 ]]></ProtectedString>
 					<bool name="Disabled">false</bool>
 				</Properties>
-				<Item class="Folder" referent="RBX0000004EF693175C">
+				<Item class="Folder" referent="RBX00000053EBF1DF54">
 					<Properties>
 						<string name="Name">Controllers</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX0000004F3481EEFC">
+					<Item class="ModuleScript" referent="RBX00000054B81D2E95">
 						<Properties>
 							<string name="Name">AnimationController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -28393,7 +29134,7 @@ return AnimationController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000050D2F6100D">
+					<Item class="ModuleScript" referent="RBX0000005593273A36">
 						<Properties>
 							<string name="Name">AtmosphereController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -28673,7 +29414,7 @@ return AtmosphereController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005186603963">
+					<Item class="ModuleScript" referent="RBX000000562E0C7F49">
 						<Properties>
 							<string name="Name">ExpansionPanels</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -30034,7 +30775,7 @@ return ExpansionPanels
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000052ECCDAF00">
+					<Item class="ModuleScript" referent="RBX0000005782660CC4">
 						<Properties>
 							<string name="Name">HudController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -30654,7 +31395,7 @@ return HudController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000535D07390C">
+					<Item class="ModuleScript" referent="RBX00000058D20B6403">
 						<Properties>
 							<string name="Name">InputController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -30874,7 +31615,7 @@ return InputController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000054A715D5E6">
+					<Item class="ModuleScript" referent="RBX000000592ED51283">
 						<Properties>
 							<string name="Name">PanelsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -32262,7 +33003,7 @@ return PanelsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000055B007A2B8">
+					<Item class="ModuleScript" referent="RBX0000005A6518F71E">
 						<Properties>
 							<string name="Name">SoundController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -32359,7 +33100,7 @@ return SoundController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000056AE055EF6">
+					<Item class="ModuleScript" referent="RBX0000005BFCD7EFA8">
 						<Properties>
 							<string name="Name">VisualEffectsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -32905,7 +33646,7 @@ return VisualEffectsController
 			</Item>
 		</Item>
 	</Item>
-	<Item class="Lighting" referent="RBX00000057360574BA">
+	<Item class="Lighting" referent="RBX0000005C2A4CA74C">
 		<Properties>
 			<string name="Name">Lighting</string>
 			<Color3 name="Ambient">
@@ -32938,14 +33679,14 @@ return VisualEffectsController
 			<token name="Technology">4</token>
 		</Properties>
 	</Item>
-	<Item class="SoundService" referent="RBX0000005822A7A13D">
+	<Item class="SoundService" referent="RBX0000005DD589E364">
 		<Properties>
 			<string name="Name">SoundService</string>
 			<bool name="RespectFilteringEnabled">true</bool>
 			<token name="AmbientReverb">0</token>
 		</Properties>
 	</Item>
-	<Item class="HttpService" referent="RBX0000005973DE84FC">
+	<Item class="HttpService" referent="RBX0000005E7DB4122D">
 		<Properties>
 			<string name="Name">HttpService</string>
 			<bool name="HttpEnabled">false</bool>

@@ -12,10 +12,10 @@
       "$properties": {
         "FilteringEnabled": true,
         "Gravity": 196.2,
-        "StreamingEnabled": true,
+        "StreamingEnabled": false,
         "StreamingMinRadius": 96,
         "StreamingTargetRadius": 512,
-        "FallenPartsDestroyHeight": -250
+        "FallenPartsDestroyHeight": -250.0
       }
     },
     "ReplicatedStorage": {
@@ -56,13 +56,13 @@
       "$className": "StarterPlayer",
       "$properties": {
         "AutoJumpEnabled": true,
-        "CharacterWalkSpeed": 20,
-        "CharacterJumpPower": 54,
+        "CharacterWalkSpeed": 20.0,
+        "CharacterJumpPower": 54.0,
         "CharacterUseJumpPower": true,
         "EnableMouseLockOption": true,
         "LoadCharacterAppearance": true,
-        "CameraMaxZoomDistance": 75,
-        "CameraMinZoomDistance": 6,
+        "CameraMaxZoomDistance": 75.0,
+        "CameraMinZoomDistance": 6.0,
         "UserEmotesEnabled": true
       },
       "StarterPlayerScripts": {

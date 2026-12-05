@@ -1,11 +1,12 @@
-# STEAL & SURVIVE 2027 (`v2.0.0-rc2` — GLOBAL PRODUCTION & LAUNCH EDITION)
+# STEAL & SURVIVE 2027 (`v2.0.0-rc3` — CRITICAL STUDIO HOTFIX)
 
 Ein **echtes, server-autoritäres, faires, global skalierbares Roblox-Spiel** (Luau `--!strict`, Rojo, `ProfileStore`, `Sleitnick/RbxUtil`, `fraktality/spr`) — vollständig unabhängig von Arena.ai für Windows PC & Roblox Studio entwickelt.
 
-> **Transparenter Verifikationsstatus (`v2.0.0-rc2` Pre-Release — `2026-12-04`):**
-> - **Statische & lokale Prüfungen:** **6/6 Gates PASS** (`4,53 s`) — **`577 / 577` echte Luau-0.748-VM-Tests bestanden** (`55` Baseline + `313` v2.0 + `209` v2.0-rc2, `0` FAIL), **`72 / 72` Luau-Dateien kompiliert**, **`9 / 9` strikte Module ohne TypeError**, **`56` First-Party-Dateien ohne Security-Fehler/Warnung**.
+> **Transparenter Verifikationsstatus (`v2.0.0-rc3` Pre-Release — `2026-12-04`):**
+> - **Statische & lokale Prüfungen:** **6/6 Gates** (5 aktiv + StyLua im Rebuild-Container übersprungen; exakt nach `stylua.toml` formatiert) — **`594 / 594` echte Luau-0.748-VM-Tests bestanden** (`55` Baseline + `313` v2.0 + `209` v2.0-rc2 + **`17` v2.0-rc3 End-to-End Studio-Hotfix-Tests**, `0` FAIL), **`73 / 73` Luau-Dateien kompiliert**, **`9 / 9` strikte Module ohne TypeError**, **`56` First-Party + `10` Vendor-Dateien + `50` Remote-Keys + `8` Client-Controller ohne Security-Fehler/Warnung**.
 > - **Lokale Offline-Simulationen (NICHT live!):** `simulate-economy.py` (**`0,0 %` Pay-to-Win-Abstand** an Tag 30/90/365 über `100` Spezies) & `simulate-scale.py` (`100` → `5.000.000` CCU rechnerisches Architekturmodell mit implementierten `T1–T4` Multi-HashMap-Tiers).
-> - **Echte Roblox Studio Playtests (`S1–S25`):** **`0 / 25` (OFFEN)** — Roblox Studio läuft nicht in der Linux-Sandbox. **1-Klick Windows Launcher:** `.\LAUNCH-GAME.ps1` (8 Schritte, Low-End- & Low-Disk-freundlich!) & [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md).
+> - **Echte Roblox Studio Playtests (`S1–S25`):** **Erster F5-Test (`v2.0.0-rc1`) deckte Durchfallen/Boot-Hänger auf → in `v2.0.0-rc3` vollständig im Code & `.rbxlx` behoben; erneuter Windows/macOS Studio-F5-Test steht noch aus (`0 / 25` abgeschlossen, da Linux-Sandbox kein Roblox Studio besitzt).** **1-Klick Windows Launcher:** `.\LAUNCH-GAME.ps1` & [`docs/STUDIO_QA_PLAYBOOK.md`](docs/STUDIO_QA_PLAYBOOK.md).
+> - **Wichtiger Studio-Plugin-Hinweis:** Dieses Projekt enthält **0** externe `require(assetId)`-Aufrufe. Falls in deiner Studio-Ausgabe `cloud_5654704133` (`5457969659`) oder `cloud_257463543` (`257460689`) erscheint, stammt das aus **lokal installierten Studio-Cloud-Plugins** — siehe [`SECURITY.md`](SECURITY.md) (Plugin `5654704133` sofort entfernen!).
 > - **Roblox Live-Publishing & Umsätze:** Noch **nicht** veröffentlicht (`14` Monetarisierungs-IDs bewusst auf `0`, Sub-Place-`PlaceId`s auf `0`, Ist-Umsatz `0 R$`). Aktivierung siehe [`docs/MONETIZATION_ACTIVATION_GUIDE.md`](docs/MONETIZATION_ACTIVATION_GUIDE.md). `1M+ CCU` ist ein **rechnerisches Architekturmodell**, kein nachgewiesener Live-Traffic.
 
 ---
@@ -16,10 +17,23 @@ Ein **echtes, server-autoritäres, faires, global skalierbares Roblox-Spiel** (L
 
 | Datei | Beschreibung | Pfad im Repo |
 |---|---|---|
-| **Roblox Studio Place (`.rbxlx`)** | Direkt per Doppelklick in Roblox Studio öffnen (**89 Instanzen, 66 Scripts** inkl. `ProfileStore`, 8× `RbxUtil` & `spr`) | [`releases/StealAndSurvive2027.rbxlx`](releases/StealAndSurvive2027.rbxlx) |
-| **Komplettes Source-Kit (`.zip`)** | Gesamter Quellcode, **20 WAV-Audios**, **14 PNG-Konzept-Assets (10 Thumbnails!)**, **14 Windows-Bridge-Skripte (inkl. `LAUNCH-GAME.ps1`)**, Tests (`577`), Simulatoren & alle Docs | [`releases/StealAndSurvive2027-SourceKit.zip`](releases/StealAndSurvive2027-SourceKit.zip) |
+| **Roblox Studio Place (`.rbxlx`)** | Direkt per Doppelklick in Roblox Studio öffnen (**94 Instanzen, 66 Scripts** inkl. eingebetteter **`SS27_StarterSafeZone`** + **`StarterSpawnLocation`**, `ProfileStore`, 8× `RbxUtil` & `spr`) | [`releases/StealAndSurvive2027.rbxlx`](releases/StealAndSurvive2027.rbxlx) |
+| **Komplettes Source-Kit (`.zip`)** | Gesamter Quellcode, **20 WAV-Audios**, **14 PNG-Konzept-Assets (10 Thumbnails!)**, **14 Windows-Bridge-Skripte (inkl. `LAUNCH-GAME.ps1`)**, Tests (`594`), Simulatoren & alle Docs | [`releases/StealAndSurvive2027-SourceKit.zip`](releases/StealAndSurvive2027-SourceKit.zip) |
 | **30-Tage-Launch-Plan** | Tag-1–30-Plan, Trailer-Storyboard, **30 TikToks**, **30 YouTube Shorts** & Creator-Outreach (0 € Ad-Spend!) | [`LAUNCH_PLAN_30_DAYS.md`](LAUNCH_PLAN_30_DAYS.md) |
 | **Monetization Activation Guide** | Schritt-für-Schritt Roblox Creator Dashboard Anleitung für alle **14 Produkte** | [`docs/MONETIZATION_ACTIVATION_GUIDE.md`](docs/MONETIZATION_ACTIVATION_GUIDE.md) |
+
+---
+
+## Was ist neu in `v2.0.0-rc3` (CRITICAL STUDIO HOTFIX)?
+
+- **Eingebetteter Starter-Boden & Spawn direkt in `.rbxlx`:** `Workspace.SS27_StarterSafeZone` (`ModelStreamingMode = Persistent`) mit `StarterSafeFloor` (`420×12×420`, `Anchored`, `CanCollide`, Top `Y = -0.25`) + `StarterSpawnLocation` (`(0, 0.25, 34)`, `Enabled`, `Neutral`, `Duration = 0`). Spieler spawnen ab Frame 0 auf festem Boden!
+- **Server-Boot-Hänger behoben (`CrossServerService.luau`):** `pcall`-Rückgabewert-Bug (`local canCloud = pcall(...)`) korrigiert, Studio (`IsStudio()` / `PlaceId == 0`) nutzt sofort `MemoryFallback`, und Live-Cloud-`SubscribeAsync` läuft non-blocking via `task.spawn`.
+- **Sofortiger Offline-Studio-Modus (`DataService.luau`):** Bei `IsStudio() and PlaceId == 0` 0-ms `LocalStudioMock` ohne DataStore-API-Aktivierung; auf veröffentlichten Places (`PlaceId > 0`) bleibt `ProfileStore` voll aktiv.
+- **`StreamingEnabled = false` im Start-Place + XML-`<float>`-Fix:** Alle 8 Basen (neu inkl. sichtbarer **`PlotPad_1..8`**-Fundamente!) & alle 4 Biome sofort sichtbar & kollisionsfest; doppelte Absicherung via `Persistent` + `RequestStreamAroundAsync`.
+- **Boot-Gate + 4-Hz Under-Map-Respawn-Watchdog + Safe-Teleport:** Hält frühe Spieler auf dem Starter-Pad bis `isWorldReady`, setzt Velocity zurück, behandelt `PrimaryPart == nil` und rettet Spieler unter `Y = -20` oder außerhalb `r = 250` automatisch zurück auf festen Boden.
+- **Detaillierte Service- & Client-Boot-Logs:** Jedes Modul loggt `[START]/[OK]/[ERROR]` inkl. Millisekunden in Studio Output.
+- **Client-Regression (`v2.0.0-rc2`) behoben (`init.client.luau` & `Theme.luau`):** Alle **5** fehlerhaften `Remotes.Names.*`-Keys & alle **6** nicht existierenden Controller-Methoden korrigiert + `SfxVolume`, `RequestState`, `EquipAudioMood`, `VisualEffect`, `Celebration`, `ServerMissionUpdate` verdrahtet.
+- **Verschärfter Security- & Integrity-Audit (`594 / 594` VM-Tests):** Scannt jetzt zusätzlich Vendor-Module, blockiert numerisches `require()`, `InsertService`/`GetObjects`/`HttpGet`, `pcall`-Return-Drops, ungültige Remote-Namen & fehlende Controller-Methoden + führt `init.server.luau` & `init.client.luau` End-to-End im Luau-0.748-VM-Test aus!
 
 ---
 

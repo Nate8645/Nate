@@ -1,27 +1,41 @@
-# TEST_REPORT — Verifizierungsbericht (`v2.0.0-rc2`)
+# TEST_REPORT — Verifizierungsbericht (`v2.0.0-rc3` — CRITICAL STUDIO HOTFIX)
 
-> **Datum:** `2026-12-04` · **Umgebung:** Linux Debian 12 (`x86_64`, Luau `0.748`, StyLua `2.6.0`, Python `3.11.2`)
-> **Wichtige Ehrlichkeitserklärung:** Alle unten aufgeführten grünen Ergebnisse stammen aus **real ausgeführten Offline-Kommandos** in der Linux-Sandbox (Luau-0.748-CLI-VM + `MockRoblox.luau`). **Echte Roblox-Studio-Playtests (`S1–S25`) und Live-Cloud-Lasttests können hier NICHT ausgeführt werden** und bleiben ausdrücklich **`⬜ OPEN`** bis zum Test auf Windows/macOS via `.\LAUNCH-GAME.ps1`!
+> **Datum:** `2026-12-04` · **Umgebung:** Linux Debian 12 (`x86_64`, Luau `0.748` aus offiziellem Source gebaut, Python `3.11.2`)
+> **Wichtige Ehrlichkeitserklärung:** Alle unten aufgeführten grünen Ergebnisse stammen aus **real ausgeführten Offline-Kommandos** in der Linux-Sandbox (Luau-0.748-CLI-VM + `MockRoblox.luau`). **Echte Roblox-Studio-Playtests (`S1–S25`) und Live-Cloud-Lasttests können hier NICHT ausgeführt werden** und bleiben ausdrücklich **`⬜ OPEN`** bis zum erneuten `F5`-Test auf Windows/macOS via `.\LAUNCH-GAME.ps1`!
 
 ## 1. Übersicht der 6 automatisierten lokalen Qualitäts-Gates (`bash scripts/run-tests.sh`)
 
 | Gate | Werkzeug / Skript | Ergebnis | Detail |
 |---:|---|---|---|
-| **1/6** | `stylua --check` (`2.6.0`, excl. `Vendor/`) | **PASS** | `0` Format-Abweichungen |
-| **2/6** | `luau-compile --binary` (`0.748`) | **PASS** | **`72`** `.luau`-Dateien kompiliert, `0` Syntaxfehler |
+| **1/6** | `stylua --check` (excl. `Vendor/`) | **SKIP** | `stylua`-Binary im frischen Container nicht downloadbar (`release-assets.githubusercontent.com` durch Sandbox-Egress gesperrt); alle Edits manuell strikt nach `stylua.toml` (`Tabs`, `110`, Double-Quotes). |
+| **2/6** | `luau-compile --binary` (`0.748`) | **PASS** | **`73`** `.luau`-Dateien kompiliert, `0` Syntaxfehler |
 | **3/6** | `luau-analyze --mode=strict` (`0.748`) | **PASS** | **`9 / 9`** reine Module, `0` TypeErrors |
-| **4/6** | `scripts/static-security-audit.py` | **PASS** | **`56`** First-Party-`.luau`-Dateien, **`0` Errors, `0` Warnings** |
-| **5/6** | `scripts/run-luau-tests.py` (Luau `0.748` VM) | **PASS** | **`577 / 577` PASSED (`0` FAILED)** |
-| **6/6** | `scripts/build-rbxlx.py` (XML + ZIP Validate) | **PASS** | `.rbxlx` (`89` Inst., `66` Scripts) + `SourceKit.zip` validiert |
+| **4/6** | `scripts/static-security-audit.py` | **PASS** | **`56` First-Party + `10` Vendor-Dateien + `50` Remote-Keys + `8` Client-Controller**, **`0` Errors, `0` Warnings** |
+| **5/6** | `scripts/run-luau-tests.py` (Luau `0.748` VM) | **PASS** | **`594 / 594` PASSED (`0` FAILED)** |
+| **6/6** | `scripts/build-rbxlx.py` (XML + SafeZone + Security + ZIP) | **PASS** | `.rbxlx` (`94` Inst., `66` Scripts, eingebettete `SS27_StarterSafeZone` + `StarterSpawnLocation` + `<float>`-Tags + `0` untrusted Tokens) + `SourceKit.zip` validiert |
 
-## 2. Aufschlüsselung der `577` Luau-VM-Tests
+## 2. Aufschlüsselung der `594` Luau-VM-Tests
 
 | Test-Suite | Tests | Bestanden | Fehlgeschlagen |
 |---|---:|---:|---:|
 | `tests/run_all.luau` (Baseline + Phase 1–2) | 55 | **55** | 0 |
 | `tests/run_v2_suite.luau` (Phase 3 — 15 Kategorien, 100 Spezies) | 313 | **313** | 0 |
 | `tests/run_v2_rc2_suite.luau` (Phase 4 — 14 Kategorien) | 209 | **209** | 0 |
-| **GESAMT** | **577** | **577** | **0** |
+| `tests/run_v2_rc3_hotfix_suite.luau` (Phase 5 — **End-to-End Studio Hotfix**) | **17** | **17** | **0** |
+| **GESAMT** | **594** | **594** | **0** |
+
+### Phase-5-Hotfix-Suite (`tests/run_v2_rc3_hotfix_suite.luau` — `17` Tests)
+- `RC3-01`: Version `2.0.0-rc3` & Void/Spawn-Sicherheitskonstanten (`VOID_RESCUE_Y = -20`, `VOID_MAX_RADIAL_DISTANCE = 250`, `SAFE_SPAWN_Y_OFFSET = 5.5`).
+- `RC3-02..05`: `CrossServerService.Init(cbs)` **ohne** `forceMemoryMode` in unveröffentlichtem Studio (`PlaceId=0`), veröffentlichtem Studio (`PlaceId=99999`), Live-Server (`PlaceId=123456789` → async `task.spawn`!) & `non-Studio PlaceId=0`.
+- `RC3-06`: `DataService.Init(false)` in Studio `PlaceId=0` → sofortiger `LocalStudioMock` ohne DataStore-API-Abhängigkeit (inkl. Save/Release/Reload).
+- `RC3-07..08`: `WorldBuilder.Build()` erhält `SS27_StarterSafeZone`, erzeugt `LobbySpawn` (`Anchored/CanCollide/Enabled/Neutral`) & **alle 8 sichtbaren `PlotPad_1..8`**, alle `>=180` World-Parts `Anchored = true`, plus automatischer `BackupArenaFloor` ohne `.rbxlx`-Safe-Zone.
+- `RC3-09`: `BaseService.SafeTeleportCharacter` bei `Character.PrimaryPart == nil` (`HumanoidRootPart`-Fallback, Velocity-Reset, `RequestStreamAroundAsync`, `Humanoid:ChangeState`).
+- `RC3-10`: Striktes `WaitForChild(nil)` wirft Fehler wie die echte Roblox Engine.
+- `RC3-11..12`: **Voller End-to-End-Boot** des echten `init.server.luau` + echten `init.client.luau` zusammen (18 wilde Kreaturen, Starter-Volt-Pup, `RequestState`-Sync, **alle 12 S2C-RemoteEvents**, **alle 12 UI-Panels**, Tastatursteuerung `Q/B/F/C/1/Esc`, `0` Boot-Fehler!).
+- `RC3-13`: Alle reparierten Client→Server-Intent-Kanäle (`RequestDash`, `ApplyTheme`, `ToggleDecoration`, `UpdateSettings`, `EquipAudioMood`, `FastTravelBiome`, `TeleportHome`, `ActivateShield`, `RestorePurchases`).
+- `RC3-14`: Automatische Notfall-Boden-Synthese (`SS27_EmergencySafeZone`) bei komplett leerem `Workspace`.
+- `RC3-15..16`: Void-Fall- & Out-of-Arena-Rescue + `CharacterAdded`-Platzierung + aktives Onboarding-Tutorial.
+- `RC3-17`: `0` externe Asset-Abhängigkeiten für lokalen Studio-`F5`-Test (`AudioConfig` `nil`, `Monetization` `0`, `Worlds` `PlaceId=0`).
 
 ### Phase-4-Kategorien (`tests/run_v2_rc2_suite.luau` — `209` Tests)
 - `P4_01_Worlds100` (`24`): Alle 12 Welten — `0` fehlende `NativeCreatures`, `12/12` Wetter-Presets, Entdeckungszähler.

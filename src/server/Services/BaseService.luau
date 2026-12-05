@@ -354,6 +354,10 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 	model.Name = `Base_Plot{rt.PlotIndex}_{ownerUserId}`
 	model:SetAttribute("OwnerUserId", ownerUserId)
 	model:SetAttribute("PlotIndex", rt.PlotIndex)
+	-- Keep assigned player base geometry persistent even if a creator re-enables Workspace.StreamingEnabled
+	pcall(function()
+		(model :: any).ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+	end)
 	if basesFolder then
 		model.Parent = basesFolder
 	end
@@ -501,11 +505,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			prompt.Parent = pad
 			local targetY = f * Constants.FLOOR_HEIGHT + 4.5
 			prompt.Triggered:Connect(function(p: Player)
-				local char = p.Character
-				if char and char.PrimaryPart then
-					SecurityService.GrantTeleportGrace(p.UserId, 1.5)
-					char:PivotTo(anchorCF * CFrame.new(0, targetY, -2))
-				end
+				BaseService.SafeTeleportCharacter(p, anchorCF * CFrame.new(0, targetY, -2), 1.5)
 			end)
 		end
 	end
@@ -986,18 +986,56 @@ function BaseService.ReleasePlot(userId: number)
 	basesByOwner[userId] = nil
 end
 
+function BaseService.SafeTeleportCharacter(player: Player, targetCF: CFrame, graceSec: number?): boolean
+	local char = player.Character
+	if not char then
+		return false
+	end
+	local hrp = char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart
+	if not hrp or not hrp:IsA("BasePart") then
+		return false
+	end
+
+	-- Stream-safe pre-fetch (no-op when StreamingEnabled=false; prevents falling through floor if enabled!)
+	pcall(function()
+		local reqFn = (player :: any).RequestStreamAroundAsync
+		if type(reqFn) == "function" then
+			reqFn(player, targetCF.Position)
+		end
+	end)
+
+	SecurityService.GrantTeleportGrace(player.UserId, graceSec or 2.5)
+
+	-- Zero accumulated fall momentum so rescued/spawned players land softly on solid ground
+	pcall(function()
+		local anyHrp: any = hrp
+		anyHrp.AssemblyLinearVelocity = Vector3.zero
+		anyHrp.AssemblyAngularVelocity = Vector3.zero
+	end)
+
+	char:PivotTo(targetCF)
+
+	-- Recover Humanoid from Freefall/FallingDown if rescued mid-fall
+	pcall(function()
+		local hum = char:FindFirstChildOfClass("Humanoid")
+		local anyHum: any = hum
+		if anyHum and type(anyHum.ChangeState) == "function" then
+			anyHum:ChangeState(Enum.HumanoidStateType.GettingUp)
+		end
+	end)
+
+	return true
+end
+
 function BaseService.TeleportPlayerHome(player: Player): boolean
 	local rt = basesByOwner[player.UserId]
 	if not rt then
 		return false
 	end
-	local char = player.Character
-	if char and char.PrimaryPart then
-		SecurityService.GrantTeleportGrace(player.UserId, 2.0)
-		char:PivotTo(CFrame.new(rt.Anchor.SpawnPosition))
-		return true
-	end
-	return false
+	local spawnPos = rt.Anchor.SpawnPosition
+	local lookTarget = Vector3.new(0, spawnPos.Y, 0)
+	local cf = CFrame.lookAt(spawnPos, lookTarget)
+	return BaseService.SafeTeleportCharacter(player, cf, 2.5)
 end
 
 function BaseService.CollectVault(player: Player): (boolean, number, string?)

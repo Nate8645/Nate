@@ -1,6 +1,21 @@
 # SECURITY.md — Sicherheitsarchitektur, Anti-Cheat & Audit
 
-> **Stand `v2.0.0-rc1` (siehe auch `COMPLIANCE_PRIVACY.md` & `INCIDENT_PLAYBOOK.md`):** Static Audit auf **`52` First-Party-`.luau`-Dateien → `0` Errors, `0` Warnings**; `AuditLogService` (500-Entry-Ringbuffer + `PurgeUserEntries`), **DSGVO `ErasePlayerDataRTBF`**, `6s` Purchase-Throttle + Nonce, **`600s` & `2/h` Paid-Event-Caps**, `TextService` Fail-Closed-Clan-Filter, `LiveOpsService` gesperrte Admin-Allowlist & `TradingEnabled = false`, `0` Legacy-`ReserveServer*`-APIs, `LoadStringEnabled = false`, `HttpEnabled = false`, `8` vendored MIT/Apache-2.0-Module SHA-256-verifiziert (`TOOL_REGISTRY.md`).
+> **Stand `v2.0.0-rc3` (2026-12-04, siehe auch `COMPLIANCE_PRIVACY.md` & `INCIDENT_PLAYBOOK.md`):** Static Audit auf **`56` First-Party- + `10` Vendor-`.luau`-Dateien + `50` Remote-Keys + `8` Client-Controllern → `0` Errors, `0` Warnings**; blockiert automatisch numerisches `require(assetId)` (dezimal & hex), `InsertService`/`LoadAsset`/`GetObjects`, `HttpGet`, `loadstring`, `getfenv`/`setfenv`, verworfene `pcall`-Rückgabewerte, fehlende Remote-Namen & fehlende Controller-Methoden. `build-rbxlx.py` scannt zusätzlich die komplette exportierte `.rbxlx`-XML-Datei. `LoadStringEnabled = false`, `HttpEnabled = false`, `10` vendored MIT/Apache-2.0-Module verifiziert.
+
+## 0. Forensisches Audit der externen Asset-IDs aus dem Studio-`F5`-Test (`2026-12-04`)
+
+Im ersten lokalen Roblox-Studio-Test erschienen diese Meldungen im Output:
+- `require(assetId) cannot be called from a client. assetId = 5457969659` (`cloud_5654704133.core.loadcatalogitems_gui.Weld`, Line 79)
+- `Requiring asset 257460689.` (`cloud_257463543.SkyboxInserter`, Line 29)
+
+**Ergebnis der Vollprüfung über `v2.0.0-rc1` (`ba140e7`), `v2.0.0-rc2` (`08242a6`) und `v2.0.0-rc3` (inkl. `src/` und `releases/StealAndSurvive2027.rbxlx`):**
+- **Unser Repository und unsere `.rbxlx`-Dateien sind zu 100 % SAUBER (`0` Treffer).**
+- Das Präfix `cloud_<PluginId>` stammt von **Roblox Studio Cloud Plugins**, die lokal im Roblox-Account/Studio des Test-PCs installiert sind und beim Öffnen *jedes* Places mitgeladen werden:
+  1. **`cloud_5654704133` — *Load Catalog Items* (`@IAVT_FVL`) → `require(5457969659)` (`0x1455201FB`):**
+     - **ACHTUNG / HOCHRISIKO:** Im Roblox Developer Forum als **kompromittiertes Fake-Replica-Plugin** dokumentiert, das ein verschleiertes `Weld`-Skript (`getfenv()["table"] = require; table(0x1455201FB)...`) ausführt!
+     - **Sofortmaßnahme:** In Roblox Studio → **Plugins → Manage Plugins** → **`Load Catalog Items` (`5654704133`) deaktivieren & deinstallieren**, Studio neu starten, aus dem Roblox-Inventar entfernen und **andere** eigene `.rbxl`/`.rbxlx`-Dateien prüfen, in denen mit diesem Plugin Accessories eingefügt wurden.
+  2. **`cloud_257463543` — *Skybox Inserter* (`@EchoReaper`) → `require(257460689)`:**
+     - Lokal installiertes Skybox-Tool-Plugin (nicht Teil von *STEAL & SURVIVE 2027*). Für saubere Studio-Logs beim Testen optional deaktivieren.
 
 ## 1. Bedrohungsmodell & Gegenmaßnahmen
 

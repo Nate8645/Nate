@@ -82,10 +82,12 @@ def main() -> int:
         'local runAll = require("./run_all")\n'
         'local runV2 = require("./run_v2_suite")\n'
         'local runRc2 = require("./run_v2_rc2_suite")\n'
+        'local runRc3 = require("./run_v2_rc3_hotfix_suite")\n'
         "runAll(MockRoblox, SourceBundle)\n"
         "local v2Passed = runV2(MockRoblox, SourceBundle)\n"
         "local rc2Passed = runRc2(MockRoblox, SourceBundle)\n"
-        'print(string.format("\\n[COMBINED TOTAL] %d baseline + %d v2.0 + %d v2.0-rc2 = %d PASSED (0 FAILED)", 55, v2Passed, rc2Passed, 55 + v2Passed + rc2Passed))\n',
+        "local rc3Passed = runRc3(MockRoblox, SourceBundle)\n"
+        'print(string.format("\\n[COMBINED TOTAL] %d baseline + %d v2.0 + %d v2.0-rc2 + %d v2.0-rc3 = %d PASSED (0 FAILED)", 55, v2Passed, rc2Passed, rc3Passed, 55 + v2Passed + rc2Passed + rc3Passed))\n',
         encoding="utf-8",
     )
 

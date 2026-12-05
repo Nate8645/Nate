@@ -8,7 +8,7 @@
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "2.0.0-rc2",
+	GAME_VERSION = "2.0.0-rc3",
 	DATA_SCHEMA_VERSION = 4,
 	DATASTORE_NAME = "StealAndSurvive2027_PlayerData_v1", -- preserved key prefix for seamless v1->v2->v3->v4 migration!
 	LEADERBOARD_STORE_ENERGY = "StealAndSurvive2027_LB_Energy_v1",
@@ -28,6 +28,11 @@ local Constants = {
 	SECRET_ISLAND_HEIGHT = 175,
 	SECRET_ISLAND_POS_X = 0,
 	SECRET_ISLAND_POS_Z = 0,
+	VOID_RESCUE_Y = -20, -- Rescue characters long before FallenPartsDestroyHeight (-250)
+	VOID_MAX_RADIAL_DISTANCE = 250, -- Rescue characters pushed outside the outer island edge
+	SAFE_SPAWN_Y_OFFSET = 5.5, -- Safe clearance above FloorSlab_1 top (Y=1.25) for tall R15 avatars
+	SAFE_LOBBY_SPAWN_Y = 6.0,
+	SAFE_LOBBY_SPAWN_Z = 34,
 	TOTAL_WORLDS = 12,
 	ACTIVE_FLAGSHIP_WORLDS = 3,
 

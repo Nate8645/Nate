@@ -56,3 +56,9 @@
 - Deliverables: product-and-bundles, homepage-pdp, pricing-margin (Marge UNKNOWN bis CJ), meta-ads (vorbereitet, NICHT aktiv), tiktok-instagram-v2, customer-service, phase10.4-qc.
 - Queue 23/24/28/29 DONE; Checkpoint phase10.4 gesetzt.
 - BLOCKED bis CJ-Zugriff: echte Margen, Specs, Versandzeit, Bundle-Inhalte. BLOCKED bis Firmendaten: Rechtstexte. Separate Freigabe nötig: Werbe-Budget.
+
+## Phase 10.5 — Caelora Powerbank (2026-12-05)
+- Importiertes Produkt Caelora MagGo (ID 11478949822807): Branding/Beschreibung/SEO Caelora, Vendor Caelora, Status ACTIVE→DRAFT.
+- Preise: 5000mAh 44.90 / 10000mAh 54.90 CHF. Einkauf (DSers) 19.32 / 20.97 CHF. Falscher Vergleichspreis (=Einkauf) entfernt (null).
+- DB vor Versand: 23.98 (53.4%) / 32.04 (58.4%). Versand=UNKNOWN → Netto-Marge PARTIAL. DSers-Lieferantenzuordnung BLOCKED (kein Tool).
+- Einkaufspreise/unitCost unverändert. Keine anderen Produkte/Preise berührt.

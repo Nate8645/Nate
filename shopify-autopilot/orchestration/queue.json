@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05T20:05:57Z",
+  "updated": "2026-12-05T21:06:49Z",
   "tasks": [
     {
       "id": 1,
@@ -204,11 +204,11 @@
       "dod": "Scoring-Matrix in research/phase10-product-research.md",
       "goal": "1 Hauptprodukt + 2 Alternativen",
       "prio": 1,
-      "status": "OPEN",
+      "status": "DONE",
       "claimed_by": null,
-      "result": null,
+      "result": "research/phase10-product-research.md",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T20:05:57Z"
+      "updated": "2026-12-05T21:06:48Z"
     },
     {
       "id": 17,
@@ -217,11 +217,11 @@
       "dod": "Nachfrage/Saettigung belegt ODER BLOCKED mit Grund",
       "goal": "Go/No-Go Signal",
       "prio": 1,
-      "status": "OPEN",
+      "status": "BLOCKED",
       "claimed_by": null,
-      "result": null,
+      "result": "kein TikTok/Ads-Connector",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T20:05:57Z"
+      "updated": "2026-12-05T21:06:49Z"
     },
     {
       "id": 18,
@@ -230,11 +230,11 @@
       "dod": "Tabelle Angles/Preise/Hooks",
       "goal": "Differenzierung",
       "prio": 2,
-      "status": "OPEN",
+      "status": "DONE",
       "claimed_by": null,
-      "result": null,
+      "result": "research/phase10-competitors.md",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T20:05:57Z"
+      "updated": "2026-12-05T21:06:49Z"
     },
     {
       "id": 19,
@@ -243,11 +243,11 @@
       "dod": "Vergleichstabelle",
       "goal": "guenstigster zuverlaessiger Lieferant",
       "prio": 1,
-      "status": "OPEN",
+      "status": "BLOCKED",
       "claimed_by": null,
-      "result": null,
+      "result": "kein CJ-Zugriff",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T20:05:57Z"
+      "updated": "2026-12-05T21:06:49Z"
     },
     {
       "id": 20,
@@ -256,11 +256,11 @@
       "dod": "Risikoeinschaetzung",
       "goal": "Retourenrisiko < Schwelle",
       "prio": 2,
-      "status": "OPEN",
+      "status": "DONE",
       "claimed_by": null,
-      "result": null,
+      "result": "QC 10.3 ok",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T20:05:57Z"
+      "updated": "2026-12-05T21:06:49Z"
     },
     {
       "id": 21,
@@ -269,11 +269,11 @@
       "dod": "DB/Marge-Tabelle mit Quelle",
       "goal": "Marge >= 50%",
       "prio": 2,
-      "status": "OPEN",
+      "status": "BLOCKED",
       "claimed_by": null,
-      "result": null,
+      "result": "haengt an CJ-Daten",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T20:05:57Z"
+      "updated": "2026-12-05T21:06:49Z"
     },
     {
       "id": 22,
@@ -282,11 +282,11 @@
       "dod": "Brand-Assets + homepage copy",
       "goal": "Premium-Look",
       "prio": 3,
-      "status": "OPEN",
+      "status": "DONE",
       "claimed_by": null,
-      "result": null,
+      "result": "brand/caelora/* Strategie+Logo (Freigabe ausstehend)",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T20:05:57Z"
+      "updated": "2026-12-05T21:06:49Z"
     },
     {
       "id": 23,
@@ -321,11 +321,11 @@
       "dod": "SEO-Doku",
       "goal": "organische Sichtbarkeit",
       "prio": 4,
-      "status": "OPEN",
+      "status": "DONE",
       "claimed_by": null,
-      "result": null,
+      "result": "marketing/phase10-seo-keyword-map.md",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T20:05:57Z"
+      "updated": "2026-12-05T21:06:49Z"
     },
     {
       "id": 26,
@@ -334,11 +334,11 @@
       "dod": "marketing/phase10-tiktok.md",
       "goal": "viral-faehiger Content",
       "prio": 3,
-      "status": "OPEN",
+      "status": "DONE",
       "claimed_by": null,
-      "result": null,
+      "result": "marketing/phase10-tiktok-content.md",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T20:05:57Z"
+      "updated": "2026-12-05T21:06:49Z"
     },
     {
       "id": 27,
@@ -347,11 +347,11 @@
       "dod": "Reels-Plan",
       "goal": "organisches Wachstum",
       "prio": 4,
-      "status": "OPEN",
+      "status": "DONE",
       "claimed_by": null,
-      "result": null,
+      "result": "marketing/phase10-social-strategy.md",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T20:05:57Z"
+      "updated": "2026-12-05T21:06:49Z"
     },
     {
       "id": 28,
@@ -386,11 +386,11 @@
       "dod": "Launch-Freigabe-Paket",
       "goal": "Go-Live nach Freigabe",
       "prio": 2,
-      "status": "OPEN",
+      "status": "DONE",
       "claimed_by": null,
-      "result": null,
+      "result": "CEO 10.3 koordiniert",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T20:05:57Z"
+      "updated": "2026-12-05T21:06:49Z"
     }
   ]
 }

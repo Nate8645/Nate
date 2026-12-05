@@ -41,3 +41,12 @@
 - ⚖ Erkenntnis: CJ↔Shopify (App) ≠ CJ↔Claude-Session. Echter LIVE-Pfad: CJ-Produkt als Entwurf importieren → CJ schreibt unitCost/Varianten/Bilder → ich lese via Shopify-MCP → sa-pricing/sa-finance rechnen echte Marge.
 - ⚠ Preise/Lieferzeiten bleiben UNKNOWN bis CJ-Daten in Shopify oder CJ-API-Key vorliegt. Keine Schätzung als echt ausgegeben.
 - 📄 Doku: ops/cj-integration-test.md (Status-Matrix LIVE/PARTIAL/FAILED).
+
+## 2026-12-05 — Phase 10.3: Non-CJ-Deliverables
+- ◆ Wettbewerbsanalyse (5 reale Marken: Govee, BlissLights, Sega Homestar, Encalife, Pococo) mit Quellen → research/phase10-competitors.md.
+- ◆ Markenstrategie „Caelora" (Aurevia verworfen wg. Klasse-11-Beleuchtungskonflikt) + Logo-SVGs → brand/caelora/. Markenfreigabe AUSSTEHEND.
+- ◆ 30 TikTok-Ideen + 10 Skripte → marketing/phase10-tiktok-content.md.
+- ◆ TikTok+Instagram-Strategie → marketing/phase10-social-strategy.md.
+- ◆ SEO-Keyword-Map (Volumina offen, kein Tool) → marketing/phase10-seo-keyword-map.md.
+- ◆ CEO-Koordination + QC (alle PASS) → ops/phase10.3-qc.md.
+- Queue: DONE 23 / BLOCKED 3 (winning-product, pricing, finance) / OPEN 4 (shopify-manager, conversion, meta-ads, support). Checkpoint phase10.3.

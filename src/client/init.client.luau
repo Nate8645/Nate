@@ -417,6 +417,9 @@ clientStep("InputController.Init", function()
 end)
 
 -- Server -> Client event bindings
+local lastSyncedGfxProfile: string? = nil
+local lastSyncedReducedMotion: boolean? = nil
+
 rStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 	if type(snap) ~= "table" then
 		return
@@ -443,19 +446,26 @@ rStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 				Environment = sAny.EnvVolume,
 			})
 		end
-		local profile = if sAny.GraphicsProfile == "LOW" or sAny.GraphicsProfile == "HIGH"
-			then sAny.GraphicsProfile
+		local profile: "LOW" | "MEDIUM" | "HIGH" = if sAny.GraphicsProfile == "LOW"
+			then "LOW"
+			elseif sAny.GraphicsProfile == "HIGH" then "HIGH"
 			elseif lowGfx then "LOW"
 			else "MEDIUM"
-		AnimationController.SetGraphicsProfile(profile)
-		AnimationController.SetLowGraphics(lowGfx)
-		AnimationController.SetReducedMotion(reduced)
-		VisualEffectsController.SetGraphicsProfile(profile)
-		VisualEffectsController.SetLowGraphics(lowGfx)
+		if lastSyncedGfxProfile ~= profile then
+			lastSyncedGfxProfile = profile
+			AnimationController.SetGraphicsProfile(profile)
+			AtmosphereController.SetGraphicsProfile(profile, true)
+			VisualEffectsController.SetGraphicsProfile(profile)
+			VisualEffectsController.SetLowGraphics(profile == "LOW")
+		end
+		if lastSyncedReducedMotion ~= reduced then
+			lastSyncedReducedMotion = reduced
+			AnimationController.SetReducedMotion(reduced)
+			CameraController.SetReducedMotion(reduced)
+		end
 		VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled == true)
-		CameraController.SetReducedMotion(reduced)
-		TutorialController.SetPreferences(lowGfx, reduced)
-		AtmosphereController.SyncPreferences(lowGfx, reduced, snap.Settings.PreferredLocale)
+		TutorialController.SetPreferences(profile == "LOW", reduced)
+		AtmosphereController.SyncPreferences(profile == "LOW", reduced, snap.Settings.PreferredLocale)
 	end
 	if snap.Accessibility then
 		subtitlesEnabled = snap.Accessibility.TextSubtitles ~= false

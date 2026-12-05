@@ -436,6 +436,9 @@ local function spawnVoidBossVisual(maxHp: number)
 	})
 	boss.Name = "VoidTitanBoss"
 	boss:SetAttribute("BaseY", center.Y)
+	boss:SetAttribute("AnchorPos", center)
+	boss:SetAttribute("WanderRadius", 0)
+	boss:SetAttribute("BossPhase", 1)
 	boss:SetAttribute("PhaseOffset", 0)
 	CollectionService:AddTag(boss, Constants.TAG_BOSS_ENTITY)
 	boss.Parent = eventFolder
@@ -524,6 +527,13 @@ function EventService.StartEvent(eventId: string, hostName: string?): (boolean, 
 			ShowIncomeText = "TITAN PARADE!",
 		})
 		m.Name = "GiantTitanParade"
+		m:SetAttribute("TitanRadius", 38)
+		m:SetAttribute("TitanSpeed", 0.42)
+		m:SetAttribute("TitanHeight", 10)
+		m:SetAttribute("TitanAngle", 0)
+		m:SetAttribute("TargetPos", Vector3.new(38, 10, 0))
+		m:SetAttribute("AnimState", "flying")
+		m:SetAttribute("ServerNetSeq", 1)
 		CollectionService:AddTag(m, Constants.TAG_TITAN_CREATURE)
 		if eventFolder then
 			m.Parent = eventFolder
@@ -587,6 +597,10 @@ function EventService.AttackBoss(player: Player): (boolean, number, boolean)
 	local hpRatio = newHp / math.max(1, maxHp)
 	if newHp > 0 and hpRatio <= 0.25 and currentBossPhase < 3 then
 		currentBossPhase = 3
+		local bossInst = if eventFolder then eventFolder:FindFirstChild("VoidTitanBoss") else nil
+		if bossInst then
+			bossInst:SetAttribute("BossPhase", 3)
+		end
 		if callbacks.OnBossPhaseChanged then
 			callbacks.OnBossPhaseChanged(activeEvent.Id, 3, "PHASE 3: SUPERNOVA!")
 		end
@@ -601,6 +615,10 @@ function EventService.AttackBoss(player: Player): (boolean, number, boolean)
 		end
 	elseif newHp > 0 and hpRatio <= 0.50 and currentBossPhase < 2 then
 		currentBossPhase = 2
+		local bossInst = if eventFolder then eventFolder:FindFirstChild("VoidTitanBoss") else nil
+		if bossInst then
+			bossInst:SetAttribute("BossPhase", 2)
+		end
 		if callbacks.OnBossPhaseChanged then
 			callbacks.OnBossPhaseChanged(activeEvent.Id, 2, "PHASE 2: OVERCHARGED!")
 		end
@@ -817,11 +835,12 @@ function EventService.Step(dt: number)
 		titanAngle += dt * 0.42
 		local tx = math.cos(titanAngle) * 38
 		local tz = math.sin(titanAngle) * 38
-		local nextX = math.cos(titanAngle + 0.1) * 38
-		local nextZ = math.sin(titanAngle + 0.1) * 38
-		local cf =
-			CFrame.lookAt(Vector3.new(tx, 10 + math.sin(now * 3) * 1.4, tz), Vector3.new(nextX, 10, nextZ))
-		titanModel:PivotTo(cf)
+		-- Replicate tiny scalar path attributes instead of 4 Hz 35-part PivotTo flood!
+		-- Clients interpolate & smoothly clamp-extrapolate at full RenderStepped FPS.
+		local prevSeq = titanModel:GetAttribute("ServerNetSeq")
+		titanModel:SetAttribute("TitanAngle", titanAngle)
+		titanModel:SetAttribute("TargetPos", Vector3.new(tx, 10, tz))
+		titanModel:SetAttribute("ServerNetSeq", (if type(prevSeq) == "number" then prevSeq else 0) + 1)
 		if (now - lastSubTickAt) >= 3.2 then
 			lastSubTickAt = now
 			spawnShardPickup(Vector3.new(tx, 0.9, tz), 2)

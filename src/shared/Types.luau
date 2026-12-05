@@ -197,10 +197,11 @@ export type PlayerSettings = {
 	SfxVolume: number,
 	MusicEnabled: boolean,
 	LowGraphicsMode: boolean,
+	GraphicsProfile: ("LOW" | "MEDIUM" | "HIGH")?,
 	CameraShakeEnabled: boolean,
 	VisitorsAllowed: boolean,
 	PvpOptIn: boolean, -- Optional PvP Arena (OFF by default — zero forced PvP!)
-	PreferredLocale: string, -- "auto" or one of 12 locale codes
+	PreferredLocale: string, -- "auto" or one of 13 locale codes
 }
 
 export type PlayerProfileData = {

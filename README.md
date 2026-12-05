@@ -1,15 +1,16 @@
-# STEAL & SURVIVE 2027 — `v3.0.0-final-rc` (`GLOBAL LAUNCH 2027`)
+# STEAL & SURVIVE 2027 — `v3.0.0-rc2` (`CREATURE PERFORMANCE HOTFIX`)
 
-> **Release Candidate Status:** **Finaler Pre-Release (`FINAL_RC`)** · **`15 / 23` automatisierte Gates `PASS`** · **`1,171 / 1,171` Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: `CHF 0`**  
-> ⚠️ **Gates 16–23** (*echter Roblox Studio Solo- & Multiplayer-Test, Private Publish, Live-DataStore, optionale Testkäufe, Closed Beta, P0/P1-Freigabe & explizite Owner-Zustimmung*) stehen auf **`PENDING OWNER VERIFICATION`**. **Noch NICHT live auf Roblox veröffentlicht!**
+> **Release Candidate Status:** **Pre-Release Hotfix (`RC2_HOTFIX`)** · **`15 / 23` automatisierte Gates `PASS`** · **`1,186 / 1,186` Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: `CHF 0`**  
+> ✅ `v3.0.0-final-rc` bestand **8/8 Basis-Gameplay-Checks** im echten Roblox Studio; `v3.0.0-rc2` behebt die dort gemeldete ruckelige/unnatürliche Kreaturen-Bewegung (`RenderStepped` + `BulkMoveTo` + Client-Interpolation + artikulierte Animation + Frustum-Culling + GPU-LOD + Studio-Perf-Overlay `PERF [F8]`).  
+> ⚠️ **Gates 16–23** (*Studio Re-Test, Multiplayer, Private Publish, Live-DataStore, optionale Testkäufe, Closed Beta & explizite Owner-Freigabe*) stehen auf **`PENDING OWNER VERIFICATION`**.
 
 ---
 
-## Direkter Download (`v3.0.0-final-rc` — `FINAL LAUNCH CANDIDATE`)
+## Direkter Download (`v3.0.0-rc2` — `CREATURE PERFORMANCE HOTFIX`)
 
-- **Roblox Studio Place (`.rbxlx`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-final-rc/releases/StealAndSurvive2027.rbxlx`
-- **Komplettes SourceKit (`.zip`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-final-rc/releases/StealAndSurvive2027-SourceKit.zip`
-- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v3.0.0-final-rc`
+- **Roblox Studio Place (`.rbxlx`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc2/releases/StealAndSurvive2027.rbxlx`
+- **Komplettes SourceKit (`.zip`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc2/releases/StealAndSurvive2027-SourceKit.zip`
+- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v3.0.0-rc2`
 
 ---
 
@@ -51,7 +52,7 @@ python3 scripts/marketing-ops.py --validate
 | `[2/7]` | `luau-compile` (`0.748`) | **`98 / 98 PASS`** (`0` Syntaxfehler) |
 | `[3/7]` | `luau-analyze --mode=strict` | **`14 / 14 PASS`** (`0` TypeErrors) |
 | `[4/7]` | Statisches Security-Audit | **`0 Errors, 0 Warnings`** (`73` 1st-Party + `10` Vendor + `12` Controller) |
-| `[5/7]` | **11 Luau-`0.748`-VM-Suiten** | **`1,171 / 1,171 PASS`** (`0` Fehler) |
+| `[5/7]` | **11 Luau-`0.748`-VM-Suiten** | **`1,186 / 1,186 PASS`** (`0` Fehler, inkl. 15 Creature-Perf-Tests) |
 | `[6/7]` | `.rbxlx` + `SourceKit.zip` Build | **PASS** (`109` Instanzen, `83` Scripts) |
 | `[7/7]` | XML-Audit + 3 Sims + CSV + Marketing-OS + Studio-OS | **PASS** (`0` XML-Errors) |
 

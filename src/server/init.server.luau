@@ -914,6 +914,17 @@ bindRemote(Remotes.Names.UpdateSettings, function(player: Player, rawKey: any, r
 		local b = Sanitizer.ExpectBool(rawVal)
 		if b ~= nil then
 			data.Settings.LowGraphicsMode = b
+			if b then
+				data.Settings.GraphicsProfile = "LOW"
+			elseif data.Settings.GraphicsProfile == "LOW" or data.Settings.GraphicsProfile == nil then
+				data.Settings.GraphicsProfile = "MEDIUM"
+			end
+		end
+	elseif key == "GraphicsProfile" then
+		local prof = Sanitizer.ExpectEnum(rawVal, { "LOW", "MEDIUM", "HIGH" })
+		if prof then
+			data.Settings.GraphicsProfile = prof :: "LOW" | "MEDIUM" | "HIGH"
+			data.Settings.LowGraphicsMode = (prof == "LOW")
 		end
 	elseif key == "CameraShakeEnabled" then
 		local b = Sanitizer.ExpectBool(rawVal)

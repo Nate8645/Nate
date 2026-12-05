@@ -259,6 +259,9 @@ function CreatureService.SpawnWildCreature(forcedBiome: string?, forcedRarity: T
 		ShowIncomeText = `+{MathUtil.FormatCompact(perSec)}/s`,
 	})
 	model:SetAttribute("SpawnId", spawnId)
+	model:SetAttribute("WanderRadius", Constants.CREATURE_WANDER_RADIUS_DEFAULT)
+	model:SetAttribute("AnchorPos", spawnPos)
+	model:SetAttribute("ServerNetSeq", 1)
 	CollectionService:AddTag(model, Constants.TAG_WILD_CREATURE)
 	if wildFolder then
 		model.Parent = wildFolder
@@ -330,6 +333,9 @@ function CreatureService.SpawnWelcomeCreatureNearPlot(anchor: WorldBuilder.PlotA
 		ShowIncomeText = `WELCOME • +{MathUtil.FormatCompact(def.BaseIncome * 2.5)}/s`,
 	})
 	model:SetAttribute("SpawnId", spawnId)
+	model:SetAttribute("WanderRadius", Constants.CREATURE_WANDER_RADIUS_WELCOME)
+	model:SetAttribute("AnchorPos", spawnPos)
+	model:SetAttribute("ServerNetSeq", 1)
 	CollectionService:AddTag(model, Constants.TAG_WILD_CREATURE)
 	if wildFolder then
 		model.Parent = wildFolder
@@ -434,6 +440,14 @@ function CreatureService.TryPickupWild(player: Player, spawnId: string): (boolea
 			}
 		)
 		m.Name = `Carried_{player.UserId}`
+		m:SetAttribute("FollowUserId", player.UserId)
+		m:SetAttribute("FollowKind", "CarriedWild")
+		m:SetAttribute("FollowOffsetY", 4.0)
+		m:SetAttribute("FollowOffsetZ", 2.8)
+		m:SetAttribute("AnimState", "following")
+		m:SetAttribute("TargetPos", player.Character.PrimaryPart.Position)
+		m:SetAttribute("ServerNetSeq", 1)
+		CollectionService:AddTag(m, Constants.TAG_CARRIED_CREATURE)
 		m.Parent = workspace
 		trailModel = m
 	end
@@ -941,13 +955,23 @@ function CreatureService.StepWildSpawns(players: { Player })
 		CreatureService.SpawnWildCreature(nil, nil)
 	end
 
-	-- Update trailing companion visuals & auto-deposit when carrying player walks near their Home Pad!
+	-- Replicate lightweight TargetPos attribute only on significant motion (clients smoothly
+	-- follow player.Character.PrimaryPart at full RenderStepped FPS — ZERO 4 Hz PivotTo stutter!).
+	-- Auto-deposit remains 100% server-authoritative against hrp.Position.
 	for _, player in ipairs(players) do
 		local carried = carryingByUser[player.UserId]
 		if carried and player.Character and player.Character.PrimaryPart then
 			local hrp = player.Character.PrimaryPart
 			if carried.TrailModel then
-				carried.TrailModel:PivotTo(hrp.CFrame * CFrame.new(0, 4.0 + math.sin(now * 5) * 0.45, 2.8))
+				local prevPos = carried.TrailModel:GetAttribute("TargetPos")
+				local curPos = hrp.Position
+				local movedFar = typeof(prevPos) ~= "Vector3"
+					or ((curPos - (prevPos :: Vector3)).Magnitude >= 2.0)
+				if movedFar then
+					local prevSeq = carried.TrailModel:GetAttribute("ServerNetSeq")
+					carried.TrailModel:SetAttribute("TargetPos", curPos)
+					carried.TrailModel:SetAttribute("ServerNetSeq", (if type(prevSeq) == "number" then prevSeq else 0) + 1)
+				end
 			end
 			local base = BaseService.GetBase(player.UserId)
 			if base then

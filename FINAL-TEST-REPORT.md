@@ -1,4 +1,4 @@
-# FINAL TEST REPORT — STEAL & SURVIVE 2027 (`v3.0.0-final-rc`)
+# FINAL TEST REPORT — STEAL & SURVIVE 2027 (`v3.0.0-rc2` — Creature Performance Hotfix)
 
 **Stand:** `2026-12-05` · **Pipeline:** `bash scripts/run-tests.sh` · **Runtime:** Echte `luau / luau-compile / luau-analyze` `0.748` CLI-Binaries + `python3`  
 **Wichtig:** Offline-Automatisierungstests **ersetzen keine** echten Roblox-Studio-Tests (Gates 16–21 stehen explizit auf `PENDING OWNER VERIFICATION`).
@@ -13,14 +13,14 @@
 | `[2/7]` | `luau-compile` (alle `.luau`-Dateien) | **98** | **0** | 0 | — |
 | `[3/7]` | `luau-analyze --mode=strict` (pure Module) | **14** | **0** | 0 | — |
 | `[4/7]` | Statisches Security-Audit (`src/` + `Vendor/`) | **83** Dateien (`0` err/`0` warn) | **0** | 0 | — |
-| `[5/7]` | **11 Luau-`0.748`-VM-Test-Suiten** | **1,171** | **0** | 0 | — |
+| `[5/7]` | **11 Luau-`0.748`-VM-Test-Suiten** | **1,186** | **0** | 0 | — |
 | `[6/7]` | `.rbxlx` + `SourceKit.zip` Build | **PASS** (`109` Inst., `83` Scripts) | **0** | 0 | — |
 | `[7/7]` | XML-Audit + 3 Sims + CSV + Marketing-OS + Studio-OS | **7 / 7 PASS** | **0** | 0 | — |
 | *Real Studio* | Gates 16–21 (Solo, 2/4/8p, Private Publish, Live DataStore, Testkäufe, Closed Beta) | — | — | — | **6 PENDING** |
 
 ---
 
-## 2. Alle **11** Luau-VM-Test-Suiten (`1,171 / 1,171 PASS`, `0 FAILED`)
+## 2. Alle **11** Luau-VM-Test-Suiten (`1,186 / 1,186 PASS`, `0 FAILED`)
 
 | # | Suite-Datei | Fokus | Pass | Fail |
 |---:|---|---|---:|---:|
@@ -34,8 +34,8 @@
 | 8 | `tests/run_v23_visual_suite.luau` | AAA-Welt, 4 Biome, PvP-Arena, Anim, 36 WAVs | 115 | 0 |
 | 9 | `tests/run_v24_monetization_suite.luau` | 21 Produkte (`ID=0`), `HandleReceipt`-Rollback, VIP | 120 | 0 |
 | 10 | `tests/run_v25_growth_suite.luau` | Highlights, Invites, 2P/4P-Koop, 10 Events, CSV, A/B | 125 | 0 |
-| 11 | **`tests/run_v30_launch_suite.luau`** | **End-to-End Lifecycle, Kill-Switches, Live Telemetry, Shop-UI, Persistence, Security** | **65** | **0** |
-| **Total** | **11 Suiten** | **Komplette Phasen 1–10 (`v3.0.0-final-rc`)** | **1,171** | **0** |
+| 11 | **`tests/run_v30_launch_suite.luau`** | **Launch Lifecycle, Kill-Switches, Live Telemetry + 15 Creature-Perf-Regressionstests (`V30-066..080`)** | **80** | **0** |
+| **Total** | **11 Suiten** | **Komplette Phasen 1–10 + Creature Hotfix (`v3.0.0-rc2`)** | **1,186** | **0** |
 
 ---
 

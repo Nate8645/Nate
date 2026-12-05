@@ -104,6 +104,20 @@ CFrameMT.__index = function(self, k)
 	elseif k == "LookVector" then
 		local r = self._r
 		return Vector3Lib.new(-r[3], -r[6], -r[9])
+	elseif k == "Inverse" then
+		return function(cf)
+			local r = cf._r
+			local p = cf._pos
+			-- Orthonormal rigid inverse: R^T and -(R^T * p)
+			local ix = -(r[1] * p.X + r[4] * p.Y + r[7] * p.Z)
+			local iy = -(r[2] * p.X + r[5] * p.Y + r[8] * p.Z)
+			local iz = -(r[3] * p.X + r[6] * p.Y + r[9] * p.Z)
+			return makeCF(ix, iy, iz, r[1], r[4], r[7], r[2], r[5], r[8], r[3], r[6], r[9])
+		end
+	elseif k == "ToObjectSpace" then
+		return function(cf, other)
+			return cf:Inverse() * other
+		end
 	end
 	return nil
 end
@@ -530,6 +544,16 @@ function MockRoblox.CreateEnvironment()
 
 	local gameObj = createInstance("DataModel", "Game")
 	local ws = createInstance("Workspace", "Workspace")
+	ws._bulkMoveCalls = 0
+	ws._bulkMovedParts = 0
+	function ws:BulkMoveTo(parts, cframes, _mode)
+		ws._bulkMoveCalls += 1
+		local n = math.min(#parts, #cframes)
+		ws._bulkMovedParts += n
+		for i = 1, n do
+			parts[i].CFrame = cframes[i]
+		end
+	end
 	ws.Parent = gameObj
 	services.Workspace = ws
 
@@ -583,9 +607,42 @@ function MockRoblox.CreateEnvironment()
 	end
 
 	local collSvc = makeService("CollectionService")
+	local tagAddedSignals = {}
+	local tagRemovedSignals = {}
+	function collSvc:GetInstanceAddedSignal(tag)
+		tagAddedSignals[tag] = tagAddedSignals[tag] or newSignal()
+		return tagAddedSignals[tag]
+	end
+	function collSvc:GetInstanceRemovedSignal(tag)
+		tagRemovedSignals[tag] = tagRemovedSignals[tag] or newSignal()
+		return tagRemovedSignals[tag]
+	end
 	function collSvc:AddTag(inst, tag)
 		tags[tag] = tags[tag] or {}
+		for _, existing in ipairs(tags[tag]) do
+			if existing == inst then
+				return
+			end
+		end
 		table.insert(tags[tag], inst)
+		if tagAddedSignals[tag] then
+			tagAddedSignals[tag]:Fire(inst)
+		end
+	end
+	function collSvc:RemoveTag(inst, tag)
+		local list = tags[tag]
+		if not list then
+			return
+		end
+		for i = #list, 1, -1 do
+			if list[i] == inst then
+				table.remove(list, i)
+				if tagRemovedSignals[tag] then
+					tagRemovedSignals[tag]:Fire(inst)
+				end
+				break
+			end
+		end
 	end
 	function collSvc:GetTagged(tag)
 		return tags[tag] or {}

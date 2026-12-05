@@ -1,4 +1,4 @@
-# ROBLOX CREATOR HUB LAUNCH-ASSISTENT (DEUTSCH) — `STEAL & SURVIVE 2027 v3.0.0-final-rc`
+# ROBLOX CREATOR HUB LAUNCH-ASSISTENT (DEUTSCH) — `STEAL & SURVIVE 2027 v3.0.0-rc2`
 
 **Für Einsteiger geschrieben — Schritt für Schritt (`23` Schritte) · Stand: `2026-12-05`**  
 *Alle Roblox-Anforderungen wurden am **05.12.2026** gegen die offizielle Dokumentation (`create.roblox.com`) geprüft!*
@@ -18,7 +18,7 @@
 ## Alle **23** Schritte zum sicheren Launch
 
 1. **Finale `.rbxlx`-Datei herunterladen & öffnen:**  
-   Lade `releases/StealAndSurvive2027.rbxlx` vom GitHub-Release **`v3.0.0-final-rc`** herunter und öffne sie per Doppelklick in **Roblox Studio** (Windows/macOS). *(Deaktiviere fremde/unnötige Studio-Plugins!)*
+   Lade `releases/StealAndSurvive2027.rbxlx` vom GitHub-Release **`v3.0.0-rc2`** herunter und öffne sie per Doppelklick in **Roblox Studio** (Windows/macOS). *(Deaktiviere fremde/unnötige Studio-Plugins!)*
 2. **Solo-Test mit `F5`:**  
    Drücke **`F5`** (Play). Prüfe sicheren Spawn, Bewegung, Tutorial (`[H]`), Kreaturen sammeln & Basis-Upgrade anhand von **`FINAL-STUDIO-TEST-GUIDE-DE.md`**. Stoppe mit **`Shift + F5`**.
 3. **Multiplayer-Test starten:**  

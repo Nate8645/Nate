@@ -110,8 +110,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	-- =========================================================================
 	-- SECTION A: Version, Constants, Remotes, Tutorial & Visual Stability (15)
 	-- =========================================================================
-	test("V22-001: GAME_VERSION bumped to 3.0.0-final-rc", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-final-rc")
+	test("V22-001: GAME_VERSION bumped to 3.0.0-rc2", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc2")
 	end)
 	test("V22-002: DATA_SCHEMA_VERSION preserved at 4 for seamless migration", function()
 		assertEq(Constants.DATA_SCHEMA_VERSION, 4)

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
-  "target_release": "3.0.0-final-rc",
+  "target_release": "3.0.0-rc2",
   "codename": "GLOBAL LAUNCH 2027",
   "updated_utc": "2026-12-05",
   "branch": "arena/b75b80b7-nate",

@@ -1,7 +1,7 @@
-# PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-final-rc`)
+# PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-rc2`)
 
 > **Persistentes technisches Projektgedächtnis** für `Nate8645/Nate` · Branch: **`arena/b75b80b7-nate`** · Stand: **`2026-12-05`**  
-> **Aktuelles Ziel:** **`v3.0.0-final-rc` (`GLOBAL LAUNCH 2027`)** — Finaler Pre-Release (`CHF 0` Budget, `auto_publish = false`, `persistent_24_7_daemon = false`). **Keine Phase 11 starten — nächster Schritt sind echte Roblox-Studio-Tests & Spieler!**
+> **Aktuelles Ziel:** **`v3.0.0-rc2` (`CREATURE PERFORMANCE HOTFIX`)** — Hotfix nach echtem Roblox-Studio-Test von `v3.0.0-final-rc` (`8/8` Basis-Checks PASS, ruckelige Kreaturen-Bewegung behoben). **Budget `CHF 0`, `auto_publish = false`, `persistent_24_7_daemon = false`.**
 
 ---
 
@@ -19,7 +19,8 @@
 | 8 | `v2.4.0-rc1` | `84e61e09` | 979 | `PENDING` | **21** faire Produkte (`ID=0`), atomarer `HandleReceipt`-Rollback, VIP Lounge |
 | 9 | `v2.5.0-rc1` | `675ad9ea` | 1,106 | `PENDING` | Highlights, Anti-Abuse-Invites, 2P/4P-Koop, 10 Live-Events, **13 Locales** (`+pl`) + CSV, 6 Konzept-Thumbnails |
 | **10** | `v3.0.0-rc1` | `2402bde4` | 1,166 | `PENDING` | `LiveOps.MinClientVersion`-Fix, saubere Live-Shop-UI, 60-Rollen Studio-OS, 23 Gates |
-| **Final** | **`v3.0.0-final-rc`** | *HEAD* | **1,171** | **`PENDING`** | **Live-Wiring `RaidsEnabled`-Kill-Switch, `MaintenanceMode`, `HighlightService` & `RevenueAnalyticsService`-Funnel** |
+| **Final** | `v3.0.0-final-rc` | `4f5fd208` | 1,171 | `8/8 PASS (Anim choppy)` | Kill-Switches, Highlight/Analytics Live-Wiring; Studio-Bugreport: Kreaturen-Bewegung ruckelig |
+| **Hotfix** | **`v3.0.0-rc2`** | *HEAD* | **1,186** | **`PENDING RE-TEST`** | **Creature Performance Hotfix: `RenderStepped`, `BulkMoveTo`, Zero 4-Hz-`PivotTo`, Artikulation, Frustum/GPU-LOD, `PERF [F8]`** |
 
 ---
 

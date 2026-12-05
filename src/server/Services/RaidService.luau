@@ -18,6 +18,7 @@
 	       attacker has a 120s per-target cooldown (prevents bullying/harassment!).
 ]]
 
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -231,6 +232,14 @@ local function spawnCarryVisual(raider: Player, speciesId: string?, variant: Typ
 			IsEcho = true,
 		})
 		m.Name = `HeistEcho_{raider.UserId}`
+		m:SetAttribute("FollowUserId", raider.UserId)
+		m:SetAttribute("FollowKind", "HeistEcho")
+		m:SetAttribute("FollowOffsetY", 4.3)
+		m:SetAttribute("FollowOffsetZ", 2.2)
+		m:SetAttribute("AnimState", "following")
+		m:SetAttribute("TargetPos", hrp.Position)
+		m:SetAttribute("ServerNetSeq", 1)
+		CollectionService:AddTag(m, Constants.TAG_CARRIED_CREATURE)
 		m.Parent = workspace
 		carryVisuals[raider.UserId] = m
 	else
@@ -246,9 +255,22 @@ local function spawnCarryVisual(raider: Player, speciesId: string?, variant: Typ
 			else Enum.Material.SmoothPlastic
 		orb.Anchored = true
 		orb.CanCollide = false
+		orb.CanQuery = false
+		orb.CanTouch = false
+		orb.CastShadow = false
+		orb.Massless = true
 		orb.CFrame = hrp.CFrame * CFrame.new(0, 4.2, 2.0)
 		orb.Parent = m
 		m.PrimaryPart = orb
+		m:SetAttribute("FollowUserId", raider.UserId)
+		m:SetAttribute("FollowKind", "HeistCore")
+		m:SetAttribute("FollowOffsetY", 4.2)
+		m:SetAttribute("FollowOffsetZ", 2.0)
+		m:SetAttribute("AnimStyle", "orbit")
+		m:SetAttribute("AnimState", "following")
+		m:SetAttribute("TargetPos", hrp.Position)
+		m:SetAttribute("ServerNetSeq", 1)
+		CollectionService:AddTag(m, Constants.TAG_CARRIED_CREATURE)
 		m.Parent = workspace
 		carryVisuals[raider.UserId] = m
 	end
@@ -607,11 +629,16 @@ function RaidService.StepActiveRaids(players: { Player })
 		else
 			local tPos = SecurityService.GetCharacterPosition(thief)
 			if tPos then
+				-- Lightweight fallback TargetPos replication only (client smoothly interpolates
+				-- around thief.Character.PrimaryPart at full RenderStepped FPS — ZERO 4 Hz PivotTo!).
 				local vis = carryVisuals[thiefId]
 				if vis and thief.Character and thief.Character.PrimaryPart then
-					vis:PivotTo(
-						thief.Character.PrimaryPart.CFrame * CFrame.new(0, 4.3 + math.sin(now * 7) * 0.4, 2.2)
-					)
+					local prevPos = vis:GetAttribute("TargetPos")
+					if typeof(prevPos) ~= "Vector3" or ((tPos - (prevPos :: Vector3)).Magnitude >= 2.0) then
+						local prevSeq = vis:GetAttribute("ServerNetSeq")
+						vis:SetAttribute("TargetPos", tPos)
+						vis:SetAttribute("ServerNetSeq", (if type(prevSeq) == "number" then prevSeq else 0) + 1)
+					end
 				end
 
 				-- Check automatic escape deposit on thief's home pad

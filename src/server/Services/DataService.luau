@@ -130,6 +130,7 @@ function DataService.CreateDefaultProfile(): Types.PlayerProfileData
 			SfxVolume = 0.8,
 			MusicEnabled = true,
 			LowGraphicsMode = false,
+			GraphicsProfile = Constants.DEFAULT_GRAPHICS_PROFILE :: "LOW" | "MEDIUM" | "HIGH",
 			CameraShakeEnabled = Constants.DEFAULT_CAMERA_SHAKE_ENABLED,
 			VisitorsAllowed = true,
 			PvpOptIn = false,

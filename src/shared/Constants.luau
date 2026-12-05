@@ -8,9 +8,9 @@
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "3.0.0-final-rc",
+	GAME_VERSION = "3.0.0-rc2",
 	RELEASE_CODENAME = "GLOBAL LAUNCH 2027",
-	RELEASE_CHANNEL = "FINAL_RC",
+	RELEASE_CHANNEL = "RC2_HOTFIX",
 	DATA_SCHEMA_VERSION = 4,
 
 	-- Phase 9 (v2.5.0-rc1): Safe, abuse-resistant friend invite & capture limits
@@ -192,9 +192,24 @@ local Constants = {
 	PERF_HIGH_FPS_THRESHOLD = 54,
 	PERF_MAX_POOL_VFX = 64,
 
+	-- v3.0.0-rc2: Creature Smooth Movement, Client Interpolation & Low-End GPU Budgets
+	-- Wander radii stay strictly inside (server pickup radius 16 - prompt distance 12/14)!
+	CREATURE_WANDER_RADIUS_DEFAULT = 2.6,
+	CREATURE_WANDER_RADIUS_WELCOME = 1.5,
+	CREATURE_INTERP_POS_SPEED = 11.0, -- frame-rate-independent exponential smoothing rate
+	CREATURE_INTERP_ROT_SPEED = 9.0,
+	CREATURE_STATE_BLEND_SECONDS = 0.28,
+	CREATURE_MAX_EXTRAPOLATION_SECONDS = 0.35, -- clamps dead-reckoning during delayed net packets
+	CREATURE_SNAP_TELEPORT_DISTANCE = 48.0, -- only snap on true map teleports (e.g. Home TP)
+	CREATURE_FRUSTUM_ALWAYS_VISIBLE_RADIUS = 18.0,
+	CREATURE_POINTLIGHT_BUDGET_LOW = 4,
+	CREATURE_POINTLIGHT_BUDGET_MEDIUM = 10,
+	CREATURE_POINTLIGHT_BUDGET_HIGH = 20,
+
 	-- Tag names for CollectionService
 	TAG_WILD_CREATURE = "SS27_WildCreature",
 	TAG_BASE_CREATURE = "SS27_BaseCreature",
+	TAG_CARRIED_CREATURE = "SS27_CarriedCreature",
 	TAG_FLOATING_CRYSTAL = "SS27_FloatingCrystal",
 	TAG_SECRET_PORTAL = "SS27_SecretPortal",
 	TAG_SPIN_RING = "SS27_SpinRing",

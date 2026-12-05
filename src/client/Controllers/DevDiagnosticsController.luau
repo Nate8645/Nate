@@ -1,14 +1,25 @@
 --!strict
 --[[
 	DevDiagnosticsController.luau
-	STEAL & SURVIVE 2027 (v2.2.0-rc1 — GLOBAL INFRASTRUCTURE EDITION)
-	Dev-Only Server Health & Performance Diagnostic Overlay (Standalone ScreenGui —
-	NOT registered in PanelsController so existing 12-panel layout & tests stay pristine!).
+	STEAL & SURVIVE 2027 (v3.0.0-rc2 — CREATURE PERFORMANCE HOTFIX)
+	Studio/Dev-Only Client Creature Performance & Server Health Overlay
+	(Standalone ScreenGui — NOT registered in PanelsController so existing
+	12-panel layout & tests stay pristine!).
+
+	DIAGNOSTICS INCLUDED (REAL wall-clock measurements — ZERO fabricated data):
+	  • Client FPS & Frame Time (avg / 1s peak ms)
+	  • Creature Update Time (ms) & BulkMoveTo part count
+	  • Active / Rendered / Stepped creature counts + Frustum & Distance culling
+	  • LOD distribution (Near / Mid / Far / Culled) & active PointLight budget
+	  • Animation Update Frequency (Hz) & Server Network Update Frequency (Hz)
+	  • Automatic Bottleneck Diagnosis (Rendering vs Networking vs Movement Logic)
+	  • Server Health snapshot (when authorized creator / Studio host)
 
 	SECURITY:
-	• Shortcut: F9 is reserved by Roblox Developer Console; toggle via F8 or Shift+F4 (authorized dev only).
-	• Server strictly enforces ServerHealthService.IsAuthorizedDeveloper(player).
-	• Normal players NEVER receive internal server metrics, PII, or secrets.
+	  • Shortcut: F8 or Shift+F4 (F9 is reserved by Roblox Developer Console).
+	  • Studio-only toggle chip `[PERF F8]` appears ONLY inside Roblox Studio.
+	  • Server strictly enforces ServerHealthService.IsAuthorizedDeveloper(player).
+	  • Normal live players NEVER see diagnostics, internal server metrics, PII, or secrets.
 ]]
 
 local Players = game:GetService("Players")
@@ -19,47 +30,134 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("Net"):WaitForChild("Remotes"))
 local Constants = require(Shared:WaitForChild("Constants"))
+local AnimationController = require(script.Parent:WaitForChild("AnimationController"))
 
 local DevDiagnosticsController = {}
 
 local gui: ScreenGui? = nil
+local cardFrame: Frame? = nil
 local bodyLabel: TextLabel? = nil
 local gradeBadge: TextLabel? = nil
+local chipButton: TextButton? = nil
 local isVisible = false
 local lastSnapshot: { [string]: any }? = nil
-local isAuthorizedHint = false
+local lastClientDiag: AnimationController.PerfDiagnostics? = nil
+local isClientDiagAllowed = false
+local isServerAuthHint = false
+local isStudioEnv = false
 local refreshConn: RBXScriptConnection? = nil
-local lastRefreshAt = 0
+local lastServerRefreshAt = 0
+local lastClientRefreshAt = 0
 
-local function formatSnapshotText(snap: { [string]: any }): string
+function DevDiagnosticsController.FormatClientDiagnostics(diag: AnimationController.PerfDiagnostics): string
+	local pool = diag.PoolMetrics
+	local reusePct = math.floor((pool.ReuseRatio or 0) * 100 + 0.5)
+	local moveMode = if diag.UseBulkMoveTo then "BulkMoveTo" else "DirectCF"
 	return table.concat({
-		`Version: {tostring(snap.Version or Constants.GAME_VERSION)}  |  Uptime: {tostring(snap.UptimeSeconds or 0)}s  |  Boot: {tostring(snap.BootDurationMs or 0)}ms`,
-		`Players: {tostring(snap.ActivePlayers or 0)}/{tostring(snap.MaxPlayers or 8)}  |  Bases: {tostring(snap.ActiveBases or 0)}/8  |  Wild: {tostring(snap.ActiveWildCreatures or 0)}  |  Parties: {tostring(snap.ActiveParties or 0)}`,
-		`Data Backend: {tostring(snap.DataBackend or "?")}  |  Cross-Server: {tostring(snap.CrossServerBackend or "?")}`,
-		`Budgets -> DS: {tostring(snap.DataStoreBudgetHealth or "?")} | MS: {tostring(snap.MemoryStoreBudgetHealth or "?")} | MSG: {tostring(snap.MessagingBudgetHealth or "?")}`,
-		`Saves Failed: {tostring(snap.FailedSaves or 0)}  |  Emergency Snaps: {tostring(snap.EmergencySnapshots or 0)}  |  Pending Tx: {tostring(snap.PendingTransactions or 0)}`,
-		`Remotes: {tostring(snap.RemoteCallsTotal or 0)} total  |  Throttled: {tostring(snap.RemoteCallsThrottled or 0)}  |  Top: {tostring(snap.TopRemoteAction or "none")}`,
-		`Cross-Server Errs: {tostring(snap.CrossServerFailures or 0)}  |  Active Event: {tostring(snap.ActiveEventId or "none")}`,
-		`Memory -> Lua Heap: {tostring(snap.LuaHeapKb or 0)} KB  |  Total: {tostring(snap.TotalMemoryMb or 0)} MB`,
-		`[Studio/Creator Dev-Only · Zero PII · Press F8 to hide]`,
+		`── CLIENT CREATURE PERF ({diag.GraphicsProfile} · Tier: {diag.AdaptiveTier} · Cull: {diag.CullDistance}st) ──`,
+		string.format(
+			"FPS: %.1f  |  Frame: %.2f ms (peak %.2f ms)  |  Creature: %.3f ms (%s)",
+			diag.ClientFps,
+			diag.FrameTimeMs,
+			diag.FrameTimePeakMs,
+			diag.CreatureUpdateMs,
+			moveMode
+		),
+		string.format(
+			"Creatures -> Active: %d | Rendered: %d | Stepped: %d (Frustum: -%d, Dist: -%d)",
+			diag.ActiveCreatureCount,
+			diag.RenderedCreatureCount,
+			diag.SteppedCreatureCount,
+			diag.FrustumCulledCount,
+			diag.DistanceCulledCount
+		),
+		string.format(
+			"LOD -> Near: %d | Mid: %d | Far: %d | Culled: %d  |  Parts/f: %d  |  Lights: %d/%d",
+			diag.LodCounts.Near,
+			diag.LodCounts.Mid,
+			diag.LodCounts.Far,
+			diag.LodCounts.Culled,
+			diag.BulkMovedPartCount,
+			diag.ActivePointLights,
+			diag.LightBudget
+		),
+		string.format(
+			"Update Freq -> Anim: %.1f Hz  |  Network: %.1f Hz  |  RigPool Reuse: %d%% (%d in use)",
+			diag.AnimUpdateHz,
+			diag.NetworkUpdateHz,
+			reusePct,
+			pool.InUse
+		),
+		`Diagnosis -> {diag.BottleneckHint}`,
 	}, "\n")
 end
 
-local function updateUi(snap: { [string]: any })
-	lastSnapshot = snap
+local function formatCombinedText(
+	diag: AnimationController.PerfDiagnostics,
+	snap: { [string]: any }?
+): string
+	local lines: { string } = {
+		DevDiagnosticsController.FormatClientDiagnostics(diag),
+	}
+	if snap then
+		table.insert(lines, "── SERVER HEALTH ──")
+		table.insert(
+			lines,
+			`Version: {tostring(snap.Version or Constants.GAME_VERSION)}  |  Uptime: {tostring(snap.UptimeSeconds or 0)}s  |  Boot: {tostring(snap.BootDurationMs or 0)}ms`
+		)
+		table.insert(
+			lines,
+			`Players: {tostring(snap.ActivePlayers or 0)}/{tostring(snap.MaxPlayers or 8)}  |  Bases: {tostring(snap.ActiveBases or 0)}/8  |  Wild: {tostring(snap.ActiveWildCreatures or 0)}  |  Parties: {tostring(snap.ActiveParties or 0)}`
+		)
+		table.insert(
+			lines,
+			`Backends -> DS: {tostring(snap.DataBackend or "?")} ({tostring(snap.DataStoreBudgetHealth or "?")}) | MS: {tostring(snap.MemoryStoreBudgetHealth or "?")}`
+		)
+		table.insert(
+			lines,
+			`Saves Failed: {tostring(snap.FailedSaves or 0)}  |  Pending Tx: {tostring(snap.PendingTransactions or 0)}  |  Remotes: {tostring(snap.RemoteCallsTotal or 0)} (throttled {tostring(snap.RemoteCallsThrottled or 0)})`
+		)
+		table.insert(
+			lines,
+			`Server Mem -> Lua Heap: {tostring(snap.LuaHeapKb or 0)} KB  |  Total: {tostring(snap.TotalMemoryMb or 0)} MB`
+		)
+	else
+		table.insert(
+			lines,
+			`Version: {Constants.GAME_VERSION}  |  Server Health: {if isServerAuthHint then "waiting..." else "Studio local mode (client perf active)"}`
+		)
+	end
+	table.insert(lines, "[Studio/Creator Dev-Only · Zero PII · Press F8 or Shift+F4 to hide]")
+	return table.concat(lines, "\n")
+end
+
+local function refreshDisplay()
+	local diag = AnimationController.GetDiagnostics()
+	lastClientDiag = diag
 	if bodyLabel then
-		bodyLabel.Text = formatSnapshotText(snap)
+		bodyLabel.Text = formatCombinedText(diag, lastSnapshot)
 	end
 	if gradeBadge then
-		local g = tostring(snap.Grade or "HEALTHY")
-		gradeBadge.Text = ` {g} `
-		if g == "CRITICAL" then
+		local hint = diag.BottleneckHint
+		if lastSnapshot and tostring(lastSnapshot.Grade) == "CRITICAL" then
+			gradeBadge.Text = " CRITICAL "
 			gradeBadge.BackgroundColor3 = Color3.fromRGB(220, 56, 72)
-		elseif g == "DEGRADED" then
-			gradeBadge.BackgroundColor3 = Color3.fromRGB(235, 168, 42)
+		elseif string.sub(hint, 1, 14) == "MOVEMENT_LOGIC" or string.sub(hint, 1, 13) == "NETWORK_DELAY" then
+			gradeBadge.Text = " WARN "
+			gradeBadge.BackgroundColor3 = Color3.fromRGB(235, 132, 42)
+		elseif string.sub(hint, 1, 9) == "RENDERING" or string.sub(hint, 1, 11) == "FRAME_SPIKE" then
+			gradeBadge.Text = " GPU/FRAME "
+			gradeBadge.BackgroundColor3 = Color3.fromRGB(235, 178, 42)
+		elseif string.sub(hint, 1, 8) == "BALANCED" then
+			gradeBadge.Text = " BALANCED "
+			gradeBadge.BackgroundColor3 = Color3.fromRGB(72, 188, 245)
 		else
+			gradeBadge.Text = " SMOOTH "
 			gradeBadge.BackgroundColor3 = Color3.fromRGB(40, 195, 118)
 		end
+	end
+	if chipButton then
+		chipButton.Text = string.format("PERF %.0f FPS [F8]", diag.ClientFps)
 	end
 end
 
@@ -80,16 +178,50 @@ local function ensureGui()
 	sg.Name = "SS27_DevDiagnosticsGui"
 	sg.ResetOnSpawn = false
 	sg.DisplayOrder = 85
-	sg.Enabled = false
+	sg.Enabled = true
 	sg.Parent = pg
+
+	-- Tiny subtle Studio-only clickable toggle chip in bottom-left corner
+	if isStudioEnv then
+		local chip = Instance.new("TextButton")
+		chip.Name = "StudioPerfChip"
+		chip.Size = UDim2.fromOffset(132, 24)
+		chip.Position = UDim2.new(0, 12, 1, -34)
+		chip.BackgroundColor3 = Color3.fromRGB(16, 22, 34)
+		chip.BackgroundTransparency = 0.2
+		chip.BorderSizePixel = 0
+		chip.Font = Enum.Font.Code
+		chip.TextSize = 11
+		chip.TextColor3 = Color3.fromRGB(145, 225, 255)
+		chip.Text = "PERF [F8]"
+		chip.AutoButtonColor = true
+		chip.Parent = sg
+
+		local cc = Instance.new("UICorner")
+		cc.CornerRadius = UDim.new(0, 6)
+		cc.Parent = chip
+
+		local cs = Instance.new("UIStroke")
+		cs.Color = Color3.fromRGB(72, 196, 255)
+		cs.Thickness = 1
+		cs.Parent = chip
+
+		pcall(function()
+			chip.MouseButton1Click:Connect(function()
+				DevDiagnosticsController.SetVisible(not isVisible)
+			end)
+		end)
+		chipButton = chip
+	end
 
 	local panel = Instance.new("Frame")
 	panel.Name = "DiagnosticsCard"
-	panel.Size = UDim2.fromOffset(470, 210)
-	panel.Position = UDim2.new(0, 14, 1, -224)
-	panel.BackgroundColor3 = Color3.fromRGB(14, 18, 28)
+	panel.Size = UDim2.fromOffset(560, 268)
+	panel.Position = UDim2.new(0, 12, 1, if isStudioEnv then -308 else -280)
+	panel.BackgroundColor3 = Color3.fromRGB(12, 16, 26)
 	panel.BackgroundTransparency = 0.08
 	panel.BorderSizePixel = 0
+	panel.Visible = false
 	panel.Parent = sg
 
 	local corner = Instance.new("UICorner")
@@ -102,24 +234,24 @@ local function ensureGui()
 	stroke.Parent = panel
 
 	local title = Instance.new("TextLabel")
-	title.Size = UDim2.new(1, -110, 0, 28)
-	title.Position = UDim2.fromOffset(12, 8)
+	title.Size = UDim2.new(1, -124, 0, 26)
+	title.Position = UDim2.fromOffset(12, 7)
 	title.BackgroundTransparency = 1
 	title.Font = Enum.Font.GothamBold
-	title.TextSize = 14
+	title.TextSize = 13
 	title.TextXAlignment = Enum.TextXAlignment.Left
 	title.TextColor3 = Color3.fromRGB(215, 240, 255)
-	title.Text = "⚙ SS27 DEV DIAGNOSTICS"
+	title.Text = "⚙ SS27 STUDIO PERFORMANCE DIAGNOSTICS"
 	title.Parent = panel
 
 	local badge = Instance.new("TextLabel")
-	badge.Size = UDim2.fromOffset(88, 22)
-	badge.Position = UDim2.new(1, -98, 0, 11)
+	badge.Size = UDim2.fromOffset(102, 20)
+	badge.Position = UDim2.new(1, -112, 0, 10)
 	badge.BackgroundColor3 = Color3.fromRGB(40, 195, 118)
 	badge.Font = Enum.Font.GothamBold
-	badge.TextSize = 11
+	badge.TextSize = 10
 	badge.TextColor3 = Color3.fromRGB(10, 14, 20)
-	badge.Text = " WAITING "
+	badge.Text = " READY "
 	badge.Parent = panel
 
 	local bCorner = Instance.new("UICorner")
@@ -127,24 +259,28 @@ local function ensureGui()
 	bCorner.Parent = badge
 
 	local body = Instance.new("TextLabel")
-	body.Size = UDim2.new(1, -24, 1, -46)
-	body.Position = UDim2.fromOffset(12, 38)
+	body.Size = UDim2.new(1, -24, 1, -42)
+	body.Position = UDim2.fromOffset(12, 35)
 	body.BackgroundTransparency = 1
 	body.Font = Enum.Font.Code
-	body.TextSize = 12
+	body.TextSize = 11
 	body.TextXAlignment = Enum.TextXAlignment.Left
 	body.TextYAlignment = Enum.TextYAlignment.Top
 	body.TextWrapped = true
-	body.TextColor3 = Color3.fromRGB(224, 232, 244)
-	body.Text = "Requesting authorized server health snapshot..."
+	body.TextColor3 = Color3.fromRGB(224, 234, 246)
+	body.Text = "Sampling real client & creature performance..."
 	body.Parent = panel
 
 	gui = sg
+	cardFrame = panel
 	bodyLabel = body
 	gradeBadge = badge
 end
 
-local function requestRefresh()
+local function requestServerRefresh()
+	if not isServerAuthHint then
+		return
+	end
 	local ok, ev = pcall(function()
 		return Remotes.WaitForClientEvent(Remotes.Names.RequestServerHealth, 2)
 	end)
@@ -154,17 +290,20 @@ local function requestRefresh()
 end
 
 function DevDiagnosticsController.SetVisible(visible: boolean)
-	if visible and not isAuthorizedHint then
+	if visible and not isClientDiagAllowed then
 		return
 	end
 	ensureGui()
 	isVisible = visible
-	if gui then
-		gui.Enabled = visible
+	if cardFrame then
+		cardFrame.Visible = visible
 	end
 	if visible then
-		lastRefreshAt = os.clock()
-		requestRefresh()
+		local now = os.clock()
+		lastClientRefreshAt = now
+		lastServerRefreshAt = now
+		refreshDisplay()
+		requestServerRefresh()
 	end
 end
 
@@ -176,30 +315,52 @@ function DevDiagnosticsController.GetLastSnapshot(): { [string]: any }?
 	return lastSnapshot
 end
 
+function DevDiagnosticsController.GetLastClientDiagnostics(): AnimationController.PerfDiagnostics?
+	return lastClientDiag
+end
+
 function DevDiagnosticsController.Init()
 	local lp = Players.LocalPlayer
 	if not lp then
 		return
 	end
-	local okAuth, allowed = pcall(function()
+
+	local okStu, stu = pcall(function()
+		return RunService:IsStudio()
+	end)
+	isStudioEnv = (okStu and stu == true)
+
+	local okSrv, srvAllowed = pcall(function()
 		local creatorId = (game :: any).CreatorId or 0
 		return (creatorId > 0 and lp.UserId == creatorId)
-			or (RunService:IsStudio() and ((game :: any).PlaceId or 0) <= 0 and lp.UserId <= 0)
+			or (isStudioEnv and ((game :: any).PlaceId or 0) <= 0 and lp.UserId <= 0)
 	end)
-	isAuthorizedHint = okAuth and allowed == true
-	if not isAuthorizedHint then
+	isServerAuthHint = (okSrv and srvAllowed == true)
+	-- Allow local client-only perf diagnostics in Roblox Studio even when logged in
+	-- with a positive UserId on an unpublished .rbxlx (zero server secrets / zero strikes!).
+	isClientDiagAllowed = isStudioEnv or isServerAuthHint
+	if not isClientDiagAllowed then
 		return
 	end
 
-	local okRecv, snapEv = pcall(function()
-		return Remotes.WaitForClientEvent(Remotes.Names.ServerHealthSnapshot, 5)
-	end)
-	if okRecv and snapEv then
-		snapEv.OnClientEvent:Connect(function(payload: any)
-			if type(payload) == "table" then
-				updateUi(payload)
-			end
+	if isStudioEnv then
+		ensureGui()
+	end
+
+	if isServerAuthHint then
+		local okRecv, snapEv = pcall(function()
+			return Remotes.WaitForClientEvent(Remotes.Names.ServerHealthSnapshot, 5)
 		end)
+		if okRecv and snapEv then
+			snapEv.OnClientEvent:Connect(function(payload: any)
+				if type(payload) == "table" then
+					lastSnapshot = payload
+					if isVisible then
+						refreshDisplay()
+					end
+				end
+			end)
+		end
 	end
 
 	UserInputService.InputBegan:Connect(function(input: InputObject, gameProcessed: boolean)
@@ -208,14 +369,31 @@ function DevDiagnosticsController.Init()
 		end
 		if input.KeyCode == Enum.KeyCode.F8 then
 			DevDiagnosticsController.SetVisible(not isVisible)
+		elseif input.KeyCode == Enum.KeyCode.F4 then
+			local shiftHeld = UserInputService:IsKeyDown(Enum.KeyCode.LeftShift)
+				or UserInputService:IsKeyDown(Enum.KeyCode.RightShift)
+			if shiftHeld then
+				DevDiagnosticsController.SetVisible(not isVisible)
+			end
 		end
 	end)
 
 	if not refreshConn then
 		refreshConn = RunService.Heartbeat:Connect(function()
-			if isVisible and (os.clock() - lastRefreshAt) >= 3.0 then
-				lastRefreshAt = os.clock()
-				requestRefresh()
+			local now = os.clock()
+			if isVisible then
+				if (now - lastClientRefreshAt) >= 0.25 then
+					lastClientRefreshAt = now
+					refreshDisplay()
+				end
+				if isServerAuthHint and (now - lastServerRefreshAt) >= 3.0 then
+					lastServerRefreshAt = now
+					requestServerRefresh()
+				end
+			elseif chipButton and (now - lastClientRefreshAt) >= 0.75 then
+				lastClientRefreshAt = now
+				local d = AnimationController.GetDiagnostics()
+				chipButton.Text = string.format("PERF %.0f FPS [F8]", d.ClientFps)
 			end
 		end)
 	end

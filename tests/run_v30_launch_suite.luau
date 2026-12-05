@@ -97,23 +97,23 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	-- =========================================================================
 	-- GROUP A: Release Config & LiveOps Phase-10 Fixes (V30-001..010)
 	-- =========================================================================
-	test("V30-001: GAME_VERSION is 3.0.0-final-rc", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-final-rc")
+	test("V30-001: GAME_VERSION is 3.0.0-rc2", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc2")
 	end)
 	test("V30-002: RELEASE_CODENAME is GLOBAL LAUNCH 2027", function()
 		assertEq(Constants.RELEASE_CODENAME, "GLOBAL LAUNCH 2027")
 	end)
-	test("V30-003: RELEASE_CHANNEL is FINAL_RC (not prematurely GA)", function()
-		assertEq(Constants.RELEASE_CHANNEL, "FINAL_RC")
+	test("V30-003: RELEASE_CHANNEL is RC2_HOTFIX (not prematurely GA)", function()
+		assertEq(Constants.RELEASE_CHANNEL, "RC2_HOTFIX")
 	end)
 	test("V30-004: LiveOps MinClientVersion matches Constants.GAME_VERSION (fixed stale v2.0.0-rc1 bug)", function()
 		LiveOpsService.ResetForTesting()
 		local snap = LiveOpsService.GetSnapshot()
 		assertEq(snap.MinClientVersion, Constants.GAME_VERSION)
 	end)
-	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-final-rc build", function()
+	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc2 build", function()
 		LiveOpsService.ResetForTesting()
-		assertEq(LiveOpsService.NeedsMigration("3.0.0-final-rc"), false)
+		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc2"), false)
 	end)
 	test("V30-006: LiveOps NeedsMigration returns true for older v2.5.0-rc1 build", function()
 		LiveOpsService.ResetForTesting()
@@ -717,12 +717,408 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertEq(string.find(exp, "12 Locales", 1, true), nil)
 	end)
 
+	-- =========================================================================
+	-- GROUP I: v3.0.0-rc2 Creature Performance & Smooth Movement Hotfix (V30-066..080)
+	-- =========================================================================
+	local function makeAnimEnv()
+		local env = MockRoblox.CreateEnvironment()
+		env.mountSourceTree(SourceBundle)
+		local rs = env.game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+		local ac = env.require(
+			env.game:GetService("StarterPlayer")
+				:WaitForChild("StarterPlayerScripts")
+				:WaitForChild("Client")
+				:WaitForChild("Controllers")
+				:WaitForChild("AnimationController")
+		)
+		local cmb = env.require(rs:WaitForChild("Procedural"):WaitForChild("CreatureModelBuilder"))
+		local consts = env.require(rs:WaitForChild("Constants"))
+		local crts = env.require(rs:WaitForChild("Config"):WaitForChild("Creatures"))
+		env.workspace.CurrentCamera = {
+			CFrame = env.CFrame.new(0, 8, 25), -- looks toward -Z (origin)
+			FieldOfView = 70,
+		}
+		return env, ac, cmb, consts, crts
+	end
+
+	test("V30-066: CreatureModelBuilder disables CanTouch & sets Massless + rig metadata on all parts", function()
+		local env, _, CMB, _, _ = makeAnimEnv()
+		for _, sid in ipairs({ "volt_pup", "solaris_phoenix", "glow_fin" }) do
+			local m = CMB.Build(sid, env.CFrame.new(10, 4, -5), { Stage = 2, Variant = "Golden" })
+			assertTrue(m.PrimaryPart ~= nil, `PrimaryPart present for {sid}`)
+			assertTrue(type(m:GetAttribute("BodyShape")) == "string", "BodyShape cached")
+			assertTrue(type(m:GetAttribute("CreatureScale")) == "number", "CreatureScale cached")
+			assertTrue(m:GetAttribute("AnchorPos") ~= nil, "AnchorPos cached")
+			assertTrue(type(m:GetAttribute("BaseYaw")) == "number", "BaseYaw cached")
+			for _, ch in ipairs(m:GetChildren()) do
+				if ch:IsA("BasePart") then
+					assertEq(ch.CanTouch, false, `{sid}.{ch.Name} must have CanTouch=false`)
+					assertEq(ch.CanCollide, false, `{sid}.{ch.Name} must have CanCollide=false`)
+					assertEq(ch.CastShadow, false, `{sid}.{ch.Name} must have CastShadow=false`)
+					assertEq(ch.Massless, true, `{sid}.{ch.Name} must have Massless=true`)
+				end
+			end
+			local pl = m.PrimaryPart:FindFirstChild("AuraLight")
+			local pe = m.PrimaryPart:FindFirstChild("RaritySparkles")
+			assertTrue(pl ~= nil and type(pl:GetAttribute("BaseBrightness")) == "number", "AuraLight BaseBrightness")
+			assertTrue(pe ~= nil and type(pe:GetAttribute("BaseRate")) == "number", "RaritySparkles BaseRate")
+		end
+	end)
+
+	test("V30-067: All 100 creature species preserved, build cleanly with CanTouch=false & valid part roles", function()
+		local env, AC, CMB, _, CRTS = makeAnimEnv()
+		local all = CRTS.GetAll()
+		assertEq(#all, 100, "all 100 creature species must be preserved")
+		local totalParts = 0
+		for _, def in ipairs(all) do
+			local m = CMB.Build(def.Id, env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
+			assertTrue(m.PrimaryPart ~= nil, def.Id)
+			for _, ch in ipairs(m:GetChildren()) do
+				if ch:IsA("BasePart") then
+					assertEq(ch.CanTouch, false, def.Id)
+					local role = AC.ClassifyPartRole(ch.Name)
+					assertTrue(type(role) == "string" and #role > 0, ch.Name)
+					totalParts += 1
+				end
+			end
+			m:Destroy()
+		end
+		assertTrue(totalParts >= 1000, `Expected rich multi-part silhouettes across 100 species (got {totalParts})`)
+	end)
+
+	test("V30-068: ExpAlpha is frame-rate-independent & LerpAngle takes shortest arc across +/-pi", function()
+		local _, AC = makeAnimEnv()
+		-- Two 60 FPS steps must match one 30 FPS step mathematically: (1 - a60)^2 == (1 - a30)
+		local a60 = AC.ExpAlpha(11.0, 1 / 60)
+		local a30 = AC.ExpAlpha(11.0, 1 / 30)
+		local remTwo60 = (1 - a60) * (1 - a60)
+		local remOne30 = 1 - a30
+		assertTrue(math.abs(remTwo60 - remOne30) < 1e-6, `FR-independence delta={math.abs(remTwo60 - remOne30)}`)
+		-- Angle wrap: +3.0 rad -> -3.0 rad is a short +0.283 rad step across pi, NOT -6.0 rad!
+		local mid = AC.LerpAngle(3.0, -3.0, 0.5)
+		local errFromPi = math.abs(math.abs(mid) - math.pi)
+		assertTrue(errFromPi < 0.05, `Expected shortest arc crossing pi, got {mid}`)
+	end)
+
+	test("V30-069: Carried wild creature skips 4 Hz server PivotTo & interpolates smoothly without teleporting", function()
+		local env, AC, _, consts = makeAnimEnv()
+		local cs = env.game:GetService("CollectionService")
+		local srv = env.game:GetService("ServerScriptService"):WaitForChild("Server"):WaitForChild("Services")
+		local ds = env.require(srv:WaitForChild("DataService"))
+		local wb = env.require(srv:WaitForChild("WorldBuilder"))
+		local bs = env.require(srv:WaitForChild("BaseService"))
+		local crtSvc = env.require(srv:WaitForChild("CreatureService"))
+		ds.Init(true)
+		wb.Build()
+		bs.Init({})
+		crtSvc.Init({})
+		local p = env.addMockPlayer(99001, "Runner", env.Vector3.new(0, 4, 0))
+		ds.LoadPlayerProfile(p)
+		local spawnRec = crtSvc.SpawnWildCreature("Nexus", "Common")
+		assertTrue(spawnRec ~= nil)
+		p.Character.PrimaryPart.CFrame = env.CFrame.new(spawnRec.Position)
+		local okPick = crtSvc.TryPickupWild(p, spawnRec.SpawnId)
+		assertTrue(okPick, "picked up wild creature")
+
+		local carriedList = cs:GetTagged(consts.TAG_CARRIED_CREATURE)
+		assertEq(#carriedList, 1, "carried trail model tagged TAG_CARRIED_CREATURE")
+		local trail = carriedList[1]
+		assertEq(trail:GetAttribute("FollowUserId"), 99001)
+
+		-- Server StepWildSpawns must NOT teleport TrailModel via PivotTo when player runs 10 studs!
+		local beforeSrvPos = trail.PrimaryPart.Position
+		p.Character.PrimaryPart.CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(10, 0, 0))
+		crtSvc.StepWildSpawns({ p })
+		assertEq(trail.PrimaryPart.Position.X, beforeSrvPos.X, "server must NOT PivotTo TrailModel at 4 Hz")
+
+		-- Client AnimationController smoothly converges without sudden single-frame teleport!
+		env.workspace.CurrentCamera = { CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(5, 8, 22)), FieldOfView = 70 }
+		AC.Start()
+		local prevX = trail.PrimaryPart.Position.X
+		local maxStep = 0
+		for f = 1, 24 do
+			AC.StepFrame(1 / 60, 100 + f / 60)
+			local curX = trail.PrimaryPart.Position.X
+			local jump = math.abs(curX - prevX)
+			if jump > maxStep then
+				maxStep = jump
+			end
+			prevX = curX
+		end
+		assertTrue(maxStep > 0.2 and maxStep < 2.5, `Expected smooth non-teleport steps, got maxStep={maxStep}`)
+		assertTrue(math.abs(prevX - (spawnRec.Position.X + 10)) < 0.6, "converged smoothly behind running player")
+
+		-- True cross-map teleport (> 48 studs, e.g. Home TP) snaps cleanly without dragging across arena
+		p.Character.PrimaryPart.CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(120, 0, 0))
+		env.workspace.CurrentCamera = { CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(120, 8, 22)), FieldOfView = 70 }
+		AC.StepFrame(1 / 60, 105)
+		assertTrue(math.abs(trail.PrimaryPart.Position.X - (spawnRec.Position.X + 120)) < 1.0, "cross-map TP snaps cleanly")
+	end)
+
+	test("V30-070: RaidService & EventService eliminate 4 Hz server PivotTo on moving creature visuals", function()
+		local raidSrc = findSource("Services/RaidService")
+		local crtSrc = findSource("Services/CreatureService")
+		local evtSrc = findSource("Services/EventService")
+		assertEq(string.find(crtSrc, "TrailModel:PivotTo", 1, true), nil, "CreatureService has zero server TrailModel:PivotTo")
+		assertEq(string.find(raidSrc, "vis:PivotTo", 1, true), nil, "RaidService has zero server vis:PivotTo")
+		assertEq(string.find(evtSrc, "titanModel:PivotTo", 1, true), nil, "EventService has zero server titanModel:PivotTo")
+		assertTrue(string.find(raidSrc, "TAG_CARRIED_CREATURE", 1, true) ~= nil)
+		assertTrue(string.find(evtSrc, '"TitanAngle"', 1, true) ~= nil)
+	end)
+
+	test("V30-071: GiantTitanParade handles delayed network packets with bounded extrapolation (no fly-away)", function()
+		local _, AC, _, consts = makeAnimEnv()
+		local p0, yaw0 = AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, 0)
+		local pMid, _ = AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, 0.2)
+		local pClamp, yawClamp = AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, consts.CREATURE_MAX_EXTRAPOLATION_SECONDS)
+		local pDelayed, yawDelayed = AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, 5.0) -- 5s network stall!
+		assertTrue((pMid - p0).Magnitude > 1.0, "smoothly advances between normal 0.25s ticks")
+		assertTrue((pDelayed - pClamp).Magnitude < 1e-5, "clamped dead-reckoning prevents runaway drift on stall")
+		assertEq(yawDelayed, yawClamp, "heading stays frozen cleanly during severe stall")
+		assertTrue(yaw0 == yaw0, "valid finite yaw")
+	end)
+
+	test("V30-072: Nearby LOD 0 creatures ALWAYS step EVERY frame even on LOW graphics profile (no global frame-skip!)", function()
+		local env, AC, CMB, consts = makeAnimEnv()
+		local cs = env.game:GetService("CollectionService")
+		local m = CMB.Build("volt_pup", env.CFrame.new(0, 4, 5), { Stage = 1, ShowBillboard = false })
+		m.Parent = env.workspace
+		cs:AddTag(m, consts.TAG_WILD_CREATURE)
+		AC.SetGraphicsProfile("LOW")
+		AC.Start()
+		for f = 1, 12 do
+			local d = AC.StepFrame(1 / 60, 10 + f / 60)
+			assertEq(d.SteppedCreatureCount, 1, `Frame {f} MUST step nearby LOD 0 creature on LOW profile!`)
+			assertEq(d.LodCounts.Near, 1)
+		end
+	end)
+
+	test("V30-073: Single shared workspace:BulkMoveTo batch dispatched once per frame for all stepped creatures", function()
+		local env, AC, CMB, consts = makeAnimEnv()
+		local cs = env.game:GetService("CollectionService")
+		for i = 1, 6 do
+			local m = CMB.Build("volt_pup", env.CFrame.new((i - 3) * 4, 4, 0), { Stage = 1, ShowBillboard = false })
+			m.Parent = env.workspace
+			cs:AddTag(m, consts.TAG_WILD_CREATURE)
+		end
+		AC.SetGraphicsProfile("HIGH")
+		AC.Start()
+		env.workspace._bulkMoveCalls = 0
+		env.workspace._bulkMovedParts = 0
+		local d = AC.StepFrame(1 / 60, 20.0)
+		assertEq(env.workspace._bulkMoveCalls, 1, "EXACTLY 1 BulkMoveTo call per frame for all 6 creatures!")
+		assertTrue(d.BulkMovedPartCount >= 60, `Expected batched multi-part count >= 60, got {d.BulkMovedPartCount}`)
+		assertEq(env.workspace._bulkMovedParts, d.BulkMovedPartCount)
+	end)
+
+	test("V30-074: Frustum culling skips distant creatures behind camera but keeps near safety bubble active", function()
+		local env, AC, CMB, consts = makeAnimEnv()
+		local cs = env.game:GetService("CollectionService")
+		-- Camera at (0, 8, 25) looking toward -Z
+		local inFront = CMB.Build("volt_pup", env.CFrame.new(0, 4, -5), { Stage = 1, ShowBillboard = false })
+		local farBehind = CMB.Build("volt_pup", env.CFrame.new(0, 4, 90), { Stage = 1, ShowBillboard = false }) -- 65st behind!
+		local nearBehind = CMB.Build("volt_pup", env.CFrame.new(0, 4, 34), { Stage = 1, ShowBillboard = false }) -- 9st behind (< 18st bubble)
+		inFront.Parent = env.workspace
+		farBehind.Parent = env.workspace
+		nearBehind.Parent = env.workspace
+		cs:AddTag(inFront, consts.TAG_WILD_CREATURE)
+		cs:AddTag(farBehind, consts.TAG_WILD_CREATURE)
+		cs:AddTag(nearBehind, consts.TAG_WILD_CREATURE)
+		AC.SetGraphicsProfile("HIGH")
+		AC.Start()
+		local d = AC.StepFrame(1 / 60, 30.0)
+		assertEq(d.ActiveCreatureCount, 3)
+		assertEq(d.RenderedCreatureCount, 2, "inFront + nearBehind rendered")
+		assertEq(d.FrustumCulledCount, 1, "farBehind frustum-culled")
+	end)
+
+	test("V30-075: Wild creature bounded wander stays strictly inside server anti-cheat pickup range (< 16 studs)", function()
+		local env, AC, CMB, consts = makeAnimEnv()
+		local cs = env.game:GetService("CollectionService")
+		assertTrue(12 + consts.CREATURE_WANDER_RADIUS_DEFAULT < 16, "normal prompt + wander < 16")
+		assertTrue(14 + consts.CREATURE_WANDER_RADIUS_WELCOME < 16, "welcome prompt + wander < 16")
+
+		local anchor = env.Vector3.new(0, 4, 0)
+		local m = CMB.Build("volt_pup", env.CFrame.new(anchor), { Stage = 1, ShowBillboard = false })
+		m:SetAttribute("WanderRadius", consts.CREATURE_WANDER_RADIUS_DEFAULT)
+		m:SetAttribute("AnchorPos", anchor)
+		m.Parent = env.workspace
+		cs:AddTag(m, consts.TAG_WILD_CREATURE)
+		AC.Start()
+
+		local maxHoriz = 0
+		for f = 1, 300 do
+			AC.StepFrame(1 / 30, 50 + f / 30)
+			local p = m.PrimaryPart.Position
+			local h = math.sqrt((p.X - anchor.X) ^ 2 + (p.Z - anchor.Z) ^ 2)
+			if h > maxHoriz then
+				maxHoriz = h
+			end
+		end
+		assertTrue(maxHoriz > 0.1, `Walker should genuinely wander naturally (maxHoriz={maxHoriz})`)
+		assertTrue(maxHoriz <= consts.CREATURE_WANDER_RADIUS_DEFAULT + 0.01, `Wander exceeded cap: {maxHoriz}`)
+	end)
+
+	test("V30-076: Shared head pivot keeps eyes locked to Head & wings/legs articulate smoothly", function()
+		local env, AC, CMB, consts = makeAnimEnv()
+		local cs = env.game:GetService("CollectionService")
+		local fox = CMB.Build("volt_pup", env.CFrame.new(-4, 4, 0), { Stage = 1, ShowBillboard = false })
+		local bird = CMB.Build("solaris_phoenix", env.CFrame.new(4, 4, 0), { Stage = 1, ShowBillboard = false })
+		fox.Parent = env.workspace
+		bird.Parent = env.workspace
+		cs:AddTag(fox, consts.TAG_BASE_CREATURE)
+		cs:AddTag(bird, consts.TAG_BASE_CREATURE)
+		local head = fox:FindFirstChild("Head")
+		local eyeL = fox:FindFirstChild("LeftEye")
+		local initialEyeDist = (eyeL.Position - head.Position).Magnitude
+		local wingL = bird:FindFirstChild("WingL")
+		assertTrue(head ~= nil and eyeL ~= nil and wingL ~= nil)
+
+		AC.SetGraphicsProfile("HIGH")
+		AC.Start()
+		local minRelY = math.huge
+		local maxRelY = -math.huge
+		for f = 1, 60 do
+			AC.StepFrame(1 / 60, 1.0 + f / 60)
+			local relY = wingL.Position.Y - bird.PrimaryPart.Position.Y
+			if relY < minRelY then
+				minRelY = relY
+			end
+			if relY > maxRelY then
+				maxRelY = relY
+			end
+		end
+		local afterEyeDist = (eyeL.Position - head.Position).Magnitude
+		assertTrue(math.abs(afterEyeDist - initialEyeDist) < 0.02, `Eye detached from Head! delta={math.abs(afterEyeDist - initialEyeDist)}`)
+		assertTrue((maxRelY - minRelY) > 0.35, `Phoenix WingL should visibly flap relative to torso (span={maxRelY - minRelY})`)
+	end)
+
+	test("V30-077: Smoothstate transition blend prevents discontinuous vertical pop on state switch", function()
+		local env, AC, CMB, consts = makeAnimEnv()
+		local cs = env.game:GetService("CollectionService")
+		local m = CMB.Build("volt_pup", env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
+		m.Parent = env.workspace
+		cs:AddTag(m, consts.TAG_BASE_CREATURE)
+		AC.Start()
+		AC.SetCreatureState(m, "sleeping")
+		for f = 1, 25 do
+			AC.StepFrame(1 / 60, 1 + f / 60)
+		end
+		local yBefore = m.PrimaryPart.Position.Y
+		-- Switch abruptly from sleeping (-0.22) to flying (+0.75..+1.17): blend MUST ease smoothly!
+		AC.SetCreatureState(m, "flying")
+		AC.StepFrame(1 / 60, 1 + 26 / 60)
+		local yAfterOneFrame = m.PrimaryPart.Position.Y
+		assertTrue(math.abs(yAfterOneFrame - yBefore) < 0.25, `Abrupt pop on state change: deltaY={math.abs(yAfterOneFrame - yBefore)}`)
+	end)
+
+	test("V30-078: Graphics profiles enforce PointLight GPU budgets (LOW=4, MEDIUM=10, HIGH=20) & detail LOD", function()
+		local env, AC, CMB, consts = makeAnimEnv()
+		local cs = env.game:GetService("CollectionService")
+		for i = 1, 24 do
+			local m = CMB.Build("volt_pup", env.CFrame.new(((i - 1) % 6 - 2.5) * 4, 4, -i * 1.2), { Stage = 1, ShowBillboard = false })
+			m.Parent = env.workspace
+			cs:AddTag(m, consts.TAG_BASE_CREATURE)
+		end
+		-- One mid-far creature at 55 studs from camera (z=-30, cam at z=25 -> dist=55) to verify LOW detail hide
+		local midModel = CMB.Build("volt_pup", env.CFrame.new(0, 4, -30), { Stage = 1, ShowBillboard = false })
+		midModel.Parent = env.workspace
+		cs:AddTag(midModel, consts.TAG_BASE_CREATURE)
+		local glint = midModel:FindFirstChild("EyeGlint")
+
+		AC.Start()
+		AC.SetGraphicsProfile("LOW")
+		local dLow = AC.StepFrame(1 / 60, 2.0)
+		assertTrue(dLow.ActivePointLights <= 4, `LOW light budget exceeded: {dLow.ActivePointLights}`)
+		assertEq(glint.LocalTransparencyModifier, 1, "LOW hides tiny EyeGlint detail past 42 studs")
+		assertEq(glint.Transparency, 0, "never mutates server-replicated Transparency")
+
+		AC.SetGraphicsProfile("MEDIUM")
+		local dMed = AC.StepFrame(1 / 60, 2.1)
+		assertTrue(dMed.ActivePointLights <= 10, `MEDIUM light budget exceeded: {dMed.ActivePointLights}`)
+
+		AC.SetGraphicsProfile("HIGH")
+		local dHigh = AC.StepFrame(1 / 60, 2.2)
+		assertTrue(dHigh.ActivePointLights <= 20 and dHigh.ActivePointLights > 10, `HIGH light budget expected 11..20, got {dHigh.ActivePointLights}`)
+		assertEq(glint.LocalTransparencyModifier, 0, "HIGH restores micro-details")
+	end)
+
+	test("V30-079: BaseService.RefreshDeployedCreatures diffs in place (reuses unchanged Models on lock toggle)", function()
+		local p = makeFreshPlayer(99009, "DiffOwner")
+		BaseService.ResetForTesting()
+		BaseService.AssignPlot(p)
+		local inst = CreatureService.GrantCreatureToPlayer(p, "volt_pup", 1, "Normal", true)
+		assertTrue(inst ~= nil)
+		local rt = BaseService.GetBase(p.UserId)
+		local firstModel = rt.CreatureModelsFolder:GetChildren()[1]
+		assertTrue(firstModel ~= nil)
+		-- Toggle lock -> must UPDATE in place without destroying/recreating Model!
+		CreatureService.ToggleLock(p, inst.Uid)
+		local afterModel = rt.CreatureModelsFolder:GetChildren()[1]
+		assertEq(afterModel, firstModel, "unchanged creature model reused without destroy/rebuild spike")
+		assertEq(afterModel:GetAttribute("Locked"), true)
+	end)
+
+	test("V30-080: ObjectPool reuses rig records, diagnostics expose all 7 metrics & GraphicsProfile setting wired", function()
+		local env, AC, CMB, consts = makeAnimEnv()
+		local cs = env.game:GetService("CollectionService")
+		local ddc = env.require(
+			env.game:GetService("StarterPlayer")
+				:WaitForChild("StarterPlayerScripts")
+				:WaitForChild("Client")
+				:WaitForChild("Controllers")
+				:WaitForChild("DevDiagnosticsController")
+		)
+		AC.Start()
+		local m1 = CMB.Build("volt_pup", env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
+		m1.Parent = env.workspace
+		cs:AddTag(m1, consts.TAG_WILD_CREATURE)
+		AC.StepFrame(1 / 60, 5.0)
+		cs:RemoveTag(m1, consts.TAG_WILD_CREATURE)
+		m1:Destroy()
+		local m2 = CMB.Build("glow_fin", env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
+		m2.Parent = env.workspace
+		cs:AddTag(m2, consts.TAG_WILD_CREATURE)
+		local diag = AC.StepFrame(1 / 60, 5.02)
+		assertTrue(diag.PoolMetrics.TotalReused >= 2, `Expected prewarmed/recycled rig reuse, got {diag.PoolMetrics.TotalReused}`)
+
+		local formatted = ddc.FormatClientDiagnostics(diag)
+		for _, needle in ipairs({ "FPS:", "Frame:", "Creature:", "Active:", "Rendered:", "Anim:", "Network:", "Diagnosis ->" }) do
+			assertTrue(string.find(formatted, needle, 1, true) ~= nil, `Missing diagnostic label: {needle}`)
+		end
+		-- Verify UpdateSettings server handler & PanelsController expose GraphicsProfile
+		local srvSrc = findSource("ServerScriptService/Server")
+		local panelSrc = findSource("Controllers/PanelsController")
+		assertTrue(string.find(srvSrc, 'key == "GraphicsProfile"', 1, true) ~= nil)
+		assertTrue(string.find(panelSrc, "Set_GraphicsProfile_", 1, true) ~= nil)
+
+		-- Offline Luau VM benchmark (clearly NOT real Roblox Studio GPU FPS!)
+		local bEnv, bAC, bCMB, bConsts = makeAnimEnv()
+		local bCS = bEnv.game:GetService("CollectionService")
+		for i = 1, 40 do
+			local ang = (i / 40) * math.pi * 2
+			local r = 12 + (i % 4) * 28
+			local bm = bCMB.Build(if i % 2 == 0 then "volt_pup" else "solaris_phoenix", bEnv.CFrame.new(math.cos(ang) * r, 4, math.sin(ang) * r - 20), { Stage = 1, ShowBillboard = false })
+			bm.Parent = bEnv.workspace
+			bCS:AddTag(bm, bConsts.TAG_WILD_CREATURE)
+		end
+		bAC.SetGraphicsProfile("MEDIUM")
+		bAC.Start()
+		local t0 = os.clock()
+		for f = 1, 60 do
+			bAC.StepFrame(1 / 60, 100 + f / 60)
+		end
+		local totalMs = (os.clock() - t0) * 1000
+		print(string.format("    [BENCH] 40 multi-part creatures x 60 frames (BulkMoveTo, MEDIUM, local VM) = %.2f ms (%.3f ms/frame)", totalMs, totalMs / 60))
+		assertTrue(totalMs < 2000, `Unexpectedly slow 40-creature VM benchmark: {totalMs} ms`)
+	end)
+
 	print(string.format("[V30 LAUNCH SUITE] %d passed, %d failed", passed, failed))
 	if failed > 0 then
 		for _, line in ipairs(failures) do
 			print(line)
 		end
-		error(`v3.0.0-rc1 launch suite had {failed} failure(s)`)
+		error(`v3.0.0-rc2 launch suite had {failed} failure(s)`)
 	end
 	return passed
 end

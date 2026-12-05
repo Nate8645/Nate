@@ -59,7 +59,7 @@ end
 
 local Constants = require(sharedFolder:WaitForChild("Constants") :: ModuleScript)
 local Remotes = require(sharedFolder:WaitForChild("Net"):WaitForChild("Remotes") :: ModuleScript)
-check("GameVersion", Constants.GAME_VERSION == "3.0.0-final-rc", `Version={Constants.GAME_VERSION}`)
+check("GameVersion", Constants.GAME_VERSION == "3.0.0-rc2", `Version={Constants.GAME_VERSION}`)
 check("VisualStabilityMode", Constants.VISUAL_STABILITY_MODE == true, "Flicker-free defaults active")
 check("LightingClockTime", math.abs(Lighting.ClockTime - 14.0) < 0.5, `ClockTime={Lighting.ClockTime}`)
 

@@ -1113,6 +1113,58 @@ local function renderSettingsPanel(snap: Types.ClientStateSnapshot)
 	})
 
 	makeSectionHeader("⚙ SETTINGS & PERFORMANCE", Theme.Colors.AccentCyan)
+
+	-- v3.0.0-rc2: Explicit 3-tier Graphics Profile selector (LOW / MEDIUM / HIGH)
+	-- Keeps nearby creature movement smooth on ALL profiles while scaling GPU LOD & lights!
+	local curProfile: string = if snap.Settings.GraphicsProfile == "LOW"
+			or snap.Settings.GraphicsProfile == "HIGH"
+		then snap.Settings.GraphicsProfile :: string
+		elseif snap.Settings.LowGraphicsMode then "LOW"
+		else "MEDIUM"
+	local profCard = makeRowCard(64)
+	Components.MakeLabel({
+		Text = "Graphics Profile (Athlon/GT 1030/Mobile)",
+		Size = UDim2.new(0.46, 0, 0.52, 0),
+		Font = Theme.Fonts.Title,
+		TextSize = 12,
+		Parent = profCard,
+	})
+	Components.MakeLabel({
+		Text = if curProfile == "LOW"
+			then "Max FPS • Smooth nearby creatures • 4 lights"
+			elseif curProfile == "HIGH" then "Full articulated limbs • 20 lights • 235st view"
+			else "Balanced LOD • Smooth nearby • 10 lights",
+		Size = UDim2.new(0.46, 0, 0.44, 0),
+		Position = UDim2.new(0, 0, 0.52, 0),
+		Font = Theme.Fonts.Body,
+		TextSize = 10,
+		Color = Theme.Colors.TextSecondary,
+		Parent = profCard,
+	})
+	local profileModes = {
+		{ Id = "LOW", Label = "LOW", X = 0.48 },
+		{ Id = "MEDIUM", Label = "MED", X = 0.655 },
+		{ Id = "HIGH", Label = "HIGH", X = 0.83 },
+	}
+	for _, pm in ipairs(profileModes) do
+		local active = (curProfile == pm.Id)
+		Components.MakeNeonButton({
+			Name = `Set_GraphicsProfile_{pm.Id}`,
+			Text = pm.Label,
+			Size = UDim2.new(0.165, 0, 0, 34),
+			Position = UDim2.new(pm.X, 0, 0.5, 0),
+			AnchorPoint = Vector2.new(0, 0.5),
+			Color = if active then Theme.Colors.AccentCyan else Theme.Colors.AccentMuted,
+			TextColor = if active then Theme.Colors.TextDark else Theme.Colors.TextPrimary,
+			TextSize = 12,
+			Parent = profCard,
+			OnClick = function()
+				cbs.OnClickSound()
+				cbs.OnUpdateSetting("GraphicsProfile", pm.Id)
+			end,
+		})
+	end
+
 	local toggles = {
 		{ Key = "MusicEnabled", Label = "Ambient Music", Value = snap.Settings.MusicEnabled },
 		{

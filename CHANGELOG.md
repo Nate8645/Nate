@@ -1,5 +1,22 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[3.0.0-rc2]` — 2026-12-05 (`CREATURE PERFORMANCE HOTFIX` — Echter Studio-Bugfix: Butterweiche Kreaturen-Bewegung, `BulkMoveTo`, Artikulation, GPU-LOD & Studio-Perf-Overlay)
+
+> **Auslöser:** Realer Roblox-Studio-Playtest von `v3.0.0-final-rc` (`4f5fd208`). Alle **8 Basis-Gameplay-Checks bestanden**, jedoch war die **Kreaturen-Bewegung sichtbar ruckelig, abgehackt und unnatürlich**.  
+> **Status:** Pre-Release (`RELEASE_CHANNEL = "RC2_HOTFIX"`, **`1,186 / 1,186` Tests PASS (`0` Fehler)**, **`0` Security-Errors / `0` Warnings**). Echter Studio-Re-Test (`F5` + `PERF [F8]`) steht aus.
+
+### Behobene Engine-Ursachen & Performance-Upgrades
+- **4-Hz-Server-`PivotTo`-Teleporting entfernt** (`CreatureService.luau`, `RaidService.luau`, `EventService.luau`): Statt `TrailModel`, `HeistEcho`/`HeistCore` und `GiantTitanParade` 4×/s serverseitig mit 18–38 Parts per `PivotTo` zu versetzen, repliziert der Server nur noch minimale Attribute (`FollowUserId`, `TitanAngle`, `TargetPos`, `ServerNetSeq`). Alle Spielregeln (Ownership, Pickup-Distanz `16` st, Auto-Deposit, Intercept, Shards, Combat) bleiben **100 % server-autoritativ**.
+- **Client-Interpolation & `RenderStepped`** (`AnimationController.luau`): Wechsel von `Heartbeat` auf kamera-gekoppeltes `RenderStepped` (mit `Heartbeat`-Kompatibilität für Headless-VM-Tests); frame-rate-unabhängige Exponential-Glättung (`1 - exp(-λ * dt)`), kürzester Drehwinkel (`LerpAngle` über `±π`), begrenzte Dead-Reckoning (`<= 0.35 s`) bei verzögerten Netzwerkpaketen, Snap nur bei echtem Karten-Teleport (`> 48` st, inkl. Live-Ziel-Check damit `[B]` Home-TP niemals frustum-gecullt hängen bleibt).
+- **Kein globales Frame-Skipping für nahe Kreaturen:** `LOD 0` (nahe Kreaturen `<= 42 %` Cull-Distanz) und getragene Kreaturen laufen jetzt auf **`LOW`, `MEDIUM` und `HIGH` JEDEN Frame**. Nur `LOD 1` (jeder 2. Frame) & `LOD 2` (jeder 4. Frame) werden **zeitlich versetzt (`StaggerSlot`)** mit akkumuliertem `dt` gestuft.
+- **Single-Batch `workspace:BulkMoveTo` + `ObjectPool` + `CanTouch = false`:** Pre-cached lokale Part-Offsets (`ToObjectSpace`), `ObjectPool`-Rig-Wiederverwendung, **1× `workspace:BulkMoveTo(..., Enum.BulkMoveMode.FireCFrameChanged)` pro Frame**, `CanTouch = false` & `Massless = true` (`CreatureModelBuilder.luau`), sowie Diff-Updates in `BaseService.RefreshDeployedCreatures` (kein `ClearAllChildren()`-Rebuild-Spike!).
+- **Natürliche Animation statt „Drehteller“:** `smoothstep`-Übergänge (`0.28 s`) zwischen den 15 Zuständen, begrenztes lokales `idle ↔ walking` (`<= 2.6` st / `<= 1.5` st Welcome — garantiert `< 16` st Server-Pickup!), Schulter-Flügelschlag, alternierender Hüft-Beinschritt, Schwanzwedeln, Schlangen-Segmentwelle & gemeinsamer Kopf-Pivot (Augen bleiben fest am Kopf). Alle **100 Spezies** erhalten.
+- **GT-1030-/Athlon-3000G-GPU-LOD & Frustum-Culling:** Kegel-Frustum-Culling (+ `18` st Nahblase), dynamisches `PointLight`-Budget (**`LOW = 4` / `MEDIUM = 10` / `HIGH = 20`**), Partikel-Skalierung, `LocalTransparencyModifier`-Detail-LOD + **`LOW | MED | HIGH` Profil-Auswahl** im Settings-Menü (`PanelsController.luau`, `DataService.luau`, `init.server.luau`).
+- **Studio-only Performance-Diagnose (`DevDiagnosticsController.luau`):** Live-Overlay via **`F8`**, **`Shift+F4`** oder Studio-Button **`PERF [F8]`** (FPS, Frame ms / Peak, Creature ms, Active/Rendered/Stepped, Frustum/Dist-Culled, LOD, `BulkMoveTo` Parts, Lights, Anim Hz, Network Hz, RigPool Reuse %, automatische Bottleneck-Diagnose). Auch für eingeloggte Studio-Nutzer auf unveröffentlichten `.rbxlx`-Dateien freigeschaltet (ohne Server-Strike!).
+- **Regressionstests (`tests/run_v30_launch_suite.luau`):** `+15` gezielte Tests (`V30-066..080`) + 40-Kreaturen-VM-Benchmark → **`1,186 / 1,186 PASS`**.
+
+---
+
 ## `[3.0.0-final-rc]` — 2026-12-05 (`GLOBAL LAUNCH 2027` — Final Launch Candidate: Live Kill-Switches, Highlight/Analytics Live-Wiring & `1,171/1,171` Tests)
 
 > **Status:** Finaler GitHub Pre-Release (`RELEASE_CHANNEL = "FINAL_RC"`, **`15 / 23` automatisierte Gates PASS**, **`8 / 23` reale Studio-/Beta-/Approval-Gates `PENDING`**). Keine weiteren Entwicklungsphasen vor echten Spielern!

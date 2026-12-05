@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
   "branch": "arena/b75b80b7-nate",
-  "current_checkpoint": "v3.0.0-final-rc",
+  "current_checkpoint": "v3.0.0-rc2",
   "checkpoints": [
     { "tag": "v0.9.0-rc1", "phase": 1, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Core gameplay foundation" },
     { "tag": "v1.0.0-rc2", "phase": 2, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Core loop expansion" },
@@ -14,6 +14,7 @@
     { "tag": "v2.4.0-rc1", "phase": 8, "commit": "84e61e09", "tests_passed": 979, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "21 fair products (ID=0), atomic HandleReceipt rollback, VIP lounge" },
     { "tag": "v2.5.0-rc1", "phase": 9, "commit": "675ad9ea", "tests_passed": 1106, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Highlights, anti-abuse invites, 2P/4P co-op, 10 campaigns, 13-lang CSV, 6 concept thumbs" },
     { "tag": "v3.0.0-rc1", "phase": 10, "commit": "2402bde4", "tests_passed": 1166, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Phase 10 pre-release: LiveOps MinClientVersion fix, clean shop UI, 60-role Studio OS, 23 gates" },
-    { "tag": "v3.0.0-final-rc", "phase": 10, "status": "ACTIVE_CANDIDATE", "studio_verified": false, "note": "Final Launch RC: RaidsEnabled kill-switch & MaintenanceMode live-wired, HighlightService & RevenueAnalytics funnel live-wired, 1,171 tests PASS" }
+    { "tag": "v3.0.0-final-rc", "phase": 10, "commit": "4f5fd208", "tests_passed": 1171, "status": "PUBLISHED_TAG", "studio_verified": true, "note": "Owner tested in real Roblox Studio: 8/8 basic gameplay checks passed; creature movement laggy/choppy -> hotfixed in v3.0.0-rc2" },
+    { "tag": "v3.0.0-rc2", "phase": 10, "status": "ACTIVE_CANDIDATE", "studio_verified": false, "note": "Creature Performance Hotfix: RenderStepped client interp, BulkMoveTo batching, zero 4 Hz server PivotTo, articulated gait/wings/tail/head, frustum culling, GPU LOD, Studio F8 perf diagnostics, 1,186 tests PASS" }
   ]
 }

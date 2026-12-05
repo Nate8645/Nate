@@ -42,7 +42,9 @@ local function makePart(
 	part.Anchored = true
 	part.CanCollide = false
 	part.CanQuery = false
+	part.CanTouch = false
 	part.CastShadow = false
+	part.Massless = true
 	part.TopSurface = Enum.SurfaceType.Smooth
 	part.BottomSurface = Enum.SurfaceType.Smooth
 	part.Parent = parent
@@ -204,7 +206,12 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	model:SetAttribute("Stage", stage)
 	model:SetAttribute("Variant", variant)
 	model:SetAttribute("AnimStyle", def.AnimStyle)
+	model:SetAttribute("BodyShape", def.BodyShape)
+	model:SetAttribute("CreatureScale", scale)
 	model:SetAttribute("BaseY", originCF.Position.Y)
+	model:SetAttribute("AnchorPos", originCF.Position)
+	local initLook = originCF.LookVector
+	model:SetAttribute("BaseYaw", math.atan2(-initLook.X, -initLook.Z))
 	model:SetAttribute("PhaseOffset", math.random() * math.pi * 2)
 
 	-- Invisible anchor root for smooth procedural animation & proximity prompts
@@ -1390,6 +1397,8 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	model:SetAttribute("VisualArchetype", archetype.Id)
 	model:SetAttribute("VisualSignature", `{def.Id}:{archetype.Id}:T{traitStyle}:H{hornTilt}:V{tailVariant}:S{stage}`)
 	model:SetAttribute("EvolutionStage", stage)
+	model:SetAttribute("DefaultAnimState", archetype.DefaultAnimState)
+	model:SetAttribute("AnimState", archetype.DefaultAnimState)
 
 	-- v2.1.0-rc1 + v2.3.0-rc1: Dramatic multi-stage evolution armor, horns, wings & crowns!
 	if stage >= 2 then
@@ -1468,16 +1477,18 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 		end
 	end
 
-	-- Soft point light (capped range for mobile GPU performance)
+	-- Soft point light (capped range + BaseBrightness stored for client GPU LOD budget!)
 	local light = Instance.new("PointLight")
 	light.Name = "AuraLight"
 	light.Color = rarityColor
-	light.Brightness = if rarity then math.min(rarity.GlowIntensity, 2.8) else 1.0
+	local baseBright = if rarity then math.min(rarity.GlowIntensity, 2.8) else 1.0
+	light.Brightness = baseBright
 	light.Range = math.clamp(9 * scale, 8, 20)
 	light.Shadows = false
+	light:SetAttribute("BaseBrightness", baseBright)
 	light.Parent = root
 
-	-- Lightweight sparkle emitter
+	-- Lightweight sparkle emitter (BaseRate stored for client LOW/MEDIUM/HIGH scaling!)
 	local emitter = Instance.new("ParticleEmitter")
 	emitter.Name = "RaritySparkles"
 	emitter.Color = ColorSequence.new(rarityColor, accent)
@@ -1488,7 +1499,9 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 		NumberSequenceKeypoint.new(1, 0),
 	})
 	emitter.Lifetime = NumberRange.new(0.7, 1.4)
-	emitter.Rate = if variant ~= "Normal" then 14 elseif rarity and rarity.Order >= 5 then 12 else 5
+	local baseRate = if variant ~= "Normal" then 14 elseif rarity and rarity.Order >= 5 then 12 else 5
+	emitter.Rate = baseRate
+	emitter:SetAttribute("BaseRate", baseRate)
 	emitter.Speed = NumberRange.new(1.2, 3.0)
 	emitter.SpreadAngle = Vector2.new(35, 35)
 	emitter.Parent = root

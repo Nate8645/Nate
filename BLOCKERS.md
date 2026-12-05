@@ -1,4 +1,4 @@
-# RELEASE BLOCKERS — STEAL & SURVIVE 2027 (`v3.0.0-final-rc`)
+# RELEASE BLOCKERS — STEAL & SURVIVE 2027 (`v3.0.0-rc2`)
 
 **Maschinenlesbare Quelle:** `studio/blockers.json` · **Stand:** `2026-12-05`  
 **Öffentliche Veröffentlichung (`v3.0.0`) derzeit erlaubt?** **❌ NEIN** — es bestehen noch **`1 × P0`** und **`4 × P1`** offene Real-World-Verifikations-Blocker *(alle Code-/Test-/Security-Gates `1–15` sind `0` Fehler!)*.
@@ -9,7 +9,7 @@
 
 | ID | Gate | Status | Beschreibung | Lösung |
 |---|---:|---|---|---|
-| **`BLK-01`** | **16** | `OPEN_PENDING_OWNER` | **Echter Roblox Studio `F5` Solo-Test für `v3.0.0-rc1` fehlt** *(letzter echter Studio-Test war `v2.0.0-rc4`; Sandbox hat kein Studio)* | `releases/StealAndSurvive2027.rbxlx` in Roblox Studio öffnen & `STUDIO-FINAL-TEST-GUIDE-DE.md` durchführen |
+| **`BLK-01`** | **16** | `OPEN_PENDING_OWNER` | **Re-Test von `v3.0.0-rc2` in Roblox Studio (`F5`) ausstehend** *(`v3.0.0-final-rc` bestand 8/8 Basis-Checks; ruckelige Kreaturen-Bewegung wurde in `v3.0.0-rc2` behoben — flüssige Bewegung muss in Studio bestätigt werden!)* | `releases/StealAndSurvive2027.rbxlx` öffnen, `F5` drücken & **`PERF [F8]`** prüfen (`FINAL-STUDIO-TEST-GUIDE-DE.md`) |
 
 ---
 

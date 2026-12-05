@@ -319,26 +319,87 @@ function BaseService.RefreshDeployedCreatures(ownerUserId: number)
 		return
 	end
 
-	rt.CreatureModelsFolder:ClearAllChildren()
+	-- v3.0.0-rc2: Diff existing pedestal models by CreatureUid + visual DeployKey
+	-- instead of ClearAllChildren()! Avoids destroying/recreating hundreds of Parts
+	-- and prevents replication spikes / animation resets on lock or single-slot edits.
+	local existingByUid: { [string]: Model } = {}
+	for _, child in ipairs(rt.CreatureModelsFolder:GetChildren()) do
+		if child:IsA("Model") then
+			local uid = child:GetAttribute("CreatureUid")
+			if type(uid) == "string" and not existingByUid[uid] then
+				existingByUid[uid] = child
+			else
+				child:Destroy()
+			end
+		else
+			child:Destroy()
+		end
+	end
 
+	local keptUids: { [string]: boolean } = {}
 	for _, inst in ipairs(data.Creatures) do
 		if inst.SlotIndex ~= nil then
 			local _, offset = computePedestalOffset(inst.SlotIndex)
 			local worldCF = rt.Anchor.CFrame * CFrame.new(offset + Vector3.new(0, 3.4, 0))
 			local perSec = EconomyCalc.GetCreatureSingleIncome(inst)
 			local lockIcon = if inst.Locked then "🔒 " else ""
+			local incomeText = `{lockIcon}+{MathUtil.FormatCompact(perSec)}/s`
+			local deployKey = `{inst.SpeciesId}:{inst.Stage}:{inst.Variant}:{inst.SkinId or ""}:{inst.SlotIndex}`
+
+			local reused = existingByUid[inst.Uid]
+			if reused and reused:GetAttribute("DeployKey") == deployKey then
+				keptUids[inst.Uid] = true
+				reused:SetAttribute("Locked", inst.Locked)
+				if reused.PrimaryPart then
+					local prompt = reused.PrimaryPart:FindFirstChild("PedestalCreaturePrompt")
+					if prompt and prompt:IsA("ProximityPrompt") then
+						prompt.ActionText = if inst.Locked then "Locked (Inspect)" else "Manage / Echo-Raid"
+					end
+					local infoTag = reused.PrimaryPart:FindFirstChild("InfoTag")
+					if infoTag then
+						local sub = infoTag:FindFirstChild("SubLabel")
+						if sub and sub:IsA("TextLabel") then
+							local prevBase = reused:GetAttribute("SubLabelPrefix")
+							if type(prevBase) == "string" then
+								sub.Text = `{prevBase} • {incomeText}`
+							end
+						end
+					end
+				end
+				continue
+			end
+
+			if reused then
+				reused:Destroy()
+				existingByUid[inst.Uid] = nil
+			end
+
 			local model = CreatureModelBuilder.Build(inst.SpeciesId, worldCF, {
 				Stage = inst.Stage,
 				Variant = inst.Variant,
 				SkinId = inst.SkinId,
 				ShowBillboard = true,
-				ShowIncomeText = `{lockIcon}+{MathUtil.FormatCompact(perSec)}/s`,
+				ShowIncomeText = incomeText,
 			})
 			model:SetAttribute("CreatureUid", inst.Uid)
 			model:SetAttribute("OwnerUserId", ownerUserId)
 			model:SetAttribute("Locked", inst.Locked)
+			model:SetAttribute("DeployKey", deployKey)
+			model:SetAttribute("WanderRadius", 0)
+			model:SetAttribute("AnchorPos", worldCF.Position)
+			if model.PrimaryPart then
+				local infoTag = model.PrimaryPart:FindFirstChild("InfoTag")
+				local sub = if infoTag then infoTag:FindFirstChild("SubLabel") else nil
+				if sub and sub:IsA("TextLabel") then
+					local splitIdx = string.find(sub.Text, " • ", 1, true)
+					if splitIdx then
+						model:SetAttribute("SubLabelPrefix", string.sub(sub.Text, 1, splitIdx - 1))
+					end
+				end
+			end
 			CollectionService:AddTag(model, Constants.TAG_BASE_CREATURE)
 			model.Parent = rt.CreatureModelsFolder
+			keptUids[inst.Uid] = true
 
 			if model.PrimaryPart then
 				local prompt = Instance.new("ProximityPrompt")
@@ -355,6 +416,12 @@ function BaseService.RefreshDeployedCreatures(ownerUserId: number)
 					end
 				end)
 			end
+		end
+	end
+
+	for uid, oldModel in pairs(existingByUid) do
+		if not keptUids[uid] then
+			oldModel:Destroy()
 		end
 	end
 end

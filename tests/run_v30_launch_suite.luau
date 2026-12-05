@@ -3780,6 +3780,315 @@ return function(
 		end
 	)
 
+	-- =========================================================================
+	-- v3.0.0-rc9 REAL-WORLD QA HARDENING REGRESSION TESTS (RC9-F1..RC9-F4)
+	-- =========================================================================
+	test(
+		"V30-196: RC9-F1 PanelsController.Refresh preserves gamepad SelectedObject across live snapshot ticks",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			iso.game:GetService("UserInputService").GamepadEnabled = true
+			local s = iso.game:GetService("ServerScriptService").Server.Services
+			local ds = iso.require(s.DataService)
+			ds.Init(true)
+			local p = iso.addMockPlayer(97001, "PadTickTester")
+			local prof = ds.LoadPlayerProfile(p)
+			local snap: any = {
+				Energy = 1000,
+				Shards = 50,
+				Prisms = 10,
+				IncomePerSecond = 25,
+				VaultEnergy = 100,
+				VaultCapacity = 5000,
+				Prestige = 0,
+				Upgrades = prof.Data.Upgrades,
+				Cosmetics = prof.Data.Cosmetics,
+				Settings = prof.Data.Settings,
+				Accessibility = prof.Data.Accessibility,
+				Stats = prof.Data.Stats,
+				Creatures = {},
+				Codex = {},
+				CodexMutations = {},
+				Inventory = { Items = {}, Materials = {} },
+				Quests = { DayKey = "2026-12-04", Daily = {}, PlaytimeClaimed = {} },
+				ActiveBoosts = {},
+				OwnedPasses = {},
+				ClansList = {},
+				CommunityGoal = { Current = 0, Target = 100 },
+				PvpArena = { Active = false, OptedIn = false, Rating = 1000, Wins = 0, Losses = 0 },
+			}
+			local ctrls = iso.game
+				:GetService("StarterPlayer")
+				:WaitForChild("StarterPlayerScripts")
+				:WaitForChild("Client")
+				:WaitForChild("Controllers")
+			local pc = iso.require(ctrls:WaitForChild("PanelsController"))
+			local gui = iso.env.Instance.new("ScreenGui")
+			local noop = function() end
+			pc.Init(
+				gui,
+				setmetatable({}, {
+					__index = function()
+						return noop
+					end,
+				})
+			)
+			pc.SetSnapshot(snap)
+			local gs: any = iso.game:GetService("GuiService")
+			for _, pname in ipairs({ "Inventory", "Crafting", "Shop", "Settings", "Accessibility" }) do
+				pc.Toggle(pname)
+				local scroll = gui:FindFirstChild("ModalPanel"):FindFirstChildOfClass("ScrollingFrame")
+				local firstBtn: any = nil
+				if scroll then
+					for _, d in ipairs(scroll:GetDescendants()) do
+						if d.ClassName == "TextButton" and d.Visible ~= false then
+							firstBtn = d
+							break
+						end
+					end
+				end
+				assertTrue(firstBtn ~= nil, `panel {pname} has body button`)
+				local targetName = firstBtn.Name
+				gs.SelectedObject = firstBtn
+				snap.Energy += 10
+				pc.SetSnapshot(snap)
+				assertTrue(
+					gs.SelectedObject ~= nil and gs.SelectedObject.Parent ~= nil,
+					`focus survived live snapshot refresh in {pname}`
+				)
+				assertEq(gs.SelectedObject.Name, targetName, `same button re-focused in {pname}`)
+				pc.Toggle("")
+			end
+		end
+	)
+
+	test(
+		"V30-197: RC9-F1 TutorialController.Refresh preserves gamepad SelectedObject & handles nil LocalPlayer",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			iso.game:GetService("UserInputService").GamepadEnabled = true
+			local ctrls = iso.game
+				:GetService("StarterPlayer")
+				:WaitForChild("StarterPlayerScripts")
+				:WaitForChild("Client")
+				:WaitForChild("Controllers")
+			local tc = iso.require(ctrls:WaitForChild("TutorialController"))
+			local gui = iso.env.Instance.new("ScreenGui")
+			local noop = function() end
+			tc.Init(
+				gui,
+				setmetatable({}, {
+					__index = function()
+						return noop
+					end,
+				})
+			)
+			tc.Update3DGuide()
+			local gs: any = iso.game:GetService("GuiService")
+			tc.Open("Steps")
+			local tScroll = gui:FindFirstChild("TutorialOverlay"):FindFirstChildOfClass("ScrollingFrame")
+			if tScroll then
+				for _, d in ipairs(tScroll:GetDescendants()) do
+					if d.ClassName == "TextButton" then
+						gs.SelectedObject = d
+						break
+					end
+				end
+			end
+			tc.Refresh()
+			assertTrue(
+				gs.SelectedObject ~= nil and gs.SelectedObject.Parent ~= nil,
+				"tutorial focus alive after Refresh"
+			)
+			tc.Close()
+		end
+	)
+
+	test(
+		"V30-198: RC9-F2 ModalBackdrop non-selectable & ConfirmModal fits 390x844 + focuses Cancel",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			iso.game:GetService("UserInputService").GamepadEnabled = true
+			local ctrls = iso.game
+				:GetService("StarterPlayer")
+				:WaitForChild("StarterPlayerScripts")
+				:WaitForChild("Client")
+				:WaitForChild("Controllers")
+			local pc = iso.require(ctrls:WaitForChild("PanelsController"))
+			local ep = iso.require(ctrls:WaitForChild("ExpansionPanels"))
+			local gui = iso.env.Instance.new("ScreenGui")
+			local noop = function() end
+			pc.Init(
+				gui,
+				setmetatable({}, {
+					__index = function()
+						return noop
+					end,
+				})
+			)
+			local backdrop: any = gui:FindFirstChild("ModalBackdrop")
+			assertEq(backdrop.Selectable, false, "ModalBackdrop must not trap gamepad focus")
+			ep.ShowPurchaseConfirm(gui, "VIP Pass", "299 R$", "Cosmetic test", noop, nil, true)
+			local box: any = gui:FindFirstChild("PurchaseConfirmOverlay"):FindFirstChild("ConfirmBox")
+			local c: any = box:FindFirstChildOfClass("UISizeConstraint")
+			assertTrue(
+				c ~= nil and c.MaxSize.X <= 420 and c.MinSize.X <= 300,
+				"ConfirmBox has mobile constraint"
+			)
+			local w390 = math.clamp(box.Size.X.Scale * 390 + box.Size.X.Offset, c.MinSize.X, c.MaxSize.X)
+			assertTrue(w390 <= 366, `ConfirmBox fits inside 390px phone ({w390})`)
+			local gs: any = iso.game:GetService("GuiService")
+			assertTrue(
+				gs.SelectedObject ~= nil and gs.SelectedObject.Name == "BtnConfirmCancel",
+				"Cancel focused safely"
+			)
+			ep.CloseConfirmModal()
+		end
+	)
+
+	test("V30-199: RC9-F3 Accessibility panel header accurately states 13 LANGUAGES", function()
+		local iso = MockRoblox.CreateEnvironment()
+		iso.mountSourceTree(SourceBundle)
+		local s = iso.game:GetService("ServerScriptService").Server.Services
+		local ds = iso.require(s.DataService)
+		ds.Init(true)
+		local p = iso.addMockPlayer(97002, "LangTester")
+		local prof = ds.LoadPlayerProfile(p)
+		local loc = iso.require(iso.game:GetService("ReplicatedStorage").Shared.Config.Localization)
+		assertEq(#loc.SupportedOrder, 13, "13 locales in Localization.SupportedOrder")
+		local ctrls = iso.game
+			:GetService("StarterPlayer")
+			:WaitForChild("StarterPlayerScripts")
+			:WaitForChild("Client")
+			:WaitForChild("Controllers")
+		local pc = iso.require(ctrls:WaitForChild("PanelsController"))
+		local gui = iso.env.Instance.new("ScreenGui")
+		local noop = function() end
+		pc.Init(
+			gui,
+			setmetatable({}, {
+				__index = function()
+					return noop
+				end,
+			})
+		)
+		pc.SetSnapshot({
+			Energy = 0,
+			Shards = 0,
+			Prisms = 0,
+			IncomePerSecond = 0,
+			VaultEnergy = 0,
+			VaultCapacity = 100,
+			Prestige = 0,
+			Upgrades = prof.Data.Upgrades,
+			Cosmetics = prof.Data.Cosmetics,
+			Settings = prof.Data.Settings,
+			Accessibility = prof.Data.Accessibility,
+			Stats = prof.Data.Stats,
+			Creatures = {},
+			Codex = {},
+			CodexMutations = {},
+		} :: any)
+		pc.Toggle("Accessibility")
+		local title: any = gui:FindFirstChild("ModalPanel"):FindFirstChild("Title", true)
+		assertTrue(
+			title ~= nil and string.find(title.Text, "13 LANGUAGES", 1, true) ~= nil,
+			"says 13 LANGUAGES"
+		)
+	end)
+
+	test(
+		"V30-200: RC9-F4 ModalPanel & TutorialOverlay clear Roblox 58px topbar on 844x390 & fit 390x844",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			local ctrls = iso.game
+				:GetService("StarterPlayer")
+				:WaitForChild("StarterPlayerScripts")
+				:WaitForChild("Client")
+				:WaitForChild("Controllers")
+			local pc = iso.require(ctrls:WaitForChild("PanelsController"))
+			local tc = iso.require(ctrls:WaitForChild("TutorialController"))
+			local gui = iso.env.Instance.new("ScreenGui")
+			local noop = function() end
+			pc.Init(
+				gui,
+				setmetatable({}, {
+					__index = function()
+						return noop
+					end,
+				})
+			)
+			tc.Init(
+				gui,
+				setmetatable({}, {
+					__index = function()
+						return noop
+					end,
+				})
+			)
+			local mp: any = gui:FindFirstChild("ModalPanel")
+			local to: any = gui:FindFirstChild("TutorialOverlay")
+			pc.ApplyResponsiveLayout(844, 390)
+			tc.ApplyResponsiveLayout(844, 390)
+			assertTrue(mp.Position.Y.Offset >= 58, "ModalPanel clears 58px topbar on 844x390")
+			assertTrue(to.Position.Y.Offset >= 58, "TutorialOverlay clears 58px topbar on 844x390")
+			pc.ApplyResponsiveLayout(390, 844)
+			tc.ApplyResponsiveLayout(390, 844)
+			assertTrue(mp.Size.X.Offset == 366 and mp.Position.Y.Offset >= 58, "ModalPanel uses 366px width")
+			assertTrue(
+				to.Size.X.Offset == 366 and to.Position.Y.Offset >= 58,
+				"TutorialOverlay uses 366px width"
+			)
+		end
+	)
+
+	test(
+		"V30-201: Offline supplementary 2/4/8-player isolation, zero ghost bases & rejoin restore",
+		function()
+			for _, nPlayers in ipairs({ 2, 4, 8 }) do
+				local iso = MockRoblox.CreateEnvironment()
+				iso.mountSourceTree(SourceBundle)
+				local s = iso.game:GetService("ServerScriptService").Server.Services
+				local ds = iso.require(s.DataService)
+				local wb = iso.require(s.WorldBuilder)
+				local bs = iso.require(s.BaseService)
+				ds.Init(true)
+				wb.Build(function() end)
+				bs.Init(wb.GetPlotAnchors())
+				local players = {}
+				local seen = {}
+				for i = 1, nPlayers do
+					local p = iso.addMockPlayer(98000 + nPlayers * 100 + i, `SimP{i}`)
+					local prof = ds.LoadPlayerProfile(p)
+					assertTrue(prof ~= nil, "profile loaded")
+					local b = bs.AssignPlot(p)
+					assertTrue(b ~= nil and not seen[b.PlotIndex], "unique plot assigned")
+					seen[b.PlotIndex] = true
+					prof.Data.Energy = 500 * i
+					table.insert(players, p)
+				end
+				local half = math.floor(nPlayers / 2)
+				for i = 1, half do
+					bs.ReleasePlot(players[i].UserId)
+					ds.ReleasePlayerProfile(players[i].UserId)
+					assertEq(bs.GetBase(players[i].UserId), nil, "zero ghost base")
+				end
+				for i = half + 1, nPlayers do
+					local d = ds.GetData(players[i].UserId)
+					assertTrue(d ~= nil and d.Energy == 500 * i, "remaining player isolated")
+				end
+				local rejoined = ds.LoadPlayerProfile(players[1])
+				assertTrue(rejoined ~= nil and rejoined.Data.Energy == 500, "rejoin restored energy")
+				local done, total = ds.FlushAllOnShutdown(10)
+				assertEq(done, total, "all active flushed on shutdown")
+			end
+		end
+	)
+
 	print(string.format("[V30 LAUNCH SUITE] %d passed, %d failed", passed, failed))
 	if failed > 0 then
 		for _, line in ipairs(failures) do

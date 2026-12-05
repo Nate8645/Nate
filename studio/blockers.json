@@ -222,7 +222,7 @@
     },
     {
       "id": "G20",
-      "name": "Automated regression test suite (1,301 tests)",
+      "name": "Automated regression test suite (1,307 tests)",
       "status": "PASS",
       "scope": "offline"
     },

@@ -413,7 +413,7 @@ local function hide3DGuide()
 end
 
 function TutorialController.Update3DGuide(nowClock: number?)
-	if not arrowEnabled then
+	if not arrowEnabled or not localPlayer then
 		hide3DGuide()
 		return
 	end
@@ -900,11 +900,73 @@ local function renderSystemsTab()
 	end
 end
 
+local tutConstraintRef: UISizeConstraint? = nil
+local tutViewportConn: RBXScriptConnection? = nil
+local tutTargetAnchor: Vector2 = Vector2.new(0.5, 0.5)
+local tutTargetPos: UDim2 = UDim2.fromScale(0.5, 0.49)
+
+function TutorialController.ApplyResponsiveLayout(vw: number, vh: number)
+	if not overlay then
+		return
+	end
+	local width = math.max(320, vw)
+	local height = math.max(320, vh)
+	local isPortrait = width < 600
+	local isShortLandscape = (not isPortrait) and height <= 460
+	if isPortrait then
+		local ow = math.clamp(width - 24, 300, 480)
+		local oh = math.clamp(height - 156, 300, 620)
+		overlay.Size = UDim2.fromOffset(ow, oh)
+		tutTargetAnchor = Vector2.new(0.5, 0)
+		tutTargetPos = UDim2.new(0.5, 0, 0, 64)
+		if tutConstraintRef then
+			tutConstraintRef.MinSize = Vector2.new(300, 280)
+			tutConstraintRef.MaxSize = Vector2.new(480, 620)
+		end
+	elseif isShortLandscape then
+		local ow = math.clamp(width - 64, 320, 760)
+		local oh = math.clamp(height - 68, 250, 380)
+		overlay.Size = UDim2.fromOffset(ow, oh)
+		tutTargetAnchor = Vector2.new(0.5, 0)
+		tutTargetPos = UDim2.new(0.5, 0, 0, 58)
+		if tutConstraintRef then
+			tutConstraintRef.MinSize = Vector2.new(320, 240)
+			tutConstraintRef.MaxSize = Vector2.new(760, 380)
+		end
+	else
+		overlay.Size = UDim2.new(0.76, 0, 0.78, 0)
+		tutTargetAnchor = Vector2.new(0.5, 0.5)
+		tutTargetPos = UDim2.fromScale(0.5, 0.49)
+		if tutConstraintRef then
+			tutConstraintRef.MinSize = Vector2.new(320, 300)
+			tutConstraintRef.MaxSize = Vector2.new(820, 580)
+		end
+	end
+	overlay.AnchorPoint = tutTargetAnchor
+	overlay.Position = tutTargetPos
+end
+
 function TutorialController.Refresh()
 	updateFooterAndTabs()
 	if not isOpen then
 		return
 	end
+	local prevName: string? = nil
+	local wasFocusedInTut = false
+	pcall(function()
+		local cur = (GuiService :: any).SelectedObject
+		if cur and overlay then
+			local node: any = cur
+			while node do
+				if node == overlay then
+					wasFocusedInTut = true
+					prevName = cur.Name
+					break
+				end
+				node = node.Parent
+			end
+		end
+	end)
 	clearScroll()
 	if activeTab == "Steps" then
 		renderStepsTab()
@@ -912,6 +974,31 @@ function TutorialController.Refresh()
 		renderControlsTab()
 	else
 		renderSystemsTab()
+	end
+	if wasFocusedInTut and UserInputService.GamepadEnabled and overlay then
+		pcall(function()
+			local cur = (GuiService :: any).SelectedObject
+			if cur and cur.Parent ~= nil then
+				return
+			end
+			local fallback: Instance? = nil
+			for _, desc in ipairs(overlay:GetDescendants()) do
+				if
+					(desc:IsA("TextButton") or desc:IsA("ImageButton"))
+					and (desc :: any).Visible ~= false
+					and (desc :: any).Selectable ~= false
+				then
+					if not fallback then
+						fallback = desc
+					end
+					if prevName and desc.Name == prevName then
+						(GuiService :: any).SelectedObject = desc
+						return
+					end
+				end
+			end
+			(GuiService :: any).SelectedObject = fallback
+		end)
 	end
 end
 
@@ -990,13 +1077,19 @@ function TutorialController.Open(initialTab: TabKind?)
 	end
 	isOpen = true
 	overlay.Visible = true
+	overlay.AnchorPoint = tutTargetAnchor
 	if not reducedMotion and spr and type(spr.target) == "function" then
-		overlay.Position = UDim2.fromScale(0.5, 0.54)
+		overlay.Position = UDim2.new(
+			tutTargetPos.X.Scale,
+			tutTargetPos.X.Offset,
+			tutTargetPos.Y.Scale,
+			tutTargetPos.Y.Offset + 18
+		)
 		pcall(function()
-			spr.target(overlay, 0.80, 7.5, { Position = UDim2.fromScale(0.5, 0.49) })
+			spr.target(overlay, 0.80, 7.5, { Position = tutTargetPos })
 		end)
 	else
-		overlay.Position = UDim2.fromScale(0.5, 0.49)
+		overlay.Position = tutTargetPos
 	end
 	if cbs.OnPlaySound then
 		cbs.OnPlaySound("tutorial_open")
@@ -1115,6 +1208,34 @@ function TutorialController.Init(parentGui: ScreenGui, callbacks: TutorialCallba
 	constraint.MinSize = Vector2.new(320, 300)
 	constraint.MaxSize = Vector2.new(820, 580)
 	constraint.Parent = panel
+	tutConstraintRef = constraint
+
+	if tutViewportConn then
+		pcall(function()
+			tutViewportConn:Disconnect()
+		end)
+		tutViewportConn = nil
+	end
+	local cam = workspace.CurrentCamera
+	local initVp = if cam
+			and cam.ViewportSize
+			and cam.ViewportSize.X > 0
+		then cam.ViewportSize
+		else Vector2.new(1280, 720)
+	TutorialController.ApplyResponsiveLayout(initVp.X, initVp.Y)
+	if cam and type((cam :: any).GetPropertyChangedSignal) == "function" then
+		local okConn, conn = pcall(function()
+			return cam:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+				local vp = cam.ViewportSize
+				if vp and vp.X > 0 and vp.Y > 0 then
+					TutorialController.ApplyResponsiveLayout(vp.X, vp.Y)
+				end
+			end)
+		end)
+		if okConn and conn then
+			tutViewportConn = conn
+		end
+	end
 
 	-- Header bar
 	local header = Instance.new("Frame")

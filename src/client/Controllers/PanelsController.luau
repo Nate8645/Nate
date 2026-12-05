@@ -1452,10 +1452,123 @@ local function buildExpansionCallbacks(): ExpansionPanels.ExpansionCallbacks
 	}
 end
 
+local modalConstraintRef: UISizeConstraint? = nil
+local modalViewportConn: RBXScriptConnection? = nil
+local modalTargetPos: UDim2 = UDim2.fromScale(0.5, 0.49)
+local modalTargetAnchor: Vector2 = Vector2.new(0.5, 0.5)
+
+function PanelsController.ApplyResponsiveLayout(vw: number, vh: number)
+	if not container then
+		return
+	end
+	local width = math.max(320, vw)
+	local height = math.max(320, vh)
+	local isPortrait = width < 600
+	local isShortLandscape = (not isPortrait) and height <= 460
+	if isPortrait then
+		local mw = math.clamp(width - 24, 300, 480)
+		local mh = math.clamp(height - 156, 300, 620)
+		container.Size = UDim2.fromOffset(mw, mh)
+		modalTargetAnchor = Vector2.new(0.5, 0)
+		modalTargetPos = UDim2.new(0.5, 0, 0, 64)
+		if modalConstraintRef then
+			modalConstraintRef.MinSize = Vector2.new(300, 280)
+			modalConstraintRef.MaxSize = Vector2.new(480, 620)
+		end
+	elseif isShortLandscape then
+		local mw = math.clamp(width - 64, 320, 760)
+		local mh = math.clamp(height - 68, 250, 380)
+		container.Size = UDim2.fromOffset(mw, mh)
+		modalTargetAnchor = Vector2.new(0.5, 0)
+		modalTargetPos = UDim2.new(0.5, 0, 0, 58)
+		if modalConstraintRef then
+			modalConstraintRef.MinSize = Vector2.new(320, 240)
+			modalConstraintRef.MaxSize = Vector2.new(760, 380)
+		end
+	else
+		container.Size = UDim2.new(0.70, 0, 0.74, 0)
+		modalTargetAnchor = Vector2.new(0.5, 0.5)
+		modalTargetPos = UDim2.fromScale(0.5, 0.49)
+		if modalConstraintRef then
+			modalConstraintRef.MinSize = Vector2.new(320, 280)
+			modalConstraintRef.MaxSize = Vector2.new(800, 590)
+		end
+	end
+	container.AnchorPoint = modalTargetAnchor
+	container.Position = modalTargetPos
+end
+
+local function restoreGamepadFocus(targetRoot: Instance?, preferredName: string?, preferredText: string?)
+	pcall(function()
+		if not targetRoot then
+			(GuiService :: any).SelectedObject = nil
+			return
+		end
+		if not UserInputService.GamepadEnabled then
+			return
+		end
+		local fallback: Instance? = nil
+		local textMatch: Instance? = nil
+		for _, desc in ipairs(targetRoot:GetDescendants()) do
+			if
+				(desc:IsA("TextButton") or desc:IsA("ImageButton"))
+				and (desc :: any).Visible ~= false
+				and (desc :: any).Selectable ~= false
+			then
+				if not fallback then
+					fallback = desc
+				end
+				if preferredName and preferredName ~= "" and desc.Name == preferredName then
+					if not preferredText or (desc:IsA("TextButton") and desc.Text == preferredText) then
+						(GuiService :: any).SelectedObject = desc
+						return
+					end
+					if not textMatch then
+						textMatch = desc
+					end
+				elseif
+					preferredText
+					and preferredText ~= ""
+					and desc:IsA("TextButton")
+					and desc.Text == preferredText
+				then
+					if not textMatch then
+						textMatch = desc
+					end
+				end
+			end
+		end
+		(GuiService :: any).SelectedObject = textMatch or fallback
+	end)
+end
+
 function PanelsController.Refresh()
 	if activePanel == "" or not container or not lastSnapshot or not scrollFrame then
 		return
 	end
+	-- Preserve gamepad focus across live server state-snapshot rebuilds!
+	local prevName: string? = nil
+	local prevText: string? = nil
+	local wasFocusedInPanel = false
+	pcall(function()
+		local cur = (GuiService :: any).SelectedObject
+		if cur then
+			local node: any = cur
+			while node do
+				if node == container then
+					wasFocusedInPanel = true
+					break
+				end
+				node = node.Parent
+			end
+			if wasFocusedInPanel then
+				prevName = cur.Name
+				if type(cur.Text) == "string" then
+					prevText = cur.Text
+				end
+			end
+		end
+	end)
 	clearContent()
 	if titleLabel then
 		local titles: { [string]: string } = {
@@ -1469,7 +1582,7 @@ function PanelsController.Refresh()
 			Pvp = "⚔ OPTIONAL PVP DUEL ARENA",
 			Quests = "🎯 QUESTS, GIFTS & SERVER MISSION",
 			Shop = "🛍 FAIR COSMETIC SHOP",
-			Accessibility = "♿ ACCESSIBILITY & 12 LANGUAGES",
+			Accessibility = "♿ ACCESSIBILITY & 13 LANGUAGES",
 			Settings = "⚙ SETTINGS, HEALTH & FEEDBACK",
 		}
 		titleLabel.Text = titles[activePanel] or activePanel
@@ -1500,6 +1613,19 @@ function PanelsController.Refresh()
 	elseif activePanel == "Settings" then
 		renderSettingsPanel(lastSnapshot)
 	end
+
+	if wasFocusedInPanel then
+		local needsRestore = false
+		pcall(function()
+			local cur = (GuiService :: any).SelectedObject
+			if not cur or cur.Parent == nil then
+				needsRestore = true
+			end
+		end)
+		if needsRestore then
+			restoreGamepadFocus(container, prevName, prevText)
+		end
+	end
 end
 
 function PanelsController.IsOpen(): boolean
@@ -1515,7 +1641,11 @@ function PanelsController.GetRegisteredPanels(): { string }
 end
 
 function PanelsController.CloseConfirmModal(): boolean
-	return ExpansionPanels.CloseConfirmModal()
+	local closed = ExpansionPanels.CloseConfirmModal()
+	if closed and activePanel ~= "" and container then
+		restoreGamepadFocus(container, nil, nil)
+	end
+	return closed
 end
 
 function PanelsController.CyclePanel(delta: number)
@@ -1580,19 +1710,25 @@ function PanelsController.Toggle(panelName: string)
 		and lastSnapshot.Accessibility ~= nil
 		and lastSnapshot.Accessibility.ReducedMotion == true
 	local modalScale = container:FindFirstChild("ModalPopScale")
+	container.AnchorPoint = modalTargetAnchor
 	if not reduced and spr and type(spr.target) == "function" then
-		container.Position = UDim2.fromScale(0.5, 0.53)
+		container.Position = UDim2.new(
+			modalTargetPos.X.Scale,
+			modalTargetPos.X.Offset,
+			modalTargetPos.Y.Scale,
+			modalTargetPos.Y.Offset + 18
+		)
 		if modalScale and modalScale:IsA("UIScale") then
 			modalScale.Scale = 0.94
 		end
 		pcall(function()
-			spr.target(container, 0.78, 7.2, { Position = UDim2.fromScale(0.5, 0.49) })
+			spr.target(container, 0.78, 7.2, { Position = modalTargetPos })
 			if modalScale and modalScale:IsA("UIScale") then
 				spr.target(modalScale, 0.80, 7.6, { Scale = 1.0 })
 			end
 		end)
 	else
-		container.Position = UDim2.fromScale(0.5, 0.49)
+		container.Position = modalTargetPos
 		if modalScale and modalScale:IsA("UIScale") then
 			modalScale.Scale = 1.0
 		end
@@ -1617,6 +1753,7 @@ function PanelsController.Init(parentGui: ScreenGui, callbacks: PanelCallbacks)
 	backdrop.Name = "ModalBackdrop"
 	backdrop.Text = ""
 	backdrop.AutoButtonColor = false
+	backdrop.Selectable = false
 	backdrop.BackgroundColor3 = Color3.fromRGB(10, 16, 30)
 	backdrop.BackgroundTransparency = 0.48
 	backdrop.BorderSizePixel = 0
@@ -1651,6 +1788,34 @@ function PanelsController.Init(parentGui: ScreenGui, callbacks: PanelCallbacks)
 	sizeConstraint.MinSize = Vector2.new(320, 280)
 	sizeConstraint.MaxSize = Vector2.new(800, 590)
 	sizeConstraint.Parent = panel
+	modalConstraintRef = sizeConstraint
+
+	if modalViewportConn then
+		pcall(function()
+			modalViewportConn:Disconnect()
+		end)
+		modalViewportConn = nil
+	end
+	local cam = workspace.CurrentCamera
+	local initVp = if cam
+			and cam.ViewportSize
+			and cam.ViewportSize.X > 0
+		then cam.ViewportSize
+		else Vector2.new(1280, 720)
+	PanelsController.ApplyResponsiveLayout(initVp.X, initVp.Y)
+	if cam and type((cam :: any).GetPropertyChangedSignal) == "function" then
+		local okConn, conn = pcall(function()
+			return cam:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+				local vp = cam.ViewportSize
+				if vp and vp.X > 0 and vp.Y > 0 then
+					PanelsController.ApplyResponsiveLayout(vp.X, vp.Y)
+				end
+			end)
+		end)
+		if okConn and conn then
+			modalViewportConn = conn
+		end
+	end
 
 	-- Polished header bar with luminous gradient & bottom gold-cyan accent divider
 	local header = Instance.new("Frame")

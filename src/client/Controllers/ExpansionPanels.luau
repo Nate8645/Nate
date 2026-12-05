@@ -13,7 +13,9 @@
 	ZERO placeholder buttons — every interactive control dispatches a real server RemoteEvent!
 ]]
 
+local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
@@ -1390,22 +1392,34 @@ function ExpansionPanels.ShowPurchaseConfirm(
 	overlay.Parent = parentGui
 	activeConfirmOverlay = overlay
 
+	local prevSelected: any = nil
+	pcall(function()
+		prevSelected = (GuiService :: any).SelectedObject
+	end)
+
 	local box = Components.MakeGlassPanel({
 		Name = "ConfirmBox",
-		Size = if reducedMotion then UDim2.fromOffset(420, 238) else UDim2.fromOffset(360, 200),
+		Size = UDim2.new(0.92, 0, 0, 238),
 		Position = UDim2.fromScale(0.5, 0.5),
 		StrokeColor = Theme.Colors.StrokeGold,
 		Parent = overlay,
 	})
 	box.ZIndex = 62
+	local boxConstraint = Instance.new("UISizeConstraint")
+	boxConstraint.MinSize = Vector2.new(280, 218)
+	boxConstraint.MaxSize = Vector2.new(420, 248)
+	boxConstraint.Parent = box
 	Components.AddPadding(box, 18, 14)
 
+	local boxScale = Instance.new("UIScale")
+	boxScale.Scale = if reducedMotion then 1.0 else 0.90
+	boxScale.Parent = box
 	if not reducedMotion and spr and type(spr.target) == "function" then
 		pcall(function()
-			spr.target(box, 0.72, 6.5, { Size = UDim2.fromOffset(420, 238) })
+			spr.target(boxScale, 0.72, 6.5, { Scale = 1.0 })
 		end)
 	else
-		box.Size = UDim2.fromOffset(420, 238)
+		boxScale.Scale = 1.0
 	end
 
 	Components.MakeLabel({
@@ -1451,10 +1465,17 @@ function ExpansionPanels.ShowPurchaseConfirm(
 		if activeConfirmOverlay == overlay then
 			activeConfirmOverlay = nil
 		end
+		pcall(function()
+			if prevSelected and prevSelected.Parent ~= nil then
+				(GuiService :: any).SelectedObject = prevSelected
+			else
+				(GuiService :: any).SelectedObject = nil
+			end
+		end)
 	end
 
 	-- Equal-weight Cancel & Confirm buttons (zero manipulative dark patterns!)
-	Components.MakeNeonButton({
+	local cancelBtn = Components.MakeNeonButton({
 		Name = "BtnConfirmCancel",
 		Text = "CANCEL",
 		Size = UDim2.new(0.47, 0, 0, 48),
@@ -1481,6 +1502,12 @@ function ExpansionPanels.ShowPurchaseConfirm(
 			onConfirm()
 		end,
 	})
+	-- Focus safe CANCEL default for gamepad controller players
+	pcall(function()
+		if UserInputService.GamepadEnabled then
+			(GuiService :: any).SelectedObject = cancelBtn
+		end
+	end)
 end
 
 function ExpansionPanels.CloseConfirmModal(): boolean

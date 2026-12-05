@@ -1,0 +1,56 @@
+{
+  "version": "3.0.0-rc9",
+  "tester": "owner",
+  "testDateUtc": "",
+  "studioVersion": "",
+  "gpuUsed": "NVIDIA GeForce GT 1030",
+  "soloF5": {
+    "openedWithoutErrors": null,
+    "redOutputErrorsCount": null,
+    "warningsCount": null,
+    "spawnCorrect": null,
+    "holoLiftUpAndDownWorked": null,
+    "respawnDropsCarryAndKeepsHud": null,
+    "notes": ""
+  },
+  "mobile": {
+    "emulator390x844Tested": null,
+    "emulator844x390Tested": null,
+    "physicalPhoneTested": null,
+    "physicalPhoneModel": "",
+    "hudOverlapsFound": "",
+    "thumbstickAndJumpClear": null,
+    "notes": ""
+  },
+  "gamepad": {
+    "hardwareControllerTested": null,
+    "controllerModel": "",
+    "lbRbTabSwitchWhileFocused": null,
+    "focusPreservedAcrossIncomeTicks": null,
+    "buttonR2BossAttack": null,
+    "buttonL3Tutorial": null,
+    "buttonBClosesModals": null,
+    "confirmModalFocusesCancel": null,
+    "backdropNonSelectable": null,
+    "notes": ""
+  },
+  "multiplayerLocalServer": {
+    "twoPlayers": { "tested": null, "passed": null, "notes": "" },
+    "fourPlayers": { "tested": null, "passed": null, "notes": "" },
+    "eightPlayers": { "tested": null, "passed": null, "ramLimitHit": null, "notes": "" }
+  },
+  "liveDataStorePrivatePlace": {
+    "tested": null,
+    "isPrivateNotPublic": null,
+    "apiServicesEnabled": null,
+    "sevenStepRejoinPassed": null,
+    "bindToCloseClean": null,
+    "notes": ""
+  },
+  "taskManagerReadings": {
+    "720p_low": { "cpuPct": null, "gpuPct": null, "systemRamGb": null, "loadTimeSec": null },
+    "720p_med": { "cpuPct": null, "gpuPct": null, "systemRamGb": null, "loadTimeSec": null },
+    "1080p_low": { "cpuPct": null, "gpuPct": null, "systemRamGb": null, "loadTimeSec": null },
+    "1080p_med": { "cpuPct": null, "gpuPct": null, "systemRamGb": null, "loadTimeSec": null }
+  }
+}

@@ -7,3 +7,15 @@
 2026-12-05T14:57:20Z | CHECKPOINT | 20261205T145720Z_phase5-init.json
 2026-12-05T14:57:20Z | RECOVER | aus 20261205T145720Z_phase5-init.json
 2026-12-05T14:57:46Z | CHECKPOINT | 20261205T145746Z_phase5-qc-real.json
+2026-12-05T16:14:11Z | CLAIM #2 | sa-shopify-manager
+2026-12-05T16:14:11Z | DONE #2 | LIVE: Store leer (0 Produkte/0 Orders), Fakten in memory/shop-inventory.md
+2026-12-05T16:14:11Z | CHECKPOINT | 20261205T161411Z_phase7-live-inventory.json
+2026-12-05T16:15:17Z | CLAIM #3 | sa-product-research
+2026-12-05T16:15:17Z | DONE #3 | 2027-Trendcluster+Quellen
+2026-12-05T16:15:17Z | CLAIM #4 | sa-winning-product-research
+2026-12-05T16:15:17Z | DONE #4 | Kandidaten-Pool+Scorecard
+2026-12-05T16:15:17Z | BLOCKED #5 | Wettbewerbsanalyse
+2026-12-05T16:15:17Z | BLOCKED #13 | Pricing/Marge
+2026-12-05T16:15:17Z | CLAIM #1 | sa-ceo
+2026-12-05T16:15:17Z | DONE #1 | 7-Tage-Launch-Plan
+2026-12-05T16:15:17Z | CHECKPOINT | 20261205T161517Z_phase7-research.json

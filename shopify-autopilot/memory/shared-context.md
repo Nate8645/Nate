@@ -4,10 +4,11 @@
 > schreibt relevante, dauerhafte Fakten hierher zurueck. Kurz halten, keine Dubletten.
 
 ## Shop
-- Domain: (noch nicht gesetzt)
-- Nische/Markt: (offen)
-- Waehrung/Sprache: (offen)
-- Shopify-MCP verbunden: zu verifizieren (siehe decisions-log)
+- Domain: wp63jj-qa.myshopify.com ("Mein Shop")
+- Plan/Waehrung/Sprache: Basic / CHF / Zeitzone Europe/Zurich / Schweiz
+- Shopify-MCP verbunden: JA (2026-12-05, lesend verifiziert)
+- Katalog: 0 Produkte, 0 Bestellungen -> LEERER Store (Aufbau von null)
+
 
 ## Markenkern
 - Zielgruppe: (offen)

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05T14:57:20Z",
+  "updated": "2026-12-05T16:15:17Z",
   "tasks": [
     {
       "id": 1,
@@ -9,11 +9,11 @@
       "dod": "Priorisierter 7-Tage-Plan in plans/ liegt vor und ist im decisions-log referenziert.",
       "goal": "Alle 15 Rollen mit Aufgaben versorgt; Entscheidungslog aktuell; 7-Tage-Plan verabschiedet.",
       "prio": 1,
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "claimed_by": "sa-ceo",
-      "result": null,
+      "result": "7-Tage-Launch-Plan",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:15:17Z"
     },
     {
       "id": 2,
@@ -22,11 +22,11 @@
       "dod": "Inventar in memory/shop-inventory.md; benoetigt Shopify-Lesezugriff (sonst BLOCKED).",
       "goal": "Vollstaendige Shop-Struktur-Bestandsaufnahme (Produkte, Collections, Seiten) dokumentiert.",
       "prio": 1,
-      "status": "BLOCKED",
+      "status": "DONE",
       "claimed_by": "sa-shopify-manager",
-      "result": "Shopify-MCP nicht angemeldet - Lesezugriff fehlt",
+      "result": "LIVE: Store leer (0 Produkte/0 Orders), Fakten in memory/shop-inventory.md",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:14:11Z"
     },
     {
       "id": 3,
@@ -35,11 +35,11 @@
       "dod": "Liste mit Quellen in memory/research/product-trends.md.",
       "goal": ">=10 validierte Produktchancen mit Nachfrage-Beleg.",
       "prio": 2,
-      "status": "OPEN",
-      "claimed_by": null,
-      "result": null,
+      "status": "DONE",
+      "claimed_by": "sa-product-research",
+      "result": "2027-Trendcluster+Quellen",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:15:17Z"
     },
     {
       "id": 4,
@@ -48,11 +48,11 @@
       "dod": "Scorecards in memory/research/winning-products.md.",
       "goal": ">=5 Winning-Product-Kandidaten mit Scorecard.",
       "prio": 2,
-      "status": "OPEN",
-      "claimed_by": null,
-      "result": null,
+      "status": "DONE",
+      "claimed_by": "sa-winning-product-research",
+      "result": "Kandidaten-Pool+Scorecard",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:15:17Z"
     },
     {
       "id": 5,
@@ -61,11 +61,11 @@
       "dod": "Teardown in memory/research/competitors.md.",
       "goal": ">=5 Wettbewerber mit Preis-/Angebots-/Positionierungs-Teardown.",
       "prio": 2,
-      "status": "OPEN",
+      "status": "BLOCKED",
       "claimed_by": null,
-      "result": null,
+      "result": "Wettbewerbsanalyse",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:15:17Z"
     },
     {
       "id": 6,
@@ -165,11 +165,11 @@
       "dod": "Modell in memory/plans/pricing-plan.md; benoetigt Kosten/Shop-Daten.",
       "goal": "Preis-/Margen-Modell + Promotion-Kalender fuer 7 Tage.",
       "prio": 2,
-      "status": "OPEN",
+      "status": "BLOCKED",
       "claimed_by": null,
-      "result": null,
+      "result": "Pricing/Marge",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:15:17Z"
     },
     {
       "id": 14,

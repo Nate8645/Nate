@@ -39,3 +39,22 @@
 1. Shop-Aenderungen (Design/PDP/SEO) — konkrete Diffs/Felder.
 2. Preis-/Promo-Aenderungen — alte vs. neue Werte.
 3. Ad-Kampagnen — Struktur + Budget, Start nur nach "ja".
+
+---
+
+## REALITAET (2026-12-05, live geprueft): Store ist LEER (0 Produkte, 0 Orders)
+Der Plan laeuft daher als **Launch von null**. Erste Umsaetze erfordern zuerst ein verkaufbares Angebot.
+
+### Einzige zwingende Nutzer-Entscheidung: NISCHE
+Empfohlene Optionen (Details in memory/research/winning-products-2027.md):
+A) Print-on-Demand / personalisiert (geringstes Risiko, hohe Marge)
+B) Home-Fitness / Pilates (starker 2027-Trend)
+C) Nachhaltige Kueche (CH-Zielgruppe)
+
+### Launch-Sequenz nach Nische-Wahl (alle Shop-Writes als FREIGABE-PAKET)
+- Tag 1-2: 3-5 Produkte definieren (Lieferant/POD, CHF-Preise, Marge) -> Freigabe-Paket "Produkte anlegen".
+- Tag 2-3: Collections + Startseite + PDP-Texte (Store Designer, SEO) -> Freigabe-Paket "Theme/Content".
+- Tag 3-4: Pricing/Promo (CHF), Versand/MwSt-Schweiz -> Freigabe-Paket "Preise/Versand".
+- Tag 4-5: SEO On-Page + Meta -> Freigabe-Paket.
+- Tag 5-6: TikTok-Hooks + Meta-Ads-Blueprint (OHNE Live-Schaltung).
+- Tag 7: QC + konsolidiertes Freigabe-Paket an Nutzer; nach Freigabe live schalten.

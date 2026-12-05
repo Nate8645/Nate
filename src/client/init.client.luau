@@ -35,6 +35,7 @@ local SoundController = require(Controllers:WaitForChild("SoundController"))
 local AnimationController = require(Controllers:WaitForChild("AnimationController"))
 local VisualEffectsController = require(Controllers:WaitForChild("VisualEffectsController"))
 local AtmosphereController = require(Controllers:WaitForChild("AtmosphereController"))
+local CameraController = require(Controllers:WaitForChild("CameraController"))
 local HudController = require(Controllers:WaitForChild("HudController"))
 local PanelsController = require(Controllers:WaitForChild("PanelsController"))
 local TutorialController = require(Controllers:WaitForChild("TutorialController"))
@@ -415,10 +416,26 @@ rStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 		local lowGfx = snap.Settings.LowGraphicsMode == true
 		local reduced = snap.Accessibility ~= nil and snap.Accessibility.ReducedMotion == true
 		SoundController.ApplySettings(vol, mus)
+		local sAny: any = snap.Settings
+		if type(sAny.MusicVolume) == "number" or type(sAny.UiVolume) == "number" or type(sAny.EnvVolume) == "number" then
+			SoundController.SetChannelVolumes({
+				Music = sAny.MusicVolume,
+				SFX = vol,
+				UI = sAny.UiVolume,
+				Environment = sAny.EnvVolume,
+			})
+		end
+		local profile = if sAny.GraphicsProfile == "LOW" or sAny.GraphicsProfile == "HIGH"
+			then sAny.GraphicsProfile
+			elseif lowGfx then "LOW"
+			else "MEDIUM"
+		AnimationController.SetGraphicsProfile(profile)
 		AnimationController.SetLowGraphics(lowGfx)
 		AnimationController.SetReducedMotion(reduced)
+		VisualEffectsController.SetGraphicsProfile(profile)
 		VisualEffectsController.SetLowGraphics(lowGfx)
 		VisualEffectsController.SetCameraShake(snap.Settings.CameraShakeEnabled == true)
+		CameraController.SetReducedMotion(reduced)
 		TutorialController.SetPreferences(lowGfx, reduced)
 		AtmosphereController.SyncPreferences(lowGfx, reduced, snap.Settings.PreferredLocale)
 	end

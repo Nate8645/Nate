@@ -521,6 +521,69 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			false
 		)
 
+		-- v2.3.0-rc1: Visible architectural progression tiers per floor (ZERO overlap, ZERO Neon!)
+		if f == numFloors then
+			local capTop = slabTop + 6.8 + 0.42
+			-- Tier 1+ (every base): Twin corner parapet beacons cleanly resting on BackWallCap top
+			for _, side in ipairs({ -1, 1 }) do
+				local tag = if side > 0 then "R" else "L"
+				makePart(
+					model,
+					`BaseTierFin_{f}_{tag}`,
+					Vector3.new(2.2, 1.4 + f * 0.8, 1.15),
+					anchorCF * CFrame.new(side * (w * 0.5 - 4.8), capTop + (1.4 + f * 0.8) * 0.5, d * 0.5 - 1.0),
+					Color3.fromRGB(44, 54, 84),
+					Enum.Material.Metal,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+			end
+			-- Tier 2+ (Advanced HQ): Central Energy Crest Arch sitting cleanly on BackWallCap
+			if f >= 2 then
+				makePart(
+					model,
+					`BaseAdvancedCrest_{f}`,
+					Vector3.new(10.4, 1.15, 1.25),
+					anchorCF * CFrame.new(0, capTop + 0.575, d * 0.5 - 1.0),
+					neonCol,
+					Enum.Material.Metal,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+			end
+			-- Tier 3+ (Citadel HQ): Crowning Sky-Beacon Spire resting cleanly on BaseAdvancedCrest
+			if f >= 3 then
+				makePart(
+					model,
+					`BaseCitadelCrown_{f}`,
+					Vector3.new(5.6, 1.45, 1.20),
+					anchorCF * CFrame.new(0, capTop + 1.15 + 0.725, d * 0.5 - 1.0),
+					Color3.fromRGB(246, 198, 68),
+					Enum.Material.Metal,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+				makePart(
+					model,
+					`BaseCitadelSpire_{f}`,
+					Vector3.new(1.2, 4.2, 1.10),
+					anchorCF * CFrame.new(0, capTop + 2.60 + 2.1, d * 0.5 - 1.0),
+					neonCol,
+					Enum.Material.Metal,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+			end
+		end
+
 		-- Side translucent walls for floor 1 (strictly between corner pillars, resting on slabTop)
 		if f == 1 then
 			makePart(

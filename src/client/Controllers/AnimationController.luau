@@ -257,4 +257,116 @@ function AnimationController.Start()
 	end)
 end
 
+-- v2.3.0-rc1: 15-state procedural creature animation engine & 3-band distance throttling
+local SUPPORTED_STATES: { string } = table.freeze({
+	"idle",
+	"walking",
+	"running",
+	"jumping",
+	"flying",
+	"sleeping",
+	"eating",
+	"happiness",
+	"surprise",
+	"collection",
+	"evolution",
+	"celebration",
+	"following",
+	"returning",
+	"rare_reveal",
+})
+
+local STATE_SET: { [string]: boolean } = {}
+for _, st in ipairs(SUPPORTED_STATES) do
+	STATE_SET[st] = true
+end
+
+local graphicsProfile: "LOW" | "MEDIUM" | "HIGH" = "MEDIUM"
+
+function AnimationController.GetSupportedStates(): { string }
+	return SUPPORTED_STATES
+end
+
+function AnimationController.SetCreatureState(model: Instance, state: string): boolean
+	if not STATE_SET[state] then
+		return false
+	end
+	model:SetAttribute("AnimState", state)
+	return true
+end
+
+function AnimationController.SetGraphicsProfile(profile: "LOW" | "MEDIUM" | "HIGH")
+	if profile == "LOW" or profile == "MEDIUM" or profile == "HIGH" then
+		graphicsProfile = profile
+		lowGraphicsMode = (profile == "LOW")
+	end
+end
+
+function AnimationController.GetGraphicsProfile(): "LOW" | "MEDIUM" | "HIGH"
+	return graphicsProfile
+end
+
+function AnimationController.GetCullDistance(): number
+	if graphicsProfile == "LOW" then
+		return 105
+	elseif graphicsProfile == "HIGH" then
+		return 235
+	end
+	return 165
+end
+
+--- 3-band distance-based animation throttle:
+---   Near (<= 42% cull): every frame
+---   Mid  (<= 75% cull): every 2nd frame
+---   Far  (<= 100% cull): every 4th frame
+---   Beyond cull: skipped completely (returns false)
+function AnimationController.ShouldStepAtDistance(dist: number, cullDist: number, frameIdx: number): boolean
+	if dist < 0 or cullDist <= 0 or dist > cullDist then
+		return false
+	end
+	local ratio = dist / cullDist
+	if ratio <= 0.42 then
+		return true
+	elseif ratio <= 0.75 then
+		return (frameIdx % 2) == 0
+	end
+	return (frameIdx % 4) == 0
+end
+
+--- Pure deterministic offset calculator for all 15 expressive creature states.
+function AnimationController.ComputeStateOffset(state: string, t: number, phase: number): (number, number, number, number)
+	local p = t + phase
+	if state == "walking" then
+		return math.abs(math.sin(p * 4.5)) * 0.28, 0, math.sin(p * 4.5) * 0.08, math.cos(p * 4.5) * 0.06
+	elseif state == "running" then
+		return math.abs(math.sin(p * 8.2)) * 0.48, 0.14, math.sin(p * 8.2) * 0.14, math.cos(p * 8.2) * 0.11
+	elseif state == "jumping" then
+		return math.max(0, math.sin(p * 4.2)) * 1.15, -math.cos(p * 4.2) * 0.18, 0, 0
+	elseif state == "flying" then
+		return 0.75 + math.sin(p * 2.8) * 0.42, math.cos(p * 2.8) * 0.12, math.sin(p * 1.6) * 0.22, math.sin(p * 3.1) * 0.14
+	elseif state == "sleeping" then
+		return -0.22 + math.sin(p * 1.1) * 0.06, 0.16, 0, math.sin(p * 0.9) * 0.04
+	elseif state == "eating" then
+		return math.sin(p * 6.0) * 0.08, 0.28 + math.sin(p * 6.0) * 0.16, 0, 0
+	elseif state == "happiness" then
+		return math.abs(math.sin(p * 6.4)) * 0.56, 0, math.sin(p * 6.4) * 0.28, math.sin(p * 6.4) * 0.16
+	elseif state == "surprise" then
+		return math.abs(math.sin(p * 9.0)) * 0.72, -0.18, 0, math.sin(p * 14.0) * 0.10
+	elseif state == "collection" then
+		return 0.45 + math.sin(p * 5.0) * 0.35, 0, p * 2.6, 0.10
+	elseif state == "evolution" then
+		return 0.95 + math.sin(p * 3.4) * 0.25, -0.08, p * 1.8, 0
+	elseif state == "celebration" then
+		return math.abs(math.sin(p * 5.6)) * 0.84, 0, p * 2.2, math.sin(p * 5.6) * 0.18
+	elseif state == "following" then
+		return math.abs(math.sin(p * 5.8)) * 0.36, 0.08, math.sin(p * 2.9) * 0.12, math.sin(p * 5.8) * 0.09
+	elseif state == "returning" then
+		return math.abs(math.sin(p * 6.6)) * 0.42, 0.10, math.sin(p * 3.3) * 0.10, 0
+	elseif state == "rare_reveal" then
+		return 0.85 + math.sin(p * 2.6) * 0.30, -0.12, p * 1.4, math.sin(p * 2.6) * 0.08
+	end
+	-- Default "idle": gentle living breathing bob
+	return math.sin(p * 2.1) * 0.18, math.sin(p * 1.4) * 0.04, math.sin(p * 0.9) * 0.10, math.cos(p * 1.1) * 0.03
+end
+
 return AnimationController

@@ -10,6 +10,7 @@
 
 local CollectionService = game:GetService("CollectionService")
 local Constants = require(script.Parent.Parent.Constants)
+local ArtPalette = require(script.Parent.Parent.Config.ArtPalette)
 local Rarities = require(script.Parent.Parent.Config.Rarities)
 local Creatures = require(script.Parent.Parent.Config.Creatures)
 local Types = require(script.Parent.Parent.Types)
@@ -1320,7 +1321,77 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 		end
 	end
 
-	-- v2.1.0-rc1: Premium evolution crown/crest & star rarity display for Mk.II / Mk.III creatures
+	-- v2.3.0-rc1: Per-species visual individuality traits across all 100 species (10 archetypes)
+	local idHash = 0
+	for ci = 1, #def.Id do
+		idHash = (idHash * 31 + string.byte(def.Id, ci)) % 9973
+	end
+	local archetype = ArtPalette.ResolveArchetypeForShape(def.Shape, def.Rarity, idHash)
+	local traitStyle = (idHash % 5) + 1
+	local hornTilt = ((math.floor(idHash / 5) % 4) + 1) * 10
+	local crestRatio = 0.75 + ((math.floor(idHash / 20) % 5) * 0.12)
+	local tailVariant = (math.floor(idHash / 100) % 4) + 1
+
+	local sigMat = Enum.Material.SmoothPlastic
+	if archetype.AccentMaterialName == "Metal" then
+		sigMat = Enum.Material.Metal
+	elseif archetype.AccentMaterialName == "Grass" then
+		sigMat = Enum.Material.LeafyGrass
+	elseif archetype.AccentMaterialName == "Ice" then
+		sigMat = Enum.Material.Ice
+	elseif archetype.AccentMaterialName == "Granite" then
+		sigMat = Enum.Material.Granite
+	elseif archetype.AccentMaterialName == "Marble" then
+		sigMat = Enum.Material.Marble
+	elseif archetype.AccentMaterialName == "Slate" then
+		sigMat = Enum.Material.Slate
+	end
+
+	-- Expressive archetype accessory + cheek highlights (gives strong silhouette & personality!)
+	for _, side in ipairs({ -1, 1 }) do
+		local tag = if side > 0 then "R" else "L"
+		makePart(
+			model,
+			`SpeciesCheekMark_{tag}`,
+			Vector3.new(0.18 * scale, 0.12 * scale, 0.10 * scale),
+			originCF * CFrame.new(side * 0.42 * scale, 0.85 * scale, -0.78 * scale),
+			accent,
+			Enum.Material.SmoothPlastic
+		)
+		makePart(
+			model,
+			`SpeciesTraitEar_{tag}`,
+			Vector3.new(0.24 * scale, (0.36 + traitStyle * 0.08) * scale * crestRatio, 0.22 * scale),
+			originCF
+				* CFrame.new(side * (0.48 + traitStyle * 0.04) * scale, (1.58 + (traitStyle % 2) * 0.14) * scale, -0.05 * scale)
+				* CFrame.Angles(0, 0, math.rad(-side * hornTilt)),
+			if traitStyle % 2 == 0 then accent else secondary,
+			sigMat
+		)
+	end
+	-- Tail-tip & dorsal ridge accent distinct per species hash
+	makePart(
+		model,
+		`SpeciesDorsalCrest_{traitStyle}`,
+		Vector3.new(0.22 * scale, (0.34 * crestRatio) * scale, (0.62 + tailVariant * 0.10) * scale),
+		originCF * CFrame.new(0, 1.38 * scale, 0.42 * scale),
+		accent,
+		sigMat
+	)
+	makePart(
+		model,
+		`SpeciesTailOrnament_{tailVariant}`,
+		Vector3.new((0.28 + tailVariant * 0.05) * scale, (0.28 + tailVariant * 0.04) * scale, 0.44 * scale),
+		originCF * CFrame.new(0, 0.56 * scale, (1.18 + tailVariant * 0.08) * scale),
+		if tailVariant % 2 == 0 then rarityColor else accent,
+		sigMat
+	)
+
+	model:SetAttribute("VisualArchetype", archetype.Id)
+	model:SetAttribute("VisualSignature", `{def.Id}:{archetype.Id}:T{traitStyle}:H{hornTilt}:V{tailVariant}:S{stage}`)
+	model:SetAttribute("EvolutionStage", stage)
+
+	-- v2.1.0-rc1 + v2.3.0-rc1: Dramatic multi-stage evolution armor, horns, wings & crowns!
 	if stage >= 2 then
 		local crownCol = if stage >= 3 then Color3.fromRGB(255, 214, 64) else Color3.fromRGB(116, 232, 255)
 		local crownY = 2.05 * scale
@@ -1343,6 +1414,56 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 				originCF * CFrame.new(math.cos(ang) * 0.48 * scale, crownY + 0.30 * scale, math.sin(ang) * 0.48 * scale),
 				if stage >= 3 then Color3.fromRGB(255, 244, 168) else accent,
 				Enum.Material.SmoothPlastic
+			)
+		end
+		-- Stage 2+ Shoulder armor pauldrons & twin evolution horns
+		for _, side in ipairs({ -1, 1 }) do
+			local tag = if side > 0 then "R" else "L"
+			makePart(
+				model,
+				`EvolutionArmorPlate_{tag}`,
+				Vector3.new(0.38 * scale, 0.42 * scale, 0.68 * scale),
+				originCF * CFrame.new(side * 0.92 * scale, 0.96 * scale, 0) * CFrame.Angles(0, 0, math.rad(-side * 16)),
+				crownCol,
+				Enum.Material.Metal
+			)
+			makePart(
+				model,
+				`EvolutionHorn_{tag}`,
+				Vector3.new(0.18 * scale, 0.62 * scale, 0.18 * scale),
+				originCF * CFrame.new(side * 0.56 * scale, 1.98 * scale, -0.32 * scale) * CFrame.Angles(math.rad(-22), 0, math.rad(-side * 24)),
+				if stage >= 3 then Color3.fromRGB(255, 224, 112) else accent,
+				Enum.Material.Metal
+			)
+		end
+		-- Stage 3 (Mk.III): Regal sweeping wing crests, chest medallion & orbital power shards!
+		if stage >= 3 then
+			for _, side in ipairs({ -1, 1 }) do
+				local tag = if side > 0 then "R" else "L"
+				makePart(
+					model,
+					`EvolutionWingCrest_{tag}`,
+					Vector3.new(1.18 * scale, 0.86 * scale, 0.18 * scale),
+					originCF * CFrame.new(side * 1.48 * scale, 1.24 * scale, 0.46 * scale) * CFrame.Angles(0, math.rad(side * 20), math.rad(side * 18)),
+					rarityColor,
+					Enum.Material.SmoothPlastic
+				)
+				makePart(
+					model,
+					`EvolutionOrbitalShard_{tag}`,
+					Vector3.new(0.28 * scale, 0.48 * scale, 0.28 * scale),
+					originCF * CFrame.new(side * 1.72 * scale, 2.08 * scale, 0) * CFrame.Angles(math.rad(25), 0, math.rad(side * 30)),
+					Color3.fromRGB(255, 218, 86),
+					Enum.Material.Metal
+				)
+			end
+			makePart(
+				model,
+				"EvolutionChestMedallion",
+				Vector3.new(0.46 * scale, 0.46 * scale, 0.18 * scale),
+				originCF * CFrame.new(0, 0.78 * scale, -0.84 * scale),
+				Color3.fromRGB(255, 214, 64),
+				Enum.Material.Metal
 			)
 		end
 	end
@@ -1417,6 +1538,37 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	end
 
 	return model
+end
+
+--- v2.3.0-rc1: Returns the visual archetype definition for a creature species ID.
+function CreatureModelBuilder.GetArchetype(speciesId: string): ArtPalette.CreatureArchetypeDef
+	local def = Creatures.Get(speciesId)
+	if not def then
+		return ArtPalette.CreatureArchetypes[1]
+	end
+	local idHash = 0
+	for ci = 1, #def.Id do
+		idHash = (idHash * 31 + string.byte(def.Id, ci)) % 9973
+	end
+	return ArtPalette.ResolveArchetypeForShape(def.Shape, def.Rarity, idHash)
+end
+
+--- v2.3.0-rc1: Deterministic visual signature string proving unique silhouette traits per species & stage.
+function CreatureModelBuilder.GetVisualSignature(speciesId: string, stage: number?): string
+	local def = Creatures.Get(speciesId)
+	local s = math.clamp(math.floor(stage or 1), 1, 3)
+	if not def then
+		return `unknown:Companion:T1:H10:V1:S{s}`
+	end
+	local idHash = 0
+	for ci = 1, #def.Id do
+		idHash = (idHash * 31 + string.byte(def.Id, ci)) % 9973
+	end
+	local archetype = ArtPalette.ResolveArchetypeForShape(def.Shape, def.Rarity, idHash)
+	local traitStyle = (idHash % 5) + 1
+	local hornTilt = ((math.floor(idHash / 5) % 4) + 1) * 10
+	local tailVariant = (math.floor(idHash / 100) % 4) + 1
+	return `{def.Id}:{archetype.Id}:T{traitStyle}:H{hornTilt}:V{tailVariant}:S{s}`
 end
 
 return CreatureModelBuilder

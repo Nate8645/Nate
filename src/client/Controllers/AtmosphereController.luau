@@ -281,6 +281,59 @@ function AtmosphereController.Start()
 	end)
 end
 
+local ArtPalette = require(Shared:WaitForChild("Config"):WaitForChild("ArtPalette"))
+
+local graphicsProfile: "LOW" | "MEDIUM" | "HIGH" = "MEDIUM"
+local manualProfileOverride = false
+
+--- v2.3.0-rc1: Explicit 3-tier graphics profile selector (LOW / MEDIUM / HIGH).
+--- Strictly preserves RC4 visual stability defaults (never turns on Bloom/SunRays!).
+function AtmosphereController.SetGraphicsProfile(profile: "LOW" | "MEDIUM" | "HIGH", isManual: boolean?): ArtPalette.GraphicsProfileConfig
+	local resolved: "LOW" | "MEDIUM" | "HIGH" = if profile == "LOW" or profile == "HIGH" then profile else "MEDIUM"
+	graphicsProfile = resolved
+	if isManual ~= nil then
+		manualProfileOverride = isManual
+	end
+	local cfg = ArtPalette.GetGraphicsProfile(resolved)
+	currentTier = if resolved == "LOW" then "Low" elseif resolved == "HIGH" then "High" else "Medium"
+	AtmosphereController.SyncPreferences(resolved == "LOW", reducedMotion, activeLocale)
+	pcall(function()
+		Lighting.GlobalShadows = cfg.GlobalShadows
+	end)
+	return cfg
+end
+
+function AtmosphereController.GetGraphicsProfile(): "LOW" | "MEDIUM" | "HIGH"
+	return graphicsProfile
+end
+
+function AtmosphereController.IsManualOverride(): boolean
+	return manualProfileOverride
+end
+
+function AtmosphereController.ClearManualOverride()
+	manualProfileOverride = false
+end
+
+--- Evaluates FPS sample and selects adaptive graphics profile unless user set a manual override.
+function AtmosphereController.EvaluateAdaptiveProfile(avgFps: number): "LOW" | "MEDIUM" | "HIGH"
+	if manualProfileOverride then
+		return graphicsProfile
+	end
+	local target: "LOW" | "MEDIUM" | "HIGH" = if avgFps < Constants.PERF_LOW_FPS_THRESHOLD
+		then "LOW"
+		elseif avgFps < Constants.PERF_HIGH_FPS_THRESHOLD then "MEDIUM"
+		else "HIGH"
+	if target ~= graphicsProfile then
+		AtmosphereController.SetGraphicsProfile(target, false)
+	end
+	return graphicsProfile
+end
+
+function AtmosphereController.GetBiomeAtmosphere(biomeId: string): ArtPalette.BiomePalette
+	return ArtPalette.GetBiome(biomeId)
+end
+
 AtmosphereController.Presets = WEATHER_PRESETS
 
 return AtmosphereController

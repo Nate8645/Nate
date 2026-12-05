@@ -28,6 +28,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
 local EventsConfig = require(Shared:WaitForChild("Config"):WaitForChild("Events"))
 local Seasons = require(Shared:WaitForChild("Config"):WaitForChild("Seasons"))
+local WorldLandmarkBuilder = require(script.Parent:WaitForChild("WorldLandmarkBuilder"))
 
 export type PlotAnchor = {
 	Index: number,
@@ -1831,6 +1832,10 @@ function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) 
 			false
 		)
 	end
+
+	-- v2.3.0-rc1: AAA Next-Gen World Expansion (Market District, Labs & Leaderboard,
+	-- Fountain Garden, 4 Distinct Biome Complexes, PvP Stadium, Elevated Terrain & Bridges)
+	WorldLandmarkBuilder.BuildAll(root)
 
 	-- Deep, completely invisible catch net (topY = -25)
 	buildInvisibleCatchNet(root)

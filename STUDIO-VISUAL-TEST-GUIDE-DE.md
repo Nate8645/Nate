@@ -1,0 +1,140 @@
+# ROBLOX STUDIO VISUELLER TEST-LEITFADEN (DE) — `v2.3.0-rc1`
+
+**Projekt:** *STEAL & SURVIVE 2027* (`NEXT GENERATION VISUAL EXPERIENCE`)  
+**Datei:** `releases/StealAndSurvive2027.rbxlx`  
+**Ziel:** Echte manuelle Prüfung von **Gate 10 (Visuelle Studio-Verifikation)** und **Gate 11 (Multiplayer-Studio-Verifikation)** auf einem echten Windows/macOS-Gerät in Roblox Studio.
+
+> ⚠️ **Ehrlicher Hinweis:** Alle automatisierten Tests (`852 / 852 PASS`) wurden offline in der Luau-`0.748`-VM ausgeführt. Erst wenn du diese Checkliste in **echtem Roblox Studio** erfolgreich abhakst, gelten Gate 10 und Gate 11 als bestanden!
+
+---
+
+## Schritt 1: Datei herunterladen & in Roblox Studio öffnen (ca. 1 Min.)
+
+1. Lade **`releases/StealAndSurvive2027.rbxlx`** aus dem GitHub Pre-Release **`v2.3.0-rc1`** herunter.
+2. Öffne die Datei direkt per Doppelklick in **Roblox Studio** (aktuelle 2026-Version).
+3. Prüfe im **Explorer** unter `Lighting` (Unified Lighting):
+   - Empfohlen für hellen stilisierten Look: `LightingStyle = Soft`, `PrioritizeLightingQuality = Enabled`.
+   - `ClockTime = 14.0`, `Brightness = 2.0`.
+4. Öffne das **Output-Fenster** (`View -> Output`).
+
+---
+
+## Schritt 2: Solo-Playtest starten (`F5`) & Erste 10 Sekunden prüfen
+
+1. Drücke **`F5` (Play)**.
+2. **Prüfe im Output-Fenster:**
+   - Keine roten `[ERROR]`-Meldungen.
+   - Server meldet: `STEAL & SURVIVE 2027 v2.3.0-rc1 is LIVE and ready ... FailedSteps=0`.
+   - Client meldet: `Ready ... v2.3.0-rc1 (Tutorial [H] + 12 UI Panels + Gamepad + 12 Locales)`.
+   - Audio gibt **keine** Fehler aus (alle 36 WAVs haben absichtlich `AssetId = nil` bis zum eigenen Upload).
+3. **Erster visueller Eindruck (Spawn auf `NexusRing_1`):**
+   - Steht deine Figur stabil auf dem Boden (kein Fallen ins Leere)?
+   - Ist die Sichtlinie zum zentralen Rift-Monument frei und klar?
+   - Kein Bodenflackern / Z-Fighting beim Drehen und Laufen?
+   - Keine überstrahlenden Neon-Wände oder störendes Blitzen?
+
+---
+
+## Schritt 3: Zentralen Nexus & die 3 neuen Bezirke ablaufen
+
+Laufe einmal im Kreis rund um den Nexus (`r ≈ 88`) und prüfe:
+
+- [ ] **67.5° — Grand Market District & Creature Exhibition Gallery:** Marmor-Plattform, 2 Marktstände (`MARKET STALL`, `TRADE BOOTH`) mit lesbaren Schildern, 3 Ausstellungs-Podeste mit Figuren, 2 Pflanzenkübel. Kein Überlappen!
+- [ ] **112.5° — Upgrade & Evolution Lab + Event-Bühne + Leaderboard-Turm:** `UPGRADE LAB`, `EVOLUTION LAB`, `GLOBAL RANKINGS`-Turm, 2-stufige `LIVE EVENTS`-Bühne. Alle Schilder scharf & lesbar?
+- [ ] **247.5° — Fountain Garden & Social Amphitheater:** Kopfsteinpflaster-Platz, 3-stufiger Brunnen mit Eis-Wasserflächen, 2 Holz-Sitzreihen, 4 Parkbäume.
+
+---
+
+## Schritt 4: Alle 4 Biome einzeln betreten & vergleichen (`r ≈ 138`)
+
+Prüfe, dass **jedes Biom eigene Geometrie & eigene Materialien** hat (kein Farbtausch!):
+
+- [ ] **Solar Spire (`337.5°`):** Sandstein-Terrasse, 5-stufige goldene Pyramide mit begehbarer Front-Treppe, 2 Solar-Spiegel-Kollektoren, 2 Oasen-Palmen.
+- [ ] **Cryo Vault (`202.5°`):** Schnee-Plattform, `CRYO RESEARCH LAB` mit Radar-Mast, 4 unterschiedlich hohe Gletscher-Eisspitzen, vorderer Eis-Torbogen.
+- [ ] **Verdant Dome (`22.5°`):** Gras-Wiese, abgestufte Wasserfall-Klippe mit Wasser-Vorhang & Kiesel-Becken, 2 riesige 3-stufige Fantasie-Bäume, bemooster Stein-Ruinenbogen.
+- [ ] **Void Caldera (`157.5°`):** Basalt-Plattform, 3-stufiger Obsidian-Vulkan mit `CrackedLava`-Kern, 2 Magma-/Violett-Risse (ohne Überlappung mit Vulkan!), 2 Rift-Obelisken, 3 schwebende Basalt-Inseln über dem Vulkan.
+
+---
+
+## Schritt 5: Erhöhtes Gelände, Rampen, Himmelsbrücken & geheime Relikte (`r ≈ 178`)
+
+1. Laufe hinter einem Biom (z. B. **SolarMesa** hinter Solar Spire) zur **5-stufigen Rampe**.
+2. [ ] Kommst du **ohne zu springen / ohne Hängenbleiben** flüssig die Treppe hoch?
+3. [ ] Überquere die **Holz-Himmelsbrücke (`WoodPlanks`)** zur rechten Plattform — tragen Kollisionen und Geländer zuverlässig?
+4. [ ] Ist das goldene **Secret Relic** auf dem Podest sichtbar?
+5. Wiederhole stichprobenartig bei **CryoRidge**, **VerdantBluff** und **VoidCrag**.
+
+---
+
+## Schritt 6: PvP-Arena-Stadion (`292.5°`) prüfen
+
+- [ ] Opt-in PvP-Duellring (`r = 90`) klar getrennt vom Stadion (`r = 134`).
+- [ ] 2 dreistufige **Zuschauertribünen** (Team A Cyan / Team B Koralle).
+- [ ] 2 **Safe Prep Zones** (`SAFE PREP A` / `SAFE PREP B`) mit lesbarer Beschriftung.
+- [ ] 2 symmetrische **Deckungspfeiler** & Scoreboard-Turm (`OPT-IN • FAIR • NO P2W`).
+
+---
+
+## Schritt 7: Eigene Basis & sichtbare Level-Upgrades (Floor 1 → 2 → 3)
+
+1. Folge dem Wegweiser zu deiner zugewiesenen Spieler-Basis (`PlotPad_1..8`).
+2. [ ] **Floor 1 (Starter HQ):** 2 seitliche Metall-Brüstungsfinnen (`BaseTierFin_1_L/R`) sauber oben auf der Rückwand-Kante.
+3. Upgrade im Basis-Menü (oder per Studio Server Command Bar für schnellen Test) auf **Floor 2** und **Floor 3**:
+   - [ ] **Floor 2 (Advanced HQ):** Zentraler Metall-Energiebogen (`BaseAdvancedCrest_2`) erscheint.
+   - [ ] **Floor 3 (Citadel HQ):** Goldene Zitadellen-Krone (`BaseCitadelCrown_3`) + hoher Sky-Beacon-Turm (`BaseCitadelSpire_3`) erscheinen — **null Z-Fighting!**
+
+---
+
+## Schritt 8: Kreaturen, Evolutionen & Animationen
+
+1. Sammle 3+ wilde Kreaturen mit **`[E]`** ein und platziere sie in deiner Basis.
+2. [ ] Zeigen verschiedene Arten **unterschiedliche Ohren/Kämme/Wangen/Schwanz-Details** & klare Silhouetten?
+3. [ ] Führe eine **3-zu-1 Fusion** auf **Stage 2 (`Mk.II`)** und **Stage 3 (`Mk.III`)** durch:
+   - `Mk.II`: Krone + 2 Spitzen + Schulterpanzerung + 2 Hörner.
+   - `Mk.III`: Goldkrone + 3 Spitzen + Flügelkämme + schwebende Kristall-Splitter + Brustmedaillon.
+4. [ ] Laufen Kreaturen-Animationen flüssig im Nahbereich und ohne Ruckeln in der Ferne?
+
+---
+
+## Schritt 9: UI, Tutorial (`[H]`), Mobil-Vorschau, Grafik-Profile & Kamera
+
+1. Drücke **`[H]`** und teste den **permanenten Tutorial-Button**:
+   - [ ] Alle 6 Kapitel + neuer Referenz-Eintrag *„Grafik-Profile, Kamera & 4-Kanal-Audio“* lesbar.
+   - [ ] Überspringen & Wiederholen funktionieren **ohne doppelte Belohnungen**.
+2. Öffne die **Device-Emulation** (`Test -> Device`, z. B. iPhone / kleines Android-Handy):
+   - [ ] Alle Buttons groß genug (`>= 48 px`), kein abgeschnittener Text, HUD verdeckt nicht die Mitte.
+3. Teste in den **Einstellungen**:
+   - [ ] **Reduced Motion** ein/aus (keine unerwünschte Kamerabewegung / kein Screen Shake).
+   - [ ] **Low Graphics / Grafik-Profil** (`LOW` / `MEDIUM` / `HIGH`) — keine Flacker-Fehler beim Umschalten!
+4. Öffne mit **`F8`** das Dev-Diagnose-Panel (nur im Studio / für Creator sichtbar).
+
+---
+
+## Schritt 10: Performance-Messung auf Ziel-Hardware (z. B. GT 1030 / Android)
+
+1. Drücke **`Shift + F3`** (Summary Stats) und **`Ctrl + F6`** (MicroProfiler).
+2. Notiere echte Werte für **`LOW`**, **`MEDIUM`** und **`HIGH`**:
+   - FPS im Nexus (mit Blick auf alle 4 Biome)
+   - Draw Calls & Triangle Count
+   - RAM / Lua Heap (`F9 -> Memory`)
+   - GPU Frame Time (ms)
+
+---
+
+## Schritt 11: Multiplayer-Verifikation (Gate 11)
+
+1. `Test -> Clients and Servers -> Local Server` mit **2**, **4** und (falls RAM reicht) **8 Players** starten.
+2. Optional im Server Command Bar **`scripts/studio-multiplayer-qa.luau`** ausführen.
+3. Prüfe: Jeder Spieler erhält eigenen Plot, faire Raids brechen bei Disconnect/Tod/Schild sauber ab, keine doppelten Kreaturen, keine Script-Fehler.
+
+---
+
+## Schritt 12: Optionaler Audio- & Branding-Upload (nur durch dich als Creator!)
+
+- **36 originale WAV-Dateien** liegen in `assets/audio/`:
+  - In Studio: `View -> Asset Manager -> Audio -> Bulk Import` → `assets/audio/*.wav`.
+  - Zugewiesene `rbxassetid://<ID>` in `src/shared/Config/AudioConfig.luau` eintragen.
+- **Upload-fertige 2026-Roblox-Branding-Dateien** liegen in `assets/marketing/roblox_ready/`:
+  - Icon: `game_icon_512x512.png` (`512×512`)
+  - Thumbnails: `*_1920x1080.jpg` (`1920×1080`, **alle `< 550 KB`**, weit unter dem `3 MB`-Limit!)
+  - *(Hinweis: Das sind originale Konzept-/Promo-Artworks — mache für zusätzliche Authentizität gern noch 2–3 echte In-Game-Screenshots nach Schritt 3–4!)*

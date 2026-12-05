@@ -4,7 +4,7 @@
 	STEAL & SURVIVE 2027 — Sound effect & ambient music registry.
 
 	ZERO fake/stolen rbxassetid links!
-	All 24 original royalty-free .wav files are generated in `assets/audio/`.
+	All 36 original royalty-free .wav files are generated in `assets/audio/`.
 	Upload them inside Roblox Studio (Asset Manager -> Audio -> Bulk Import)
 	and paste your assigned numeric ID strings ("rbxassetid://123456789") below.
 	While AssetId is nil, SoundController skips playback silently with zero errors.
@@ -17,7 +17,7 @@ export type SoundDef = {
 	Volume: number,
 	Pitch: number,
 	Looped: boolean,
-	Category: "SFX" | "Music" | "UI",
+	Category: "SFX" | "Music" | "UI" | "Environment",
 }
 
 local SOUNDS: { [string]: SoundDef } = {
@@ -237,6 +237,115 @@ local SOUNDS: { [string]: SoundDef } = {
 		Pitch = 1.0,
 		Looped = false,
 		Category = "SFX",
+	},
+	-- Phase 7 (v2.3.0-rc1): 4 biome ambiences, 4 creature moods, 4 cinematic fanfares (total: 36 WAVs)
+	ambient_solar_spire = {
+		Key = "ambient_solar_spire",
+		LocalFile = "assets/audio/ambient_solar_spire.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.24,
+		Pitch = 1.0,
+		Looped = true,
+		Category = "Environment",
+	},
+	ambient_cryo_vault = {
+		Key = "ambient_cryo_vault",
+		LocalFile = "assets/audio/ambient_cryo_vault.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.22,
+		Pitch = 1.0,
+		Looped = true,
+		Category = "Environment",
+	},
+	ambient_verdant_dome = {
+		Key = "ambient_verdant_dome",
+		LocalFile = "assets/audio/ambient_verdant_dome.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.24,
+		Pitch = 1.0,
+		Looped = true,
+		Category = "Environment",
+	},
+	ambient_void_caldera = {
+		Key = "ambient_void_caldera",
+		LocalFile = "assets/audio/ambient_void_caldera.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.25,
+		Pitch = 1.0,
+		Looped = true,
+		Category = "Environment",
+	},
+	creature_happy = {
+		Key = "creature_happy",
+		LocalFile = "assets/audio/creature_happy.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.55,
+		Pitch = 1.04,
+		Looped = false,
+		Category = "SFX",
+	},
+	creature_eat = {
+		Key = "creature_eat",
+		LocalFile = "assets/audio/creature_eat.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.50,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	creature_sleep = {
+		Key = "creature_sleep",
+		LocalFile = "assets/audio/creature_sleep.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.38,
+		Pitch = 0.96,
+		Looped = false,
+		Category = "SFX",
+	},
+	creature_surprise = {
+		Key = "creature_surprise",
+		LocalFile = "assets/audio/creature_surprise.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.58,
+		Pitch = 1.06,
+		Looped = false,
+		Category = "SFX",
+	},
+	rare_discovery_fanfare = {
+		Key = "rare_discovery_fanfare",
+		LocalFile = "assets/audio/rare_discovery_fanfare.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.78,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "UI",
+	},
+	evolution_cinematic = {
+		Key = "evolution_cinematic",
+		LocalFile = "assets/audio/evolution_cinematic.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.80,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	base_tier_upgrade = {
+		Key = "base_tier_upgrade",
+		LocalFile = "assets/audio/base_tier_upgrade.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.74,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "SFX",
+	},
+	event_victory_fanfare = {
+		Key = "event_victory_fanfare",
+		LocalFile = "assets/audio/event_victory_fanfare.wav",
+		AssetId = nil, -- TODO_UPLOAD_ASSET
+		Volume = 0.82,
+		Pitch = 1.0,
+		Looped = false,
+		Category = "UI",
 	},
 }
 

@@ -8,7 +8,7 @@
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "2.2.0-rc1",
+	GAME_VERSION = "2.3.0-rc1",
 	DATA_SCHEMA_VERSION = 4,
 
 	-- RC4+ Visual Stability Defaults: clean, flicker-free baseline for Studio QA (re-enable individually later)
@@ -18,6 +18,10 @@ local Constants = {
 	DEFAULT_CAMERA_SHAKE_ENABLED = false,
 	DEFAULT_PULSING_NEON_ENABLED = false,
 	DEFAULT_LIGHTING_ANIMATIONS_ENABLED = false,
+	DEFAULT_GRAPHICS_PROFILE = "MEDIUM", -- "LOW" | "MEDIUM" | "HIGH" (adaptive auto-tuning + manual override)
+	PARTICLE_BUDGET_LOW = 12,
+	PARTICLE_BUDGET_MEDIUM = 28,
+	PARTICLE_BUDGET_HIGH = 48,
 	DEFAULT_TUTORIAL_ARROW_ENABLED = true,
 	TUTORIAL_GRADUATE_NAMETAG = "rift_graduate",
 	DATASTORE_NAME = "StealAndSurvive2027_PlayerData_v1", -- preserved key prefix for seamless v1->v2->v3->v4 migration!

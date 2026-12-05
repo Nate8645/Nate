@@ -36,8 +36,9 @@ luau-analyze --mode=strict \
   src/shared/Config/AudioConfig.luau \
   src/shared/Config/Quests.luau \
   src/shared/Config/Seasons.luau \
-  src/shared/Config/TutorialData.luau
-echo "  PASS: 10 pure strict modules passed luau-analyze (0 TypeErrors)."
+  src/shared/Config/TutorialData.luau \
+  src/shared/Config/ArtPalette.luau
+echo "  PASS: 11 pure strict modules passed luau-analyze (0 TypeErrors)."
 
 echo "[4/7] Static security & anti-pattern audit..."
 python3 scripts/static-security-audit.py

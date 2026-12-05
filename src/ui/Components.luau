@@ -284,4 +284,107 @@ function Components.AttachResponsiveScale(screenGui: ScreenGui): UIScale
 	return scale
 end
 
+--- v2.3.0-rc1: Before-and-After Evolution Showcase Card (clean layout, reduced-motion safe)
+function Components.CreateEvolutionCompareCard(
+	parent: Instance,
+	speciesName: string,
+	fromStage: number,
+	toStage: number,
+	beforeIncome: number,
+	afterIncome: number,
+	accentColor: Color3?
+): Frame
+	local col = accentColor or Theme.Colors.Cyan
+	local card = Instance.new("Frame")
+	card.Name = "EvolutionCompareCard"
+	card.Size = UDim2.new(0, 360, 0, 128)
+	card.BackgroundColor3 = Theme.Colors.Panel
+	card.BorderSizePixel = 0
+	card.Parent = parent
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = Theme.Radii.Large
+	corner.Parent = card
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = col
+	stroke.Thickness = 2
+	stroke.Parent = card
+
+	local title = Instance.new("TextLabel")
+	title.Name = "Title"
+	title.Size = UDim2.new(1, -24, 0, 28)
+	title.Position = UDim2.new(0, 12, 0, 10)
+	title.BackgroundTransparency = 1
+	title.Text = `EVOLUTION: {speciesName}`
+	title.TextColor3 = col
+	title.Font = Theme.Fonts.Title
+	title.TextSize = 18
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.Parent = card
+
+	local compare = Instance.new("TextLabel")
+	compare.Name = "StageCompare"
+	compare.Size = UDim2.new(1, -24, 0, 32)
+	compare.Position = UDim2.new(0, 12, 0, 44)
+	compare.BackgroundTransparency = 1
+	compare.Text = `Stage Mk.{fromStage}  >>>  Stage Mk.{toStage}`
+	compare.TextColor3 = Theme.Colors.TextPrimary
+	compare.Font = Theme.Fonts.Bold
+	compare.TextSize = 20
+	compare.Parent = card
+
+	local delta = Instance.new("TextLabel")
+	delta.Name = "IncomeDelta"
+	delta.Size = UDim2.new(1, -24, 0, 26)
+	delta.Position = UDim2.new(0, 12, 0, 84)
+	delta.BackgroundTransparency = 1
+	delta.Text = `Income: +{beforeIncome}/s  ->  +{afterIncome}/s`
+	delta.TextColor3 = Theme.Colors.Green
+	delta.Font = Theme.Fonts.Bold
+	delta.TextSize = 15
+	delta.Parent = card
+
+	return card
+end
+
+--- v2.3.0-rc1: Accessible 3-Tier Graphics Profile Badge / Pill Strip (LOW / MEDIUM / HIGH)
+function Components.CreateGraphicsProfileStrip(
+	parent: Instance,
+	activeProfile: string,
+	onSelect: ((profile: "LOW" | "MEDIUM" | "HIGH") -> ())?
+): Frame
+	local strip = Instance.new("Frame")
+	strip.Name = "GraphicsProfileStrip"
+	strip.Size = UDim2.new(1, 0, 0, Theme.MinTouchSize)
+	strip.BackgroundTransparency = 1
+	strip.Parent = parent
+
+	local options: { "LOW" | "MEDIUM" | "HIGH" } = { "LOW", "MEDIUM", "HIGH" }
+	for i, opt in ipairs(options) do
+		local btn = Instance.new("TextButton")
+		btn.Name = `ProfileBtn_{opt}`
+		btn.Size = UDim2.new(0.31, 0, 1, 0)
+		btn.Position = UDim2.new((i - 1) * 0.345, 0, 0, 0)
+		btn.BackgroundColor3 = if opt == activeProfile then Theme.Colors.Cyan else Theme.Colors.PanelLight
+		btn.TextColor3 = if opt == activeProfile then Color3.fromRGB(12, 18, 34) else Theme.Colors.TextPrimary
+		btn.Text = opt
+		btn.Font = Theme.Fonts.Bold
+		btn.TextSize = 14
+		btn.BorderSizePixel = 0
+		btn.Parent = strip
+
+		local c = Instance.new("UICorner")
+		c.CornerRadius = Theme.Radii.Small
+		c.Parent = btn
+
+		if onSelect then
+			btn.Activated:Connect(function()
+				onSelect(opt)
+			end)
+		end
+	end
+	return strip
+end
+
 return Components

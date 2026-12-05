@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 simulate-economy.py
-STEAL & SURVIVE 2027 (v2.2.0-rc1 — GLOBAL INFRASTRUCTURE EDITION)
+STEAL & SURVIVE 2027 (v2.3.0-rc1 — NEXT GENERATION VISUAL EXPERIENCE)
 Deterministic Offline F2P Economy & Progression Simulation (5 Archetypes x 1/7/30/90 Days).
 
 Validates:
@@ -219,7 +219,7 @@ def main() -> int:
         return 0 if all_ok else 1
 
     print("=" * 98)
-    print("  STEAL & SURVIVE 2027 (v2.2.0-rc1) — 5-Archetype F2P Economy Simulation (1 / 7 / 30 / 90 Days)")
+    print("  STEAL & SURVIVE 2027 (v2.3.0-rc1) — 5-Archetype F2P Economy Simulation (1 / 7 / 30 / 90 Days)")
     print("  DISCLAIMER: Deterministic offline projection (CHF 0, 0% P2W, <=22% uncollected vault raid cap)")
     print("=" * 98)
     print(f"{'Archetype':<13} {'Day':>4} {'Energy Bal':>12} {'Total In':>12} {'Total Out':>12} {'Sink/Src':>9} {'Shards':>8} {'Prest':>6} {'Slots':>6}")

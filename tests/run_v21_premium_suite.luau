@@ -97,7 +97,7 @@ return function(MockRoblox, SourceBundle)
 	test("V21-01: Version 2.1.0-rc1, tutorial defaults & RC4 visual stability preserved", function()
 		local rbx = makeFreshEnv(true, 0)
 		local Constants = rbx.require(rbx.game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Constants"))
-		assertEq(Constants.GAME_VERSION, "2.2.0-rc1")
+		assertEq(Constants.GAME_VERSION, "2.3.0-rc1")
 		assertEq(Constants.VISUAL_STABILITY_MODE, true)
 		assertEq(Constants.DEFAULT_TUTORIAL_ARROW_ENABLED, true)
 		assertEq(Constants.TUTORIAL_GRADUATE_NAMETAG, "rift_graduate")
@@ -449,7 +449,7 @@ return function(MockRoblox, SourceBundle)
 			count += 1
 			assertEq(def.AssetId, nil, `AudioConfig.{k} AssetId must remain nil`)
 		end
-		assertEq(count, 24, "24 total royalty-free audio definitions")
+		assertEq(count, 36, "36 total royalty-free audio definitions")
 		for _, k in ipairs({ "tutorial_open", "tutorial_step", "tutorial_complete", "milestone_claim" }) do
 			assert(AudioConfig[k] ~= nil, `missing AudioConfig.{k}`)
 		end

@@ -1,5 +1,42 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[2.3.0-rc1]` — 2026-12-04 (`NEXT GENERATION VISUAL EXPERIENCE` — AAA-Welt, 4 Biome, 100 Kreaturen-Individualität, Evolutionen, 15-State-Animation, Kamera, Grafik-Profile & Branding)
+
+> **Status:** Pre-Release / Release Candidate (`852 / 852 PASS` in Luau `0.748` CLI VM, `0` Security-Errors/Warnings, `0` 3D-OBB-Überschneidungen). **Gate 10 (echte Roblox Studio visuelle Verifikation)** und **Gate 11 (echte Roblox Studio Multiplayer-Verifikation)** sind **`PENDING STUDIO VERIFICATION`**.
+
+### Neue `--!strict` Module (`+3` Produktivmodule + `1` Test-Suite → `87` `.luau`-Dateien, `75` eingebettete `.rbxlx`-Scripts)
+- **`src/shared/Config/ArtPalette.luau` (NEU, 375 Z., `luau-analyze --mode=strict` PASS):** Zentrale Art-Direction-Quelle (*Luminous Rift-Futurism 2027*) mit 6 Zonen-Paletten, 10 Kreaturen-Archetypen, 3 Grafik-Profilen (`LOW`/`MEDIUM`/`HIGH`) und offiziellen 2026-Roblox-Branding-Spezifikationen (`512×512`, `1920×1080 <= 3 MB`).
+- **`src/server/Services/WorldLandmarkBuilder.luau` (NEU, 598 Z.):** Prozedurale 3D-Welt-Erweiterung strikt nach RC4 Zero-Z-Fighting-Regeln (`0` Neon/ForceField/Glass, `0` OBB-Kollisionen, alle Teile `Anchored=true`):
+  - **Grand Market District & Creature Exhibition (`67.5°, r=88`)** mit 2 Marktständen, `SurfaceGui`-Schildern & 3 Ausstellungs-Podesten.
+  - **Upgrade Lab, Evolution Lab, Global Leaderboard Tower & Event Stage (`112.5°, r=88`)**.
+  - **3-stufiger Fountain Garden & Social Amphitheater (`247.5°, r=88`)** mit 4 Parkbäumen.
+  - **4 einzigartige Biom-Komplexe (`r=138`):** Solar Spire (5-stufige `Sandstone`-Pyramide + Solar-Array + Palmen), Cryo Vault (`Snow`-Deck + Research Lab + 4 Gletscher-Spires + Eis-Torbogen), Verdant Dome (`Grass`-Deck + Wasserfall-Klippe + Becken + 2 gigantische 3-stufige Bäume + Ruinenbogen), Void Caldera (`Basalt`-Deck + 3-stufiger Obsidian-Vulkan + `CrackedLava` + 2 Obelisken + 3 schwebende Basalt-Inseln).
+  - **PvP-Arena-Stadion (`292.5°, r=134`):** 2 dreistufige Zuschauertribünen, `SAFE PREP A/B`, symmetrische Deckung & Scoreboard (`OPT-IN • FAIR • NO P2W`).
+  - **Erhöhtes Gelände (`r=178`):** 8 Klippen-Plateaus, 8 begehbare 5-stufige Rampen (`step <= 1.2` Studs), 8 `WoodPlanks`-Himmelsbrücken mit Geländern & **4 geheime Erkundungs-Relikte** inkl. DE/EN-Hinweisen.
+- **`src/client/Controllers/CameraController.luau` (NEU, 162 Z.):** Optionale, komfortorientierte Kamera-Ansichten (`InspectCreature`, `PlayEvolutionShowcase`, `ShowcaseBase`, `PlayOptionalIntro`, `PlayVictoryPresentation`) mit garantierter Rückgabe an `Enum.CameraType.Custom` & `ReducedMotion`-Schutz.
+- **`tests/run_v23_visual_suite.luau` (NEU, 837 Z., `115` Tests):** Prüft ArtPalette, alle neuen Nexus-/Biom-/PvP-/Terrain-Strukturen, Base-Tier-Upgrades, 100 Kreaturen-Signaturen, Evolutionen, 15 Animations-States, 3-Band-Drosselung, Kamera, Grafik-Profile, Partikelbudgets, 4-Kanal-Audio, UI-Komponenten & Tutorial-Erhalt.
+
+### Erweiterte Kern-Systeme
+- **`BaseService.luau`:** Sichtbare architektonische Progression pro Etage (`Floor 1`: `BaseTierFin_1_L/R`, `Floor 2`: `BaseAdvancedCrest_2`, `Floor 3`: `BaseCitadelCrown_3` + `BaseCitadelSpire_3`).
+- **`CreatureModelBuilder.luau`:** Deterministische Individualitäts-Merkmale für alle **100** Arten (`SpeciesCheekMark`, `SpeciesTraitEar`, `SpeciesDorsalCrest`, `SpeciesTailOrnament`), dramatische `Mk.II`- & `Mk.III`-Evolutionen (Schulterpanzerung, Hörner, Flügelkämme, Orbital-Kristalle, Brustmedaillon) + `GetArchetype()` / `GetVisualSignature()`.
+- **`AnimationController.luau`:** Alle **15** Kreaturen-Animations-States + **3-Band-Distanz-Drosselung** (`ShouldStepAtDistance`: `1× / 0.5× / 0.25× / 0×`) + Profil-Cull-Radien (`105 / 165 / 235` Studs).
+- **`SoundController.luau` & `AudioConfig.luau` & `generate-audio.py`:** **4-Kanal-Audio-Mixer** (`Music`, `SFX`, `UI`, `Environment`), `SetBiomeAmbience(biomeId)` & **`+12` neue originale WAV-Dateien** (**`36` gesamt**, alle `AssetId = nil`).
+- **`AtmosphereController.luau` & `VisualEffectsController.luau`:** Explizite `LOW`/`MEDIUM`/`HIGH`-Grafik-Profile (adaptiv + manueller Override, RC4-Lighting bleibt geschützt) + **11 benannte One-Shot-VFX-Effekte** (`Rate = 0`, Budgets `12 / 28 / 48`, Lebensdauer `<= 1.1 s`).
+- **`Theme.luau`, `Components.luau`, `TutorialData.luau`, `init.client.luau`:** Spacing-/Typography-/Biome-Tokens, `CreateEvolutionCompareCard()`, `CreateGraphicsProfileStrip()`, `FirstFiveMinutes`-Blueprint & `visual_graphics_camera`-Guide.
+
+### Echte Vor-Release-Bugs gefunden & behoben durch die neuen Tests
+1. **`SoundController.Init()`:** Vom statischen Audit (`MISSING_CLIENT_METHOD`) nach 4-Kanal-Rewrite erkannt und sauber wiederhergestellt.
+2. **`VolcanoTier1 × MagmaFissureL/R` (0,3 Studs Überlappung):** Von `RC4-02` (3D SAT OBB) erkannt; Fissuren auf `len=6.4` bei `Z=-6.8` verschoben (`0` Überlappungen).
+3. **`AtmosphereController.SetGraphicsProfile`:** Rief nicht existierendes `SetLowGraphics` auf (gefunden durch `V23-105`) → korrigiert auf `SyncPreferences(...)`.
+4. **`BaseService.luau` Floor-Progression:** Verglich `f == floorLevel` (`nil`) statt `f == numFloors` (gefunden durch `V23-067`) → korrigiert; alle 8 Floor-3-Basen bestehen `RC4-02`.
+5. **`ASSET-MANIFEST.md`:** Byte-Größe für `thumbnail_6_crafting.png` aus Phase 6 korrigiert (`2,834,609` → exakt `2,834,236` B).
+
+### Branding & Dokumentation
+- **4 neue originale Konzept-Artworks** (`loading_screen_v23.png`, `creature_lineup_v23.png`, `event_banner_template_v23.png`, `social_banner_v23.png`) + **9 upload-fertige 2026-Roblox-Exporte** in `assets/marketing/roblox_ready/` (`512×512` PNGs, `1920×1080` JPGs `< 550 KB`).
+- **6 neue Dokumente:** `ART-DIRECTION.md`, `WORLD-DESIGN.md`, `CREATURE-DESIGN.md`, `GRAPHICS-OPTIMIZATION.md`, `UI-UX-GUIDELINES.md`, `STUDIO-VISUAL-TEST-GUIDE-DE.md` + 6 aktualisierte Dokumente.
+
+---
+
 ## `[2.2.0-rc1]` — 2026-12-05 (GLOBAL INFRASTRUCTURE EDITION — Multiplayer-Härtung, DataStore-Recovery, 1M-CCU-Modell & Dev-Diagnose)
 
 > **Status:** Pre-Release / Release Candidate (`737 / 737 PASS` in Luau `0.748` CLI VM, `0` Security-Errors/Warnings). **Gate 10 (echter Roblox Studio Solo + 2/4/8-Spieler-Test) ist `PENDING STUDIO VERIFICATION`. Keine Veröffentlichung auf Roblox ohne Nutzer-Zustimmung.**

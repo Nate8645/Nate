@@ -563,4 +563,89 @@ function VisualEffectsController.HandleServerEffect(effectType: string, payload:
 	end
 end
 
+-- v2.3.0-rc1: Controlled per-profile particle budget & readable named gameplay VFX
+local vfxProfile: "LOW" | "MEDIUM" | "HIGH" = "MEDIUM"
+local lastTriggeredEffect: string? = nil
+local lastBurstCount = 0
+
+local NAMED_EFFECT_SPECS: { [string]: { Count: number, Color: Color3, LifetimeMax: number, Label: string } } = {
+	creature_collect = { Count = 14, Color = Color3.fromRGB(76, 232, 255), LifetimeMax = 0.65, Label = "COLLECTED!" },
+	currency_collect = { Count = 10, Color = Color3.fromRGB(248, 206, 68), LifetimeMax = 0.45, Label = "+ENERGY" },
+	upgrade = { Count = 18, Color = Color3.fromRGB(82, 226, 152), LifetimeMax = 0.70, Label = "UPGRADED!" },
+	evolution = { Count = 36, Color = Color3.fromRGB(186, 108, 255), LifetimeMax = 0.95, Label = "EVOLVED!" },
+	rare_discovery = { Count = 42, Color = Color3.fromRGB(255, 214, 68), LifetimeMax = 1.05, Label = "RARE DISCOVERY!" },
+	quest_complete = { Count = 20, Color = Color3.fromRGB(72, 216, 148), LifetimeMax = 0.75, Label = "QUEST COMPLETE!" },
+	achievement = { Count = 24, Color = Color3.fromRGB(255, 204, 72), LifetimeMax = 0.85, Label = "ACHIEVEMENT!" },
+	prestige = { Count = 44, Color = Color3.fromRGB(142, 218, 255), LifetimeMax = 1.10, Label = "ASCENDED!" },
+	event_join = { Count = 16, Color = Color3.fromRGB(168, 98, 246), LifetimeMax = 0.65, Label = "EVENT JOINED!" },
+	defense_win = { Count = 22, Color = Color3.fromRGB(76, 224, 162), LifetimeMax = 0.75, Label = "BASE DEFENDED!" },
+	raid_win = { Count = 28, Color = Color3.fromRGB(255, 138, 86), LifetimeMax = 0.85, Label = "HEIST SUCCESS!" },
+}
+
+function VisualEffectsController.SetGraphicsProfile(profile: "LOW" | "MEDIUM" | "HIGH")
+	if profile == "LOW" or profile == "MEDIUM" or profile == "HIGH" then
+		vfxProfile = profile
+	end
+end
+
+function VisualEffectsController.GetParticleBudget(): number
+	if vfxProfile == "LOW" then
+		return Constants.PARTICLE_BUDGET_LOW
+	elseif vfxProfile == "HIGH" then
+		return Constants.PARTICLE_BUDGET_HIGH
+	end
+	return Constants.PARTICLE_BUDGET_MEDIUM
+end
+
+function VisualEffectsController.GetNamedEffectSpecs()
+	return NAMED_EFFECT_SPECS
+end
+
+function VisualEffectsController.GetLastTriggeredEffect(): (string?, number)
+	return lastTriggeredEffect, lastBurstCount
+end
+
+--- Spawns a single short, crisp, strictly budgeted one-shot burst (zero continuous flashing!).
+function VisualEffectsController.TriggerNamedEffect(effectName: string, pos: Vector3?, overrideColor: Color3?): number
+	local spec = NAMED_EFFECT_SPECS[effectName]
+	if not spec then
+		return 0
+	end
+	local budget = VisualEffectsController.GetParticleBudget()
+	local burst = math.min(spec.Count, budget)
+	lastTriggeredEffect = effectName
+	lastBurstCount = burst
+
+	local col = overrideColor or spec.Color
+	if pos then
+		local holder = Instance.new("Part")
+		holder.Name = `SS27_VFX_{effectName}`
+		holder.Size = Vector3.new(0.5, 0.5, 0.5)
+		holder.CFrame = CFrame.new(pos)
+		holder.Anchored = true
+		holder.CanCollide = false
+		holder.CanQuery = false
+		holder.Transparency = 1
+		holder.Parent = workspace
+
+		local pe = Instance.new("ParticleEmitter")
+		pe.Color = ColorSequence.new(col)
+		pe.Lifetime = NumberRange.new(0.2, spec.LifetimeMax)
+		pe.Speed = NumberRange.new(4, 10)
+		pe.SpreadAngle = Vector2.new(180, 180)
+		pe.Rate = 0 -- Strict one-shot burst only; NEVER infinite heavy loop!
+		pe.Enabled = false
+		pe.Parent = holder
+		pcall(function()
+			pe:Emit(burst)
+		end)
+		task.delay(spec.LifetimeMax + 0.35, function()
+			if holder and holder.Parent then
+				holder:Destroy()
+			end
+		end)
+	end
+	return burst
+end
+
 return VisualEffectsController

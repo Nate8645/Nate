@@ -614,12 +614,85 @@ local SYSTEMS: { SystemGuideEntry } = {
 		},
 		ColorRgb = { 98, 248, 214 },
 	},
+	{
+		Id = "visual_graphics_camera",
+		Icon = "🎨",
+		Title = {
+			de = "Grafik-Profile, Kamera & 4-Kanal-Audio",
+			en = "Graphics Profiles, Camera & 4-Channel Audio",
+		},
+		Summary = {
+			de = "Flüssig auf jedem Gerät (LOW / MEDIUM / HIGH) — inkl. reduzierter Bewegung & Inspektionskamera!",
+			en = "Smooth on every device (LOW / MEDIUM / HIGH) — with reduced motion & inspection camera!",
+		},
+		Bullets = {
+			{
+				de = "• 3 Grafik-Profile: LOW (Handy / GT 1030), MEDIUM (Standard), HIGH (Gaming-PC) + automatische FPS-Anpassung.",
+				en = "• 3 Graphics Profiles: LOW (Mobile / GT 1030), MEDIUM (Default), HIGH (Gaming PC) + adaptive FPS tuning.",
+			},
+			{
+				de = "• 4 getrennte Lautstärken: Musik, Effekte (SFX), Oberfläche (UI) & Biom-Umgebung unabhängig regelbar.",
+				en = "• 4 Independent Audio Channels: Music, Effects (SFX), Interface (UI) & Biome Ambience.",
+			},
+			{
+				de = "• Kamera-Komfort: Sanfte Evolutions- & Kreatur-Ansichten geben dir sofort die volle Steuerung zurück (Reduced Motion unterstützt).",
+				en = "• Camera Comfort: Smooth evolution & creature inspection views always restore full control immediately.",
+			},
+		},
+		ColorRgb = { 132, 206, 255 },
+	},
+}
+
+local FIRST_FIVE_MINUTES: {
+	{ WindowSec: number, Label: LocalizedText, Goal: LocalizedText }
+} = {
+	{
+		WindowSec = 10,
+		Label = { de = "0–10 Sek.", en = "0–10 sec" },
+		Goal = {
+			de = "Sicherer Spawn am Großen Nexus-Platz, Blick auf das Rift-Portal & sofortiges Zielbanner.",
+			en = "Safe spawn on Grand Nexus Plaza, clear Rift Portal sightline & immediate goal banner.",
+		},
+	},
+	{
+		WindowSec = 30,
+		Label = { de = "10–30 Sek.", en = "10–30 sec" },
+		Goal = {
+			de = "3D-Wegweiser führt dich direkt zur ersten wilden Kreatur — einsammeln mit [E] / Antippen.",
+			en = "3D guide arrow leads straight to your first wild creature — pick up with [E] / tap.",
+		},
+	},
+	{
+		WindowSec = 60,
+		Label = { de = "30–60 Sek.", en = "30–60 sec" },
+		Goal = {
+			de = "Kreatur in deiner persönlichen Basis platzieren & erste Energie-Belohnung kassieren!",
+			en = "Place creature in your personal HQ base & claim your first Energy reward!",
+		},
+	},
+	{
+		WindowSec = 180,
+		Label = { de = "Min. 2–3", en = "Min 2–3" },
+		Goal = {
+			de = "Erstes Upgrade (Tresor / Tempo / Schild) kaufen & 2.–3. Kreatur sammeln oder fusionieren.",
+			en = "Buy your first upgrade (Vault / Speed / Shield) & collect or fuse more creatures.",
+		},
+	},
+	{
+		WindowSec = 300,
+		Label = { de = "Min. 4–5", en = "Min 4–5" },
+		Goal = {
+			de = "Die 4 Biome, den Marktplatz, das Evolutions-Labor & optionale Freund-Partys entdecken!",
+			en = "Explore all 4 biomes, Market District, Evolution Lab & optional friend parties!",
+		},
+	},
 }
 
 local TutorialData = {
 	Chapters = CHAPTERS,
 	Controls = CONTROLS,
 	Systems = SYSTEMS,
+	FirstFiveMinutes = FIRST_FIVE_MINUTES,
 }
 
 function TutorialData.Pick(text: LocalizedText, locale: string?): string

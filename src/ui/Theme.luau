@@ -43,6 +43,33 @@ local Theme = {
 		Pill = UDim.new(1, 0),
 	},
 
+	-- v2.3.0-rc1: Cohesive spacing, typography & biome tokens (Luminous Rift-Futurism 2027)
+	Spacing = {
+		XS = 4,
+		SM = 8,
+		MD = 12,
+		LG = 18,
+		XL = 24,
+	},
+
+	TextSizes = {
+		Caption = 12,
+		Body = 14,
+		Subtitle = 16,
+		Title = 22,
+		Hero = 30,
+	},
+
+	BiomeColors = {
+		Nexus = Color3.fromRGB(54, 188, 224),
+		SolarSpire = Color3.fromRGB(248, 196, 56),
+		CryoVault = Color3.fromRGB(104, 212, 244),
+		VerdantDome = Color3.fromRGB(76, 216, 138),
+		VoidCaldera = Color3.fromRGB(184, 92, 236),
+		PvpArena = Color3.fromRGB(238, 92, 122),
+	},
+
+	MaxModalCoverage = 0.84, -- Prevents claustrophobic full-screen blocking on small displays
 	MinTouchSize = 48,
 }
 

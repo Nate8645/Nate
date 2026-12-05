@@ -168,6 +168,30 @@ def main() -> None:
     manifest.append(write_wav("tutorial_step.wav", synth_tone_seq([(0.0, 0.12, 523.3), (0.06, 0.14, 659.3), (0.12, 0.24, 987.8)], "bell")))
     manifest.append(write_wav("tutorial_complete.wav", synth_tone_seq([(0.0, 0.22, 523.3), (0.08, 0.24, 659.3), (0.16, 0.28, 784.0), (0.24, 0.34, 1046.5), (0.34, 0.58, 1318.5)], "bell")))
     manifest.append(write_wav("milestone_claim.wav", synth_tone_seq([(0.0, 0.15, 659.3), (0.07, 0.18, 880.0), (0.15, 0.22, 1174.7), (0.24, 0.38, 1318.5)], "bell")))
+    # Phase 7 (v2.3.0-rc1) — 12 additional original WAVs: 4 biome ambiences, 4 creature moods, 4 cinematic fanfares (total: 36 WAVs)
+    def synth_biome_pad(freqs, duration=4.0, amp=0.14):
+        n = int(SAMPLE_RATE * duration)
+        out = []
+        for i in range(n):
+            t = i / SAMPLE_RATE
+            lfo = 0.72 + 0.28 * math.sin(2.0 * math.pi * (t / duration))
+            s = sum(math.sin(2.0 * math.pi * f * t) for f in freqs) / max(1, len(freqs))
+            fade = min(1.0, i / (SAMPLE_RATE * 0.15), (n - 1 - i) / (SAMPLE_RATE * 0.15))
+            out.append(s * amp * lfo * fade)
+        return out
+
+    manifest.append(write_wav("ambient_solar_spire.wav", synth_biome_pad([220.0, 277.18, 329.63, 440.0], 4.0, 0.13)))
+    manifest.append(write_wav("ambient_cryo_vault.wav", synth_biome_pad([392.0, 493.88, 587.33, 783.99], 4.0, 0.11)))
+    manifest.append(write_wav("ambient_verdant_dome.wav", synth_biome_pad([261.63, 329.63, 392.0, 523.25], 4.0, 0.12)))
+    manifest.append(write_wav("ambient_void_caldera.wav", synth_biome_pad([110.0, 146.83, 164.81, 220.0], 4.0, 0.14)))
+    manifest.append(write_wav("creature_happy.wav", synth_tone_seq([(0.0, 0.08, 784.0), (0.06, 0.09, 987.8), (0.12, 0.15, 1174.7)], "bell")))
+    manifest.append(write_wav("creature_eat.wav", synth_tone_seq([(0.0, 0.06, 330.0), (0.07, 0.06, 440.0), (0.14, 0.09, 523.3)], "synth")))
+    manifest.append(write_wav("creature_sleep.wav", synth_tone_seq([(0.0, 0.26, 329.6), (0.18, 0.34, 261.6)], "bell")))
+    manifest.append(write_wav("creature_surprise.wav", synth_sweep(0.24, 480, 1320)))
+    manifest.append(write_wav("rare_discovery_fanfare.wav", synth_tone_seq([(0.0, 0.22, 523.3), (0.09, 0.24, 659.3), (0.18, 0.28, 784.0), (0.28, 0.32, 1046.5), (0.38, 0.62, 1568.0)], "bell")))
+    manifest.append(write_wav("evolution_cinematic.wav", synth_tone_seq([(0.0, 0.26, 261.6), (0.12, 0.26, 329.6), (0.24, 0.28, 392.0), (0.36, 0.32, 523.3), (0.48, 0.38, 659.3), (0.60, 0.68, 1046.5)], "synth")))
+    manifest.append(write_wav("base_tier_upgrade.wav", synth_tone_seq([(0.0, 0.18, 392.0), (0.10, 0.20, 493.9), (0.20, 0.24, 587.3), (0.30, 0.48, 784.0)], "synth")))
+    manifest.append(write_wav("event_victory_fanfare.wav", synth_tone_seq([(0.0, 0.18, 523.3), (0.10, 0.18, 659.3), (0.20, 0.18, 784.0), (0.30, 0.22, 1046.5), (0.44, 0.60, 1318.5)], "bell")))
 
     manifest_path = os.path.join(OUT_DIR, "MANIFEST.json")
     with open(manifest_path, "w", encoding="utf-8") as mf:

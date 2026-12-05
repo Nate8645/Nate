@@ -194,6 +194,102 @@
       "channels": 1,
       "durationSeconds": 0.66,
       "sizeBytes": 58256
+    },
+    {
+      "file": "assets/audio/ambient_solar_spire.wav",
+      "key": "ambient_solar_spire",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 4.0,
+      "sizeBytes": 352844
+    },
+    {
+      "file": "assets/audio/ambient_cryo_vault.wav",
+      "key": "ambient_cryo_vault",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 4.0,
+      "sizeBytes": 352844
+    },
+    {
+      "file": "assets/audio/ambient_verdant_dome.wav",
+      "key": "ambient_verdant_dome",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 4.0,
+      "sizeBytes": 352844
+    },
+    {
+      "file": "assets/audio/ambient_void_caldera.wav",
+      "key": "ambient_void_caldera",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 4.0,
+      "sizeBytes": 352844
+    },
+    {
+      "file": "assets/audio/creature_happy.wav",
+      "key": "creature_happy",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.31,
+      "sizeBytes": 27386
+    },
+    {
+      "file": "assets/audio/creature_eat.wav",
+      "key": "creature_eat",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.27,
+      "sizeBytes": 23858
+    },
+    {
+      "file": "assets/audio/creature_sleep.wav",
+      "key": "creature_sleep",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.56,
+      "sizeBytes": 49436
+    },
+    {
+      "file": "assets/audio/creature_surprise.wav",
+      "key": "creature_surprise",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.24,
+      "sizeBytes": 21212
+    },
+    {
+      "file": "assets/audio/rare_discovery_fanfare.wav",
+      "key": "rare_discovery_fanfare",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 1.04,
+      "sizeBytes": 91772
+    },
+    {
+      "file": "assets/audio/evolution_cinematic.wav",
+      "key": "evolution_cinematic",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 1.32,
+      "sizeBytes": 116468
+    },
+    {
+      "file": "assets/audio/base_tier_upgrade.wav",
+      "key": "base_tier_upgrade",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 0.82,
+      "sizeBytes": 72368
+    },
+    {
+      "file": "assets/audio/event_victory_fanfare.wav",
+      "key": "event_victory_fanfare",
+      "sampleRate": 44100,
+      "channels": 1,
+      "durationSeconds": 1.08,
+      "sizeBytes": 95300
     }
   ]
 }

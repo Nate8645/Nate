@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 simulate-scale.py
-STEAL & SURVIVE 2027 (v2.2.0-rc1 — GLOBAL INFRASTRUCTURE EDITION)
+STEAL & SURVIVE 2027 (v2.3.0-rc1 — NEXT GENERATION VISUAL EXPERIENCE)
 2026 Official Roblox Quota & Multi-Server Scalability Simulator (100 .. 1,000,000 CCU).
 
 Models against official 2026 Roblox platform documentation:
@@ -134,7 +134,7 @@ def main() -> int:
         return 0 if all_safe else 1
 
     print("=" * 116)
-    print("  STEAL & SURVIVE 2027 (v2.2.0-rc1) — 2026 Official Roblox Quota Scalability Model (100 .. 1,000,000 CCU)")
+    print("  STEAL & SURVIVE 2027 (v2.3.0-rc1) — 2026 Official Roblox Quota Scalability Model (100 .. 1,000,000 CCU)")
     print("  DISCLAIMER: Offline mathematical model (NOT verified live 1M CCU production traffic!)")
     print("=" * 116)
     print(

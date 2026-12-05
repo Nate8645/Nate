@@ -23,3 +23,5 @@
 - Ads/Zahlungen/Rueckerstattungen/kritische Shop-Aenderungen nur nach Nutzer-Freigabe.
 - Kostenlose/offene Technologien bevorzugen.
 - Keine erfundenen Daten. Blockaden ehrlich melden.
+
+> Aktueller Markenname: **Fauna Atelier** (Stand 2026-12-05, Phase 8). 5 Produkte + 4 Collections als Entwurf in Shopify wp63jj-qa.

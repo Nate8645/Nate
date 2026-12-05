@@ -62,3 +62,9 @@
 - Preise: 5000mAh 44.90 / 10000mAh 54.90 CHF. Einkauf (DSers) 19.32 / 20.97 CHF. Falscher Vergleichspreis (=Einkauf) entfernt (null).
 - DB vor Versand: 23.98 (53.4%) / 32.04 (58.4%). Versand=UNKNOWN → Netto-Marge PARTIAL. DSers-Lieferantenzuordnung BLOCKED (kein Tool).
 - Einkaufspreise/unitCost unverändert. Keine anderen Produkte/Preise berührt.
+
+## Phase 10.6 — Caelora MagGo Launch Readiness (2026-12-05)
+- Launch-Readiness-Doc erstellt (10 Prioritäten, LIVE/PARTIAL/BLOCKED).
+- BLOCKED (kein Tool/Session): DSers Versand+Lieferzeit, DSers Auto-Pricing-Schutz, Zertifikatsprüfung, echtes Videofootage.
+- PARTIAL: Netto-Marge nach Versand, PDP/Homepage-Theme, Checkout (nicht live getestet, keine Bestellungen).
+- Keine Veröffentlichung/Ads/Bestellung; keine anderen Produkte verändert; keine erfundenen Daten.

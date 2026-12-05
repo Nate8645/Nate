@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
-  "target_release": "3.0.0-rc2",
+  "target_release": "3.0.0-rc3",
   "codename": "GLOBAL LAUNCH 2027",
   "updated_utc": "2026-12-05",
   "branch": "arena/b75b80b7-nate",
@@ -103,10 +103,10 @@
       "track": "v3.0.0-launch",
       "priority": "P2",
       "owner_role": "Owner / CFO (#3)",
-      "title": "Decision gate: Expand beyond 16+ free tier to Roblox Kids & Select (ages 5-15) — requires ID verify, 2FA, 100 engaged plays, and EITHER 2-mo Roblox Plus/Premium OR 1,000 Robux refundable fee",
+      "title": "Decision gate: Expand beyond 16+ free tier to Roblox Kids & Select (ages 5-15) \u2014 requires ID verify, 2FA, 100 engaged plays, and EITHER 2-mo Roblox Plus/Premium OR 1,000 Robux refundable fee",
       "status": "HOLD_REQUIRES_COST_DECISION",
       "requires_human_approval": true,
-      "cost_note": "1,000 Robux refundable fee OR existing 2-mo Roblox Plus/Premium (OPTIONAL — 16+ tier is 0 Robux!)"
+      "cost_note": "1,000 Robux refundable fee OR existing 2-mo Roblox Plus/Premium (OPTIONAL \u2014 16+ tier is 0 Robux!)"
     },
     {
       "id": "LAUNCH-10",

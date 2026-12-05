@@ -1,0 +1,9 @@
+# Material for void_twisted_tree
+newmtl mat_void_twisted_tree
+Kd 0.514 0.320 0.688
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/void_obsidian_rune_ALB.png

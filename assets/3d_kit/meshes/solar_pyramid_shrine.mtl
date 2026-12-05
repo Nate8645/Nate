@@ -1,0 +1,9 @@
+# Material for solar_pyramid_shrine
+newmtl mat_solar_pyramid_shrine
+Kd 0.878 0.755 0.547
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/solar_sandstone_carved_ALB.png

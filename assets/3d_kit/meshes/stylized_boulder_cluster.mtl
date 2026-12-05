@@ -1,0 +1,9 @@
+# Material for stylized_boulder_cluster
+newmtl mat_stylized_boulder_cluster
+Kd 0.575 0.593 0.609
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/verdant_meadow_stone_ALB.png

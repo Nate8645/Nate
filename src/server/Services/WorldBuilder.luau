@@ -29,6 +29,7 @@ local Constants = require(Shared:WaitForChild("Constants"))
 local EventsConfig = require(Shared:WaitForChild("Config"):WaitForChild("Events"))
 local Seasons = require(Shared:WaitForChild("Config"):WaitForChild("Seasons"))
 local WorldLandmarkBuilder = require(script.Parent:WaitForChild("WorldLandmarkBuilder"))
+local WorldVisualRebuild = require(script.Parent:WaitForChild("WorldVisualRebuild"))
 
 export type PlotAnchor = {
 	Index: number,
@@ -176,14 +177,17 @@ local function setupAtmosphere()
 	local animLightOn = Constants.DEFAULT_LIGHTING_ANIMATIONS_ENABLED
 
 	if Constants.VISUAL_STABILITY_MODE and not animLightOn then
-		-- Clean, high-angle neutral daylight eliminates grazing-angle shadow acne & flicker
+		-- v3.0.0-rc3: Bright, warm-kissed sunlit daylight (Adopt Me / Pet Sim 99 feel!)
+		-- Static ClockTime = 14.0 eliminates grazing-angle shadow acne & preserves RC4-10.
 		Lighting.ClockTime = 14.0
-		Lighting.Brightness = 2.0
-		Lighting.Ambient = Color3.fromRGB(108, 118, 142)
-		Lighting.OutdoorAmbient = Color3.fromRGB(122, 134, 162)
-		Lighting.ColorShift_Top = Color3.fromRGB(0, 0, 0)
-		Lighting.ColorShift_Bottom = Color3.fromRGB(0, 0, 0)
-		Lighting.ExposureCompensation = 0.0
+		Lighting.Brightness = 2.65
+		Lighting.Ambient = Color3.fromRGB(144, 158, 176)
+		Lighting.OutdoorAmbient = Color3.fromRGB(160, 178, 204)
+		Lighting.ColorShift_Top = Color3.fromRGB(255, 246, 226)
+		Lighting.ColorShift_Bottom = Color3.fromRGB(182, 206, 228)
+		Lighting.EnvironmentDiffuseScale = 0.85
+		Lighting.EnvironmentSpecularScale = 0.65
+		Lighting.ExposureCompensation = 0.08
 		Lighting.GlobalShadows = true
 	else
 		Lighting.ClockTime = season.ClockTime
@@ -199,12 +203,12 @@ local function setupAtmosphere()
 	local atmo = Instance.new("Atmosphere")
 	atmo.Name = "SS27_Atmosphere"
 	if Constants.VISUAL_STABILITY_MODE and not animLightOn then
-		atmo.Density = 0.10
-		atmo.Offset = 0.25
-		atmo.Color = Color3.fromRGB(190, 210, 236)
-		atmo.Decay = Color3.fromRGB(120, 142, 178)
-		atmo.Glare = 0.0
-		atmo.Haze = 0.25
+		atmo.Density = 0.14
+		atmo.Offset = 0.22
+		atmo.Color = Color3.fromRGB(198, 226, 255)
+		atmo.Decay = Color3.fromRGB(118, 168, 234)
+		atmo.Glare = 0.25
+		atmo.Haze = 1.35
 	else
 		atmo.Density = 0.23
 		atmo.Offset = 0.18
@@ -248,30 +252,30 @@ local function buildCentralNexus(parent: Folder)
 	nexus.Name = "CentralNexus"
 	nexus.Parent = parent
 
-	-- SINGLE solid flat arena ground slab (420 x 12 x 420 SmoothPlastic Block, bottomY=-12, topY=0.0).
-	-- Only 2 top triangles -> optimal depth precision, zero Moire tiling, zero duplicate floor slab!
+	-- SINGLE solid flat arena ground slab (420 x 12 x 420 lush sunlit Grass, bottomY=-12, topY=0.0).
+	-- v3.0.0-rc3: Upgraded from cold dark-navy SmoothPlastic to vibrant sunlit meadow Grass!
 	makePart(
 		nexus,
 		"MainIslandSlab",
 		Vector3.new(420, 12, 420),
 		CFrame.new(0, -6, 0),
-		Color3.fromRGB(28, 36, 56),
-		Enum.Material.SmoothPlastic,
+		Color3.fromRGB(92, 178, 92),
+		Enum.Material.Grass,
 		Enum.PartType.Block,
 		true,
 		0,
 		false
 	)
 
-	-- 4 strictly exterior vertical side-edge trim beams (topY=-0.30, NEVER coplanar with topY=0.0!)
-	local rimColor = Color3.fromRGB(48, 182, 224)
+	-- 4 strictly exterior vertical side-edge limestone cliff-wall coping beams (topY=-0.30, NEVER coplanar!)
+	local rimColor = Color3.fromRGB(198, 190, 174)
 	makePart(
 		nexus,
 		"OuterRimNorth",
-		Vector3.new(420, 1.8, 1.6),
-		CFrame.new(0, -1.2, -210.85),
+		Vector3.new(420, 2.2, 1.8),
+		CFrame.new(0, -1.4, -210.95),
 		rimColor,
-		accentMat(),
+		Enum.Material.Limestone,
 		Enum.PartType.Block,
 		false,
 		0,
@@ -280,10 +284,10 @@ local function buildCentralNexus(parent: Folder)
 	makePart(
 		nexus,
 		"OuterRimSouth",
-		Vector3.new(420, 1.8, 1.6),
-		CFrame.new(0, -1.2, 210.85),
+		Vector3.new(420, 2.2, 1.8),
+		CFrame.new(0, -1.4, 210.95),
 		rimColor,
-		accentMat(),
+		Enum.Material.Limestone,
 		Enum.PartType.Block,
 		false,
 		0,
@@ -292,10 +296,10 @@ local function buildCentralNexus(parent: Folder)
 	makePart(
 		nexus,
 		"OuterRimEast",
-		Vector3.new(1.6, 1.8, 420),
-		CFrame.new(210.85, -1.2, 0),
+		Vector3.new(1.8, 2.2, 420),
+		CFrame.new(210.95, -1.4, 0),
 		rimColor,
-		accentMat(),
+		Enum.Material.Limestone,
 		Enum.PartType.Block,
 		false,
 		0,
@@ -304,21 +308,21 @@ local function buildCentralNexus(parent: Folder)
 	makePart(
 		nexus,
 		"OuterRimWest",
-		Vector3.new(1.6, 1.8, 420),
-		CFrame.new(-210.85, -1.2, 0),
+		Vector3.new(1.8, 2.2, 420),
+		CFrame.new(-210.95, -1.4, 0),
 		rimColor,
-		accentMat(),
+		Enum.Material.Limestone,
 		Enum.PartType.Block,
 		false,
 		0,
 		false
 	)
 
-	-- 3 cleanly stepped concentric Nexus plaza tiers (>= 0.45 studs separation, ZERO buried Neon/Glass discs!)
+	-- 3 cleanly stepped concentric Nexus plaza tiers in warm ivory Marble & Cobblestone (>= 0.45 studs separation!)
 	local tiers = {
-		{ d = 112, bottomY = 0.00, h = 0.50, color = Color3.fromRGB(38, 50, 82), curb = Color3.fromRGB(52, 198, 236), segs = 24, skipRoads = true },
-		{ d = 54, bottomY = 0.50, h = 0.45, color = Color3.fromRGB(31, 42, 72), curb = Color3.fromRGB(168, 92, 232), segs = 16, skipRoads = false },
-		{ d = 24, bottomY = 0.95, h = 0.45, color = Color3.fromRGB(42, 56, 94), curb = Color3.fromRGB(64, 218, 240), segs = 12, skipRoads = false },
+		{ d = 112, bottomY = 0.00, h = 0.50, color = Color3.fromRGB(234, 228, 216), mat = Enum.Material.Cobblestone, curb = Color3.fromRGB(240, 194, 68), segs = 24, skipRoads = true },
+		{ d = 54, bottomY = 0.50, h = 0.45, color = Color3.fromRGB(242, 238, 228), mat = Enum.Material.Marble, curb = Color3.fromRGB(48, 192, 224), segs = 16, skipRoads = false },
+		{ d = 24, bottomY = 0.95, h = 0.45, color = Color3.fromRGB(248, 246, 238), mat = Enum.Material.Marble, curb = Color3.fromRGB(244, 198, 72), segs = 12, skipRoads = false },
 	}
 	for i, tier in ipairs(tiers) do
 		makePart(
@@ -327,7 +331,7 @@ local function buildCentralNexus(parent: Folder)
 			Vector3.new(tier.h, tier.d, tier.d),
 			CFrame.new(0, tier.bottomY + tier.h * 0.5, 0) * CFrame.Angles(0, 0, math.rad(90)),
 			tier.color,
-			Enum.Material.SmoothPlastic,
+			tier.mat,
 			Enum.PartType.Cylinder,
 			true,
 			0,
@@ -583,33 +587,37 @@ local function buildBiomes(parent: Folder)
 		{
 			Name = "SolarSpire",
 			Center = BIOME_CENTERS.SolarSpire,
-			Ground = Color3.fromRGB(178, 124, 62),
-			Rock = Color3.fromRGB(132, 84, 42),
-			Accent = Color3.fromRGB(242, 192, 62),
+			Ground = Color3.fromRGB(234, 190, 116),
+			GroundMat = Enum.Material.Sandstone,
+			Rock = Color3.fromRGB(184, 130, 66),
+			Accent = Color3.fromRGB(246, 196, 58),
 			Style = "spire",
 		},
 		{
 			Name = "CryoVault",
 			Center = BIOME_CENTERS.CryoVault,
-			Ground = Color3.fromRGB(82, 142, 184),
-			Rock = Color3.fromRGB(134, 202, 236),
-			Accent = Color3.fromRGB(136, 228, 246),
+			Ground = Color3.fromRGB(218, 238, 250),
+			GroundMat = Enum.Material.Snow,
+			Rock = Color3.fromRGB(122, 198, 236),
+			Accent = Color3.fromRGB(98, 218, 246),
 			Style = "crystal",
 		},
 		{
 			Name = "VerdantDome",
 			Center = BIOME_CENTERS.VerdantDome,
-			Ground = Color3.fromRGB(48, 118, 82),
-			Rock = Color3.fromRGB(36, 84, 58),
-			Accent = Color3.fromRGB(78, 224, 148),
+			Ground = Color3.fromRGB(72, 174, 102),
+			GroundMat = Enum.Material.LeafyGrass,
+			Rock = Color3.fromRGB(124, 138, 126),
+			Accent = Color3.fromRGB(82, 228, 148),
 			Style = "mushroom",
 		},
 		{
 			Name = "VoidCaldera",
 			Center = BIOME_CENTERS.VoidCaldera,
-			Ground = Color3.fromRGB(58, 38, 92),
-			Rock = Color3.fromRGB(40, 26, 68),
-			Accent = Color3.fromRGB(198, 92, 238),
+			Ground = Color3.fromRGB(72, 52, 108),
+			GroundMat = Enum.Material.Basalt,
+			Rock = Color3.fromRGB(52, 38, 82),
+			Accent = Color3.fromRGB(204, 102, 244),
 			Style = "caldera",
 		},
 	}
@@ -622,14 +630,14 @@ local function buildBiomes(parent: Folder)
 		folder.Name = b.Name
 		folder.Parent = biomes
 
-		-- Single solid biome disc (no buried RimGlow cylinder underneath!)
+		-- Single solid PBR biome disc (Sandstone / Snow / LeafyGrass / Basalt — not flat plastic!)
 		makePart(
 			folder,
 			"GroundPad",
 			Vector3.new(padHeight, padDiameter, padDiameter),
 			CFrame.new(b.Center.X, padHeight * 0.5, b.Center.Z) * CFrame.Angles(0, 0, math.rad(90)),
 			b.Ground,
-			Enum.Material.SmoothPlastic,
+			b.GroundMat,
 			Enum.PartType.Cylinder,
 			true,
 			0,
@@ -936,8 +944,8 @@ local function buildPlotSpeedwaysAndAnchors(parent: Folder)
 			`PlotPad_{i}`,
 			Vector3.new(padW, 0.50, padD),
 			lookAtCenter * CFrame.new(0, -0.25, 0),
-			Color3.fromRGB(34, 46, 74),
-			Enum.Material.SmoothPlastic,
+			Color3.fromRGB(224, 218, 204),
+			Enum.Material.Limestone,
 			Enum.PartType.Block,
 			true,
 			0,
@@ -1044,14 +1052,14 @@ local function buildPlotSpeedwaysAndAnchors(parent: Folder)
 		local roadEnd = Vector3.new(math.cos(angle) * rInner, 0.20, math.sin(angle) * rInner)
 		local roadCF = CFrame.lookAt(roadMid, roadEnd)
 
-		-- Road surface: world Y in [0.00, 0.40] (+0.40 studs above MainIslandSlab)
+		-- Road surface: sunlit warm Cobblestone boulevard, world Y in [0.00, 0.40] (+0.40 above meadow Grass)
 		makePart(
 			roads,
 			`Road_{i}`,
 			Vector3.new(10.0, 0.40, roadLen),
 			roadCF,
-			Color3.fromRGB(42, 54, 86),
-			Enum.Material.SmoothPlastic,
+			Color3.fromRGB(218, 210, 194),
+			Enum.Material.Cobblestone,
 			Enum.PartType.Block,
 			true,
 			0,
@@ -1082,16 +1090,16 @@ local function buildPlotSpeedwaysAndAnchors(parent: Folder)
 			0,
 			false
 		)
-		-- 4 cleanly raised dashed lane markers resting ON TOP of Road (world Y in [0.40, 0.64], +0.24 separation!)
+		-- 4 cleanly raised ivory marble stepping pavers resting ON TOP of Road (world Y in [0.40, 0.64])
 		for dIdx = 1, 4 do
 			local zOff = -roadLen * 0.36 + (dIdx - 1) * (roadLen * 0.24)
 			makePart(
 				roads,
 				`RoadCenter_{i}_{dIdx}`,
-				Vector3.new(0.68, 0.24, 5.2),
+				Vector3.new(1.15, 0.24, 4.8),
 				roadCF * CFrame.new(0, 0.32, zOff),
-				Color3.fromRGB(214, 228, 248),
-				Enum.Material.SmoothPlastic,
+				Color3.fromRGB(246, 242, 232),
+				Enum.Material.Marble,
 				Enum.PartType.Block,
 				false,
 				0,
@@ -1836,6 +1844,12 @@ function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) 
 	-- v2.3.0-rc1: AAA Next-Gen World Expansion (Market District, Labs & Leaderboard,
 	-- Fountain Garden, 4 Distinct Biome Complexes, PvP Stadium, Elevated Terrain & Bridges)
 	WorldLandmarkBuilder.BuildAll(root)
+
+	-- v3.0.0-rc3: Ultimate Visual Rebuild (Surrounding sculpted Roblox Terrain ocean &
+	-- 4 biome horizon mountain ranges, volumetric Clouds, non-blocky multi-puff forests,
+	-- 3 WedgePart pitched-roof cozy buildings, 5 dedicated creature habitats, koi ponds,
+	-- arched timber bridges, streetlamps, flowerbeds, Welcome Entry Pergola & sky islands)
+	WorldVisualRebuild.BuildAll(root)
 
 	-- Deep, completely invisible catch net (topY = -25)
 	buildInvisibleCatchNet(root)

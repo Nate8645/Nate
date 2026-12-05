@@ -101,7 +101,7 @@ def main() -> int:
         "local v24Passed = runV24(MockRoblox, SourceBundle)\n"
         "local v25Passed = runV25(MockRoblox, SourceBundle)\n"
         "local v30Passed = runV30(MockRoblox, SourceBundle)\n"
-        'print(string.format("\\n[COMBINED TOTAL] %d baseline + %d v2.0 + %d v2.0-rc2 + %d v2.0-rc3 + %d v2.0-rc4 + %d v2.1.0-rc1 + %d v2.2.0-rc1 + %d v2.3.0-rc1 + %d v2.4.0-rc1 + %d v2.5.0-rc1 + %d v3.0.0-rc2 = %d PASSED (0 FAILED)", 55, v2Passed, rc2Passed, rc3Passed, rc4Passed, v21Passed, v22Passed, v23Passed, v24Passed, v25Passed, v30Passed, 55 + v2Passed + rc2Passed + rc3Passed + rc4Passed + v21Passed + v22Passed + v23Passed + v24Passed + v25Passed + v30Passed))\n',
+        'print(string.format("\\n[COMBINED TOTAL] %d baseline + %d v2.0 + %d v2.0-rc2 + %d v2.0-rc3 + %d v2.0-rc4 + %d v2.1.0-rc1 + %d v2.2.0-rc1 + %d v2.3.0-rc1 + %d v2.4.0-rc1 + %d v2.5.0-rc1 + %d v3.0.0-rc3 = %d PASSED (0 FAILED)", 55, v2Passed, rc2Passed, rc3Passed, rc4Passed, v21Passed, v22Passed, v23Passed, v24Passed, v25Passed, v30Passed, 55 + v2Passed + rc2Passed + rc3Passed + rc4Passed + v21Passed + v22Passed + v23Passed + v24Passed + v25Passed + v30Passed))\n',
         encoding="utf-8",
     )
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "3.0.0-rc2",
+  "version": "3.0.0-rc3",
   "updated_utc": "2026-12-05",
   "public_launch_allowed": false,
   "reason": "Mandatory real-world Gates 16-23 require Roblox Studio interactive testing, private publication, closed beta & explicit owner approval.",
@@ -106,28 +106,143 @@
     }
   ],
   "gates": [
-    { "id": 1,  "name": "Previous phases verified", "status": "PASS", "scope": "offline" },
-    { "id": 2,  "name": "Core gameplay verified", "status": "PASS", "scope": "offline" },
-    { "id": 3,  "name": "All 100 creature species preserved", "status": "PASS", "scope": "offline" },
-    { "id": 4,  "name": "Visual improvements implemented", "status": "PASS", "scope": "offline" },
-    { "id": 5,  "name": "Tutorial verified ([H] + anti-replay rewards)", "status": "PASS", "scope": "offline" },
-    { "id": 6,  "name": "Automated tests pass", "status": "PASS", "scope": "offline" },
-    { "id": 7,  "name": "Multiplayer simulations pass", "status": "PASS", "scope": "offline" },
-    { "id": 8,  "name": "DataStore simulations pass", "status": "PASS", "scope": "offline" },
-    { "id": 9,  "name": "Economy integrity verified", "status": "PASS", "scope": "offline" },
-    { "id": 10, "name": "Purchase security verified", "status": "PASS", "scope": "offline" },
-    { "id": 11, "name": "Security audit passes", "status": "PASS", "scope": "offline" },
-    { "id": 12, "name": "Geometry audit passes (RC4 zero Z-fighting)", "status": "PASS", "scope": "offline" },
-    { "id": 13, "name": "Export integrity verified (.rbxlx + SourceKit.zip)", "status": "PASS", "scope": "offline" },
-    { "id": 14, "name": "Branding assets prepared (concept art labeled)", "status": "PASS", "scope": "offline" },
-    { "id": 15, "name": "Marketing infrastructure prepared (CHF 0)", "status": "PASS", "scope": "offline" },
-    { "id": 16, "name": "Real Studio solo test passed", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
-    { "id": 17, "name": "Real Studio multiplayer test passed (2/4/8p)", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
-    { "id": 18, "name": "Private published experience verified", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
-    { "id": 19, "name": "Production data persistence verified", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
-    { "id": 20, "name": "Genuine product config & purchase verification (if monetization enabled)", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
-    { "id": 21, "name": "Closed beta completed", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
-    { "id": 22, "name": "No unresolved P0/P1 blockers", "status": "BLOCKED_BY_PENDING_REAL_TESTS", "scope": "real_world" },
-    { "id": 23, "name": "Owner explicitly approves public publication", "status": "PENDING_OWNER_APPROVAL", "scope": "real_world" }
+    {
+      "id": 1,
+      "name": "Previous phases verified",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 2,
+      "name": "Core gameplay verified",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 3,
+      "name": "All 100 creature species preserved",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 4,
+      "name": "Visual improvements implemented",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 5,
+      "name": "Tutorial verified ([H] + anti-replay rewards)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 6,
+      "name": "Automated tests pass",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 7,
+      "name": "Multiplayer simulations pass",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 8,
+      "name": "DataStore simulations pass",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 9,
+      "name": "Economy integrity verified",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 10,
+      "name": "Purchase security verified",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 11,
+      "name": "Security audit passes",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 12,
+      "name": "Geometry audit passes (RC4 zero Z-fighting)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 13,
+      "name": "Export integrity verified (.rbxlx + SourceKit.zip)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 14,
+      "name": "Branding assets prepared (concept art labeled)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 15,
+      "name": "Marketing infrastructure prepared (CHF 0)",
+      "status": "PASS",
+      "scope": "offline"
+    },
+    {
+      "id": 16,
+      "name": "Real Studio solo test passed",
+      "status": "PENDING_OWNER_VERIFICATION",
+      "scope": "real_world"
+    },
+    {
+      "id": 17,
+      "name": "Real Studio multiplayer test passed (2/4/8p)",
+      "status": "PENDING_OWNER_VERIFICATION",
+      "scope": "real_world"
+    },
+    {
+      "id": 18,
+      "name": "Private published experience verified",
+      "status": "PENDING_OWNER_VERIFICATION",
+      "scope": "real_world"
+    },
+    {
+      "id": 19,
+      "name": "Production data persistence verified",
+      "status": "PENDING_OWNER_VERIFICATION",
+      "scope": "real_world"
+    },
+    {
+      "id": 20,
+      "name": "Genuine product config & purchase verification (if monetization enabled)",
+      "status": "PENDING_OWNER_VERIFICATION",
+      "scope": "real_world"
+    },
+    {
+      "id": 21,
+      "name": "Closed beta completed",
+      "status": "PENDING_OWNER_VERIFICATION",
+      "scope": "real_world"
+    },
+    {
+      "id": 22,
+      "name": "No unresolved P0/P1 blockers",
+      "status": "BLOCKED_BY_PENDING_REAL_TESTS",
+      "scope": "real_world"
+    },
+    {
+      "id": 23,
+      "name": "Owner explicitly approves public publication",
+      "status": "PENDING_OWNER_APPROVAL",
+      "scope": "real_world"
+    }
   ]
 }

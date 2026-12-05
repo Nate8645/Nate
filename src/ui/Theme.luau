@@ -1,32 +1,33 @@
 --!strict
 --[[
 	Theme.luau
-	STEAL & SURVIVE 2027 — Cohesive 2027 Neon-Cyber UI Design System.
-	Optimized for crisp legibility on phones, tablets, desktops & consoles.
+	STEAL & SURVIVE 2027 (v3.0.0-rc3) — Cohesive "Sunlit Rift-Fantasy 2027" UI Design System.
+	Warm high-contrast sapphire-glass panels that pop cleanly over sunlit meadows, ivory marble,
+	golden dunes & snowy glaciers on phones, tablets, desktops & consoles.
 ]]
 
 local Theme = {
 	Colors = {
-		PanelBg = Color3.fromRGB(14, 19, 36),
-		PanelSurface = Color3.fromRGB(22, 30, 56),
-		PanelCard = Color3.fromRGB(28, 39, 72),
-		StrokeSoft = Color3.fromRGB(64, 96, 158),
-		StrokeCyan = Color3.fromRGB(48, 226, 255),
-		StrokeGold = Color3.fromRGB(255, 206, 58),
-		StrokeMagenta = Color3.fromRGB(232, 76, 255),
-		StrokeDanger = Color3.fromRGB(255, 76, 102),
-		StrokeSuccess = Color3.fromRGB(62, 238, 148),
+		PanelBg = Color3.fromRGB(22, 34, 58),
+		PanelSurface = Color3.fromRGB(30, 46, 76),
+		PanelCard = Color3.fromRGB(38, 58, 94),
+		StrokeSoft = Color3.fromRGB(108, 152, 214),
+		StrokeCyan = Color3.fromRGB(68, 224, 250),
+		StrokeGold = Color3.fromRGB(255, 210, 74),
+		StrokeMagenta = Color3.fromRGB(224, 114, 255),
+		StrokeDanger = Color3.fromRGB(255, 92, 116),
+		StrokeSuccess = Color3.fromRGB(74, 236, 154),
 
-		AccentCyan = Color3.fromRGB(38, 218, 255),
-		AccentGold = Color3.fromRGB(255, 202, 48),
-		AccentMagenta = Color3.fromRGB(204, 78, 255),
-		AccentEmerald = Color3.fromRGB(52, 230, 142),
-		AccentDanger = Color3.fromRGB(255, 68, 96),
-		AccentMuted = Color3.fromRGB(68, 82, 118),
+		AccentCyan = Color3.fromRGB(52, 214, 246),
+		AccentGold = Color3.fromRGB(252, 202, 62),
+		AccentMagenta = Color3.fromRGB(202, 102, 248),
+		AccentEmerald = Color3.fromRGB(62, 226, 144),
+		AccentDanger = Color3.fromRGB(248, 82, 106),
+		AccentMuted = Color3.fromRGB(82, 102, 140),
 
-		TextPrimary = Color3.fromRGB(246, 250, 255),
-		TextSecondary = Color3.fromRGB(168, 190, 224),
-		TextDark = Color3.fromRGB(12, 18, 34),
+		TextPrimary = Color3.fromRGB(252, 252, 248),
+		TextSecondary = Color3.fromRGB(194, 214, 242),
+		TextDark = Color3.fromRGB(18, 26, 46),
 	},
 
 	Fonts = {
@@ -37,9 +38,9 @@ local Theme = {
 	},
 
 	Radii = {
-		Small = UDim.new(0, 8),
-		Medium = UDim.new(0, 14),
-		Large = UDim.new(0, 20),
+		Small = UDim.new(0, 10),
+		Medium = UDim.new(0, 16),
+		Large = UDim.new(0, 22),
 		Pill = UDim.new(1, 0),
 	},
 

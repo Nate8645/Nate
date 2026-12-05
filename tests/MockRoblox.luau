@@ -317,6 +317,7 @@ local BASE_PART_CLASSES = {
 	MeshPart = true,
 	SpawnLocation = true,
 	WedgePart = true,
+	CornerWedgePart = true,
 }
 
 local function createInstance(className, name)
@@ -555,6 +556,30 @@ function MockRoblox.CreateEnvironment()
 		end
 	end
 	ws.Parent = gameObj
+	local terrain = createInstance("Terrain", "Terrain")
+	terrain._ops = {}
+	terrain.WaterColor = Color3Lib.fromRGB(12, 84, 92)
+	terrain.WaterReflectance = 0.25
+	terrain.WaterTransparency = 0.3
+	terrain.WaterWaveSize = 0.15
+	terrain.WaterWaveSpeed = 10
+	function terrain:Clear()
+		terrain._ops = {}
+	end
+	function terrain:FillBlock(cf, size, mat)
+		table.insert(terrain._ops, { kind = "block", cf = cf, size = size, mat = mat })
+	end
+	function terrain:FillBall(pos, radius, mat)
+		table.insert(terrain._ops, { kind = "ball", pos = pos, radius = radius, mat = mat })
+	end
+	function terrain:FillCylinder(cf, height, radius, mat)
+		table.insert(terrain._ops, { kind = "cylinder", cf = cf, height = height, radius = radius, mat = mat })
+	end
+	function terrain:FillWedge(cf, size, mat)
+		table.insert(terrain._ops, { kind = "wedge", cf = cf, size = size, mat = mat })
+	end
+	terrain.Parent = ws
+	ws.Terrain = terrain
 	services.Workspace = ws
 
 	local function makeService(name)

@@ -1,0 +1,9 @@
+# Material for solar_sun_obelisk
+newmtl mat_solar_sun_obelisk
+Kd 0.934 0.747 0.289
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/solar_sandstone_carved_ALB.png

@@ -1,0 +1,9 @@
+# Material for creature_habitat_nest
+newmtl mat_creature_habitat_nest
+Kd 0.589 0.645 0.611
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/verdant_meadow_stone_ALB.png

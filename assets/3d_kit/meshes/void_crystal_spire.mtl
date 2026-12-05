@@ -1,0 +1,9 @@
+# Material for void_crystal_spire
+newmtl mat_void_crystal_spire
+Kd 0.431 0.276 0.591
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/void_obsidian_rune_ALB.png

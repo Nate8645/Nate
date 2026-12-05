@@ -60,16 +60,16 @@ def cmd_validate(check_docs: bool = True) -> int:
     ckpts = load_json(CHECKPOINTS_PATH)
     blk = load_json(BLOCKERS_PATH)
 
-    assert queue["target_release"] == "3.0.0-rc2", f"unexpected target_release: {queue['target_release']}"
+    assert queue["target_release"] == "3.0.0-rc3", f"unexpected target_release: {queue['target_release']}"
     assert queue["authorized_budget_chf"] == 0, "Free-first CHF 0 policy violated!"
     assert queue["persistent_24_7_daemon"] is False, "Must not falsely claim 24/7 daemon!"
     assert queue["auto_publish_enabled"] is False, "Auto-publish must remain disabled!"
     assert len(queue["tasks"]) >= 10, "Expected launch & post-launch tasks"
 
-    assert ckpts["current_checkpoint"] == "v3.0.0-rc2"
-    assert len(ckpts["checkpoints"]) == 12, "Expected all 12 checkpoints (Phases 1-10 + final-rc + rc2 hotfix)"
+    assert ckpts["current_checkpoint"] == "v3.0.0-rc3"
+    assert len(ckpts["checkpoints"]) == 13, "Expected all 13 checkpoints (Phases 1-10 + final-rc + rc2 hotfix + rc3 visual rebuild)"
 
-    assert blk["version"] == "3.0.0-rc2"
+    assert blk["version"] == "3.0.0-rc3"
     assert len(blk["gates"]) == 23, f"Expected 23 release acceptance gates, got {len(blk['gates'])}"
 
     # Guarantee public_launch_allowed stays false while any P0/P1 blocker is OPEN
@@ -90,7 +90,7 @@ def cmd_validate(check_docs: bool = True) -> int:
             raise AssertionError(f"Missing required Studio OS / Phase 10 docs: {', '.join(missing)}")
 
     print(
-        f"[studio-ops] OK — v3.0.0-rc2 (CHF 0, auto_publish=false, 24/7_daemon=false), "
+        f"[studio-ops] OK — v3.0.0-rc3 (CHF 0, auto_publish=false, 24/7_daemon=false), "
         f"{len(queue['tasks'])} queued tasks, {len(ckpts['checkpoints'])} checkpoints, "
         f"{offline_pass}/23 gates PASS ({pending} pending real-world/owner), {len(open_p0_p1)} open P0/P1 blockers."
     )

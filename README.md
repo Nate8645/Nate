@@ -1,16 +1,17 @@
-# STEAL & SURVIVE 2027 — `v3.0.0-rc2` (`CREATURE PERFORMANCE HOTFIX`)
+# STEAL & SURVIVE 2027 — `v3.0.0-rc3` (`ULTIMATE VISUAL REBUILD`)
 
-> **Release Candidate Status:** **Pre-Release Hotfix (`RC2_HOTFIX`)** · **`15 / 23` automatisierte Gates `PASS`** · **`1,186 / 1,186` Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: `CHF 0`**  
-> ✅ `v3.0.0-final-rc` bestand **8/8 Basis-Gameplay-Checks** im echten Roblox Studio; `v3.0.0-rc2` behebt die dort gemeldete ruckelige/unnatürliche Kreaturen-Bewegung (`RenderStepped` + `BulkMoveTo` + Client-Interpolation + artikulierte Animation + Frustum-Culling + GPU-LOD + Studio-Perf-Overlay `PERF [F8]`).  
-> ⚠️ **Gates 16–23** (*Studio Re-Test, Multiplayer, Private Publish, Live-DataStore, optionale Testkäufe, Closed Beta & explizite Owner-Freigabe*) stehen auf **`PENDING OWNER VERIFICATION`**.
+> **Release Candidate Status:** **Pre-Release (`RC3_VISUAL_REBUILD`)** · **`15 / 23` automatisierte Gates `PASS`** · **`1,201 / 1,201` Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: `CHF 0`**  
+> 🎨 **`v3.0.0-rc3` („Sunlit Rift-Fantasy 2027“):** Kompletter visueller Umbau — **`2,649` sichtbare World-Parts** (`+1,856` neu, `0` 3D-OBB-Overlaps, `0` `Neon`/`ForceField`/`Glass`), **`92` native `workspace.Terrain`-Ops** (Türkis-Ozean, Strände, 4 Biome-Gebirgsketten) + volumetrische `Clouds`, **69 Multi-Puff-Bäume & Riesenpilze**, **3 Satteldach-Gebäude (`WedgePart`)**, **5 Kreaturen-Habitate**, **6 Teiche & 5 Bogenbrücken**, **32 Laternen**, **45 Blumenbeete**, plus **`assets/3d_kit/`** (**24 originale `.glb`+`.obj`+`.mtl` 3D-Meshes**, **20 nahtlose PBR-PNGs** `_ALB/_NOR/_RGH/_MTL`, **7 Keyframe-Clips** & `scripts/blender_export_fbx.py`). Alle **100 Spezies** & `rc2`-Creature-Perf-Fixes erhalten! Siehe **`VISUAL-REBUILD-DESIGN-BIBLE.md`**.  
+> ⚠️ **Gates 16–23** (*Studio Visual- & Perf-Test, Multiplayer, Private Publish, Live-DataStore, optionale Testkäufe, Closed Beta & explizite Owner-Freigabe*) stehen auf **`PENDING OWNER VERIFICATION`**.
 
 ---
 
-## Direkter Download (`v3.0.0-rc2` — `CREATURE PERFORMANCE HOTFIX`)
+## Direkter Download (`v3.0.0-rc3` — `ULTIMATE VISUAL REBUILD`)
 
-- **Roblox Studio Place (`.rbxlx`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc2/releases/StealAndSurvive2027.rbxlx`
-- **Komplettes SourceKit (`.zip`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc2/releases/StealAndSurvive2027-SourceKit.zip`
-- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v3.0.0-rc2`
+- **Roblox Studio Place (`.rbxlx`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc3/releases/StealAndSurvive2027.rbxlx`
+- **Komplettes SourceKit (`.zip`, inkl. `assets/3d_kit/`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc3/releases/StealAndSurvive2027-SourceKit.zip`
+- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v3.0.0-rc3`
+- **Visual Design Bible & 38-Tool-Evaluation:** [`VISUAL-REBUILD-DESIGN-BIBLE.md`](VISUAL-REBUILD-DESIGN-BIBLE.md)
 
 ---
 

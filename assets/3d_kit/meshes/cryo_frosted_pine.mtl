@@ -1,0 +1,9 @@
+# Material for cryo_frosted_pine
+newmtl mat_cryo_frosted_pine
+Kd 0.554 0.651 0.639
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/cryo_glacier_ice_ALB.png

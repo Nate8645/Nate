@@ -1,7 +1,7 @@
-# PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-rc2`)
+# PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-rc3`)
 
-> **Persistentes technisches Projektgedächtnis** für `Nate8645/Nate` · Branch: **`arena/b75b80b7-nate`** · Stand: **`2026-12-05`**  
-> **Aktuelles Ziel:** **`v3.0.0-rc2` (`CREATURE PERFORMANCE HOTFIX`)** — Hotfix nach echtem Roblox-Studio-Test von `v3.0.0-final-rc` (`8/8` Basis-Checks PASS, ruckelige Kreaturen-Bewegung behoben). **Budget `CHF 0`, `auto_publish = false`, `persistent_24_7_daemon = false`.**
+> **Persistentes technisches Projektgedächtnis** für `Nate8645/Nate` · Branch: **`arena/b75b80b7-nate`** · Stand: **`2026-12-04`**  
+> **Aktuelles Ziel:** **`v3.0.0-rc3` (`ULTIMATE VISUAL REBUILD`)** — Sunlit Rift-Fantasy 2027 Welt-Redesign (`2,649` Parts, `92` native `Terrain`-Ops, volumetrische `Clouds`, 69 Bäume, 3 Satteldach-Gebäude, 5 Habitate, 6 Teiche, 5 Brücken) + `assets/3d_kit/` (24 `.glb`+`.obj`+`.mtl` Meshes, 20 PBR-PNGs, 7 Keyframe-Clips, `blender_export_fbx.py`). **Budget `CHF 0`, `auto_publish = false`, `persistent_24_7_daemon = false`.**
 
 ---
 
@@ -20,7 +20,8 @@
 | 9 | `v2.5.0-rc1` | `675ad9ea` | 1,106 | `PENDING` | Highlights, Anti-Abuse-Invites, 2P/4P-Koop, 10 Live-Events, **13 Locales** (`+pl`) + CSV, 6 Konzept-Thumbnails |
 | **10** | `v3.0.0-rc1` | `2402bde4` | 1,166 | `PENDING` | `LiveOps.MinClientVersion`-Fix, saubere Live-Shop-UI, 60-Rollen Studio-OS, 23 Gates |
 | **Final** | `v3.0.0-final-rc` | `4f5fd208` | 1,171 | `8/8 PASS (Anim choppy)` | Kill-Switches, Highlight/Analytics Live-Wiring; Studio-Bugreport: Kreaturen-Bewegung ruckelig |
-| **Hotfix** | **`v3.0.0-rc2`** | *HEAD* | **1,186** | **`PENDING RE-TEST`** | **Creature Performance Hotfix: `RenderStepped`, `BulkMoveTo`, Zero 4-Hz-`PivotTo`, Artikulation, Frustum/GPU-LOD, `PERF [F8]`** |
+| **Hotfix** | `v3.0.0-rc2` | `3c1322b1` | 1,186 | `PENDING` | Creature Performance Hotfix: `RenderStepped`, `BulkMoveTo`, Zero 4-Hz-`PivotTo`, Artikulation, Frustum/GPU-LOD, `PERF [F8]` |
+| **Visual** | **`v3.0.0-rc3`** | *HEAD* | **1,201** | **`PENDING RE-TEST`** | **Ultimate Visual Rebuild: Sunlit Rift-Fantasy 2027, `92` Terrain-Ops + `Clouds`, `+1,856` Parts (`2,649` gesamt), `24` `.glb`/`.obj` Meshes + `20` PBR-PNGs + Blender-Script** |
 
 ---
 

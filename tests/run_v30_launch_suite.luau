@@ -97,8 +97,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	-- =========================================================================
 	-- GROUP A: Release Config & LiveOps Phase-10 Fixes (V30-001..010)
 	-- =========================================================================
-	test("V30-001: GAME_VERSION is 3.0.0-rc2", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc2")
+	test("V30-001: GAME_VERSION is 3.0.0-rc3", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc3")
 	end)
 	test("V30-002: RELEASE_CODENAME is GLOBAL LAUNCH 2027", function()
 		assertEq(Constants.RELEASE_CODENAME, "GLOBAL LAUNCH 2027")
@@ -111,9 +111,9 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local snap = LiveOpsService.GetSnapshot()
 		assertEq(snap.MinClientVersion, Constants.GAME_VERSION)
 	end)
-	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc2 build", function()
+	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc3 build", function()
 		LiveOpsService.ResetForTesting()
-		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc2"), false)
+		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc3"), false)
 	end)
 	test("V30-006: LiveOps NeedsMigration returns true for older v2.5.0-rc1 build", function()
 		LiveOpsService.ResetForTesting()
@@ -1113,12 +1113,145 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertTrue(totalMs < 2000, `Unexpectedly slow 40-creature VM benchmark: {totalMs} ms`)
 	end)
 
+	-- =========================================================================
+	-- GROUP J: v3.0.0-rc3 Ultimate Visual Rebuild & Terrain Suite (V30-081..095)
+	-- =========================================================================
+	local v3Env = MockRoblox.CreateEnvironment()
+	v3Env.mountSourceTree(SourceBundle)
+	local v3Srv = v3Env.game:GetService("ServerScriptService"):WaitForChild("Server"):WaitForChild("Services")
+	local v3Shared = v3Env.game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+	local v3WB = v3Env.require(v3Srv:WaitForChild("WorldBuilder"))
+	local v3RebuildMod = v3Env.require(v3Srv:WaitForChild("WorldVisualRebuild"))
+	local v3Upgrades = v3Env.require(v3Shared:WaitForChild("Config"):WaitForChild("Upgrades"))
+	local v3Root = v3WB.Build(nil)
+	local v3Folder = v3Root:FindFirstChild("WorldVisualRebuild_v3")
+	local v3Stats = v3RebuildMod.GetStats()
+
+	test("V30-081: WorldVisualRebuild_v3 container built inside SS27_World with >= 1,500 parts", function()
+		assertTrue(v3Folder ~= nil, "WorldVisualRebuild_v3 exists")
+		assertTrue(v3Stats.TotalParts >= 1500, `expected >= 1500 parts, got {v3Stats.TotalParts}`)
+	end)
+
+	test("V30-082: MainIslandSlab upgraded from dark navy SmoothPlastic to lush sunlit Grass", function()
+		local slab = v3Root:FindFirstChild("CentralNexus"):FindFirstChild("MainIslandSlab")
+		assertTrue(slab ~= nil, "MainIslandSlab exists")
+		assertEq(slab.Material, v3Env.Enum.Material.Grass, "MainIslandSlab material must be Grass")
+		assertTrue(slab.Color.G > slab.Color.B and slab.Color.G > 0.55, "MainIslandSlab green meadow tint")
+	end)
+
+	test("V30-083: NexusRing_1..3 upgraded to bright Marble & Cobblestone (no dark navy plastic)", function()
+		local cn = v3Root:FindFirstChild("CentralNexus")
+		local r1 = cn:FindFirstChild("NexusRing_1")
+		local r2 = cn:FindFirstChild("NexusRing_2")
+		local r3 = cn:FindFirstChild("NexusRing_3")
+		assertEq(r1.Material, v3Env.Enum.Material.Cobblestone, "NexusRing_1 Cobblestone")
+		assertEq(r2.Material, v3Env.Enum.Material.Marble, "NexusRing_2 Marble")
+		assertEq(r3.Material, v3Env.Enum.Material.Marble, "NexusRing_3 Marble")
+		assertTrue(r2.Color.R > 0.85 and r2.Color.G > 0.85, "bright sunlit ivory marble")
+	end)
+
+	test("V30-084: All 8 Speedways (Road_1..8) & PlotPad_1..8 upgraded to Cobblestone / Limestone", function()
+		local sp = v3Root:FindFirstChild("Speedways")
+		for i = 1, 8 do
+			local rd = sp:FindFirstChild(`Road_{i}`)
+			local pp = sp:FindFirstChild(`PlotPad_{i}`)
+			assertEq(rd.Material, v3Env.Enum.Material.Cobblestone, `Road_{i} Cobblestone`)
+			assertEq(pp.Material, v3Env.Enum.Material.Limestone, `PlotPad_{i} Limestone`)
+		end
+	end)
+
+	test("V30-085: All 4 Biome GroundPads use unique PBR materials (Sandstone/Snow/LeafyGrass/Basalt)", function()
+		local bm = v3Root:FindFirstChild("Biomes")
+		assertEq(bm:FindFirstChild("SolarSpire"):FindFirstChild("GroundPad").Material, v3Env.Enum.Material.Sandstone, "Solar")
+		assertEq(bm:FindFirstChild("CryoVault"):FindFirstChild("GroundPad").Material, v3Env.Enum.Material.Snow, "Cryo")
+		assertEq(bm:FindFirstChild("VerdantDome"):FindFirstChild("GroundPad").Material, v3Env.Enum.Material.LeafyGrass, "Verdant")
+		assertEq(bm:FindFirstChild("VoidCaldera"):FindFirstChild("GroundPad").Material, v3Env.Enum.Material.Basalt, "Void")
+	end)
+
+	test("V30-086: Native workspace.Terrain sculpted with >= 80 ocean/beach/mountain operations", function()
+		local ws = v3Env.game:GetService("Workspace")
+		assertTrue(ws.Terrain ~= nil, "Terrain exists")
+		assertTrue(v3Stats.TerrainOps >= 80, `expected >= 80 Terrain ops, got {v3Stats.TerrainOps}`)
+		assertTrue(#ws.Terrain._ops >= 80, "Terrain._ops recorded")
+	end)
+
+	test("V30-087: Volumetric Roblox Clouds instance created under workspace.Terrain", function()
+		local ws = v3Env.game:GetService("Workspace")
+		local clouds = ws.Terrain:FindFirstChild("SS27_SkyClouds")
+		assertTrue(clouds ~= nil and v3Stats.HasClouds, "SS27_SkyClouds created")
+	end)
+
+	test("V30-088: >= 60 non-blocky stylized biome trees & giant spotted toadstools built", function()
+		assertTrue(v3Stats.TreesBuilt >= 60, `expected >= 60 trees, got {v3Stats.TreesBuilt}`)
+	end)
+
+	test("V30-089: 3 cozy pitched-roof stylized buildings built using real WedgePart sloped roofs", function()
+		assertEq(v3Stats.BuildingsBuilt, 3, "3 stylized buildings")
+		local bldgs = v3Folder:FindFirstChild("StylizedBuildings")
+		assertTrue(bldgs:FindFirstChild("CreatureNurseryBoutique") ~= nil, "Nursery")
+		assertTrue(bldgs:FindFirstChild("ExplorersGuildHall") ~= nil, "Guild Hall")
+		assertTrue(bldgs:FindFirstChild("RiftCafeGazebo") ~= nil, "Rift Cafe")
+		local wedges = 0
+		for _, d in ipairs(bldgs:GetDescendants()) do
+			if d.ClassName == "WedgePart" then
+				wedges += 1
+			end
+		end
+		assertTrue(wedges >= 6, `expected >= 6 roof WedgeParts, got {wedges}`)
+	end)
+
+	test("V30-090: All 5 worlds have dedicated Creature Habitats built", function()
+		assertEq(v3Stats.HabitatsBuilt, 5, "5 habitats (1 per world)")
+		local hf = v3Folder:FindFirstChild("CreatureHabitatsAndPonds")
+		for _, hName in ipairs({ "NexusSanctuaryHabitat", "VerdantGrottoHabitat", "VoidCraterHabitat", "CryoGlacierHabitat", "SolarOasisHabitat" }) do
+			assertTrue(hf:FindFirstChild(hName) ~= nil, hName)
+		end
+	end)
+
+	test("V30-091: Decorative ponds (>= 6) & arched timber bridges (>= 5) built", function()
+		assertTrue(v3Stats.PondsBuilt >= 6, `ponds={v3Stats.PondsBuilt}`)
+		assertTrue(v3Stats.BridgesBuilt >= 5, `bridges={v3Stats.BridgesBuilt}`)
+	end)
+
+	test("V30-092: Streetlamps (32), flowerbeds (>= 40), boulders (>= 15) & crystals (>= 8) built", function()
+		assertEq(v3Stats.StreetlampsBuilt, 32, "32 streetlamps")
+		assertTrue(v3Stats.FlowerbedsBuilt >= 40, `flowerbeds={v3Stats.FlowerbedsBuilt}`)
+		assertTrue(v3Stats.BouldersBuilt >= 15, `boulders={v3Stats.BouldersBuilt}`)
+		assertTrue(v3Stats.CrystalsBuilt >= 8, `crystals={v3Stats.CrystalsBuilt}`)
+	end)
+
+	test("V30-093: Grand WelcomeEntryPergola built on Central Nexus with readable signage", function()
+		local perg = v3Folder:FindFirstChild("WelcomeEntryPergola")
+		assertTrue(perg ~= nil, "WelcomeEntryPergola exists")
+		assertTrue(perg:FindFirstChild("PergolaHeader") ~= nil, "PergolaHeader exists")
+	end)
+
+	test("V30-094: ZERO Neon/ForceField/Glass, 100% Anchored & CanTouch=false inside WorldVisualRebuild_v3", function()
+		for _, d in ipairs(v3Folder:GetDescendants()) do
+			if d:IsA("BasePart") then
+				assertTrue(d.Anchored == true, `unanchored part: {d.Name}`)
+				assertTrue(d.CanTouch == false, `CanTouch should be false for perf: {d.Name}`)
+				assertTrue(d.Material ~= v3Env.Enum.Material.Neon, `banned Neon: {d.Name}`)
+				assertTrue(d.Material ~= v3Env.Enum.Material.ForceField, `banned ForceField: {d.Name}`)
+				assertTrue(d.Material ~= v3Env.Enum.Material.Glass, `banned Glass: {d.Name}`)
+			end
+		end
+	end)
+
+	test("V30-095: Warm sunlit daylight preserves static ClockTime=14.0 & starter base uses Sunlit Sanctuary palette", function()
+		local lt = v3Env.game:GetService("Lighting")
+		assertEq(lt.ClockTime, 14.0, "static midday ClockTime=14.0")
+		assertTrue(lt.Brightness >= 2.5, "vibrant sunlit brightness")
+		assertEq(v3Upgrades.Themes.neon_cyber.Name, "Sunlit Sanctuary", "bright starter villa theme")
+		assertTrue(v3Upgrades.Themes.neon_cyber.WallColor[1] >= 220, "bright sunlit starter walls")
+	end)
+
 	print(string.format("[V30 LAUNCH SUITE] %d passed, %d failed", passed, failed))
 	if failed > 0 then
 		for _, line in ipairs(failures) do
 			print(line)
 		end
-		error(`v3.0.0-rc2 launch suite had {failed} failure(s)`)
+		error(`v3.0.0-rc3 launch suite had {failed} failure(s)`)
 	end
 	return passed
 end

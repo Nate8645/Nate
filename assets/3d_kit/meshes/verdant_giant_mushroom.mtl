@@ -1,0 +1,9 @@
+# Material for verdant_giant_mushroom
+newmtl mat_verdant_giant_mushroom
+Kd 0.926 0.742 0.723
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/verdant_meadow_stone_ALB.png

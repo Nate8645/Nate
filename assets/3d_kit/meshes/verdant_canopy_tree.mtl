@@ -1,0 +1,9 @@
+# Material for verdant_canopy_tree
+newmtl mat_verdant_canopy_tree
+Kd 0.395 0.676 0.388
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/verdant_meadow_stone_ALB.png

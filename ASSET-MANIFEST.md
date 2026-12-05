@@ -1,6 +1,6 @@
-# ASSET MANIFEST — STEAL & SURVIVE 2027 (`v2.3.0-rc1`)
+# ASSET MANIFEST — STEAL & SURVIVE 2027 (`v3.0.0-rc3`)
 
-**Budget:** CHF 0 · **Lizenz:** 100 % originale prozedurale Audio-Dateien, Luau-3D-Geometrie & originale Konzept-/Promo-Artworks (keine kopierten/urheberrechtlich geschützten Inhalte).  
+**Budget:** CHF 0 · **Lizenz:** 100 % originale prozedurale 3D-Meshes (`CC0-1.0` / first-party via `trimesh`), nahtlose PBR-Texturen (`_ALB/_NOR/_RGH/_MTL`), Audio-Dateien, Luau-3D-Geometrie & originale Konzept-/Promo-Artworks (keine kopierten/urheberrechtlich geschützten Inhalte).  
 **Korrektur aus Phase 6:** `thumbnail_6_crafting.png` Byte-Größe korrigiert (`2,834,236` Bytes exakt, zuvor Tippfehler `2,834,609`).
 
 ---
@@ -9,7 +9,11 @@
 
 | Kategorie | Anzahl | Format | Upload-Status auf Roblox |
 |---|---:|---|---|
-| **3D-Welt, Biome, Basen & 100 Kreaturen** | 100 Arten + 8 Basen + 4 Biome + Nexus | Prozedurales Luau (`Part`/`Cylinder`) | Eingebettet in `.rbxlx` (**keine** externen Blender-`.fbx`/`.glb`-Meshes — Blender nicht verfügbar) |
+| **3D-Welt, Terrain, Biome, Basen & 100 Kreaturen** | `2,649` World-Parts + `92` `Terrain`-Ops + `100` Arten + `8` Basen | Natives Roblox Luau (`Terrain`, `Clouds`, `WedgePart`, `Ball`, `SpecialMesh`, `Cylinder`, `Block`) | **Eingebettet in `.rbxlx`** (baut bei `F5` sofort automatisch auf!) |
+| **Modulares 3D-Asset-Kit (`assets/3d_kit/meshes/`)** | **24** Modelle (`9,282` Tris, `5,125` Verts) | **`.glb` (glTF 2.0) + `.obj` + `.mtl`** (`trimesh 5.2.2`, `CC0-1.0`) | **IMPORT PENDING** — `.glb` direkt via *Roblox Studio → Import 3D* importierbar; optionales `.blend`/`.fbx` per `scripts/blender_export_fbx.py` |
+| **Nahtlose PBR-Texturen (`assets/3d_kit/textures/`)** | **20** Maps (**5** Sets × 4 Kanäle) | `256×256` PNG (`_ALB`, `_NOR`, `_RGH`, `_MTL`) | **UPLOAD PENDING** — bereit für `SurfaceAppearance` / `MaterialVariant` (keine erfundenen `rbxassetid://`!) |
+| **Keyframe-Animationen (`assets/3d_kit/animations/`)** | **7** Clips (`idle`, `walking`, `running`, `flying`, `following`, `celebration`, `sleeping`) | JSON (`creature_keyframe_clips.json`) | Importierbar in Blender via `scripts/blender_export_fbx.py` |
+| **Offline-Software-Vorschauen (`assets/3d_kit/previews/`)** | **3** PNGs (`modular_kit_overview`, `pbr_materials_sheet`, `world_map_topdown_render`) | PNG *(Offline-Rasterizer — KEINE Roblox-Studio-Screenshots!)* | Lokale QA-Inspektionsbilder |
 | **Originale Audio-Dateien (`assets/audio/`)** | **36** (`24` bestehend + `12` neu) | WAV (PCM, 16-bit, `3,450,718 B` Ordner) | **UPLOAD PENDING** (`AssetId = nil` in `AudioConfig.luau` — keine erfundenen IDs!) |
 | **Full-Res Konzept-/Branding-PNGs (`assets/marketing/`)** | **18** (`14` bestehend + `4` neu) | PNG (`1024×1024` / `1376×768`) | **UPLOAD PENDING** — *originale Konzept-Artworks, KEINE In-Game-Screenshots!* |
 | **Roblox-Ready 2026 Exporte (`assets/marketing/roblox_ready/`)** | **9** *(NEU)* | `512×512` PNG & `1920×1080` JPG (`< 3 MB`) | **UPLOAD PENDING** — exakt passend zu offiziellen 2026 Roblox-Creator-Hub-Maßen! |

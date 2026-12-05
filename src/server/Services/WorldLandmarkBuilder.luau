@@ -81,6 +81,46 @@ local function stackBox(
 	return p
 end
 
+-- v3.0.0-rc3: Organic rounded Ball/ellipsoid helper for non-blocky canopies, shrubs & busts!
+local function stackBall(
+	parent: Instance,
+	name: string,
+	sx: number,
+	sy: number,
+	sz: number,
+	baseCF: CFrame,
+	localX: number,
+	bottomY: number,
+	localZ: number,
+	color: Color3,
+	material: Enum.Material,
+	castShadow: boolean?
+): Part
+	local d = math.max(sx, sy, sz)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Shape = Enum.PartType.Ball
+	p.Size = Vector3.new(d, d, d)
+	p.CFrame = baseCF * CFrame.new(localX, bottomY + sy * 0.5, localZ)
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanTouch = false
+	p.CanQuery = false
+	p.CastShadow = if castShadow == nil then false else castShadow
+	p.Color = color
+	p.Material = material
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	if d > 0.001 then
+		local sm = Instance.new("SpecialMesh")
+		sm.MeshType = Enum.MeshType.Sphere
+		sm.Scale = Vector3.new(sx / d, sy / d, sz / d)
+		sm.Parent = p
+	end
+	p.Parent = parent
+	return p
+end
+
 local function addSignBoard(
 	parentPart: Part,
 	face: Enum.NormalId,
@@ -206,18 +246,21 @@ local function buildMarketAndExhibition(root: Folder)
 		local baseH = if i == 2 then 2.1 else 1.5
 		stackBox(folder, `ExhibitionPlinth_{i}`, 3.6, baseH, 3.6, cf, px, 0.56, -3.6, slateCol, Enum.Material.Granite, true, true)
 		local cap = stackBox(folder, `ExhibitionCap_{i}`, 3.1, 0.36, 3.1, cf, px, 0.56 + baseH, -3.6, plinthCols[i], Enum.Material.Metal, true, false)
-		-- Stylized geometric holographic creature trophy figure resting cleanly on cap
+		-- Stylized sculpted rounded creature trophy figure resting cleanly on cap (v3.0.0-rc3)
 		local figY = 0.56 + baseH + 0.36
-		stackBox(folder, `ExhibitionBody_{i}`, 1.7, 1.8, 1.5, cf, px, figY, -3.6, plinthCols[i], Enum.Material.SmoothPlastic, false, false)
-		stackBox(folder, `ExhibitionHead_{i}`, 1.3, 1.2, 1.3, cf, px, figY + 1.8, -3.6, Color3.fromRGB(240, 246, 255), Enum.Material.SmoothPlastic, false, false)
-		stackBox(folder, `ExhibitionCrest_{i}`, 0.45, 0.75, 0.45, cf, px, figY + 3.0, -3.6, goldCol, Enum.Material.Metal, false, false)
+		stackBall(folder, `ExhibitionBody_{i}`, 1.9, 1.9, 1.7, cf, px, figY, -3.6, plinthCols[i], Enum.Material.SmoothPlastic, true)
+		stackBall(folder, `ExhibitionHead_{i}`, 1.5, 1.35, 1.45, cf, px, figY + 1.65, -3.6, Color3.fromRGB(246, 250, 255), Enum.Material.SmoothPlastic, false)
+		stackBall(folder, `ExhibitionCrest_{i}`, 0.72, 0.95, 0.52, cf, px, figY + 2.85, -3.6, goldCol, Enum.Material.Metal, false)
 		addSignBoard(cap, Enum.NormalId.Front, plinthLabels[i], "EXHIBITION", plinthCols[i])
 	end
 
-	-- Corner ornamental botanical planters (cleanly spaced, zero overlap!)
+	-- Corner ornamental botanical planters with lush organic flower bushes (v3.0.0-rc3)
 	for _, cx in ipairs({ -11.8, 11.8 }) do
-		stackBox(folder, `MarketPlanter_{cx > 0 and "R" or "L"}`, 2.6, 1.1, 2.6, cf, cx, 0.56, -7.8, slateCol, Enum.Material.Concrete, true, false)
-		stackBox(folder, `MarketShrub_{cx > 0 and "R" or "L"}`, 2.0, 1.6, 2.0, cf, cx, 1.66, -7.8, greenCol, Enum.Material.LeafyGrass, false, false)
+		local tag = if cx > 0 then "R" else "L"
+		stackBox(folder, `MarketPlanter_{tag}`, 2.8, 1.1, 2.8, cf, cx, 0.56, -7.8, Color3.fromRGB(198, 192, 178), Enum.Material.Limestone, true, false)
+		stackBall(folder, `MarketShrub_{tag}`, 2.9, 2.2, 2.9, cf, cx, 1.55, -7.8, greenCol, Enum.Material.LeafyGrass, false)
+		stackBall(folder, `MarketBloomA_{tag}`, 0.68, 0.68, 0.68, cf, cx - 0.8, 3.15, -7.5, Color3.fromRGB(255, 212, 82), Enum.Material.SmoothPlastic, false)
+		stackBall(folder, `MarketBloomB_{tag}`, 0.62, 0.62, 0.62, cf, cx + 0.75, 3.05, -8.1, Color3.fromRGB(252, 146, 182), Enum.Material.SmoothPlastic, false)
 	end
 end
 
@@ -301,14 +344,15 @@ local function buildFountainAndSocialGarden(root: Folder)
 		stackBox(folder, `SocialBenchRow_{row}`, 14.0 - row * 1.4, h, 1.6, cf, 0, 0.58, zPos, woodCol, Enum.Material.WoodPlanks, true, false)
 	end
 
-	-- 4 Stylized Park Trees in corner grass beds
+	-- 4 Stylized Park Trees in corner grass beds (rounded multi-puff canopies, v3.0.0-rc3!)
 	for _, sx in ipairs({ -10.4, 10.4 }) do
 		for _, sz in ipairs({ -7.4, 7.4 }) do
 			local tag = `{sx > 0 and "R" or "L"}_{sz > 0 and "B" or "F"}`
 			stackBox(folder, `GardenBed_{tag}`, 4.2, 0.55, 4.2, cf, sx, 0.58, sz, grassCol, Enum.Material.Grass, true, false)
-			stackBox(folder, `GardenTrunk_{tag}`, 1.1, 4.2, 1.1, cf, sx, 1.13, sz, Color3.fromRGB(118, 84, 56), Enum.Material.Wood, true, true)
-			stackBox(folder, `GardenCanopy1_{tag}`, 4.2, 2.2, 4.2, cf, sx, 5.33, sz, grassCol, Enum.Material.LeafyGrass, false, true)
-			stackBox(folder, `GardenCanopy2_{tag}`, 2.8, 1.6, 2.8, cf, sx, 7.53, sz, Color3.fromRGB(98, 212, 134), Enum.Material.LeafyGrass, false, false)
+			stackBox(folder, `GardenTrunk_{tag}`, 1.0, 4.4, 1.0, cf, sx, 1.13, sz, Color3.fromRGB(118, 84, 56), Enum.Material.Wood, true, true)
+			stackBall(folder, `GardenCanopy1_{tag}`, 5.2, 3.6, 5.2, cf, sx, 4.9, sz, grassCol, Enum.Material.LeafyGrass, true)
+			stackBall(folder, `GardenCanopy2_{tag}`, 3.8, 2.9, 3.8, cf, sx + 0.6, 7.2, sz - 0.4, Color3.fromRGB(112, 218, 134), Enum.Material.LeafyGrass, false)
+			stackBall(folder, `GardenBlossom_{tag}`, 2.6, 2.2, 2.6, cf, sx - 1.4, 6.0, sz + 0.9, Color3.fromRGB(252, 168, 202), Enum.Material.LeafyGrass, false)
 		end
 	end
 end
@@ -351,10 +395,10 @@ local function buildBiomeExpansions(root: Folder)
 			local tag = if side > 0 then "R" else "L"
 			stackBox(sf, `SolarPanelPedestal_{tag}`, 2.0, 3.2, 2.0, cf, side, 0.66, -2.5, Color3.fromRGB(72, 62, 52), Enum.Material.Metal, true, false)
 			stackBox(sf, `SolarPanelMirror_{tag}`, 4.6, 0.48, 3.8, cf, side, 3.86, -2.5, gold, Enum.Material.Metal, false, true)
-			-- Desert Oasis Palm behind panel
-			stackBox(sf, `SolarPalmTrunk_{tag}`, 1.1, 6.2, 1.1, cf, side, 0.66, 6.5, Color3.fromRGB(132, 96, 62), Enum.Material.Wood, true, true)
-			stackBox(sf, `SolarPalmFronds_{tag}`, 5.2, 1.1, 5.2, cf, side, 6.86, 6.5, palm, Enum.Material.LeafyGrass, false, false)
-			stackBox(sf, `SolarPalmCrown_{tag}`, 2.6, 0.9, 2.6, cf, side, 7.96, 6.5, Color3.fromRGB(94, 186, 98), Enum.Material.LeafyGrass, false, false)
+			-- Desert Oasis Palm behind panel (rounded frond puffs + crown, v3.0.0-rc3!)
+			stackBox(sf, `SolarPalmTrunk_{tag}`, 1.0, 6.4, 1.0, cf, side, 0.66, 6.5, Color3.fromRGB(138, 96, 58), Enum.Material.WoodPlanks, true, true)
+			stackBall(sf, `SolarPalmFronds_{tag}`, 6.8, 1.8, 6.8, cf, side, 6.5, 6.5, palm, Enum.Material.Grass, true)
+			stackBall(sf, `SolarPalmCrown_{tag}`, 3.8, 1.6, 3.8, cf, side, 7.7, 6.5, Color3.fromRGB(118, 206, 104), Enum.Material.Grass, false)
 		end
 	end
 
@@ -416,13 +460,13 @@ local function buildBiomeExpansions(root: Folder)
 		-- Plunge pool cleanly in front of stream (Z = -2.4)
 		stackBox(vf, "WaterfallBasinRim", 10.6, 0.60, 6.4, cf, 0, 0.64, -2.4, ruin, Enum.Material.Pebble, true, false)
 		stackBox(vf, "WaterfallBasinWater", 9.0, 0.36, 4.8, cf, 0, 1.24, -2.4, water, Enum.Material.Ice, false, false)
-		-- Twin Giant Multi-Canopy Fantasy Trees (X = ±11.2, Z = 2.0)
+		-- Twin Giant Multi-Canopy Fantasy Trees (rounded lush cloud puffs, v3.0.0-rc3!)
 		for _, side in ipairs({ -11.2, 11.2 }) do
 			local tag = if side > 0 then "R" else "L"
-			stackBox(vf, `GiantTreeTrunk_{tag}`, 2.2, 8.8, 2.2, cf, side, 0.64, 2.0, bark, Enum.Material.Wood, true, true)
-			stackBox(vf, `GiantTreeCanopy1_{tag}`, 7.6, 2.8, 7.6, cf, side, 9.44, 2.0, grass, Enum.Material.LeafyGrass, false, true)
-			stackBox(vf, `GiantTreeCanopy2_{tag}`, 5.4, 2.4, 5.4, cf, side, 12.24, 2.0, leafBright, Enum.Material.LeafyGrass, false, true)
-			stackBox(vf, `GiantTreeCanopy3_{tag}`, 3.0, 1.6, 3.0, cf, side, 14.64, 2.0, Color3.fromRGB(134, 232, 152), Enum.Material.LeafyGrass, false, false)
+			stackBox(vf, `GiantTreeTrunk_{tag}`, 2.0, 9.0, 2.0, cf, side, 0.64, 2.0, bark, Enum.Material.Wood, true, true)
+			stackBall(vf, `GiantTreeCanopy1_{tag}`, 9.4, 4.8, 9.4, cf, side, 8.6, 2.0, grass, Enum.Material.LeafyGrass, true)
+			stackBall(vf, `GiantTreeCanopy2_{tag}`, 6.8, 4.2, 6.8, cf, side - 1.2, 11.8, 1.2, leafBright, Enum.Material.LeafyGrass, true)
+			stackBall(vf, `GiantTreeCanopy3_{tag}`, 4.6, 3.4, 4.6, cf, side + 1.4, 13.8, 2.8, Color3.fromRGB(134, 232, 152), Enum.Material.LeafyGrass, false)
 		end
 		-- Overgrown Ancient Stone Ruin Arch (X = -8.5, Z = -7.6)
 		stackBox(vf, "RuinPillarL", 1.8, 4.8, 1.8, cf, -10.8, 0.64, -7.6, ruin, Enum.Material.Cobblestone, true, false)

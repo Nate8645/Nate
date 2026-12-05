@@ -1,5 +1,36 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[3.0.0-rc3]` — 2026-12-04 (`ULTIMATE VISUAL REBUILD` — Sunlit Rift-Fantasy 2027 World, Native Roblox Terrain, 3D Modular Kit & Seamless PBR Pipeline)
+
+> **Trigger:** Owner Roblox Studio feedback that the game still felt like an early prototype (too empty, too blocky, visually inconsistent, lacking professional 3D assets). Note: prompt mentioned attached screenshots, though none were delivered in message context; prompt truncated at `"Use commercially permitted"`.  
+> **Status:** Pre-Release (`RELEASE_CHANNEL = "RC3_VISUAL_REBUILD"`, **`1,201 / 1,201` Tests PASS (`0` failed)**, **`0` Security Errors / `0` Warnings**, **`0` 3D OBB Overlaps**, **`0` Coplanar Top Faces**, **`0` `Neon`/`ForceField`/`Glass`**). Live Roblox Studio GPU verification (`F5`) remains **`PENDING OWNER VERIFICATION`**.
+
+### In-Engine Roblox Visual Transformation (`releases/StealAndSurvive2027.rbxlx` — auto-built on `F5`)
+- **New Modular World Service (`src/server/Services/WorldVisualRebuild.luau`, `+1,856` parts → `2,649` total visible world parts):**
+  - **92 Native `workspace.Terrain` Sculpting Ops + Volumetric `Clouds`:** Sparkling turquoise ocean moat (`WaterColor=(36,188,224)`), bright sandy ocean bed, shoreline beaches & rocky coves, 4 diagonal archipelago atolls, **4 towering themed biome horizon mountain ranges** (*Solar Spire Sandstone Mesas & Dunes*, *Cryo Vault Snow/Glacier Alpine Peaks*, *Verdant Dome Emerald Highland Cliffs*, *Void Caldera Basalt & CrackedLava Ridge*), plus volumetric `SS27_SkyClouds`.
+  - **69 Non-Blocky Stylized Biome Trees & Giant Spotted Toadstools:** Multi-puff overlapping rounded `PartType.Ball` + `SpecialMesh(Sphere)` canopies across 6 species (*Meadow, Sakura, Oasis Date Palm, Frosted Alpine Pine, Giant Fantasy Willow, Twisted Obsidian Void Tree*) + 3 spotted toadstool mushrooms (zero Z-fighting!).
+  - **3 Cozy Pitched-Roof Stylized Buildings (`WedgePart` sloped roofs!):** *Creature Nursery Boutique* (`ClayRoofTiles`), *Explorer Guild Hall* (`Slate`), *Rift Café & Lounge* (`ClayRoofTiles`) — with recessed sky-tinted windows, sills, flower window boxes, awnings, chimneys, porch lanterns & `SurfaceGui` signage.
+  - **5 Dedicated World Creature Habitats** (*Nexus Meadow, Solar Oasis, Cryo Glacier, Verdant Grotto, Void Crater*), filling all 4 previously barren 420×420 corners + central garden pocket.
+  - **6 Sparkling Decorative Ponds & 5 Arched Timber Bridges** (with lily pads & pink lotus blossoms), **32 ornate wrought-iron streetlamps**, **16 cozy wooden park benches**, **45 colorful flowerbeds**, **15 boulder clusters**, **8 crystal geode clusters**, **Grand `WelcomeEntryPergola`**, **8 fluffy 3D sky clouds**, and **4 floating corner mini-islands**.
+- **Material & Daylight Transformation (`WorldBuilder.luau`, `WorldLandmarkBuilder.luau`, `Upgrades.luau`, `Theme.luau`):**
+  - `MainIslandSlab`: dark navy `SmoothPlastic (28,36,56)` → lush sunlit **`Enum.Material.Grass (92,178,92)`** + `Limestone` perimeter coping.
+  - `NexusRing_1..3`: dark navy plastic → sunlit ivory **`Cobblestone`/`Marble`** with gold-brass & cerulean trim.
+  - `Road_1..8` & `PlotPad_1..8`: dark navy plastic → warm **`Cobblestone`** boulevards w/ ivory **`Marble`** pavers + **`Limestone`** base foundations.
+  - `Biomes/*/GroundPad`: 4 distinct PBR materials (**`Sandstone`**, **`Snow`**, **`LeafyGrass`**, **`Basalt`**).
+  - Starter base theme (`neon_cyber` ID preserved for save compatibility) renamed **`"Sunlit Sanctuary"`** (`RGB(232,228,218)` floor, `RGB(244,241,234)` walls, turquoise & gold trim).
+  - `WorldLandmarkBuilder.luau`: replaced cube canopies/shrubs/statues (`MarketShrub`, `GardenCanopy`, `SolarPalm`, `GiantTreeCanopy`, `ExhibitionBody/Head/Crest`) with sculpted `PartType.Ball` + `SpecialMesh(Sphere)` keeping 100% of existing part names.
+  - Lighting: bright warm sunlit daylight (`Brightness=2.65`, `Ambient=(144,158,176)`, `OutdoorAmbient=(160,178,204)`, `ColorShift_Top=(255,246,226)`, `EnvironmentDiffuseScale=0.85`, `EnvironmentSpecularScale=0.65`) while preserving static `ClockTime=14.0` and zero bloom flicker (`RC4-07`/`RC4-10`).
+  - `Theme.luau`: warm high-contrast sapphire-glass UI palette (`PanelBg=(22,34,58)`, larger pill/card radii `10/16/22`).
+
+### Real Procedural 3D Asset & PBR Pipeline (`assets/3d_kit/` — `CHF 0`, CC0-1.0 / First-Party Original)
+- **`scripts/generate-3d-assets.py`** (powered by **`trimesh 5.2.2`**, **`numpy 2.4.6`**, **`Pillow 13.0.0`**): generated **24 modular low-poly UV-mapped 3D meshes** (`9,282` tris, `5,125` verts) in **both `.glb` (glTF 2.0, natively accepted by Roblox Studio 3D Importer) and `.obj` + `.mtl`**, **20 seamless PBR `.png` maps** (`5` sets × `_ALB/_NOR/_RGH/_MTL`), **7 skeletal keyframe animation clips** (`creature_keyframe_clips.json`), automated `kit-manifest.json`, and 2 offline Z-sorted software previews.
+- **`scripts/blender_export_fbx.py`:** Ready-to-run optional Blender 3.6+/4.x batch exporter for local `.blend` & `.fbx` generation (with Principled BSDF PBR wiring & rigged action baking).
+- **`scripts/render-world-preview.py`:** Live Luau VM orthographic top-down world projection (`world_map_topdown_render.png`).
+- **Research & Tool Evaluation (`VISUAL-REBUILD-DESIGN-BIBLE.md`):** 8 top Roblox games visual study (principles only, zero IP copying), **38 live-verified free GitHub repos & CC0 asset libraries**, transparent 18-role Art Department single-agent pass log, and 1-click Roblox Studio 3D Importer guide.
+- **Regression Tests (`tests/run_v30_launch_suite.luau`):** `+15` tests (`V30-081..095`) → **`1,201 / 1,201 PASS`**, preserving all `100` creature species & `v3.0.0-rc2` performance fixes (`BulkMoveTo` VM bench: `102.20 ms` / `1.703 ms/frame`).
+
+---
+
 ## `[3.0.0-rc2]` — 2026-12-05 (`CREATURE PERFORMANCE HOTFIX` — Echter Studio-Bugfix: Butterweiche Kreaturen-Bewegung, `BulkMoveTo`, Artikulation, GPU-LOD & Studio-Perf-Overlay)
 
 > **Auslöser:** Realer Roblox-Studio-Playtest von `v3.0.0-final-rc` (`4f5fd208`). Alle **8 Basis-Gameplay-Checks bestanden**, jedoch war die **Kreaturen-Bewegung sichtbar ruckelig, abgehackt und unnatürlich**.  

@@ -1,0 +1,9 @@
+# Material for cryo_ice_arch
+newmtl mat_cryo_ice_arch
+Kd 0.717 0.895 0.973
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/cryo_glacier_ice_ALB.png

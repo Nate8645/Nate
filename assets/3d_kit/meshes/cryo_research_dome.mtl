@@ -1,0 +1,9 @@
+# Material for cryo_research_dome
+newmtl mat_cryo_research_dome
+Kd 0.710 0.838 0.888
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/cryo_glacier_ice_ALB.png

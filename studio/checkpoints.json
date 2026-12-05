@@ -2,19 +2,115 @@
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
   "branch": "arena/b75b80b7-nate",
-  "current_checkpoint": "v3.0.0-rc2",
+  "current_checkpoint": "v3.0.0-rc3",
   "checkpoints": [
-    { "tag": "v0.9.0-rc1", "phase": 1, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Core gameplay foundation" },
-    { "tag": "v1.0.0-rc2", "phase": 2, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Core loop expansion" },
-    { "tag": "v2.0.0-rc1", "phase": 3, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "100 creatures, cross-server shards, crafting, clans" },
-    { "tag": "v2.0.0-rc4", "phase": 4, "commit": "232ee0dd", "tests_passed": 604, "status": "PUBLISHED_TAG", "studio_verified": true, "note": "Last build verified interactively inside real Roblox Studio (zero Z-fighting)" },
-    { "tag": "v2.1.0-rc1", "phase": 5, "commit": "735d7d43", "tests_passed": 622, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "6-chapter tutorial ([H]), milestones, 24 WAVs" },
-    { "tag": "v2.2.0-rc1", "phase": 6, "commit": "5ea2a030", "tests_passed": 737, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Multiplayer infrastructure, Studio-isolated DataStore, server health" },
-    { "tag": "v2.3.0-rc1", "phase": 7, "commit": "f5912208", "tests_passed": 852, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "AAA visual landmarks, 4 biomes, PvP arena, 15-state anim, 36 WAVs" },
-    { "tag": "v2.4.0-rc1", "phase": 8, "commit": "84e61e09", "tests_passed": 979, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "21 fair products (ID=0), atomic HandleReceipt rollback, VIP lounge" },
-    { "tag": "v2.5.0-rc1", "phase": 9, "commit": "675ad9ea", "tests_passed": 1106, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Highlights, anti-abuse invites, 2P/4P co-op, 10 campaigns, 13-lang CSV, 6 concept thumbs" },
-    { "tag": "v3.0.0-rc1", "phase": 10, "commit": "2402bde4", "tests_passed": 1166, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Phase 10 pre-release: LiveOps MinClientVersion fix, clean shop UI, 60-role Studio OS, 23 gates" },
-    { "tag": "v3.0.0-final-rc", "phase": 10, "commit": "4f5fd208", "tests_passed": 1171, "status": "PUBLISHED_TAG", "studio_verified": true, "note": "Owner tested in real Roblox Studio: 8/8 basic gameplay checks passed; creature movement laggy/choppy -> hotfixed in v3.0.0-rc2" },
-    { "tag": "v3.0.0-rc2", "phase": 10, "status": "ACTIVE_CANDIDATE", "studio_verified": false, "note": "Creature Performance Hotfix: RenderStepped client interp, BulkMoveTo batching, zero 4 Hz server PivotTo, articulated gait/wings/tail/head, frustum culling, GPU LOD, Studio F8 perf diagnostics, 1,186 tests PASS" }
+    {
+      "tag": "v0.9.0-rc1",
+      "phase": 1,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "note": "Core gameplay foundation"
+    },
+    {
+      "tag": "v1.0.0-rc2",
+      "phase": 2,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "note": "Core loop expansion"
+    },
+    {
+      "tag": "v2.0.0-rc1",
+      "phase": 3,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "note": "100 creatures, cross-server shards, crafting, clans"
+    },
+    {
+      "tag": "v2.0.0-rc4",
+      "phase": 4,
+      "commit": "232ee0dd",
+      "tests_passed": 604,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": true,
+      "note": "Last build verified interactively inside real Roblox Studio (zero Z-fighting)"
+    },
+    {
+      "tag": "v2.1.0-rc1",
+      "phase": 5,
+      "commit": "735d7d43",
+      "tests_passed": 622,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "note": "6-chapter tutorial ([H]), milestones, 24 WAVs"
+    },
+    {
+      "tag": "v2.2.0-rc1",
+      "phase": 6,
+      "commit": "5ea2a030",
+      "tests_passed": 737,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "note": "Multiplayer infrastructure, Studio-isolated DataStore, server health"
+    },
+    {
+      "tag": "v2.3.0-rc1",
+      "phase": 7,
+      "commit": "f5912208",
+      "tests_passed": 852,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "note": "AAA visual landmarks, 4 biomes, PvP arena, 15-state anim, 36 WAVs"
+    },
+    {
+      "tag": "v2.4.0-rc1",
+      "phase": 8,
+      "commit": "84e61e09",
+      "tests_passed": 979,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "note": "21 fair products (ID=0), atomic HandleReceipt rollback, VIP lounge"
+    },
+    {
+      "tag": "v2.5.0-rc1",
+      "phase": 9,
+      "commit": "675ad9ea",
+      "tests_passed": 1106,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "note": "Highlights, anti-abuse invites, 2P/4P co-op, 10 campaigns, 13-lang CSV, 6 concept thumbs"
+    },
+    {
+      "tag": "v3.0.0-rc1",
+      "phase": 10,
+      "commit": "2402bde4",
+      "tests_passed": 1166,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "note": "Phase 10 pre-release: LiveOps MinClientVersion fix, clean shop UI, 60-role Studio OS, 23 gates"
+    },
+    {
+      "tag": "v3.0.0-final-rc",
+      "phase": 10,
+      "commit": "4f5fd208",
+      "tests_passed": 1171,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": true,
+      "note": "Owner tested in real Roblox Studio: 8/8 basic gameplay checks passed; creature movement laggy/choppy -> hotfixed in v3.0.0-rc2"
+    },
+    {
+      "tag": "v3.0.0-rc2",
+      "phase": 10,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "note": "Creature Performance Hotfix: RenderStepped client interp, BulkMoveTo batching, zero 4 Hz server PivotTo, articulated gait/wings/tail/head, frustum culling, GPU LOD, Studio F8 perf diagnostics, 1,186 tests PASS",
+      "commit": "3c1322b1"
+    },
+    {
+      "tag": "v3.0.0-rc3",
+      "phase": 11,
+      "status": "ACTIVE_CANDIDATE",
+      "studio_verified": false,
+      "note": "Ultimate Visual Rebuild: Sunlit Rift-Fantasy 2027 palette, 92 native Terrain ocean/beach/4-mountain-range ops, volumetric Clouds, +1,856 stylized parts (69 multi-puff trees/toadstools, 3 WedgePart buildings, 5 creature habitats, 6 ponds, 5 arched bridges, 32 streetlamps, 45 flowerbeds, WelcomeEntryPergola), 24 modular GLB+OBJ 3D assets + 20 seamless PBR PNGs + Blender export script, 1,201 tests PASS"
+    }
   ]
 }

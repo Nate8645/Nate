@@ -1,6 +1,6 @@
 {
   "project": "STEAL & SURVIVE 2027",
-  "version": "3.0.0-rc2",
+  "version": "3.0.0-rc3",
   "codename": "GLOBAL LAUNCH 2027",
   "updated_utc": "2026-12-05",
   "authorized_budget_chf": 0,
@@ -16,7 +16,7 @@
   },
   "asset_status": {
     "promotional_concept_thumbnails_v25": 6,
-    "concept_art_disclaimer": "Generated promotional concept artwork — NOT in-game Roblox Studio screenshots.",
+    "concept_art_disclaimer": "Generated promotional concept artwork \u2014 NOT in-game Roblox Studio screenshots.",
     "roblox_spec_max_bytes": 3145728,
     "brand_icon_512x512": "assets/marketing/roblox_ready_v25/game_icon_v25_512x512.png"
   },

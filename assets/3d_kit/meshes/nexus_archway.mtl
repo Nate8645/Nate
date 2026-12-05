@@ -1,0 +1,9 @@
+# Material for nexus_archway
+newmtl mat_nexus_archway
+Kd 0.755 0.788 0.643
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/nexus_marble_tile_ALB.png

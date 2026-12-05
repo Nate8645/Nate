@@ -1,0 +1,9 @@
+# Material for nexus_portal_ring
+newmtl mat_nexus_portal_ring
+Kd 0.744 0.802 0.616
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/nexus_marble_tile_ALB.png

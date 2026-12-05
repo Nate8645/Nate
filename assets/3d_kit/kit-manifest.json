@@ -1,0 +1,532 @@
+{
+  "schema": "ss27-3d-kit-v1",
+  "version": "3.0.0-rc3",
+  "generator": "scripts/generate-3d-assets.py (trimesh + numpy + Pillow)",
+  "license": "CC0-1.0 / First-Party Original",
+  "total_meshes": 24,
+  "total_vertices": 5125,
+  "total_triangles": 9282,
+  "total_pbr_sets": 5,
+  "total_pbr_textures": 20,
+  "roblox_import_note": "Import .glb files directly via Roblox Studio Home -> Import 3D, or run scripts/blender_export_fbx.py in free Blender 4.x for .blend/.fbx.",
+  "meshes": [
+    {
+      "id": "nexus_archway",
+      "biome": "CentralNexus",
+      "vertices": 190,
+      "triangles": 316,
+      "dimensions_studs_ref": [
+        7.5,
+        9.2,
+        1.5
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/nexus_archway.glb",
+      "glb_bytes": 7784,
+      "glb_sha256": "410741a6a17fd92dc5b7ad01710cb51f317f092f284759dfac4930817c15eb0f",
+      "obj": "assets/3d_kit/meshes/nexus_archway.obj",
+      "mtl": "assets/3d_kit/meshes/nexus_archway.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/nexus_marble_tile_ALB.png"
+    },
+    {
+      "id": "nexus_fountain",
+      "biome": "CentralNexus",
+      "vertices": 220,
+      "triangles": 408,
+      "dimensions_studs_ref": [
+        7.3,
+        5.66,
+        7.117
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/nexus_fountain.glb",
+      "glb_bytes": 9412,
+      "glb_sha256": "514f3de6123accff471583d0eed101f6a92f836c12827405e0a6e7b08e6f1802",
+      "obj": "assets/3d_kit/meshes/nexus_fountain.obj",
+      "mtl": "assets/3d_kit/meshes/nexus_fountain.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/nexus_marble_tile_ALB.png"
+    },
+    {
+      "id": "nexus_lamp_post",
+      "biome": "CentralNexus",
+      "vertices": 114,
+      "triangles": 204,
+      "dimensions_studs_ref": [
+        1.74,
+        4.55,
+        0.96
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/nexus_lamp_post.glb",
+      "glb_bytes": 5296,
+      "glb_sha256": "69bb55f9abc5590148ac0f0662fdaa5380fe65479e81dcf49f070e775a046955",
+      "obj": "assets/3d_kit/meshes/nexus_lamp_post.obj",
+      "mtl": "assets/3d_kit/meshes/nexus_lamp_post.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/nexus_marble_tile_ALB.png"
+    },
+    {
+      "id": "nexus_park_bench",
+      "biome": "CentralNexus",
+      "vertices": 72,
+      "triangles": 108,
+      "dimensions_studs_ref": [
+        2.8,
+        1.355,
+        0.822
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/nexus_park_bench.glb",
+      "glb_bytes": 3416,
+      "glb_sha256": "442053deb83c90d9b667c6d993e6a2af1288c3b48e550636b438d8f63aa59c23",
+      "obj": "assets/3d_kit/meshes/nexus_park_bench.obj",
+      "mtl": "assets/3d_kit/meshes/nexus_park_bench.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/nexus_marble_tile_ALB.png"
+    },
+    {
+      "id": "nexus_market_stall",
+      "biome": "CentralNexus",
+      "vertices": 212,
+      "triangles": 364,
+      "dimensions_studs_ref": [
+        4.18,
+        3.533,
+        2.328
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/nexus_market_stall.glb",
+      "glb_bytes": 8780,
+      "glb_sha256": "57145947605d442d9b054c9859289a266efe345c547e825729df6408534ccf1d",
+      "obj": "assets/3d_kit/meshes/nexus_market_stall.obj",
+      "mtl": "assets/3d_kit/meshes/nexus_market_stall.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/nexus_marble_tile_ALB.png"
+    },
+    {
+      "id": "nexus_portal_ring",
+      "biome": "CentralNexus",
+      "vertices": 436,
+      "triangles": 848,
+      "dimensions_studs_ref": [
+        6.54,
+        6.434,
+        2.2
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/nexus_portal_ring.glb",
+      "glb_bytes": 18204,
+      "glb_sha256": "e58cbb498772d9b9d45d8ee5bf4a8302091b648a55f7ff1f2d2f56d7c0ad85d0",
+      "obj": "assets/3d_kit/meshes/nexus_portal_ring.obj",
+      "mtl": "assets/3d_kit/meshes/nexus_portal_ring.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/nexus_marble_tile_ALB.png"
+    },
+    {
+      "id": "solar_pyramid_shrine",
+      "biome": "SolarSpire",
+      "vertices": 78,
+      "triangles": 116,
+      "dimensions_studs_ref": [
+        6.0,
+        5.75,
+        6.44
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/solar_pyramid_shrine.glb",
+      "glb_bytes": 3596,
+      "glb_sha256": "ad65bd5ea7ba4f8bd9c7a5b26a9b8de9af382b439f320e4c3216af1abe0b28e0",
+      "obj": "assets/3d_kit/meshes/solar_pyramid_shrine.obj",
+      "mtl": "assets/3d_kit/meshes/solar_pyramid_shrine.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/solar_sandstone_carved_ALB.png"
+    },
+    {
+      "id": "solar_palm_tree",
+      "biome": "SolarSpire",
+      "vertices": 474,
+      "triangles": 888,
+      "dimensions_studs_ref": [
+        5.049,
+        5.564,
+        4.477
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/solar_palm_tree.glb",
+      "glb_bytes": 19224,
+      "glb_sha256": "9e8248fe4315c17a7100db41dc0b0d2b40cb807d50e3a0a13701788e2a2265f6",
+      "obj": "assets/3d_kit/meshes/solar_palm_tree.obj",
+      "mtl": "assets/3d_kit/meshes/solar_palm_tree.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/solar_sandstone_carved_ALB.png"
+    },
+    {
+      "id": "solar_sandstone_pillar",
+      "biome": "SolarSpire",
+      "vertices": 94,
+      "triangles": 168,
+      "dimensions_studs_ref": [
+        1.7,
+        5.93,
+        1.7
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/solar_sandstone_pillar.glb",
+      "glb_bytes": 4540,
+      "glb_sha256": "d89b36064de23c26976057c95bd52fcc0de27fdec251fa33a915dcaf0c043e49",
+      "obj": "assets/3d_kit/meshes/solar_sandstone_pillar.obj",
+      "mtl": "assets/3d_kit/meshes/solar_sandstone_pillar.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/solar_sandstone_carved_ALB.png"
+    },
+    {
+      "id": "solar_sun_obelisk",
+      "biome": "SolarSpire",
+      "vertices": 108,
+      "triangles": 204,
+      "dimensions_studs_ref": [
+        2.34,
+        6.645,
+        2.281
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/solar_sun_obelisk.glb",
+      "glb_bytes": 5236,
+      "glb_sha256": "87201ea04371b9d239bfb7f8c579ddf847f5efca1d699695c4b8c60625aabca9",
+      "obj": "assets/3d_kit/meshes/solar_sun_obelisk.obj",
+      "mtl": "assets/3d_kit/meshes/solar_sun_obelisk.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/solar_sandstone_carved_ALB.png"
+    },
+    {
+      "id": "cryo_crystal_cluster",
+      "biome": "CryoVault",
+      "vertices": 152,
+      "triangles": 260,
+      "dimensions_studs_ref": [
+        2.973,
+        4.083,
+        2.963
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/cryo_crystal_cluster.glb",
+      "glb_bytes": 6548,
+      "glb_sha256": "87ab9f62e5000fa534c1a4f7e8035054602c18d51e1b385bc1960a436cf4dab4",
+      "obj": "assets/3d_kit/meshes/cryo_crystal_cluster.obj",
+      "mtl": "assets/3d_kit/meshes/cryo_crystal_cluster.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/cryo_glacier_ice_ALB.png"
+    },
+    {
+      "id": "cryo_frosted_pine",
+      "biome": "CryoVault",
+      "vertices": 96,
+      "triangles": 156,
+      "dimensions_studs_ref": [
+        4.1,
+        6.805,
+        4.1
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/cryo_frosted_pine.glb",
+      "glb_bytes": 4408,
+      "glb_sha256": "93474a4563254332efe0c010a9754978846fab56346640ccf1258ee288df2fca",
+      "obj": "assets/3d_kit/meshes/cryo_frosted_pine.obj",
+      "mtl": "assets/3d_kit/meshes/cryo_frosted_pine.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/cryo_glacier_ice_ALB.png"
+    },
+    {
+      "id": "cryo_ice_arch",
+      "biome": "CryoVault",
+      "vertices": 98,
+      "triangles": 168,
+      "dimensions_studs_ref": [
+        7.531,
+        6.456,
+        1.645
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/cryo_ice_arch.glb",
+      "glb_bytes": 4536,
+      "glb_sha256": "51e2de0bde4c54734df450ef957bf4e6a4f5a293e7e7f9c8331c064852414899",
+      "obj": "assets/3d_kit/meshes/cryo_ice_arch.obj",
+      "mtl": "assets/3d_kit/meshes/cryo_ice_arch.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/cryo_glacier_ice_ALB.png"
+    },
+    {
+      "id": "cryo_research_dome",
+      "biome": "CryoVault",
+      "vertices": 278,
+      "triangles": 532,
+      "dimensions_studs_ref": [
+        6.2,
+        5.304,
+        6.25
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/cryo_research_dome.glb",
+      "glb_bytes": 11856,
+      "glb_sha256": "a010cdbb932879a891d22041c16f5f0e7683df8fe325ab0738ea171a0c86395d",
+      "obj": "assets/3d_kit/meshes/cryo_research_dome.obj",
+      "mtl": "assets/3d_kit/meshes/cryo_research_dome.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/cryo_glacier_ice_ALB.png"
+    },
+    {
+      "id": "verdant_canopy_tree",
+      "biome": "VerdantDome",
+      "vertices": 256,
+      "triangles": 480,
+      "dimensions_studs_ref": [
+        5.178,
+        6.186,
+        4.084
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/verdant_canopy_tree.glb",
+      "glb_bytes": 10836,
+      "glb_sha256": "69b8c236a4de2f8346e4e6f650080ba1f1aff4b275d64cf6be745bd676092f7c",
+      "obj": "assets/3d_kit/meshes/verdant_canopy_tree.obj",
+      "mtl": "assets/3d_kit/meshes/verdant_canopy_tree.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/verdant_meadow_stone_ALB.png"
+    },
+    {
+      "id": "verdant_giant_mushroom",
+      "biome": "VerdantDome",
+      "vertices": 478,
+      "triangles": 920,
+      "dimensions_studs_ref": [
+        5.04,
+        4.413,
+        5.04
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/verdant_giant_mushroom.glb",
+      "glb_bytes": 19680,
+      "glb_sha256": "f64066f8343271fe2fd3d0a2786f5c027d48f0502ef74ba27c5a4568a8526c80",
+      "obj": "assets/3d_kit/meshes/verdant_giant_mushroom.obj",
+      "mtl": "assets/3d_kit/meshes/verdant_giant_mushroom.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/verdant_meadow_stone_ALB.png"
+    },
+    {
+      "id": "verdant_arched_bridge",
+      "biome": "VerdantDome",
+      "vertices": 424,
+      "triangles": 636,
+      "dimensions_studs_ref": [
+        3.2,
+        2.903,
+        8.165
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/verdant_arched_bridge.glb",
+      "glb_bytes": 15392,
+      "glb_sha256": "f3b2fb006ad6af919cca75c2418a405ae83370165920830cd690d365c3331e27",
+      "obj": "assets/3d_kit/meshes/verdant_arched_bridge.obj",
+      "mtl": "assets/3d_kit/meshes/verdant_arched_bridge.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/verdant_meadow_stone_ALB.png"
+    },
+    {
+      "id": "verdant_ruin_arch",
+      "biome": "VerdantDome",
+      "vertices": 116,
+      "triangles": 208,
+      "dimensions_studs_ref": [
+        5.733,
+        4.803,
+        1.615
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/verdant_ruin_arch.glb",
+      "glb_bytes": 5344,
+      "glb_sha256": "8a30675cddf074fc25cd369902d6379715bdace10330e36d884354e2c44aea5d",
+      "obj": "assets/3d_kit/meshes/verdant_ruin_arch.obj",
+      "mtl": "assets/3d_kit/meshes/verdant_ruin_arch.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/verdant_meadow_stone_ALB.png"
+    },
+    {
+      "id": "void_crystal_spire",
+      "biome": "VoidCaldera",
+      "vertices": 92,
+      "triangles": 164,
+      "dimensions_studs_ref": [
+        3.487,
+        6.65,
+        3.399
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/void_crystal_spire.glb",
+      "glb_bytes": 4428,
+      "glb_sha256": "7fe42371b34b51c85e5985cc305ce89c1856b125d95bbe73a8336fc1b1ab4ba2",
+      "obj": "assets/3d_kit/meshes/void_crystal_spire.obj",
+      "mtl": "assets/3d_kit/meshes/void_crystal_spire.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/void_obsidian_rune_ALB.png"
+    },
+    {
+      "id": "void_basalt_arch",
+      "biome": "VoidCaldera",
+      "vertices": 78,
+      "triangles": 140,
+      "dimensions_studs_ref": [
+        7.266,
+        6.439,
+        1.645
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/void_basalt_arch.glb",
+      "glb_bytes": 3928,
+      "glb_sha256": "b2efc1ed897f822465e604f4a2d71164c08e06e912baf7e17cb884be656851ed",
+      "obj": "assets/3d_kit/meshes/void_basalt_arch.obj",
+      "mtl": "assets/3d_kit/meshes/void_basalt_arch.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/void_obsidian_rune_ALB.png"
+    },
+    {
+      "id": "void_twisted_tree",
+      "biome": "VoidCaldera",
+      "vertices": 238,
+      "triangles": 440,
+      "dimensions_studs_ref": [
+        3.926,
+        5.94,
+        2.573
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/void_twisted_tree.glb",
+      "glb_bytes": 10072,
+      "glb_sha256": "4f17b866e6bbcdf4c3abde29added29312ff6b005ff5cae74d58b97a6ccc48e8",
+      "obj": "assets/3d_kit/meshes/void_twisted_tree.obj",
+      "mtl": "assets/3d_kit/meshes/void_twisted_tree.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/void_obsidian_rune_ALB.png"
+    },
+    {
+      "id": "void_floating_island",
+      "biome": "VoidCaldera",
+      "vertices": 81,
+      "triangles": 146,
+      "dimensions_studs_ref": [
+        5.513,
+        5.107,
+        5.655
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/void_floating_island.glb",
+      "glb_bytes": 4040,
+      "glb_sha256": "9ea42c683980753a6a5ce66bcb8916f25d0380a0f7d172b155d1f54ceed7f4bd",
+      "obj": "assets/3d_kit/meshes/void_floating_island.obj",
+      "mtl": "assets/3d_kit/meshes/void_floating_island.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/void_obsidian_rune_ALB.png"
+    },
+    {
+      "id": "stylized_boulder_cluster",
+      "biome": "Shared",
+      "vertices": 126,
+      "triangles": 240,
+      "dimensions_studs_ref": [
+        4.157,
+        2.321,
+        2.913
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/stylized_boulder_cluster.glb",
+      "glb_bytes": 5864,
+      "glb_sha256": "dbfb641b00306b7e4eacca448808335754b44bf95e0170485360fdaf12491aa3",
+      "obj": "assets/3d_kit/meshes/stylized_boulder_cluster.obj",
+      "mtl": "assets/3d_kit/meshes/stylized_boulder_cluster.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/verdant_meadow_stone_ALB.png"
+    },
+    {
+      "id": "creature_habitat_nest",
+      "biome": "Shared",
+      "vertices": 614,
+      "triangles": 1168,
+      "dimensions_studs_ref": [
+        5.898,
+        1.218,
+        5.738
+      ],
+      "watertight": true,
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/meshes/creature_habitat_nest.glb",
+      "glb_bytes": 24860,
+      "glb_sha256": "06bc2ebdd14821556cac479c88c817a8912d98023c88a86c3707fd9ec5d5a51c",
+      "obj": "assets/3d_kit/meshes/creature_habitat_nest.obj",
+      "mtl": "assets/3d_kit/meshes/creature_habitat_nest.mtl",
+      "pbr_albedo": "assets/3d_kit/textures/verdant_meadow_stone_ALB.png"
+    }
+  ],
+  "pbr_sets": [
+    {
+      "id": "nexus_marble_tile",
+      "resolution": "256x256",
+      "seamless": true,
+      "files": {
+        "ALB": "assets/3d_kit/textures/nexus_marble_tile_ALB.png",
+        "NOR": "assets/3d_kit/textures/nexus_marble_tile_NOR.png",
+        "RGH": "assets/3d_kit/textures/nexus_marble_tile_RGH.png",
+        "MTL": "assets/3d_kit/textures/nexus_marble_tile_MTL.png"
+      }
+    },
+    {
+      "id": "solar_sandstone_carved",
+      "resolution": "256x256",
+      "seamless": true,
+      "files": {
+        "ALB": "assets/3d_kit/textures/solar_sandstone_carved_ALB.png",
+        "NOR": "assets/3d_kit/textures/solar_sandstone_carved_NOR.png",
+        "RGH": "assets/3d_kit/textures/solar_sandstone_carved_RGH.png",
+        "MTL": "assets/3d_kit/textures/solar_sandstone_carved_MTL.png"
+      }
+    },
+    {
+      "id": "cryo_glacier_ice",
+      "resolution": "256x256",
+      "seamless": true,
+      "files": {
+        "ALB": "assets/3d_kit/textures/cryo_glacier_ice_ALB.png",
+        "NOR": "assets/3d_kit/textures/cryo_glacier_ice_NOR.png",
+        "RGH": "assets/3d_kit/textures/cryo_glacier_ice_RGH.png",
+        "MTL": "assets/3d_kit/textures/cryo_glacier_ice_MTL.png"
+      }
+    },
+    {
+      "id": "verdant_meadow_stone",
+      "resolution": "256x256",
+      "seamless": true,
+      "files": {
+        "ALB": "assets/3d_kit/textures/verdant_meadow_stone_ALB.png",
+        "NOR": "assets/3d_kit/textures/verdant_meadow_stone_NOR.png",
+        "RGH": "assets/3d_kit/textures/verdant_meadow_stone_RGH.png",
+        "MTL": "assets/3d_kit/textures/verdant_meadow_stone_MTL.png"
+      }
+    },
+    {
+      "id": "void_obsidian_rune",
+      "resolution": "256x256",
+      "seamless": true,
+      "files": {
+        "ALB": "assets/3d_kit/textures/void_obsidian_rune_ALB.png",
+        "NOR": "assets/3d_kit/textures/void_obsidian_rune_NOR.png",
+        "RGH": "assets/3d_kit/textures/void_obsidian_rune_RGH.png",
+        "MTL": "assets/3d_kit/textures/void_obsidian_rune_MTL.png"
+      }
+    }
+  ],
+  "animations": "assets/3d_kit/animations/creature_keyframe_clips.json",
+  "previews": [
+    "assets/3d_kit/previews/modular_kit_overview.png",
+    "assets/3d_kit/previews/pbr_materials_sheet.png"
+  ]
+}

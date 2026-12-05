@@ -1,14 +1,50 @@
-# BLOCKERS.md — Offene Punkte & Umgebungs-Grenzen (`v2.2.0-rc1`)
+# RELEASE BLOCKERS — STEAL & SURVIVE 2027 (`v3.0.0-rc1`)
 
-> **Stand:** 2026-12-05 · Alle Grenzen sind **transparent, ehrlich und ohne Beschönigung** dokumentiert.
+**Maschinenlesbare Quelle:** `studio/blockers.json` · **Stand:** `2026-12-05`  
+**Öffentliche Veröffentlichung (`v3.0.0`) derzeit erlaubt?** **❌ NEIN** — es bestehen noch **`1 × P0`** und **`4 × P1`** offene Real-World-Verifikations-Blocker *(alle Code-/Test-/Security-Gates `1–15` sind `0` Fehler!)*.
 
-| # | Blocker / Einschränkung | Auswirkung | Workaround / Nächster Schritt |
-|---:|---|---|---|
-| **1** | **Kein Roblox Studio Binary in Linux-Sandbox** *(Gate 10)* | Echte Engine-Multi-Client-Tests (Solo `F5`, 2/4/8 Spieler, GPU-FPS, Z-Fighting-Sichtprüfung, echtes `DataStoreService`) können hier nicht ausgeführt werden. | Release ausschließlich als **Pre-Release (`v2.2.0-rc1`)**. Nutzer testet anhand **`STUDIO-TEST-GUIDE-DE.md`** + **`scripts/studio-multiplayer-qa.luau`**. |
-| **2** | **GitHub-Token ohne `workflows`-Scope** | Dateien unter `.github/workflows/` können aus dieser Sandbox nicht gepusht werden. | Lokale 7-Gate-CI-Pipeline **`scripts/run-tests.sh`** + `RELEASE-CHECK.ps1` sind vollständig einsatzbereit; GitHub-Actions-Workflow kann lokal mit einem `workflow`-Token angelegt werden. |
-| **3** | **Sandbox blockiert `uploads.github.com` / `release-assets.githubusercontent.com`** | `gh release upload` schlägt mit `SSL_ERROR_SYSCALL` fehl. | Artefakte liegen versioniert unter `releases/` mit direkten Raw-Tag-Downloadlinks (`github.com/Nate8645/Nate/raw/v2.2.0-rc1/releases/...`) und werden per `codeload.github.com` Byte- & SHA-256-verifiziert! |
-| **4** | **Fehlende optionale CLI-Binaries in Sandbox** | `stylua`, `selene`, `rojo`, `wally`, `rokit`, `lune`, `cargo` nicht vorinstalliert (`luau`, `luau-compile`, `luau-analyze` **`0.748`** sind vorhanden!). | `stylua.toml`, `selene.toml`, `rokit.toml`, `wally.toml`, `default.project.json` sind fertig gepflegt; Windows-Nutzer können `INSTALL-TOOLS.ps1` / `rokit install` nutzen. |
-| **5** | **24 WAV-Audiodateien noch ohne Creator-Hub-`AssetId`** | Alle 24 Sounds stehen ehrlich auf `AssetId = nil` (Spiel läuft stumm ohne Fehler). | Siehe **`ASSET-MANIFEST.md`** für den kostenlosen Upload im Roblox Creator Hub (CHF 0). Keine erfundenen IDs im Code! |
-| **6** | **14 Monetarisierungs-Produkt-IDs stehen auf `0`** | Optionale kosmetische Pässe/Produkte lösen im lokalen `.rbxlx` keine echten Robux-Käufe aus. | Bewusst so belassen (keine Fake-IDs, `HAS_PAID_RANDOM_ITEMS == false`, 100 % F2P). Erst bei ausdrücklich gewünschter Veröffentlichung anlegen. |
-| **7** | **Keine Veröffentlichung auf Roblox** | Experience ist noch nicht öffentlich auf Roblox live. | Ausdrückliche Vorgabe des Nutzers: *„Keine Veröffentlichung auf Roblox ohne meine Zustimmung.“* |
-| **8** | **Baseline-Diskrepanz (informativ)** | Der Phase-6-Auftrag erwähnte „20 creatures“; der tatsächliche Codebestand enthält **`100` Kreaturen-Spezies** (Packs 01–06). | Alle `100` Spezies vollständig erhalten und getestet (`V22-015`). |
+---
+
+## P0 — Kritisch *(Public Release STRIKT VERBOTEN)*
+
+| ID | Gate | Status | Beschreibung | Lösung |
+|---|---:|---|---|---|
+| **`BLK-01`** | **16** | `OPEN_PENDING_OWNER` | **Echter Roblox Studio `F5` Solo-Test für `v3.0.0-rc1` fehlt** *(letzter echter Studio-Test war `v2.0.0-rc4`; Sandbox hat kein Studio)* | `releases/StealAndSurvive2027.rbxlx` in Roblox Studio öffnen & `STUDIO-FINAL-TEST-GUIDE-DE.md` durchführen |
+
+---
+
+## P1 — Hoch *(Public Release VERBOTEN bis behoben)*
+
+| ID | Gate | Status | Beschreibung | Lösung |
+|---|---:|---|---|---|
+| **`BLK-02`** | **17** | `OPEN_PENDING_OWNER` | **Echter `2 / 4 / 8`-Spieler Local Server Test fehlt** *(Offline-VM ersetzt keine echte Replikation/Physik)* | Studio → *Test → Local Server* (`2 / 4 / 8`) + `scripts/studio-multiplayer-qa.luau` |
+| **`BLK-03`** | **18** | `OPEN_PENDING_OWNER` | **Private Roblox-Veröffentlichung & Content Ratings Questionnaire fehlen** | `CREATOR-HUB-LAUNCH-GUIDE-DE.md` Schritte 4–10 |
+| **`BLK-04`** | **19** | `OPEN_PENDING_OWNER` | **Echte Live-DataStore-Persistenz nicht verifiziert** *(unveröffentlichte `.rbxlx` nutzt lokal `PlaceId=0` Mock)* | Nach Private Publish: Join → Ändern → Leave → Rejoin prüfen |
+| **`BLK-05`** | **21** | `OPEN_PENDING_OWNER` | **Closed Beta mit ~10 echten Spielern steht aus** | Nach Private Publish über `PRIVATE-BETA-GUIDE.md` durchführen |
+
+---
+
+## P2 — Mittel *(Dokumentiert & priorisiert — blockiert kostenloses `16+`-Soft-Launch-Testing nicht)*
+
+| ID | Gate | Status | Beschreibung | Lösung |
+|---|---:|---|---|---|
+| **`BLK-06`** | 20 | `OPEN_OPTIONAL_MONETIZATION` | Alle `21` Produkt-IDs stehen auf `0` (Shop zeigt sicher `UNAVAILABLE`) | Optional: im Creator Hub anlegen + kostenlose Studio-Testkäufe |
+| **`BLK-07`** | 16 | `OPEN_ASSET_UPLOAD` | Alle `36` originalen WAVs haben `AssetId = nil` *(nil-guarded, still aber fehlerfrei)* | Gratis im Studio Asset Manager hochladen (`100/30d` Quote!) + Universe-ID freigeben |
+| **`BLK-08`** | 14 | `OPEN_CONCEPT_ONLY` | Thumbnails sind *Promotional Concept Art*; Trailer-MP4s fehlen | Echte Studio-Screenshots & OBS-Clips nach `F5` aufnehmen |
+| **`BLK-09`** | 18 | `OPEN_COST_DECISION` | **2026 Roblox-Regel:** Erweiterung auf *Kids & Select (5–15 J.)* erfordert erstattbare **`1,000 Robux`** (oder 2-Mo. Roblox Plus/Premium) + `100` engagierte Plays | **Kostenlos (`0 R$`) auf `16+` starten**; Gebühr nur bei ausdrücklicher Owner-Zustimmung |
+
+---
+
+## P3 — Niedrig *(Nach-Launch-Polish / `v3.1.0`)*
+
+| ID | Status | Beschreibung | Lösung |
+|---|---:|---|---|
+| **`BLK-10`** | `OPEN_POLISH` | `11 / 13` Sprachen als `NeedsNativeReview` markiert (`en` & `de` geprüft) | Schrittweise Native-Speaker-QA über `localization/*.csv` |
+| **`BLK-11`** | `OPEN_POLISH` | `SourceKit.zip` liegt bei `~60.8 MB` *(GitHub `GH001`-Hinweis `> 50 MB`, deutlich unter `100 MB`)* | Künftig Rohbilder nicht unkomprimiert in `releases/` aufblähen |
+
+---
+
+## Behobene Code-Mängel in Phase 10 *(RESOLVED)*
+- ✅ **`FIX-301` (`LiveOpsService.luau:58`):** Veraltetes `MinClientVersion = "2.0.0-rc1"` → `Constants.GAME_VERSION` (`"3.0.0-rc1"`).
+- ✅ **`FIX-302` (`PanelsController.luau:933/1017`):** Rohes `"SETUP ID"` im öffentlichen Shop → `"UNAVAILABLE"`.
+- ✅ **`FIX-303` (`src/client/init.client.luau:303/327`):** Interner Dateipfad & veralteter Doc-Link im Live-Shop durch `RunService:IsStudio()`-Guard geschützt.

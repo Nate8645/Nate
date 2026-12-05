@@ -14,6 +14,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
 local Resilience = require(Shared:WaitForChild("Util"):WaitForChild("Resilience"))
 
 local AuditLogService = require(script.Parent:WaitForChild("AuditLogService"))
@@ -55,7 +56,7 @@ local function createDefaultSnapshot(): LiveOpsConfigSnapshot
 		UpdatedByUserId = 0,
 		MaintenanceMode = false,
 		MaintenanceMessage = "Scheduled update in progress — your data is safely saved!",
-		MinClientVersion = "2.0.0-rc1",
+		MinClientVersion = Constants.GAME_VERSION,
 		GlobalEventIntervalSec = 180,
 		GlobalIncomeMultiplier = 1.0,
 		GlobalShardMultiplier = 1.0,
@@ -112,6 +113,27 @@ local function createDefaultSnapshot(): LiveOpsConfigSnapshot
 				Enabled = true,
 				RolloutPercent = 100,
 				Description = "Rotating stylized weather & day-night atmosphere cycle",
+			},
+			GlobalCampaignsEnabled = {
+				Enabled = true,
+				RolloutPercent = 100,
+				Description = "Scheduled UTC global live-event campaigns (LiveEventCampaignService)",
+			},
+			SocialInvitesEnabled = {
+				Enabled = true,
+				RolloutPercent = 100,
+				Description = "Player-initiated official SocialService friend invites (capped rewards)",
+			},
+			HighlightCapturesEnabled = {
+				Enabled = true,
+				RolloutPercent = 100,
+				Description = "Optional player-initiated CaptureService screenshot moments",
+			},
+			-- INTENTIONALLY OFF until explicit owner approval & sufficient live sample size!
+			GrowthExperimentsEnabled = {
+				Enabled = false,
+				RolloutPercent = 0,
+				Description = "Ethical non-spending UX A/B tests (off in prod without authorization)",
 			},
 		},
 	}

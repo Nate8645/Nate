@@ -17,6 +17,7 @@
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local clientBootStart = os.clock()
 local localPlayer = Players.LocalPlayer
@@ -300,11 +301,19 @@ clientStep("PanelsController.Init", function()
 				return
 			end
 			if def.GamePassId <= 0 then
-				HudController.PushToast(
-					"Creator Setup Needed",
-					`Set GamePassId for "{def.Name}" in Config/Monetization.luau (see MONETIZATION_ACTIVATION_GUIDE.md).`,
-					"warning"
-				)
+				if RunService:IsStudio() then
+					HudController.PushToast(
+						"Creator Setup Needed (Studio)",
+						`Configure GamePassId for "{def.Name}" (see CREATOR-HUB-LAUNCH-GUIDE-DE.md).`,
+						"warning"
+					)
+				else
+					HudController.PushToast(
+						"Not Yet Available",
+						`"{def.Name}" is currently preview-only. All 100 creatures & core features are 100% free!`,
+						"info"
+					)
+				end
 				return
 			end
 			local ok, err = pcall(function()
@@ -324,11 +333,19 @@ clientStep("PanelsController.Init", function()
 				return
 			end
 			if def.ProductId <= 0 then
-				HudController.PushToast(
-					"Creator Setup Needed",
-					`Set ProductId for "{def.Name}" in Config/Monetization.luau (see MONETIZATION_ACTIVATION_GUIDE.md).`,
-					"warning"
-				)
+				if RunService:IsStudio() then
+					HudController.PushToast(
+						"Creator Setup Needed (Studio)",
+						`Configure ProductId for "{def.Name}" (see CREATOR-HUB-LAUNCH-GUIDE-DE.md).`,
+						"warning"
+					)
+				else
+					HudController.PushToast(
+						"Not Yet Available",
+						`"{def.Name}" is currently preview-only. All 100 creatures & core features are 100% free!`,
+						"info"
+					)
+				end
 				return
 			end
 			local ok, err = pcall(function()

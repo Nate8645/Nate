@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "project": "STEAL & SURVIVE 2027",
+  "target_release": "3.0.0-rc1",
+  "codename": "GLOBAL LAUNCH 2027",
+  "updated_utc": "2026-12-05",
+  "branch": "arena/b75b80b7-nate",
+  "authorized_budget_chf": 0,
+  "persistent_24_7_daemon": false,
+  "auto_publish_enabled": false,
+  "resumable_workflow_note": "Session-based resumable task queue stored in Git. No background 24/7 worker daemon runs between user sessions.",
+  "tasks": [
+    {
+      "id": "LAUNCH-01",
+      "track": "v3.0.0-launch",
+      "priority": "P0",
+      "owner_role": "Owner / QA Director (#56)",
+      "title": "Real Roblox Studio F5 solo acceptance test (Gate 16)",
+      "status": "PENDING_OWNER_VERIFICATION",
+      "requires_human_approval": true,
+      "cost_chf": 0,
+      "guide": "STUDIO-FINAL-TEST-GUIDE-DE.md"
+    },
+    {
+      "id": "LAUNCH-02",
+      "track": "v3.0.0-launch",
+      "priority": "P1",
+      "owner_role": "Owner / Multiplayer Architect (#12)",
+      "title": "Real Roblox Studio Local Server test for 2, 4 & 8 players (Gate 17)",
+      "status": "PENDING_OWNER_VERIFICATION",
+      "requires_human_approval": true,
+      "cost_chf": 0,
+      "guide": "STUDIO-FINAL-TEST-GUIDE-DE.md"
+    },
+    {
+      "id": "LAUNCH-03",
+      "track": "v3.0.0-launch",
+      "priority": "P1",
+      "owner_role": "Owner / Release Manager (#58)",
+      "title": "Private Roblox publication + maturity questionnaire Q1 (16+ FREE tier, Gate 18)",
+      "status": "PENDING_OWNER_APPROVAL",
+      "requires_human_approval": true,
+      "cost_chf": 0,
+      "guide": "CREATOR-HUB-LAUNCH-GUIDE-DE.md"
+    },
+    {
+      "id": "LAUNCH-04",
+      "track": "v3.0.0-launch",
+      "priority": "P1",
+      "owner_role": "Owner / DataStore Engineer (#15)",
+      "title": "Verify live Studio-isolated vs Private-published DataStore save/reload persistence (Gate 19)",
+      "status": "PENDING_OWNER_VERIFICATION",
+      "requires_human_approval": true,
+      "cost_chf": 0,
+      "guide": "CREATOR-HUB-LAUNCH-GUIDE-DE.md"
+    },
+    {
+      "id": "LAUNCH-05",
+      "track": "v3.0.0-launch",
+      "priority": "P2",
+      "owner_role": "Owner / Audio Director (#34)",
+      "title": "Upload 36 original WAVs via Roblox Asset Manager (FREE: 100/mo quota) & paste AssetIds in AudioConfig.luau",
+      "status": "PENDING_OWNER_ACTION",
+      "requires_human_approval": true,
+      "cost_chf": 0,
+      "guide": "CREATOR-HUB-LAUNCH-GUIDE-DE.md"
+    },
+    {
+      "id": "LAUNCH-06",
+      "track": "v3.0.0-launch",
+      "priority": "P2",
+      "owner_role": "Owner / Monetization Director (#36)",
+      "title": "Optional: Create up to 21 Game Passes & Dev Products in Creator Hub, insert genuine IDs, run FREE Studio test purchases (Gate 20)",
+      "status": "PENDING_OWNER_APPROVAL",
+      "requires_human_approval": true,
+      "cost_chf": 0,
+      "guide": "MONETIZATION-SETUP-GUIDE-DE.md"
+    },
+    {
+      "id": "LAUNCH-07",
+      "track": "v3.0.0-launch",
+      "priority": "P1",
+      "owner_role": "Owner / Community Manager (#46)",
+      "title": "Run controlled Closed Beta (~10 trusted testers, optional 25-50 expansion, Gate 21)",
+      "status": "PENDING_OWNER_APPROVAL",
+      "requires_human_approval": true,
+      "cost_chf": 0,
+      "guide": "PRIVATE-BETA-GUIDE.md"
+    },
+    {
+      "id": "LAUNCH-08",
+      "track": "v3.0.0-launch",
+      "priority": "P2",
+      "owner_role": "Owner / CMO (#4)",
+      "title": "Upload 2-5 custom 1920x1080 thumbnails (<3 MB) & record real OBS gameplay clips/trailers (15s/30s/60s)",
+      "status": "PENDING_OWNER_ACTION",
+      "requires_human_approval": true,
+      "cost_chf": 0,
+      "guide": "GLOBAL-MARKETING-PLAN.md"
+    },
+    {
+      "id": "LAUNCH-09",
+      "track": "v3.0.0-launch",
+      "priority": "P2",
+      "owner_role": "Owner / CFO (#3)",
+      "title": "Decision gate: Expand beyond 16+ free tier to Roblox Kids & Select (ages 5-15) — requires ID verify, 2FA, 100 engaged plays, and EITHER 2-mo Roblox Plus/Premium OR 1,000 Robux refundable fee",
+      "status": "HOLD_REQUIRES_COST_DECISION",
+      "requires_human_approval": true,
+      "cost_note": "1,000 Robux refundable fee OR existing 2-mo Roblox Plus/Premium (OPTIONAL — 16+ tier is 0 Robux!)"
+    },
+    {
+      "id": "LAUNCH-10",
+      "track": "v3.0.0-launch",
+      "priority": "P0",
+      "owner_role": "Owner / CEO (#1)",
+      "title": "Explicit final approval for public Roblox publication (Gate 23)",
+      "status": "PENDING_OWNER_APPROVAL",
+      "requires_human_approval": true,
+      "cost_chf": 0,
+      "guide": "RELEASE-POLICY.md"
+    },
+    {
+      "id": "V31-01",
+      "track": "v3.1.0-rift-invasion",
+      "priority": "P3",
+      "owner_role": "Creature Designer (#27)",
+      "title": "[POST-LAUNCH v3.1.0] Design 6 new original Rift Invasion creature species (do NOT delay v3.0.0)",
+      "status": "DEFERRED_POST_LAUNCH",
+      "requires_human_approval": false,
+      "cost_chf": 0
+    },
+    {
+      "id": "V31-02",
+      "track": "v3.1.0-rift-invasion",
+      "priority": "P3",
+      "owner_role": "Event Manager (#51)",
+      "title": "[POST-LAUNCH v3.1.0] Cooperative Rift Surge multi-wave server event + free event trophy",
+      "status": "DEFERRED_POST_LAUNCH",
+      "requires_human_approval": false,
+      "cost_chf": 0
+    },
+    {
+      "id": "V31-03",
+      "track": "v3.1.0-rift-invasion",
+      "priority": "P3",
+      "owner_role": "Localization Specialist (#54)",
+      "title": "[POST-LAUNCH v3.1.0] Native-speaker review for 11 flagged locales (es, pt, fr, it, tr, pl, ja, ko, id, ar, sq)",
+      "status": "DEFERRED_POST_LAUNCH",
+      "requires_human_approval": false,
+      "cost_chf": 0
+    }
+  ]
+}

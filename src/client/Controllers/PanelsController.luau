@@ -930,7 +930,7 @@ local function renderShopPanel(snap: Types.ClientStateSnapshot)
 				Text = if isOwned
 					then "OWNED ✓"
 					elseif configured then `R$ {priceNum}`
-					else `SETUP ID\n(~R$ {def.SuggestedRobuxPrice})`,
+					else "UNAVAILABLE",
 				Size = UDim2.new(0.28, 0, 0, 48),
 				Position = UDim2.new(1, 0, 0.5, 0),
 				AnchorPoint = Vector2.new(1, 0.5),
@@ -1014,7 +1014,7 @@ local function renderShopPanel(snap: Types.ClientStateSnapshot)
 					Text = if eventBlocked
 						then (if paidUsed >= 2 then "LIMIT 2/HR" else `WAIT {MathUtil.FormatTimer(paidCd)}`)
 						elseif configured then `R$ {pNum}`
-						else `SETUP ID\n(~R$ {def.SuggestedRobuxPrice})`,
+						else "UNAVAILABLE",
 					Size = UDim2.new(0.28, 0, 0, 48),
 					Position = UDim2.new(1, 0, 0.5, 0),
 					AnchorPoint = Vector2.new(1, 0.5),

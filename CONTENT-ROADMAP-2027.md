@@ -1,6 +1,7 @@
-# 12-MONTH CONTENT ROADMAP 2027 — STEAL & SURVIVE 2027 (`v2.5.0-rc1`)
+# 12-MONTH CONTENT ROADMAP 2027 — STEAL & SURVIVE 2027 (`v3.0.0-rc1` → `v3.1.0+`)
 
-**Stand:** `2026-12-05` · **Budget:** `CHF 0` · **Grundsatz:** *Realistisch für ein kleines Indie-/Solo-Team — lieber kleinere, verlässliche, bugfreie Updates als leere Versprechungen!*
+**Stand:** `2026-12-05` · **Budget:** `CHF 0` · **Meilensteine:** `v3.0.0` (*Global Launch*, erst nach Gates 16–23) → **`v3.1.0 — RIFT INVASION`** (*erstes großes Nach-Launch-Update, strikt getrennt in `DEVELOPMENT-BACKLOG.md`!*)  
+**Grundsatz:** *Realistisch für ein kleines Indie-/Solo-Team — lieber kleinere, verlässliche, bugfreie Updates als leere Versprechungen!*
 
 > Alle Zeitpläne sind **planbare Ziel-Meilensteine**, keine verbindlichen Lieferzusagen. Jedes Update durchläuft `bash scripts/run-tests.sh` + Studio-Check.
 

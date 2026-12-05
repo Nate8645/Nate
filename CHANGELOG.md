@@ -1,5 +1,25 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[3.0.0-rc1]` — 2026-12-05 (`GLOBAL LAUNCH 2027` — Phase 10 Release Candidate, Bugfixes, 60-Rollen Studio OS, 23 Gates, 2026 Launch-Guide & `1,166/1,166` Tests)
+
+> **Status:** GitHub Pre-Release (`RELEASE_CHANNEL = "PRE_RELEASE_RC"`, **`15 / 23` automatisierte Gates PASS**, **`8 / 23` reale Studio-/Beta-/Approval-Gates `PENDING`**). `98/98` Compile · `14/14` Strict · **`0` Security-Errors / `0` Warnings** · **`1,166 / 1,166` VM-Tests PASS**. Budget **`CHF 0`**.
+
+### Behobene Fehler & Code-Verbesserungen
+- **`src/shared/Constants.luau`:** `GAME_VERSION = "3.0.0-rc1"`, `RELEASE_CODENAME = "GLOBAL LAUNCH 2027"`, `RELEASE_CHANNEL = "PRE_RELEASE_RC"`.
+- **`src/server/Services/LiveOpsService.luau` (BUGFIX):** Veraltetes `MinClientVersion = "2.0.0-rc1"` durch `Constants.GAME_VERSION` ersetzt (`NeedsMigration("3.0.0-rc1")` liefert jetzt korrekt `false`). 4 neue Notfall-Feature-Flags ergänzt: `GlobalCampaignsEnabled` (`true`), `SocialInvitesEnabled` (`true`), `HighlightCapturesEnabled` (`true`), `GrowthExperimentsEnabled` (**`false`**).
+- **`src/client/Controllers/PanelsController.luau` (UI-POLISH):** Entwickler-Text `"SETUP ID (~R$ ...)"` bei unkonfigurierten Shop-Items (`ID == 0`) durch sauberes **`"UNAVAILABLE"`** ersetzt.
+- **`src/client/init.client.luau` (SECURITY / UX):** Interne Dateipfade (`Config/Monetization.luau`) & veralteten Dateinamen (`MONETIZATION_ACTIVATION_GUIDE.md`) hinter `RunService:IsStudio()`-Guard geschützt; Live-Spieler sehen jetzt eine freundliche Preview-Meldung.
+
+### Neue End-to-End-Tests & Persistentes Studio-OS
+- **`tests/run_v30_launch_suite.luau` (NEU, `60` Tests):** End-to-End-Spielerlebenszyklus, Tutorial-Anti-Replay, 8-Spieler-Plots & Overflow, Raid-Sicherheit, Studio/Prod-DataStore-Isolation, Failed-Load-Schutz, Corruption-Repair, `v4`-Migration, Backup/Restore, RTBF, vollständiger `ProcessReceipt`-Lebenszyklus & Rollback, Shop-UI-Hygiene, `36` WAVs `AssetId=nil`, `13` Sprachen, `10` Events, `7` inaktive Experimente & Security-Checks.
+- **`studio/{task-queue,checkpoints,blockers}.json` + `scripts/studio-ops.py` (NEU):** Wiederaufnehmbares Projekt-Betriebssystem (`--validate` in `scripts/run-tests.sh` Gate `[7/7]` integriert; `persistent_24_7_daemon: false`, `auto_publish_enabled: false`, `authorized_budget_chf: 0`).
+
+### Vollständige Launch- & Studio-OS-Dokumentation (`2026-12-05`)
+- **Studio OS:** `PROJECT_MEMORY.md`, `AGENTS.md` (60 Rollen), `CLAUDE.md`, `STUDIO-MASTERPLAN.md` (10-Phasen-Inventar + **50** live-verifizierte Repos), `DEVELOPMENT-BACKLOG.md` (inkl. getrenntem `v3.1.0 RIFT INVASION`), `LIVE-OPERATIONS.md` (inkl. First 72 Hours), `SECURITY-POLICY.md`, `RELEASE-POLICY.md` (20-Schritte-Sequenz), `INCIDENT-RESPONSE.md`, `DAILY-OPERATIONS.md`, `WEEKLY-OPERATIONS.md`, `MONTHLY-OPERATIONS.md`, `BUSINESS-DASHBOARD.md` (inkl. First Revenue Strategy & DevEx 2026).
+- **Release & Guides:** `FINAL-TEST-REPORT.md`, `FINAL-SECURITY-AUDIT.md`, `FINAL-PERFORMANCE-REPORT.md`, `CREATOR-HUB-LAUNCH-GUIDE-DE.md` (23 Schritte + live-geprüfte 2026-Roblox-Regeln inkl. `16+ FREE` vs. `1,000 R$` `Kids & Select`-Hinweis + EN/DE Store-Page), `STUDIO-FINAL-TEST-GUIDE-DE.md`, `PRIVATE-BETA-GUIDE.md`, `PRODUCT-CATALOG.md`, `GLOBAL-MARKETING-PLAN.md`, `BLOCKERS.md`, `RELEASE-CHECKLIST.md` (23 Gates), `README.md`, `CONTENT-ROADMAP-2027.md`, `ROAD-TO-ONE-MILLION.md`.
+
+---
+
 ## `[2.5.0-rc1]` — 2026-12-05 (`GLOBAL GROWTH EDITION` — Viral Highlights, Safe Friend Invites & 2P/4P-Koop, 10 Global Live-Event-Kampagnen, 13 Sprachen + Roblox CSV, 7 Ethische A/B-Experimente, 6 Konzept-Thumbnails & Marketing-OS)
 
 > **Status:** Pre-Release / Release Candidate (`1,106 / 1,106 PASS` in Luau `0.748` CLI VM, `97/97` Compile, `14/14` Strict, `0` Security-Errors/Warnings). **Gates 11–14 (Studio Visuell, Multiplayer `2/4/8`, Testkäufe & Private Beta)** sind **`PENDING`**. Budget **`CHF 0`**, **0 Fake-IDs**, **0 Auto-Publish**.

@@ -1,6 +1,7 @@
-# ROAD TO ONE MILLION PLAYERS — STEAL & SURVIVE 2027 (`v2.5.0-rc1`)
+# ROAD TO ONE MILLION PLAYERS — STEAL & SURVIVE 2027 (`v3.0.0-rc1`)
 
-**Stand:** `2026-12-05` · **Budget:** `CHF 0` *(100 % organisches Wachstum)*
+**Stand:** `2026-12-05` · **Budget:** `CHF 0` *(100 % organisches Wachstum)* · **Ergänzung:** `BUSINESS-DASHBOARD.md` (First Revenue Strategy & DevEx 2026)  
+**Operativer Aufwand (Richtwerte):** `10–100` Spieler = *~2–3 h/Woche (Solo)* · `1K–10K` = *~5–10 h/Woche (Solo)* · `100K` = *~15–25 h/Woche + freiwillige Moderation* · `1M` = *Vollzeit-Mini-Team / Co-Creator empfohlen (Burnout-Schutz!)*.
 
 > ⚠️ **Keine Wachstumsgarantie!** Die meisten neuen Roblox-Spiele bleiben klein, wenn Retention oder Discovery nicht greifen. **Wichtige Begriffs-Trennung** *(niemals verwechseln!)*:
 > - **Total Visits:** Kumulative Anzahl aller Spielbeitritte seit Start *(1 Spieler mit 20 Sessions = 20 Visits!)*. **`1,000,000 Visits ≠ 1,000,000 CCU!`**

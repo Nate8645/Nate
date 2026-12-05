@@ -59,7 +59,8 @@ python3 scripts/simulate-scale.py > /dev/null
 python3 scripts/simulate-revenue.py > /dev/null
 python3 scripts/export-localization-csv.py --check > /dev/null
 python3 scripts/marketing-ops.py --validate > /dev/null
-echo "  PASS: Packaged XML clean; economy, scale, revenue sims, 13-lang CSV & marketing-ops PASSED."
+python3 scripts/studio-ops.py --validate > /dev/null
+echo "  PASS: Packaged XML clean; economy, scale, revenue sims, 13-lang CSV, marketing-ops & studio-ops PASSED."
 
 echo "============================================================"
 echo "  ALL LOCAL VERIFICATION GATES PASSED!"

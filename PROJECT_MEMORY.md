@@ -1,27 +1,52 @@
-# PROJECT_MEMORY.md — STEAL & SURVIVE 2027
+# PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-rc1`)
 
-> Kompaktes technisches Gedächtnis des Repositories `Nate8645/Nate` (Branch: `arena/b75b80b7-nate`).
+> **Persistentes technisches Projektgedächtnis** für `Nate8645/Nate` · Branch: **`arena/b75b80b7-nate`** · Stand: **`2026-12-05`**  
+> **Aktuelles Ziel:** **`v3.0.0-rc1` (`GLOBAL LAUNCH 2027`)** — Pre-Release (`CHF 0` Budget, `auto_publish = false`, `persistent_24_7_daemon = false`).
 
-## Release-Historie (verifizierte Tags)
-- `v0.9.0-rc1` (`59b5360`) — Initiale Spielbasis
-- `v1.0.0-rc2` (`befc0ac`) — Vollständiger Core-Loop
-- `v2.0.0-rc1` (`ba140e7`) — 100 Kreaturen, Adaptive Cross-Server-Shards, Crafting, Clans, 12 Locales
-- `v2.0.0-rc2` (`08242a6`) — UI-Ausbau (12 Panels), Accessibility, Security-Härtung
-- `v2.0.0-rc3` (`71be864`) — Non-blocking Boot-Hotfix (`pcall`-Rückgabewert), Studio-Offline-Fallback
-- `v2.0.0-rc4` (`232ee0dd`) — **In echtem Roblox Studio verifiziert** (Client & Server OK, Null Z-Fighting, externes Plugin `5654704133` deaktiviert)
-- `v2.1.0-rc1` (`735d7d43`) — Phase 5: 6-Kapitel-Tutorial (`H`, HUD-Button, 3D-Pfeil, DE/EN), Meilensteine, 24 WAVs, `622/622 PASS` (`codeload` verifiziert; Studio PENDING)
-- **`v2.2.0-rc1` (Phase 6 — `GLOBAL INFRASTRUCTURE EDITION`, 2026-12-05)** — **`737 / 737 PASS`**:
-  - Neue Services/Controller: `EconomyLedgerService`, `SocialService`, `ServerHealthService`, `DevDiagnosticsController` (`F8`, Creator/Studio-Only, standalone `ScreenGui`)
-  - Gehärtete Services: `DataService` (Studio/Prod-Isolation, FNV-1a-Checksum, Corruption-Repair, Stale-Session-Fencing, Failed-Save-Log, Backup/Restore, `THROTTLE`/`TIMEOUT`/`UNAVAILABLE`-Sim), `BaseService` (atomarer Claim-Lock, `VerifyPlotIntegrity`, Overflow-Guard), `RaidService` (atomare Vault-/Pedestal-Locks, `txId`, `OnPlayerDied`, `AbortRaidsAgainstVictim`, `CoreOrb` visual stability), `CrossServerService` (Discovery-Heartbeats, `65 s` TTL, Region-/Freund-Routing), `EventService` (`8` F2P-Templates, deterministische Instanz-IDs, Duplikat-Reward-Sperre), `SecurityService` (Remote-Volumen, proportionale Tiers)
-  - Remotes: `55` Keys in `Remotes.Names` (`+RequestServerHealth`, `+ServerHealthSnapshot`, `+PartyAction`, `+SocialPing`)
-  - Tutorial: `6` Kapitel unverändert + neuer bilingualer System-Guide `multiplayer_safety`
-  - Skripte: `scripts/studio-multiplayer-qa.luau`, `scripts/simulate-economy.py` (5 Archetypen × 90d), `scripts/simulate-scale.py` (`100..1M` CCU, 2026 Roblox Quotas), `static-security-audit.py --audit-rbxlx`
-  - Testsuite: `tests/run_v22_infra_suite.luau` (`115` Tests) → **`737 / 737 PASS`** (`0` FAIL)
-  - **Gate 10:** `PENDING STUDIO VERIFICATION` (nur Release Candidate!)
+---
 
-## Unveränderliche Architektur-Invarianten
-1. **RC4 Null-Z-Fighting:** `StarterSafeZone` atomar entfernen; `>= 0,14` Studs vertikaler Abstand; Default-OFF-Flags (`Bloom`, `DynamicWeather`, `CameraShake`, `PulsingNeon`, `LightingAnimations`).
-2. **PanelsController:** Exakt **12** registrierte Modal-Panels (`TutorialController` & `DevDiagnosticsController` bleiben standalone!).
-3. **Remotes API:** Server = `Remotes.GetServerEvent(name)`, Client = `Remotes.WaitForClientEvent(name, timeout)`.
-4. **Sicherheit & Ethik:** `HAS_PAID_RANDOM_ITEMS == false`, alle `24` Audio-`AssetId == nil`, alle `14` Monetarisierungs-IDs `== 0`, kein unmoderierter Custom-Chat, kein 1-Signal-Auto-Ban, `Vendor/` bleibt im Security-Scan!
-5. **Repo-Grenzen:** Nur Branch `arena/b75b80b7-nate`; `.claude-plugin/`, `ultra-enterprise-os/`, `.claude/` unberührt; keine Roblox-Veröffentlichung ohne Nutzer-Zustimmung; Budget **CHF 0**.
+## 1. Vollständige Release-Historie (Phasen 1–10)
+
+| Phase | Tag | Commit | VM-Tests | Echter Studio-Test? | Kerninhalt |
+|---:|---|---|---:|:---:|---|
+| 1 | `v0.9.0-rc1` | `59b5360` | Basis | — | Core-Spielbasis, Spawning, Carry-Home, Vault |
+| 2 | `v1.0.0-rc2` | `befc0ac` | Basis | — | Core-Loop-Erweiterung, Upgrades, Shields |
+| 3 | `v2.0.0-rc1` | `ba140e7` | 314 | — | 100 Kreaturen, Adaptive Cross-Server-Shards, Crafting, Clans, 12 Locales |
+| 4 | **`v2.0.0-rc4`** | `232ee0dd` | 604 | **JA (verifiziert!)** | Zero-Z-Fighting, Client/Server-Boot OK, externes Plugin `5654704133` aus |
+| 5 | `v2.1.0-rc1` | `735d7d43` | 622 | `PENDING` | 6-Kapitel-Tutorial (`[H]`, HUD-Button, Anti-Replay), 24 WAVs |
+| 6 | `v2.2.0-rc1` | `5ea2a030` | 737 | `PENDING` | Multiplayer-Infra, Studio-isolierter DataStore, `ServerHealthService` (`[F8]`) |
+| 7 | `v2.3.0-rc1` | `f5912208` | 852 | `PENDING` | AAA-Landmarks, 4 Biome, PvP-Stadion, 15-State-Anim, Camera, **36 WAVs** |
+| 8 | `v2.4.0-rc1` | `84e61e09` | 979 | `PENDING` | **21** faire Produkte (`ID=0`), atomarer `HandleReceipt`-Rollback, VIP Lounge |
+| 9 | `v2.5.0-rc1` | `675ad9ea` | 1,106 | `PENDING` | Highlights, Anti-Abuse-Invites, 2P/4P-Koop, 10 Live-Events, **13 Locales** (`+pl`) + CSV, 6 Konzept-Thumbnails |
+| **10** | **`v3.0.0-rc1`** | *HEAD* | **1,166** | **`PENDING`** | **`GLOBAL LAUNCH 2027`:** `LiveOps.MinClientVersion`-Fix, saubere Live-Shop-UI, `studio/`-OS + `studio-ops.py`, 60 End-to-End-Tests, 23 Gates, dt. Creator-Hub-Launch-Guide |
+
+---
+
+## 2. Unveränderliche Architektur- & Sicherheits-Invarianten
+
+1. **Zero-Z-Fighting (RC4):** `StarterSafeZone` atomar entfernen; `>= 0.14` Studs vertikaler Abstand; `0` 3D-OBB-Overlaps; `ClockTime = 14.0`; `0` sichtbares `Neon`/`ForceField`/`Glass`; Default-OFF-Flags (`Bloom`, `DynamicWeather`, `CameraShake`, `PulsingNeon`, `LightingAnimations`).
+2. **UI- & Remote-Verträge:** Exakt **`12`** registrierte Modal-Panels in `PanelsController` (`TutorialController` & `DevDiagnosticsController` standalone); **`55`** Keys in `Remotes.Names`; Server `Remotes.GetServerEvent(name)`, Client `Remotes.WaitForClientEvent(name, timeout)`.
+3. **Daten-Sicherheit:** Studio schreibt **niemals** in Produktion (`StealAndSurvive2027_StudioDev_v1` ≠ `StealAndSurvive2027_PlayerData_v1`). Fehlgeschlagener Live-Load gibt `nil` zurück (**überschreibt niemals** bestehende Spielerdaten!). `DATA_SCHEMA_VERSION = 4`.
+4. **Monetarisierung & Ethik:** `HAS_PAID_RANDOM_ITEMS == false` · alle **`21/21`** Produkt-IDs **`== 0`** (`TODO_CREATOR_HUB`) · alle **`24/24`** Kosmetiken `StatModifier == 0` · alle **`36/36`** WAVs `AssetId == nil` · `GrowthExperiments` (`7/7`) `EnabledInProduction == false` · `0` In-Game-Fremdlinks (Nov.-2026-Roblox-Regel!).
+5. **Repo- & Budget-Grenzen:** Nur Branch `arena/b75b80b7-nate` (nie Force-Push); `.claude/`, `.claude-plugin/`, `ultra-enterprise-os/` **unberührt**; Budget **`CHF 0`**; **keine** unautorisierten Live-Releases, Social-Posts oder Zahlungen.
+
+---
+
+## 3. Verifizierte 2026-Roblox-Schlüsselregeln (Stand `2026-12-05`)
+
+- **Free Tier (`16+` & Trusted Friends):** **0 Robux / CHF 0** (Account `>= 2d`, Age-Check, Frage 1 Content Ratings Questionnaire = *„No“* → `Content May Vary`).
+- **All-Ages (`Roblox Kids` 5–8 & `Roblox Select` 9–15) — KOSTEN-ENTSCHEIDUNG:** Erfordert ID-Check/Facial-Est., 2FA, vollen Fragebogen, `100` Unique Plays (60d) **UND** entweder **2-Monats-Abo (Roblox Plus/Premium)** **oder** **erstattbare `1,000 Robux`-Gebühr** *(zurück nach 60d mit 25 engagierten Spielern ohne perm. Moderation)*. → **Stoppt bei `CHF 0` bis explizite Owner-Freigabe!**
+- **Audio-Uploads:** **KOSTENLOS** (`100`/30 Tage unverified, `2,000`/30 Tage ID-verified — unsere `36` WAVs passen gratis hinein! Private by default → Universe-ID berechtigen!).
+- **DevEx:** Min. `30,000` Earned Robux · Standard **`$0.0038/R$`** (`$114 USD`) · US 18+ **`$0.0054/R$`** (`$162 USD`, R15 Pflicht!) · W-8 für Schweiz · Spiel muss während DevEx-Review **public** bleiben.
+- **Custom 16:9 Thumbnail:** Pflicht seit **19.10.2026** für Home-Empfehlungen (`1920×1080`, `< 3 MB`, `2–5` aktive Thumbnails für Personalization).
+
+---
+
+## 4. Wiederaufnahme in der nächsten Session
+
+```bash
+python3 scripts/studio-ops.py --status
+python3 scripts/studio-ops.py --next-task
+bash scripts/run-tests.sh
+```
+State-Dateien: `studio/task-queue.json`, `studio/checkpoints.json`, `studio/blockers.json`, `marketing/ops-state.json`.

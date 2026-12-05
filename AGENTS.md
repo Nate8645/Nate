@@ -1,6 +1,24 @@
-# AGENTS.md — Autonomous AI Game Studio (**50 Rollen** — `v2.0.0-rc1`)
+# AGENTS.md — Autonomous AI Game Studio (**60 Rollen** — `v3.0.0-rc1`)
 
-> **Phase-3-Erweiterung (`v2.0.0-rc1` — Million Player Edition):** Ausgebaut von 30 auf **50 spezialisierte Rollen** (30 Baseline + 20 Global-Scale / LiveOps / Compliance / Localization / SRE Rollen). Alle Rollen sind **strukturierte Arbeitspakete** (die Sandbox spawnt keine parallelen Echtzeit-Subagenten). Verifizierte Toolchain: `ProfileStore@45c9847` (Apache-2.0), `7× RbxUtil@5437776` (MIT), **13 Windows-Studio-Bridge-Skripte**, **`314 / 314` Luau-0.748-VM-Tests**, `simulate-economy.py` & `simulate-scale.py`, `docs/STUDIO_QA_PLAYBOOK.md` (`S1–S20`).
+> **Phase-10-Erweiterung (`v3.0.0-rc1` — GLOBAL LAUNCH 2027):** Vollständig ausgebaut auf **60 strukturierte Studio-Rollen** in 5 Departments (*Executive 1–8, Engineering 9–22, Creative 23–35, Business 36–48, Operations 49–60*) — siehe vollständige 60-Rollen-Tabelle & Datei-Ownership in **`STUDIO-MASTERPLAN.md`**.  
+> **Ehrlichkeits-Doktrin:** Alle 60 Rollen sind **koordinierte Fachverantwortungen** (keine erfundenen parallelen Subagenten, kein laufender 24/7-Background-Daemon; `"persistent_24_7_daemon": false` in `studio/task-queue.json`). Bestehende Dateien unter `.claude/`, `.claude-plugin/` und `ultra-enterprise-os/` bleiben unberührt.  
+> **Aktueller Teststand:** **`1,166 / 1,166` Luau-`0.748`-VM-Tests PASS**, `0` Security-Errors / `0` Warnings, `98/98` Compile, `14/14` Strict.
+
+*(Historische v2.0-Basis-Tabelle unten unverändert erhalten.)*
+
+## Phase-10 60-Rollen-Department-Übersicht (`v3.0.0-rc1`)
+
+- **Executive (1–8):** CEO, CTO, CFO, CMO, COO, Executive Producer, Game Director, Product Director
+- **Engineering (9–22):** Senior Roblox Engineer, Senior Luau Engineer, Backend Engineer, Multiplayer Architect, Network Engineer, Distributed Systems Engineer, DataStore Engineer, Security Engineer, Anti-Cheat Engineer, Performance Engineer, Mobile Engineer, DevOps Engineer, Automation Engineer, AI Integration Engineer
+- **Creative (23–35):** Creative Director, Art Director, World Designer, Level Designer, Creature Designer, 3D Artist, Animation Engineer, Visual Effects Artist, Lighting Artist, UI Designer, UX Designer, Audio Director, Sound Designer
+- **Business (36–48):** Monetization Director, Game Economy Designer, Revenue Analyst, Pricing Strategist, Roblox Marketplace Specialist, Player Retention Specialist, Growth Director, Marketing Strategist, TikTok Specialist, YouTube Specialist, Community Manager, Creator Partnership Manager, Market Researcher
+- **Operations (49–60):** Live Operations Director, Seasonal Content Designer, Event Manager, Analytics Engineer, Customer Support Specialist, Localization Specialist, Compliance Specialist, Quality Assurance Director, Automated Testing Engineer, Release Manager, Incident Response Engineer, Final Quality Control Director
+
+*Details, Veto-Rechte & primäre Artefakte jeder einzelnen Rolle: **`STUDIO-MASTERPLAN.md` §2**.*
+
+---
+
+> **Archivnotiz (v2.0.0-rc1 — Phase 3):** Ausgebaut von 30 auf 50 spezialisierte Rollen. Verifizierte Toolchain: `ProfileStore@45c9847` (Apache-2.0), `7× RbxUtil@5437776` (MIT), **13 Windows-Studio-Bridge-Skripte**.
 
 > **Umgebungshinweis (Ehrlichkeits-Doktrin):** Die Arena.ai-Sandbox unterstützt in dieser Session **keine nativen parallelen Subagenten-Spawns**. Alle 30 spezialisierten Rollen werden deshalb gemäß Mission §3 als klar getrennte, strukturierte **Arbeitspakete** mit eindeutiger Datei-Ownership und Cross-Review-Gates bearbeitet. Bestehende Agentendefinitionen unter `.claude/agents/` und `ultra-enterprise-os/` bleiben davon unberührt.
 

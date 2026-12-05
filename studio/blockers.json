@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "version": "3.0.0-rc1",
+  "updated_utc": "2026-12-05",
+  "public_launch_allowed": false,
+  "reason": "Mandatory real-world Gates 16-23 require Roblox Studio interactive testing, private publication, closed beta & explicit owner approval.",
+  "blockers": [
+    {
+      "id": "BLK-01",
+      "severity": "P0",
+      "gate": "GATE_16",
+      "status": "OPEN_PENDING_OWNER",
+      "title": "Real Roblox Studio F5 solo playtest not yet run for v3.0.0-rc1",
+      "impact": "Sandbox has no Roblox Studio GUI/GPU runtime; last interactive Studio check was v2.0.0-rc4.",
+      "resolution": "Owner opens releases/StealAndSurvive2027.rbxlx in Roblox Studio, runs F5 checklist in STUDIO-FINAL-TEST-GUIDE-DE.md."
+    },
+    {
+      "id": "BLK-02",
+      "severity": "P1",
+      "gate": "GATE_17",
+      "status": "OPEN_PENDING_OWNER",
+      "title": "Real Roblox Studio 2/4/8-player Local Server multiplayer test pending",
+      "impact": "Offline Luau VM tests do not prove live Roblox network replication or physics under 8 concurrent clients.",
+      "resolution": "Owner runs Local Server (2, 4, 8 clients) + scripts/studio-multiplayer-qa.luau."
+    },
+    {
+      "id": "BLK-03",
+      "severity": "P1",
+      "gate": "GATE_18",
+      "status": "OPEN_PENDING_OWNER",
+      "title": "Private Roblox publication & Content Ratings Questionnaire pending",
+      "impact": "Experience cannot receive real DataStore access, audio permissions, or Game Passes until published privately.",
+      "resolution": "Owner publishes privately in Studio & answers Content Ratings Questionnaire (CREATOR-HUB-LAUNCH-GUIDE-DE.md)."
+    },
+    {
+      "id": "BLK-04",
+      "severity": "P1",
+      "gate": "GATE_19",
+      "status": "OPEN_PENDING_OWNER",
+      "title": "Live production DataStore persistence verification pending",
+      "impact": "Unpublished local .rbxlx uses PlaceId=0 local mock storage by design.",
+      "resolution": "After private publish, verify save/reload across disconnect & rejoin in Creator Hub / live private server."
+    },
+    {
+      "id": "BLK-05",
+      "severity": "P1",
+      "gate": "GATE_21",
+      "status": "OPEN_PENDING_OWNER",
+      "title": "Closed beta with ~10 genuine players not yet executed",
+      "impact": "Real player onboarding comprehension & device FPS on GT 1030 / mobile not yet measured.",
+      "resolution": "Run controlled closed beta using PRIVATE-BETA-GUIDE.md before public release."
+    },
+    {
+      "id": "BLK-06",
+      "severity": "P2",
+      "gate": "GATE_20",
+      "status": "OPEN_OPTIONAL_MONETIZATION",
+      "title": "21 monetization GamePassId/ProductId entries remain at 0 (disabled preview)",
+      "impact": "Shop cannot process real Robux purchases until genuine Creator Hub IDs are added; core game is 100% playable free.",
+      "resolution": "Optional: Create passes/products in Creator Hub, insert genuine IDs, verify free Studio test purchases."
+    },
+    {
+      "id": "BLK-07",
+      "severity": "P2",
+      "gate": "GATE_16",
+      "status": "OPEN_ASSET_UPLOAD",
+      "title": "36 original WAV audio files have AssetId = nil",
+      "impact": "Game runs cleanly without errors (nil-guarded SoundController), but plays silently until audio files are uploaded (FREE: 100/30d quota).",
+      "resolution": "Import assets/audio/*.wav in Studio Asset Manager, grant Universe ID permission, paste IDs in AudioConfig.luau."
+    },
+    {
+      "id": "BLK-08",
+      "severity": "P2",
+      "gate": "GATE_14",
+      "status": "OPEN_CONCEPT_ONLY",
+      "title": "Marketing thumbnails are promotional concept art; trailer video files not yet recorded",
+      "impact": "No real Studio screenshots or gameplay MP4s exist yet (FFmpeg/OBS/Studio unavailable in sandbox).",
+      "resolution": "Record genuine gameplay in OBS Studio, replace/pair concept thumbnails with verified Studio captures."
+    },
+    {
+      "id": "BLK-09",
+      "severity": "P2",
+      "gate": "GATE_18",
+      "status": "OPEN_COST_DECISION",
+      "title": "Roblox Kids & Select (ages 5-15) audience expansion requires refundable fee or subscription (2026 rule)",
+      "impact": "Standard 16+ publishing is 100% FREE (0 Robux). Expanding to ages 5-15 requires ID check, 2FA, 100 engaged plays AND 1,000 Robux refundable fee (or 2-mo Roblox Plus/Premium).",
+      "resolution": "Start FREE on 16+ & Trusted Friends; only pay if owner explicitly approves budget."
+    },
+    {
+      "id": "BLK-10",
+      "severity": "P3",
+      "gate": "POST_LAUNCH",
+      "status": "OPEN_POLISH",
+      "title": "11 of 13 languages flagged NeedsNativeReview (en & de baseline reviewed)",
+      "impact": "Functional draft translations exist for all 13 locales; idiom/length polish recommended.",
+      "resolution": "Schedule native-speaker QA via CSV export (localization/StealAndSurvive2027_RobloxLocalization.csv)."
+    },
+    {
+      "id": "BLK-11",
+      "severity": "P3",
+      "gate": "POST_LAUNCH",
+      "status": "OPEN_POLISH",
+      "title": "SourceKit.zip is ~60.8 MB (above GitHub 50 MB GH001 advisory, well below 100 MB hard limit)",
+      "impact": "Non-blocking advisory warning during git push.",
+      "resolution": "Keep raw marketing images compressed or archive old concepts outside releases/ before reaching 90 MB."
+    }
+  ],
+  "gates": [
+    { "id": 1,  "name": "Previous phases verified", "status": "PASS", "scope": "offline" },
+    { "id": 2,  "name": "Core gameplay verified", "status": "PASS", "scope": "offline" },
+    { "id": 3,  "name": "All 100 creature species preserved", "status": "PASS", "scope": "offline" },
+    { "id": 4,  "name": "Visual improvements implemented", "status": "PASS", "scope": "offline" },
+    { "id": 5,  "name": "Tutorial verified ([H] + anti-replay rewards)", "status": "PASS", "scope": "offline" },
+    { "id": 6,  "name": "Automated tests pass", "status": "PASS", "scope": "offline" },
+    { "id": 7,  "name": "Multiplayer simulations pass", "status": "PASS", "scope": "offline" },
+    { "id": 8,  "name": "DataStore simulations pass", "status": "PASS", "scope": "offline" },
+    { "id": 9,  "name": "Economy integrity verified", "status": "PASS", "scope": "offline" },
+    { "id": 10, "name": "Purchase security verified", "status": "PASS", "scope": "offline" },
+    { "id": 11, "name": "Security audit passes", "status": "PASS", "scope": "offline" },
+    { "id": 12, "name": "Geometry audit passes (RC4 zero Z-fighting)", "status": "PASS", "scope": "offline" },
+    { "id": 13, "name": "Export integrity verified (.rbxlx + SourceKit.zip)", "status": "PASS", "scope": "offline" },
+    { "id": 14, "name": "Branding assets prepared (concept art labeled)", "status": "PASS", "scope": "offline" },
+    { "id": 15, "name": "Marketing infrastructure prepared (CHF 0)", "status": "PASS", "scope": "offline" },
+    { "id": 16, "name": "Real Studio solo test passed", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
+    { "id": 17, "name": "Real Studio multiplayer test passed (2/4/8p)", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
+    { "id": 18, "name": "Private published experience verified", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
+    { "id": 19, "name": "Production data persistence verified", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
+    { "id": 20, "name": "Genuine product config & purchase verification (if monetization enabled)", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
+    { "id": 21, "name": "Closed beta completed", "status": "PENDING_OWNER_VERIFICATION", "scope": "real_world" },
+    { "id": 22, "name": "No unresolved P0/P1 blockers", "status": "BLOCKED_BY_PENDING_REAL_TESTS", "scope": "real_world" },
+    { "id": 23, "name": "Owner explicitly approves public publication", "status": "PENDING_OWNER_APPROVAL", "scope": "real_world" }
+  ]
+}

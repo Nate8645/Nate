@@ -98,8 +98,8 @@ return function(MockRoblox: any, SourceBundle: any): number
 	-- =========================================================================
 	-- GROUP A: Version & Verified 2026 Roblox Economic Constants (8 tests)
 	-- =========================================================================
-	test("V24-001: GAME_VERSION bumped to 2.5.0-rc1", function()
-		assertEq(Constants.GAME_VERSION, "2.5.0-rc1")
+	test("V24-001: GAME_VERSION bumped to 3.0.0-rc1", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc1")
 	end)
 	test("V24-002: Roblox marketplace fee is 30% (0.30)", function()
 		assertEq(Constants.ROBLOX_MARKETPLACE_FEE_RATE, 0.30)

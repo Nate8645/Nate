@@ -3,3 +3,5 @@
 .claude/command-history.log
 __pycache__/
 *.pyc
+**/.claude/agent-metrics.jsonl
+**/.claude/command-history.log

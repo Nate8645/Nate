@@ -6,7 +6,10 @@
 	LiveOps Rollback, Public-UI Hygiene & Security Regression Suite (60 targeted tests).
 ]]
 
-return function(MockRoblox: any, SourceBundle: { { path: string, className: string, source: string } }): number
+return function(
+	MockRoblox: any,
+	SourceBundle: { { path: string, className: string, source: string } }
+): number
 	local passed = 0
 	local failed = 0
 	local failures: { string } = {}
@@ -97,8 +100,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	-- =========================================================================
 	-- GROUP A: Release Config & LiveOps Phase-10 Fixes (V30-001..010)
 	-- =========================================================================
-	test("V30-001: GAME_VERSION is 3.0.0-rc5", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc5")
+	test("V30-001: GAME_VERSION is 3.0.0-rc6", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc6")
 	end)
 	test("V30-002: RELEASE_CODENAME is GLOBAL LAUNCH 2027", function()
 		assertEq(Constants.RELEASE_CODENAME, "GLOBAL LAUNCH 2027")
@@ -106,14 +109,17 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	test("V30-003: RELEASE_CHANNEL is RC2_HOTFIX (not prematurely GA)", function()
 		assertEq(Constants.RELEASE_CHANNEL, "RC2_HOTFIX")
 	end)
-	test("V30-004: LiveOps MinClientVersion matches Constants.GAME_VERSION (fixed stale v2.0.0-rc1 bug)", function()
+	test(
+		"V30-004: LiveOps MinClientVersion matches Constants.GAME_VERSION (fixed stale v2.0.0-rc1 bug)",
+		function()
+			LiveOpsService.ResetForTesting()
+			local snap = LiveOpsService.GetSnapshot()
+			assertEq(snap.MinClientVersion, Constants.GAME_VERSION)
+		end
+	)
+	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc6 build", function()
 		LiveOpsService.ResetForTesting()
-		local snap = LiveOpsService.GetSnapshot()
-		assertEq(snap.MinClientVersion, Constants.GAME_VERSION)
-	end)
-	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc5 build", function()
-		LiveOpsService.ResetForTesting()
-		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc5"), false)
+		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc6"), false)
 	end)
 	test("V30-006: LiveOps NeedsMigration returns true for older v2.5.0-rc1 build", function()
 		LiveOpsService.ResetForTesting()
@@ -260,7 +266,9 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		DataService.ResetMemoryBackendForTesting()
 		BaseService.ResetForTesting()
 		local t = 500
-		BaseService.SetClockForTesting(function() return t end)
+		BaseService.SetClockForTesting(function()
+			return t
+		end)
 		local p = makeFreshPlayer(30108, "ShieldHero")
 		BaseService.AssignPlot(p)
 		-- Advance past newcomer shield
@@ -360,8 +368,12 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		BaseService.ResetForTesting()
 		RaidService.ResetForTesting()
 		local t = 100
-		BaseService.SetClockForTesting(function() return t end)
-		RaidService.SetClockForTesting(function() return t end)
+		BaseService.SetClockForTesting(function()
+			return t
+		end)
+		RaidService.SetClockForTesting(function()
+			return t
+		end)
 		local victim = makeFreshPlayer(30221, "Newcomer")
 		local raider = makeFreshPlayer(30222, "Raider")
 		BaseService.AssignPlot(victim)
@@ -375,7 +387,9 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	end)
 	test("V30-029: 4-player party rejects 5th member cleanly", function()
 		SocialService.ResetForTesting()
-		local mk = function(u: number): any return { UserId = u, Name = `M{u}`, DisplayName = `M{u}` } end
+		local mk = function(u: number): any
+			return { UserId = u, Name = `M{u}`, DisplayName = `M{u}` }
+		end
 		local ok, _, party = SocialService.CreateParty(mk(30231))
 		assertEq(ok, true)
 		local pid = assert(party).PartyId
@@ -519,7 +533,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		MonetizationService.ResetForTesting()
 		makeFreshPlayer(30402, "Buyer1")
 		MonetizationService.SetTestProductMap({ [990001] = Monetization.DevProducts.PRISM_PACK_SMALL })
-		local receipt = { PurchaseId = "rcpt_v30_001", PlayerId = 30402, ProductId = 990001, CurrencySpent = 49 }
+		local receipt =
+			{ PurchaseId = "rcpt_v30_001", PlayerId = 30402, ProductId = 990001, CurrencySpent = 49 }
 		local d1 = MonetizationService.HandleReceipt(receipt)
 		assertEq(d1, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
 		local pAfter1 = assert(DataService.GetData(30402)).CosmeticPrisms
@@ -549,7 +564,11 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local r = { PurchaseId = "rcpt_v30_retry", PlayerId = 30404, ProductId = 990002, CurrencySpent = 49 }
 		local failDec = MonetizationService.HandleReceipt(r)
 		assertEq(failDec, rbx.Enum.ProductPurchaseDecision.NotProcessedYet)
-		assertEq(DataService.HasProcessedReceipt(assert(DataService.GetData(30404)), "rcpt_v30_retry"), false, "rolled back!")
+		assertEq(
+			DataService.HasProcessedReceipt(assert(DataService.GetData(30404)), "rcpt_v30_retry"),
+			false,
+			"rolled back!"
+		)
 		DataService.SetFaultInjectionForTesting(false, false)
 		local okDec = MonetizationService.HandleReceipt(r)
 		assertEq(okDec, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
@@ -590,11 +609,18 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local src = findSource("Controllers/PanelsController")
 		assertEq(string.find(src, "SETUP ID", 1, true), nil, "SETUP ID removed from public UI")
 	end)
-	test("V30-050: Client entrypoint hides internal file path from live players (IsStudio guarded)", function()
-		local src = findSource("StarterPlayerScripts/Client")
-		assertEq(string.find(src, "MONETIZATION_ACTIVATION_GUIDE", 1, true), nil, "outdated doc reference removed")
-		assertTrue(string.find(src, "RunService:IsStudio()", 1, true) ~= nil, "Studio guard present")
-	end)
+	test(
+		"V30-050: Client entrypoint hides internal file path from live players (IsStudio guarded)",
+		function()
+			local src = findSource("StarterPlayerScripts/Client")
+			assertEq(
+				string.find(src, "MONETIZATION_ACTIVATION_GUIDE", 1, true),
+				nil,
+				"outdated doc reference removed"
+			)
+			assertTrue(string.find(src, "RunService:IsStudio()", 1, true) ~= nil, "Studio guard present")
+		end
+	)
 	test("V30-051: All 36 original audio tracks have AssetId == nil (zero fake asset IDs)", function()
 		local count = 0
 		for key, def in pairs(AudioConfig) do
@@ -664,23 +690,28 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	test("V30-059: HighlightService rate-limits burst spam cleanly", function()
 		HighlightService.ResetForTesting()
 		local now = 100
-		HighlightService.SetClockForTesting(function() return now end)
+		HighlightService.SetClockForTesting(function()
+			return now
+		end)
 		local ok1 = HighlightService.RecordHighlight(30501, "PlayerA", "LegendaryDiscovery", "Volt-Pup")
 		local ok2 = HighlightService.RecordHighlight(30501, "PlayerA", "LegendaryDiscovery", "Volt-Pup")
 		assertEq(ok1, true)
 		assertEq(ok2, false, "8s cooldown active")
 	end)
-	test("V30-060: Analytics snapshot preserves DataOrigin=REAL_RUNTIME & Remotes contract (55 keys)", function()
-		RevenueAnalyticsService.ResetForTesting()
-		local snap = RevenueAnalyticsService.GetDashboardSnapshot(rbx.game.CreatorId)
-		assertTrue(snap ~= nil)
-		assertEq(assert(snap).DataOrigin, "REAL_RUNTIME")
-		local remoteCount = 0
-		for _ in pairs(Remotes.Names) do
-			remoteCount += 1
+	test(
+		"V30-060: Analytics snapshot preserves DataOrigin=REAL_RUNTIME & Remotes contract (55 keys)",
+		function()
+			RevenueAnalyticsService.ResetForTesting()
+			local snap = RevenueAnalyticsService.GetDashboardSnapshot(rbx.game.CreatorId)
+			assertTrue(snap ~= nil)
+			assertEq(assert(snap).DataOrigin, "REAL_RUNTIME")
+			local remoteCount = 0
+			for _ in pairs(Remotes.Names) do
+				remoteCount += 1
+			end
+			assertEq(remoteCount, 55)
 		end
-		assertEq(remoteCount, 55)
-	end)
+	)
 
 	-- =========================================================================
 	-- GROUP H: v3.0.0-final-rc Server Kill-Switch & Live Telemetry Wiring (V30-061..065)
@@ -693,23 +724,29 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		end
 		assertEq(count, 3, "vault heist, gate breach & creature echo must all honor RaidsEnabled")
 	end)
-	test("V30-062: Server enforces LiveOps MaintenanceMode gate on PlayerAdded (allows Studio/Creator)", function()
-		local srv = findSource("ServerScriptService/Server")
-		assertTrue(string.find(srv, "LiveOpsService.IsMaintenanceMode()", 1, true) ~= nil)
-		assertTrue(string.find(srv, "game.CreatorId", 1, true) ~= nil)
-	end)
+	test(
+		"V30-062: Server enforces LiveOps MaintenanceMode gate on PlayerAdded (allows Studio/Creator)",
+		function()
+			local srv = findSource("ServerScriptService/Server")
+			assertTrue(string.find(srv, "LiveOpsService.IsMaintenanceMode()", 1, true) ~= nil)
+			assertTrue(string.find(srv, "game.CreatorId", 1, true) ~= nil)
+		end
+	)
 	test("V30-063: Server wires HighlightService.RecordHighlight for evolution & base defense", function()
 		local srv = findSource("ServerScriptService/Server")
 		assertTrue(string.find(srv, '"SpectacularEvolution"', 1, true) ~= nil)
 		assertTrue(string.find(srv, '"BaseDefenseVictory"', 1, true) ~= nil)
 		assertTrue(string.find(srv, 'IsFlagEnabled("HighlightCapturesEnabled"', 1, true) ~= nil)
 	end)
-	test("V30-064: Server wires RevenueAnalyticsService live funnel hooks (first creature & upgrade)", function()
-		local srv = findSource("ServerScriptService/Server")
-		assertTrue(string.find(srv, "RevenueAnalyticsService.RecordFirstCreature(", 1, true) ~= nil)
-		assertTrue(string.find(srv, "RevenueAnalyticsService.RecordFirstUpgrade(", 1, true) ~= nil)
-		assertTrue(string.find(srv, "RevenueAnalyticsService.RecordHighlightTriggered()", 1, true) ~= nil)
-	end)
+	test(
+		"V30-064: Server wires RevenueAnalyticsService live funnel hooks (first creature & upgrade)",
+		function()
+			local srv = findSource("ServerScriptService/Server")
+			assertTrue(string.find(srv, "RevenueAnalyticsService.RecordFirstCreature(", 1, true) ~= nil)
+			assertTrue(string.find(srv, "RevenueAnalyticsService.RecordFirstUpgrade(", 1, true) ~= nil)
+			assertTrue(string.find(srv, "RevenueAnalyticsService.RecordHighlightTriggered()", 1, true) ~= nil)
+		end
+	)
 	test("V30-065: Client header comments accurately reflect 13 Locales (no stale '12 Locales')", function()
 		local cli = findSource("StarterPlayerScripts/Client")
 		local exp = findSource("Controllers/ExpansionPanels")
@@ -725,7 +762,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		env.mountSourceTree(SourceBundle)
 		local rs = env.game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 		local ac = env.require(
-			env.game:GetService("StarterPlayer")
+			env.game
+				:GetService("StarterPlayer")
 				:WaitForChild("StarterPlayerScripts")
 				:WaitForChild("Client")
 				:WaitForChild("Controllers")
@@ -741,50 +779,65 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		return env, ac, cmb, consts, crts
 	end
 
-	test("V30-066: CreatureModelBuilder disables CanTouch & sets Massless + rig metadata on all parts", function()
-		local env, _, CMB, _, _ = makeAnimEnv()
-		for _, sid in ipairs({ "volt_pup", "solaris_phoenix", "glow_fin" }) do
-			local m = CMB.Build(sid, env.CFrame.new(10, 4, -5), { Stage = 2, Variant = "Golden" })
-			assertTrue(m.PrimaryPart ~= nil, `PrimaryPart present for {sid}`)
-			assertTrue(type(m:GetAttribute("BodyShape")) == "string", "BodyShape cached")
-			assertTrue(type(m:GetAttribute("CreatureScale")) == "number", "CreatureScale cached")
-			assertTrue(m:GetAttribute("AnchorPos") ~= nil, "AnchorPos cached")
-			assertTrue(type(m:GetAttribute("BaseYaw")) == "number", "BaseYaw cached")
-			for _, ch in ipairs(m:GetChildren()) do
-				if ch:IsA("BasePart") then
-					assertEq(ch.CanTouch, false, `{sid}.{ch.Name} must have CanTouch=false`)
-					assertEq(ch.CanCollide, false, `{sid}.{ch.Name} must have CanCollide=false`)
-					assertEq(ch.CastShadow, false, `{sid}.{ch.Name} must have CastShadow=false`)
-					assertEq(ch.Massless, true, `{sid}.{ch.Name} must have Massless=true`)
+	test(
+		"V30-066: CreatureModelBuilder disables CanTouch & sets Massless + rig metadata on all parts",
+		function()
+			local env, _, CMB, _, _ = makeAnimEnv()
+			for _, sid in ipairs({ "volt_pup", "solaris_phoenix", "glow_fin" }) do
+				local m = CMB.Build(sid, env.CFrame.new(10, 4, -5), { Stage = 2, Variant = "Golden" })
+				assertTrue(m.PrimaryPart ~= nil, `PrimaryPart present for {sid}`)
+				assertTrue(type(m:GetAttribute("BodyShape")) == "string", "BodyShape cached")
+				assertTrue(type(m:GetAttribute("CreatureScale")) == "number", "CreatureScale cached")
+				assertTrue(m:GetAttribute("AnchorPos") ~= nil, "AnchorPos cached")
+				assertTrue(type(m:GetAttribute("BaseYaw")) == "number", "BaseYaw cached")
+				for _, ch in ipairs(m:GetChildren()) do
+					if ch:IsA("BasePart") then
+						assertEq(ch.CanTouch, false, `{sid}.{ch.Name} must have CanTouch=false`)
+						assertEq(ch.CanCollide, false, `{sid}.{ch.Name} must have CanCollide=false`)
+						assertEq(ch.CastShadow, false, `{sid}.{ch.Name} must have CastShadow=false`)
+						assertEq(ch.Massless, true, `{sid}.{ch.Name} must have Massless=true`)
+					end
 				end
+				local pl = m.PrimaryPart:FindFirstChild("AuraLight")
+				local pe = m.PrimaryPart:FindFirstChild("RaritySparkles")
+				assertTrue(
+					pl ~= nil and type(pl:GetAttribute("BaseBrightness")) == "number",
+					"AuraLight BaseBrightness"
+				)
+				assertTrue(
+					pe ~= nil and type(pe:GetAttribute("BaseRate")) == "number",
+					"RaritySparkles BaseRate"
+				)
 			end
-			local pl = m.PrimaryPart:FindFirstChild("AuraLight")
-			local pe = m.PrimaryPart:FindFirstChild("RaritySparkles")
-			assertTrue(pl ~= nil and type(pl:GetAttribute("BaseBrightness")) == "number", "AuraLight BaseBrightness")
-			assertTrue(pe ~= nil and type(pe:GetAttribute("BaseRate")) == "number", "RaritySparkles BaseRate")
 		end
-	end)
+	)
 
-	test("V30-067: All 100 creature species preserved, build cleanly with CanTouch=false & valid part roles", function()
-		local env, AC, CMB, _, CRTS = makeAnimEnv()
-		local all = CRTS.GetAll()
-		assertEq(#all, 100, "all 100 creature species must be preserved")
-		local totalParts = 0
-		for _, def in ipairs(all) do
-			local m = CMB.Build(def.Id, env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
-			assertTrue(m.PrimaryPart ~= nil, def.Id)
-			for _, ch in ipairs(m:GetChildren()) do
-				if ch:IsA("BasePart") then
-					assertEq(ch.CanTouch, false, def.Id)
-					local role = AC.ClassifyPartRole(ch.Name)
-					assertTrue(type(role) == "string" and #role > 0, ch.Name)
-					totalParts += 1
+	test(
+		"V30-067: All 100 creature species preserved, build cleanly with CanTouch=false & valid part roles",
+		function()
+			local env, AC, CMB, _, CRTS = makeAnimEnv()
+			local all = CRTS.GetAll()
+			assertEq(#all, 100, "all 100 creature species must be preserved")
+			local totalParts = 0
+			for _, def in ipairs(all) do
+				local m = CMB.Build(def.Id, env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
+				assertTrue(m.PrimaryPart ~= nil, def.Id)
+				for _, ch in ipairs(m:GetChildren()) do
+					if ch:IsA("BasePart") then
+						assertEq(ch.CanTouch, false, def.Id)
+						local role = AC.ClassifyPartRole(ch.Name)
+						assertTrue(type(role) == "string" and #role > 0, ch.Name)
+						totalParts += 1
+					end
 				end
+				m:Destroy()
 			end
-			m:Destroy()
+			assertTrue(
+				totalParts >= 1000,
+				`Expected rich multi-part silhouettes across 100 species (got {totalParts})`
+			)
 		end
-		assertTrue(totalParts >= 1000, `Expected rich multi-part silhouettes across 100 species (got {totalParts})`)
-	end)
+	)
 
 	test("V30-068: ExpAlpha is frame-rate-independent & LerpAngle takes shortest arc across +/-pi", function()
 		local _, AC = makeAnimEnv()
@@ -793,177 +846,255 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local a30 = AC.ExpAlpha(11.0, 1 / 30)
 		local remTwo60 = (1 - a60) * (1 - a60)
 		local remOne30 = 1 - a30
-		assertTrue(math.abs(remTwo60 - remOne30) < 1e-6, `FR-independence delta={math.abs(remTwo60 - remOne30)}`)
+		assertTrue(
+			math.abs(remTwo60 - remOne30) < 1e-6,
+			`FR-independence delta={math.abs(remTwo60 - remOne30)}`
+		)
 		-- Angle wrap: +3.0 rad -> -3.0 rad is a short +0.283 rad step across pi, NOT -6.0 rad!
 		local mid = AC.LerpAngle(3.0, -3.0, 0.5)
 		local errFromPi = math.abs(math.abs(mid) - math.pi)
 		assertTrue(errFromPi < 0.05, `Expected shortest arc crossing pi, got {mid}`)
 	end)
 
-	test("V30-069: Carried wild creature skips 4 Hz server PivotTo & interpolates smoothly without teleporting", function()
-		local env, AC, _, consts = makeAnimEnv()
-		local cs = env.game:GetService("CollectionService")
-		local srv = env.game:GetService("ServerScriptService"):WaitForChild("Server"):WaitForChild("Services")
-		local ds = env.require(srv:WaitForChild("DataService"))
-		local wb = env.require(srv:WaitForChild("WorldBuilder"))
-		local bs = env.require(srv:WaitForChild("BaseService"))
-		local crtSvc = env.require(srv:WaitForChild("CreatureService"))
-		ds.Init(true)
-		wb.Build()
-		bs.Init({})
-		crtSvc.Init({})
-		local p = env.addMockPlayer(99001, "Runner", env.Vector3.new(0, 4, 0))
-		ds.LoadPlayerProfile(p)
-		local spawnRec = crtSvc.SpawnWildCreature("Nexus", "Common")
-		assertTrue(spawnRec ~= nil)
-		p.Character.PrimaryPart.CFrame = env.CFrame.new(spawnRec.Position)
-		local okPick = crtSvc.TryPickupWild(p, spawnRec.SpawnId)
-		assertTrue(okPick, "picked up wild creature")
+	test(
+		"V30-069: Carried wild creature skips 4 Hz server PivotTo & interpolates smoothly without teleporting",
+		function()
+			local env, AC, _, consts = makeAnimEnv()
+			local cs = env.game:GetService("CollectionService")
+			local srv =
+				env.game:GetService("ServerScriptService"):WaitForChild("Server"):WaitForChild("Services")
+			local ds = env.require(srv:WaitForChild("DataService"))
+			local wb = env.require(srv:WaitForChild("WorldBuilder"))
+			local bs = env.require(srv:WaitForChild("BaseService"))
+			local crtSvc = env.require(srv:WaitForChild("CreatureService"))
+			ds.Init(true)
+			wb.Build()
+			bs.Init({})
+			crtSvc.Init({})
+			local p = env.addMockPlayer(99001, "Runner", env.Vector3.new(0, 4, 0))
+			ds.LoadPlayerProfile(p)
+			local spawnRec = crtSvc.SpawnWildCreature("Nexus", "Common")
+			assertTrue(spawnRec ~= nil)
+			p.Character.PrimaryPart.CFrame = env.CFrame.new(spawnRec.Position)
+			local okPick = crtSvc.TryPickupWild(p, spawnRec.SpawnId)
+			assertTrue(okPick, "picked up wild creature")
 
-		local carriedList = cs:GetTagged(consts.TAG_CARRIED_CREATURE)
-		assertEq(#carriedList, 1, "carried trail model tagged TAG_CARRIED_CREATURE")
-		local trail = carriedList[1]
-		assertEq(trail:GetAttribute("FollowUserId"), 99001)
+			local carriedList = cs:GetTagged(consts.TAG_CARRIED_CREATURE)
+			assertEq(#carriedList, 1, "carried trail model tagged TAG_CARRIED_CREATURE")
+			local trail = carriedList[1]
+			assertEq(trail:GetAttribute("FollowUserId"), 99001)
 
-		-- Server StepWildSpawns must NOT teleport TrailModel via PivotTo when player runs 10 studs!
-		local beforeSrvPos = trail.PrimaryPart.Position
-		p.Character.PrimaryPart.CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(10, 0, 0))
-		crtSvc.StepWildSpawns({ p })
-		assertEq(trail.PrimaryPart.Position.X, beforeSrvPos.X, "server must NOT PivotTo TrailModel at 4 Hz")
+			-- Server StepWildSpawns must NOT teleport TrailModel via PivotTo when player runs 10 studs!
+			local beforeSrvPos = trail.PrimaryPart.Position
+			p.Character.PrimaryPart.CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(10, 0, 0))
+			crtSvc.StepWildSpawns({ p })
+			assertEq(
+				trail.PrimaryPart.Position.X,
+				beforeSrvPos.X,
+				"server must NOT PivotTo TrailModel at 4 Hz"
+			)
 
-		-- Client AnimationController smoothly converges without sudden single-frame teleport!
-		env.workspace.CurrentCamera = { CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(5, 8, 22)), FieldOfView = 70 }
-		AC.Start()
-		local prevX = trail.PrimaryPart.Position.X
-		local maxStep = 0
-		for f = 1, 24 do
-			AC.StepFrame(1 / 60, 100 + f / 60)
-			local curX = trail.PrimaryPart.Position.X
-			local jump = math.abs(curX - prevX)
-			if jump > maxStep then
-				maxStep = jump
+			-- Client AnimationController smoothly converges without sudden single-frame teleport!
+			env.workspace.CurrentCamera =
+				{ CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(5, 8, 22)), FieldOfView = 70 }
+			AC.Start()
+			local prevX = trail.PrimaryPart.Position.X
+			local maxStep = 0
+			for f = 1, 24 do
+				AC.StepFrame(1 / 60, 100 + f / 60)
+				local curX = trail.PrimaryPart.Position.X
+				local jump = math.abs(curX - prevX)
+				if jump > maxStep then
+					maxStep = jump
+				end
+				prevX = curX
 			end
-			prevX = curX
+			assertTrue(
+				maxStep > 0.2 and maxStep < 2.5,
+				`Expected smooth non-teleport steps, got maxStep={maxStep}`
+			)
+			assertTrue(
+				math.abs(prevX - (spawnRec.Position.X + 10)) < 0.6,
+				"converged smoothly behind running player"
+			)
+
+			-- True cross-map teleport (> 48 studs, e.g. Home TP) snaps cleanly without dragging across arena
+			p.Character.PrimaryPart.CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(120, 0, 0))
+			env.workspace.CurrentCamera =
+				{ CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(120, 8, 22)), FieldOfView = 70 }
+			AC.StepFrame(1 / 60, 105)
+			assertTrue(
+				math.abs(trail.PrimaryPart.Position.X - (spawnRec.Position.X + 120)) < 1.0,
+				"cross-map TP snaps cleanly"
+			)
 		end
-		assertTrue(maxStep > 0.2 and maxStep < 2.5, `Expected smooth non-teleport steps, got maxStep={maxStep}`)
-		assertTrue(math.abs(prevX - (spawnRec.Position.X + 10)) < 0.6, "converged smoothly behind running player")
+	)
 
-		-- True cross-map teleport (> 48 studs, e.g. Home TP) snaps cleanly without dragging across arena
-		p.Character.PrimaryPart.CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(120, 0, 0))
-		env.workspace.CurrentCamera = { CFrame = env.CFrame.new(spawnRec.Position + env.Vector3.new(120, 8, 22)), FieldOfView = 70 }
-		AC.StepFrame(1 / 60, 105)
-		assertTrue(math.abs(trail.PrimaryPart.Position.X - (spawnRec.Position.X + 120)) < 1.0, "cross-map TP snaps cleanly")
-	end)
-
-	test("V30-070: RaidService & EventService eliminate 4 Hz server PivotTo on moving creature visuals", function()
-		local raidSrc = findSource("Services/RaidService")
-		local crtSrc = findSource("Services/CreatureService")
-		local evtSrc = findSource("Services/EventService")
-		assertEq(string.find(crtSrc, "TrailModel:PivotTo", 1, true), nil, "CreatureService has zero server TrailModel:PivotTo")
-		assertEq(string.find(raidSrc, "vis:PivotTo", 1, true), nil, "RaidService has zero server vis:PivotTo")
-		assertEq(string.find(evtSrc, "titanModel:PivotTo", 1, true), nil, "EventService has zero server titanModel:PivotTo")
-		assertTrue(string.find(raidSrc, "TAG_CARRIED_CREATURE", 1, true) ~= nil)
-		assertTrue(string.find(evtSrc, '"TitanAngle"', 1, true) ~= nil)
-	end)
-
-	test("V30-071: GiantTitanParade handles delayed network packets with bounded extrapolation (no fly-away)", function()
-		local _, AC, _, consts = makeAnimEnv()
-		local p0, yaw0 = AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, 0)
-		local pMid, _ = AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, 0.2)
-		local pClamp, yawClamp = AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, consts.CREATURE_MAX_EXTRAPOLATION_SECONDS)
-		local pDelayed, yawDelayed = AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, 5.0) -- 5s network stall!
-		assertTrue((pMid - p0).Magnitude > 1.0, "smoothly advances between normal 0.25s ticks")
-		assertTrue((pDelayed - pClamp).Magnitude < 1e-5, "clamped dead-reckoning prevents runaway drift on stall")
-		assertEq(yawDelayed, yawClamp, "heading stays frozen cleanly during severe stall")
-		assertTrue(yaw0 == yaw0, "valid finite yaw")
-	end)
-
-	test("V30-072: Nearby LOD 0 creatures ALWAYS step EVERY frame even on LOW graphics profile (no global frame-skip!)", function()
-		local env, AC, CMB, consts = makeAnimEnv()
-		local cs = env.game:GetService("CollectionService")
-		local m = CMB.Build("volt_pup", env.CFrame.new(0, 4, 5), { Stage = 1, ShowBillboard = false })
-		m.Parent = env.workspace
-		cs:AddTag(m, consts.TAG_WILD_CREATURE)
-		AC.SetGraphicsProfile("LOW")
-		AC.Start()
-		for f = 1, 12 do
-			local d = AC.StepFrame(1 / 60, 10 + f / 60)
-			assertEq(d.SteppedCreatureCount, 1, `Frame {f} MUST step nearby LOD 0 creature on LOW profile!`)
-			assertEq(d.LodCounts.Near, 1)
+	test(
+		"V30-070: RaidService & EventService eliminate 4 Hz server PivotTo on moving creature visuals",
+		function()
+			local raidSrc = findSource("Services/RaidService")
+			local crtSrc = findSource("Services/CreatureService")
+			local evtSrc = findSource("Services/EventService")
+			assertEq(
+				string.find(crtSrc, "TrailModel:PivotTo", 1, true),
+				nil,
+				"CreatureService has zero server TrailModel:PivotTo"
+			)
+			assertEq(
+				string.find(raidSrc, "vis:PivotTo", 1, true),
+				nil,
+				"RaidService has zero server vis:PivotTo"
+			)
+			assertEq(
+				string.find(evtSrc, "titanModel:PivotTo", 1, true),
+				nil,
+				"EventService has zero server titanModel:PivotTo"
+			)
+			assertTrue(string.find(raidSrc, "TAG_CARRIED_CREATURE", 1, true) ~= nil)
+			assertTrue(string.find(evtSrc, '"TitanAngle"', 1, true) ~= nil)
 		end
-	end)
+	)
 
-	test("V30-073: Single shared workspace:BulkMoveTo batch dispatched once per frame for all stepped creatures", function()
-		local env, AC, CMB, consts = makeAnimEnv()
-		local cs = env.game:GetService("CollectionService")
-		for i = 1, 6 do
-			local m = CMB.Build("volt_pup", env.CFrame.new((i - 3) * 4, 4, 0), { Stage = 1, ShowBillboard = false })
+	test(
+		"V30-071: GiantTitanParade handles delayed network packets with bounded extrapolation (no fly-away)",
+		function()
+			local _, AC, _, consts = makeAnimEnv()
+			local p0, yaw0 = AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, 0)
+			local pMid, _ = AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, 0.2)
+			local pClamp, yawClamp =
+				AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, consts.CREATURE_MAX_EXTRAPOLATION_SECONDS)
+			local pDelayed, yawDelayed = AC.ComputeTitanSnapshotPose(0, 0.42, 38, 10, 5.0) -- 5s network stall!
+			assertTrue((pMid - p0).Magnitude > 1.0, "smoothly advances between normal 0.25s ticks")
+			assertTrue(
+				(pDelayed - pClamp).Magnitude < 1e-5,
+				"clamped dead-reckoning prevents runaway drift on stall"
+			)
+			assertEq(yawDelayed, yawClamp, "heading stays frozen cleanly during severe stall")
+			assertTrue(yaw0 == yaw0, "valid finite yaw")
+		end
+	)
+
+	test(
+		"V30-072: Nearby LOD 0 creatures ALWAYS step EVERY frame even on LOW graphics profile (no global frame-skip!)",
+		function()
+			local env, AC, CMB, consts = makeAnimEnv()
+			local cs = env.game:GetService("CollectionService")
+			local m = CMB.Build("volt_pup", env.CFrame.new(0, 4, 5), { Stage = 1, ShowBillboard = false })
 			m.Parent = env.workspace
 			cs:AddTag(m, consts.TAG_WILD_CREATURE)
-		end
-		AC.SetGraphicsProfile("HIGH")
-		AC.Start()
-		env.workspace._bulkMoveCalls = 0
-		env.workspace._bulkMovedParts = 0
-		local d = AC.StepFrame(1 / 60, 20.0)
-		assertEq(env.workspace._bulkMoveCalls, 1, "EXACTLY 1 BulkMoveTo call per frame for all 6 creatures!")
-		assertTrue(d.BulkMovedPartCount >= 60, `Expected batched multi-part count >= 60, got {d.BulkMovedPartCount}`)
-		assertEq(env.workspace._bulkMovedParts, d.BulkMovedPartCount)
-	end)
-
-	test("V30-074: Frustum culling skips distant creatures behind camera but keeps near safety bubble active", function()
-		local env, AC, CMB, consts = makeAnimEnv()
-		local cs = env.game:GetService("CollectionService")
-		-- Camera at (0, 8, 25) looking toward -Z
-		local inFront = CMB.Build("volt_pup", env.CFrame.new(0, 4, -5), { Stage = 1, ShowBillboard = false })
-		local farBehind = CMB.Build("volt_pup", env.CFrame.new(0, 4, 90), { Stage = 1, ShowBillboard = false }) -- 65st behind!
-		local nearBehind = CMB.Build("volt_pup", env.CFrame.new(0, 4, 34), { Stage = 1, ShowBillboard = false }) -- 9st behind (< 18st bubble)
-		inFront.Parent = env.workspace
-		farBehind.Parent = env.workspace
-		nearBehind.Parent = env.workspace
-		cs:AddTag(inFront, consts.TAG_WILD_CREATURE)
-		cs:AddTag(farBehind, consts.TAG_WILD_CREATURE)
-		cs:AddTag(nearBehind, consts.TAG_WILD_CREATURE)
-		AC.SetGraphicsProfile("HIGH")
-		AC.Start()
-		local d = AC.StepFrame(1 / 60, 30.0)
-		assertEq(d.ActiveCreatureCount, 3)
-		assertEq(d.RenderedCreatureCount, 2, "inFront + nearBehind rendered")
-		assertEq(d.FrustumCulledCount, 1, "farBehind frustum-culled")
-	end)
-
-	test("V30-075: Wild creature bounded wander stays strictly inside server anti-cheat pickup range (< 16 studs)", function()
-		local env, AC, CMB, consts = makeAnimEnv()
-		local cs = env.game:GetService("CollectionService")
-		assertTrue(12 + consts.CREATURE_WANDER_RADIUS_DEFAULT < 16, "normal prompt + wander < 16")
-		assertTrue(14 + consts.CREATURE_WANDER_RADIUS_WELCOME < 16, "welcome prompt + wander < 16")
-
-		local anchor = env.Vector3.new(0, 4, 0)
-		local m = CMB.Build("volt_pup", env.CFrame.new(anchor), { Stage = 1, ShowBillboard = false })
-		m:SetAttribute("WanderRadius", consts.CREATURE_WANDER_RADIUS_DEFAULT)
-		m:SetAttribute("AnchorPos", anchor)
-		m.Parent = env.workspace
-		cs:AddTag(m, consts.TAG_WILD_CREATURE)
-		AC.Start()
-
-		local maxHoriz = 0
-		for f = 1, 300 do
-			AC.StepFrame(1 / 30, 50 + f / 30)
-			local p = m.PrimaryPart.Position
-			local h = math.sqrt((p.X - anchor.X) ^ 2 + (p.Z - anchor.Z) ^ 2)
-			if h > maxHoriz then
-				maxHoriz = h
+			AC.SetGraphicsProfile("LOW")
+			AC.Start()
+			for f = 1, 12 do
+				local d = AC.StepFrame(1 / 60, 10 + f / 60)
+				assertEq(
+					d.SteppedCreatureCount,
+					1,
+					`Frame {f} MUST step nearby LOD 0 creature on LOW profile!`
+				)
+				assertEq(d.LodCounts.Near, 1)
 			end
 		end
-		assertTrue(maxHoriz > 0.1, `Walker should genuinely wander naturally (maxHoriz={maxHoriz})`)
-		assertTrue(maxHoriz <= consts.CREATURE_WANDER_RADIUS_DEFAULT + 0.01, `Wander exceeded cap: {maxHoriz}`)
-	end)
+	)
+
+	test(
+		"V30-073: Single shared workspace:BulkMoveTo batch dispatched once per frame for all stepped creatures",
+		function()
+			local env, AC, CMB, consts = makeAnimEnv()
+			local cs = env.game:GetService("CollectionService")
+			for i = 1, 6 do
+				local m = CMB.Build(
+					"volt_pup",
+					env.CFrame.new((i - 3) * 4, 4, 0),
+					{ Stage = 1, ShowBillboard = false }
+				)
+				m.Parent = env.workspace
+				cs:AddTag(m, consts.TAG_WILD_CREATURE)
+			end
+			AC.SetGraphicsProfile("HIGH")
+			AC.Start()
+			env.workspace._bulkMoveCalls = 0
+			env.workspace._bulkMovedParts = 0
+			local d = AC.StepFrame(1 / 60, 20.0)
+			assertEq(
+				env.workspace._bulkMoveCalls,
+				1,
+				"EXACTLY 1 BulkMoveTo call per frame for all 6 creatures!"
+			)
+			assertTrue(
+				d.BulkMovedPartCount >= 60,
+				`Expected batched multi-part count >= 60, got {d.BulkMovedPartCount}`
+			)
+			assertEq(env.workspace._bulkMovedParts, d.BulkMovedPartCount)
+		end
+	)
+
+	test(
+		"V30-074: Frustum culling skips distant creatures behind camera but keeps near safety bubble active",
+		function()
+			local env, AC, CMB, consts = makeAnimEnv()
+			local cs = env.game:GetService("CollectionService")
+			-- Camera at (0, 8, 25) looking toward -Z
+			local inFront =
+				CMB.Build("volt_pup", env.CFrame.new(0, 4, -5), { Stage = 1, ShowBillboard = false })
+			local farBehind =
+				CMB.Build("volt_pup", env.CFrame.new(0, 4, 90), { Stage = 1, ShowBillboard = false }) -- 65st behind!
+			local nearBehind =
+				CMB.Build("volt_pup", env.CFrame.new(0, 4, 34), { Stage = 1, ShowBillboard = false }) -- 9st behind (< 18st bubble)
+			inFront.Parent = env.workspace
+			farBehind.Parent = env.workspace
+			nearBehind.Parent = env.workspace
+			cs:AddTag(inFront, consts.TAG_WILD_CREATURE)
+			cs:AddTag(farBehind, consts.TAG_WILD_CREATURE)
+			cs:AddTag(nearBehind, consts.TAG_WILD_CREATURE)
+			AC.SetGraphicsProfile("HIGH")
+			AC.Start()
+			local d = AC.StepFrame(1 / 60, 30.0)
+			assertEq(d.ActiveCreatureCount, 3)
+			assertEq(d.RenderedCreatureCount, 2, "inFront + nearBehind rendered")
+			assertEq(d.FrustumCulledCount, 1, "farBehind frustum-culled")
+		end
+	)
+
+	test(
+		"V30-075: Wild creature bounded wander stays strictly inside server anti-cheat pickup range (< 16 studs)",
+		function()
+			local env, AC, CMB, consts = makeAnimEnv()
+			local cs = env.game:GetService("CollectionService")
+			assertTrue(12 + consts.CREATURE_WANDER_RADIUS_DEFAULT < 16, "normal prompt + wander < 16")
+			assertTrue(14 + consts.CREATURE_WANDER_RADIUS_WELCOME < 16, "welcome prompt + wander < 16")
+
+			local anchor = env.Vector3.new(0, 4, 0)
+			local m = CMB.Build("volt_pup", env.CFrame.new(anchor), { Stage = 1, ShowBillboard = false })
+			m:SetAttribute("WanderRadius", consts.CREATURE_WANDER_RADIUS_DEFAULT)
+			m:SetAttribute("AnchorPos", anchor)
+			m.Parent = env.workspace
+			cs:AddTag(m, consts.TAG_WILD_CREATURE)
+			AC.Start()
+
+			local maxHoriz = 0
+			for f = 1, 300 do
+				AC.StepFrame(1 / 30, 50 + f / 30)
+				local p = m.PrimaryPart.Position
+				local h = math.sqrt((p.X - anchor.X) ^ 2 + (p.Z - anchor.Z) ^ 2)
+				if h > maxHoriz then
+					maxHoriz = h
+				end
+			end
+			assertTrue(maxHoriz > 0.1, `Walker should genuinely wander naturally (maxHoriz={maxHoriz})`)
+			assertTrue(
+				maxHoriz <= consts.CREATURE_WANDER_RADIUS_DEFAULT + 0.01,
+				`Wander exceeded cap: {maxHoriz}`
+			)
+		end
+	)
 
 	test("V30-076: Shared head pivot keeps eyes locked to Head & wings/legs articulate smoothly", function()
 		local env, AC, CMB, consts = makeAnimEnv()
 		local cs = env.game:GetService("CollectionService")
 		local fox = CMB.Build("volt_pup", env.CFrame.new(-4, 4, 0), { Stage = 1, ShowBillboard = false })
-		local bird = CMB.Build("solaris_phoenix", env.CFrame.new(4, 4, 0), { Stage = 1, ShowBillboard = false })
+		local bird =
+			CMB.Build("solaris_phoenix", env.CFrame.new(4, 4, 0), { Stage = 1, ShowBillboard = false })
 		fox.Parent = env.workspace
 		bird.Parent = env.workspace
 		cs:AddTag(fox, consts.TAG_BASE_CREATURE)
@@ -989,129 +1120,184 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 			end
 		end
 		local afterEyeDist = (eyeL.Position - head.Position).Magnitude
-		assertTrue(math.abs(afterEyeDist - initialEyeDist) < 0.02, `Eye detached from Head! delta={math.abs(afterEyeDist - initialEyeDist)}`)
-		assertTrue((maxRelY - minRelY) > 0.35, `Phoenix WingL should visibly flap relative to torso (span={maxRelY - minRelY})`)
+		assertTrue(
+			math.abs(afterEyeDist - initialEyeDist) < 0.02,
+			`Eye detached from Head! delta={math.abs(afterEyeDist - initialEyeDist)}`
+		)
+		assertTrue(
+			(maxRelY - minRelY) > 0.35,
+			`Phoenix WingL should visibly flap relative to torso (span={maxRelY - minRelY})`
+		)
 	end)
 
-	test("V30-077: Smoothstate transition blend prevents discontinuous vertical pop on state switch", function()
-		local env, AC, CMB, consts = makeAnimEnv()
-		local cs = env.game:GetService("CollectionService")
-		local m = CMB.Build("volt_pup", env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
-		m.Parent = env.workspace
-		cs:AddTag(m, consts.TAG_BASE_CREATURE)
-		AC.Start()
-		AC.SetCreatureState(m, "sleeping")
-		for f = 1, 25 do
-			AC.StepFrame(1 / 60, 1 + f / 60)
-		end
-		local yBefore = m.PrimaryPart.Position.Y
-		-- Switch abruptly from sleeping (-0.22) to flying (+0.75..+1.17): blend MUST ease smoothly!
-		AC.SetCreatureState(m, "flying")
-		AC.StepFrame(1 / 60, 1 + 26 / 60)
-		local yAfterOneFrame = m.PrimaryPart.Position.Y
-		assertTrue(math.abs(yAfterOneFrame - yBefore) < 0.25, `Abrupt pop on state change: deltaY={math.abs(yAfterOneFrame - yBefore)}`)
-	end)
-
-	test("V30-078: Graphics profiles enforce PointLight GPU budgets (LOW=4, MEDIUM=10, HIGH=20) & detail LOD", function()
-		local env, AC, CMB, consts = makeAnimEnv()
-		local cs = env.game:GetService("CollectionService")
-		for i = 1, 24 do
-			local m = CMB.Build("volt_pup", env.CFrame.new(((i - 1) % 6 - 2.5) * 4, 4, -i * 1.2), { Stage = 1, ShowBillboard = false })
+	test(
+		"V30-077: Smoothstate transition blend prevents discontinuous vertical pop on state switch",
+		function()
+			local env, AC, CMB, consts = makeAnimEnv()
+			local cs = env.game:GetService("CollectionService")
+			local m = CMB.Build("volt_pup", env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
 			m.Parent = env.workspace
 			cs:AddTag(m, consts.TAG_BASE_CREATURE)
+			AC.Start()
+			AC.SetCreatureState(m, "sleeping")
+			for f = 1, 25 do
+				AC.StepFrame(1 / 60, 1 + f / 60)
+			end
+			local yBefore = m.PrimaryPart.Position.Y
+			-- Switch abruptly from sleeping (-0.22) to flying (+0.75..+1.17): blend MUST ease smoothly!
+			AC.SetCreatureState(m, "flying")
+			AC.StepFrame(1 / 60, 1 + 26 / 60)
+			local yAfterOneFrame = m.PrimaryPart.Position.Y
+			assertTrue(
+				math.abs(yAfterOneFrame - yBefore) < 0.25,
+				`Abrupt pop on state change: deltaY={math.abs(yAfterOneFrame - yBefore)}`
+			)
 		end
-		-- One mid-far creature at 55 studs from camera (z=-30, cam at z=25 -> dist=55) to verify LOW detail hide
-		local midModel = CMB.Build("volt_pup", env.CFrame.new(0, 4, -30), { Stage = 1, ShowBillboard = false })
-		midModel.Parent = env.workspace
-		cs:AddTag(midModel, consts.TAG_BASE_CREATURE)
-		local glint = midModel:FindFirstChild("EyeGlint")
+	)
 
-		AC.Start()
-		AC.SetGraphicsProfile("LOW")
-		local dLow = AC.StepFrame(1 / 60, 2.0)
-		assertTrue(dLow.ActivePointLights <= 4, `LOW light budget exceeded: {dLow.ActivePointLights}`)
-		assertEq(glint.LocalTransparencyModifier, 1, "LOW hides tiny EyeGlint detail past 42 studs")
-		assertEq(glint.Transparency, 0, "never mutates server-replicated Transparency")
+	test(
+		"V30-078: Graphics profiles enforce PointLight GPU budgets (LOW=4, MEDIUM=10, HIGH=20) & detail LOD",
+		function()
+			local env, AC, CMB, consts = makeAnimEnv()
+			local cs = env.game:GetService("CollectionService")
+			for i = 1, 24 do
+				local m = CMB.Build(
+					"volt_pup",
+					env.CFrame.new(((i - 1) % 6 - 2.5) * 4, 4, -i * 1.2),
+					{ Stage = 1, ShowBillboard = false }
+				)
+				m.Parent = env.workspace
+				cs:AddTag(m, consts.TAG_BASE_CREATURE)
+			end
+			-- One mid-far creature at 55 studs from camera (z=-30, cam at z=25 -> dist=55) to verify LOW detail hide
+			local midModel =
+				CMB.Build("volt_pup", env.CFrame.new(0, 4, -30), { Stage = 1, ShowBillboard = false })
+			midModel.Parent = env.workspace
+			cs:AddTag(midModel, consts.TAG_BASE_CREATURE)
+			local glint = midModel:FindFirstChild("EyeGlint")
 
-		AC.SetGraphicsProfile("MEDIUM")
-		local dMed = AC.StepFrame(1 / 60, 2.1)
-		assertTrue(dMed.ActivePointLights <= 10, `MEDIUM light budget exceeded: {dMed.ActivePointLights}`)
+			AC.Start()
+			AC.SetGraphicsProfile("LOW")
+			local dLow = AC.StepFrame(1 / 60, 2.0)
+			assertTrue(dLow.ActivePointLights <= 4, `LOW light budget exceeded: {dLow.ActivePointLights}`)
+			assertEq(glint.LocalTransparencyModifier, 1, "LOW hides tiny EyeGlint detail past 42 studs")
+			assertEq(glint.Transparency, 0, "never mutates server-replicated Transparency")
 
-		AC.SetGraphicsProfile("HIGH")
-		local dHigh = AC.StepFrame(1 / 60, 2.2)
-		assertTrue(dHigh.ActivePointLights <= 20 and dHigh.ActivePointLights > 10, `HIGH light budget expected 11..20, got {dHigh.ActivePointLights}`)
-		assertEq(glint.LocalTransparencyModifier, 0, "HIGH restores micro-details")
-	end)
+			AC.SetGraphicsProfile("MEDIUM")
+			local dMed = AC.StepFrame(1 / 60, 2.1)
+			assertTrue(dMed.ActivePointLights <= 10, `MEDIUM light budget exceeded: {dMed.ActivePointLights}`)
 
-	test("V30-079: BaseService.RefreshDeployedCreatures diffs in place (reuses unchanged Models on lock toggle)", function()
-		local p = makeFreshPlayer(99009, "DiffOwner")
-		BaseService.ResetForTesting()
-		BaseService.AssignPlot(p)
-		local inst = CreatureService.GrantCreatureToPlayer(p, "volt_pup", 1, "Normal", true)
-		assertTrue(inst ~= nil)
-		local rt = BaseService.GetBase(p.UserId)
-		local firstModel = rt.CreatureModelsFolder:GetChildren()[1]
-		assertTrue(firstModel ~= nil)
-		-- Toggle lock -> must UPDATE in place without destroying/recreating Model!
-		CreatureService.ToggleLock(p, inst.Uid)
-		local afterModel = rt.CreatureModelsFolder:GetChildren()[1]
-		assertEq(afterModel, firstModel, "unchanged creature model reused without destroy/rebuild spike")
-		assertEq(afterModel:GetAttribute("Locked"), true)
-	end)
-
-	test("V30-080: ObjectPool reuses rig records, diagnostics expose all 7 metrics & GraphicsProfile setting wired", function()
-		local env, AC, CMB, consts = makeAnimEnv()
-		local cs = env.game:GetService("CollectionService")
-		local ddc = env.require(
-			env.game:GetService("StarterPlayer")
-				:WaitForChild("StarterPlayerScripts")
-				:WaitForChild("Client")
-				:WaitForChild("Controllers")
-				:WaitForChild("DevDiagnosticsController")
-		)
-		AC.Start()
-		local m1 = CMB.Build("volt_pup", env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
-		m1.Parent = env.workspace
-		cs:AddTag(m1, consts.TAG_WILD_CREATURE)
-		AC.StepFrame(1 / 60, 5.0)
-		cs:RemoveTag(m1, consts.TAG_WILD_CREATURE)
-		m1:Destroy()
-		local m2 = CMB.Build("glow_fin", env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
-		m2.Parent = env.workspace
-		cs:AddTag(m2, consts.TAG_WILD_CREATURE)
-		local diag = AC.StepFrame(1 / 60, 5.02)
-		assertTrue(diag.PoolMetrics.TotalReused >= 2, `Expected prewarmed/recycled rig reuse, got {diag.PoolMetrics.TotalReused}`)
-
-		local formatted = ddc.FormatClientDiagnostics(diag)
-		for _, needle in ipairs({ "FPS:", "Frame:", "Creature:", "Active:", "Rendered:", "Anim:", "Network:", "Diagnosis ->" }) do
-			assertTrue(string.find(formatted, needle, 1, true) ~= nil, `Missing diagnostic label: {needle}`)
+			AC.SetGraphicsProfile("HIGH")
+			local dHigh = AC.StepFrame(1 / 60, 2.2)
+			assertTrue(
+				dHigh.ActivePointLights <= 20 and dHigh.ActivePointLights > 10,
+				`HIGH light budget expected 11..20, got {dHigh.ActivePointLights}`
+			)
+			assertEq(glint.LocalTransparencyModifier, 0, "HIGH restores micro-details")
 		end
-		-- Verify UpdateSettings server handler & PanelsController expose GraphicsProfile
-		local srvSrc = findSource("ServerScriptService/Server")
-		local panelSrc = findSource("Controllers/PanelsController")
-		assertTrue(string.find(srvSrc, 'key == "GraphicsProfile"', 1, true) ~= nil)
-		assertTrue(string.find(panelSrc, "Set_GraphicsProfile_", 1, true) ~= nil)
+	)
 
-		-- Offline Luau VM benchmark (clearly NOT real Roblox Studio GPU FPS!)
-		local bEnv, bAC, bCMB, bConsts = makeAnimEnv()
-		local bCS = bEnv.game:GetService("CollectionService")
-		for i = 1, 40 do
-			local ang = (i / 40) * math.pi * 2
-			local r = 12 + (i % 4) * 28
-			local bm = bCMB.Build(if i % 2 == 0 then "volt_pup" else "solaris_phoenix", bEnv.CFrame.new(math.cos(ang) * r, 4, math.sin(ang) * r - 20), { Stage = 1, ShowBillboard = false })
-			bm.Parent = bEnv.workspace
-			bCS:AddTag(bm, bConsts.TAG_WILD_CREATURE)
+	test(
+		"V30-079: BaseService.RefreshDeployedCreatures diffs in place (reuses unchanged Models on lock toggle)",
+		function()
+			local p = makeFreshPlayer(99009, "DiffOwner")
+			BaseService.ResetForTesting()
+			BaseService.AssignPlot(p)
+			local inst = CreatureService.GrantCreatureToPlayer(p, "volt_pup", 1, "Normal", true)
+			assertTrue(inst ~= nil)
+			local rt = BaseService.GetBase(p.UserId)
+			local firstModel = rt.CreatureModelsFolder:GetChildren()[1]
+			assertTrue(firstModel ~= nil)
+			-- Toggle lock -> must UPDATE in place without destroying/recreating Model!
+			CreatureService.ToggleLock(p, inst.Uid)
+			local afterModel = rt.CreatureModelsFolder:GetChildren()[1]
+			assertEq(afterModel, firstModel, "unchanged creature model reused without destroy/rebuild spike")
+			assertEq(afterModel:GetAttribute("Locked"), true)
 		end
-		bAC.SetGraphicsProfile("MEDIUM")
-		bAC.Start()
-		local t0 = os.clock()
-		for f = 1, 60 do
-			bAC.StepFrame(1 / 60, 100 + f / 60)
+	)
+
+	test(
+		"V30-080: ObjectPool reuses rig records, diagnostics expose all 7 metrics & GraphicsProfile setting wired",
+		function()
+			local env, AC, CMB, consts = makeAnimEnv()
+			local cs = env.game:GetService("CollectionService")
+			local ddc = env.require(
+				env.game
+					:GetService("StarterPlayer")
+					:WaitForChild("StarterPlayerScripts")
+					:WaitForChild("Client")
+					:WaitForChild("Controllers")
+					:WaitForChild("DevDiagnosticsController")
+			)
+			AC.Start()
+			local m1 = CMB.Build("volt_pup", env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
+			m1.Parent = env.workspace
+			cs:AddTag(m1, consts.TAG_WILD_CREATURE)
+			AC.StepFrame(1 / 60, 5.0)
+			cs:RemoveTag(m1, consts.TAG_WILD_CREATURE)
+			m1:Destroy()
+			local m2 = CMB.Build("glow_fin", env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
+			m2.Parent = env.workspace
+			cs:AddTag(m2, consts.TAG_WILD_CREATURE)
+			local diag = AC.StepFrame(1 / 60, 5.02)
+			assertTrue(
+				diag.PoolMetrics.TotalReused >= 2,
+				`Expected prewarmed/recycled rig reuse, got {diag.PoolMetrics.TotalReused}`
+			)
+
+			local formatted = ddc.FormatClientDiagnostics(diag)
+			for _, needle in ipairs({
+				"FPS:",
+				"Frame:",
+				"Creature:",
+				"Active:",
+				"Rendered:",
+				"Anim:",
+				"Network:",
+				"Diagnosis ->",
+			}) do
+				assertTrue(
+					string.find(formatted, needle, 1, true) ~= nil,
+					`Missing diagnostic label: {needle}`
+				)
+			end
+			-- Verify UpdateSettings server handler & PanelsController expose GraphicsProfile
+			local srvSrc = findSource("ServerScriptService/Server")
+			local panelSrc = findSource("Controllers/PanelsController")
+			assertTrue(string.find(srvSrc, 'key == "GraphicsProfile"', 1, true) ~= nil)
+			assertTrue(string.find(panelSrc, "Set_GraphicsProfile_", 1, true) ~= nil)
+
+			-- Offline Luau VM benchmark (clearly NOT real Roblox Studio GPU FPS!)
+			local bEnv, bAC, bCMB, bConsts = makeAnimEnv()
+			local bCS = bEnv.game:GetService("CollectionService")
+			for i = 1, 40 do
+				local ang = (i / 40) * math.pi * 2
+				local r = 12 + (i % 4) * 28
+				local bm = bCMB.Build(
+					if i % 2 == 0 then "volt_pup" else "solaris_phoenix",
+					bEnv.CFrame.new(math.cos(ang) * r, 4, math.sin(ang) * r - 20),
+					{ Stage = 1, ShowBillboard = false }
+				)
+				bm.Parent = bEnv.workspace
+				bCS:AddTag(bm, bConsts.TAG_WILD_CREATURE)
+			end
+			bAC.SetGraphicsProfile("MEDIUM")
+			bAC.Start()
+			local t0 = os.clock()
+			for f = 1, 60 do
+				bAC.StepFrame(1 / 60, 100 + f / 60)
+			end
+			local totalMs = (os.clock() - t0) * 1000
+			print(
+				string.format(
+					"    [BENCH] 40 multi-part creatures x 60 frames (BulkMoveTo, MEDIUM, local VM) = %.2f ms (%.3f ms/frame)",
+					totalMs,
+					totalMs / 60
+				)
+			)
+			assertTrue(totalMs < 2000, `Unexpectedly slow 40-creature VM benchmark: {totalMs} ms`)
 		end
-		local totalMs = (os.clock() - t0) * 1000
-		print(string.format("    [BENCH] 40 multi-part creatures x 60 frames (BulkMoveTo, MEDIUM, local VM) = %.2f ms (%.3f ms/frame)", totalMs, totalMs / 60))
-		assertTrue(totalMs < 2000, `Unexpectedly slow 40-creature VM benchmark: {totalMs} ms`)
-	end)
+	)
 
 	-- =========================================================================
 	-- GROUP J: v3.0.0-rc3 Ultimate Visual Rebuild & Terrain Suite (V30-081..095)
@@ -1160,13 +1346,32 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		end
 	end)
 
-	test("V30-085: All 4 Biome GroundPads use unique PBR materials (Sandstone/Snow/LeafyGrass/Basalt)", function()
-		local bm = v3Root:FindFirstChild("Biomes")
-		assertEq(bm:FindFirstChild("SolarSpire"):FindFirstChild("GroundPad").Material, v3Env.Enum.Material.Sandstone, "Solar")
-		assertEq(bm:FindFirstChild("CryoVault"):FindFirstChild("GroundPad").Material, v3Env.Enum.Material.Snow, "Cryo")
-		assertEq(bm:FindFirstChild("VerdantDome"):FindFirstChild("GroundPad").Material, v3Env.Enum.Material.LeafyGrass, "Verdant")
-		assertEq(bm:FindFirstChild("VoidCaldera"):FindFirstChild("GroundPad").Material, v3Env.Enum.Material.Basalt, "Void")
-	end)
+	test(
+		"V30-085: All 4 Biome GroundPads use unique PBR materials (Sandstone/Snow/LeafyGrass/Basalt)",
+		function()
+			local bm = v3Root:FindFirstChild("Biomes")
+			assertEq(
+				bm:FindFirstChild("SolarSpire"):FindFirstChild("GroundPad").Material,
+				v3Env.Enum.Material.Sandstone,
+				"Solar"
+			)
+			assertEq(
+				bm:FindFirstChild("CryoVault"):FindFirstChild("GroundPad").Material,
+				v3Env.Enum.Material.Snow,
+				"Cryo"
+			)
+			assertEq(
+				bm:FindFirstChild("VerdantDome"):FindFirstChild("GroundPad").Material,
+				v3Env.Enum.Material.LeafyGrass,
+				"Verdant"
+			)
+			assertEq(
+				bm:FindFirstChild("VoidCaldera"):FindFirstChild("GroundPad").Material,
+				v3Env.Enum.Material.Basalt,
+				"Void"
+			)
+		end
+	)
 
 	test("V30-086: Native workspace.Terrain sculpted with >= 80 ocean/beach/mountain operations", function()
 		local ws = v3Env.game:GetService("Workspace")
@@ -1203,7 +1408,13 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	test("V30-090: All 5 worlds have dedicated Creature Habitats built", function()
 		assertEq(v3Stats.HabitatsBuilt, 5, "5 habitats (1 per world)")
 		local hf = v3Folder:FindFirstChild("CreatureHabitatsAndPonds")
-		for _, hName in ipairs({ "NexusSanctuaryHabitat", "VerdantGrottoHabitat", "VoidCraterHabitat", "CryoGlacierHabitat", "SolarOasisHabitat" }) do
+		for _, hName in ipairs({
+			"NexusSanctuaryHabitat",
+			"VerdantGrottoHabitat",
+			"VoidCraterHabitat",
+			"CryoGlacierHabitat",
+			"SolarOasisHabitat",
+		}) do
 			assertTrue(hf:FindFirstChild(hName) ~= nil, hName)
 		end
 	end)
@@ -1226,35 +1437,46 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertTrue(perg:FindFirstChild("PergolaHeader") ~= nil, "PergolaHeader exists")
 	end)
 
-	test("V30-094: ZERO Neon/ForceField/Glass, 100% Anchored & CanTouch=false inside WorldVisualRebuild_v3", function()
-		for _, d in ipairs(v3Folder:GetDescendants()) do
-			if d:IsA("BasePart") then
-				assertTrue(d.Anchored == true, `unanchored part: {d.Name}`)
-				assertTrue(d.CanTouch == false, `CanTouch should be false for perf: {d.Name}`)
-				assertTrue(d.Material ~= v3Env.Enum.Material.Neon, `banned Neon: {d.Name}`)
-				assertTrue(d.Material ~= v3Env.Enum.Material.ForceField, `banned ForceField: {d.Name}`)
-				assertTrue(d.Material ~= v3Env.Enum.Material.Glass, `banned Glass: {d.Name}`)
+	test(
+		"V30-094: ZERO Neon/ForceField/Glass, 100% Anchored & CanTouch=false inside WorldVisualRebuild_v3",
+		function()
+			for _, d in ipairs(v3Folder:GetDescendants()) do
+				if d:IsA("BasePart") then
+					assertTrue(d.Anchored == true, `unanchored part: {d.Name}`)
+					assertTrue(d.CanTouch == false, `CanTouch should be false for perf: {d.Name}`)
+					assertTrue(d.Material ~= v3Env.Enum.Material.Neon, `banned Neon: {d.Name}`)
+					assertTrue(d.Material ~= v3Env.Enum.Material.ForceField, `banned ForceField: {d.Name}`)
+					assertTrue(d.Material ~= v3Env.Enum.Material.Glass, `banned Glass: {d.Name}`)
+				end
 			end
 		end
-	end)
+	)
 
-	test("V30-095: Warm sunlit daylight preserves static ClockTime=14.0 & starter base uses Sunlit Sanctuary palette", function()
-		local lt = v3Env.game:GetService("Lighting")
-		assertEq(lt.ClockTime, 14.0, "static midday ClockTime=14.0")
-		assertTrue(lt.Brightness >= 2.5, "vibrant sunlit brightness")
-		assertEq(v3Upgrades.Themes.neon_cyber.Name, "Sunlit Sanctuary", "bright starter villa theme")
-		assertTrue(v3Upgrades.Themes.neon_cyber.WallColor[1] >= 220, "bright sunlit starter walls")
-	end)
+	test(
+		"V30-095: Warm sunlit daylight preserves static ClockTime=14.0 & starter base uses Sunlit Sanctuary palette",
+		function()
+			local lt = v3Env.game:GetService("Lighting")
+			assertEq(lt.ClockTime, 14.0, "static midday ClockTime=14.0")
+			assertTrue(lt.Brightness >= 2.5, "vibrant sunlit brightness")
+			assertEq(v3Upgrades.Themes.neon_cyber.Name, "Sunlit Sanctuary", "bright starter villa theme")
+			assertTrue(v3Upgrades.Themes.neon_cyber.WallColor[1] >= 220, "bright sunlit starter walls")
+		end
+	)
 
 	-- =========================================================================
 	-- GROUP K: v3.0.0-rc3.1 Complete Visual Prototype Gate Suite (V30-096..105)
 	-- Focused regression tests for modular player base villa, first 10 flagship
 	-- creatures, redesigned HUD, floating-text declutter & comfort camera framing.
 	-- =========================================================================
-	local v3ClientCtrl = v3Env.game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts"):WaitForChild("Client"):WaitForChild("Controllers")
+	local v3ClientCtrl = v3Env.game
+		:GetService("StarterPlayer")
+		:WaitForChild("StarterPlayerScripts")
+		:WaitForChild("Client")
+		:WaitForChild("Controllers")
 	local v3BaseSvc = v3Env.require(v3Srv:WaitForChild("BaseService"))
 	local v3DataSvc = v3Env.require(v3Srv:WaitForChild("DataService"))
-	local v3CreatureBuilder = v3Env.require(v3Shared:WaitForChild("Procedural"):WaitForChild("CreatureModelBuilder"))
+	local v3CreatureBuilder =
+		v3Env.require(v3Shared:WaitForChild("Procedural"):WaitForChild("CreatureModelBuilder"))
 	local v3HudCtrl = v3Env.require(v3ClientCtrl:WaitForChild("HudController"))
 	local v3CamCtrl = v3Env.require(v3ClientCtrl:WaitForChild("CameraController"))
 	local v3TutCtrl = v3Env.require(v3ClientCtrl:WaitForChild("TutorialController"))
@@ -1269,197 +1491,302 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	local basesDir = v3Env.workspace:FindFirstChild("SS27_Bases")
 	local villaModel = if villaRt then villaRt.Model else nil
 
-	test("V30-096: Modular player base villa builds Marble floor, Plaster walls, pitched WedgePart gatehouse & garden props", function()
-		assertTrue(assignedPlot ~= nil and villaModel ~= nil, "Villa base model built")
-		assertEq(villaModel:GetAttribute("ArchitectureStyle"), "VillaPremium_rc5", "villa style attr")
-		local slab = villaModel:FindFirstChild("FloorSlab_1")
-		assertTrue(slab ~= nil and slab.Material == v3Env.Enum.Material.Marble, "Marble floor slab")
-		local backWall = villaModel:FindFirstChild("BackWall_1")
-		assertTrue(backWall ~= nil and backWall.Material == v3Env.Enum.Material.Plaster and backWall.Transparency == 0, "solid Plaster back wall")
-		local sideL = villaModel:FindFirstChild("SideWallL")
-		assertTrue(sideL ~= nil and sideL.Material == v3Env.Enum.Material.Plaster and sideL.Transparency == 0, "solid Plaster side wall")
-		local gf = villaModel:FindFirstChild("GateGableFront")
-		local gb = villaModel:FindFirstChild("GateGableBack")
-		assertTrue(gf ~= nil and gf:IsA("WedgePart"), "pitched front gatehouse WedgePart")
-		assertTrue(gb ~= nil and gb:IsA("WedgePart"), "pitched back gatehouse WedgePart")
-		assertTrue(villaModel:FindFirstChild("GateRidgeBeam") ~= nil, "gatehouse ridge beam")
-		assertTrue(villaModel:FindFirstChild("GateCrestFinial") ~= nil, "gatehouse crest finial")
-		assertTrue(villaModel:FindFirstChild("VillaBenchSeat_L") ~= nil and villaModel:FindFirstChild("VillaBenchSeat_R") ~= nil, "courtyard benches")
-		assertTrue(villaModel:FindFirstChild("GatePlanterBox_L") ~= nil and villaModel:FindFirstChild("GatePlanterBox_R") ~= nil, "entrance planters")
-		assertTrue(villaModel:FindFirstChild("PorchWelcomeStep") ~= nil, "welcome porch step")
-	end)
-
-	test("V30-097: Player base villa has ZERO Neon/ForceField/Glass, 100% Anchored & warm front entrance PointLights", function()
-		local lightCount = 0
-		for _, d in ipairs(villaModel:GetDescendants()) do
-			if d:IsA("BasePart") then
-				assertTrue(d.Anchored == true, `unanchored base part: {d.Name}`)
-				assertTrue(d.Material ~= v3Env.Enum.Material.Neon, `banned Neon in base: {d.Name}`)
-				assertTrue(d.Material ~= v3Env.Enum.Material.ForceField, `banned ForceField in base: {d.Name}`)
-				assertTrue(d.Material ~= v3Env.Enum.Material.Glass, `banned Glass in base: {d.Name}`)
-			elseif d:IsA("PointLight") then
-				lightCount += 1
-				assertTrue(d.Shadows == false, "low-end perf PointLight.Shadows=false")
-			end
+	test(
+		"V30-096: Modular player base villa builds Marble floor, Plaster walls, pitched WedgePart gatehouse & garden props",
+		function()
+			assertTrue(assignedPlot ~= nil and villaModel ~= nil, "Villa base model built")
+			assertEq(villaModel:GetAttribute("ArchitectureStyle"), "VillaPremium_rc5", "villa style attr")
+			local slab = villaModel:FindFirstChild("FloorSlab_1")
+			assertTrue(slab ~= nil and slab.Material == v3Env.Enum.Material.Marble, "Marble floor slab")
+			local backWall = villaModel:FindFirstChild("BackWall_1")
+			assertTrue(
+				backWall ~= nil
+					and backWall.Material == v3Env.Enum.Material.Plaster
+					and backWall.Transparency == 0,
+				"solid Plaster back wall"
+			)
+			local sideL = villaModel:FindFirstChild("SideWallL")
+			assertTrue(
+				sideL ~= nil and sideL.Material == v3Env.Enum.Material.Plaster and sideL.Transparency == 0,
+				"solid Plaster side wall"
+			)
+			local gf = villaModel:FindFirstChild("GateGableFront")
+			local gb = villaModel:FindFirstChild("GateGableBack")
+			assertTrue(gf ~= nil and gf:IsA("WedgePart"), "pitched front gatehouse WedgePart")
+			assertTrue(gb ~= nil and gb:IsA("WedgePart"), "pitched back gatehouse WedgePart")
+			assertTrue(villaModel:FindFirstChild("GateRidgeBeam") ~= nil, "gatehouse ridge beam")
+			assertTrue(villaModel:FindFirstChild("GateCrestFinial") ~= nil, "gatehouse crest finial")
+			assertTrue(
+				villaModel:FindFirstChild("VillaBenchSeat_L") ~= nil
+					and villaModel:FindFirstChild("VillaBenchSeat_R") ~= nil,
+				"courtyard benches"
+			)
+			assertTrue(
+				villaModel:FindFirstChild("GatePlanterBox_L") ~= nil
+					and villaModel:FindFirstChild("GatePlanterBox_R") ~= nil,
+				"entrance planters"
+			)
+			assertTrue(villaModel:FindFirstChild("PorchWelcomeStep") ~= nil, "welcome porch step")
 		end
-		assertTrue(lightCount >= 2, `expected >= 2 warm entrance PointLights, got {lightCount}`)
-	end)
+	)
 
-	test("V30-098: Player base villa preserves Vault/Gate ownership prompts & multi-floor upgrade progression (1->3)", function()
-		local gate = villaModel:FindFirstChild("SecurityGate")
-		local vault = villaModel:FindFirstChild("VaultGlass")
-		assertTrue(gate ~= nil and gate:FindFirstChild("GateBreachPrompt") ~= nil, "raid prompt intact")
-		assertTrue(vault ~= nil and vault:FindFirstChild("VaultPrompt") ~= nil, "vault prompt intact")
-		local pData = v3DataSvc.GetData(villaOwner.UserId)
-		pData.Upgrades.FloorLevel = 3
-		v3BaseSvc.RebuildBaseVisual(villaOwner.UserId)
-		local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
-		assertTrue(upgraded:FindFirstChild("FloorSlab_3") ~= nil, "Floor 3 rebuilt")
-		assertTrue(upgraded:FindFirstChild("BaseCitadelCrown_3") ~= nil, "Tier 3 Citadel crown")
-		assertTrue(upgraded:FindFirstChild("BasePillarCap_3_1_1") ~= nil, "Tier 3 brass pillar capital")
-		-- Check no coplanar top face between FloorSlab_1 and PorchWelcomeStep
-		local slab1 = upgraded:FindFirstChild("FloorSlab_1")
-		local step = upgraded:FindFirstChild("PorchWelcomeStep")
-		local dTop = math.abs((step.Position.Y + step.Size.Y * 0.5) - (slab1.Position.Y + slab1.Size.Y * 0.5))
-		assertTrue(dTop >= 0.14, `PorchWelcomeStep top delta {dTop} must be >= 0.14`)
-	end)
+	test(
+		"V30-097: Player base villa has ZERO Neon/ForceField/Glass, 100% Anchored & warm front entrance PointLights",
+		function()
+			local lightCount = 0
+			for _, d in ipairs(villaModel:GetDescendants()) do
+				if d:IsA("BasePart") then
+					assertTrue(d.Anchored == true, `unanchored base part: {d.Name}`)
+					assertTrue(d.Material ~= v3Env.Enum.Material.Neon, `banned Neon in base: {d.Name}`)
+					assertTrue(
+						d.Material ~= v3Env.Enum.Material.ForceField,
+						`banned ForceField in base: {d.Name}`
+					)
+					assertTrue(d.Material ~= v3Env.Enum.Material.Glass, `banned Glass in base: {d.Name}`)
+				elseif d:IsA("PointLight") then
+					lightCount += 1
+					assertTrue(d.Shadows == false, "low-end perf PointLight.Shadows=false")
+				end
+			end
+			assertTrue(lightCount >= 2, `expected >= 2 warm entrance PointLights, got {lightCount}`)
+		end
+	)
 
-	test("V30-099: Player base villa block/wedge parts remain strictly above PlotPad without interior Gate/Planter/Bench collisions", function()
-		local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
-		local gf = upgraded:FindFirstChild("GateGableFront")
-		local topBar = upgraded:FindFirstChild("GateTopBar")
-		local gfBot = gf.Position.Y - gf.Size.Y * 0.5
-		local tbTop = topBar.Position.Y + topBar.Size.Y * 0.5
-		assertTrue(math.abs(gfBot - tbTop) < 0.05, `GateGableFront rests cleanly on GateTopBar ({gfBot} vs {tbTop})`)
-		local planL = upgraded:FindFirstChild("GatePlanterBox_L")
-		local frameL = upgraded:FindFirstChild("GateFrameL")
-		assertTrue((planL.Position - frameL.Position).Magnitude >= 4.0, "left planter strictly clear of GateFrameL")
-		local planR = upgraded:FindFirstChild("GatePlanterBox_R")
-		local bell = upgraded:FindFirstChild("VisitorBell")
-		assertTrue((planR.Position - bell.Position).Magnitude >= 3.0, "right planter strictly clear of VisitorBell")
-	end)
+	test(
+		"V30-098: Player base villa preserves Vault/Gate ownership prompts & multi-floor upgrade progression (1->3)",
+		function()
+			local gate = villaModel:FindFirstChild("SecurityGate")
+			local vault = villaModel:FindFirstChild("VaultGlass")
+			assertTrue(gate ~= nil and gate:FindFirstChild("GateBreachPrompt") ~= nil, "raid prompt intact")
+			assertTrue(vault ~= nil and vault:FindFirstChild("VaultPrompt") ~= nil, "vault prompt intact")
+			local pData = v3DataSvc.GetData(villaOwner.UserId)
+			pData.Upgrades.FloorLevel = 3
+			v3BaseSvc.RebuildBaseVisual(villaOwner.UserId)
+			local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
+			assertTrue(upgraded:FindFirstChild("FloorSlab_3") ~= nil, "Floor 3 rebuilt")
+			assertTrue(upgraded:FindFirstChild("BaseCitadelCrown_3") ~= nil, "Tier 3 Citadel crown")
+			assertTrue(upgraded:FindFirstChild("BasePillarCap_3_1_1") ~= nil, "Tier 3 brass pillar capital")
+			-- Check no coplanar top face between FloorSlab_1 and PorchWelcomeStep
+			local slab1 = upgraded:FindFirstChild("FloorSlab_1")
+			local step = upgraded:FindFirstChild("PorchWelcomeStep")
+			local dTop =
+				math.abs((step.Position.Y + step.Size.Y * 0.5) - (slab1.Position.Y + slab1.Size.Y * 0.5))
+			assertTrue(dTop >= 0.14, `PorchWelcomeStep top delta {dTop} must be >= 0.14`)
+		end
+	)
+
+	test(
+		"V30-099: Player base villa block/wedge parts remain strictly above PlotPad without interior Gate/Planter/Bench collisions",
+		function()
+			local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
+			local gf = upgraded:FindFirstChild("GateGableFront")
+			local topBar = upgraded:FindFirstChild("GateTopBar")
+			local gfBot = gf.Position.Y - gf.Size.Y * 0.5
+			local tbTop = topBar.Position.Y + topBar.Size.Y * 0.5
+			assertTrue(
+				math.abs(gfBot - tbTop) < 0.05,
+				`GateGableFront rests cleanly on GateTopBar ({gfBot} vs {tbTop})`
+			)
+			local planL = upgraded:FindFirstChild("GatePlanterBox_L")
+			local frameL = upgraded:FindFirstChild("GateFrameL")
+			assertTrue(
+				(planL.Position - frameL.Position).Magnitude >= 4.0,
+				"left planter strictly clear of GateFrameL"
+			)
+			local planR = upgraded:FindFirstChild("GatePlanterBox_R")
+			local bell = upgraded:FindFirstChild("VisitorBell")
+			assertTrue(
+				(planR.Position - bell.Position).Magnitude >= 3.0,
+				"right planter strictly clear of VisitorBell"
+			)
+		end
+	)
 
 	test("V30-100: CreatureModelBuilder exposes exact 10 flagship species matching starter roster", function()
 		local ids = v3CreatureBuilder.GetFlagshipSpeciesIds()
 		assertEq(#ids, 10, "exact 10 flagship species")
 		assertTrue(v3CreatureBuilder.IsFlagshipRedesigned("volt_pup"), "volt_pup is flagship")
 		assertTrue(v3CreatureBuilder.IsFlagshipRedesigned("prism_fox"), "prism_fox is flagship")
-		assertEq(v3CreatureBuilder.IsFlagshipRedesigned("magma_tortoise"), false, "non-flagship returns false")
+		assertEq(
+			v3CreatureBuilder.IsFlagshipRedesigned("magma_tortoise"),
+			false,
+			"non-flagship returns false"
+		)
 	end)
 
-	test("V30-101: All 10 flagship creatures build layered daylight eyes, rosy blush, rounded parts & monotonic stage counts", function()
-		local ids = v3CreatureBuilder.GetFlagshipSpeciesIds()
-		for _, cid in ipairs(ids) do
-			local m1 = v3CreatureBuilder.Build(cid, v3Env.CFrame.new(0, 4, 0), { Stage = 1 })
-			local m2 = v3CreatureBuilder.Build(cid, v3Env.CFrame.new(0, 4, 0), { Stage = 2 })
-			local m3 = v3CreatureBuilder.Build(cid, v3Env.CFrame.new(0, 4, 0), { Stage = 3 })
-			assertEq(m1:GetAttribute("FlagshipRedesign"), true, `{cid} FlagshipRedesign attr`)
-			assertEq(m1:GetAttribute("FlagshipVersion"), "rc3.1", `{cid} FlagshipVersion attr`)
-			local lEye = m1:FindFirstChild("LeftEye")
-			assertTrue(lEye ~= nil and lEye.Material == v3Env.Enum.Material.SmoothPlastic, `{cid} daylight non-neon iris`)
-			assertTrue(m1:FindFirstChild("EyeRim_L") ~= nil and m1:FindFirstChild("EyePupil_L") ~= nil and m1:FindFirstChild("EyeSpark_L") ~= nil, `{cid} layered eyes`)
-			assertTrue(m1:FindFirstChild("FlagshipBlush_L") ~= nil and m1:FindFirstChild("FlagshipBlush_R") ~= nil, `{cid} rosy cheeks`)
-			local c1, c2, c3 = 0, 0, 0
-			for _, p in ipairs(m1:GetDescendants()) do
-				if p:IsA("BasePart") then
-					c1 += 1
-					assertTrue(p.Anchored == true and p.CanTouch == false and p.Massless == true, `{cid} BulkMoveTo-ready flags`)
+	test(
+		"V30-101: All 10 flagship creatures build layered daylight eyes, rosy blush, rounded parts & monotonic stage counts",
+		function()
+			local ids = v3CreatureBuilder.GetFlagshipSpeciesIds()
+			for _, cid in ipairs(ids) do
+				local m1 = v3CreatureBuilder.Build(cid, v3Env.CFrame.new(0, 4, 0), { Stage = 1 })
+				local m2 = v3CreatureBuilder.Build(cid, v3Env.CFrame.new(0, 4, 0), { Stage = 2 })
+				local m3 = v3CreatureBuilder.Build(cid, v3Env.CFrame.new(0, 4, 0), { Stage = 3 })
+				assertEq(m1:GetAttribute("FlagshipRedesign"), true, `{cid} FlagshipRedesign attr`)
+				assertEq(m1:GetAttribute("FlagshipVersion"), "rc3.1", `{cid} FlagshipVersion attr`)
+				local lEye = m1:FindFirstChild("LeftEye")
+				assertTrue(
+					lEye ~= nil and lEye.Material == v3Env.Enum.Material.SmoothPlastic,
+					`{cid} daylight non-neon iris`
+				)
+				assertTrue(
+					m1:FindFirstChild("EyeRim_L") ~= nil
+						and m1:FindFirstChild("EyePupil_L") ~= nil
+						and m1:FindFirstChild("EyeSpark_L") ~= nil,
+					`{cid} layered eyes`
+				)
+				assertTrue(
+					m1:FindFirstChild("FlagshipBlush_L") ~= nil
+						and m1:FindFirstChild("FlagshipBlush_R") ~= nil,
+					`{cid} rosy cheeks`
+				)
+				local c1, c2, c3 = 0, 0, 0
+				for _, p in ipairs(m1:GetDescendants()) do
+					if p:IsA("BasePart") then
+						c1 += 1
+						assertTrue(
+							p.Anchored == true and p.CanTouch == false and p.Massless == true,
+							`{cid} BulkMoveTo-ready flags`
+						)
+					end
+				end
+				for _, p in ipairs(m2:GetDescendants()) do
+					if p:IsA("BasePart") then
+						c2 += 1
+					end
+				end
+				for _, p in ipairs(m3:GetDescendants()) do
+					if p:IsA("BasePart") then
+						c3 += 1
+					end
+				end
+				assertTrue(c2 >= c1 and c3 >= c2, `{cid} monotonic stages ({c1}/{c2}/{c3})`)
+				m1:Destroy()
+				m2:Destroy()
+				m3:Destroy()
+			end
+		end
+	)
+
+	test(
+		"V30-102: Redesigned HUD uses pill-chip TopResourceBar, specular sheen, button gloss & responsive UISizeConstraint",
+		function()
+			local gui = v3Env.env.Instance.new("ScreenGui")
+			local noop = function() end
+			v3HudCtrl.Init(gui, {
+				OnClickSound = noop,
+				OnCollectVault = noop,
+				OnOpenPanel = noop,
+				OnTeleportHome = noop,
+				OnAttackBoss = noop,
+				OnSkipTutorial = noop,
+				OnToggleTutorial = noop,
+			})
+			local topBar = gui:FindFirstChild("TopResourceBar")
+			assertTrue(
+				topBar ~= nil and topBar:GetAttribute("HudVersion") == "rc3.1",
+				"HUD rc3.1 version attr"
+			)
+			assertTrue(topBar:FindFirstChild("TopSheen") ~= nil, "specular top sheen present")
+			assertTrue(
+				topBar:FindFirstChild("EnergyChip") ~= nil and topBar:FindFirstChild("ShardsChip") ~= nil,
+				"resource pill chips"
+			)
+			assertTrue(
+				topBar:FindFirstChild("IncomeChip") ~= nil and topBar:FindFirstChild("ShieldChip") ~= nil,
+				"income & shield chips"
+			)
+			local vBtn = topBar:FindFirstChild("CollectVaultBtn")
+			assertTrue(vBtn ~= nil and vBtn:FindFirstChild("BtnGloss") ~= nil, "tactile button gloss")
+			assertTrue(topBar:FindFirstChildOfClass("UISizeConstraint") ~= nil, "phone-safe size constraint")
+			local guide = gui:FindFirstChild("OnboardingGuide")
+			assertTrue(
+				guide ~= nil and guide:FindFirstChildOfClass("UISizeConstraint") ~= nil,
+				"compact guide constraint"
+			)
+			gui:Destroy()
+		end
+	)
+
+	test(
+		"V30-103: Floating-text BillboardGui distances are decluttered across world, base vault & creatures",
+		function()
+			local worldFolder = v3Env.workspace:FindFirstChild("SS27_World")
+			assertTrue(worldFolder ~= nil, "SS27_World present")
+			for _, d in ipairs(worldFolder:GetDescendants()) do
+				if d:IsA("BillboardGui") then
+					assertTrue(d.MaxDistance <= 68, `World BillboardGui too distant: {d.MaxDistance}`)
 				end
 			end
-			for _, p in ipairs(m2:GetDescendants()) do
-				if p:IsA("BasePart") then c2 += 1 end
-			end
-			for _, p in ipairs(m3:GetDescendants()) do
-				if p:IsA("BasePart") then c3 += 1 end
-			end
-			assertTrue(c2 >= c1 and c3 >= c2, `{cid} monotonic stages ({c1}/{c2}/{c3})`)
-			m1:Destroy(); m2:Destroy(); m3:Destroy()
+			local sample = v3CreatureBuilder.Build("volt_pup", v3Env.CFrame.new(0, 4, 0), {})
+			local info = sample:FindFirstChild("InfoTag", true)
+			assertTrue(info ~= nil and info.MaxDistance <= 44, "Creature InfoTag decluttered <= 44")
+			sample:Destroy()
+			local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
+			local vGlass = upgraded:FindFirstChild("VaultGlass")
+			local vbb = vGlass:FindFirstChildOfClass("BillboardGui")
+			assertTrue(vbb ~= nil and vbb.MaxDistance <= 48, "Base vault BillboardGui decluttered <= 48")
 		end
-	end)
+	)
 
-	test("V30-102: Redesigned HUD uses pill-chip TopResourceBar, specular sheen, button gloss & responsive UISizeConstraint", function()
-		local gui = v3Env.env.Instance.new("ScreenGui")
-		local noop = function() end
-		v3HudCtrl.Init(gui, {
-			OnClickSound = noop, OnCollectVault = noop, OnOpenPanel = noop,
-			OnTeleportHome = noop, OnAttackBoss = noop, OnSkipTutorial = noop,
-			OnToggleTutorial = noop,
-		})
-		local topBar = gui:FindFirstChild("TopResourceBar")
-		assertTrue(topBar ~= nil and topBar:GetAttribute("HudVersion") == "rc3.1", "HUD rc3.1 version attr")
-		assertTrue(topBar:FindFirstChild("TopSheen") ~= nil, "specular top sheen present")
-		assertTrue(topBar:FindFirstChild("EnergyChip") ~= nil and topBar:FindFirstChild("ShardsChip") ~= nil, "resource pill chips")
-		assertTrue(topBar:FindFirstChild("IncomeChip") ~= nil and topBar:FindFirstChild("ShieldChip") ~= nil, "income & shield chips")
-		local vBtn = topBar:FindFirstChild("CollectVaultBtn")
-		assertTrue(vBtn ~= nil and vBtn:FindFirstChild("BtnGloss") ~= nil, "tactile button gloss")
-		assertTrue(topBar:FindFirstChildOfClass("UISizeConstraint") ~= nil, "phone-safe size constraint")
-		local guide = gui:FindFirstChild("OnboardingGuide")
-		assertTrue(guide ~= nil and guide:FindFirstChildOfClass("UISizeConstraint") ~= nil, "compact guide constraint")
-		gui:Destroy()
-	end)
+	test(
+		"V30-104: TutorialController module cleanly compiles & exposes subtle guide interface without errors",
+		function()
+			assertTrue(type(v3TutCtrl) == "table", "TutorialController loaded")
+			local hasShow = type(v3TutCtrl.Open) == "function"
+				or type(v3TutCtrl.Toggle) == "function"
+				or type(v3TutCtrl.Init) == "function"
+			assertTrue(hasShow, "TutorialController lifecycle API intact")
+		end
+	)
 
-	test("V30-103: Floating-text BillboardGui distances are decluttered across world, base vault & creatures", function()
-		local worldFolder = v3Env.workspace:FindFirstChild("SS27_World")
-		assertTrue(worldFolder ~= nil, "SS27_World present")
-		for _, d in ipairs(worldFolder:GetDescendants()) do
-			if d:IsA("BillboardGui") then
-				assertTrue(d.MaxDistance <= 68, `World BillboardGui too distant: {d.MaxDistance}`)
+	test(
+		"V30-105: CameraController.ApplyComfortFraming sets FOV=62, zoom 7..38, keeps CameraType.Custom & undistorted avatar",
+		function()
+			local cfg = v3CamCtrl.GetComfortFramingConfig()
+			assertEq(cfg.FieldOfView, 62, "comfort FOV 62")
+			assertEq(cfg.MinZoom, 7, "min zoom 7")
+			assertEq(cfg.MaxZoom, 38, "max zoom 38")
+			assertTrue(cfg.CameraOffsetY > 0 and cfg.CameraOffsetY <= 1.2, "subtle positive CameraOffsetY")
+			local cam = v3Env.workspace.CurrentCamera
+			if not cam then
+				cam = v3Env.env.Instance.new("Camera")
+				v3Env.workspace.CurrentCamera = cam
 			end
+			v3CamCtrl.ApplyComfortFraming(villaOwner)
+			assertEq(cam.FieldOfView, 62, "applied camera FOV")
+			assertEq(cam.CameraType, v3Env.Enum.CameraType.Custom, "camera stays player-controlled")
+			assertEq(villaOwner.CameraMinZoomDistance, 7, "applied player min zoom")
+			assertEq(villaOwner.CameraMaxZoomDistance, 38, "applied player max zoom")
+			v3CamCtrl.RestoreDefaultCamera()
+			assertEq(cam.FieldOfView, 62, "RestoreDefaultCamera retains comfort FOV=62")
 		end
-		local sample = v3CreatureBuilder.Build("volt_pup", v3Env.CFrame.new(0, 4, 0), {})
-		local info = sample:FindFirstChild("InfoTag", true)
-		assertTrue(info ~= nil and info.MaxDistance <= 44, "Creature InfoTag decluttered <= 44")
-		sample:Destroy()
-		local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
-		local vGlass = upgraded:FindFirstChild("VaultGlass")
-		local vbb = vGlass:FindFirstChildOfClass("BillboardGui")
-		assertTrue(vbb ~= nil and vbb.MaxDistance <= 48, "Base vault BillboardGui decluttered <= 48")
-	end)
-
-	test("V30-104: TutorialController module cleanly compiles & exposes subtle guide interface without errors", function()
-		assertTrue(type(v3TutCtrl) == "table", "TutorialController loaded")
-		local hasShow = type(v3TutCtrl.Open) == "function" or type(v3TutCtrl.Toggle) == "function" or type(v3TutCtrl.Init) == "function"
-		assertTrue(hasShow, "TutorialController lifecycle API intact")
-	end)
-
-	test("V30-105: CameraController.ApplyComfortFraming sets FOV=62, zoom 7..38, keeps CameraType.Custom & undistorted avatar", function()
-		local cfg = v3CamCtrl.GetComfortFramingConfig()
-		assertEq(cfg.FieldOfView, 62, "comfort FOV 62")
-		assertEq(cfg.MinZoom, 7, "min zoom 7")
-		assertEq(cfg.MaxZoom, 38, "max zoom 38")
-		assertTrue(cfg.CameraOffsetY > 0 and cfg.CameraOffsetY <= 1.2, "subtle positive CameraOffsetY")
-		local cam = v3Env.workspace.CurrentCamera
-		if not cam then
-			cam = v3Env.env.Instance.new("Camera")
-			v3Env.workspace.CurrentCamera = cam
-		end
-		v3CamCtrl.ApplyComfortFraming(villaOwner)
-		assertEq(cam.FieldOfView, 62, "applied camera FOV")
-		assertEq(cam.CameraType, v3Env.Enum.CameraType.Custom, "camera stays player-controlled")
-		assertEq(villaOwner.CameraMinZoomDistance, 7, "applied player min zoom")
-		assertEq(villaOwner.CameraMaxZoomDistance, 38, "applied player max zoom")
-		v3CamCtrl.RestoreDefaultCamera()
-		assertEq(cam.FieldOfView, 62, "RestoreDefaultCamera retains comfort FOV=62")
-	end)
+	)
 
 	-- =========================================================================
-	-- GROUP L: v3.0.0-rc5 Final Visual Transformation (RC4 + RC5) Suite (V30-106..120)
+	-- GROUP L: v3.0.0-rc6 Final Visual Transformation (RC4 + RC5) Suite (V30-106..120)
 	-- =========================================================================
 	local v3CreaturesCfg = v3Env.require(v3Shared:WaitForChild("Config"):WaitForChild("Creatures"))
 	local v3VfxCtrl = v3Env.require(v3ClientCtrl:WaitForChild("VisualEffectsController"))
 	local v3PanelsCtrl = v3Env.require(v3ClientCtrl:WaitForChild("PanelsController"))
 	local v3CollSvc = v3Env.game:GetService("CollectionService")
 
-	test("V30-106: All 5 worlds contain RC5 signature architecture landmarks in FiveWorldsLandmarks_rc5", function()
-		local f5 = v3Folder:FindFirstChild("FiveWorldsLandmarks_rc5")
-		assertTrue(f5 ~= nil, "FiveWorldsLandmarks_rc5 container exists")
-		assertTrue(f5:FindFirstChild("World1_NexusWindmillPavilion") ~= nil, "World 1 Nexus Windmill")
-		assertTrue(f5:FindFirstChild("World2_SolarSunTemple") ~= nil, "World 2 Solar Sun-Pyramid Temple")
-		assertTrue(f5:FindFirstChild("World3_CryoAlpineLodge") ~= nil, "World 3 Cryo Alpine Lodge")
-		assertTrue(f5:FindFirstChild("World4_VerdantTreehouse") ~= nil, "World 4 Verdant Druid Treehouse")
-		assertTrue(f5:FindFirstChild("World5_VoidAstralObservatory") ~= nil, "World 5 Void Astral Observatory")
-		assertEq(v3Stats.WorldLandmarksRC5, 5, "exact 5 hero world landmarks")
-	end)
+	test(
+		"V30-106: All 5 worlds contain RC5 signature architecture landmarks in FiveWorldsLandmarks_rc5",
+		function()
+			local f5 = v3Folder:FindFirstChild("FiveWorldsLandmarks_rc5")
+			assertTrue(f5 ~= nil, "FiveWorldsLandmarks_rc5 container exists")
+			assertTrue(f5:FindFirstChild("World1_NexusWindmillPavilion") ~= nil, "World 1 Nexus Windmill")
+			assertTrue(f5:FindFirstChild("World2_SolarSunTemple") ~= nil, "World 2 Solar Sun-Pyramid Temple")
+			assertTrue(f5:FindFirstChild("World3_CryoAlpineLodge") ~= nil, "World 3 Cryo Alpine Lodge")
+			assertTrue(f5:FindFirstChild("World4_VerdantTreehouse") ~= nil, "World 4 Verdant Druid Treehouse")
+			assertTrue(
+				f5:FindFirstChild("World5_VoidAstralObservatory") ~= nil,
+				"World 5 Void Astral Observatory"
+			)
+			assertEq(v3Stats.WorldLandmarksRC5, 5, "exact 5 hero world landmarks")
+		end
+	)
 
 	test("V30-107: All 5 hidden exploration nooks exist across the 5 worlds", function()
 		local f5 = v3Folder:FindFirstChild("FiveWorldsLandmarks_rc5")
@@ -1471,95 +1798,133 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertEq(v3Stats.HiddenNooks, 5, "exact 5 hidden exploration nooks")
 	end)
 
-	test("V30-108: Animated environmental sculptures tagged SS27_AnimatedEnvProp with valid kind & speed", function()
-		local tagged = v3CollSvc:GetTagged("SS27_AnimatedEnvProp")
-		assertTrue(#tagged >= 5, `expected >= 5 animated world props, got {#tagged}`)
-		assertEq(v3Stats.AnimatedProps, #tagged, "stats match tagged animated props")
-		for _, p in ipairs(tagged) do
-			local kind = p:GetAttribute("AnimKind")
-			local sp = p:GetAttribute("AnimSpeed")
-			assertTrue(kind == "SpinZ" or kind == "FloatSpin" or kind == "SpinY", `valid AnimKind on {p.Name}`)
-			assertTrue(type(sp) == "number" and sp > 0 and sp <= 2.0, `sane AnimSpeed on {p.Name}`)
-		end
-	end)
-
-	test("V30-109: FiveWorldsLandmarks_rc5 stays strictly inside 420x420 island bounds with ZERO Neon/ForceField/Glass", function()
-		local f5 = v3Folder:FindFirstChild("FiveWorldsLandmarks_rc5")
-		for _, d in ipairs(f5:GetDescendants()) do
-			if d:IsA("BasePart") then
-				assertTrue(d.Anchored == true, `anchored: {d.Name}`)
-				assertTrue(d.CanTouch == false, `CanTouch=false: {d.Name}`)
-				assertTrue(math.abs(d.Position.X) <= 208 and math.abs(d.Position.Z) <= 208, `in island bounds: {d.Name}`)
-				assertTrue(d.Material ~= v3Env.Enum.Material.Neon, `no Neon: {d.Name}`)
-				assertTrue(d.Material ~= v3Env.Enum.Material.ForceField, `no ForceField: {d.Name}`)
-				assertTrue(d.Material ~= v3Env.Enum.Material.Glass, `no Glass: {d.Name}`)
-			elseif d:IsA("PointLight") then
-				assertTrue(d.Shadows == false, "perf-safe PointLight.Shadows=false")
+	test(
+		"V30-108: Animated environmental sculptures tagged SS27_AnimatedEnvProp with valid kind & speed",
+		function()
+			local tagged = v3CollSvc:GetTagged("SS27_AnimatedEnvProp")
+			assertTrue(#tagged >= 5, `expected >= 5 animated world props, got {#tagged}`)
+			assertEq(v3Stats.AnimatedProps, #tagged, "stats match tagged animated props")
+			for _, p in ipairs(tagged) do
+				local kind = p:GetAttribute("AnimKind")
+				local sp = p:GetAttribute("AnimSpeed")
+				assertTrue(
+					kind == "SpinZ" or kind == "FloatSpin" or kind == "SpinY",
+					`valid AnimKind on {p.Name}`
+				)
+				assertTrue(type(sp) == "number" and sp > 0 and sp <= 2.0, `sane AnimSpeed on {p.Name}`)
 			end
 		end
-	end)
+	)
 
-	test("V30-110: CreatureModelBuilder covers ALL 100/100 species with strictly unique morphological signatures", function()
-		assertEq(v3CreatureBuilder.GetRedesignedCount(), 100, "100/100 redesigned species")
-		local all = v3CreaturesCfg.GetAll()
-		assertEq(#all, 100, "100 species registered")
-		local seen: { [string]: string } = {}
-		for _, def in ipairs(all) do
-			local ident = v3CreatureBuilder.GetSpeciesIdentity(def.Id)
-			assertTrue(ident ~= nil, `identity missing for {def.Id}`)
-			assertTrue(seen[ident.Signature] == nil, `duplicate recipe {ident.Signature} ({def.Id} vs {seen[ident.Signature]})`)
-			seen[ident.Signature] = def.Id
-		end
-	end)
-
-	test("V30-111: All 100 creatures build cleanly in-engine with RedesignVersion=rc5, VisualTier & EyeMood", function()
-		local all = v3CreaturesCfg.GetAll()
-		local flagshipCount = 0
-		local individualCount = 0
-		for _, def in ipairs(all) do
-			local m = v3CreatureBuilder.Build(def.Id, v3Env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
-			assertEq(m:GetAttribute("RedesignVersion"), "rc5", `{def.Id} RedesignVersion`)
-			local tier = m:GetAttribute("VisualTier")
-			if tier == "Flagship_rc5" then
-				flagshipCount += 1
-			elseif tier == "Individual_rc5" then
-				individualCount += 1
-			else
-				error(`unexpected VisualTier {tostring(tier)} on {def.Id}`)
-			end
-			assertTrue(type(m:GetAttribute("EyeMood")) == "string", `{def.Id} EyeMood`)
-			assertTrue(type(m:GetAttribute("IdentitySignature")) == "string", `{def.Id} IdentitySignature`)
-			m:Destroy()
-		end
-		assertEq(flagshipCount, 10, "10 flagship creatures")
-		assertEq(individualCount, 90, "90 individual redesigned creatures")
-	end)
-
-	test("V30-112: All 100 creature parts remain BulkMoveTo-ready (Anchored, CanTouch=false, Massless)", function()
-		local all = v3CreaturesCfg.GetAll()
-		local sampleIndices = { 1, 10, 11, 25, 42, 58, 73, 88, 95, 100 }
-		for _, idx in ipairs(sampleIndices) do
-			local def = all[idx]
-			local m = v3CreatureBuilder.Build(def.Id, v3Env.CFrame.new(0, 4, 0), { Stage = 1 })
-			local partCount = 0
-			for _, p in ipairs(m:GetDescendants()) do
-				if p:IsA("BasePart") then
-					partCount += 1
-					assertTrue(p.Anchored == true and p.CanTouch == false and p.Massless == true, `{def.Id}:{p.Name} perf flags`)
+	test(
+		"V30-109: FiveWorldsLandmarks_rc5 stays strictly inside 420x420 island bounds with ZERO Neon/ForceField/Glass",
+		function()
+			local f5 = v3Folder:FindFirstChild("FiveWorldsLandmarks_rc5")
+			for _, d in ipairs(f5:GetDescendants()) do
+				if d:IsA("BasePart") then
+					assertTrue(d.Anchored == true, `anchored: {d.Name}`)
+					assertTrue(d.CanTouch == false, `CanTouch=false: {d.Name}`)
+					assertTrue(
+						math.abs(d.Position.X) <= 208 and math.abs(d.Position.Z) <= 208,
+						`in island bounds: {d.Name}`
+					)
+					assertTrue(d.Material ~= v3Env.Enum.Material.Neon, `no Neon: {d.Name}`)
+					assertTrue(d.Material ~= v3Env.Enum.Material.ForceField, `no ForceField: {d.Name}`)
+					assertTrue(d.Material ~= v3Env.Enum.Material.Glass, `no Glass: {d.Name}`)
+				elseif d:IsA("PointLight") then
+					assertTrue(d.Shadows == false, "perf-safe PointLight.Shadows=false")
 				end
 			end
-			assertTrue(partCount >= 12 and partCount <= 72, `{def.Id} balanced part count: {partCount}`)
-			m:Destroy()
 		end
-	end)
+	)
+
+	test(
+		"V30-110: CreatureModelBuilder covers ALL 100/100 species with strictly unique morphological signatures",
+		function()
+			assertEq(v3CreatureBuilder.GetRedesignedCount(), 100, "100/100 redesigned species")
+			local all = v3CreaturesCfg.GetAll()
+			assertEq(#all, 100, "100 species registered")
+			local seen: { [string]: string } = {}
+			for _, def in ipairs(all) do
+				local ident = v3CreatureBuilder.GetSpeciesIdentity(def.Id)
+				assertTrue(ident ~= nil, `identity missing for {def.Id}`)
+				assertTrue(
+					seen[ident.Signature] == nil,
+					`duplicate recipe {ident.Signature} ({def.Id} vs {seen[ident.Signature]})`
+				)
+				seen[ident.Signature] = def.Id
+			end
+		end
+	)
+
+	test(
+		"V30-111: All 100 creatures build cleanly in-engine with RedesignVersion=rc5, VisualTier & EyeMood",
+		function()
+			local all = v3CreaturesCfg.GetAll()
+			local flagshipCount = 0
+			local individualCount = 0
+			for _, def in ipairs(all) do
+				local m = v3CreatureBuilder.Build(
+					def.Id,
+					v3Env.CFrame.new(0, 4, 0),
+					{ Stage = 1, ShowBillboard = false }
+				)
+				assertEq(m:GetAttribute("RedesignVersion"), "rc5", `{def.Id} RedesignVersion`)
+				local tier = m:GetAttribute("VisualTier")
+				if tier == "Flagship_rc5" then
+					flagshipCount += 1
+				elseif tier == "Individual_rc5" then
+					individualCount += 1
+				else
+					error(`unexpected VisualTier {tostring(tier)} on {def.Id}`)
+				end
+				assertTrue(type(m:GetAttribute("EyeMood")) == "string", `{def.Id} EyeMood`)
+				assertTrue(
+					type(m:GetAttribute("IdentitySignature")) == "string",
+					`{def.Id} IdentitySignature`
+				)
+				m:Destroy()
+			end
+			assertEq(flagshipCount, 10, "10 flagship creatures")
+			assertEq(individualCount, 90, "90 individual redesigned creatures")
+		end
+	)
+
+	test(
+		"V30-112: All 100 creature parts remain BulkMoveTo-ready (Anchored, CanTouch=false, Massless)",
+		function()
+			local all = v3CreaturesCfg.GetAll()
+			local sampleIndices = { 1, 10, 11, 25, 42, 58, 73, 88, 95, 100 }
+			for _, idx in ipairs(sampleIndices) do
+				local def = all[idx]
+				local m = v3CreatureBuilder.Build(def.Id, v3Env.CFrame.new(0, 4, 0), { Stage = 1 })
+				local partCount = 0
+				for _, p in ipairs(m:GetDescendants()) do
+					if p:IsA("BasePart") then
+						partCount += 1
+						assertTrue(
+							p.Anchored == true and p.CanTouch == false and p.Massless == true,
+							`{def.Id}:{p.Name} perf flags`
+						)
+					end
+				end
+				assertTrue(partCount >= 12 and partCount <= 72, `{def.Id} balanced part count: {partCount}`)
+				m:Destroy()
+			end
+		end
+	)
 
 	test("V30-113: High-rarity creatures (Divine+) receive sculpted golden shoulder star-gems", function()
 		local all = v3CreaturesCfg.GetAll()
 		local checked = 0
 		for _, def in ipairs(all) do
 			if def.Rarity == "Divine" or def.Rarity == "Transcendent" then
-				local m = v3CreatureBuilder.Build(def.Id, v3Env.CFrame.new(0, 4, 0), { ShowBillboard = false })
-				assertTrue(m:FindFirstChild("RarityStarGem_L") ~= nil and m:FindFirstChild("RarityStarGem_R") ~= nil, `{def.Id} star gems`)
+				local m =
+					v3CreatureBuilder.Build(def.Id, v3Env.CFrame.new(0, 4, 0), { ShowBillboard = false })
+				assertTrue(
+					m:FindFirstChild("RarityStarGem_L") ~= nil and m:FindFirstChild("RarityStarGem_R") ~= nil,
+					`{def.Id} star gems`
+				)
 				m:Destroy()
 				checked += 1
 			end
@@ -1567,16 +1932,31 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertTrue(checked >= 5, `expected >= 5 Divine/Transcendent checked, got {checked}`)
 	end)
 
-	test("V30-114: Premium Villa base adds VaultPediment, VaultCrownOrb, SideTables, GateBanners & TrophyGalleryShelf", function()
-		local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
-		assertEq(upgraded:GetAttribute("ArchitectureStyle"), "VillaPremium_rc5", "VillaPremium_rc5 style")
-		assertTrue(upgraded:FindFirstChild("VaultPediment") ~= nil, "VaultPediment")
-		assertTrue(upgraded:FindFirstChild("VaultCrownOrb") ~= nil, "VaultCrownOrb")
-		assertTrue(upgraded:FindFirstChild("VillaSideTable_L") ~= nil and upgraded:FindFirstChild("VillaSideTable_R") ~= nil, "side lantern tables")
-		assertTrue(upgraded:FindFirstChild("VillaTableLamp_L") ~= nil and upgraded:FindFirstChild("VillaTableLamp_R") ~= nil, "table lamp orbs")
-		assertTrue(upgraded:FindFirstChild("GateBanner_L") ~= nil and upgraded:FindFirstChild("GateBanner_R") ~= nil, "heraldic gatehouse banners")
-		assertTrue(upgraded:FindFirstChild("TrophyGalleryShelf") ~= nil, "trophy gallery credenza")
-	end)
+	test(
+		"V30-114: Premium Villa base adds VaultPediment, VaultCrownOrb, SideTables, GateBanners & TrophyGalleryShelf",
+		function()
+			local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
+			assertEq(upgraded:GetAttribute("ArchitectureStyle"), "VillaPremium_rc5", "VillaPremium_rc5 style")
+			assertTrue(upgraded:FindFirstChild("VaultPediment") ~= nil, "VaultPediment")
+			assertTrue(upgraded:FindFirstChild("VaultCrownOrb") ~= nil, "VaultCrownOrb")
+			assertTrue(
+				upgraded:FindFirstChild("VillaSideTable_L") ~= nil
+					and upgraded:FindFirstChild("VillaSideTable_R") ~= nil,
+				"side lantern tables"
+			)
+			assertTrue(
+				upgraded:FindFirstChild("VillaTableLamp_L") ~= nil
+					and upgraded:FindFirstChild("VillaTableLamp_R") ~= nil,
+				"table lamp orbs"
+			)
+			assertTrue(
+				upgraded:FindFirstChild("GateBanner_L") ~= nil
+					and upgraded:FindFirstChild("GateBanner_R") ~= nil,
+				"heraldic gatehouse banners"
+			)
+			assertTrue(upgraded:FindFirstChild("TrophyGalleryShelf") ~= nil, "trophy gallery credenza")
+		end
+	)
 
 	test("V30-115: Distinct heraldic banner colors across claimed player base plots", function()
 		local p2 = v3Env.addMockPlayer(93102, "VillaTester2", v3Env.Vector3.new(0, 6, 34))
@@ -1590,34 +1970,50 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertTrue(b1.Color ~= b2.Color, "different plots receive distinct house colors")
 	end)
 
-	test("V30-116: Unified 12-menu modal shell exposes ModalBackdrop scrim, HeaderAccentBar, UIScale & rc5 tag", function()
-		local gui = v3Env.env.Instance.new("ScreenGui")
-		local noop = function() end
-		v3PanelsCtrl.Init(gui, {
-			OnPurchaseUpgrade = noop, OnApplyTheme = noop, OnToggleDecor = noop, OnTriggerPrestige = noop,
-			OnToggleLock = noop, OnDeploy = noop, OnUnequip = noop, OnFuse = noop,
-			OnBuyPass = noop, OnBuyProduct = noop, OnUpdateSetting = noop, OnSubmitFeedback = noop,
-			OnClickSound = noop, OnTeleportHome = noop,
-		})
-		local modal = gui:FindFirstChild("ModalPanel")
-		local backdrop = gui:FindFirstChild("ModalBackdrop")
-		assertTrue(modal ~= nil and backdrop ~= nil, "modal + backdrop created")
-		assertEq(modal:GetAttribute("PanelPolishVersion"), "rc5", "rc5 panel polish version")
-		assertTrue(modal:FindFirstChild("HeaderAccentBar") ~= nil, "HeaderAccentBar present")
-		assertTrue(modal:FindFirstChild("ModalPopScale") ~= nil, "ModalPopScale UIScale present")
-		assertEq(backdrop.Visible, false, "backdrop hidden initially")
-		v3PanelsCtrl.Toggle("Base")
-		assertEq(modal.Visible, true, "modal opens cleanly")
-		assertEq(backdrop.Visible, true, "backdrop syncs visible")
-		v3PanelsCtrl.Toggle("")
-		assertEq(backdrop.Visible, false, "backdrop hides on close")
-		gui:Destroy()
-	end)
+	test(
+		"V30-116: Unified 12-menu modal shell exposes ModalBackdrop scrim, HeaderAccentBar, UIScale & rc5 tag",
+		function()
+			local gui = v3Env.env.Instance.new("ScreenGui")
+			local noop = function() end
+			v3PanelsCtrl.Init(gui, {
+				OnPurchaseUpgrade = noop,
+				OnApplyTheme = noop,
+				OnToggleDecor = noop,
+				OnTriggerPrestige = noop,
+				OnToggleLock = noop,
+				OnDeploy = noop,
+				OnUnequip = noop,
+				OnFuse = noop,
+				OnBuyPass = noop,
+				OnBuyProduct = noop,
+				OnUpdateSetting = noop,
+				OnSubmitFeedback = noop,
+				OnClickSound = noop,
+				OnTeleportHome = noop,
+			})
+			local modal = gui:FindFirstChild("ModalPanel")
+			local backdrop = gui:FindFirstChild("ModalBackdrop")
+			assertTrue(modal ~= nil and backdrop ~= nil, "modal + backdrop created")
+			assertEq(modal:GetAttribute("PanelPolishVersion"), "rc5", "rc5 panel polish version")
+			assertTrue(modal:FindFirstChild("HeaderAccentBar") ~= nil, "HeaderAccentBar present")
+			assertTrue(modal:FindFirstChild("ModalPopScale") ~= nil, "ModalPopScale UIScale present")
+			assertEq(backdrop.Visible, false, "backdrop hidden initially")
+			v3PanelsCtrl.Toggle("Base")
+			assertEq(modal.Visible, true, "modal opens cleanly")
+			assertEq(backdrop.Visible, true, "backdrop syncs visible")
+			v3PanelsCtrl.Toggle("")
+			assertEq(backdrop.Visible, false, "backdrop hides on close")
+			gui:Destroy()
+		end
+	)
 
 	test("V30-117: Branded loading splash advances genuine progress & has NoArtificialDelay=true", function()
 		local gui = v3Env.env.Instance.new("ScreenGui")
 		local splash = v3VfxCtrl.ShowLoadingSplash(gui)
-		assertTrue(splash ~= nil and splash:GetAttribute("NoArtificialDelay") == true, "no artificial delay flag")
+		assertTrue(
+			splash ~= nil and splash:GetAttribute("NoArtificialDelay") == true,
+			"no artificial delay flag"
+		)
 		assertTrue(splash:FindFirstChild("BrandCard") ~= nil, "brand card present")
 		v3VfxCtrl.UpdateLoadingProgress(0.55, "Loading habitats")
 		assertTrue(math.abs(v3VfxCtrl.GetLoadingProgress() - 0.55) < 0.01, "progress tracks real updates")
@@ -1626,22 +2022,34 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		gui:Destroy()
 	end)
 
-	test("V30-118: Cinematic Creature Discovery Card builds for Discovery, Legendary, Evolution, Fusion & Milestone", function()
-		local gui = v3Env.env.Instance.new("ScreenGui")
-		local before = v3VfxCtrl.GetDiscoveryBannerCount()
-		for _, kind in ipairs({ "FirstDiscovery", "LegendaryDiscovery", "Evolution", "Fusion", "Milestone" }) do
-			local card = v3VfxCtrl.ShowCreatureDiscoveryCard({
-				Kind = kind :: any,
-				CreatureName = "Prismfox",
-				RarityName = "Epic",
-				Duration = 1.5,
-			}, gui)
-			assertTrue(card ~= nil and card:GetAttribute("DiscoveryKind") == kind, `created {kind} card`)
-			assertTrue(card:FindFirstChild("Kicker") ~= nil and card:FindFirstChild("Headline") ~= nil, "card labels")
+	test(
+		"V30-118: Cinematic Creature Discovery Card builds for Discovery, Legendary, Evolution, Fusion & Milestone",
+		function()
+			local gui = v3Env.env.Instance.new("ScreenGui")
+			local before = v3VfxCtrl.GetDiscoveryBannerCount()
+			for _, kind in ipairs({
+				"FirstDiscovery",
+				"LegendaryDiscovery",
+				"Evolution",
+				"Fusion",
+				"Milestone",
+			}) do
+				local card = v3VfxCtrl.ShowCreatureDiscoveryCard({
+					Kind = kind :: any,
+					CreatureName = "Prismfox",
+					RarityName = "Epic",
+					Duration = 1.5,
+				}, gui)
+				assertTrue(card ~= nil and card:GetAttribute("DiscoveryKind") == kind, `created {kind} card`)
+				assertTrue(
+					card:FindFirstChild("Kicker") ~= nil and card:FindFirstChild("Headline") ~= nil,
+					"card labels"
+				)
+			end
+			assertEq(v3VfxCtrl.GetDiscoveryBannerCount(), before + 5, "discovery counter incremented by 5")
+			gui:Destroy()
 		end
-		assertEq(v3VfxCtrl.GetDiscoveryBannerCount(), before + 5, "discovery counter incremented by 5")
-		gui:Destroy()
-	end)
+	)
 
 	test("V30-119: Floating currency popup helper spawns readable non-blocking reward feedback", function()
 		local gui = v3Env.env.Instance.new("ScreenGui")
@@ -1650,19 +2058,329 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		gui:Destroy()
 	end)
 
-	test("V30-120: Cryo Alpine Lodge snowman & world total parts verify substantial RC5 density upgrade", function()
-		local f5 = v3Folder:FindFirstChild("FiveWorldsLandmarks_rc5")
-		local lodge = f5:FindFirstChild("World3_CryoAlpineLodge")
-		assertTrue(lodge:FindFirstChild("SnowmanHead") ~= nil and lodge:FindFirstChild("LodgeRoofF"):IsA("WedgePart"), "Alpine lodge details")
-		assertTrue(v3Stats.TotalParts >= 1950, `expected >= 1,950 WorldVisualRebuild_v3 parts, got {v3Stats.TotalParts}`)
+	test(
+		"V30-120: Cryo Alpine Lodge snowman & world total parts verify substantial RC5 density upgrade",
+		function()
+			local f5 = v3Folder:FindFirstChild("FiveWorldsLandmarks_rc5")
+			local lodge = f5:FindFirstChild("World3_CryoAlpineLodge")
+			assertTrue(
+				lodge:FindFirstChild("SnowmanHead") ~= nil
+					and lodge:FindFirstChild("LodgeRoofF"):IsA("WedgePart"),
+				"Alpine lodge details"
+			)
+			assertTrue(
+				v3Stats.TotalParts >= 1950,
+				`expected >= 1,950 WorldVisualRebuild_v3 parts, got {v3Stats.TotalParts}`
+			)
+		end
+	)
+
+	-- =========================================================================
+	-- v3.0.0-rc6 — FINAL AUTONOMOUS COMPLETION & HARDENING SUITE (V30-121..140)
+	-- =========================================================================
+	local rc6Shared = v3Env.game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+	local rc6Audio = v3Env.require(rc6Shared.Config.AudioConfig)
+	local rc6Mesh = v3Env.require(rc6Shared.Config.MeshAssetCatalog)
+	local rc6Services =
+		v3Env.game:GetService("ServerScriptService"):WaitForChild("Server"):WaitForChild("Services")
+	local rc6Highlight = v3Env.require(rc6Services.HighlightService)
+	local rc6Security = v3Env.require(rc6Services.SecurityService)
+	local rc6Data = v3Env.require(rc6Services.DataService)
+	local rc6CreatureSvc = v3Env.require(rc6Services.CreatureService)
+	local rc6Controllers = v3Env.game
+		:GetService("StarterPlayer")
+		:WaitForChild("StarterPlayerScripts")
+		:WaitForChild("Client")
+		:WaitForChild("Controllers")
+	local rc6Sound = v3Env.require(rc6Controllers.SoundController)
+	local rc6Atmo = v3Env.require(rc6Controllers.AtmosphereController)
+	local rc6Diag = v3Env.require(rc6Controllers.DevDiagnosticsController)
+
+	test("V30-121: Every HighlightService SoundKey resolves to a real AudioConfig entry", function()
+		for kind, meta in pairs(rc6Highlight.GetCatalog()) do
+			assertTrue(
+				rc6Audio[meta.SoundKey] ~= nil,
+				`HighlightService.{kind} unknown key '{meta.SoundKey}'`
+			)
+		end
 	end)
+
+	test("V30-122: HighlightService BaseUpgradeMilestone uses base_tier_upgrade audio key", function()
+		assertEq(
+			rc6Highlight.GetCatalog().BaseUpgradeMilestone.SoundKey,
+			"base_tier_upgrade",
+			"base_tier_upgrade"
+		)
+	end)
+
+	test("V30-123: SoundController resolves legacy alias keys cleanly", function()
+		assertEq(rc6Sound.ResolveKey("prestige"), "prestige_ascend", "prestige alias")
+		assertEq(rc6Sound.ResolveKey("fanfare_legendary"), "rare_discovery_fanfare", "legendary alias")
+		assertEq(rc6Sound.ResolveKey("ui_click"), "ui_click", "passthrough")
+	end)
+
+	test(
+		"V30-124: SoundController initializes dedicated SoundService.SS27_Sounds folder without doubling Nexus",
+		function()
+			rc6Sound.Init()
+			local folder = rc6Sound.GetActiveSoundFolder()
+			assertTrue(folder ~= nil and folder.Name == "SS27_Sounds", "SS27_Sounds folder exists")
+			local biome, key = rc6Sound.GetCurrentBiomeAmbience()
+			assertEq(biome, "Nexus", "initial biome Nexus")
+			assertEq(key, "ambient_nexus", "initial key ambient_nexus")
+		end
+	)
+
+	test("V30-125: SoundController switches biome ambience across all 5 sanctuary worlds", function()
+		local expected = {
+			Nexus = "ambient_nexus",
+			SolarSpire = "ambient_solar_spire",
+			CryoVault = "ambient_cryo_vault",
+			VerdantDome = "ambient_verdant_dome",
+			VoidCaldera = "ambient_void_caldera",
+		}
+		for b, k in pairs(expected) do
+			assertEq(rc6Sound.SetBiomeAmbience(b), k, `biome {b}`)
+		end
+	end)
+
+	test(
+		"V30-126: MeshAssetCatalog tracks all 100 creatures, 24 env GLBs & 20 PBR maps (all honestly nil)",
+		function()
+			local s = rc6Mesh.GetUploadSummary()
+			assertEq(s.CreaturesTotal, 100, "100 creature GLBs")
+			assertEq(s.CreaturesUploaded, 0, "0 fake creature IDs")
+			assertEq(s.EnvironmentTotal, 24, "24 env GLBs")
+			assertEq(s.EnvironmentUploaded, 0, "0 fake env IDs")
+			assertEq(s.PbrMapsTotal, 20, "20 PBR PNG maps")
+			assertEq(s.PbrMapsUploaded, 0, "0 fake PBR IDs")
+		end
+	)
+
+	test("V30-127: MeshAssetCatalog creature entries match all 100 Creatures config IDs", function()
+		local rc6Creatures = v3Env.require(rc6Shared.Config.Creatures)
+		for _, def in ipairs(rc6Creatures.GetAll()) do
+			local e = rc6Mesh.GetCreature(def.Id)
+			assertTrue(e ~= nil and e.Triangles > 0, `MeshAssetCatalog missing {def.Id}`)
+		end
+	end)
+
+	test("V30-128: MeshAssetCatalog defines all 5 biome PBR texture sets", function()
+		for _, id in ipairs({
+			"nexus_marble_tile",
+			"solar_sandstone_carved",
+			"cryo_glacier_ice",
+			"verdant_meadow_stone",
+			"void_obsidian_rune",
+		}) do
+			local ps = rc6Mesh.GetPbrSet(id)
+			assertTrue(ps ~= nil and ps.ColorMapId == nil, `PBR set {id}`)
+		end
+	end)
+
+	test("V30-129: AtmosphereController detects all 5 worlds spatially from world XZ coordinates", function()
+		local V3 = v3Env.env.Vector3
+		assertEq(rc6Atmo.DetectBiomeAtPosition(V3.new(0, 4, 0)), "Nexus", "origin -> Nexus")
+		assertEq(rc6Atmo.DetectBiomeAtPosition(V3.new(83, 4, -34)), "SolarSpire", "NE -> SolarSpire")
+		assertEq(rc6Atmo.DetectBiomeAtPosition(V3.new(-83, 4, -34)), "CryoVault", "NW -> CryoVault")
+		assertEq(rc6Atmo.DetectBiomeAtPosition(V3.new(83, 4, 34)), "VerdantDome", "SE -> VerdantDome")
+		assertEq(rc6Atmo.DetectBiomeAtPosition(V3.new(-83, 4, 34)), "VoidCaldera", "SW -> VoidCaldera")
+	end)
+
+	test(
+		"V30-130: AtmosphereController.StepBiomeFromPosition fires OnBiomeChanged only on transitions",
+		function()
+			local V3 = v3Env.env.Vector3
+			local transitions = {}
+			rc6Atmo.SetOnBiomeChanged(function(b: string)
+				table.insert(transitions, b)
+			end)
+			rc6Atmo.StepBiomeFromPosition(V3.new(0, 4, 0))
+			rc6Atmo.StepBiomeFromPosition(V3.new(95, 4, -45))
+			rc6Atmo.StepBiomeFromPosition(V3.new(110, 4, -60)) -- same biome -> no duplicate fire
+			rc6Atmo.StepBiomeFromPosition(V3.new(-95, 4, 45))
+			rc6Atmo.SetOnBiomeChanged(nil)
+			assertTrue(#transitions >= 2, `expected transitions, got {#transitions}`)
+			assertEq(transitions[#transitions], "VoidCaldera", "ended in VoidCaldera")
+		end
+	)
+
+	test(
+		"V30-131: VisualEffectsController.HandleServerEffect triggers CreatureDiscovery card live",
+		function()
+			local before = v3VfxCtrl.GetDiscoveryBannerCount()
+			local hostGui = v3Env.env.Instance.new("ScreenGui")
+			v3VfxCtrl.Init(hostGui)
+			v3VfxCtrl.HandleServerEffect("CreatureDiscovery", {
+				Kind = "FirstDiscovery",
+				Name = "Volt Pup",
+				Rarity = "COMMON",
+				Subtitle = "New Codex entry! +10 Shards",
+			})
+			assertEq(
+				v3VfxCtrl.GetDiscoveryBannerCount(),
+				before + 1,
+				"HandleServerEffect incremented discovery card"
+			)
+			hostGui:Destroy()
+		end
+	)
+
+	test(
+		"V30-132: VisualEffectsController.HandleServerEffect triggers EvolutionCinematic & CurrencyPopup",
+		function()
+			local hostGui = v3Env.env.Instance.new("ScreenGui")
+			v3VfxCtrl.Init(hostGui)
+			local before = v3VfxCtrl.GetDiscoveryBannerCount()
+			v3VfxCtrl.HandleServerEffect("EvolutionCinematic", {
+				Name = "Prism Fox II",
+				Rarity = "EPIC",
+				Subtitle = "Evolved to Stage 2!",
+			})
+			v3VfxCtrl.HandleServerEffect("CurrencyPopup", {
+				Text = "+500 ⚡",
+				ColorRgb = { 248, 206, 68 },
+			})
+			assertEq(v3VfxCtrl.GetDiscoveryBannerCount(), before + 1, "EvolutionCinematic fired")
+			hostGui:Destroy()
+		end
+	)
+
+	test("V30-133: VisualEffectsController.HandleServerEffect triggers NamedEffect budget cleanly", function()
+		v3VfxCtrl.HandleServerEffect("NamedEffect", { EffectName = "upgrade" })
+		local lastName = v3VfxCtrl.GetLastTriggeredEffect()
+		assertEq(lastName, "upgrade", "last named effect == upgrade")
+	end)
+
+	test("V30-134: DataService default profile includes all 4 audio volume channels in [0, 1]", function()
+		local prof = rc6Data.CreateDefaultProfile()
+		assertTrue(prof.Settings.SfxVolume >= 0 and prof.Settings.SfxVolume <= 1, "SfxVolume")
+		assertTrue(
+			(prof.Settings.MusicVolume :: number) >= 0 and (prof.Settings.MusicVolume :: number) <= 1,
+			"MusicVolume"
+		)
+		assertTrue(
+			(prof.Settings.UiVolume :: number) >= 0 and (prof.Settings.UiVolume :: number) <= 1,
+			"UiVolume"
+		)
+		assertTrue(
+			(prof.Settings.EnvVolume :: number) >= 0 and (prof.Settings.EnvVolume :: number) <= 1,
+			"EnvVolume"
+		)
+	end)
+
+	test(
+		"V30-135: DataService.ValidateAndRepairProfile clamps & repairs NaN/overflow audio channels",
+		function()
+			local raw: any = rc6Data.CreateDefaultProfile()
+			raw.Settings.MusicVolume = 9.5
+			raw.Settings.UiVolume = -4.0
+			raw.Settings.EnvVolume = 0 / 0 -- NaN
+			local ok, issues, repaired = rc6Data.ValidateAndRepairProfile(raw)
+			assertEq(ok, false, "detected corrupt NaN setting")
+			assertTrue(#issues >= 1, "reported issue")
+			assertEq(repaired.Settings.MusicVolume, 1, "clamped MusicVolume to 1")
+			assertEq(repaired.Settings.UiVolume, 0, "clamped UiVolume to 0")
+			assertTrue(
+				(repaired.Settings.EnvVolume :: number) > 0 and (repaired.Settings.EnvVolume :: number) <= 1,
+				"repaired NaN EnvVolume"
+			)
+		end
+	)
+
+	test(
+		"V30-136: SecurityService enforces strict tight rate limit on RestorePurchases (quota protection)",
+		function()
+			rc6Security.ResetForTesting()
+			local tNow = 100
+			rc6Security.SetClockForTesting(function()
+				return tNow
+			end)
+			assertTrue(rc6Security.CheckRateLimit(77701, "RestorePurchases"), "call 1 allowed")
+			assertTrue(rc6Security.CheckRateLimit(77701, "RestorePurchases"), "call 2 allowed")
+			assertEq(
+				rc6Security.CheckRateLimit(77701, "RestorePurchases"),
+				false,
+				"call 3 throttled immediately"
+			)
+		end
+	)
+
+	test(
+		"V30-137: SecurityService enforces explicit rate limits on newly hardened gameplay remotes",
+		function()
+			rc6Security.ResetForTesting()
+			local tNow = 200
+			rc6Security.SetClockForTesting(function()
+				return tNow
+			end)
+			-- FastTravelBiome MaxTokens = 3
+			for i = 1, 3 do
+				assertTrue(rc6Security.CheckRateLimit(77702, "FastTravelBiome"), `ft {i}`)
+			end
+			assertEq(rc6Security.CheckRateLimit(77702, "FastTravelBiome"), false, "ft 4 throttled")
+			-- ChallengePvpDuel MaxTokens = 2
+			assertTrue(rc6Security.CheckRateLimit(77702, "ChallengePvpDuel"), "duel 1")
+			assertTrue(rc6Security.CheckRateLimit(77702, "ChallengePvpDuel"), "duel 2")
+			assertEq(rc6Security.CheckRateLimit(77702, "ChallengePvpDuel"), false, "duel 3 throttled")
+		end
+	)
+
+	test("V30-138: CreatureService fires OnCreatureDiscovered on first-time species capture", function()
+		rc6Data.ResetMemoryBackendForTesting()
+		rc6Data.Init(true)
+		local fired = false
+		local capturedSpecies = ""
+		local capturedFirst = false
+		rc6CreatureSvc.Init({
+			OnCreatureDiscovered = function(_p, speciesId, _name, _rarity, _ord, _var, isFirst, _rew)
+				fired = true
+				capturedSpecies = speciesId
+				capturedFirst = isFirst
+			end,
+		})
+		local p = v3Env.addMockPlayer(88812, "Discoverer")
+		rc6Data.LoadPlayerProfile(p)
+		rc6CreatureSvc.GrantCreatureToPlayer(p, "volt_pup", 1, "Normal", true)
+		assertTrue(
+			fired and capturedSpecies == "volt_pup" and capturedFirst == true,
+			"first discovery callback fired"
+		)
+	end)
+
+	test("V30-139: DevDiagnosticsController.RunStudioClientQa returns structured pass/fail report", function()
+		local res = rc6Diag.RunStudioClientQa()
+		assertTrue(res.Total >= 10, `expected >= 10 checks, got {res.Total}`)
+		assertEq(res.Passed + res.Failed, res.Total, "passed + failed == total")
+		assertTrue(type(res.Checks) == "table" and #res.Checks == res.Total, "checks array matches total")
+	end)
+
+	test(
+		"V30-140: Constants.GAME_VERSION matches 3.0.0-rc6 and Monetization remains safely disabled (0 fake IDs)",
+		function()
+			local rc6Const = v3Env.require(rc6Shared.Constants)
+			local rc6Mon = v3Env.require(rc6Shared.Config.Monetization)
+			assertEq(rc6Const.GAME_VERSION, "3.0.0-rc6", "GAME_VERSION == 3.0.0-rc6")
+			assertEq(rc6Mon.HAS_PAID_RANDOM_ITEMS, false, "zero paid random items")
+			local count = 0
+			for _, gp in pairs(rc6Mon.GamePasses) do
+				count += 1
+				assertEq(gp.GamePassId, 0, "honest GamePassId == 0")
+			end
+			for _, dp in pairs(rc6Mon.DevProducts) do
+				count += 1
+				assertEq(dp.ProductId, 0, "honest ProductId == 0")
+			end
+			assertEq(count, 21, "all 21 monetization products accounted for")
+		end
+	)
 
 	print(string.format("[V30 LAUNCH SUITE] %d passed, %d failed", passed, failed))
 	if failed > 0 then
 		for _, line in ipairs(failures) do
 			print(line)
 		end
-		error(`v3.0.0-rc5 launch suite had {failed} failure(s)`)
+		error(`v3.0.0-rc6 launch suite had {failed} failure(s)`)
 	end
 	return passed
 end

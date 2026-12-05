@@ -1,12 +1,16 @@
 {
-  "_comment": "Copy to .mcp.json on your local Windows/macOS machine after enabling Roblox Studio Assistant -> ... -> Manage MCP Servers -> Enable Studio as MCP server (Nov 2026 built-in MCP server, replaces archived studio-rust-mcp-server).",
+  "_comment": "STEAL & SURVIVE 2027 (v3.0.0-rc6) — Official Roblox Studio Built-In MCP Server Setup (2026). Note: Roblox archived the legacy standalone studio-rust-mcp-server on 2026-04-03. Use Roblox Studio's built-in MCP Server (Assistant -> ... -> Manage MCP Servers -> Enable Studio as MCP server -> Quick Connect). Since 2026-11-04, Studio MCP includes `open_cloud_invoke` with scoped per-game permissions and built-in skills (`rbx-open-cloud-usage`, `rbx-permissions`, `rbx-import-asset`) — no raw API keys needed inside this file!",
   "mcpServers": {
     "Roblox_Studio": {
-      "command": "cmd.exe",
-      "args": ["/c", "%LOCALAPPDATA%\\Roblox\\mcp.bat"]
+      "note": "Configure via Roblox Studio -> Assistant -> Manage MCP Servers -> Quick Connect (auto-writes your local Studio bridge path on Windows/macOS). See MCP-STUDIO-SETUP-DE.md.",
+      "recommendedPermissionPreset": "Balanced",
+      "recommendedUploadFolders": [
+        "./assets/audio",
+        "./assets/3d_kit/creatures",
+        "./assets/3d_kit/meshes",
+        "./assets/3d_kit/textures"
+      ],
+      "keepLivePublishDisabled": true
     }
-  },
-  "_macos_alternative": {
-    "command": "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP"
   }
 }

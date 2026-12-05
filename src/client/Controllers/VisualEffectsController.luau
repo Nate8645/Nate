@@ -560,6 +560,54 @@ function VisualEffectsController.HandleServerEffect(effectType: string, payload:
 		VisualEffectsController.SpawnEmoteSparkle(payload.UserId or 0)
 	elseif effectType == "PrestigeBurst" then
 		VisualEffectsController.TriggerCameraShake(0.85, 0.05, 0.65)
+	elseif effectType == "CurrencyPopup" and type(payload) == "table" and type(payload.Text) == "string" then
+		local col = if type(payload.ColorRgb) == "table" and #payload.ColorRgb >= 3
+			then Color3.fromRGB(payload.ColorRgb[1], payload.ColorRgb[2], payload.ColorRgb[3])
+			else Color3.fromRGB(248, 206, 68)
+		VisualEffectsController.SpawnCurrencyPopup(payload.Text, col)
+	elseif
+		effectType == "CreatureDiscovery"
+		and type(payload) == "table"
+		and type(payload.Name) == "string"
+	then
+		local accent = if type(payload.ColorRgb) == "table" and #payload.ColorRgb >= 3
+			then Color3.fromRGB(payload.ColorRgb[1], payload.ColorRgb[2], payload.ColorRgb[3])
+			else nil
+		local kind: "FirstDiscovery" | "RareDiscovery" | "LegendaryDiscovery" | "Evolution" | "Fusion" | "Milestone" = if payload.Kind
+				== "LegendaryDiscovery"
+			then "LegendaryDiscovery"
+			elseif payload.Kind == "RareDiscovery" then "RareDiscovery"
+			elseif payload.Kind == "Evolution" then "Evolution"
+			elseif payload.Kind == "Fusion" then "Fusion"
+			elseif payload.Kind == "Milestone" then "Milestone"
+			else "FirstDiscovery"
+		VisualEffectsController.ShowCreatureDiscoveryCard({
+			Kind = kind,
+			CreatureName = payload.Name,
+			RarityName = tostring(payload.Rarity or "RARE"),
+			AccentColor = accent,
+			Subtitle = if type(payload.Subtitle) == "string" then payload.Subtitle else nil,
+		})
+	elseif effectType == "EvolutionCinematic" and type(payload) == "table" then
+		VisualEffectsController.ShowCreatureDiscoveryCard({
+			Kind = "Evolution",
+			CreatureName = tostring(payload.Name or "APEX EVOLUTION"),
+			RarityName = tostring(payload.Rarity or "EVOLVED"),
+			AccentColor = Color3.fromRGB(186, 108, 255),
+			Subtitle = tostring(payload.Subtitle or "Creature evolved stronger!"),
+		})
+		VisualEffectsController.TriggerCameraShake(0.45, 0.06, 0.35)
+	elseif
+		effectType == "NamedEffect"
+		and type(payload) == "table"
+		and type(payload.EffectName) == "string"
+	then
+		local pos = if type(payload.X) == "number"
+				and type(payload.Y) == "number"
+				and type(payload.Z) == "number"
+			then Vector3.new(payload.X, payload.Y, payload.Z)
+			else nil
+		VisualEffectsController.TriggerNamedEffect(payload.EffectName, pos)
 	end
 end
 
@@ -568,19 +616,75 @@ local vfxProfile: "LOW" | "MEDIUM" | "HIGH" = "MEDIUM"
 local lastTriggeredEffect: string? = nil
 local lastBurstCount = 0
 
-local NAMED_EFFECT_SPECS: { [string]: { Count: number, Color: Color3, LifetimeMax: number, Label: string } } = {
-	creature_collect = { Count = 14, Color = Color3.fromRGB(76, 232, 255), LifetimeMax = 0.65, Label = "COLLECTED!" },
-	currency_collect = { Count = 10, Color = Color3.fromRGB(248, 206, 68), LifetimeMax = 0.45, Label = "+ENERGY" },
-	upgrade = { Count = 18, Color = Color3.fromRGB(82, 226, 152), LifetimeMax = 0.70, Label = "UPGRADED!" },
-	evolution = { Count = 36, Color = Color3.fromRGB(186, 108, 255), LifetimeMax = 0.95, Label = "EVOLVED!" },
-	rare_discovery = { Count = 42, Color = Color3.fromRGB(255, 214, 68), LifetimeMax = 1.05, Label = "RARE DISCOVERY!" },
-	quest_complete = { Count = 20, Color = Color3.fromRGB(72, 216, 148), LifetimeMax = 0.75, Label = "QUEST COMPLETE!" },
-	achievement = { Count = 24, Color = Color3.fromRGB(255, 204, 72), LifetimeMax = 0.85, Label = "ACHIEVEMENT!" },
-	prestige = { Count = 44, Color = Color3.fromRGB(142, 218, 255), LifetimeMax = 1.10, Label = "ASCENDED!" },
-	event_join = { Count = 16, Color = Color3.fromRGB(168, 98, 246), LifetimeMax = 0.65, Label = "EVENT JOINED!" },
-	defense_win = { Count = 22, Color = Color3.fromRGB(76, 224, 162), LifetimeMax = 0.75, Label = "BASE DEFENDED!" },
-	raid_win = { Count = 28, Color = Color3.fromRGB(255, 138, 86), LifetimeMax = 0.85, Label = "HEIST SUCCESS!" },
-}
+local NAMED_EFFECT_SPECS: { [string]: { Count: number, Color: Color3, LifetimeMax: number, Label: string } } =
+	{
+		creature_collect = {
+			Count = 14,
+			Color = Color3.fromRGB(76, 232, 255),
+			LifetimeMax = 0.65,
+			Label = "COLLECTED!",
+		},
+		currency_collect = {
+			Count = 10,
+			Color = Color3.fromRGB(248, 206, 68),
+			LifetimeMax = 0.45,
+			Label = "+ENERGY",
+		},
+		upgrade = {
+			Count = 18,
+			Color = Color3.fromRGB(82, 226, 152),
+			LifetimeMax = 0.70,
+			Label = "UPGRADED!",
+		},
+		evolution = {
+			Count = 36,
+			Color = Color3.fromRGB(186, 108, 255),
+			LifetimeMax = 0.95,
+			Label = "EVOLVED!",
+		},
+		rare_discovery = {
+			Count = 42,
+			Color = Color3.fromRGB(255, 214, 68),
+			LifetimeMax = 1.05,
+			Label = "RARE DISCOVERY!",
+		},
+		quest_complete = {
+			Count = 20,
+			Color = Color3.fromRGB(72, 216, 148),
+			LifetimeMax = 0.75,
+			Label = "QUEST COMPLETE!",
+		},
+		achievement = {
+			Count = 24,
+			Color = Color3.fromRGB(255, 204, 72),
+			LifetimeMax = 0.85,
+			Label = "ACHIEVEMENT!",
+		},
+		prestige = {
+			Count = 44,
+			Color = Color3.fromRGB(142, 218, 255),
+			LifetimeMax = 1.10,
+			Label = "ASCENDED!",
+		},
+		event_join = {
+			Count = 16,
+			Color = Color3.fromRGB(168, 98, 246),
+			LifetimeMax = 0.65,
+			Label = "EVENT JOINED!",
+		},
+		defense_win = {
+			Count = 22,
+			Color = Color3.fromRGB(76, 224, 162),
+			LifetimeMax = 0.75,
+			Label = "BASE DEFENDED!",
+		},
+		raid_win = {
+			Count = 28,
+			Color = Color3.fromRGB(255, 138, 86),
+			LifetimeMax = 0.85,
+			Label = "HEIST SUCCESS!",
+		},
+	}
 
 function VisualEffectsController.SetGraphicsProfile(profile: "LOW" | "MEDIUM" | "HIGH")
 	if profile == "LOW" or profile == "MEDIUM" or profile == "HIGH" then
@@ -606,7 +710,11 @@ function VisualEffectsController.GetLastTriggeredEffect(): (string?, number)
 end
 
 --- Spawns a single short, crisp, strictly budgeted one-shot burst (zero continuous flashing!).
-function VisualEffectsController.TriggerNamedEffect(effectName: string, pos: Vector3?, overrideColor: Color3?): number
+function VisualEffectsController.TriggerNamedEffect(
+	effectName: string,
+	pos: Vector3?,
+	overrideColor: Color3?
+): number
 	local spec = NAMED_EFFECT_SPECS[effectName]
 	if not spec then
 		return 0
@@ -853,7 +961,10 @@ function VisualEffectsController.GetDiscoveryBannerCount(): number
 	return discoveryCount
 end
 
-function VisualEffectsController.ShowCreatureDiscoveryCard(opts: DiscoveryCardOptions, targetGui: ScreenGui?): Frame?
+function VisualEffectsController.ShowCreatureDiscoveryCard(
+	opts: DiscoveryCardOptions,
+	targetGui: ScreenGui?
+): Frame?
 	local host = targetGui or screenGui
 	if not host then
 		return nil
@@ -945,7 +1056,11 @@ function VisualEffectsController.ShowCreatureDiscoveryCard(opts: DiscoveryCardOp
 end
 
 --- Lightweight rising floating currency/reward counter ("+250 ⚡") for instant player satisfaction.
-function VisualEffectsController.SpawnCurrencyPopup(amountText: string, color: Color3?, targetGui: ScreenGui?): TextLabel?
+function VisualEffectsController.SpawnCurrencyPopup(
+	amountText: string,
+	color: Color3?,
+	targetGui: ScreenGui?
+): TextLabel?
 	local host = targetGui or screenGui
 	if not host then
 		return nil

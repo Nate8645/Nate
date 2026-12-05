@@ -468,7 +468,11 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 			recordPaidServerEvent(player.UserId)
 		elseif productDef.RewardType == "TipOnly" then
 			-- Voluntary creator appreciation tip: transparently grants nothing in-game
-			AnalyticsWrapper.LogCustom(player, "CreatorTip", receipt.CurrencySpent or productDef.SuggestedRobuxPrice)
+			AnalyticsWrapper.LogCustom(
+				player,
+				"CreatorTip",
+				receipt.CurrencySpent or productDef.SuggestedRobuxPrice
+			)
 		else
 			error(`Unsupported RewardType: {productDef.RewardType}`)
 		end
@@ -511,7 +515,9 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 		-- so Roblox's automatic ProcessReceipt retry cleanly grants & saves later!
 		rollbackMemory()
 		RevenueAnalyticsService.RecordPurchaseFailure("SaveFailed")
-		warn(`[Monetization] Profile save failed — rolled back PurchaseId={receipt.PurchaseId} for safe retry.`)
+		warn(
+			`[Monetization] Profile save failed — rolled back PurchaseId={receipt.PurchaseId} for safe retry.`
+		)
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 
@@ -703,14 +709,26 @@ local PRICE_CACHE_TTL_SEC = 300
 function MonetizationService.GetRegionalPriceInfo(
 	kind: "GamePass" | "DevProduct",
 	key: string
-): { Key: string, PriceInRobux: number, IsConfigured: boolean, IsLiveRegionalPrice: boolean, AvailableForPurchase: boolean }
+): {
+	Key: string,
+	PriceInRobux: number,
+	IsConfigured: boolean,
+	IsLiveRegionalPrice: boolean,
+	AvailableForPurchase: boolean,
+}
 	local assetId = 0
 	local suggested = 0
 	local infoType = Enum.InfoType.Product
 	if kind == "GamePass" then
 		local def = MonetizationConfig.GamePasses[key]
 		if not def then
-			return { Key = key, PriceInRobux = 0, IsConfigured = false, IsLiveRegionalPrice = false, AvailableForPurchase = false }
+			return {
+				Key = key,
+				PriceInRobux = 0,
+				IsConfigured = false,
+				IsLiveRegionalPrice = false,
+				AvailableForPurchase = false,
+			}
 		end
 		assetId = def.GamePassId
 		suggested = def.SuggestedRobuxPrice
@@ -718,7 +736,13 @@ function MonetizationService.GetRegionalPriceInfo(
 	else
 		local def = MonetizationConfig.DevProducts[key]
 		if not def then
-			return { Key = key, PriceInRobux = 0, IsConfigured = false, IsLiveRegionalPrice = false, AvailableForPurchase = false }
+			return {
+				Key = key,
+				PriceInRobux = 0,
+				IsConfigured = false,
+				IsLiveRegionalPrice = false,
+				AvailableForPurchase = false,
+			}
 		end
 		assetId = def.ProductId
 		suggested = def.SuggestedRobuxPrice

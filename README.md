@@ -1,20 +1,20 @@
-# STEAL & SURVIVE 2027 — `v3.0.0-rc5` (`PREMIUM QUALITY EDITION` — RC4 + RC5)
+# STEAL & SURVIVE 2027 — `v3.0.0-rc6` (`PREMIUM QUALITY EDITION` — RC4 + RC5)
 
-> **Release Candidate Status:** **Pre-Release (`RC5_PREMIUM_QUALITY`)** · **`15 / 23` automatisierte Gates `PASS`** · **`1,226 / 1,226` Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: `CHF 0`**  
+> **Release Candidate Status:** **Pre-Release (`RC5_PREMIUM_QUALITY`)** · **`15 / 23` automatisierte Gates `PASS`** · **`1,246 / 1,246` Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: `CHF 0`**  
 > 🎨 **Kombinierte Final Visual Transformation (`RC4 + RC5`):** **Alle 5 Welten** (`2,795` World-Parts, `92` native `Terrain`-Ops, `75` Bäume/Pilze, `3` Dorf-Gebäude + **`5` Hero-Landmarks** + **`5` Hidden Nooks** + **`5` animierte nicht-Neon Umwelt-Skulpturen**), **alle `100 / 100` Kreaturen** mit einzigartiger visueller Identität in Luau **+ `100` optimierte `.glb`-3D-Modelle** (`89,416` Tris, Ø `894.2`/Kreatur, CC0-1.0), **alle 8 Premium-Basen (`VillaPremium_rc5`)** mit eigenen heraldischen Plot-Bannern, **alle 12 Menüs** poliert (`ModalBackdrop`, `HeaderAccentBar`, `UIScale` Spring), **schneller branded Loading-Screen** (ohne künstliche Delays) & **Cinematic Discovery Cards**. Volle `rc2`-Bewegungs-Smoothness & Komfort-Kamera (`FOV=62`, Zoom `7..38`, unverzerrter R6/R15-Avatar) erhalten!  
 > ⚠️ **Gates 16–23** (*echter Roblox-Studio-Test, Multiplayer 2/4/8P, Private Publish, Live-DataStore, optionale Testkäufe, Closed Beta & explizite Owner-Launch-Freigabe*) stehen ehrlich auf **`PENDING OWNER VERIFICATION`** (`studio_verified: false`).
 
 ---
 
-## Direkte Downloads (`v3.0.0-rc5` — `PREMIUM QUALITY EDITION`)
+## Direkte Downloads (`v3.0.0-rc6` — `PREMIUM QUALITY EDITION`)
 
 - **Roblox Studio Place (`.rbxlx` — direkt per Doppelklick + `F5` spielbar!):**  
-  `https://github.com/Nate8645/Nate/raw/v3.0.0-rc5/releases/StealAndSurvive2027.rbxlx`
+  `https://github.com/Nate8645/Nate/raw/v3.0.0-rc6/releases/StealAndSurvive2027.rbxlx`
 - **Alle 100 optimierten Kreaturen (`.glb` Split-Pack, `1.03 MB`):**  
-  `https://github.com/Nate8645/Nate/raw/v3.0.0-rc5/releases/StealAndSurvive2027-Creatures100-GLB.zip`
+  `https://github.com/Nate8645/Nate/raw/v3.0.0-rc6/releases/StealAndSurvive2027-Creatures100-GLB.zip`
 - **Komplettes SourceKit (`.zip`, inkl. aller `124` `.glb`-Assets, `20` PBR-PNGs, `36` WAVs & Skripte):**  
-  `https://github.com/Nate8645/Nate/raw/v3.0.0-rc5/releases/StealAndSurvive2027-SourceKit.zip`
-- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v3.0.0-rc5`
+  `https://github.com/Nate8645/Nate/raw/v3.0.0-rc6/releases/StealAndSurvive2027-SourceKit.zip`
+- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v3.0.0-rc6`
 - **Berichte & Anleitungen:** [`STUDIO-VISUAL-TEST-GUIDE-DE.md`](STUDIO-VISUAL-TEST-GUIDE-DE.md) · [`ASSET-INTEGRATION-REPORT.md`](ASSET-INTEGRATION-REPORT.md) · [`VISUAL-COMPARISON-REPORT.md`](VISUAL-COMPARISON-REPORT.md) · [`VISUAL-REBUILD-DESIGN-BIBLE.md`](VISUAL-REBUILD-DESIGN-BIBLE.md)
 
 ---

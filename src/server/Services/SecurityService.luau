@@ -67,6 +67,16 @@ local DEFAULT_RULES: { [string]: BucketRule } = {
 	RequestServerHealth = { MaxTokens = 4, RefillPerSecond = 0.5 },
 	PartyAction = { MaxTokens = 6, RefillPerSecond = 1.0 },
 	SocialPing = { MaxTokens = 4, RefillPerSecond = 0.35 },
+	ClaimDailyQuest = { MaxTokens = 5, RefillPerSecond = 1.0 },
+	ClaimPlaytimeReward = { MaxTokens = 5, RefillPerSecond = 1.0 },
+	SkipTutorial = { MaxTokens = 2, RefillPerSecond = 0.2 },
+	EquipAudioMood = { MaxTokens = 6, RefillPerSecond = 1.5 },
+	ToggleCreatureFavorite = { MaxTokens = 10, RefillPerSecond = 4.0 },
+	BulkLockRarity = { MaxTokens = 3, RefillPerSecond = 0.5 },
+	SetInventorySort = { MaxTokens = 8, RefillPerSecond = 3.0 },
+	RestorePurchases = { MaxTokens = 2, RefillPerSecond = 0.05 }, -- Protects MarketplaceService quota
+	FastTravelBiome = { MaxTokens = 3, RefillPerSecond = 0.35 },
+	ChallengePvpDuel = { MaxTokens = 2, RefillPerSecond = 0.1 },
 }
 
 local SecurityService = {}

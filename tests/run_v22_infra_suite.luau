@@ -14,7 +14,10 @@
 	  • Section H (106–115): Live Events 8 Templates, Deterministic IDs, Security Tiers & Dev-Only Health Gate
 ]]
 
-return function(MockRoblox: any, SourceBundle: { { path: string, className: string, source: string } }): number
+return function(
+	MockRoblox: any,
+	SourceBundle: { { path: string, className: string, source: string } }
+): number
 	local passed = 0
 	local failed = 0
 	local failures: { string } = {}
@@ -110,8 +113,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	-- =========================================================================
 	-- SECTION A: Version, Constants, Remotes, Tutorial & Visual Stability (15)
 	-- =========================================================================
-	test("V22-001: GAME_VERSION bumped to 3.0.0-rc5", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc5")
+	test("V22-001: GAME_VERSION bumped to 3.0.0-rc6", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc6")
 	end)
 	test("V22-002: DATA_SCHEMA_VERSION preserved at 4 for seamless migration", function()
 		assertEq(Constants.DATA_SCHEMA_VERSION, 4)
@@ -241,34 +244,38 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local okRoot, _, repRoot = DataService.ValidateAndRepairProfile(nil)
 		assertEq(okRoot, false)
 		assertTrue(type(repRoot.Creatures) == "table")
-		local badSub: any = { Energy = 100, Shards = 5, CosmeticPrisms = 0, VaultEnergy = 0, Prestige = 0, Creatures = "bad" }
+		local badSub: any =
+			{ Energy = 100, Shards = 5, CosmeticPrisms = 0, VaultEnergy = 0, Prestige = 0, Creatures = "bad" }
 		local okSub, _, repSub = DataService.ValidateAndRepairProfile(badSub)
 		assertEq(okSub, false)
 		assertTrue(type(repSub.Creatures) == "table" and type(repSub.Upgrades) == "table")
 	end)
-	test("V22-026: Transient UNAVAILABLE load failure NEVER overwrites existing save with defaults!", function()
-		DataService.ResetMemoryBackendForTesting()
-		DataService.ResetBreakerForTesting()
-		local p = makePlayer(6001, "PersistHero")
-		local h = DataService.LoadPlayerProfile(p)
-		assertTrue(h ~= nil)
-		;h.Data.Energy = 77777
-		assertEq((h :: any):Save(), true)
-		DataService.ReleasePlayerProfile(6001)
-		-- Now inject UNAVAILABLE load outage
-		DataService.SetFailureModeForTesting("UNAVAILABLE")
-		local hFail, errMsg = DataService.LoadPlayerProfile(p)
-		assertEq(hFail, nil)
-		assertTrue(errMsg ~= nil)
-		-- Existing saved 77,777 Energy MUST remain intact!
-		assertEq(DataService.PeekPersistedMemoryEnergyForTesting(6001), 77777)
-		DataService.ResetBreakerForTesting()
-		-- After recovery, player gets their exact 77,777 Energy back!
-		local hRec = DataService.LoadPlayerProfile(p)
-		assertTrue(hRec ~= nil)
-		assertEq((hRec :: any).Data.Energy, 77777)
-		removePlayer(p)
-	end)
+	test(
+		"V22-026: Transient UNAVAILABLE load failure NEVER overwrites existing save with defaults!",
+		function()
+			DataService.ResetMemoryBackendForTesting()
+			DataService.ResetBreakerForTesting()
+			local p = makePlayer(6001, "PersistHero")
+			local h = DataService.LoadPlayerProfile(p)
+			assertTrue(h ~= nil)
+			h.Data.Energy = 77777
+			assertEq((h :: any):Save(), true)
+			DataService.ReleasePlayerProfile(6001)
+			-- Now inject UNAVAILABLE load outage
+			DataService.SetFailureModeForTesting("UNAVAILABLE")
+			local hFail, errMsg = DataService.LoadPlayerProfile(p)
+			assertEq(hFail, nil)
+			assertTrue(errMsg ~= nil)
+			-- Existing saved 77,777 Energy MUST remain intact!
+			assertEq(DataService.PeekPersistedMemoryEnergyForTesting(6001), 77777)
+			DataService.ResetBreakerForTesting()
+			-- After recovery, player gets their exact 77,777 Energy back!
+			local hRec = DataService.LoadPlayerProfile(p)
+			assertTrue(hRec ~= nil)
+			assertEq((hRec :: any).Data.Energy, 77777)
+			removePlayer(p)
+		end
+	)
 	test("V22-027: TIMEOUT failure mode blocks load/save cleanly without wiping data", function()
 		DataService.ResetBreakerForTesting()
 		DataService.SetFailureModeForTesting("TIMEOUT")
@@ -329,14 +336,13 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local p = makePlayer(6007, "BackupHero")
 		local h = DataService.LoadPlayerProfile(p)
 		assertTrue(h ~= nil)
-		;h.Data.Energy = 42500
-		;h.Data.Shards = 88
+		h.Data.Energy = 42500
+		h.Data.Shards = 88
 		local snap, err = DataService.CreateBackupSnapshot(6007)
 		assertEq(err, nil)
-		assertTrue(snap ~= nil)
-		-- Simulate accidental mutation
-		;h.Data.Energy = 5
-		;h.Data.Shards = 0
+		assertTrue(snap ~= nil) -- Simulate accidental mutation
+		h.Data.Energy = 5
+		h.Data.Shards = 0
 		local okRest = DataService.RestoreBackupSnapshot(6007, snap :: any)
 		assertEq(okRest, true)
 		assertEq(DataService.GetData(6007).Energy, 42500)
@@ -348,10 +354,10 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local p = makePlayer(6008, "TamperCheck")
 		local h = DataService.LoadPlayerProfile(p)
 		assertTrue(h ~= nil)
-		;h.Data.Energy = 1000
+		h.Data.Energy = 1000
 		local snap = DataService.CreateBackupSnapshot(6008)
 		assertTrue(snap ~= nil)
-		;snap.Data.Energy = 9999999 -- tamper without updating checksum!
+		snap.Data.Energy = 9999999 -- tamper without updating checksum!
 		local okRest, msg = DataService.RestoreBackupSnapshot(6008, snap :: any)
 		assertEq(okRest, false)
 		assertTrue(string.find(msg, "checksum") ~= nil)
@@ -435,21 +441,24 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertEq(BaseService.GetActiveBaseCount(), 8)
 		removePlayer(p10)
 	end)
-	test("V22-040: Disconnecting Player 3 frees exact plot & allows immediate reclaim by new player", function()
-		local leaving = mpPlayers[3]
-		local freedPlot = (BaseService.GetBase(leaving.UserId) :: any).PlotIndex
-		removePlayer(leaving)
-		table.remove(mpPlayers, 3)
-		assertEq(BaseService.GetActiveBaseCount(), 7)
-		assertEq(BaseService.HasAvailablePlot(), true)
-		local newcomer = makePlayer(7011, "MP_Newcomer")
-		table.insert(mpPlayers, newcomer)
-		DataService.LoadPlayerProfile(newcomer)
-		local bNew = BaseService.AssignPlot(newcomer)
-		assertTrue(bNew ~= nil)
-		assertEq((bNew :: any).PlotIndex, freedPlot)
-		assertEq(BaseService.GetActiveBaseCount(), 8)
-	end)
+	test(
+		"V22-040: Disconnecting Player 3 frees exact plot & allows immediate reclaim by new player",
+		function()
+			local leaving = mpPlayers[3]
+			local freedPlot = (BaseService.GetBase(leaving.UserId) :: any).PlotIndex
+			removePlayer(leaving)
+			table.remove(mpPlayers, 3)
+			assertEq(BaseService.GetActiveBaseCount(), 7)
+			assertEq(BaseService.HasAvailablePlot(), true)
+			local newcomer = makePlayer(7011, "MP_Newcomer")
+			table.insert(mpPlayers, newcomer)
+			DataService.LoadPlayerProfile(newcomer)
+			local bNew = BaseService.AssignPlot(newcomer)
+			assertTrue(bNew ~= nil)
+			assertEq((bNew :: any).PlotIndex, freedPlot)
+			assertEq(BaseService.GetActiveBaseCount(), 8)
+		end
+	)
 	test("V22-041: Newcomer shield (120s) is active immediately on all newly assigned plots", function()
 		local newcomer = mpPlayers[#mpPlayers]
 		assertTrue(BaseService.IsShieldActive(newcomer.UserId))
@@ -474,7 +483,7 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 			local h = DataService.LoadPlayerProfile(p)
 			assertTrue(h ~= nil)
 			total += 50
-			;h.Data.Energy = total
+			h.Data.Energy = total
 			assertTrue(BaseService.AssignPlot(p) ~= nil)
 			removePlayer(p)
 		end
@@ -490,7 +499,7 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 			local p = makePlayer(7200 + i, `Shut{i}`)
 			local h = DataService.LoadPlayerProfile(p)
 			assertTrue(h ~= nil)
-			;h.Data.Energy = 1000 * i
+			h.Data.Energy = 1000 * i
 			BaseService.AssignPlot(p)
 			table.insert(group, p)
 		end
@@ -539,8 +548,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local hv = DataService.LoadPlayerProfile(victim)
 		DataService.LoadPlayerProfile(r1)
 		DataService.LoadPlayerProfile(r2)
-		;hv.Data.Energy = 50000 -- banked energy MUST stay 100% safe!
-		;hv.Data.VaultEnergy = 1000 -- uncollected vault (max 22% = 220!)
+		hv.Data.Energy = 50000 -- banked energy MUST stay 100% safe!
+		hv.Data.VaultEnergy = 1000 -- uncollected vault (max 22% = 220!)
 		BaseService.AssignPlot(victim)
 		BaseService.AssignPlot(r1)
 		BaseService.AssignPlot(r2)
@@ -551,7 +560,7 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		fakeTime += 200 -- past 120s newcomer shield
 		local b = BaseService.GetBase(victim.UserId)
 		assertTrue(b ~= nil)
-		;b.GateUnlockedUntil = fakeTime + 60
+		b.GateUnlockedUntil = fakeTime + 60
 	end
 
 	test("V22-049: Raid blocked during 120s Newcomer Shield", function()
@@ -594,48 +603,59 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		removePlayer(r1)
 		removePlayer(r2)
 	end)
-	test("V22-053: ATOMIC VAULT LOCK blocks 2nd simultaneous raider from double-draining same vault!", function()
-		local v, r1, r2 = setupRaidActors()
-		breachAndExpireShield(v, r1)
-		local ok1 = RaidService.TryStealVaultCore(r1, v.UserId)
-		assertEq(ok1, true)
-		assertEq(RaidService.IsVaultLockedByActiveRaid(v.UserId), true)
-		local ok2, msg2 = RaidService.TryStealVaultCore(r2, v.UserId)
-		assertEq(ok2, false)
-		assertTrue(string.find(msg2, "already draining") ~= nil)
-		removePlayer(v)
-		removePlayer(r1)
-		removePlayer(r2)
-	end)
-	test("V22-054: Completing heist releases vault lock, grants 90s immunity & logs EconomyLedger tx", function()
-		local v, r1, r2 = setupRaidActors()
-		breachAndExpireShield(v, r1)
-		assertEq(RaidService.TryStealVaultCore(r1, v.UserId), true)
-		assertEq(EconomyLedgerService.GetPendingCount(), 1)
-		local okDone = RaidService.TryCompleteHeist(r1)
-		assertEq(okDone, true)
-		assertEq(RaidService.IsVaultLockedByActiveRaid(v.UserId), false)
-		assertEq(EconomyLedgerService.GetPendingCount(), 0)
-		assertTrue(EconomyLedgerService.GetDiagnostics().LedgerSize >= 1)
-		assertTrue(BaseService.GetImmunityRemaining(v.UserId) >= 85)
-		removePlayer(v)
-		removePlayer(r1)
-		removePlayer(r2)
-	end)
-	test("V22-055: Thief disconnect mid-heist conserves 100% of loot (vault+overflow) & releases lock", function()
-		local v, r1, r2 = setupRaidActors()
-		breachAndExpireShield(v, r1)
-		local totalBefore = DataService.GetData(v.UserId).Energy + DataService.GetData(v.UserId).VaultEnergy
-		assertEq(RaidService.TryStealVaultCore(r1, v.UserId), true)
-		assertTrue(DataService.GetData(v.UserId).VaultEnergy < 1000)
-		removePlayer(r1)
-		local totalAfter = DataService.GetData(v.UserId).Energy + DataService.GetData(v.UserId).VaultEnergy
-		assertEq(totalAfter, totalBefore, "Total energy conserved")
-		assertEq(RaidService.IsVaultLockedByActiveRaid(v.UserId), false)
-		assertEq(EconomyLedgerService.GetPendingCount(), 0)
-		removePlayer(v)
-		removePlayer(r2)
-	end)
+	test(
+		"V22-053: ATOMIC VAULT LOCK blocks 2nd simultaneous raider from double-draining same vault!",
+		function()
+			local v, r1, r2 = setupRaidActors()
+			breachAndExpireShield(v, r1)
+			local ok1 = RaidService.TryStealVaultCore(r1, v.UserId)
+			assertEq(ok1, true)
+			assertEq(RaidService.IsVaultLockedByActiveRaid(v.UserId), true)
+			local ok2, msg2 = RaidService.TryStealVaultCore(r2, v.UserId)
+			assertEq(ok2, false)
+			assertTrue(string.find(msg2, "already draining") ~= nil)
+			removePlayer(v)
+			removePlayer(r1)
+			removePlayer(r2)
+		end
+	)
+	test(
+		"V22-054: Completing heist releases vault lock, grants 90s immunity & logs EconomyLedger tx",
+		function()
+			local v, r1, r2 = setupRaidActors()
+			breachAndExpireShield(v, r1)
+			assertEq(RaidService.TryStealVaultCore(r1, v.UserId), true)
+			assertEq(EconomyLedgerService.GetPendingCount(), 1)
+			local okDone = RaidService.TryCompleteHeist(r1)
+			assertEq(okDone, true)
+			assertEq(RaidService.IsVaultLockedByActiveRaid(v.UserId), false)
+			assertEq(EconomyLedgerService.GetPendingCount(), 0)
+			assertTrue(EconomyLedgerService.GetDiagnostics().LedgerSize >= 1)
+			assertTrue(BaseService.GetImmunityRemaining(v.UserId) >= 85)
+			removePlayer(v)
+			removePlayer(r1)
+			removePlayer(r2)
+		end
+	)
+	test(
+		"V22-055: Thief disconnect mid-heist conserves 100% of loot (vault+overflow) & releases lock",
+		function()
+			local v, r1, r2 = setupRaidActors()
+			breachAndExpireShield(v, r1)
+			local totalBefore = DataService.GetData(v.UserId).Energy
+				+ DataService.GetData(v.UserId).VaultEnergy
+			assertEq(RaidService.TryStealVaultCore(r1, v.UserId), true)
+			assertTrue(DataService.GetData(v.UserId).VaultEnergy < 1000)
+			removePlayer(r1)
+			local totalAfter = DataService.GetData(v.UserId).Energy
+				+ DataService.GetData(v.UserId).VaultEnergy
+			assertEq(totalAfter, totalBefore, "Total energy conserved")
+			assertEq(RaidService.IsVaultLockedByActiveRaid(v.UserId), false)
+			assertEq(EconomyLedgerService.GetPendingCount(), 0)
+			removePlayer(v)
+			removePlayer(r2)
+		end
+	)
 	test("V22-056: Victim disconnect mid-heist aborts active raid & clears stale locks", function()
 		local v, r1, r2 = setupRaidActors()
 		breachAndExpireShield(v, r1)
@@ -653,7 +673,10 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertEq(RaidService.TryStealVaultCore(r1, v.UserId), true)
 		assertEq(RaidService.OnPlayerDied(r1.UserId), true)
 		assertEq(RaidService.IsCarryingLoot(r1.UserId), false)
-		assertEq(DataService.GetData(v.UserId).Energy + DataService.GetData(v.UserId).VaultEnergy, totalBefore)
+		assertEq(
+			DataService.GetData(v.UserId).Energy + DataService.GetData(v.UserId).VaultEnergy,
+			totalBefore
+		)
 		assertEq(RaidService.IsVaultLockedByActiveRaid(v.UserId), false)
 		removePlayer(v)
 		removePlayer(r1)
@@ -662,33 +685,45 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	test("V22-058: OnPlayerDied for non-carrying player returns false safely", function()
 		assertEq(RaidService.OnPlayerDied(999888), false)
 	end)
-	test("V22-059: AbortRaidsAgainstVictim refunds 100% of loot when Dome Shield activates mid-heist", function()
-		local v, r1, r2 = setupRaidActors()
-		breachAndExpireShield(v, r1)
-		local totalBefore = DataService.GetData(v.UserId).Energy + DataService.GetData(v.UserId).VaultEnergy
-		assertEq(RaidService.TryStealVaultCore(r1, v.UserId), true)
-		local aborted = RaidService.AbortRaidsAgainstVictim(v.UserId, "Shield UP!")
-		assertEq(aborted, 1)
-		assertEq(RaidService.IsCarryingLoot(r1.UserId), false)
-		assertEq(DataService.GetData(v.UserId).Energy + DataService.GetData(v.UserId).VaultEnergy, totalBefore)
-		removePlayer(v)
-		removePlayer(r1)
-		removePlayer(r2)
-	end)
-	test("V22-060: Defender intercept recovers 100% of loot, releases lock & grants Defender Bounty", function()
-		local v, r1, r2 = setupRaidActors()
-		breachAndExpireShield(v, r1)
-		local totalBefore = DataService.GetData(v.UserId).Energy + DataService.GetData(v.UserId).VaultEnergy
-		assertEq(RaidService.TryStealVaultCore(r1, v.UserId), true)
-		local okInt = RaidService.TryIntercept(v, r1.UserId)
-		assertEq(okInt, true)
-		local totalAfter = DataService.GetData(v.UserId).Energy + DataService.GetData(v.UserId).VaultEnergy
-		assertTrue(totalAfter > totalBefore, "Recovered loot + defender bounty!")
-		assertEq(RaidService.IsVaultLockedByActiveRaid(v.UserId), false)
-		removePlayer(v)
-		removePlayer(r1)
-		removePlayer(r2)
-	end)
+	test(
+		"V22-059: AbortRaidsAgainstVictim refunds 100% of loot when Dome Shield activates mid-heist",
+		function()
+			local v, r1, r2 = setupRaidActors()
+			breachAndExpireShield(v, r1)
+			local totalBefore = DataService.GetData(v.UserId).Energy
+				+ DataService.GetData(v.UserId).VaultEnergy
+			assertEq(RaidService.TryStealVaultCore(r1, v.UserId), true)
+			local aborted = RaidService.AbortRaidsAgainstVictim(v.UserId, "Shield UP!")
+			assertEq(aborted, 1)
+			assertEq(RaidService.IsCarryingLoot(r1.UserId), false)
+			assertEq(
+				DataService.GetData(v.UserId).Energy + DataService.GetData(v.UserId).VaultEnergy,
+				totalBefore
+			)
+			removePlayer(v)
+			removePlayer(r1)
+			removePlayer(r2)
+		end
+	)
+	test(
+		"V22-060: Defender intercept recovers 100% of loot, releases lock & grants Defender Bounty",
+		function()
+			local v, r1, r2 = setupRaidActors()
+			breachAndExpireShield(v, r1)
+			local totalBefore = DataService.GetData(v.UserId).Energy
+				+ DataService.GetData(v.UserId).VaultEnergy
+			assertEq(RaidService.TryStealVaultCore(r1, v.UserId), true)
+			local okInt = RaidService.TryIntercept(v, r1.UserId)
+			assertEq(okInt, true)
+			local totalAfter = DataService.GetData(v.UserId).Energy
+				+ DataService.GetData(v.UserId).VaultEnergy
+			assertTrue(totalAfter > totalBefore, "Recovered loot + defender bounty!")
+			assertEq(RaidService.IsVaultLockedByActiveRaid(v.UserId), false)
+			removePlayer(v)
+			removePlayer(r1)
+			removePlayer(r2)
+		end
+	)
 	test("V22-061: Non-owner third player cannot intercept someone else's heist", function()
 		local v, r1, r2 = setupRaidActors()
 		breachAndExpireShield(v, r1)
@@ -699,30 +734,33 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		removePlayer(r1)
 		removePlayer(r2)
 	end)
-	test("V22-062: ATOMIC PEDESTAL LOCK blocks 2 raiders simultaneously cloning same creature Holo-Echo", function()
-		local v, r1, r2 = setupRaidActors()
-		local vData = DataService.GetData(v.UserId)
-		table.insert(vData.Creatures, {
-			Uid = "cr_test_echo_1",
-			SpeciesId = Creatures.GetAll()[1].Id,
-			Variant = "Normal",
-			Stage = 1,
-			SlotIndex = 1,
-			Locked = false,
-		})
-		breachAndExpireShield(v, r1)
-		local ok1 = RaidService.TryStealCreatureEcho(r1, v.UserId, "cr_test_echo_1")
-		assertEq(ok1, true)
-		assertEq(RaidService.IsCreatureEchoLocked("cr_test_echo_1"), true)
-		local ok2, msg2 = RaidService.TryStealCreatureEcho(r2, v.UserId, "cr_test_echo_1")
-		assertEq(ok2, false)
-		assertTrue(string.find(msg2, "already copying") ~= nil)
-		-- Victim's original creature stays 100% intact!
-		assertEq(#vData.Creatures, 1)
-		removePlayer(v)
-		removePlayer(r1)
-		removePlayer(r2)
-	end)
+	test(
+		"V22-062: ATOMIC PEDESTAL LOCK blocks 2 raiders simultaneously cloning same creature Holo-Echo",
+		function()
+			local v, r1, r2 = setupRaidActors()
+			local vData = DataService.GetData(v.UserId)
+			table.insert(vData.Creatures, {
+				Uid = "cr_test_echo_1",
+				SpeciesId = Creatures.GetAll()[1].Id,
+				Variant = "Normal",
+				Stage = 1,
+				SlotIndex = 1,
+				Locked = false,
+			})
+			breachAndExpireShield(v, r1)
+			local ok1 = RaidService.TryStealCreatureEcho(r1, v.UserId, "cr_test_echo_1")
+			assertEq(ok1, true)
+			assertEq(RaidService.IsCreatureEchoLocked("cr_test_echo_1"), true)
+			local ok2, msg2 = RaidService.TryStealCreatureEcho(r2, v.UserId, "cr_test_echo_1")
+			assertEq(ok2, false)
+			assertTrue(string.find(msg2, "already copying") ~= nil)
+			-- Victim's original creature stays 100% intact!
+			assertEq(#vData.Creatures, 1)
+			removePlayer(v)
+			removePlayer(r1)
+			removePlayer(r2)
+		end
+	)
 	test("V22-063: Vault-Locked creature is strictly immune to Holo-Echo raids", function()
 		local v, r1, r2 = setupRaidActors()
 		local vData = DataService.GetData(v.UserId)
@@ -751,25 +789,31 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		RaidService.StepActiveRaids({ v, r1, r2 })
 		assertEq(RaidService.IsCarryingLoot(r1.UserId), false)
 		assertEq(RaidService.IsVaultLockedByActiveRaid(v.UserId), false)
-		assertEq(DataService.GetData(v.UserId).Energy + DataService.GetData(v.UserId).VaultEnergy, totalBefore)
+		assertEq(
+			DataService.GetData(v.UserId).Energy + DataService.GetData(v.UserId).VaultEnergy,
+			totalBefore
+		)
 		removePlayer(v)
 		removePlayer(r1)
 		removePlayer(r2)
 	end)
-	test("V22-065: Per-target attacker cooldown prevents immediate repeat raiding after immunity expires", function()
-		local v, r1, r2 = setupRaidActors()
-		breachAndExpireShield(v, r1)
-		assertEq(RaidService.TryStealVaultCore(r1, v.UserId), true)
-		assertEq(RaidService.TryCompleteHeist(r1), true)
-		fakeTime += 95 -- post-raid 90s immunity ended, 120s attacker cooldown still active!
-		local b = BaseService.GetBase(v.UserId)
-		;b.GateUnlockedUntil = fakeTime + 60
-		local okAgain = RaidService.TryStealVaultCore(r1, v.UserId)
-		assertEq(okAgain, false)
-		removePlayer(v)
-		removePlayer(r1)
-		removePlayer(r2)
-	end)
+	test(
+		"V22-065: Per-target attacker cooldown prevents immediate repeat raiding after immunity expires",
+		function()
+			local v, r1, r2 = setupRaidActors()
+			breachAndExpireShield(v, r1)
+			assertEq(RaidService.TryStealVaultCore(r1, v.UserId), true)
+			assertEq(RaidService.TryCompleteHeist(r1), true)
+			fakeTime += 95 -- post-raid 90s immunity ended, 120s attacker cooldown still active!
+			local b = BaseService.GetBase(v.UserId)
+			b.GateUnlockedUntil = fakeTime + 60
+			local okAgain = RaidService.TryStealVaultCore(r1, v.UserId)
+			assertEq(okAgain, false)
+			removePlayer(v)
+			removePlayer(r1)
+			removePlayer(r2)
+		end
+	)
 	BaseService.SetClockForTesting(os.clock)
 	RaidService.SetClockForTesting(os.clock)
 
@@ -896,7 +940,16 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	end)
 	test("V22-082: PublishServerHeartbeat registers active server cleanly", function()
 		CrossServerService.ResetServerDirectoryForTesting()
-		local ok = CrossServerService.PublishServerHeartbeat("srv_eu_1", "eu-central", 5, 8, "MeteorShower", { 11, 22 }, "HEALTHY", false)
+		local ok = CrossServerService.PublishServerHeartbeat(
+			"srv_eu_1",
+			"eu-central",
+			5,
+			8,
+			"MeteorShower",
+			{ 11, 22 },
+			"HEALTHY",
+			false
+		)
 		assertEq(ok, true)
 		assertEq(#CrossServerService.GetActiveServers(), 1)
 	end)
@@ -907,7 +960,16 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertEq(ok2, false)
 	end)
 	test("V22-084: Reserved servers are excluded from public discovery by default", function()
-		CrossServerService.PublishServerHeartbeat("srv_priv_1", "eu-central", 2, 8, nil, { 99 }, "HEALTHY", true)
+		CrossServerService.PublishServerHeartbeat(
+			"srv_priv_1",
+			"eu-central",
+			2,
+			8,
+			nil,
+			{ 99 },
+			"HEALTHY",
+			true
+		)
 		assertEq(#CrossServerService.GetActiveServers(false), 1)
 		assertEq(#CrossServerService.GetActiveServers(true), 2)
 	end)
@@ -930,25 +992,68 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	end)
 	test("V22-089: RecommendBestServerForJoin prefers same region & healthy status", function()
 		CrossServerService.PublishServerHeartbeat("srv_us_1", "us-east", 5, 8, nil, {}, "HEALTHY", false)
-		CrossServerService.PublishServerHeartbeat("srv_eu_crit", "eu-central", 4, 8, nil, {}, "CRITICAL", false)
+		CrossServerService.PublishServerHeartbeat(
+			"srv_eu_crit",
+			"eu-central",
+			4,
+			8,
+			nil,
+			{},
+			"CRITICAL",
+			false
+		)
 		local pickEu = CrossServerService.RecommendBestServerForJoin("eu-central", 1)
 		local pickUs = CrossServerService.RecommendBestServerForJoin("us-east", 1)
 		assertEq((pickEu :: any).ServerId, "srv_eu_1")
 		assertEq((pickUs :: any).ServerId, "srv_us_1")
 	end)
-	test("V22-090: RecommendBestServerForJoin prefers server where friend plays within same region", function()
-		CrossServerService.PublishServerHeartbeat("srv_eu_2", "eu-central", 4, 8, nil, { 555 }, "HEALTHY", false)
-		local pick = CrossServerService.RecommendBestServerForJoin("eu-central", 1, { 555 })
-		assertEq((pick :: any).ServerId, "srv_eu_2")
-	end)
-	test("V22-091: RecommendBestServerForJoin returns nil when all servers full for 4-player party", function()
-		CrossServerService.ResetServerDirectoryForTesting()
-		CrossServerService.PublishServerHeartbeat("srv_full", "eu-central", 6, 8, nil, {}, "HEALTHY", false)
-		assertEq(CrossServerService.RecommendBestServerForJoin("eu-central", 4), nil)
-	end)
+	test(
+		"V22-090: RecommendBestServerForJoin prefers server where friend plays within same region",
+		function()
+			CrossServerService.PublishServerHeartbeat(
+				"srv_eu_2",
+				"eu-central",
+				4,
+				8,
+				nil,
+				{ 555 },
+				"HEALTHY",
+				false
+			)
+			local pick = CrossServerService.RecommendBestServerForJoin("eu-central", 1, { 555 })
+			assertEq((pick :: any).ServerId, "srv_eu_2")
+		end
+	)
+	test(
+		"V22-091: RecommendBestServerForJoin returns nil when all servers full for 4-player party",
+		function()
+			CrossServerService.ResetServerDirectoryForTesting()
+			CrossServerService.PublishServerHeartbeat(
+				"srv_full",
+				"eu-central",
+				6,
+				8,
+				nil,
+				{},
+				"HEALTHY",
+				false
+			)
+			assertEq(CrossServerService.RecommendBestServerForJoin("eu-central", 4), nil)
+		end
+	)
 	test("V22-092: PruneExpiredServers evicts dead servers automatically past TTL", function()
 		CrossServerService.ResetServerDirectoryForTesting()
-		CrossServerService.PublishServerHeartbeat("srv_ttl", "eu-central", 3, 8, nil, {}, "HEALTHY", false, 30)
+		CrossServerService.PublishServerHeartbeat(
+			"srv_ttl",
+			"eu-central",
+			3,
+			8,
+			nil,
+			{},
+			"HEALTHY",
+			false,
+			30
+		)
 		csClock += 31
 		local pruned = CrossServerService.PruneExpiredServers()
 		assertEq(pruned, 1)
@@ -1124,13 +1229,16 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 			assertTrue(#t.DescriptionDE > 10)
 		end
 	end)
-	test("V22-107: ComputeDeterministicEventInstanceId matches across servers inside same time bucket", function()
-		local idA = EventService.ComputeDeterministicEventInstanceId("MeteorShower", 1796400010, 120)
-		local idB = EventService.ComputeDeterministicEventInstanceId("MeteorShower", 1796400099, 120)
-		local idC = EventService.ComputeDeterministicEventInstanceId("MeteorShower", 1796400150, 120)
-		assertEq(idA, idB)
-		assertTrue(idA ~= idC)
-	end)
+	test(
+		"V22-107: ComputeDeterministicEventInstanceId matches across servers inside same time bucket",
+		function()
+			local idA = EventService.ComputeDeterministicEventInstanceId("MeteorShower", 1796400010, 120)
+			local idB = EventService.ComputeDeterministicEventInstanceId("MeteorShower", 1796400099, 120)
+			local idC = EventService.ComputeDeterministicEventInstanceId("MeteorShower", 1796400150, 120)
+			assertEq(idA, idB)
+			assertTrue(idA ~= idC)
+		end
+	)
 	test("V22-108: TryClaimEventRewardSlot strictly blocks duplicate reward claims per instance", function()
 		EventService.ResetForTesting()
 		local inst = "evt_MeteorShower_999"
@@ -1184,12 +1292,24 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local failSaves = 0
 		local csErrs = 0
 		ServerHealthService.Init({
-			GetActiveBaseCount = function() return 4 end,
-			GetActiveCreatureCount = function() return 12 end,
-			GetFailedSaveCount = function() return failSaves end,
-			GetCrossServerFailures = function() return csErrs end,
-			GetDataBackendMode = function() return "LocalStudioMock" end,
-			GetCrossServerBackendMode = function() return "MemoryFallback" end,
+			GetActiveBaseCount = function()
+				return 4
+			end,
+			GetActiveCreatureCount = function()
+				return 12
+			end,
+			GetFailedSaveCount = function()
+				return failSaves
+			end,
+			GetCrossServerFailures = function()
+				return csErrs
+			end,
+			GetDataBackendMode = function()
+				return "LocalStudioMock"
+			end,
+			GetCrossServerBackendMode = function()
+				return "MemoryFallback"
+			end,
 		})
 		-- Before initialization -> CRITICAL
 		assertEq(ServerHealthService.CollectSnapshot().Grade, "CRITICAL")
@@ -1209,11 +1329,14 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		csErrs = 3
 		assertEq(ServerHealthService.CollectSnapshot().Grade, "DEGRADED")
 	end)
-	test("V22-114: DevDiagnosticsController stays standalone (does NOT alter 12 PanelsController tabs!)", function()
-		assertEq(DevDiagnosticsController.IsVisible(), false)
-		assertTrue(type(DevDiagnosticsController.Init) == "function")
-		assertTrue(type(PanelsController.GetRegisteredPanels) == "function")
-	end)
+	test(
+		"V22-114: DevDiagnosticsController stays standalone (does NOT alter 12 PanelsController tabs!)",
+		function()
+			assertEq(DevDiagnosticsController.IsVisible(), false)
+			assertTrue(type(DevDiagnosticsController.Init) == "function")
+			assertTrue(type(PanelsController.GetRegisteredPanels) == "function")
+		end
+	)
 	test("V22-115: MatchmakingService reserved-server & world routing catalog remains intact", function()
 		assertTrue(type(MatchmakingService.TeleportPartyToWorld) == "function")
 	end)

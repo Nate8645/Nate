@@ -584,7 +584,12 @@ local rigPool = ObjectPool.new({
 	end,
 })
 
-local function cachePartEntry(rig: CreatureRig, part: BasePart, rootCF: CFrame, headPivot: Vector3): CachedLimb
+local function cachePartEntry(
+	rig: CreatureRig,
+	part: BasePart,
+	rootCF: CFrame,
+	headPivot: Vector3
+): CachedLimb
 	local role, isDetail = AnimationController.ClassifyPartRole(part.Name)
 	local localCF = if role == "root" then IDENTITY_CF else toObjectSpaceSafe(rootCF, part.CFrame)
 	local lp = localCF.Position
@@ -787,7 +792,7 @@ local function registerCreature(inst: Instance, kind: CreatureKind)
 	rig.LastNetSeq = if type(initSeq) == "number" then initSeq else 0
 	rig.LastNetTime = os.clock()
 	local initTarget = inst:GetAttribute("TargetPos")
-	rig.LastNetPos = if typeof(initTarget) == "Vector3" then (initTarget :: Vector3) else nil
+	rig.LastNetPos = if typeof(initTarget) == "Vector3" then initTarget :: Vector3 else nil
 
 	rig.CurrentPos = rootCF.Position
 	rig.TargetPos = rig.AnchorPos
@@ -1082,7 +1087,11 @@ function AnimationController.SetCreatureState(model: Instance, state: string): b
 end
 
 --- Pure deterministic offset calculator for all 15 expressive creature states (V23-089).
-function AnimationController.ComputeStateOffset(state: string, t: number, phase: number): (number, number, number, number)
+function AnimationController.ComputeStateOffset(
+	state: string,
+	t: number,
+	phase: number
+): (number, number, number, number)
 	local p = t + phase
 	if state == "walking" then
 		return math.abs(math.sin(p * 4.5)) * 0.28, 0, math.sin(p * 4.5) * 0.08, math.cos(p * 4.5) * 0.06
@@ -1091,7 +1100,10 @@ function AnimationController.ComputeStateOffset(state: string, t: number, phase:
 	elseif state == "jumping" then
 		return math.max(0, math.sin(p * 4.2)) * 1.15, -math.cos(p * 4.2) * 0.18, 0, 0
 	elseif state == "flying" then
-		return 0.75 + math.sin(p * 2.8) * 0.42, math.cos(p * 2.8) * 0.12, math.sin(p * 1.6) * 0.22, math.sin(p * 3.1) * 0.14
+		return 0.75 + math.sin(p * 2.8) * 0.42,
+			math.cos(p * 2.8) * 0.12,
+			math.sin(p * 1.6) * 0.22,
+			math.sin(p * 3.1) * 0.14
 	elseif state == "sleeping" then
 		return -0.22 + math.sin(p * 1.1) * 0.06, 0.16, 0, math.sin(p * 0.9) * 0.04
 	elseif state == "eating" then
@@ -1114,7 +1126,10 @@ function AnimationController.ComputeStateOffset(state: string, t: number, phase:
 		return 0.85 + math.sin(p * 2.6) * 0.30, -0.12, p * 1.4, math.sin(p * 2.6) * 0.08
 	end
 	-- Default "idle": gentle living breathing bob
-	return math.sin(p * 2.1) * 0.18, math.sin(p * 1.4) * 0.04, math.sin(p * 0.9) * 0.10, math.cos(p * 1.1) * 0.03
+	return math.sin(p * 2.1) * 0.18,
+		math.sin(p * 1.4) * 0.04,
+		math.sin(p * 0.9) * 0.10,
+		math.cos(p * 1.1) * 0.03
 end
 
 -- ============================================================================
@@ -1205,7 +1220,13 @@ local function applyCosmeticLod(
 	end
 end
 
-local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localCharPos: Vector3?, snapped: boolean)
+local function updateRigMotion(
+	rig: CreatureRig,
+	dt: number,
+	now: number,
+	localCharPos: Vector3?,
+	snapped: boolean
+)
 	local model = rig.Model
 	if not model then
 		return
@@ -1281,7 +1302,8 @@ local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localC
 			rig.BankRoll += (targetBank - rig.BankRoll) * rotAlpha
 		end
 
-		local spd = math.max(hrpSpeed, math.sqrt(rig.Velocity.X * rig.Velocity.X + rig.Velocity.Z * rig.Velocity.Z))
+		local spd =
+			math.max(hrpSpeed, math.sqrt(rig.Velocity.X * rig.Velocity.X + rig.Velocity.Z * rig.Velocity.Z))
 		if spd > 15 then
 			transitionState(rig, "running")
 			moveSpeedRatio = 1.45
@@ -1353,8 +1375,10 @@ local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localC
 				local pA = AnimationController.ExpAlpha(6.5, dt)
 				rig.CurrentPos = rig.CurrentPos + (desired - rig.CurrentPos) * pA
 				local prevYaw = rig.CurrentYaw
-				rig.CurrentYaw = AnimationController.LerpAngle(prevYaw, desiredYaw, AnimationController.ExpAlpha(6.0, dt))
-				local yawRate = (((rig.CurrentYaw - prevYaw + math.pi) % TWO_PI) - math.pi) / math.max(dt, 0.001)
+				rig.CurrentYaw =
+					AnimationController.LerpAngle(prevYaw, desiredYaw, AnimationController.ExpAlpha(6.0, dt))
+				local yawRate = (((rig.CurrentYaw - prevYaw + math.pi) % TWO_PI) - math.pi)
+					/ math.max(dt, 0.001)
 				rig.BankRoll += (math.clamp(-yawRate * 0.16, -0.26, 0.26) * motionScale - rig.BankRoll) * pA
 			end
 			transitionState(rig, "flying")
@@ -1374,7 +1398,11 @@ local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localC
 			else
 				local pA = AnimationController.ExpAlpha(7.0, dt)
 				rig.CurrentPos = rig.CurrentPos + (desired - rig.CurrentPos) * pA
-				rig.CurrentYaw = AnimationController.LerpAngle(rig.CurrentYaw, desiredYaw, AnimationController.ExpAlpha(6.5, dt))
+				rig.CurrentYaw = AnimationController.LerpAngle(
+					rig.CurrentYaw,
+					desiredYaw,
+					AnimationController.ExpAlpha(6.5, dt)
+				)
 				rig.BankRoll += (math.sin(wt * 2.0) * 0.10 * motionScale - rig.BankRoll) * pA
 			end
 			transitionState(rig, "walking")
@@ -1392,9 +1420,17 @@ local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localC
 				rig.CurrentPos = desired
 				rig.CurrentYaw = desiredYaw
 			else
-				rig.CurrentPos = rig.CurrentPos + (desired - rig.CurrentPos) * AnimationController.ExpAlpha(4.5, dt)
-				rig.CurrentYaw = AnimationController.LerpAngle(rig.CurrentYaw, desiredYaw, AnimationController.ExpAlpha(3.5, dt))
-				rig.BankRoll += (math.sin(wt) * 0.06 * motionScale - rig.BankRoll) * AnimationController.ExpAlpha(4.0, dt)
+				rig.CurrentPos = rig.CurrentPos
+					+ (desired - rig.CurrentPos) * AnimationController.ExpAlpha(4.5, dt)
+				rig.CurrentYaw = AnimationController.LerpAngle(
+					rig.CurrentYaw,
+					desiredYaw,
+					AnimationController.ExpAlpha(3.5, dt)
+				)
+				rig.BankRoll += (math.sin(wt) * 0.06 * motionScale - rig.BankRoll) * AnimationController.ExpAlpha(
+					4.0,
+					dt
+				)
 			end
 			transitionState(rig, "idle")
 			moveSpeedRatio = 0.20
@@ -1432,7 +1468,10 @@ local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localC
 					moveSpeedRatio = 0
 				else
 					-- Natural ease-in/out walk speed (never hides stutter by creeping!)
-					local cruiseSpeed = if rig.Style == "sprint" then 4.2 elseif rig.Style == "stalk" then 2.3 else 3.1
+					local cruiseSpeed = if rig.Style == "sprint"
+						then 4.2
+						elseif rig.Style == "stalk" then 2.3
+						else 3.1
 					local arrivalScale = math.clamp(distToGoal / 1.1, 0.25, 1.0)
 					local stepDist = math.min(distToGoal, cruiseSpeed * arrivalScale * dt)
 					local nx = rig.CurrentPos.X + (dx / distToGoal) * stepDist
@@ -1450,9 +1489,17 @@ local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localC
 
 					local desiredYaw = math.atan2(-dx, -dz)
 					local prevYaw = rig.CurrentYaw
-					rig.CurrentYaw = AnimationController.LerpAngle(prevYaw, desiredYaw, AnimationController.ExpAlpha(7.5, dt))
-					local yawRate = (((rig.CurrentYaw - prevYaw + math.pi) % TWO_PI) - math.pi) / math.max(dt, 0.001)
-					rig.BankRoll += (math.clamp(-yawRate * 0.09, -0.18, 0.18) * motionScale - rig.BankRoll) * AnimationController.ExpAlpha(8.0, dt)
+					rig.CurrentYaw = AnimationController.LerpAngle(
+						prevYaw,
+						desiredYaw,
+						AnimationController.ExpAlpha(7.5, dt)
+					)
+					local yawRate = (((rig.CurrentYaw - prevYaw + math.pi) % TWO_PI) - math.pi)
+						/ math.max(dt, 0.001)
+					rig.BankRoll += (math.clamp(-yawRate * 0.09, -0.18, 0.18) * motionScale - rig.BankRoll) * AnimationController.ExpAlpha(
+						8.0,
+						dt
+					)
 					transitionState(rig, "walking")
 					moveSpeedRatio = arrivalScale * (cruiseSpeed / 3.1)
 				end
@@ -1476,7 +1523,11 @@ local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localC
 				desiredYaw = math.atan2(-dx, -dz)
 			end
 		end
-		rig.CurrentYaw = AnimationController.LerpAngle(rig.CurrentYaw, desiredYaw, AnimationController.ExpAlpha(2.4 * speedMult, dt))
+		rig.CurrentYaw = AnimationController.LerpAngle(
+			rig.CurrentYaw,
+			desiredYaw,
+			AnimationController.ExpAlpha(2.4 * speedMult, dt)
+		)
 		rig.BankRoll = math.sin(now * 0.9 * speedMult) * 0.05 * motionScale
 		moveSpeedRatio = 0.45 * speedMult
 	else
@@ -1494,7 +1545,8 @@ local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localC
 				desiredYaw = rig.BaseYaw + math.clamp(rel, -0.78, 0.78)
 			end
 		end
-		rig.CurrentYaw = AnimationController.LerpAngle(rig.CurrentYaw, desiredYaw, AnimationController.ExpAlpha(4.2, dt))
+		rig.CurrentYaw =
+			AnimationController.LerpAngle(rig.CurrentYaw, desiredYaw, AnimationController.ExpAlpha(4.2, dt))
 		rig.BankRoll += (0 - rig.BankRoll) * AnimationController.ExpAlpha(5.0, dt)
 		local explicitState = model:GetAttribute("AnimState")
 		if type(explicitState) == "string" and STATE_SET[explicitState] then
@@ -1533,10 +1585,12 @@ local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localC
 	rig.AnimClock += dt * clockRate
 
 	local blend = smoothstep01(rig.StateBlend)
-	local cY, cRx, cRy, cRz = AnimationController.ComputeStateOffset(rig.CurrentState, rig.AnimClock, rig.Phase)
+	local cY, cRx, cRy, cRz =
+		AnimationController.ComputeStateOffset(rig.CurrentState, rig.AnimClock, rig.Phase)
 	local bobY, pitchOff, yawOff, rollOff = cY, cRx, cRy, cRz
 	if blend < 0.999 and rig.PrevState ~= rig.CurrentState then
-		local pY, pRx, pRy, pRz = AnimationController.ComputeStateOffset(rig.PrevState, rig.AnimClock, rig.Phase)
+		local pY, pRx, pRy, pRz =
+			AnimationController.ComputeStateOffset(rig.PrevState, rig.AnimClock, rig.Phase)
 		bobY = pY + (cY - pY) * blend
 		pitchOff = pRx + (cRx - pRx) * blend
 		yawOff = pRy + (cRy - pRy) * blend
@@ -1597,11 +1651,17 @@ local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localC
 
 	local strideAmp = if rig.CurrentState == "running"
 		then 0.62
-		elseif rig.CurrentState == "walking" or rig.CurrentState == "following" then math.clamp(0.46 * moveSpeedRatio, 0.12, 0.52)
+		elseif rig.CurrentState == "walking" or rig.CurrentState == "following" then math.clamp(
+			0.46 * moveSpeedRatio,
+			0.12,
+			0.52
+		)
 		else 0.02
 	local strideAngle = math.sin(ac * 6.2 + ph) * strideAmp * motionScale
 
-	local tailWagYaw = math.sin(ac * (2.6 + moveSpeedRatio * 3.0) + ph) * (0.24 + moveSpeedRatio * 0.14) * motionScale
+	local tailWagYaw = math.sin(ac * (2.6 + moveSpeedRatio * 3.0) + ph)
+		* (0.24 + moveSpeedRatio * 0.14)
+		* motionScale
 	local tailWagPitch = math.cos(ac * 2.4 + ph) * 0.08 * motionScale
 
 	local headRotCF = if animateSecondary and rig.HasHead
@@ -1623,20 +1683,39 @@ local function updateRigMotion(rig: CreatureRig, dt: number, now: number, localC
 		elseif not animateLimbs then
 			worldCF = rootWorldCF * limb.LocalCF
 		elseif role == "wing" then
-			worldCF = rootWorldCF * limb.HingeCF * CFrame.Angles(0, 0, limb.Side * flapAngle) * limb.FromHingeCF
+			worldCF = rootWorldCF
+				* limb.HingeCF
+				* CFrame.Angles(0, 0, limb.Side * flapAngle)
+				* limb.FromHingeCF
 		elseif role == "leg" then
-			worldCF = rootWorldCF * limb.HingeCF * CFrame.Angles(limb.DiagSign * strideAngle, 0, 0) * limb.FromHingeCF
+			worldCF = rootWorldCF
+				* limb.HingeCF
+				* CFrame.Angles(limb.DiagSign * strideAngle, 0, 0)
+				* limb.FromHingeCF
 		elseif role == "tail" then
-			worldCF = rootWorldCF * limb.HingeCF * CFrame.Angles(tailWagPitch, tailWagYaw, 0) * limb.FromHingeCF
+			worldCF = rootWorldCF
+				* limb.HingeCF
+				* CFrame.Angles(tailWagPitch, tailWagYaw, 0)
+				* limb.FromHingeCF
 		elseif role == "segment" then
-			local wave = math.sin(ac * 4.2 - limb.Index * 0.85 + ph) * (0.14 + 0.18 * moveSpeedRatio) * rig.Scale * motionScale
+			local wave = math.sin(ac * 4.2 - limb.Index * 0.85 + ph)
+				* (0.14 + 0.18 * moveSpeedRatio)
+				* rig.Scale
+				* motionScale
 			local wYaw = math.cos(ac * 4.2 - limb.Index * 0.85 + ph) * 0.14 * motionScale
-			worldCF = rootWorldCF * limb.HingeCF * CFrame.new(wave, 0, 0) * CFrame.Angles(0, wYaw, 0) * limb.FromHingeCF
+			worldCF = rootWorldCF
+				* limb.HingeCF
+				* CFrame.new(wave, 0, 0)
+				* CFrame.Angles(0, wYaw, 0)
+				* limb.FromHingeCF
 		elseif role == "tendril" then
 			local sway = math.sin(ac * 3.2 + limb.Index * 0.9 + ph) * 0.22 * motionScale
 			worldCF = rootWorldCF * limb.HingeCF * CFrame.Angles(sway, 0, sway * 0.7) * limb.FromHingeCF
 		elseif role == "arm" and animateSecondary then
-			worldCF = rootWorldCF * limb.HingeCF * CFrame.Angles(-limb.Side * strideAngle * 0.75, 0, 0) * limb.FromHingeCF
+			worldCF = rootWorldCF
+				* limb.HingeCF
+				* CFrame.Angles(-limb.Side * strideAngle * 0.75, 0, 0)
+				* limb.FromHingeCF
 		elseif role == "head" and animateSecondary and rig.HasHead then
 			worldCF = rootWorldCF * limb.HingeCF * headRotCF * limb.FromHingeCF
 		elseif role == "orbit" and animateSecondary then
@@ -1693,7 +1772,9 @@ local function stepAmbientDecorations(t: number, camPos: Vector3, maxDist: numbe
 					inst.CFrame = CFrame.new(inst.Position) * CFrame.Angles(0, 0, t * sp + ph)
 				elseif kind == "FloatSpin" then
 					local by = inst:GetAttribute("BaseY")
-					local yPos = if type(by) == "number" then by + math.sin(t * 1.4 + ph) * 0.55 else inst.Position.Y
+					local yPos = if type(by) == "number"
+						then by + math.sin(t * 1.4 + ph) * 0.55
+						else inst.Position.Y
 					inst.CFrame = CFrame.new(inst.Position.X, yPos, inst.Position.Z)
 						* CFrame.Angles(math.rad(18), t * sp + ph, math.rad(18))
 				else
@@ -1888,7 +1969,8 @@ function AnimationController.StepFrame(dt: number, nowOverride: number?): PerfDi
 		elseif rig.Kind == "titan" then
 			local angAttr = m:GetAttribute("TitanAngle")
 			local ang = if type(angAttr) == "number" then angAttr else rig.LastNetAngle
-			refPos = Vector3.new(math.cos(ang) * rig.TitanRadius, rig.TitanHeight, math.sin(ang) * rig.TitanRadius)
+			refPos =
+				Vector3.new(math.cos(ang) * rig.TitanRadius, rig.TitanHeight, math.sin(ang) * rig.TitanRadius)
 		end
 
 		local dx = refPos.X - camPos.X
@@ -2013,7 +2095,9 @@ function AnimationController.StepFrame(dt: number, nowOverride: number?): PerfDi
 	-- Update real rolling telemetry windows
 	local elapsedMs = (os.clock() - tStart) * 1000
 	lastCreatureUpdateMs = elapsedMs
-	avgCreatureUpdateMs = if avgCreatureUpdateMs == 0 then elapsedMs else (avgCreatureUpdateMs * 0.85 + elapsedMs * 0.15)
+	avgCreatureUpdateMs = if avgCreatureUpdateMs == 0
+		then elapsedMs
+		else (avgCreatureUpdateMs * 0.85 + elapsedMs * 0.15)
 	lastRenderedCount = rendered
 	lastSteppedCount = stepped
 	lastFrustumCulled = frustumCulled

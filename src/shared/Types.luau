@@ -195,6 +195,9 @@ export type PlayerStats = {
 
 export type PlayerSettings = {
 	SfxVolume: number,
+	MusicVolume: number?,
+	UiVolume: number?,
+	EnvVolume: number?,
 	MusicEnabled: boolean,
 	LowGraphicsMode: boolean,
 	GraphicsProfile: ("LOW" | "MEDIUM" | "HIGH")?,

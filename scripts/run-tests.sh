@@ -34,6 +34,7 @@ luau-analyze --mode=strict \
   src/shared/Config/Events.luau \
   src/shared/Config/Monetization.luau \
   src/shared/Config/AudioConfig.luau \
+  src/shared/Config/MeshAssetCatalog.luau \
   src/shared/Config/Quests.luau \
   src/shared/Config/Seasons.luau \
   src/shared/Config/TutorialData.luau \
@@ -41,7 +42,7 @@ luau-analyze --mode=strict \
   src/shared/Config/CosmeticsCatalog.luau \
   src/shared/Config/GrowthExperiments.luau \
   src/shared/Config/RetentionGoals.luau
-echo "  PASS: 14 pure strict modules passed luau-analyze (0 TypeErrors)."
+echo "  PASS: 15 pure strict modules passed luau-analyze (0 TypeErrors)."
 
 echo "[4/7] Static security & anti-pattern audit..."
 python3 scripts/static-security-audit.py

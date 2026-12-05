@@ -176,7 +176,9 @@ function ServerHealthService.CollectSnapshot(): ServerHealthSnapshot
 	local activeParties = if providers.GetActivePartyCount then providers.GetActivePartyCount() else 0
 	local pendingTx = if providers.GetPendingTxCount then providers.GetPendingTxCount() else 0
 	local failedSaves = if providers.GetFailedSaveCount then providers.GetFailedSaveCount() else 0
-	local emergencySnaps = if providers.GetEmergencySnapshotCount then providers.GetEmergencySnapshotCount() else 0
+	local emergencySnaps = if providers.GetEmergencySnapshotCount
+		then providers.GetEmergencySnapshotCount()
+		else 0
 	local csFailures = if providers.GetCrossServerFailures then providers.GetCrossServerFailures() else 0
 	local remVol = if providers.GetRemoteVolume
 		then providers.GetRemoteVolume()
@@ -189,7 +191,13 @@ function ServerHealthService.CollectSnapshot(): ServerHealthSnapshot
 	local grade: HealthGrade = "HEALTHY"
 	if not initialized or failedBootSteps > 0 or failedSaves >= 5 or dsHealth == "CRITICAL" then
 		grade = "CRITICAL"
-	elseif failedSaves > 0 or emergencySnaps > 0 or csFailures >= 3 or dsHealth == "DEGRADED" or msHealth == "CRITICAL" then
+	elseif
+		failedSaves > 0
+		or emergencySnaps > 0
+		or csFailures >= 3
+		or dsHealth == "DEGRADED"
+		or msHealth == "CRITICAL"
+	then
 		grade = "DEGRADED"
 	end
 
@@ -212,9 +220,13 @@ function ServerHealthService.CollectSnapshot(): ServerHealthSnapshot
 		RemoteCallsThrottled = remVol.Throttled or 0,
 		TopRemoteAction = tostring(remVol.TopAction or "none"),
 		CrossServerFailures = csFailures,
-		ActiveEventId = tostring((if providers.GetActiveEventId then providers.GetActiveEventId() else nil) or "none"),
+		ActiveEventId = tostring(
+			(if providers.GetActiveEventId then providers.GetActiveEventId() else nil) or "none"
+		),
 		DataBackend = if providers.GetDataBackendMode then providers.GetDataBackendMode() else "unknown",
-		CrossServerBackend = if providers.GetCrossServerBackendMode then providers.GetCrossServerBackendMode() else "unknown",
+		CrossServerBackend = if providers.GetCrossServerBackendMode
+			then providers.GetCrossServerBackendMode()
+			else "unknown",
 		LuaHeapKb = heapKb,
 		TotalMemoryMb = totalMb,
 		DataStoreBudgetHealth = dsHealth,

@@ -1,5 +1,28 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## [3.0.0-rc6] — 2026-12-05 — FINAL AUTONOMOUS COMPLETION CANDIDATE
+> **Status:** `studio_verified: false` (Release Candidate — alle technisch ausführbaren Aufgaben, Bugfixes, Sicherheits-Härtungen, Asset-Validierungen & Automatisierungs-Skripte abgeschlossen; echte Roblox-Studio- & Open-Cloud-Tests mit Owner-Auth ausstehend). **Budget: `CHF 0`.**
+
+### Behobene Bugs & Sicherheits-Härtungen
+- **Security (`src/server/init.server.luau`):** Nil-Character-Distanz-Bypass in `CollectVault` und `AttackBoss` geschlossen (`if not pos or ...`).
+- **Security (`src/server/init.server.luau`):** `WorldTeleport` blockiert jetzt zuverlässig beim Tragen von Raid-Loot oder wilden Kreaturen.
+- **Security (`src/server/init.server.luau`):** `TriggerEmote` auf strikte Enum-Allowlist (`wave`, `cheer`, `dance`, `sparkle`, `flex`, `sit`, `gg`) beschränkt.
+- **Security (`src/server/Services/SecurityService.luau`):** `10` bisher fehlende explizite Rate-Limit-Regeln ergänzt (`ClaimDailyQuest`, `ClaimPlaytimeReward`, `SkipTutorial`, `EquipAudioMood`, `ToggleCreatureFavorite`, `BulkLockRarity`, `SetInventorySort`, `RestorePurchases` [streng `2 / 0.05s` zum `MarketplaceService`-Quota-Schutz], `FastTravelBiome`, `ChallengePvpDuel`).
+- **Audio (`src/server/Services/HighlightService.luau`):** `5` fehlerhafte/nicht existierende `SoundKey`-Strings (`fanfare_*`) auf echte `AudioConfig`-Keys (`rare_discovery_fanfare`, `evolution_cinematic`, `event_victory_fanfare`, `milestone_claim`, `base_tier_upgrade`) korrigiert & `HighlightService.Init()` serverseitig verdrahtet.
+- **Audio (`src/client/Controllers/SoundController.luau`):** Doppelte `ambient_nexus`-Wiedergabe in `StartAmbient()` behoben, Sounds sauber in `SoundService.SS27_Sounds` gruppiert, Legacy-Key-Aliases (`prestige` → `prestige_ascend`) ergänzt.
+- **Audio (`AtmosphereController.luau` + `init.client.luau`):** Dynamischer 5-Welten-Biom-Ambience-Wechsel (`DetectBiomeAtPosition`, 2 Hz gedrosselt) live verdrahtet; `"prestige_ascend"` Camera-Shake-Mismatch behoben.
+- **VFX (`VisualEffectsController.luau` + `CreatureService.luau` + `init.server.luau`):** `CreatureDiscovery`, `EvolutionCinematic`, `CurrencyPopup` und `NamedEffect` End-to-End im Live-Gameplay verdrahtet (`OnCreatureDiscovered`).
+- **UI (`PanelsController.luau` + `ExpansionPanels.luau` + `DataService.luau`):** 4-Kanal-Audio-Mixer (`SFX`/`Music`/`UI`/`Biome`) in Settings inkl. DataStore-Persistenz & NaN-/Range-Clamping; Social-Ping-/Party-/Emote-Leiste im Clans-Panel (auch bei `0` Clans sichtbar!); `DevDiagnosticsController`-Chip von `.MouseButton1Click` auf `.Activated` umgestellt; Begrüßungstext von „neon road“ auf „sunlit path“ angepasst.
+
+### 3D-Assets, QA-Runner & Offizielle Automatisierung
+- **Khronos glTF 2.0 0-Hint-Compliance (`scripts/fix-glb-bufferview-targets.py`):** Alle **`124` `.glb`-Dateien** (`100` Kreaturen + `24` Umgebung) mit expliziten `bufferView.target`-Feldern (`34962` / `34963`) versehen → offizieller Khronos **`gltf-validator`**: **`0` Fehler, `0` Warnungen, `0` Infos, `0` Hints**.
+- **Asset-Registry (`src/shared/Config/MeshAssetCatalog.luau`):** Vollständiger pure-strict Katalog für `100` Kreaturen-GLBs, `24` Env-GLBs & `5` PBR-Sets (`20` PNG-Maps), ehrlich `nil` ohne Fake-IDs und ohne dynamisches externes Modell-Laden.
+- **In-Engine Studio QA:** 1-Klick **`▶ RUN AUTO-QA`**-Button im Studio-`[F8]`-Panel (`DevDiagnosticsController.RunStudioClientQa`) + standalone `scripts/studio-auto-qa.luau` (17 Gates, JSON-Ausgabe, kompatibel mit Studio Command Bar & Open Cloud Luau Execution API v2).
+- **Open Cloud & Studio MCP (`scripts/roblox-open-cloud.py`, `scripts/apply-uploaded-assets.py`, `.mcp.json.example`, `MCP-STUDIO-SETUP-DE.md`):** Batch-Upload-CLI (`Assets API v1`), Test-Place-Save (`Saved`-Default), Headless-QA (`Luau Execution API v2`), Auto-Patcher & Nov-2026 integrierter Roblox-Studio-MCP-Leitfaden.
+- **Offizielles StyLua `2.6.0` & Tests:** Gesamte Codebasis formatiert (**`0` SKIP** in `run-tests.sh`!), `20` neue Regressionstests (`V30-121..140`) → **`1.246 / 1.246 PASS (0 FAILED)`**.
+- **Berichte:** `FINAL-ACCEPTANCE-REPORT.md` (vollständige `G01–G23`-Matrix), `FINAL-MULTIPLAYER-REPORT.md`, `MCP-STUDIO-SETUP-DE.md` erstellt; Sicherheits-, Test-, Performance- & Blocker-Berichte aktualisiert.
+
+
 ## `[3.0.0-rc5]` — 2026-12-04 (`PREMIUM QUALITY EDITION` — Kombinierte Final Visual Transformation: RC4 + RC5)
 
 > **Autorisierung:** Explizite Owner-Freigabe (`approved_waive_build_rc5` + `glb_all_100_optimized`). Echte Roblox-Studio-Verifikation bleibt ehrlich **`studio_verified: false`** (`PENDING OWNER VERIFICATION`) für `v3.0.0-rc3.1` und `v3.0.0-rc5` — Owner testet direkt `v3.0.0-rc5` in Roblox Studio.  

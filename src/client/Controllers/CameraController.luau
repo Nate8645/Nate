@@ -184,7 +184,14 @@ end
 --- Dramatic low-angle evolution transformation shot (always restores player control!).
 function CameraController.PlayEvolutionShowcase(focusPos: Vector3, durationSec: number?): boolean
 	local camPos = focusPos + Vector3.new(0, 1.9, -7.2)
-	return beginSmoothShot("Evolution", focusPos + Vector3.new(0, 1.6, 0), camPos, durationSec or 0.85, 54, 2.8)
+	return beginSmoothShot(
+		"Evolution",
+		focusPos + Vector3.new(0, 1.6, 0),
+		camPos,
+		durationSec or 0.85,
+		54,
+		2.8
+	)
 end
 
 --- Elevated isometric showcase of the player's upgraded HQ base.

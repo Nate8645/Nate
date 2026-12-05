@@ -1,7 +1,7 @@
 --!strict
 --[[
 	studio-multiplayer-qa.luau
-	STEAL & SURVIVE 2027 (v2.2.0-rc1 — GLOBAL INFRASTRUCTURE EDITION)
+	STEAL & SURVIVE 2027 (v3.0.0-rc6 — FINAL AUTONOMOUS COMPLETION CANDIDATE)
 	Roblox Studio Command Bar Multiplayer QA & Diagnostics Harness.
 
 	HOW TO USE (Windows / macOS Roblox Studio — SERVER Command Bar!):
@@ -41,7 +41,7 @@ local function noteWarn(name: string, detail: string)
 end
 
 print("=================================================================")
-print("  STEAL & SURVIVE 2027 — STUDIO MULTIPLAYER QA HARNESS (v2.2.0)")
+print("  STEAL & SURVIVE 2027 — STUDIO MULTIPLAYER QA HARNESS (v3.0.0-rc6)")
 print("=================================================================")
 print(`[SS27-QA] IsServer={RunService:IsServer()} IsStudio={RunService:IsStudio()} PlaceId={game.PlaceId}`)
 
@@ -59,7 +59,7 @@ end
 
 local Constants = require(sharedFolder:WaitForChild("Constants") :: ModuleScript)
 local Remotes = require(sharedFolder:WaitForChild("Net"):WaitForChild("Remotes") :: ModuleScript)
-check("GameVersion", Constants.GAME_VERSION == "3.0.0-rc5", `Version={Constants.GAME_VERSION}`)
+check("GameVersion", Constants.GAME_VERSION == "3.0.0-rc6", `Version={Constants.GAME_VERSION}`)
 check("VisualStabilityMode", Constants.VISUAL_STABILITY_MODE == true, "Flicker-free defaults active")
 check("LightingClockTime", math.abs(Lighting.ClockTime - 14.0) < 0.5, `ClockTime={Lighting.ClockTime}`)
 

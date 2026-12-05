@@ -173,101 +173,409 @@ local function applyFlagshipRedesign(
 	local darkNose = Color3.fromRGB(24, 30, 48)
 
 	local function ball(name: string, size: Vector3, cf: CFrame, col: Color3, mat: Enum.Material?)
-		makePart(model, name, size * scale, originCF * cf, col, mat or Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+		makePart(
+			model,
+			name,
+			size * scale,
+			originCF * cf,
+			col,
+			mat or Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball
+		)
 	end
 
 	-- Soft rosy blush cheeks on all 10 flagship species
 	for _, s in ipairs({ -1, 1 }) do
 		local tag = if s > 0 then "R" else "L"
-		ball(`FlagshipBlush_{tag}`, Vector3.new(0.28, 0.16, 0.14), CFrame.new(s * 0.56 * scale, 1.02 * scale, -0.96 * scale), blush, Enum.Material.SmoothPlastic)
+		ball(
+			`FlagshipBlush_{tag}`,
+			Vector3.new(0.28, 0.16, 0.14),
+			CFrame.new(s * 0.56 * scale, 1.02 * scale, -0.96 * scale),
+			blush,
+			Enum.Material.SmoothPlastic
+		)
 	end
 
 	if speciesId == "volt_pup" then
 		-- Lightning scarf collar + gold bell + rounded cream muzzle + nose + fluffy puff tail + bolt crest
-		ball("FlagshipMuzzle", Vector3.new(0.68, 0.42, 0.48), CFrame.new(0, 0.94 * scale, -1.26 * scale), cream)
-		ball("FlagshipNose", Vector3.new(0.24, 0.15, 0.16), CFrame.new(0, 1.04 * scale, -1.48 * scale), darkNose)
-		ball("FlagshipCollar", Vector3.new(1.38, 0.36, 1.18), CFrame.new(0, 0.64 * scale, -0.58 * scale), accent)
-		ball("FlagshipCollarBell", Vector3.new(0.32, 0.32, 0.32), CFrame.new(0, 0.54 * scale, -1.16 * scale), gold, Enum.Material.Metal)
-		ball("FlagshipTailPuff", Vector3.new(0.86, 0.94, 0.98), CFrame.new(0, 1.18 * scale, 1.56 * scale), accent)
-		ball("FlagshipCrestBolt", Vector3.new(0.28, 0.58, 0.28), CFrame.new(0, 1.98 * scale, -0.82 * scale), gold)
+		ball(
+			"FlagshipMuzzle",
+			Vector3.new(0.68, 0.42, 0.48),
+			CFrame.new(0, 0.94 * scale, -1.26 * scale),
+			cream
+		)
+		ball(
+			"FlagshipNose",
+			Vector3.new(0.24, 0.15, 0.16),
+			CFrame.new(0, 1.04 * scale, -1.48 * scale),
+			darkNose
+		)
+		ball(
+			"FlagshipCollar",
+			Vector3.new(1.38, 0.36, 1.18),
+			CFrame.new(0, 0.64 * scale, -0.58 * scale),
+			accent
+		)
+		ball(
+			"FlagshipCollarBell",
+			Vector3.new(0.32, 0.32, 0.32),
+			CFrame.new(0, 0.54 * scale, -1.16 * scale),
+			gold,
+			Enum.Material.Metal
+		)
+		ball(
+			"FlagshipTailPuff",
+			Vector3.new(0.86, 0.94, 0.98),
+			CFrame.new(0, 1.18 * scale, 1.56 * scale),
+			accent
+		)
+		ball(
+			"FlagshipCrestBolt",
+			Vector3.new(0.28, 0.58, 0.28),
+			CFrame.new(0, 1.98 * scale, -0.82 * scale),
+			gold
+		)
 	elseif speciesId == "moss_hopper" then
 		-- Glossy garden sprout crown + antennae orbs + dewdrop pearl shell spots
-		makePart(model, "FlagshipSproutStem", Vector3.new(0.12, 0.52, 0.12) * scale, originCF * CFrame.new(0, 1.44 * scale, -0.68 * scale), secondary, Enum.Material.LeafyGrass)
-		ball("FlagshipSproutLeafL", Vector3.new(0.46, 0.18, 0.28), CFrame.new(-0.24 * scale, 1.72 * scale, -0.68 * scale) * CFrame.Angles(0, 0, math.rad(-26)), accent, Enum.Material.LeafyGrass)
-		ball("FlagshipSproutLeafR", Vector3.new(0.46, 0.18, 0.28), CFrame.new(0.24 * scale, 1.72 * scale, -0.68 * scale) * CFrame.Angles(0, 0, math.rad(26)), accent, Enum.Material.LeafyGrass)
+		makePart(
+			model,
+			"FlagshipSproutStem",
+			Vector3.new(0.12, 0.52, 0.12) * scale,
+			originCF * CFrame.new(0, 1.44 * scale, -0.68 * scale),
+			secondary,
+			Enum.Material.LeafyGrass
+		)
+		ball(
+			"FlagshipSproutLeafL",
+			Vector3.new(0.46, 0.18, 0.28),
+			CFrame.new(-0.24 * scale, 1.72 * scale, -0.68 * scale) * CFrame.Angles(0, 0, math.rad(-26)),
+			accent,
+			Enum.Material.LeafyGrass
+		)
+		ball(
+			"FlagshipSproutLeafR",
+			Vector3.new(0.46, 0.18, 0.28),
+			CFrame.new(0.24 * scale, 1.72 * scale, -0.68 * scale) * CFrame.Angles(0, 0, math.rad(26)),
+			accent,
+			Enum.Material.LeafyGrass
+		)
 		for _, s in ipairs({ -1, 1 }) do
 			local tag = if s > 0 then "R" else "L"
-			ball(`FlagshipDewPearl_{tag}`, Vector3.new(0.34, 0.26, 0.34), CFrame.new(s * 0.58 * scale, 1.24 * scale, 0.22 * scale), accent)
-			ball(`FlagshipAntennaOrb_{tag}`, Vector3.new(0.24, 0.24, 0.24), CFrame.new(s * 0.42 * scale, 1.52 * scale, -1.28 * scale), accent)
+			ball(
+				`FlagshipDewPearl_{tag}`,
+				Vector3.new(0.34, 0.26, 0.34),
+				CFrame.new(s * 0.58 * scale, 1.24 * scale, 0.22 * scale),
+				accent
+			)
+			ball(
+				`FlagshipAntennaOrb_{tag}`,
+				Vector3.new(0.24, 0.24, 0.24),
+				CFrame.new(s * 0.42 * scale, 1.52 * scale, -1.28 * scale),
+				accent
+			)
 		end
 	elseif speciesId == "pebble_core" then
 		-- Beveled golden geode crystal crown + warm sandstone mittens
-		ball("FlagshipCrownGemC", Vector3.new(0.48, 0.88, 0.48), CFrame.new(0, 1.46 * scale, 0), gold, Enum.Material.Metal)
-		ball("FlagshipCrownGemL", Vector3.new(0.36, 0.64, 0.36), CFrame.new(-0.46 * scale, 1.28 * scale, 0) * CFrame.Angles(0, 0, math.rad(24)), accent, Enum.Material.Metal)
-		ball("FlagshipCrownGemR", Vector3.new(0.36, 0.64, 0.36), CFrame.new(0.46 * scale, 1.28 * scale, 0) * CFrame.Angles(0, 0, math.rad(-24)), accent, Enum.Material.Metal)
-		ball("FlagshipMittenL", Vector3.new(0.54, 0.48, 0.54), CFrame.new(-1.26 * scale, 0.08 * scale, -0.22 * scale), secondary, Enum.Material.Granite)
-		ball("FlagshipMittenR", Vector3.new(0.54, 0.48, 0.54), CFrame.new(1.26 * scale, 0.08 * scale, -0.22 * scale), secondary, Enum.Material.Granite)
+		ball(
+			"FlagshipCrownGemC",
+			Vector3.new(0.48, 0.88, 0.48),
+			CFrame.new(0, 1.46 * scale, 0),
+			gold,
+			Enum.Material.Metal
+		)
+		ball(
+			"FlagshipCrownGemL",
+			Vector3.new(0.36, 0.64, 0.36),
+			CFrame.new(-0.46 * scale, 1.28 * scale, 0) * CFrame.Angles(0, 0, math.rad(24)),
+			accent,
+			Enum.Material.Metal
+		)
+		ball(
+			"FlagshipCrownGemR",
+			Vector3.new(0.36, 0.64, 0.36),
+			CFrame.new(0.46 * scale, 1.28 * scale, 0) * CFrame.Angles(0, 0, math.rad(-24)),
+			accent,
+			Enum.Material.Metal
+		)
+		ball(
+			"FlagshipMittenL",
+			Vector3.new(0.54, 0.48, 0.54),
+			CFrame.new(-1.26 * scale, 0.08 * scale, -0.22 * scale),
+			secondary,
+			Enum.Material.Granite
+		)
+		ball(
+			"FlagshipMittenR",
+			Vector3.new(0.54, 0.48, 0.54),
+			CFrame.new(1.26 * scale, 0.08 * scale, -0.22 * scale),
+			secondary,
+			Enum.Material.Granite
+		)
 	elseif speciesId == "glow_fin" then
 		-- Koi forehead rose patch + cute silk whiskers + floating pearl bubbles + fan tail lobes
-		ball("FlagshipKoiSpot", Vector3.new(0.68, 0.32, 0.68), CFrame.new(0, 0.94 * scale, -0.45 * scale), accent)
-		ball("FlagshipWhiskerL", Vector3.new(0.58, 0.12, 0.12), CFrame.new(-0.56 * scale, 0.22 * scale, -1.16 * scale), snow)
-		ball("FlagshipWhiskerR", Vector3.new(0.58, 0.12, 0.12), CFrame.new(0.56 * scale, 0.22 * scale, -1.16 * scale), snow)
-		ball("FlagshipBubbleA", Vector3.new(0.30, 0.30, 0.30), CFrame.new(0.48 * scale, 1.56 * scale, -0.24 * scale), Color3.fromRGB(218, 248, 255))
-		ball("FlagshipBubbleB", Vector3.new(0.22, 0.22, 0.22), CFrame.new(-0.38 * scale, 1.74 * scale, 0.08 * scale), Color3.fromRGB(218, 248, 255))
-		ball("FlagshipTailFan", Vector3.new(0.34, 1.15, 1.12), CFrame.new(0, 0.48 * scale, 1.56 * scale), accent)
+		ball(
+			"FlagshipKoiSpot",
+			Vector3.new(0.68, 0.32, 0.68),
+			CFrame.new(0, 0.94 * scale, -0.45 * scale),
+			accent
+		)
+		ball(
+			"FlagshipWhiskerL",
+			Vector3.new(0.58, 0.12, 0.12),
+			CFrame.new(-0.56 * scale, 0.22 * scale, -1.16 * scale),
+			snow
+		)
+		ball(
+			"FlagshipWhiskerR",
+			Vector3.new(0.58, 0.12, 0.12),
+			CFrame.new(0.56 * scale, 0.22 * scale, -1.16 * scale),
+			snow
+		)
+		ball(
+			"FlagshipBubbleA",
+			Vector3.new(0.30, 0.30, 0.30),
+			CFrame.new(0.48 * scale, 1.56 * scale, -0.24 * scale),
+			Color3.fromRGB(218, 248, 255)
+		)
+		ball(
+			"FlagshipBubbleB",
+			Vector3.new(0.22, 0.22, 0.22),
+			CFrame.new(-0.38 * scale, 1.74 * scale, 0.08 * scale),
+			Color3.fromRGB(218, 248, 255)
+		)
+		ball(
+			"FlagshipTailFan",
+			Vector3.new(0.34, 1.15, 1.12),
+			CFrame.new(0, 0.48 * scale, 1.56 * scale),
+			accent
+		)
 	elseif speciesId == "spark_owl" then
 		-- Soft cream chest plumage + storybook golden spectacle rings + curved beak + ear tufts
-		ball("FlagshipChestPlume", Vector3.new(1.18, 1.05, 0.72), CFrame.new(0, 0.44 * scale, -0.58 * scale), cream)
-		ball("FlagshipSpecL", Vector3.new(0.54, 0.54, 0.18), CFrame.new(-0.36 * scale, 1.02 * scale, -0.78 * scale), cream)
-		ball("FlagshipSpecR", Vector3.new(0.54, 0.54, 0.18), CFrame.new(0.36 * scale, 1.02 * scale, -0.78 * scale), cream)
-		ball("FlagshipBeakTip", Vector3.new(0.30, 0.28, 0.46), CFrame.new(0, 0.84 * scale, -1.08 * scale), gold)
-		ball("FlagshipTuftL", Vector3.new(0.34, 0.66, 0.28), CFrame.new(-0.62 * scale, 1.78 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(28)), accent)
-		ball("FlagshipTuftR", Vector3.new(0.34, 0.66, 0.28), CFrame.new(0.62 * scale, 1.78 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(-28)), accent)
+		ball(
+			"FlagshipChestPlume",
+			Vector3.new(1.18, 1.05, 0.72),
+			CFrame.new(0, 0.44 * scale, -0.58 * scale),
+			cream
+		)
+		ball(
+			"FlagshipSpecL",
+			Vector3.new(0.54, 0.54, 0.18),
+			CFrame.new(-0.36 * scale, 1.02 * scale, -0.78 * scale),
+			cream
+		)
+		ball(
+			"FlagshipSpecR",
+			Vector3.new(0.54, 0.54, 0.18),
+			CFrame.new(0.36 * scale, 1.02 * scale, -0.78 * scale),
+			cream
+		)
+		ball(
+			"FlagshipBeakTip",
+			Vector3.new(0.30, 0.28, 0.46),
+			CFrame.new(0, 0.84 * scale, -1.08 * scale),
+			gold
+		)
+		ball(
+			"FlagshipTuftL",
+			Vector3.new(0.34, 0.66, 0.28),
+			CFrame.new(-0.62 * scale, 1.78 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(28)),
+			accent
+		)
+		ball(
+			"FlagshipTuftR",
+			Vector3.new(0.34, 0.66, 0.28),
+			CFrame.new(0.62 * scale, 1.78 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(-28)),
+			accent
+		)
 	elseif speciesId == "frost_mite" then
 		-- Plump snow-cap glacier dome + twin oversized mitten claws + icicle crown gems
-		ball("FlagshipSnowCap", Vector3.new(1.56, 0.62, 1.28), CFrame.new(0, 0.86 * scale, 0), snow, Enum.Material.Snow)
-		ball("FlagshipIcicleC", Vector3.new(0.30, 0.74, 0.30), CFrame.new(0, 1.44 * scale, 0), snow, Enum.Material.Ice)
-		ball("FlagshipClawMittenL", Vector3.new(0.76, 0.64, 0.88), CFrame.new(-1.32 * scale, 0.38 * scale, -0.82 * scale), secondary, Enum.Material.Ice)
-		ball("FlagshipClawMittenR", Vector3.new(0.76, 0.64, 0.88), CFrame.new(1.32 * scale, 0.38 * scale, -0.82 * scale), secondary, Enum.Material.Ice)
-		ball("FlagshipClawTipL", Vector3.new(0.38, 0.38, 0.38), CFrame.new(-1.18 * scale, 0.52 * scale, -1.16 * scale), snow)
-		ball("FlagshipClawTipR", Vector3.new(0.38, 0.38, 0.38), CFrame.new(1.18 * scale, 0.52 * scale, -1.16 * scale), snow)
+		ball(
+			"FlagshipSnowCap",
+			Vector3.new(1.56, 0.62, 1.28),
+			CFrame.new(0, 0.86 * scale, 0),
+			snow,
+			Enum.Material.Snow
+		)
+		ball(
+			"FlagshipIcicleC",
+			Vector3.new(0.30, 0.74, 0.30),
+			CFrame.new(0, 1.44 * scale, 0),
+			snow,
+			Enum.Material.Ice
+		)
+		ball(
+			"FlagshipClawMittenL",
+			Vector3.new(0.76, 0.64, 0.88),
+			CFrame.new(-1.32 * scale, 0.38 * scale, -0.82 * scale),
+			secondary,
+			Enum.Material.Ice
+		)
+		ball(
+			"FlagshipClawMittenR",
+			Vector3.new(0.76, 0.64, 0.88),
+			CFrame.new(1.32 * scale, 0.38 * scale, -0.82 * scale),
+			secondary,
+			Enum.Material.Ice
+		)
+		ball(
+			"FlagshipClawTipL",
+			Vector3.new(0.38, 0.38, 0.38),
+			CFrame.new(-1.18 * scale, 0.52 * scale, -1.16 * scale),
+			snow
+		)
+		ball(
+			"FlagshipClawTipR",
+			Vector3.new(0.38, 0.38, 0.38),
+			CFrame.new(1.18 * scale, 0.52 * scale, -1.16 * scale),
+			snow
+		)
 	elseif speciesId == "amber_lynx" then
 		-- Fluffy sunlit cream mane ruff + forehead golden sun-medallion + muzzle + striped tail plume
-		ball("FlagshipMuzzle", Vector3.new(0.68, 0.42, 0.48), CFrame.new(0, 0.94 * scale, -1.26 * scale), cream)
-		ball("FlagshipNose", Vector3.new(0.24, 0.15, 0.16), CFrame.new(0, 1.04 * scale, -1.48 * scale), darkNose)
+		ball(
+			"FlagshipMuzzle",
+			Vector3.new(0.68, 0.42, 0.48),
+			CFrame.new(0, 0.94 * scale, -1.26 * scale),
+			cream
+		)
+		ball(
+			"FlagshipNose",
+			Vector3.new(0.24, 0.15, 0.16),
+			CFrame.new(0, 1.04 * scale, -1.48 * scale),
+			darkNose
+		)
 		for k = 0, 5 do
 			local ang = math.rad(k * 60)
-			ball(`FlagshipMane_{k}`, Vector3.new(0.52, 0.52, 0.48), CFrame.new(math.cos(ang) * 0.62 * scale, 0.72 * scale, (-0.52 + math.sin(ang) * 0.44) * scale), cream)
+			ball(
+				`FlagshipMane_{k}`,
+				Vector3.new(0.52, 0.52, 0.48),
+				CFrame.new(math.cos(ang) * 0.62 * scale, 0.72 * scale, (-0.52 + math.sin(ang) * 0.44) * scale),
+				cream
+			)
 		end
-		ball("FlagshipSunGem", Vector3.new(0.38, 0.38, 0.18), CFrame.new(0, 1.54 * scale, -1.12 * scale), gold, Enum.Material.Metal)
-		ball("FlagshipTailPlume", Vector3.new(0.92, 0.96, 1.02), CFrame.new(0, 1.24 * scale, 1.62 * scale), accent)
+		ball(
+			"FlagshipSunGem",
+			Vector3.new(0.38, 0.38, 0.18),
+			CFrame.new(0, 1.54 * scale, -1.12 * scale),
+			gold,
+			Enum.Material.Metal
+		)
+		ball(
+			"FlagshipTailPlume",
+			Vector3.new(0.92, 0.96, 1.02),
+			CFrame.new(0, 1.24 * scale, 1.62 * scale),
+			accent
+		)
 	elseif speciesId == "vine_drake" then
 		-- Stylized dragon snout + cream belly plates + curved ivory horns + blossom tail tip + leaf inner wings
-		ball("FlagshipSnout", Vector3.new(0.76, 0.48, 0.64), CFrame.new(0, 1.18 * scale, -1.32 * scale), primary)
-		ball("FlagshipBelly", Vector3.new(0.98, 0.88, 0.96), CFrame.new(0, 0.48 * scale, -0.18 * scale), cream)
-		ball("FlagshipHornL", Vector3.new(0.28, 0.74, 0.28), CFrame.new(-0.44 * scale, 1.98 * scale, -0.44 * scale) * CFrame.Angles(math.rad(-28), 0, math.rad(22)), cream)
-		ball("FlagshipHornR", Vector3.new(0.28, 0.74, 0.28), CFrame.new(0.44 * scale, 1.98 * scale, -0.44 * scale) * CFrame.Angles(math.rad(-28), 0, math.rad(-22)), cream)
-		ball("FlagshipLeafWingL", Vector3.new(1.18, 0.18, 0.64), CFrame.new(-1.38 * scale, 1.12 * scale, 0.16 * scale) * CFrame.Angles(0, 0, math.rad(26)), accent, Enum.Material.LeafyGrass)
-		ball("FlagshipLeafWingR", Vector3.new(1.18, 0.18, 0.64), CFrame.new(1.38 * scale, 1.12 * scale, 0.16 * scale) * CFrame.Angles(0, 0, math.rad(-26)), accent, Enum.Material.LeafyGrass)
-		ball("FlagshipTailBloom", Vector3.new(0.62, 0.62, 0.62), CFrame.new(0, 0.96 * scale, 1.88 * scale), blush)
+		ball(
+			"FlagshipSnout",
+			Vector3.new(0.76, 0.48, 0.64),
+			CFrame.new(0, 1.18 * scale, -1.32 * scale),
+			primary
+		)
+		ball(
+			"FlagshipBelly",
+			Vector3.new(0.98, 0.88, 0.96),
+			CFrame.new(0, 0.48 * scale, -0.18 * scale),
+			cream
+		)
+		ball(
+			"FlagshipHornL",
+			Vector3.new(0.28, 0.74, 0.28),
+			CFrame.new(-0.44 * scale, 1.98 * scale, -0.44 * scale)
+				* CFrame.Angles(math.rad(-28), 0, math.rad(22)),
+			cream
+		)
+		ball(
+			"FlagshipHornR",
+			Vector3.new(0.28, 0.74, 0.28),
+			CFrame.new(0.44 * scale, 1.98 * scale, -0.44 * scale)
+				* CFrame.Angles(math.rad(-28), 0, math.rad(-22)),
+			cream
+		)
+		ball(
+			"FlagshipLeafWingL",
+			Vector3.new(1.18, 0.18, 0.64),
+			CFrame.new(-1.38 * scale, 1.12 * scale, 0.16 * scale) * CFrame.Angles(0, 0, math.rad(26)),
+			accent,
+			Enum.Material.LeafyGrass
+		)
+		ball(
+			"FlagshipLeafWingR",
+			Vector3.new(1.18, 0.18, 0.64),
+			CFrame.new(1.38 * scale, 1.12 * scale, 0.16 * scale) * CFrame.Angles(0, 0, math.rad(-26)),
+			accent,
+			Enum.Material.LeafyGrass
+		)
+		ball(
+			"FlagshipTailBloom",
+			Vector3.new(0.62, 0.62, 0.62),
+			CFrame.new(0, 0.96 * scale, 1.88 * scale),
+			blush
+		)
 	elseif speciesId == "prism_jelly" then
 		-- Golden star crown + scalloped pastel bell frill skirt + pearl ribbon tips
-		ball("FlagshipStarCrown", Vector3.new(0.46, 0.46, 0.46), CFrame.new(0, 1.88 * scale, 0), gold, Enum.Material.Metal)
+		ball(
+			"FlagshipStarCrown",
+			Vector3.new(0.46, 0.46, 0.46),
+			CFrame.new(0, 1.88 * scale, 0),
+			gold,
+			Enum.Material.Metal
+		)
 		for i = 1, 6 do
 			local ang = (i / 6) * math.pi * 2
 			local col = if i % 2 == 0 then accent else secondary
-			ball(`FlagshipFrill_{i}`, Vector3.new(0.56, 0.34, 0.56), CFrame.new(math.cos(ang) * 0.98 * scale, 0.42 * scale, math.sin(ang) * 0.98 * scale), col)
+			ball(
+				`FlagshipFrill_{i}`,
+				Vector3.new(0.56, 0.34, 0.56),
+				CFrame.new(math.cos(ang) * 0.98 * scale, 0.42 * scale, math.sin(ang) * 0.98 * scale),
+				col
+			)
 		end
 	elseif speciesId == "prism_fox" then
 		-- Dazzling triple fanned snow-crystal tails + icy diamond tiara + frosted ruff collar
-		ball("FlagshipMuzzle", Vector3.new(0.68, 0.42, 0.48), CFrame.new(0, 0.94 * scale, -1.26 * scale), snow)
-		ball("FlagshipNose", Vector3.new(0.24, 0.15, 0.16), CFrame.new(0, 1.04 * scale, -1.48 * scale), darkNose)
-		ball("FlagshipTiaraC", Vector3.new(0.32, 0.68, 0.26), CFrame.new(0, 1.98 * scale, -0.78 * scale), snow, Enum.Material.Ice)
-		ball("FlagshipTiaraL", Vector3.new(0.24, 0.48, 0.22), CFrame.new(-0.34 * scale, 1.84 * scale, -0.78 * scale) * CFrame.Angles(0, 0, math.rad(18)), primary, Enum.Material.Ice)
-		ball("FlagshipTiaraR", Vector3.new(0.24, 0.48, 0.22), CFrame.new(0.34 * scale, 1.84 * scale, -0.78 * scale) * CFrame.Angles(0, 0, math.rad(-18)), primary, Enum.Material.Ice)
+		ball(
+			"FlagshipMuzzle",
+			Vector3.new(0.68, 0.42, 0.48),
+			CFrame.new(0, 0.94 * scale, -1.26 * scale),
+			snow
+		)
+		ball(
+			"FlagshipNose",
+			Vector3.new(0.24, 0.15, 0.16),
+			CFrame.new(0, 1.04 * scale, -1.48 * scale),
+			darkNose
+		)
+		ball(
+			"FlagshipTiaraC",
+			Vector3.new(0.32, 0.68, 0.26),
+			CFrame.new(0, 1.98 * scale, -0.78 * scale),
+			snow,
+			Enum.Material.Ice
+		)
+		ball(
+			"FlagshipTiaraL",
+			Vector3.new(0.24, 0.48, 0.22),
+			CFrame.new(-0.34 * scale, 1.84 * scale, -0.78 * scale) * CFrame.Angles(0, 0, math.rad(18)),
+			primary,
+			Enum.Material.Ice
+		)
+		ball(
+			"FlagshipTiaraR",
+			Vector3.new(0.24, 0.48, 0.22),
+			CFrame.new(0.34 * scale, 1.84 * scale, -0.78 * scale) * CFrame.Angles(0, 0, math.rad(-18)),
+			primary,
+			Enum.Material.Ice
+		)
 		for _, angDeg in ipairs({ -36, 0, 36 }) do
 			local rad = math.rad(angDeg)
-			ball(`FlagshipCrystalTail_{angDeg}`, Vector3.new(0.66, 0.92, 0.84), CFrame.new(math.sin(rad) * 1.02 * scale, 1.24 * scale, (1.18 + math.cos(rad) * 0.54) * scale), snow, Enum.Material.Ice)
+			ball(
+				`FlagshipCrystalTail_{angDeg}`,
+				Vector3.new(0.66, 0.92, 0.84),
+				CFrame.new(math.sin(rad) * 1.02 * scale, 1.24 * scale, (1.18 + math.cos(rad) * 0.54) * scale),
+				snow,
+				Enum.Material.Ice
+			)
 		end
 	end
 end
@@ -1550,7 +1858,11 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 			`SpeciesTraitEar_{tag}`,
 			Vector3.new(0.24 * scale, (0.36 + traitStyle * 0.08) * scale * crestRatio, 0.22 * scale),
 			originCF
-				* CFrame.new(side * (0.48 + traitStyle * 0.04) * scale, (1.58 + (traitStyle % 2) * 0.14) * scale, -0.05 * scale)
+				* CFrame.new(
+					side * (0.48 + traitStyle * 0.04) * scale,
+					(1.58 + (traitStyle % 2) * 0.14) * scale,
+					-0.05 * scale
+				)
 				* CFrame.Angles(0, 0, math.rad(-side * hornTilt)),
 			if traitStyle % 2 == 0 then accent else secondary,
 			sigMat
@@ -1575,7 +1887,10 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	)
 
 	model:SetAttribute("VisualArchetype", archetype.Id)
-	model:SetAttribute("VisualSignature", `{def.Id}:{archetype.Id}:T{traitStyle}:H{hornTilt}:V{tailVariant}:S{stage}`)
+	model:SetAttribute(
+		"VisualSignature",
+		`{def.Id}:{archetype.Id}:T{traitStyle}:H{hornTilt}:V{tailVariant}:S{stage}`
+	)
 	model:SetAttribute("EvolutionStage", stage)
 	model:SetAttribute("DefaultAnimState", archetype.DefaultAnimState)
 	model:SetAttribute("AnimState", archetype.DefaultAnimState)
@@ -1600,7 +1915,12 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 				model,
 				`EvolutionSpire_{ji}`,
 				Vector3.new(0.20 * scale, 0.42 * scale, 0.20 * scale),
-				originCF * CFrame.new(math.cos(ang) * 0.48 * scale, crownY + 0.30 * scale, math.sin(ang) * 0.48 * scale),
+				originCF
+					* CFrame.new(
+						math.cos(ang) * 0.48 * scale,
+						crownY + 0.30 * scale,
+						math.sin(ang) * 0.48 * scale
+					),
 				if stage >= 3 then Color3.fromRGB(255, 244, 168) else accent,
 				Enum.Material.SmoothPlastic
 			)
@@ -1612,7 +1932,9 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 				model,
 				`EvolutionArmorPlate_{tag}`,
 				Vector3.new(0.38 * scale, 0.42 * scale, 0.68 * scale),
-				originCF * CFrame.new(side * 0.92 * scale, 0.96 * scale, 0) * CFrame.Angles(0, 0, math.rad(-side * 16)),
+				originCF
+					* CFrame.new(side * 0.92 * scale, 0.96 * scale, 0)
+					* CFrame.Angles(0, 0, math.rad(-side * 16)),
 				crownCol,
 				Enum.Material.Metal
 			)
@@ -1620,7 +1942,9 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 				model,
 				`EvolutionHorn_{tag}`,
 				Vector3.new(0.18 * scale, 0.62 * scale, 0.18 * scale),
-				originCF * CFrame.new(side * 0.56 * scale, 1.98 * scale, -0.32 * scale) * CFrame.Angles(math.rad(-22), 0, math.rad(-side * 24)),
+				originCF
+					* CFrame.new(side * 0.56 * scale, 1.98 * scale, -0.32 * scale)
+					* CFrame.Angles(math.rad(-22), 0, math.rad(-side * 24)),
 				if stage >= 3 then Color3.fromRGB(255, 224, 112) else accent,
 				Enum.Material.Metal
 			)
@@ -1633,7 +1957,9 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 					model,
 					`EvolutionWingCrest_{tag}`,
 					Vector3.new(1.18 * scale, 0.86 * scale, 0.18 * scale),
-					originCF * CFrame.new(side * 1.48 * scale, 1.24 * scale, 0.46 * scale) * CFrame.Angles(0, math.rad(side * 20), math.rad(side * 18)),
+					originCF
+						* CFrame.new(side * 1.48 * scale, 1.24 * scale, 0.46 * scale)
+						* CFrame.Angles(0, math.rad(side * 20), math.rad(side * 18)),
 					rarityColor,
 					Enum.Material.SmoothPlastic
 				)
@@ -1641,7 +1967,9 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 					model,
 					`EvolutionOrbitalShard_{tag}`,
 					Vector3.new(0.28 * scale, 0.48 * scale, 0.28 * scale),
-					originCF * CFrame.new(side * 1.72 * scale, 2.08 * scale, 0) * CFrame.Angles(math.rad(25), 0, math.rad(side * 30)),
+					originCF
+						* CFrame.new(side * 1.72 * scale, 2.08 * scale, 0)
+						* CFrame.Angles(math.rad(25), 0, math.rad(side * 30)),
 					Color3.fromRGB(255, 218, 86),
 					Enum.Material.Metal
 				)
@@ -1900,7 +2228,9 @@ applyAll100IndividualIdentity = function(
 				model,
 				`MoodBrow_{tag}`,
 				Vector3.new(0.28, 0.08, 0.10) * scale,
-				originCF * CFrame.new(s * 0.34 * scale, 1.38 * scale, -0.94 * scale) * CFrame.Angles(0, 0, math.rad(s * 16)),
+				originCF
+					* CFrame.new(s * 0.34 * scale, 1.38 * scale, -0.94 * scale)
+					* CFrame.Angles(0, 0, math.rad(s * 16)),
 				secondary,
 				Enum.Material.SmoothPlastic
 			)
@@ -1948,35 +2278,123 @@ applyAll100IndividualIdentity = function(
 	end
 
 	local function ball(name: string, size: Vector3, cf: CFrame, col: Color3, mat: Enum.Material?)
-		makePart(model, name, size * scale, originCF * cf, col, mat or Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+		makePart(
+			model,
+			name,
+			size * scale,
+			originCF * cf,
+			col,
+			mat or Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball
+		)
 	end
 
 	-- Rosy animated cheeks for instant charm on all 90 species
-	ball("IdentityBlush_L", Vector3.new(0.22, 0.12, 0.12), CFrame.new(-0.52 * scale, 0.96 * scale, -0.92 * scale), blush)
-	ball("IdentityBlush_R", Vector3.new(0.22, 0.12, 0.12), CFrame.new(0.52 * scale, 0.96 * scale, -0.92 * scale), blush)
+	ball(
+		"IdentityBlush_L",
+		Vector3.new(0.22, 0.12, 0.12),
+		CFrame.new(-0.52 * scale, 0.96 * scale, -0.92 * scale),
+		blush
+	)
+	ball(
+		"IdentityBlush_R",
+		Vector3.new(0.22, 0.12, 0.12),
+		CFrame.new(0.52 * scale, 0.96 * scale, -0.92 * scale),
+		blush
+	)
 
 	-- 1. Headgear / Horn / Crown family (1-2 parts)
 	local hg = ident.HeadgearIdx
 	if hg == 1 then
-		ball("IdentityHorn_L", Vector3.new(0.22, 0.62, 0.22), CFrame.new(-0.44 * scale, 1.92 * scale, -0.32 * scale) * CFrame.Angles(math.rad(-22), 0, math.rad(24)), cream)
-		ball("IdentityHorn_R", Vector3.new(0.22, 0.62, 0.22), CFrame.new(0.44 * scale, 1.92 * scale, -0.32 * scale) * CFrame.Angles(math.rad(-22), 0, math.rad(-24)), cream)
+		ball(
+			"IdentityHorn_L",
+			Vector3.new(0.22, 0.62, 0.22),
+			CFrame.new(-0.44 * scale, 1.92 * scale, -0.32 * scale)
+				* CFrame.Angles(math.rad(-22), 0, math.rad(24)),
+			cream
+		)
+		ball(
+			"IdentityHorn_R",
+			Vector3.new(0.22, 0.62, 0.22),
+			CFrame.new(0.44 * scale, 1.92 * scale, -0.32 * scale)
+				* CFrame.Angles(math.rad(-22), 0, math.rad(-24)),
+			cream
+		)
 	elseif hg == 2 then
-		ball("IdentitySprout_L", Vector3.new(0.40, 0.16, 0.24), CFrame.new(-0.20 * scale, 1.88 * scale, -0.22 * scale) * CFrame.Angles(0, 0, math.rad(-24)), accent, Enum.Material.LeafyGrass)
-		ball("IdentitySprout_R", Vector3.new(0.40, 0.16, 0.24), CFrame.new(0.20 * scale, 1.88 * scale, -0.22 * scale) * CFrame.Angles(0, 0, math.rad(24)), accent, Enum.Material.LeafyGrass)
+		ball(
+			"IdentitySprout_L",
+			Vector3.new(0.40, 0.16, 0.24),
+			CFrame.new(-0.20 * scale, 1.88 * scale, -0.22 * scale) * CFrame.Angles(0, 0, math.rad(-24)),
+			accent,
+			Enum.Material.LeafyGrass
+		)
+		ball(
+			"IdentitySprout_R",
+			Vector3.new(0.40, 0.16, 0.24),
+			CFrame.new(0.20 * scale, 1.88 * scale, -0.22 * scale) * CFrame.Angles(0, 0, math.rad(24)),
+			accent,
+			Enum.Material.LeafyGrass
+		)
 	elseif hg == 3 then
-		ball("IdentityTiara", Vector3.new(0.58, 0.56, 0.24), CFrame.new(0, 1.96 * scale, -0.46 * scale), snow, Enum.Material.Ice)
+		ball(
+			"IdentityTiara",
+			Vector3.new(0.58, 0.56, 0.24),
+			CFrame.new(0, 1.96 * scale, -0.46 * scale),
+			snow,
+			Enum.Material.Ice
+		)
 	elseif hg == 4 then
-		makePart(model, "IdentitySunDisc", Vector3.new(0.12, 0.72, 0.72) * scale, originCF * CFrame.new(0, 2.02 * scale, -0.10 * scale) * CFrame.Angles(0, math.rad(90), 0), gold, Enum.Material.Metal, Enum.PartType.Cylinder)
+		makePart(
+			model,
+			"IdentitySunDisc",
+			Vector3.new(0.12, 0.72, 0.72) * scale,
+			originCF * CFrame.new(0, 2.02 * scale, -0.10 * scale) * CFrame.Angles(0, math.rad(90), 0),
+			gold,
+			Enum.Material.Metal,
+			Enum.PartType.Cylinder
+		)
 	elseif hg == 5 then
-		ball("IdentityPlume", Vector3.new(0.28, 0.74, 0.52), CFrame.new(0, 2.04 * scale, 0.06 * scale), accent)
+		ball(
+			"IdentityPlume",
+			Vector3.new(0.28, 0.74, 0.52),
+			CFrame.new(0, 2.04 * scale, 0.06 * scale),
+			accent
+		)
 	elseif hg == 6 then
-		ball("IdentityAntOrb_L", Vector3.new(0.22, 0.22, 0.22), CFrame.new(-0.42 * scale, 1.96 * scale, -0.68 * scale), accent)
-		ball("IdentityAntOrb_R", Vector3.new(0.22, 0.22, 0.22), CFrame.new(0.42 * scale, 1.96 * scale, -0.68 * scale), accent)
+		ball(
+			"IdentityAntOrb_L",
+			Vector3.new(0.22, 0.22, 0.22),
+			CFrame.new(-0.42 * scale, 1.96 * scale, -0.68 * scale),
+			accent
+		)
+		ball(
+			"IdentityAntOrb_R",
+			Vector3.new(0.22, 0.22, 0.22),
+			CFrame.new(0.42 * scale, 1.96 * scale, -0.68 * scale),
+			accent
+		)
 	elseif hg == 7 then
-		ball("IdentityWingEar_L", Vector3.new(0.58, 0.20, 0.34), CFrame.new(-0.78 * scale, 1.62 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(-26)), accent)
-		ball("IdentityWingEar_R", Vector3.new(0.58, 0.20, 0.34), CFrame.new(0.78 * scale, 1.62 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(26)), accent)
+		ball(
+			"IdentityWingEar_L",
+			Vector3.new(0.58, 0.20, 0.34),
+			CFrame.new(-0.78 * scale, 1.62 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(-26)),
+			accent
+		)
+		ball(
+			"IdentityWingEar_R",
+			Vector3.new(0.58, 0.20, 0.34),
+			CFrame.new(0.78 * scale, 1.62 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(26)),
+			accent
+		)
 	else
-		makePart(model, "IdentityKnightCrest", Vector3.new(0.20, 0.52, 0.76) * scale, originCF * CFrame.new(0, 1.96 * scale, -0.18 * scale), gold, Enum.Material.Metal)
+		makePart(
+			model,
+			"IdentityKnightCrest",
+			Vector3.new(0.20, 0.52, 0.76) * scale,
+			originCF * CFrame.new(0, 1.96 * scale, -0.18 * scale),
+			gold,
+			Enum.Material.Metal
+		)
 	end
 
 	-- 2. Collar / Mane / Scarf / Armor family (1-2 parts)
@@ -1984,53 +2402,190 @@ applyAll100IndividualIdentity = function(
 	if col == 1 then
 		ball("IdentityMane", Vector3.new(1.52, 0.72, 1.06), CFrame.new(0, 0.88 * scale, -0.36 * scale), cream)
 	elseif col == 2 then
-		ball("IdentityScarf", Vector3.new(1.26, 0.32, 1.08), CFrame.new(0, 0.64 * scale, -0.44 * scale), accent)
-		ball("IdentityBell", Vector3.new(0.28, 0.28, 0.28), CFrame.new(0, 0.54 * scale, -0.98 * scale), gold, Enum.Material.Metal)
+		ball(
+			"IdentityScarf",
+			Vector3.new(1.26, 0.32, 1.08),
+			CFrame.new(0, 0.64 * scale, -0.44 * scale),
+			accent
+		)
+		ball(
+			"IdentityBell",
+			Vector3.new(0.28, 0.28, 0.28),
+			CFrame.new(0, 0.54 * scale, -0.98 * scale),
+			gold,
+			Enum.Material.Metal
+		)
 	elseif col == 3 then
-		makePart(model, "IdentityPauldron_L", Vector3.new(0.36, 0.28, 0.58) * scale, originCF * CFrame.new(-0.88 * scale, 0.82 * scale, -0.12 * scale) * CFrame.Angles(0, 0, math.rad(18)), secondary, Enum.Material.Metal)
-		makePart(model, "IdentityPauldron_R", Vector3.new(0.36, 0.28, 0.58) * scale, originCF * CFrame.new(0.88 * scale, 0.82 * scale, -0.12 * scale) * CFrame.Angles(0, 0, math.rad(-18)), secondary, Enum.Material.Metal)
+		makePart(
+			model,
+			"IdentityPauldron_L",
+			Vector3.new(0.36, 0.28, 0.58) * scale,
+			originCF
+				* CFrame.new(-0.88 * scale, 0.82 * scale, -0.12 * scale)
+				* CFrame.Angles(0, 0, math.rad(18)),
+			secondary,
+			Enum.Material.Metal
+		)
+		makePart(
+			model,
+			"IdentityPauldron_R",
+			Vector3.new(0.36, 0.28, 0.58) * scale,
+			originCF
+				* CFrame.new(0.88 * scale, 0.82 * scale, -0.12 * scale)
+				* CFrame.Angles(0, 0, math.rad(-18)),
+			secondary,
+			Enum.Material.Metal
+		)
 	elseif col == 4 then
-		ball("IdentityPearlCollar", Vector3.new(1.18, 0.24, 0.96), CFrame.new(0, 0.68 * scale, -0.42 * scale), snow, Enum.Material.Marble)
+		ball(
+			"IdentityPearlCollar",
+			Vector3.new(1.18, 0.24, 0.96),
+			CFrame.new(0, 0.68 * scale, -0.42 * scale),
+			snow,
+			Enum.Material.Marble
+		)
 	elseif col == 5 then
-		ball("IdentityLeafCape", Vector3.new(1.38, 0.24, 1.18), CFrame.new(0, 1.08 * scale, 0.48 * scale) * CFrame.Angles(math.rad(18), 0, 0), accent, Enum.Material.LeafyGrass)
+		ball(
+			"IdentityLeafCape",
+			Vector3.new(1.38, 0.24, 1.18),
+			CFrame.new(0, 1.08 * scale, 0.48 * scale) * CFrame.Angles(math.rad(18), 0, 0),
+			accent,
+			Enum.Material.LeafyGrass
+		)
 	elseif col == 6 then
-		ball("IdentitySnowMantle", Vector3.new(1.36, 0.42, 1.12), CFrame.new(0, 1.14 * scale, 0.10 * scale), snow, Enum.Material.Snow)
+		ball(
+			"IdentitySnowMantle",
+			Vector3.new(1.36, 0.42, 1.12),
+			CFrame.new(0, 1.14 * scale, 0.10 * scale),
+			snow,
+			Enum.Material.Snow
+		)
 	elseif col == 7 then
-		ball("IdentityOrbBead_L", Vector3.new(0.32, 0.32, 0.32), CFrame.new(-1.18 * scale, 1.08 * scale, 0), accent, Enum.Material.Metal)
-		ball("IdentityOrbBead_R", Vector3.new(0.32, 0.32, 0.32), CFrame.new(1.18 * scale, 1.08 * scale, 0), accent, Enum.Material.Metal)
+		ball(
+			"IdentityOrbBead_L",
+			Vector3.new(0.32, 0.32, 0.32),
+			CFrame.new(-1.18 * scale, 1.08 * scale, 0),
+			accent,
+			Enum.Material.Metal
+		)
+		ball(
+			"IdentityOrbBead_R",
+			Vector3.new(0.32, 0.32, 0.32),
+			CFrame.new(1.18 * scale, 1.08 * scale, 0),
+			accent,
+			Enum.Material.Metal
+		)
 	else
-		ball("IdentityChestRosette", Vector3.new(0.68, 0.56, 0.38), CFrame.new(0, 0.62 * scale, -0.78 * scale), cream)
+		ball(
+			"IdentityChestRosette",
+			Vector3.new(0.68, 0.56, 0.38),
+			CFrame.new(0, 0.62 * scale, -0.78 * scale),
+			cream
+		)
 	end
 
 	-- 3. Tail / Wing / Orbit accent (1-2 parts)
 	local bk = ident.BackTailIdx
 	if bk == 1 then
-		ball("IdentityFanTail_L", Vector3.new(0.48, 0.72, 0.66), CFrame.new(-0.56 * scale, 1.02 * scale, 1.44 * scale), accent)
-		ball("IdentityFanTail_R", Vector3.new(0.48, 0.72, 0.66), CFrame.new(0.56 * scale, 1.02 * scale, 1.44 * scale), primary)
+		ball(
+			"IdentityFanTail_L",
+			Vector3.new(0.48, 0.72, 0.66),
+			CFrame.new(-0.56 * scale, 1.02 * scale, 1.44 * scale),
+			accent
+		)
+		ball(
+			"IdentityFanTail_R",
+			Vector3.new(0.48, 0.72, 0.66),
+			CFrame.new(0.56 * scale, 1.02 * scale, 1.44 * scale),
+			primary
+		)
 	elseif bk == 2 then
-		ball("IdentityAccentWing_L", Vector3.new(0.96, 0.16, 0.52), CFrame.new(-1.26 * scale, 1.18 * scale, 0.22 * scale) * CFrame.Angles(0, 0, math.rad(24)), accent)
-		ball("IdentityAccentWing_R", Vector3.new(0.96, 0.16, 0.52), CFrame.new(1.26 * scale, 1.18 * scale, 0.22 * scale) * CFrame.Angles(0, 0, math.rad(-24)), accent)
+		ball(
+			"IdentityAccentWing_L",
+			Vector3.new(0.96, 0.16, 0.52),
+			CFrame.new(-1.26 * scale, 1.18 * scale, 0.22 * scale) * CFrame.Angles(0, 0, math.rad(24)),
+			accent
+		)
+		ball(
+			"IdentityAccentWing_R",
+			Vector3.new(0.96, 0.16, 0.52),
+			CFrame.new(1.26 * scale, 1.18 * scale, 0.22 * scale) * CFrame.Angles(0, 0, math.rad(-24)),
+			accent
+		)
 	elseif bk == 3 then
-		ball("IdentityRibbonFin", Vector3.new(0.24, 0.96, 0.92), CFrame.new(0, 0.88 * scale, 1.48 * scale), accent)
+		ball(
+			"IdentityRibbonFin",
+			Vector3.new(0.24, 0.96, 0.92),
+			CFrame.new(0, 0.88 * scale, 1.48 * scale),
+			accent
+		)
 	elseif bk == 4 then
-		ball("IdentityFloatPaw_L", Vector3.new(0.42, 0.38, 0.42), CFrame.new(-1.24 * scale, 0.44 * scale, -0.34 * scale), secondary)
-		ball("IdentityFloatPaw_R", Vector3.new(0.42, 0.38, 0.42), CFrame.new(1.24 * scale, 0.44 * scale, -0.34 * scale), secondary)
+		ball(
+			"IdentityFloatPaw_L",
+			Vector3.new(0.42, 0.38, 0.42),
+			CFrame.new(-1.24 * scale, 0.44 * scale, -0.34 * scale),
+			secondary
+		)
+		ball(
+			"IdentityFloatPaw_R",
+			Vector3.new(0.42, 0.38, 0.42),
+			CFrame.new(1.24 * scale, 0.44 * scale, -0.34 * scale),
+			secondary
+		)
 	elseif bk == 5 then
-		ball("IdentityTailBloom", Vector3.new(0.54, 0.54, 0.54), CFrame.new(0, 0.98 * scale, 1.62 * scale), blush)
+		ball(
+			"IdentityTailBloom",
+			Vector3.new(0.54, 0.54, 0.54),
+			CFrame.new(0, 0.98 * scale, 1.62 * scale),
+			blush
+		)
 	elseif bk == 6 then
-		ball("IdentityCrystalSpine", Vector3.new(0.26, 0.62, 0.92), CFrame.new(0, 1.54 * scale, 0.28 * scale), accent, Enum.Material.Ice)
+		ball(
+			"IdentityCrystalSpine",
+			Vector3.new(0.26, 0.62, 0.92),
+			CFrame.new(0, 1.54 * scale, 0.28 * scale),
+			accent,
+			Enum.Material.Ice
+		)
 	elseif bk == 7 then
-		ball("IdentityBubble_A", Vector3.new(0.28, 0.28, 0.28), CFrame.new(0.58 * scale, 1.98 * scale, 0.22 * scale), snow)
+		ball(
+			"IdentityBubble_A",
+			Vector3.new(0.28, 0.28, 0.28),
+			CFrame.new(0.58 * scale, 1.98 * scale, 0.22 * scale),
+			snow
+		)
 	else
-		ball("IdentityTailFrill", Vector3.new(0.92, 0.28, 0.64), CFrame.new(0, 0.46 * scale, 1.18 * scale), secondary)
+		ball(
+			"IdentityTailFrill",
+			Vector3.new(0.92, 0.28, 0.64),
+			CFrame.new(0, 0.46 * scale, 1.18 * scale),
+			secondary
+		)
 	end
 
 	-- 4. High-rarity sculpted shoulder star-gems (Divine / Secret / Celestial / Transcendent — zero Neon bloat!)
 	if rarityOrder >= 7 then
-		ball("RarityStarGem_L", Vector3.new(0.28, 0.42, 0.28), CFrame.new(-1.38 * scale, 1.86 * scale, 0), gold, Enum.Material.Metal)
-		ball("RarityStarGem_R", Vector3.new(0.28, 0.42, 0.28), CFrame.new(1.38 * scale, 1.86 * scale, 0), gold, Enum.Material.Metal)
+		ball(
+			"RarityStarGem_L",
+			Vector3.new(0.28, 0.42, 0.28),
+			CFrame.new(-1.38 * scale, 1.86 * scale, 0),
+			gold,
+			Enum.Material.Metal
+		)
+		ball(
+			"RarityStarGem_R",
+			Vector3.new(0.28, 0.42, 0.28),
+			CFrame.new(1.38 * scale, 1.86 * scale, 0),
+			gold,
+			Enum.Material.Metal
+		)
 	elseif rarityOrder == 5 or rarityOrder == 6 then
-		ball("RarityNoseCrest", Vector3.new(0.20, 0.14, 0.14), CFrame.new(0, 1.02 * scale, -1.18 * scale), darkInk)
+		ball(
+			"RarityNoseCrest",
+			Vector3.new(0.20, 0.14, 0.14),
+			CFrame.new(0, 1.02 * scale, -1.18 * scale),
+			darkInk
+		)
 	end
 end
 

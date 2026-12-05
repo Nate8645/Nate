@@ -7,7 +7,10 @@
 	graphics-profile, branding-spec, UI & regression tests executed in Luau 0.748 VM.
 ]]
 
-return function(MockRoblox: any, SourceBundle: { { path: string, className: string, source: string } }): number
+return function(
+	MockRoblox: any,
+	SourceBundle: { { path: string, className: string, source: string } }
+): number
 	local passed = 0
 	local failed = 0
 	local failures: { string } = {}
@@ -56,7 +59,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	local AudioConfig = env.require(Shared:FindFirstChild("Config"):FindFirstChild("AudioConfig"))
 	local Creatures = env.require(Shared:FindFirstChild("Config"):FindFirstChild("Creatures"))
 	local TutorialData = env.require(Shared:FindFirstChild("Config"):FindFirstChild("TutorialData"))
-	local CreatureModelBuilder = env.require(Shared:FindFirstChild("Procedural"):FindFirstChild("CreatureModelBuilder"))
+	local CreatureModelBuilder =
+		env.require(Shared:FindFirstChild("Procedural"):FindFirstChild("CreatureModelBuilder"))
 	local Theme = env.require(RS:FindFirstChild("UI"):FindFirstChild("Theme"))
 	local Components = env.require(RS:FindFirstChild("UI"):FindFirstChild("Components"))
 
@@ -86,8 +90,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	-- =====================================================================
 	-- SECTION A (01–12): Version, ArtPalette, Biome Palettes & Branding Specs
 	-- =====================================================================
-	test("V23-001: GAME_VERSION is 3.0.0-rc5", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc5")
+	test("V23-001: GAME_VERSION is 3.0.0-rc6", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc6")
 	end)
 
 	test("V23-002: ArtPalette declares Luminous Rift-Futurism 2027 theme", function()
@@ -144,7 +148,10 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local lo = ArtPalette.GetGraphicsProfile("LOW")
 		local md = ArtPalette.GetGraphicsProfile("MEDIUM")
 		local hi = ArtPalette.GetGraphicsProfile("HIGH")
-		assertTrue(lo.CreatureCullDistance < md.CreatureCullDistance and md.CreatureCullDistance < hi.CreatureCullDistance)
+		assertTrue(
+			lo.CreatureCullDistance < md.CreatureCullDistance
+				and md.CreatureCullDistance < hi.CreatureCullDistance
+		)
 		assertTrue(lo.ParticleBurstMax < md.ParticleBurstMax and md.ParticleBurstMax < hi.ParticleBurstMax)
 		assertEq(lo.GlobalShadows, false)
 	end)
@@ -178,7 +185,9 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	local labs = landmarks and landmarks:FindFirstChild("NexusLabsAndEvents")
 	local garden = landmarks and landmarks:FindFirstChild("NexusFountainGarden")
 
-	test("V23-014: NexusMarketDistrict folder exists", function() assertTrue(market ~= nil) end)
+	test("V23-014: NexusMarketDistrict folder exists", function()
+		assertTrue(market ~= nil)
+	end)
 	test("V23-015: MarketPlazaDeck uses Marble and is collidable", function()
 		local p = market:FindFirstChild("MarketPlazaDeck")
 		assertTrue(p ~= nil and p.CanCollide and p.Material == Enum.Material.Marble)
@@ -206,10 +215,14 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		end
 	end)
 	test("V23-020: Market district includes twin botanical planters & shrubs", function()
-		assertTrue(market:FindFirstChild("MarketPlanter_L") ~= nil and market:FindFirstChild("MarketShrub_R") ~= nil)
+		assertTrue(
+			market:FindFirstChild("MarketPlanter_L") ~= nil and market:FindFirstChild("MarketShrub_R") ~= nil
+		)
 	end)
 
-	test("V23-021: NexusLabsAndEvents folder exists", function() assertTrue(labs ~= nil) end)
+	test("V23-021: NexusLabsAndEvents folder exists", function()
+		assertTrue(labs ~= nil)
+	end)
 	test("V23-022: LabPlazaDeck exists and is anchored", function()
 		local p = labs:FindFirstChild("LabPlazaDeck")
 		assertTrue(p ~= nil and p.Anchored)
@@ -241,12 +254,22 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertTrue(labs:FindFirstChild("EventPodium"):FindFirstChild("SignGui") ~= nil)
 	end)
 
-	test("V23-028: NexusFountainGarden folder exists", function() assertTrue(garden ~= nil) end)
+	test("V23-028: NexusFountainGarden folder exists", function()
+		assertTrue(garden ~= nil)
+	end)
 	test("V23-029: Garden uses Cobblestone plaza deck", function()
 		assertEq(garden:FindFirstChild("GardenPlazaDeck").Material, Enum.Material.Cobblestone)
 	end)
 	test("V23-030: 3-tier stylized kinetic fountain fully stacked", function()
-		for _, nm in ipairs({ "FountainBasinBase", "FountainWaterLower", "FountainColumnMid", "FountainBowlMid", "FountainWaterMid", "FountainSpireTop", "FountainCrestStar" }) do
+		for _, nm in ipairs({
+			"FountainBasinBase",
+			"FountainWaterLower",
+			"FountainColumnMid",
+			"FountainBowlMid",
+			"FountainWaterMid",
+			"FountainSpireTop",
+			"FountainCrestStar",
+		}) do
 			assertTrue(garden:FindFirstChild(nm) ~= nil, nm)
 		end
 	end)
@@ -285,8 +308,14 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		end
 	end)
 	test("V23-036: Solar Spire includes twin solar mirror collector panels & oasis palms", function()
-		assertTrue(solar:FindFirstChild("SolarPanelMirror_L") ~= nil and solar:FindFirstChild("SolarPanelMirror_R") ~= nil)
-		assertTrue(solar:FindFirstChild("SolarPalmFronds_L") ~= nil and solar:FindFirstChild("SolarPalmCrown_R") ~= nil)
+		assertTrue(
+			solar:FindFirstChild("SolarPanelMirror_L") ~= nil
+				and solar:FindFirstChild("SolarPanelMirror_R") ~= nil
+		)
+		assertTrue(
+			solar:FindFirstChild("SolarPalmFronds_L") ~= nil
+				and solar:FindFirstChild("SolarPalmCrown_R") ~= nil
+		)
 	end)
 
 	test("V23-037: CryoVault_Complex built with Snow glacier deck", function()
@@ -305,7 +334,9 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		end
 	end)
 	test("V23-040: Cryo Vault front crystal cave archway built", function()
-		assertTrue(cryo:FindFirstChild("CryoArchPillarL") ~= nil and cryo:FindFirstChild("CryoArchBeam") ~= nil)
+		assertTrue(
+			cryo:FindFirstChild("CryoArchPillarL") ~= nil and cryo:FindFirstChild("CryoArchBeam") ~= nil
+		)
 	end)
 
 	test("V23-041: VerdantDome_Complex built with Grass meadow deck", function()
@@ -334,8 +365,14 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertEq(voidc:FindFirstChild("VolcanoMagmaCore").Material, Enum.Material.CrackedLava)
 	end)
 	test("V23-047: Void Caldera twin rift obelisks + 3 floating basalt rock islands built", function()
-		assertTrue(voidc:FindFirstChild("VoidObeliskTop_L") ~= nil and voidc:FindFirstChild("VoidObeliskTop_R") ~= nil)
-		assertTrue(voidc:FindFirstChild("FloatingVoidRock_1") ~= nil and voidc:FindFirstChild("FloatingVoidRock_3") ~= nil)
+		assertTrue(
+			voidc:FindFirstChild("VoidObeliskTop_L") ~= nil
+				and voidc:FindFirstChild("VoidObeliskTop_R") ~= nil
+		)
+		assertTrue(
+			voidc:FindFirstChild("FloatingVoidRock_1") ~= nil
+				and voidc:FindFirstChild("FloatingVoidRock_3") ~= nil
+		)
 		assertTrue(voidc:FindFirstChild("FloatingVoidRock_3").Position.Y > 20)
 	end)
 	test("V23-048: All 4 biomes use unique primary ground materials (not recolors!)", function()
@@ -373,20 +410,40 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertTrue(pvp:FindFirstChild("SafePrepZone_B"):FindFirstChild("SignGui") ~= nil)
 	end)
 	test("V23-052: PvP Arena has symmetrical tactical cover pillars", function()
-		assertTrue(pvp:FindFirstChild("TacticalCover_L") ~= nil and pvp:FindFirstChild("TacticalCover_R") ~= nil)
+		assertTrue(
+			pvp:FindFirstChild("TacticalCover_L") ~= nil and pvp:FindFirstChild("TacticalCover_R") ~= nil
+		)
 	end)
 	test("V23-053: PvP Arena scoreboard states OPT-IN FAIR NO P2W", function()
 		assertTrue(pvp:FindFirstChild("ArenaScoreboard"):FindFirstChild("SignGui") ~= nil)
 	end)
 
 	test("V23-054: ElevatedTerrainRing builds all 8 perimeter ridge overlooks", function()
-		for _, id in ipairs({ "SolarMesa", "CryoRidge", "VerdantBluff", "VoidCrag", "MarketOverlook", "LabOverlook", "GardenHill", "ArenaWatchHill" }) do
+		for _, id in ipairs({
+			"SolarMesa",
+			"CryoRidge",
+			"VerdantBluff",
+			"VoidCrag",
+			"MarketOverlook",
+			"LabOverlook",
+			"GardenHill",
+			"ArenaWatchHill",
+		}) do
 			assertTrue(terrain:FindFirstChild(`{id}_CliffTopL`) ~= nil, id)
 			assertTrue(terrain:FindFirstChild(`{id}_CliffTopR`) ~= nil, id)
 		end
 	end)
 	test("V23-055: All 8 ridges include walkable WoodPlanks sky-bridges + safety rails", function()
-		for _, id in ipairs({ "SolarMesa", "CryoRidge", "VerdantBluff", "VoidCrag", "MarketOverlook", "LabOverlook", "GardenHill", "ArenaWatchHill" }) do
+		for _, id in ipairs({
+			"SolarMesa",
+			"CryoRidge",
+			"VerdantBluff",
+			"VoidCrag",
+			"MarketOverlook",
+			"LabOverlook",
+			"GardenHill",
+			"ArenaWatchHill",
+		}) do
 			local b = terrain:FindFirstChild(`{id}_BridgeDeck`)
 			assertTrue(b ~= nil and b.CanCollide and b.Material == Enum.Material.WoodPlanks)
 			assertTrue(terrain:FindFirstChild(`{id}_BridgeRailF`) ~= nil)
@@ -417,7 +474,9 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	test("V23-060: WorldLandmarks_v23 adds >= 200 purposeful 3D parts", function()
 		local cnt = 0
 		for _, d in ipairs(landmarks:GetDescendants()) do
-			if d:IsA("BasePart") then cnt += 1 end
+			if d:IsA("BasePart") then
+				cnt += 1
+			end
 		end
 		assertTrue(cnt >= 200, `got {cnt} parts`)
 	end)
@@ -485,7 +544,9 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local rt = BaseService.GetBase(p.UserId)
 		local bm = rt and rt.Model
 		assertTrue(bm ~= nil)
-		assertTrue(bm:FindFirstChild("BaseTierFin_1_L") ~= nil and bm:FindFirstChild("BaseTierFin_1_R") ~= nil)
+		assertTrue(
+			bm:FindFirstChild("BaseTierFin_1_L") ~= nil and bm:FindFirstChild("BaseTierFin_1_R") ~= nil
+		)
 		assertEq(bm:FindFirstChild("BaseAdvancedCrest_2"), nil)
 	end)
 	test("V23-068: Upgrading base to Floor 2 unlocks BaseAdvancedCrest_2 visually", function()
@@ -508,7 +569,12 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local bm = BaseService.GetBase(93001).Model
 		for _, desc in ipairs(bm:GetDescendants()) do
 			if desc:IsA("BasePart") and (desc.Transparency or 0) < 0.99 then
-				assertTrue(desc.Material ~= Enum.Material.Neon and desc.Material ~= Enum.Material.ForceField and desc.Material ~= Enum.Material.Glass, desc.Name)
+				assertTrue(
+					desc.Material ~= Enum.Material.Neon
+						and desc.Material ~= Enum.Material.ForceField
+						and desc.Material ~= Enum.Material.Glass,
+					desc.Name
+				)
 			end
 		end
 		BaseService.ReleasePlot(93001)
@@ -541,13 +607,16 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 			assertTrue(type(m:GetAttribute("VisualArchetype")) == "string", def.Id)
 		end
 	end)
-	test("V23-074: Built creatures contain expressive cheek marks, ears, dorsal crest & tail ornament", function()
-		local m = CreatureModelBuilder.Build(allList[1].Id, CFrame.new(0, 5, 0), { Stage = 1 })
-		assertTrue(m:FindFirstChild("SpeciesCheekMark_L") ~= nil)
-		assertTrue(m:FindFirstChild("SpeciesCheekMark_R") ~= nil)
-		assertTrue(m:FindFirstChild("SpeciesTraitEar_L") ~= nil)
-		assertTrue(m:FindFirstChild("SpeciesTraitEar_R") ~= nil)
-	end)
+	test(
+		"V23-074: Built creatures contain expressive cheek marks, ears, dorsal crest & tail ornament",
+		function()
+			local m = CreatureModelBuilder.Build(allList[1].Id, CFrame.new(0, 5, 0), { Stage = 1 })
+			assertTrue(m:FindFirstChild("SpeciesCheekMark_L") ~= nil)
+			assertTrue(m:FindFirstChild("SpeciesCheekMark_R") ~= nil)
+			assertTrue(m:FindFirstChild("SpeciesTraitEar_L") ~= nil)
+			assertTrue(m:FindFirstChild("SpeciesTraitEar_R") ~= nil)
+		end
+	)
 	test("V23-075: Species archetypes span >= 6 distinct categories across the 100 catalog", function()
 		local cats: { [string]: boolean } = {}
 		local n = 0
@@ -571,21 +640,32 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertTrue(m:FindFirstChild("EvolutionCrownBand") ~= nil)
 		assertTrue(m:FindFirstChild("EvolutionSpire_2") ~= nil)
 		assertEq(m:FindFirstChild("EvolutionSpire_3"), nil)
-		assertTrue(m:FindFirstChild("EvolutionArmorPlate_L") ~= nil and m:FindFirstChild("EvolutionArmorPlate_R") ~= nil)
+		assertTrue(
+			m:FindFirstChild("EvolutionArmorPlate_L") ~= nil
+				and m:FindFirstChild("EvolutionArmorPlate_R") ~= nil
+		)
 		assertTrue(m:FindFirstChild("EvolutionHorn_L") ~= nil and m:FindFirstChild("EvolutionHorn_R") ~= nil)
 	end)
 	test("V23-078: Stage 3 (Mk.III) adds 3 spires, wing crests, orbital shards & chest medallion", function()
 		local m = CreatureModelBuilder.Build("volt_pup", CFrame.new(0, 5, 0), { Stage = 3 })
 		assertTrue(m:FindFirstChild("EvolutionSpire_3") ~= nil)
-		assertTrue(m:FindFirstChild("EvolutionWingCrest_L") ~= nil and m:FindFirstChild("EvolutionWingCrest_R") ~= nil)
-		assertTrue(m:FindFirstChild("EvolutionOrbitalShard_L") ~= nil and m:FindFirstChild("EvolutionOrbitalShard_R") ~= nil)
+		assertTrue(
+			m:FindFirstChild("EvolutionWingCrest_L") ~= nil
+				and m:FindFirstChild("EvolutionWingCrest_R") ~= nil
+		)
+		assertTrue(
+			m:FindFirstChild("EvolutionOrbitalShard_L") ~= nil
+				and m:FindFirstChild("EvolutionOrbitalShard_R") ~= nil
+		)
 		assertTrue(m:FindFirstChild("EvolutionChestMedallion") ~= nil)
 	end)
 	test("V23-079: Creature 3D part count grows strictly monotonically from Stage 1 -> 2 -> 3", function()
 		local function countParts(inst: Instance): number
 			local c = 0
 			for _, d in ipairs(inst:GetDescendants()) do
-				if d:IsA("BasePart") then c += 1 end
+				if d:IsA("BasePart") then
+					c += 1
+				end
 			end
 			return c
 		end
@@ -601,7 +681,10 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertTrue(s1 ~= s2 and s2 ~= s3 and s1 ~= s3)
 	end)
 	test("V23-081: EvolutionStage attribute saved accurately on built models", function()
-		assertEq(CreatureModelBuilder.Build("volt_pup", CFrame.new(), { Stage = 3 }):GetAttribute("EvolutionStage"), 3)
+		assertEq(
+			CreatureModelBuilder.Build("volt_pup", CFrame.new(), { Stage = 3 }):GetAttribute("EvolutionStage"),
+			3
+		)
 	end)
 	test("V23-082: Out-of-range stage clamps gracefully to [1, 3] in signature", function()
 		assertTrue(string.find(CreatureModelBuilder.GetVisualSignature("volt_pup", 99), ":S3$") ~= nil)
@@ -631,9 +714,21 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	end)
 	test("V23-087: All 15 named animation states present in exact spec", function()
 		local wanted = {
-			"idle", "walking", "running", "jumping", "flying",
-			"sleeping", "eating", "happiness", "surprise", "collection",
-			"evolution", "celebration", "following", "returning", "rare_reveal",
+			"idle",
+			"walking",
+			"running",
+			"jumping",
+			"flying",
+			"sleeping",
+			"eating",
+			"happiness",
+			"surprise",
+			"collection",
+			"evolution",
+			"celebration",
+			"following",
+			"returning",
+			"rare_reveal",
 		}
 		local m = Instance.new("Model")
 		for _, w in ipairs(wanted) do
@@ -648,7 +743,10 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	test("V23-089: ComputeStateOffset yields finite numeric tuple for all 15 states", function()
 		for _, st in ipairs(AnimationController.GetSupportedStates()) do
 			local y, rx, ry, rz = AnimationController.ComputeStateOffset(st, 1.37, 0.4)
-			assertTrue(type(y) == "number" and type(rx) == "number" and type(ry) == "number" and type(rz) == "number", st)
+			assertTrue(
+				type(y) == "number" and type(rx) == "number" and type(ry) == "number" and type(rz) == "number",
+				st
+			)
 		end
 	end)
 	test("V23-090: Sleeping state lowers vertical posture relative to flying state", function()
@@ -811,23 +909,30 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local card = Components.CreateEvolutionCompareCard(holder, "Volt Pup", 1, 2, 12, 30)
 		assertTrue(card:FindFirstChild("StageCompare") ~= nil and card:FindFirstChild("IncomeDelta") ~= nil)
 		local strip = Components.CreateGraphicsProfileStrip(holder, "MEDIUM")
-		assertTrue(strip:FindFirstChild("ProfileBtn_LOW") ~= nil and strip:FindFirstChild("ProfileBtn_HIGH") ~= nil)
+		assertTrue(
+			strip:FindFirstChild("ProfileBtn_LOW") ~= nil and strip:FindFirstChild("ProfileBtn_HIGH") ~= nil
+		)
 	end)
 	test("V23-114: Theme defines BiomeColors, Spacing, TextSizes & MinTouchSize >= 48", function()
 		assertTrue(Theme.MinTouchSize >= 48)
 		assertTrue(Theme.BiomeColors.SolarSpire ~= nil and Theme.BiomeColors.VoidCaldera ~= nil)
 		assertTrue(Theme.Spacing.MD == 12 and Theme.TextSizes.Title == 22)
 	end)
-	test("V23-115: Tutorial retains 6 chapters, FirstFiveMinutes blueprint (5 windows) & 12 Panels invariant", function()
-		assertEq(#TutorialData.Chapters, 6)
-		assertEq(#TutorialData.FirstFiveMinutes, 5)
-		local foundVis = false
-		for _, sys in ipairs(TutorialData.Systems) do
-			if sys.Id == "visual_graphics_camera" then foundVis = true end
+	test(
+		"V23-115: Tutorial retains 6 chapters, FirstFiveMinutes blueprint (5 windows) & 12 Panels invariant",
+		function()
+			assertEq(#TutorialData.Chapters, 6)
+			assertEq(#TutorialData.FirstFiveMinutes, 5)
+			local foundVis = false
+			for _, sys in ipairs(TutorialData.Systems) do
+				if sys.Id == "visual_graphics_camera" then
+					foundVis = true
+				end
+			end
+			assertTrue(foundVis, "visual_graphics_camera guide missing")
+			assertTrue(type(PanelsController.GetRegisteredPanels) == "function")
 		end
-		assertTrue(foundVis, "visual_graphics_camera guide missing")
-		assertTrue(type(PanelsController.GetRegisteredPanels) == "function")
-	end)
+	)
 
 	print(`[v2.3.0-rc1 SUITE] {passed} PASSED, {failed} FAILED`)
 	if failed > 0 then

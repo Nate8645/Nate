@@ -182,7 +182,10 @@ function SocialService.LeaveParty(userId: number): (boolean, string)
 	return true, "Left party."
 end
 
-function SocialService.PreparePartyWorldTravel(leaderUserId: number, worldId: string): (boolean, { number }?, string)
+function SocialService.PreparePartyWorldTravel(
+	leaderUserId: number,
+	worldId: string
+): (boolean, { number }?, string)
 	local rec = SocialService.GetPartyForUser(leaderUserId)
 	if not rec then
 		return false, nil, "Create or join a party first."
@@ -202,7 +205,11 @@ function SocialService.PreparePartyWorldTravel(leaderUserId: number, worldId: st
 end
 
 --- Sends a safe, preset-enum interaction notification (ZERO unmoderated free-text chat!).
-function SocialService.SendPresetPing(sender: Player, pingKind: string, targetUserId: number?): (boolean, string)
+function SocialService.SendPresetPing(
+	sender: Player,
+	pingKind: string,
+	targetUserId: number?
+): (boolean, string)
 	local def = VALID_PINGS[pingKind]
 	if not def then
 		return false, "Unknown interaction ping."
@@ -221,7 +228,12 @@ function SocialService.SendPresetPing(sender: Player, pingKind: string, targetUs
 			if targetUserId == nil or other.UserId == targetUserId then
 				notified += 1
 				if callbacks.OnToast then
-					callbacks.OnToast(other.UserId, `{def.Emoji} Social Ping`, `{senderName} {def.Text}`, "info")
+					callbacks.OnToast(
+						other.UserId,
+						`{def.Emoji} Social Ping`,
+						`{senderName} {def.Text}`,
+						"info"
+					)
 				end
 			end
 		end
@@ -336,7 +348,8 @@ local coopObjectives: {
 		RewardShards: number,
 		ClaimedBy: { [number]: boolean },
 	},
-} = {}
+} =
+	{}
 local coopSeq = 0
 
 function SocialService.RegisterVerifiedInviteJoin(
@@ -352,8 +365,14 @@ function SocialService.RegisterVerifiedInviteJoin(
 	if inviterUid == inviteeUid then
 		return false, "Self-invites are not eligible", 0, 0
 	end
-	if type(inviteeAccountAgeDays) ~= "number" or inviteeAccountAgeDays < Constants.INVITE_ACCOUNT_MIN_AGE_DAYS then
-		return false, `Invited account must be at least {Constants.INVITE_ACCOUNT_MIN_AGE_DAYS} days old`, 0, 0
+	if
+		type(inviteeAccountAgeDays) ~= "number"
+		or inviteeAccountAgeDays < Constants.INVITE_ACCOUNT_MIN_AGE_DAYS
+	then
+		return false,
+			`Invited account must be at least {Constants.INVITE_ACCOUNT_MIN_AGE_DAYS} days old`,
+			0,
+			0
 	end
 	if type(inviteePlaytimeSec) ~= "number" or inviteePlaytimeSec < Constants.INVITE_MIN_PLAYTIME_SECONDS then
 		return false, `Invited friend must play at least {Constants.INVITE_MIN_PLAYTIME_SECONDS}s`, 0, 0
@@ -405,7 +424,11 @@ function SocialService.CreateCoopObjective(
 	return true, id
 end
 
-function SocialService.RecordCoopProgress(objectiveId: string, userId: number, delta: number): (boolean, number, boolean)
+function SocialService.RecordCoopProgress(
+	objectiveId: string,
+	userId: number,
+	delta: number
+): (boolean, number, boolean)
 	local obj = coopObjectives[objectiveId]
 	if not obj or type(delta) ~= "number" or delta <= 0 then
 		return false, 0, false

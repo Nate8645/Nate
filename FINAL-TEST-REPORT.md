@@ -1,5 +1,21 @@
 # FINAL TEST REPORT — STEAL & SURVIVE 2027 (`v3.0.0-rc5` — Premium Quality Edition (RC4 + RC5))
 
+## Finaler Offline-Testlauf `v3.0.0-rc6` (`2026-12-05`) — `EXIT_CODE=0`, **`0` SKIP**
+
+- **StyLua `2.6.0` (offiziell `JohnnyMorganz/StyLua`):** **`PASS`** (`0` Diffs, `0` SKIP!)
+- **Luau Bytecode Compile (`luau 0.748`):** **`101 / 101`** `.luau`-Dateien (`0` Syntaxfehler)
+- **Strict Typecheck (`luau-analyze --mode=strict`):** **`15 / 15`** pure strict Module inkl. `MeshAssetCatalog.luau` (`0` TypeErrors)
+- **Static Security & XML Forensic Audit:** `75` First-Party + `10` Vendor + **`85`** `.rbxlx`-Skripte → **`0` Fehler, `0` Warnungen**
+- **Kombinierte Luau-VM-Suite:** **`1.246 / 1.246 PASS (0 FAILED)`** (`V30` Launch Suite: `140/140`, inkl. `V30-121..140`)
+- **Khronos `gltf-validator` (`2.0.0-dev.3.10`):** **`124 / 124`** `.glb`-Dateien → **`0` Fehler, `0` Warnungen, `0` Infos, `0` Hints**
+- **WAV Audio Integrity:** **`36 / 36`** valide WAVs (`38,97 s`, `0` stumm/defekt)
+- **PBR Texture Integrity:** **`20 / 20`** valide Power-of-Two PNGs (`0` defekt)
+- **Open Cloud CLI Dry-Run (`roblox-open-cloud.py`):** `upload-assets` (`180` Assets), `publish-place` (`Saved`), `run-qa` → **`OK`**
+- **Asset Patcher (`apply-uploaded-assets.py --self-test`):** **`PASS`** (isolierte Temp-Kopien)
+- **Studio-Ops & Marketing-Ops:** **`PASS`** (`24` Tasks, `16` Checkpoints, `CHF 0`, `auto_publish=false`)
+- **Ehrlicher Hinweis:** Echte Roblox-Studio-Ausführung (`G09`), Multiplayer 2/4/8P (`G13`) & Hardware-FPS (`G18`) stehen noch aus (`studio_verified: false`). Siehe `FINAL-ACCEPTANCE-REPORT.md`.
+
+
 **Stand:** `2026-12-04` · **Pipeline:** `bash scripts/run-tests.sh` · **Runtime:** Echte `luau / luau-compile / luau-analyze` `0.748` CLI-Binaries + `python3`  
 **Wichtig:** Offline-Automatisierungstests **ersetzen keine** echten Roblox-Studio-Tests oder visuelle Freigabe (Section-2-Gate aktiv; Gates 16–23 stehen explizit auf `PENDING OWNER VERIFICATION`).
 

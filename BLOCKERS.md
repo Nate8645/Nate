@@ -1,5 +1,14 @@
 # RELEASE BLOCKERS — STEAL & SURVIVE 2027 (`v3.0.0-rc2`)
 
+## Aktueller Blocker-Stand `v3.0.0-rc6` (`2026-12-05`)
+
+Alle **technisch im Sandbox-Umfeld lösbaren** Aufgaben sind erledigt (`1.246/1.246 PASS`, `124/124` GLBs `0/0/0/0` Khronos-valide, `StyLua 2.6.0` clean, `5` Security-Härtungen, `Audio`/`VFX`/`UI`-Fixes). Es verbleiben ausschließlich **externe Abhängigkeiten** (siehe `FINAL-ACCEPTANCE-REPORT.md` & `studio/blockers.json`):
+1. **Kein Roblox Studio in Linux-Sandbox (`G09`/`G10`/`G11`/`G12`/`G13`):** Roblox Studio erfordert Windows/macOS mit GPU/GUI.
+2. **Kein Netzwerkzugriff auf `apis.roblox.com` & keine Owner-Authentifizierung (`G07`/`G08`/`G14`/`G17`):** Sandbox-Firewall blockiert `apis.roblox.com`; Upload der `180` Assets & Erstellung der `21` Creator-Hub-Produkte erfordern Owner-Account.
+3. **Keine Zielhardware / keine echten Spieler (`G18`/`G21`):** GT-1030-FPS-Messung & ~10-Spieler-Beta müssen real durchgeführt werden.
+4. **Owner-Publikationsfreigabe (`G23`):** Kein automatisches Live-Publish (`auto_publish_enabled: false`).
+
+
 **Maschinenlesbare Quelle:** `studio/blockers.json` · **Stand:** `2026-12-05`  
 **Öffentliche Veröffentlichung (`v3.0.0`) derzeit erlaubt?** **❌ NEIN** — es bestehen noch **`1 × P0`** und **`4 × P1`** offene Real-World-Verifikations-Blocker *(alle Code-/Test-/Security-Gates `1–15` sind `0` Fehler!)*.
 

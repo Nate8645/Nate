@@ -669,7 +669,9 @@ function EventService.EndEvent(bossDefeated: boolean?)
 			local pos = SecurityService.GetCharacterPosition(player)
 			if pos and pos.Y > Constants.SECRET_ISLAND_HEIGHT - 20 then
 				local char = player.Character
-				local hrp = if char then (char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart) else nil
+				local hrp = if char
+					then (char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart)
+					else nil
 				if char and hrp and hrp:IsA("BasePart") then
 					pcall(function()
 						local anyHrp: any = hrp
@@ -693,7 +695,11 @@ function EventService.EndEvent(bossDefeated: boolean?)
 				if def.Category == "CoopBoss" then
 					shouldReward = bossDefeated == true and (bossContributors[player.UserId] or 0) > 0
 				end
-				if shouldReward and instanceId and not EventService.TryClaimEventRewardSlot(instanceId, player.UserId) then
+				if
+					shouldReward
+					and instanceId
+					and not EventService.TryClaimEventRewardSlot(instanceId, player.UserId)
+				then
 					shouldReward = false
 				end
 

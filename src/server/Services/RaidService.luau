@@ -546,7 +546,8 @@ function RaidService.TryCompleteHeist(raider: Player): (boolean, string)
 		return false, "Profile missing."
 	end
 
-	local completedTxId = carryTxIds[raider.UserId] or EconomyLedgerService.GenerateTxId("raid_done", raider.UserId)
+	local completedTxId = carryTxIds[raider.UserId]
+		or EconomyLedgerService.GenerateTxId("raid_done", raider.UserId)
 	activeCarries[raider.UserId] = nil
 	releaseLocksForThief(raider.UserId, carry)
 	clearCarryVisual(raider.UserId)
@@ -637,7 +638,10 @@ function RaidService.StepActiveRaids(players: { Player })
 					if typeof(prevPos) ~= "Vector3" or ((tPos - (prevPos :: Vector3)).Magnitude >= 2.0) then
 						local prevSeq = vis:GetAttribute("ServerNetSeq")
 						vis:SetAttribute("TargetPos", tPos)
-						vis:SetAttribute("ServerNetSeq", (if type(prevSeq) == "number" then prevSeq else 0) + 1)
+						vis:SetAttribute(
+							"ServerNetSeq",
+							(if type(prevSeq) == "number" then prevSeq else 0) + 1
+						)
 					end
 				end
 
@@ -731,7 +735,12 @@ function RaidService.AbortRaidsAgainstVictim(victimUserId: number, reason: strin
 				callbacks.OnWalkSpeedRefresh(thief)
 			end
 			if callbacks.OnToast then
-				callbacks.OnToast(thiefId, "Heist Aborted", reason or "Target base is no longer raidable.", "warning")
+				callbacks.OnToast(
+					thiefId,
+					"Heist Aborted",
+					reason or "Target base is no longer raidable.",
+					"warning"
+				)
 			end
 			if callbacks.OnStateChanged then
 				callbacks.OnStateChanged(thiefId)

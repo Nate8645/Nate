@@ -52,7 +52,8 @@ return function(MockRoblox: any, SourceBundle: any): number
 	local Shared = RS:FindFirstChild("Shared")
 	local Config = Shared:FindFirstChild("Config")
 	local Services = SSS:FindFirstChild("Server"):FindFirstChild("Services")
-	local Controllers = SP:FindFirstChild("StarterPlayerScripts"):FindFirstChild("Client"):FindFirstChild("Controllers")
+	local Controllers =
+		SP:FindFirstChild("StarterPlayerScripts"):FindFirstChild("Client"):FindFirstChild("Controllers")
 
 	local Constants = rbx.require(Shared:FindFirstChild("Constants"))
 	local Localization = rbx.require(Config:FindFirstChild("Localization"))
@@ -74,8 +75,8 @@ return function(MockRoblox: any, SourceBundle: any): number
 	-- =========================================================================
 	-- GROUP A: Version & Phase 9 Constants (6 tests)
 	-- =========================================================================
-	test("V25-001: GAME_VERSION bumped to 3.0.0-rc5", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc5")
+	test("V25-001: GAME_VERSION bumped to 3.0.0-rc6", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc6")
 	end)
 	test("V25-002: Daily invite reward cap is strictly bounded (3/day)", function()
 		assertEq(Constants.INVITE_MAX_DAILY_REWARDS, 3)
@@ -103,22 +104,29 @@ return function(MockRoblox: any, SourceBundle: any): number
 		assertEq(#allKinds, 9)
 	end)
 	for i, kind in ipairs(allKinds) do
-		test(`V25-0{string.format("%02d", 7 + i)}: Highlight kind '{kind}' records cleanly & suggests opt-in capture`, function()
-			HighlightService.ResetForTesting()
-			local t = 100
-			HighlightService.SetClockForTesting(function() return t end)
-			local ok, rec = HighlightService.RecordHighlight(500 + i, "Tester", kind, "Test detail")
-			assertEq(ok, true)
-			assertTrue(rec ~= nil)
-			assertEq((rec :: any).Kind, kind)
-			assertEq((rec :: any).CaptureSuggested, true)
-			assertTrue(#(rec :: any).SoundKey > 0 and #(rec :: any).VfxKey > 0)
-		end)
+		test(
+			`V25-0{string.format("%02d", 7 + i)}: Highlight kind '{kind}' records cleanly & suggests opt-in capture`,
+			function()
+				HighlightService.ResetForTesting()
+				local t = 100
+				HighlightService.SetClockForTesting(function()
+					return t
+				end)
+				local ok, rec = HighlightService.RecordHighlight(500 + i, "Tester", kind, "Test detail")
+				assertEq(ok, true)
+				assertTrue(rec ~= nil)
+				assertEq((rec :: any).Kind, kind)
+				assertEq((rec :: any).CaptureSuggested, true)
+				assertTrue(#(rec :: any).SoundKey > 0 and #(rec :: any).VfxKey > 0)
+			end
+		)
 	end
 	test("V25-017: HighlightService enforces per-player cooldown rate limit", function()
 		HighlightService.ResetForTesting()
 		local t = 100
-		HighlightService.SetClockForTesting(function() return t end)
+		HighlightService.SetClockForTesting(function()
+			return t
+		end)
 		local ok1 = HighlightService.RecordHighlight(901, "Alpha", "LegendaryDiscovery", "Starfox")
 		assertEq(ok1, true)
 		local ok2 = HighlightService.RecordHighlight(901, "Alpha", "RareMutation", "Spam")
@@ -136,7 +144,12 @@ return function(MockRoblox: any, SourceBundle: any): number
 	end)
 	test("V25-019: HighlightService clamps DisplayName (32) & Detail (96) length", function()
 		HighlightService.ResetForTesting()
-		local ok, rec = HighlightService.RecordHighlight(903, string.rep("N", 80), "BaseDefenseVictory", string.rep("D", 200))
+		local ok, rec = HighlightService.RecordHighlight(
+			903,
+			string.rep("N", 80),
+			"BaseDefenseVictory",
+			string.rep("D", 200)
+		)
 		assertEq(ok, true)
 		assertTrue(#(rec :: any).DisplayName <= 32)
 		assertTrue(#(rec :: any).Detail <= 96)
@@ -150,7 +163,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	end)
 	test("V25-021: HighlightService fires onEmit callback safely even if handler throws", function()
 		HighlightService.ResetForTesting()
-		HighlightService.Init(function() error("boom") end)
+		HighlightService.Init(function()
+			error("boom")
+		end)
 		local ok = HighlightService.RecordHighlight(904, "Safe", "CoopBossVictory", "Void Titan")
 		assertEq(ok, true)
 	end)
@@ -228,7 +243,8 @@ return function(MockRoblox: any, SourceBundle: any): number
 		resetSocial()
 		local _, _, party = SocialService.CreateParty(mkP(401))
 		SocialService.JoinParty(mkP(402), assert(party).PartyId)
-		local ok, oid = SocialService.CreateCoopObjective(assert(party).PartyId, "coop2_duo_hunt", 6, 1600, 22)
+		local ok, oid =
+			SocialService.CreateCoopObjective(assert(party).PartyId, "coop2_duo_hunt", 6, 1600, 22)
 		assertEq(ok, true)
 		assertTrue(oid ~= nil)
 	end)
@@ -275,7 +291,8 @@ return function(MockRoblox: any, SourceBundle: any): number
 		SocialService.JoinParty(mkP(502), assert(party).PartyId)
 		SocialService.JoinParty(mkP(503), assert(party).PartyId)
 		SocialService.JoinParty(mkP(504), assert(party).PartyId)
-		local ok, oid = SocialService.CreateCoopObjective(assert(party).PartyId, "coop4_squad_boss", 4, 3500, 48)
+		local ok, oid =
+			SocialService.CreateCoopObjective(assert(party).PartyId, "coop4_squad_boss", 4, 3500, 48)
 		assertEq(ok, true)
 		for _, uid in ipairs({ 501, 502, 503, 504 }) do
 			SocialService.RecordCoopProgress(assert(oid), uid, 1)
@@ -308,19 +325,24 @@ return function(MockRoblox: any, SourceBundle: any): number
 		assertEq(#LiveEventCampaignService.GetTemplates(), 10)
 	end)
 	for i, tid in ipairs(expectedTemplates) do
-		test(`V25-0{string.format("%02d", 37 + i)}: Event template '{tid}' valid with FakeScarcity == false`, function()
-			local tpl = LiveEventCampaignService.GetTemplate(tid)
-			assertTrue(tpl ~= nil)
-			assertEq((tpl :: any).FakeScarcity, false)
-			assertTrue((tpl :: any).RequiredScore >= 1)
-			assertTrue((tpl :: any).RewardEnergy > 0 and (tpl :: any).RewardShards > 0)
-			assertTrue((tpl :: any).DefaultDurationHours >= 48)
-		end)
+		test(
+			`V25-0{string.format("%02d", 37 + i)}: Event template '{tid}' valid with FakeScarcity == false`,
+			function()
+				local tpl = LiveEventCampaignService.GetTemplate(tid)
+				assertTrue(tpl ~= nil)
+				assertEq((tpl :: any).FakeScarcity, false)
+				assertTrue((tpl :: any).RequiredScore >= 1)
+				assertTrue((tpl :: any).RewardEnergy > 0 and (tpl :: any).RewardShards > 0)
+				assertTrue((tpl :: any).DefaultDurationHours >= 48)
+			end
+		)
 	end
 	test("V25-048: Schedule, IsActive & UTC expiration work accurately", function()
 		LiveEventCampaignService.ResetForTesting()
 		local t = 1800000000
-		LiveEventCampaignService.SetClockForTesting(function() return t end)
+		LiveEventCampaignService.SetClockForTesting(function()
+			return t
+		end)
 		local ok = LiveEventCampaignService.ScheduleCampaign("legendary_rift_invasion", t, t + 3600)
 		assertEq(ok, true)
 		assertEq(LiveEventCampaignService.IsActive("legendary_rift_invasion"), true)
@@ -335,7 +357,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V25-050: Enforces concurrency cap of 3 simultaneous campaigns", function()
 		LiveEventCampaignService.ResetForTesting()
 		local t = 1800000000
-		LiveEventCampaignService.SetClockForTesting(function() return t end)
+		LiveEventCampaignService.SetClockForTesting(function()
+			return t
+		end)
 		assertEq(LiveEventCampaignService.ScheduleCampaign("legendary_rift_invasion", t, t + 1000), true)
 		assertEq(LiveEventCampaignService.ScheduleCampaign("golden_creature_festival", t, t + 1000), true)
 		assertEq(LiveEventCampaignService.ScheduleCampaign("frozen_dimension", t, t + 1000), true)
@@ -346,12 +370,18 @@ return function(MockRoblox: any, SourceBundle: any): number
 		DataService.Init()
 		LiveEventCampaignService.ResetForTesting()
 		local t = 1800000000
-		LiveEventCampaignService.SetClockForTesting(function() return t end)
+		LiveEventCampaignService.SetClockForTesting(function()
+			return t
+		end)
 		local p = rbx.addMockPlayer(85001, "EventHero")
 		local d = assert(DataService.LoadPlayerProfile(p)).Data
 		local e0, s0 = d.Energy, d.Shards
 		LiveEventCampaignService.ScheduleCampaign("mutation_festival", t, t + 7200)
-		assertEq(LiveEventCampaignService.ClaimReward(85001, "mutation_festival"), false, "incomplete score blocked")
+		assertEq(
+			LiveEventCampaignService.ClaimReward(85001, "mutation_festival"),
+			false,
+			"incomplete score blocked"
+		)
 		LiveEventCampaignService.RecordProgress(85001, "mutation_festival", 2)
 		local ok1 = LiveEventCampaignService.ClaimReward(85001, "mutation_festival")
 		assertEq(ok1, true)
@@ -363,7 +393,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V25-052: Clamps oversized single-call delta (<= 25) against exploit spoofing", function()
 		LiveEventCampaignService.ResetForTesting()
 		local t = 1800000000
-		LiveEventCampaignService.SetClockForTesting(function() return t end)
+		LiveEventCampaignService.SetClockForTesting(function()
+			return t
+		end)
 		LiveEventCampaignService.ScheduleCampaign("community_boss_battle", t, t + 7200)
 		local ok, score = LiveEventCampaignService.RecordProgress(85002, "community_boss_battle", 999999)
 		assertEq(ok, true)
@@ -372,7 +404,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V25-053: Rejects NaN / negative progress & expired window claims", function()
 		LiveEventCampaignService.ResetForTesting()
 		local t = 1800000000
-		LiveEventCampaignService.SetClockForTesting(function() return t end)
+		LiveEventCampaignService.SetClockForTesting(function()
+			return t
+		end)
 		LiveEventCampaignService.ScheduleCampaign("meteor_storm_global", t, t + 100)
 		assertEq(LiveEventCampaignService.RecordProgress(85003, "meteor_storm_global", -5), false)
 		assertEq(LiveEventCampaignService.RecordProgress(85003, "meteor_storm_global", 0 / 0), false)
@@ -384,7 +418,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 		DataService.Init()
 		LiveEventCampaignService.ResetForTesting()
 		local t = 1800000000
-		LiveEventCampaignService.SetClockForTesting(function() return t end)
+		LiveEventCampaignService.SetClockForTesting(function()
+			return t
+		end)
 		LiveEventCampaignService.ScheduleCampaign("creator_celebration", t, t + 1000)
 		LiveEventCampaignService.RecordProgress(85999, "creator_celebration", 2)
 		assertEq(LiveEventCampaignService.ClaimReward(85999, "creator_celebration"), false)
@@ -392,7 +428,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V25-055: EndCampaign cleanly removes active event & frees slot", function()
 		LiveEventCampaignService.ResetForTesting()
 		local t = 1800000000
-		LiveEventCampaignService.SetClockForTesting(function() return t end)
+		LiveEventCampaignService.SetClockForTesting(function()
+			return t
+		end)
 		LiveEventCampaignService.ScheduleCampaign("secret_portal_weekend", t, t + 1000)
 		LiveEventCampaignService.EndCampaign("secret_portal_weekend")
 		assertEq(LiveEventCampaignService.IsActive("secret_portal_weekend"), false)
@@ -404,7 +442,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V25-057: GlobalScore sums across multiple independent participants", function()
 		LiveEventCampaignService.ResetForTesting()
 		local t = 1800000000
-		LiveEventCampaignService.SetClockForTesting(function() return t end)
+		LiveEventCampaignService.SetClockForTesting(function()
+			return t
+		end)
 		LiveEventCampaignService.ScheduleCampaign("global_collection_challenge", t, t + 1000)
 		LiveEventCampaignService.RecordProgress(1, "global_collection_challenge", 5)
 		LiveEventCampaignService.RecordProgress(2, "global_collection_challenge", 7)
@@ -413,7 +453,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V25-058: Future scheduled campaign stays inactive until StartUtc", function()
 		LiveEventCampaignService.ResetForTesting()
 		local t = 1800000000
-		LiveEventCampaignService.SetClockForTesting(function() return t end)
+		LiveEventCampaignService.SetClockForTesting(function()
+			return t
+		end)
 		LiveEventCampaignService.ScheduleCampaign("galactic_treasure_hunt", t + 500, t + 1500)
 		assertEq(LiveEventCampaignService.IsActive("galactic_treasure_hunt"), false)
 	end)
@@ -426,13 +468,16 @@ return function(MockRoblox: any, SourceBundle: any): number
 		assertEq(#Localization.SupportedOrder, 13)
 	end)
 	for i, code in ipairs(required13) do
-		test(`V25-0{string.format("%02d", 59 + i)}: Locale '{code}' has complete base + Phase 9 growth strings`, function()
-			assertEq(Localization.IsSupported(code), true)
-			for _, k in ipairs(Localization.GetAllKeys()) do
-				local val = Localization.T(code, k)
-				assertTrue(type(val) == "string" and #val > 0 and val ~= k, `missing {code}.{k}`)
+		test(
+			`V25-0{string.format("%02d", 59 + i)}: Locale '{code}' has complete base + Phase 9 growth strings`,
+			function()
+				assertEq(Localization.IsSupported(code), true)
+				for _, k in ipairs(Localization.GetAllKeys()) do
+					local val = Localization.T(code, k)
+					assertTrue(type(val) == "string" and #val > 0 and val ~= k, `missing {code}.{k}`)
+				end
 			end
-		end)
+		)
 	end
 	test("V25-073: Polish 'pl-pl' resolves to 'pl' & translates social_invite", function()
 		assertEq(Localization.ResolveRobloxLocale("pl-pl"), "pl")
@@ -480,13 +525,16 @@ return function(MockRoblox: any, SourceBundle: any): number
 		assertEq(ok, true, err)
 	end)
 	for i, exp in ipairs(GrowthExperiments.All) do
-		test(`V25-0{string.format("%02d", 81 + i)}: Experiment '{exp.Id}' returns 'control' when inactive & valid hash when testing`, function()
-			assertEq(exp.EnabledInProduction, false)
-			assertEq(exp.ManipulatesSpending, false)
-			assertEq(GrowthExperiments.AssignVariant(123456, exp.Id), "control")
-			local vTest = GrowthExperiments.AssignVariant(123456, exp.Id, true)
-			assertTrue(table.find(exp.Variants, vTest) ~= nil)
-		end)
+		test(
+			`V25-0{string.format("%02d", 81 + i)}: Experiment '{exp.Id}' returns 'control' when inactive & valid hash when testing`,
+			function()
+				assertEq(exp.EnabledInProduction, false)
+				assertEq(exp.ManipulatesSpending, false)
+				assertEq(GrowthExperiments.AssignVariant(123456, exp.Id), "control")
+				local vTest = GrowthExperiments.AssignVariant(123456, exp.Id, true)
+				assertTrue(table.find(exp.Variants, vTest) ~= nil)
+			end
+		)
 	end
 	test("V25-089: FNV-1a assignment is 100% deterministic across repeat calls", function()
 		local v1 = GrowthExperiments.AssignVariant(987654321, "exp_objective_clarity_v1", true)
@@ -519,21 +567,33 @@ return function(MockRoblox: any, SourceBundle: any): number
 		local ok, err = RetentionGoals.ValidateAllFreeAndFair()
 		assertEq(ok, true, err)
 	end)
-	for i, cad in ipairs({ "Weekly", "Monthly", "Career", "Exploration", "Evolution", "Base", "Coop2P", "Coop4P" }) do
+	for i, cad in ipairs({
+		"Weekly",
+		"Monthly",
+		"Career",
+		"Exploration",
+		"Evolution",
+		"Base",
+		"Coop2P",
+		"Coop4P",
+	}) do
 		test(`V25-0{string.format("%02d", 94 + i)}: Cadence '{cad}' contains >= 1 free goal`, function()
 			local list = RetentionGoals.GetByCadence(cad :: any)
 			assertTrue(#list >= 1)
 		end)
 	end
-	test("V25-103: FirstSessionFunnel defines 5 monotonic windows (10s -> 60s -> 5m -> 15m -> 30m)", function()
-		local f = RetentionGoals.FirstSessionFunnel
-		assertEq(#f, 5)
-		assertEq(f[1].TargetMaxSeconds, 10)
-		assertEq(f[2].TargetMaxSeconds, 60)
-		assertEq(f[3].TargetMaxSeconds, 300)
-		assertEq(f[4].TargetMaxSeconds, 900)
-		assertEq(f[5].TargetMaxSeconds, 1800)
-	end)
+	test(
+		"V25-103: FirstSessionFunnel defines 5 monotonic windows (10s -> 60s -> 5m -> 15m -> 30m)",
+		function()
+			local f = RetentionGoals.FirstSessionFunnel
+			assertEq(#f, 5)
+			assertEq(f[1].TargetMaxSeconds, 10)
+			assertEq(f[2].TargetMaxSeconds, 60)
+			assertEq(f[3].TargetMaxSeconds, 300)
+			assertEq(f[4].TargetMaxSeconds, 900)
+			assertEq(f[5].TargetMaxSeconds, 1800)
+		end
+	)
 
 	-- =========================================================================
 	-- GROUP H: Growth Analytics & June 2026 Discovery Signals (10 tests)
@@ -555,7 +615,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V25-106: Tracks <60s and 61-180s first-play bounce rates (June 2026 signal)", function()
 		RevenueAnalyticsService.ResetForTesting()
 		local t = 1800000000
-		RevenueAnalyticsService.SetClockForTesting(function() return t end)
+		RevenueAnalyticsService.SetClockForTesting(function()
+			return t
+		end)
 		RevenueAnalyticsService.RecordPlayerJoin(1, false)
 		t += 30
 		RevenueAnalyticsService.RecordPlayerLeave(1) -- <60s bounce
@@ -683,21 +745,26 @@ return function(MockRoblox: any, SourceBundle: any): number
 	end)
 	test("V25-123: Regression — all 15 visual base themes preserved", function()
 		local n = 0
-		for _ in pairs(Upgrades.Themes) do n += 1 end
+		for _ in pairs(Upgrades.Themes) do
+			n += 1
+		end
 		assertEq(n, 15)
 	end)
 	test("V25-124: Regression — ethical retention still forbids paid streak repair", function()
 		assertEq(RetentionService.HasPaidStreakRepair(), false)
 	end)
-	test("V25-125: Performance — 10,000 deterministic experiment hash assignments complete < 250ms", function()
-		local t0 = os.clock()
-		for u = 1, 10000 do
-			GrowthExperiments.AssignVariant(u, "exp_objective_clarity_v1", true)
+	test(
+		"V25-125: Performance — 10,000 deterministic experiment hash assignments complete < 250ms",
+		function()
+			local t0 = os.clock()
+			for u = 1, 10000 do
+				GrowthExperiments.AssignVariant(u, "exp_objective_clarity_v1", true)
+			end
+			local elapsedMs = (os.clock() - t0) * 1000
+			print(string.format("    [BENCH] 10,000 FNV-1a experiment assignments = %.2f ms", elapsedMs))
+			assertTrue(elapsedMs < 250, `too slow: {elapsedMs} ms`)
 		end
-		local elapsedMs = (os.clock() - t0) * 1000
-		print(string.format("    [BENCH] 10,000 FNV-1a experiment assignments = %.2f ms", elapsedMs))
-		assertTrue(elapsedMs < 250, `too slow: {elapsedMs} ms`)
-	end)
+	)
 
 	print(string.format("[V25 GROWTH SUITE] %d passed, %d failed", passed, failed))
 	if failed > 0 then

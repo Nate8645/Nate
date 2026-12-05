@@ -18,7 +18,14 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
 
-export type AssetKind = "Energy" | "Shards" | "CosmeticPrisms" | "VaultEnergy" | "Resource" | "Creature" | "Cosmetic"
+export type AssetKind =
+	"Energy"
+	| "Shards"
+	| "CosmeticPrisms"
+	| "VaultEnergy"
+	| "Resource"
+	| "Creature"
+	| "Cosmetic"
 export type Direction = "CREDIT" | "DEBIT" | "TRANSFER" | "ROLLBACK"
 
 export type LedgerEntry = {
@@ -270,7 +277,8 @@ function EconomyLedgerService.ApplyCredit(
 		return false, current, "Balance at maximum ceiling"
 	end
 	container[fieldName] = nextBal
-	local ok, err = EconomyLedgerService.Record(txId, userId, fieldName, "CREDIT", actualDelta, nextBal, reason, meta)
+	local ok, err =
+		EconomyLedgerService.Record(txId, userId, fieldName, "CREDIT", actualDelta, nextBal, reason, meta)
 	if not ok then
 		container[fieldName] = current
 		return false, current, err
@@ -312,7 +320,8 @@ function EconomyLedgerService.ApplyDebit(
 	end
 	local nextBal = current - whole
 	container[fieldName] = nextBal
-	local ok, err = EconomyLedgerService.Record(txId, userId, fieldName, "DEBIT", whole, nextBal, reason, meta)
+	local ok, err =
+		EconomyLedgerService.Record(txId, userId, fieldName, "DEBIT", whole, nextBal, reason, meta)
 	if not ok then
 		container[fieldName] = current
 		return false, current, err

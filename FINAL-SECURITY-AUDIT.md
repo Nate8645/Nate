@@ -1,5 +1,17 @@
 # FINAL SECURITY AUDIT — STEAL & SURVIVE 2027 (`v3.0.0-final-rc`)
 
+## Update `v3.0.0-rc6` (`2026-12-05`) — 5 Reale Schwachstellen Entdeckt & Geschlossen
+
+- **Static & Packaged XML Audit:** `75` First-Party + `10` Vendor `.luau`-Dateien (`+56` Remote-Keys, `12` Client-Controller) sowie **`85` eingebettete Skripte in `StealAndSurvive2027.rbxlx`** → **`0` Fehler, `0` Warnungen**.
+- **Geschlossene Funde (`rc6`):**
+  1. `CollectVault` Nil-Character-Distanz-Bypass (`src/server/init.server.luau`) → erfordert jetzt gültige `Character`-Position (`<= 44` Studs).
+  2. `AttackBoss` Nil-Character-Distanz-Bypass (`src/server/init.server.luau`) → erfordert jetzt gültige `Character`-Position (`<= 75` Studs).
+  3. `WorldTeleport` Heist-Loot-Flucht (`src/server/init.server.luau`) → blockiert Teleport beim Tragen von Raid-Loot oder wilder Kreatur.
+  4. `TriggerEmote` ungefilterter Client-String-Broadcast (`src/server/init.server.luau`) → strikte Enum-Allowlist (`wave`/`cheer`/`dance`/`sparkle`/`flex`/`sit`/`gg`).
+  5. `10` fehlende explizite Token-Bucket-Regeln (`SecurityService.luau`) → u. a. `RestorePurchases` (`MaxTokens=2, Refill=0.05/s` zum Schutz der `MarketplaceService`-Quota), `FastTravelBiome` (`3 / 0.35s`), `ChallengePvpDuel` (`2 / 0.1s`).
+- **Bestätigt clean:** `ClanService` nutzt `TextService:FilterStringAsync` (Fail-Closed im Live-Place); keine `loadstring`/`getfenv`/`setfenv`/numerischen `require()`/`HttpGet`/hardcodierten Secrets/Fake-`rbxassetid://`-IDs; `Monetization.HAS_PAID_RANDOM_ITEMS == false`; `DataService` isoliert Studio-Saves & repariert NaN/Overflow inkl. 4 Audio-Kanälen.
+
+
 **Datum:** `2026-12-05` · **Umfang:** Gesamter Quellcode (`src/`), vendored Bibliotheken (`Vendor/`), exportiertes Place-XML (`releases/StealAndSurvive2027.rbxlx`), Marketing-Daten (`marketing/`), Studio-State (`studio/`)
 
 ---

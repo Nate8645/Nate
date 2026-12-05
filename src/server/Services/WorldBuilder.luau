@@ -86,9 +86,7 @@ local PLOT_ACCENTS = {
 }
 
 local function accentMat(): Enum.Material
-	return if Constants.DEFAULT_PULSING_NEON_ENABLED
-		then Enum.Material.Neon
-		else Enum.Material.SmoothPlastic
+	return if Constants.DEFAULT_PULSING_NEON_ENABLED then Enum.Material.Neon else Enum.Material.SmoothPlastic
 end
 
 local function makePart(
@@ -320,9 +318,36 @@ local function buildCentralNexus(parent: Folder)
 
 	-- 3 cleanly stepped concentric Nexus plaza tiers in warm ivory Marble & Cobblestone (>= 0.45 studs separation!)
 	local tiers = {
-		{ d = 112, bottomY = 0.00, h = 0.50, color = Color3.fromRGB(234, 228, 216), mat = Enum.Material.Cobblestone, curb = Color3.fromRGB(240, 194, 68), segs = 24, skipRoads = true },
-		{ d = 54, bottomY = 0.50, h = 0.45, color = Color3.fromRGB(242, 238, 228), mat = Enum.Material.Marble, curb = Color3.fromRGB(48, 192, 224), segs = 16, skipRoads = false },
-		{ d = 24, bottomY = 0.95, h = 0.45, color = Color3.fromRGB(248, 246, 238), mat = Enum.Material.Marble, curb = Color3.fromRGB(244, 198, 72), segs = 12, skipRoads = false },
+		{
+			d = 112,
+			bottomY = 0.00,
+			h = 0.50,
+			color = Color3.fromRGB(234, 228, 216),
+			mat = Enum.Material.Cobblestone,
+			curb = Color3.fromRGB(240, 194, 68),
+			segs = 24,
+			skipRoads = true,
+		},
+		{
+			d = 54,
+			bottomY = 0.50,
+			h = 0.45,
+			color = Color3.fromRGB(242, 238, 228),
+			mat = Enum.Material.Marble,
+			curb = Color3.fromRGB(48, 192, 224),
+			segs = 16,
+			skipRoads = false,
+		},
+		{
+			d = 24,
+			bottomY = 0.95,
+			h = 0.45,
+			color = Color3.fromRGB(248, 246, 238),
+			mat = Enum.Material.Marble,
+			curb = Color3.fromRGB(244, 198, 72),
+			segs = 12,
+			skipRoads = false,
+		},
 	}
 	for i, tier in ipairs(tiers) do
 		makePart(
@@ -395,9 +420,33 @@ local function buildCentralNexus(parent: Folder)
 
 	-- Elevated Nexus orbital centerpiece accents (clean opaque/matte markers; NO giant ForceField scanline discs!)
 	local orbitalSpecs = {
-		{ name = "AstrolabeOuter", w = 18, y = 38, tiltX = 18, tiltZ = 14, speed = 0.45, color = Color3.fromRGB(56, 212, 242) },
-		{ name = "AstrolabeMid", w = 13, y = 44, tiltX = -24, tiltZ = 18, speed = -0.72, color = Color3.fromRGB(196, 98, 238) },
-		{ name = "AstrolabeInner", w = 8, y = 49, tiltX = 14, tiltZ = -28, speed = 1.05, color = Color3.fromRGB(242, 206, 92) },
+		{
+			name = "AstrolabeOuter",
+			w = 18,
+			y = 38,
+			tiltX = 18,
+			tiltZ = 14,
+			speed = 0.45,
+			color = Color3.fromRGB(56, 212, 242),
+		},
+		{
+			name = "AstrolabeMid",
+			w = 13,
+			y = 44,
+			tiltX = -24,
+			tiltZ = 18,
+			speed = -0.72,
+			color = Color3.fromRGB(196, 98, 238),
+		},
+		{
+			name = "AstrolabeInner",
+			w = 8,
+			y = 49,
+			tiltX = 14,
+			tiltZ = -28,
+			speed = 1.05,
+			color = Color3.fromRGB(242, 206, 92),
+		},
 	}
 	for _, spec in ipairs(orbitalSpecs) do
 		local ring = makePart(
@@ -725,7 +774,8 @@ local function buildBiomes(parent: Folder)
 				folder,
 				"CryoAuroraRing",
 				Vector3.new(0.65, 11.0, 1.2),
-				CFrame.new(b.Center.X, baseTop + 21.5, b.Center.Z) * CFrame.Angles(math.rad(12), 0, math.rad(90)),
+				CFrame.new(b.Center.X, baseTop + 21.5, b.Center.Z)
+					* CFrame.Angles(math.rad(12), 0, math.rad(90)),
 				Color3.fromRGB(112, 232, 224),
 				accentMat(),
 				Enum.PartType.Block,
@@ -795,7 +845,8 @@ local function buildBiomes(parent: Folder)
 				folder,
 				"VoidOrbital",
 				Vector3.new(0.65, 11.0, 1.2),
-				CFrame.new(b.Center.X, baseTop + 12.5, b.Center.Z) * CFrame.Angles(math.rad(-18), 0, math.rad(90)),
+				CFrame.new(b.Center.X, baseTop + 12.5, b.Center.Z)
+					* CFrame.Angles(math.rad(-18), 0, math.rad(90)),
 				Color3.fromRGB(208, 96, 240),
 				accentMat(),
 				Enum.PartType.Block,
@@ -1282,10 +1333,30 @@ local function buildAnimatedWorldPortalsAndPvpRing(root: Folder)
 	-- (7.5 studs outside NexusRing_1 r=56, 8.5 studs inside Biome pad edge r=72 -> ZERO overlap!)
 	local portalR = 63.5
 	local portals = {
-		{ Id = "solar_kingdom", Label = "SOLAR KINGDOM", Angle = BIOME_ANGLES.SolarSpire, Color = Color3.fromRGB(242, 186, 56) },
-		{ Id = "frozen_empire", Label = "FROZEN EMPIRE", Angle = BIOME_ANGLES.CryoVault, Color = Color3.fromRGB(118, 222, 242) },
-		{ Id = "crystal_forest", Label = "CRYSTAL FOREST", Angle = BIOME_ANGLES.VerdantDome, Color = Color3.fromRGB(76, 220, 152) },
-		{ Id = "secret_void_dimension", Label = "VOID & WORLDS", Angle = BIOME_ANGLES.VoidCaldera, Color = Color3.fromRGB(184, 88, 238) },
+		{
+			Id = "solar_kingdom",
+			Label = "SOLAR KINGDOM",
+			Angle = BIOME_ANGLES.SolarSpire,
+			Color = Color3.fromRGB(242, 186, 56),
+		},
+		{
+			Id = "frozen_empire",
+			Label = "FROZEN EMPIRE",
+			Angle = BIOME_ANGLES.CryoVault,
+			Color = Color3.fromRGB(118, 222, 242),
+		},
+		{
+			Id = "crystal_forest",
+			Label = "CRYSTAL FOREST",
+			Angle = BIOME_ANGLES.VerdantDome,
+			Color = Color3.fromRGB(76, 220, 152),
+		},
+		{
+			Id = "secret_void_dimension",
+			Label = "VOID & WORLDS",
+			Angle = BIOME_ANGLES.VoidCaldera,
+			Color = Color3.fromRGB(184, 88, 238),
+		},
 	}
 	for _, p in ipairs(portals) do
 		local pos = polarXZ(p.Angle, portalR, 0)
@@ -1547,7 +1618,9 @@ function WorldBuilder.GetSafeSpawnCFrame(): CFrame
 end
 
 function WorldBuilder.IsBuilt(): boolean
-	return worldRoot ~= nil and worldRoot.Parent == workspace and #plotAnchors == Constants.MAX_PLAYERS_PER_SERVER
+	return worldRoot ~= nil
+		and worldRoot.Parent == workspace
+		and #plotAnchors == Constants.MAX_PLAYERS_PER_SERVER
 end
 
 function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) -> ())?): Folder

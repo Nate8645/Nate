@@ -1291,27 +1291,30 @@ return function(MockRoblox, SourceBundle)
 	suite("14. Phase 2 — Monetization 2.0, Prestige 2.0 & NextGoal")
 	-- ============================================================
 
-	test("Monetization 2.0/4.0 catalog: 8 passes + 13 dev products, zero IDs, zero P2W, zero random", function()
-		assertEq(#MonetizationConfig.GamePassOrder, 8, "8 game passes")
-		assertEq(#MonetizationConfig.DevProductOrder, 13, "13 dev products")
-		for _, k in ipairs(MonetizationConfig.GamePassOrder) do
-			local gp = MonetizationConfig.GamePasses[k]
-			assertEq(gp.GamePassId, 0, `{k} ID must remain 0 until Creator Dashboard`)
-			assertEq(MonetizationConfig.IsConfiguredPass(k), false)
-			assert(
-				gp.Category == "Cosmetic" or gp.Category == "VIP" or gp.Category == "Social",
-				`{k} category is fair non-P2W`
-			)
-			assert(gp.SuggestedRobuxPrice >= 25 and gp.SuggestedRobuxPrice <= 599)
+	test(
+		"Monetization 2.0/4.0 catalog: 8 passes + 13 dev products, zero IDs, zero P2W, zero random",
+		function()
+			assertEq(#MonetizationConfig.GamePassOrder, 8, "8 game passes")
+			assertEq(#MonetizationConfig.DevProductOrder, 13, "13 dev products")
+			for _, k in ipairs(MonetizationConfig.GamePassOrder) do
+				local gp = MonetizationConfig.GamePasses[k]
+				assertEq(gp.GamePassId, 0, `{k} ID must remain 0 until Creator Dashboard`)
+				assertEq(MonetizationConfig.IsConfiguredPass(k), false)
+				assert(
+					gp.Category == "Cosmetic" or gp.Category == "VIP" or gp.Category == "Social",
+					`{k} category is fair non-P2W`
+				)
+				assert(gp.SuggestedRobuxPrice >= 25 and gp.SuggestedRobuxPrice <= 599)
+			end
+			for _, k in ipairs(MonetizationConfig.DevProductOrder) do
+				local dp = MonetizationConfig.DevProducts[k]
+				assertEq(dp.ProductId, 0, `{k} ID must remain 0 until Creator Dashboard`)
+				assertEq(MonetizationConfig.IsConfiguredProduct(k), false)
+				assert(dp.Category ~= "Gacha" and dp.Category ~= "Lootbox")
+				assert(dp.SuggestedRobuxPrice >= 25 and dp.SuggestedRobuxPrice <= 999)
+			end
 		end
-		for _, k in ipairs(MonetizationConfig.DevProductOrder) do
-			local dp = MonetizationConfig.DevProducts[k]
-			assertEq(dp.ProductId, 0, `{k} ID must remain 0 until Creator Dashboard`)
-			assertEq(MonetizationConfig.IsConfiguredProduct(k), false)
-			assert(dp.Category ~= "Gacha" and dp.Category ~= "Lootbox")
-			assert(dp.SuggestedRobuxPrice >= 25 and dp.SuggestedRobuxPrice <= 999)
-		end
-	end)
+	)
 
 	test(
 		"Monetization 2.0: SUPPORTER_BUNDLE & BASE_AUDIO_RADIO grants + prism_palace theme unlock",

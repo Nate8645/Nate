@@ -322,7 +322,7 @@ local function buildSurroundingTerrain()
 				local bx = ca * 224 - sa * along
 				local bz = sa * 224 + ca * along
 				local r = 20 + (math.abs(i) % 2) * 8
-				local mat = if (i % 2 == 0) then Enum.Material.Sand else Enum.Material.Rock
+				local mat = if i % 2 == 0 then Enum.Material.Sand else Enum.Material.Rock
 				terrain:FillBall(Vector3.new(bx, -14, bz), r, mat)
 				ops += 1
 			end
@@ -459,44 +459,202 @@ local function buildStylizedTree(
 		local trunkR = 0.78 * scale
 		local barkCol = Color3.fromRGB(118, 82, 54)
 		-- Root mound (rounded Ball resting snugly on grass)
-		makeBall(folder, "RootMound", 3.1 * scale, pos + Vector3.new(0, 0.35 * scale, 0), barkCol, Enum.Material.Wood, false, false, Vector3.new(1.15, 0.42, 1.15))
+		makeBall(
+			folder,
+			"RootMound",
+			3.1 * scale,
+			pos + Vector3.new(0, 0.35 * scale, 0),
+			barkCol,
+			Enum.Material.Wood,
+			false,
+			false,
+			Vector3.new(1.15, 0.42, 1.15)
+		)
 		-- Trunk cylinder starting strictly at ground Y
-		makeCyl(folder, "Trunk", trunkR, trunkH, baseCF * CFrame.new(0, trunkH * 0.5, 0), barkCol, Enum.Material.Wood, true, true)
+		makeCyl(
+			folder,
+			"Trunk",
+			trunkR,
+			trunkH,
+			baseCF * CFrame.new(0, trunkH * 0.5, 0),
+			barkCol,
+			Enum.Material.Wood,
+			true,
+			true
+		)
 		local cDeep = if style == "sakura" then Color3.fromRGB(228, 126, 162) else Color3.fromRGB(52, 146, 84)
 		local cMid = if style == "sakura" then Color3.fromRGB(248, 166, 198) else Color3.fromRGB(84, 188, 102)
 		local cHi = if style == "sakura" then Color3.fromRGB(255, 212, 228) else Color3.fromRGB(134, 218, 118)
 		local topY = pos.Y + trunkH
-		makeBall(folder, "CanopyCore", 6.8 * scale, Vector3.new(pos.X, topY + 1.8 * scale, pos.Z), cDeep, Enum.Material.LeafyGrass, false, true, Vector3.new(1.12, 0.90, 1.12))
-		makeBall(folder, "CanopyL", 5.2 * scale, (baseCF * CFrame.new(-2.8 * scale, trunkH + 1.1 * scale, 0.9 * scale)).Position, cMid, Enum.Material.LeafyGrass, false, false)
-		makeBall(folder, "CanopyR", 5.0 * scale, (baseCF * CFrame.new(2.7 * scale, trunkH + 1.4 * scale, -0.8 * scale)).Position, cMid, Enum.Material.LeafyGrass, false, false)
-		makeBall(folder, "CanopyF", 4.6 * scale, (baseCF * CFrame.new(0.4 * scale, trunkH + 0.9 * scale, 2.7 * scale)).Position, cMid, Enum.Material.LeafyGrass, false, false)
-		makeBall(folder, "CanopyB", 4.5 * scale, (baseCF * CFrame.new(-0.5 * scale, trunkH + 1.5 * scale, -2.6 * scale)).Position, cDeep, Enum.Material.LeafyGrass, false, false)
-		makeBall(folder, "CanopyCrown", 4.8 * scale, (baseCF * CFrame.new(0.4 * scale, trunkH + 3.9 * scale, 0.4 * scale)).Position, cHi, Enum.Material.LeafyGrass, false, false, Vector3.new(1.08, 0.85, 1.08))
+		makeBall(
+			folder,
+			"CanopyCore",
+			6.8 * scale,
+			Vector3.new(pos.X, topY + 1.8 * scale, pos.Z),
+			cDeep,
+			Enum.Material.LeafyGrass,
+			false,
+			true,
+			Vector3.new(1.12, 0.90, 1.12)
+		)
+		makeBall(
+			folder,
+			"CanopyL",
+			5.2 * scale,
+			(baseCF * CFrame.new(-2.8 * scale, trunkH + 1.1 * scale, 0.9 * scale)).Position,
+			cMid,
+			Enum.Material.LeafyGrass,
+			false,
+			false
+		)
+		makeBall(
+			folder,
+			"CanopyR",
+			5.0 * scale,
+			(baseCF * CFrame.new(2.7 * scale, trunkH + 1.4 * scale, -0.8 * scale)).Position,
+			cMid,
+			Enum.Material.LeafyGrass,
+			false,
+			false
+		)
+		makeBall(
+			folder,
+			"CanopyF",
+			4.6 * scale,
+			(baseCF * CFrame.new(0.4 * scale, trunkH + 0.9 * scale, 2.7 * scale)).Position,
+			cMid,
+			Enum.Material.LeafyGrass,
+			false,
+			false
+		)
+		makeBall(
+			folder,
+			"CanopyB",
+			4.5 * scale,
+			(baseCF * CFrame.new(-0.5 * scale, trunkH + 1.5 * scale, -2.6 * scale)).Position,
+			cDeep,
+			Enum.Material.LeafyGrass,
+			false,
+			false
+		)
+		makeBall(
+			folder,
+			"CanopyCrown",
+			4.8 * scale,
+			(baseCF * CFrame.new(0.4 * scale, trunkH + 3.9 * scale, 0.4 * scale)).Position,
+			cHi,
+			Enum.Material.LeafyGrass,
+			false,
+			false,
+			Vector3.new(1.08, 0.85, 1.08)
+		)
 		-- Tiny blossom / sunlit fruit accents
-		local blCol = if style == "sakura" then Color3.fromRGB(255, 244, 248) else Color3.fromRGB(248, 212, 74)
-		makeBall(folder, "Accent1", 0.95 * scale, (baseCF * CFrame.new(-3.2 * scale, trunkH + 1.9 * scale, 2.2 * scale)).Position, blCol, Enum.Material.SmoothPlastic, false, false)
-		makeBall(folder, "Accent2", 0.85 * scale, (baseCF * CFrame.new(3.0 * scale, trunkH + 2.2 * scale, 1.4 * scale)).Position, blCol, Enum.Material.SmoothPlastic, false, false)
+		local blCol = if style == "sakura"
+			then Color3.fromRGB(255, 244, 248)
+			else Color3.fromRGB(248, 212, 74)
+		makeBall(
+			folder,
+			"Accent1",
+			0.95 * scale,
+			(baseCF * CFrame.new(-3.2 * scale, trunkH + 1.9 * scale, 2.2 * scale)).Position,
+			blCol,
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
+		makeBall(
+			folder,
+			"Accent2",
+			0.85 * scale,
+			(baseCF * CFrame.new(3.0 * scale, trunkH + 2.2 * scale, 1.4 * scale)).Position,
+			blCol,
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
 	elseif style == "palm" then
 		-- Slender desert oasis palm with slightly flared base + radiating arched fronds
 		local trunkH = 10.6 * scale
-		makeBall(folder, "SandMound", 3.4 * scale, pos + Vector3.new(0, 0.30 * scale, 0), Color3.fromRGB(224, 182, 112), Enum.Material.Sand, false, false, Vector3.new(1.2, 0.36, 1.2))
-		makeCyl(folder, "Trunk", 0.62 * scale, trunkH, baseCF * CFrame.new(0, trunkH * 0.5, 0), Color3.fromRGB(142, 98, 56), Enum.Material.WoodPlanks, true, true)
+		makeBall(
+			folder,
+			"SandMound",
+			3.4 * scale,
+			pos + Vector3.new(0, 0.30 * scale, 0),
+			Color3.fromRGB(224, 182, 112),
+			Enum.Material.Sand,
+			false,
+			false,
+			Vector3.new(1.2, 0.36, 1.2)
+		)
+		makeCyl(
+			folder,
+			"Trunk",
+			0.62 * scale,
+			trunkH,
+			baseCF * CFrame.new(0, trunkH * 0.5, 0),
+			Color3.fromRGB(142, 98, 56),
+			Enum.Material.WoodPlanks,
+			true,
+			true
+		)
 		local crownY = pos.Y + trunkH
 		for k = 0, 5 do
 			local a = math.rad(yawDeg + k * 60)
 			local dx, dz = math.cos(a), math.sin(a)
 			local fCol = if k % 2 == 0 then Color3.fromRGB(76, 178, 88) else Color3.fromRGB(118, 204, 96)
-			makeBall(folder, `Frond_{k}`, 4.6 * scale, Vector3.new(pos.X + dx * 3.1 * scale, crownY + 0.5 * scale, pos.Z + dz * 3.1 * scale), fCol, Enum.Material.Grass, false, true, Vector3.new(1.25, 0.28, 1.25))
+			makeBall(
+				folder,
+				`Frond_{k}`,
+				4.6 * scale,
+				Vector3.new(pos.X + dx * 3.1 * scale, crownY + 0.5 * scale, pos.Z + dz * 3.1 * scale),
+				fCol,
+				Enum.Material.Grass,
+				false,
+				true,
+				Vector3.new(1.25, 0.28, 1.25)
+			)
 		end
-		makeBall(folder, "CrownCenter", 2.4 * scale, Vector3.new(pos.X, crownY + 1.2 * scale, pos.Z), Color3.fromRGB(128, 212, 102), Enum.Material.Grass, false, false)
+		makeBall(
+			folder,
+			"CrownCenter",
+			2.4 * scale,
+			Vector3.new(pos.X, crownY + 1.2 * scale, pos.Z),
+			Color3.fromRGB(128, 212, 102),
+			Enum.Material.Grass,
+			false,
+			false
+		)
 		for c = 0, 2 do
 			local a = math.rad(c * 120 + yawDeg)
-			makeBall(folder, `Coconut_{c}`, 0.92 * scale, Vector3.new(pos.X + math.cos(a) * 0.9 * scale, crownY - 0.45 * scale, pos.Z + math.sin(a) * 0.9 * scale), Color3.fromRGB(132, 84, 38), Enum.Material.Wood, false, false)
+			makeBall(
+				folder,
+				`Coconut_{c}`,
+				0.92 * scale,
+				Vector3.new(
+					pos.X + math.cos(a) * 0.9 * scale,
+					crownY - 0.45 * scale,
+					pos.Z + math.sin(a) * 0.9 * scale
+				),
+				Color3.fromRGB(132, 84, 38),
+				Enum.Material.Wood,
+				false,
+				false
+			)
 		end
 	elseif style == "pine" then
 		-- Frosted alpine pine with tiered emerald-teal spruce & powder-snow cushions
 		local trunkH = 3.8 * scale
-		makeCyl(folder, "Trunk", 0.68 * scale, trunkH, baseCF * CFrame.new(0, trunkH * 0.5, 0), Color3.fromRGB(98, 72, 54), Enum.Material.Wood, true, true)
+		makeCyl(
+			folder,
+			"Trunk",
+			0.68 * scale,
+			trunkH,
+			baseCF * CFrame.new(0, trunkH * 0.5, 0),
+			Color3.fromRGB(98, 72, 54),
+			Enum.Material.Wood,
+			true,
+			true
+		)
 		local tiers = {
 			{ y = 4.6, d = 6.8, col = Color3.fromRGB(48, 114, 112) },
 			{ y = 5.8, d = 5.6, col = Color3.fromRGB(232, 246, 255) },
@@ -507,37 +665,167 @@ local function buildStylizedTree(
 		}
 		for ti, t in ipairs(tiers) do
 			local mat = if ti % 2 == 0 then Enum.Material.Snow else Enum.Material.LeafyGrass
-			makeBall(folder, `PineTier_{ti}`, t.d * scale, Vector3.new(pos.X, pos.Y + t.y * scale, pos.Z), t.col, mat, false, ti == 1, Vector3.new(1.15, 0.56, 1.15))
+			makeBall(
+				folder,
+				`PineTier_{ti}`,
+				t.d * scale,
+				Vector3.new(pos.X, pos.Y + t.y * scale, pos.Z),
+				t.col,
+				mat,
+				false,
+				ti == 1,
+				Vector3.new(1.15, 0.56, 1.15)
+			)
 		end
 	elseif style == "willow" then
 		-- Giant fantasy emerald-jade tree with luminous aqua canopy highlights
 		local trunkH = 9.4 * scale
-		makeBall(folder, "MossRoot", 4.2 * scale, pos + Vector3.new(0, 0.4 * scale, 0), Color3.fromRGB(64, 148, 86), Enum.Material.LeafyGrass, false, false, Vector3.new(1.2, 0.4, 1.2))
-		makeCyl(folder, "Trunk", 1.05 * scale, trunkH, baseCF * CFrame.new(0, trunkH * 0.5, 0), Color3.fromRGB(94, 72, 52), Enum.Material.Wood, true, true)
-		local cols = { Color3.fromRGB(42, 152, 108), Color3.fromRGB(62, 198, 142), Color3.fromRGB(112, 228, 168) }
-		makeBall(folder, "CanopyMain", 8.8 * scale, Vector3.new(pos.X, pos.Y + trunkH + 2.2 * scale, pos.Z), cols[1], Enum.Material.LeafyGrass, false, true, Vector3.new(1.25, 0.78, 1.25))
+		makeBall(
+			folder,
+			"MossRoot",
+			4.2 * scale,
+			pos + Vector3.new(0, 0.4 * scale, 0),
+			Color3.fromRGB(64, 148, 86),
+			Enum.Material.LeafyGrass,
+			false,
+			false,
+			Vector3.new(1.2, 0.4, 1.2)
+		)
+		makeCyl(
+			folder,
+			"Trunk",
+			1.05 * scale,
+			trunkH,
+			baseCF * CFrame.new(0, trunkH * 0.5, 0),
+			Color3.fromRGB(94, 72, 52),
+			Enum.Material.Wood,
+			true,
+			true
+		)
+		local cols =
+			{ Color3.fromRGB(42, 152, 108), Color3.fromRGB(62, 198, 142), Color3.fromRGB(112, 228, 168) }
+		makeBall(
+			folder,
+			"CanopyMain",
+			8.8 * scale,
+			Vector3.new(pos.X, pos.Y + trunkH + 2.2 * scale, pos.Z),
+			cols[1],
+			Enum.Material.LeafyGrass,
+			false,
+			true,
+			Vector3.new(1.25, 0.78, 1.25)
+		)
 		for k = 0, 4 do
 			local a = math.rad(yawDeg + k * 72)
 			local c = cols[(k % 2) + 2]
-			makeBall(folder, `WillowPuff_{k}`, 5.4 * scale, Vector3.new(pos.X + math.cos(a) * 4.2 * scale, pos.Y + trunkH + 1.0 * scale, pos.Z + math.sin(a) * 4.2 * scale), c, Enum.Material.LeafyGrass, false, false, Vector3.new(1.0, 0.86, 1.0))
+			makeBall(
+				folder,
+				`WillowPuff_{k}`,
+				5.4 * scale,
+				Vector3.new(
+					pos.X + math.cos(a) * 4.2 * scale,
+					pos.Y + trunkH + 1.0 * scale,
+					pos.Z + math.sin(a) * 4.2 * scale
+				),
+				c,
+				Enum.Material.LeafyGrass,
+				false,
+				false,
+				Vector3.new(1.0, 0.86, 1.0)
+			)
 			-- Hanging blossom orb (zero Neon — pure smooth jewel!)
-			makeBall(folder, `WillowDrop_{k}`, 1.0 * scale, Vector3.new(pos.X + math.cos(a) * 4.8 * scale, pos.Y + trunkH - 1.8 * scale, pos.Z + math.sin(a) * 4.8 * scale), Color3.fromRGB(148, 246, 206), Enum.Material.SmoothPlastic, false, false)
+			makeBall(
+				folder,
+				`WillowDrop_{k}`,
+				1.0 * scale,
+				Vector3.new(
+					pos.X + math.cos(a) * 4.8 * scale,
+					pos.Y + trunkH - 1.8 * scale,
+					pos.Z + math.sin(a) * 4.8 * scale
+				),
+				Color3.fromRGB(148, 246, 206),
+				Enum.Material.SmoothPlastic,
+				false,
+				false
+			)
 		end
 	elseif style == "void" then
 		-- Stylized basalt trunk topped by layered amethyst/orchid crystal-cloud orbs
 		local trunkH = 8.0 * scale
-		makeBall(folder, "BasaltBase", 3.4 * scale, pos + Vector3.new(0, 0.35 * scale, 0), Color3.fromRGB(54, 42, 76), Enum.Material.Basalt, false, false, Vector3.new(1.15, 0.42, 1.15))
-		makeCyl(folder, "Trunk", 0.78 * scale, trunkH, baseCF * CFrame.new(0, trunkH * 0.5, 0), Color3.fromRGB(56, 44, 82), Enum.Material.Basalt, true, true)
-		makeBall(folder, "VoidCrown", 6.2 * scale, Vector3.new(pos.X, pos.Y + trunkH + 1.9 * scale, pos.Z), Color3.fromRGB(108, 62, 168), Enum.Material.Granite, false, true)
-		makeBall(folder, "VoidL", 4.4 * scale, (baseCF * CFrame.new(-2.8 * scale, trunkH + 1.2 * scale, 1.0 * scale)).Position, Color3.fromRGB(158, 86, 224), Enum.Material.SmoothPlastic, false, false)
-		makeBall(folder, "VoidR", 4.2 * scale, (baseCF * CFrame.new(2.7 * scale, trunkH + 1.5 * scale, -0.9 * scale)).Position, Color3.fromRGB(178, 98, 238), Enum.Material.SmoothPlastic, false, false)
-		makeBall(folder, "VoidHi", 3.4 * scale, (baseCF * CFrame.new(0.2 * scale, trunkH + 4.3 * scale, 0.2 * scale)).Position, Color3.fromRGB(224, 152, 252), Enum.Material.SmoothPlastic, false, false)
+		makeBall(
+			folder,
+			"BasaltBase",
+			3.4 * scale,
+			pos + Vector3.new(0, 0.35 * scale, 0),
+			Color3.fromRGB(54, 42, 76),
+			Enum.Material.Basalt,
+			false,
+			false,
+			Vector3.new(1.15, 0.42, 1.15)
+		)
+		makeCyl(
+			folder,
+			"Trunk",
+			0.78 * scale,
+			trunkH,
+			baseCF * CFrame.new(0, trunkH * 0.5, 0),
+			Color3.fromRGB(56, 44, 82),
+			Enum.Material.Basalt,
+			true,
+			true
+		)
+		makeBall(
+			folder,
+			"VoidCrown",
+			6.2 * scale,
+			Vector3.new(pos.X, pos.Y + trunkH + 1.9 * scale, pos.Z),
+			Color3.fromRGB(108, 62, 168),
+			Enum.Material.Granite,
+			false,
+			true
+		)
+		makeBall(
+			folder,
+			"VoidL",
+			4.4 * scale,
+			(baseCF * CFrame.new(-2.8 * scale, trunkH + 1.2 * scale, 1.0 * scale)).Position,
+			Color3.fromRGB(158, 86, 224),
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
+		makeBall(
+			folder,
+			"VoidR",
+			4.2 * scale,
+			(baseCF * CFrame.new(2.7 * scale, trunkH + 1.5 * scale, -0.9 * scale)).Position,
+			Color3.fromRGB(178, 98, 238),
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
+		makeBall(
+			folder,
+			"VoidHi",
+			3.4 * scale,
+			(baseCF * CFrame.new(0.2 * scale, trunkH + 4.3 * scale, 0.2 * scale)).Position,
+			Color3.fromRGB(224, 152, 252),
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
 	end
 
 	lastStats.TreesBuilt += 1
 end
 
-local function buildGiantMushroom(parent: Instance, name: string, pos: Vector3, scale: number, capColor: Color3)
+local function buildGiantMushroom(
+	parent: Instance,
+	name: string,
+	pos: Vector3,
+	scale: number,
+	capColor: Color3
+)
 	if not inIslandBounds(pos, 6) then
 		return
 	end
@@ -545,25 +833,96 @@ local function buildGiantMushroom(parent: Instance, name: string, pos: Vector3, 
 	f.Name = name
 	f.Parent = parent
 	local stemH = 5.4 * scale
-	makeCyl(f, "Stem", 0.95 * scale, stemH, CFrame.new(pos.X, pos.Y + stemH * 0.5, pos.Z), Color3.fromRGB(238, 228, 206), Enum.Material.SmoothPlastic, true, true)
-	makeBall(f, "Cap", 7.4 * scale, Vector3.new(pos.X, pos.Y + stemH + 0.8 * scale, pos.Z), capColor, Enum.Material.SmoothPlastic, false, true, Vector3.new(1.15, 0.48, 1.15))
+	makeCyl(
+		f,
+		"Stem",
+		0.95 * scale,
+		stemH,
+		CFrame.new(pos.X, pos.Y + stemH * 0.5, pos.Z),
+		Color3.fromRGB(238, 228, 206),
+		Enum.Material.SmoothPlastic,
+		true,
+		true
+	)
+	makeBall(
+		f,
+		"Cap",
+		7.4 * scale,
+		Vector3.new(pos.X, pos.Y + stemH + 0.8 * scale, pos.Z),
+		capColor,
+		Enum.Material.SmoothPlastic,
+		false,
+		true,
+		Vector3.new(1.15, 0.48, 1.15)
+	)
 	for i = 0, 4 do
 		local a = math.rad(i * 72 + 18)
-		makeBall(f, `Spot_{i}`, 1.25 * scale, Vector3.new(pos.X + math.cos(a) * 2.5 * scale, pos.Y + stemH + 1.95 * scale, pos.Z + math.sin(a) * 2.5 * scale), Color3.fromRGB(252, 248, 238), Enum.Material.SmoothPlastic, false, false, Vector3.new(1.0, 0.45, 1.0))
+		makeBall(
+			f,
+			`Spot_{i}`,
+			1.25 * scale,
+			Vector3.new(
+				pos.X + math.cos(a) * 2.5 * scale,
+				pos.Y + stemH + 1.95 * scale,
+				pos.Z + math.sin(a) * 2.5 * scale
+			),
+			Color3.fromRGB(252, 248, 238),
+			Enum.Material.SmoothPlastic,
+			false,
+			false,
+			Vector3.new(1.0, 0.45, 1.0)
+		)
 	end
 	lastStats.TreesBuilt += 1
 end
 
-local function buildFlowerbed(parent: Instance, name: string, pos: Vector3, scale: number, blossomA: Color3, blossomB: Color3)
+local function buildFlowerbed(
+	parent: Instance,
+	name: string,
+	pos: Vector3,
+	scale: number,
+	blossomA: Color3,
+	blossomB: Color3
+)
 	if not inIslandBounds(pos, 4) then
 		return
 	end
 	local f = Instance.new("Folder")
 	f.Name = name
 	f.Parent = parent
-	makeBall(f, "BushC", 3.1 * scale, pos + Vector3.new(0, 0.65 * scale, 0), Color3.fromRGB(64, 174, 92), Enum.Material.LeafyGrass, false, false, Vector3.new(1.25, 0.58, 1.15))
-	makeBall(f, "BushL", 2.3 * scale, pos + Vector3.new(-1.6 * scale, 0.48 * scale, 0.6 * scale), Color3.fromRGB(82, 192, 104), Enum.Material.LeafyGrass, false, false, Vector3.new(1.15, 0.56, 1.1))
-	makeBall(f, "BushR", 2.2 * scale, pos + Vector3.new(1.5 * scale, 0.48 * scale, -0.5 * scale), Color3.fromRGB(54, 158, 84), Enum.Material.LeafyGrass, false, false, Vector3.new(1.15, 0.56, 1.1))
+	makeBall(
+		f,
+		"BushC",
+		3.1 * scale,
+		pos + Vector3.new(0, 0.65 * scale, 0),
+		Color3.fromRGB(64, 174, 92),
+		Enum.Material.LeafyGrass,
+		false,
+		false,
+		Vector3.new(1.25, 0.58, 1.15)
+	)
+	makeBall(
+		f,
+		"BushL",
+		2.3 * scale,
+		pos + Vector3.new(-1.6 * scale, 0.48 * scale, 0.6 * scale),
+		Color3.fromRGB(82, 192, 104),
+		Enum.Material.LeafyGrass,
+		false,
+		false,
+		Vector3.new(1.15, 0.56, 1.1)
+	)
+	makeBall(
+		f,
+		"BushR",
+		2.2 * scale,
+		pos + Vector3.new(1.5 * scale, 0.48 * scale, -0.5 * scale),
+		Color3.fromRGB(54, 158, 84),
+		Enum.Material.LeafyGrass,
+		false,
+		false,
+		Vector3.new(1.15, 0.56, 1.1)
+	)
 	local blossoms = {
 		{ x = -0.8, y = 1.38, z = 0.4, c = blossomA },
 		{ x = 0.6, y = 1.46, z = -0.3, c = blossomB },
@@ -572,36 +931,131 @@ local function buildFlowerbed(parent: Instance, name: string, pos: Vector3, scal
 		{ x = 0.1, y = 1.35, z = 0.9, c = Color3.fromRGB(255, 246, 214) },
 	}
 	for i, bl in ipairs(blossoms) do
-		makeBall(f, `Flower_{i}`, 0.72 * scale, pos + Vector3.new(bl.x * scale, bl.y * scale, bl.z * scale), bl.c, Enum.Material.SmoothPlastic, false, false)
+		makeBall(
+			f,
+			`Flower_{i}`,
+			0.72 * scale,
+			pos + Vector3.new(bl.x * scale, bl.y * scale, bl.z * scale),
+			bl.c,
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
 	end
 	lastStats.FlowerbedsBuilt += 1
 end
 
-local function buildBoulderCluster(parent: Instance, name: string, pos: Vector3, scale: number, colA: Color3, colB: Color3, mat: Enum.Material)
+local function buildBoulderCluster(
+	parent: Instance,
+	name: string,
+	pos: Vector3,
+	scale: number,
+	colA: Color3,
+	colB: Color3,
+	mat: Enum.Material
+)
 	if not inIslandBounds(pos, 6) then
 		return
 	end
 	local f = Instance.new("Folder")
 	f.Name = name
 	f.Parent = parent
-	makeBall(f, "RockMain", 5.2 * scale, pos + Vector3.new(0, 1.25 * scale, 0), colA, mat, false, true, Vector3.new(1.22, 0.68, 1.05))
-	makeBall(f, "RockSub1", 3.4 * scale, pos + Vector3.new(2.6 * scale, 0.82 * scale, 1.1 * scale), colB, mat, false, false, Vector3.new(1.12, 0.64, 0.98))
-	makeBall(f, "RockSub2", 2.7 * scale, pos + Vector3.new(-2.1 * scale, 0.65 * scale, -1.2 * scale), colA, mat, false, false, Vector3.new(1.05, 0.62, 1.12))
+	makeBall(
+		f,
+		"RockMain",
+		5.2 * scale,
+		pos + Vector3.new(0, 1.25 * scale, 0),
+		colA,
+		mat,
+		false,
+		true,
+		Vector3.new(1.22, 0.68, 1.05)
+	)
+	makeBall(
+		f,
+		"RockSub1",
+		3.4 * scale,
+		pos + Vector3.new(2.6 * scale, 0.82 * scale, 1.1 * scale),
+		colB,
+		mat,
+		false,
+		false,
+		Vector3.new(1.12, 0.64, 0.98)
+	)
+	makeBall(
+		f,
+		"RockSub2",
+		2.7 * scale,
+		pos + Vector3.new(-2.1 * scale, 0.65 * scale, -1.2 * scale),
+		colA,
+		mat,
+		false,
+		false,
+		Vector3.new(1.05, 0.62, 1.12)
+	)
 	lastStats.BouldersBuilt += 1
 end
 
-local function buildCrystalCluster(parent: Instance, name: string, pos: Vector3, scale: number, colMain: Color3, colTip: Color3, baseMat: Enum.Material)
+local function buildCrystalCluster(
+	parent: Instance,
+	name: string,
+	pos: Vector3,
+	scale: number,
+	colMain: Color3,
+	colTip: Color3,
+	baseMat: Enum.Material
+)
 	if not inIslandBounds(pos, 5) then
 		return
 	end
 	local f = Instance.new("Folder")
 	f.Name = name
 	f.Parent = parent
-	makeBall(f, "GeodeBase", 4.2 * scale, pos + Vector3.new(0, 0.6 * scale, 0), colMain, baseMat, false, false, Vector3.new(1.2, 0.42, 1.15))
+	makeBall(
+		f,
+		"GeodeBase",
+		4.2 * scale,
+		pos + Vector3.new(0, 0.6 * scale, 0),
+		colMain,
+		baseMat,
+		false,
+		false,
+		Vector3.new(1.2, 0.42, 1.15)
+	)
 	-- Faceted elongated sphere-crystals (PartType.Ball with tall meshScale -> zero Z-fighting!)
-	makeBall(f, "ShardCenter", 2.2 * scale, pos + Vector3.new(0, 3.8 * scale, 0), colTip, Enum.Material.Ice, false, true, Vector3.new(0.75, 2.8, 0.75))
-	makeBall(f, "ShardA", 1.7 * scale, pos + Vector3.new(1.7 * scale, 2.4 * scale, 0.6 * scale), colMain, Enum.Material.Ice, false, false, Vector3.new(0.72, 2.1, 0.72))
-	makeBall(f, "ShardB", 1.5 * scale, pos + Vector3.new(-1.5 * scale, 2.1 * scale, -0.7 * scale), colTip, Enum.Material.Ice, false, false, Vector3.new(0.68, 1.9, 0.68))
+	makeBall(
+		f,
+		"ShardCenter",
+		2.2 * scale,
+		pos + Vector3.new(0, 3.8 * scale, 0),
+		colTip,
+		Enum.Material.Ice,
+		false,
+		true,
+		Vector3.new(0.75, 2.8, 0.75)
+	)
+	makeBall(
+		f,
+		"ShardA",
+		1.7 * scale,
+		pos + Vector3.new(1.7 * scale, 2.4 * scale, 0.6 * scale),
+		colMain,
+		Enum.Material.Ice,
+		false,
+		false,
+		Vector3.new(0.72, 2.1, 0.72)
+	)
+	makeBall(
+		f,
+		"ShardB",
+		1.5 * scale,
+		pos + Vector3.new(-1.5 * scale, 2.1 * scale, -0.7 * scale),
+		colTip,
+		Enum.Material.Ice,
+		false,
+		false,
+		Vector3.new(0.68, 1.9, 0.68)
+	)
 	lastStats.CrystalsBuilt += 1
 end
 
@@ -616,17 +1070,75 @@ local function buildStreetlamp(parent: Instance, name: string, cf: CFrame)
 	f.Name = name
 	f.Parent = parent
 	-- Pedestal [0.00, 1.10]
-	makeCyl(f, "Base", 0.68, 1.10, cf * CFrame.new(0, 0.55, 0), Color3.fromRGB(196, 192, 180), Enum.Material.Limestone, true, false)
+	makeCyl(
+		f,
+		"Base",
+		0.68,
+		1.10,
+		cf * CFrame.new(0, 0.55, 0),
+		Color3.fromRGB(196, 192, 180),
+		Enum.Material.Limestone,
+		true,
+		false
+	)
 	-- Fluted pole [1.10, 8.90]
-	makeCyl(f, "Pole", 0.24, 7.80, cf * CFrame.new(0, 1.10 + 3.90, 0), Color3.fromRGB(54, 66, 92), Enum.Material.Metal, true, true)
+	makeCyl(
+		f,
+		"Pole",
+		0.24,
+		7.80,
+		cf * CFrame.new(0, 1.10 + 3.90, 0),
+		Color3.fromRGB(54, 66, 92),
+		Enum.Material.Metal,
+		true,
+		true
+	)
 	-- Brass collar [8.90, 9.34]
-	makeCyl(f, "Collar", 0.42, 0.44, cf * CFrame.new(0, 8.90 + 0.22, 0), Color3.fromRGB(238, 192, 68), Enum.Material.Metal, false, false)
+	makeCyl(
+		f,
+		"Collar",
+		0.42,
+		0.44,
+		cf * CFrame.new(0, 8.90 + 0.22, 0),
+		Color3.fromRGB(238, 192, 68),
+		Enum.Material.Metal,
+		false,
+		false
+	)
 	-- Cross arm projecting toward road (+Z or +X) [9.34, 9.64]
-	makeBox(f, "Arm", Vector3.new(0.24, 0.30, 2.10), cf * CFrame.new(0, 9.34 + 0.15, 0.85), Color3.fromRGB(54, 66, 92), Enum.Material.Metal, false, false)
+	makeBox(
+		f,
+		"Arm",
+		Vector3.new(0.24, 0.30, 2.10),
+		cf * CFrame.new(0, 9.34 + 0.15, 0.85),
+		Color3.fromRGB(54, 66, 92),
+		Enum.Material.Metal,
+		false,
+		false
+	)
 	-- Warm golden frosted globe lantern (Ball, zero Neon!)
-	makeBall(f, "Globe", 1.35, (cf * CFrame.new(0, 8.68, 1.72)).Position, Color3.fromRGB(255, 232, 146), Enum.Material.SmoothPlastic, false, false)
+	makeBall(
+		f,
+		"Globe",
+		1.35,
+		(cf * CFrame.new(0, 8.68, 1.72)).Position,
+		Color3.fromRGB(255, 232, 146),
+		Enum.Material.SmoothPlastic,
+		false,
+		false
+	)
 	-- Roof cap on globe
-	makeBall(f, "LanternCap", 1.62, (cf * CFrame.new(0, 9.38, 1.72)).Position, Color3.fromRGB(54, 66, 92), Enum.Material.Metal, false, false, Vector3.new(1.0, 0.35, 1.0))
+	makeBall(
+		f,
+		"LanternCap",
+		1.62,
+		(cf * CFrame.new(0, 9.38, 1.72)).Position,
+		Color3.fromRGB(54, 66, 92),
+		Enum.Material.Metal,
+		false,
+		false,
+		Vector3.new(1.0, 0.35, 1.0)
+	)
 	lastStats.StreetlampsBuilt += 1
 end
 
@@ -638,12 +1150,48 @@ local function buildCozyBench(parent: Instance, name: string, cf: CFrame)
 	f.Name = name
 	f.Parent = parent
 	-- Twin iron legs [0.00, 1.10]
-	makeBox(f, "LegL", Vector3.new(0.42, 1.10, 1.50), cf * CFrame.new(-2.1, 0.55, 0), Color3.fromRGB(56, 68, 94), Enum.Material.Metal, true, false)
-	makeBox(f, "LegR", Vector3.new(0.42, 1.10, 1.50), cf * CFrame.new(2.1, 0.55, 0), Color3.fromRGB(56, 68, 94), Enum.Material.Metal, true, false)
+	makeBox(
+		f,
+		"LegL",
+		Vector3.new(0.42, 1.10, 1.50),
+		cf * CFrame.new(-2.1, 0.55, 0),
+		Color3.fromRGB(56, 68, 94),
+		Enum.Material.Metal,
+		true,
+		false
+	)
+	makeBox(
+		f,
+		"LegR",
+		Vector3.new(0.42, 1.10, 1.50),
+		cf * CFrame.new(2.1, 0.55, 0),
+		Color3.fromRGB(56, 68, 94),
+		Enum.Material.Metal,
+		true,
+		false
+	)
 	-- Warm timber seat [1.10, 1.44]
-	makeBox(f, "Seat", Vector3.new(5.4, 0.34, 1.70), cf * CFrame.new(0, 1.10 + 0.17, 0), Color3.fromRGB(168, 118, 72), Enum.Material.WoodPlanks, true, true)
+	makeBox(
+		f,
+		"Seat",
+		Vector3.new(5.4, 0.34, 1.70),
+		cf * CFrame.new(0, 1.10 + 0.17, 0),
+		Color3.fromRGB(168, 118, 72),
+		Enum.Material.WoodPlanks,
+		true,
+		true
+	)
 	-- Backrest mounted strictly behind and above seat [1.44, 2.74]
-	makeBox(f, "Back", Vector3.new(5.4, 1.30, 0.34), cf * CFrame.new(0, 1.44 + 0.65, -0.68), Color3.fromRGB(154, 106, 64), Enum.Material.WoodPlanks, true, false)
+	makeBox(
+		f,
+		"Back",
+		Vector3.new(5.4, 1.30, 0.34),
+		cf * CFrame.new(0, 1.44 + 0.65, -0.68),
+		Color3.fromRGB(154, 106, 64),
+		Enum.Material.WoodPlanks,
+		true,
+		false
+	)
 end
 
 -- =========================================================================
@@ -669,7 +1217,17 @@ local function buildDecorativePond(
 	f.Parent = parent
 
 	-- Grounded serene turquoise water disc: Y in [0.00, 0.34] (well clear of 0.14 threshold vs MainIslandSlab 0.00!)
-	makeCyl(f, "WaterDisc", radius, 0.34, CFrame.new(center.X, 0.17, center.Z), waterCol, Enum.Material.Ice, false, false)
+	makeCyl(
+		f,
+		"WaterDisc",
+		radius,
+		0.34,
+		CFrame.new(center.X, 0.17, center.Z),
+		waterCol,
+		Enum.Material.Ice,
+		false,
+		false
+	)
 
 	-- Organic cobblestone / glacier / basalt river-rock rim made of rounded Balls (0 flat faces!)
 	local count = math.max(12, math.floor(radius * 1.65))
@@ -678,7 +1236,17 @@ local function buildDecorativePond(
 		local rx = center.X + math.cos(a) * (radius + 0.25)
 		local rz = center.Z + math.sin(a) * (radius + 0.25)
 		local d = if i % 2 == 0 then 2.65 else 2.05
-		makeBall(f, `RimRock_{i}`, d, Vector3.new(rx, 0.42, rz), rimCol, rimMat, false, false, Vector3.new(1.15, 0.56, 1.05))
+		makeBall(
+			f,
+			`RimRock_{i}`,
+			d,
+			Vector3.new(rx, 0.42, rz),
+			rimCol,
+			rimMat,
+			false,
+			false,
+			Vector3.new(1.15, 0.56, 1.05)
+		)
 	end
 
 	if withLilies then
@@ -689,9 +1257,28 @@ local function buildDecorativePond(
 			{ x = -radius * 0.26, z = -radius * 0.44, d = 2.2, flower = true },
 		}
 		for li, l in ipairs(lils) do
-			makeBall(f, `LilyPad_{li}`, l.d, Vector3.new(center.X + l.x, 0.38, center.Z + l.z), Color3.fromRGB(68, 186, 98), Enum.Material.LeafyGrass, false, false, Vector3.new(1.0, 0.14, 1.0))
+			makeBall(
+				f,
+				`LilyPad_{li}`,
+				l.d,
+				Vector3.new(center.X + l.x, 0.38, center.Z + l.z),
+				Color3.fromRGB(68, 186, 98),
+				Enum.Material.LeafyGrass,
+				false,
+				false,
+				Vector3.new(1.0, 0.14, 1.0)
+			)
 			if l.flower then
-				makeBall(f, `Lotus_{li}`, 0.78, Vector3.new(center.X + l.x, 0.62, center.Z + l.z), Color3.fromRGB(252, 168, 206), Enum.Material.SmoothPlastic, false, false)
+				makeBall(
+					f,
+					`Lotus_{li}`,
+					0.78,
+					Vector3.new(center.X + l.x, 0.62, center.Z + l.z),
+					Color3.fromRGB(252, 168, 206),
+					Enum.Material.SmoothPlastic,
+					false,
+					false
+				)
 			end
 		end
 	end
@@ -769,12 +1356,39 @@ local function buildCozyStylizedBuilding(
 	f.Parent = parent
 
 	-- Stepped stone foundation [0.00, 0.90]
-	makeBox(f, "Foundation", Vector3.new(20.0, 0.90, 15.0), cf * CFrame.new(0, 0.45, 0), Color3.fromRGB(194, 188, 174), Enum.Material.Cobblestone, true, true)
+	makeBox(
+		f,
+		"Foundation",
+		Vector3.new(20.0, 0.90, 15.0),
+		cf * CFrame.new(0, 0.45, 0),
+		Color3.fromRGB(194, 188, 174),
+		Enum.Material.Cobblestone,
+		true,
+		true
+	)
 	-- Front entrance step [0.00, 0.45] strictly in front of Foundation (Z = -7.5..-9.6)
-	makeBox(f, "FrontStep", Vector3.new(6.8, 0.45, 2.0), cf * CFrame.new(0, 0.225, -8.55), Color3.fromRGB(214, 208, 196), Enum.Material.Limestone, true, false)
+	makeBox(
+		f,
+		"FrontStep",
+		Vector3.new(6.8, 0.45, 2.0),
+		cf * CFrame.new(0, 0.225, -8.55),
+		Color3.fromRGB(214, 208, 196),
+		Enum.Material.Limestone,
+		true,
+		false
+	)
 
 	-- Main cottage/boutique walls [0.90, 10.10]
-	makeBox(f, "MainBody", Vector3.new(17.6, 9.20, 12.2), cf * CFrame.new(0, 0.90 + 4.60, 0), wallCol, Enum.Material.Plaster, true, true)
+	makeBox(
+		f,
+		"MainBody",
+		Vector3.new(17.6, 9.20, 12.2),
+		cf * CFrame.new(0, 0.90 + 4.60, 0),
+		wallCol,
+		Enum.Material.Plaster,
+		true,
+		true
+	)
 
 	-- 4 Corner timber pilasters strictly outside MainBody (±9.05, ±6.35) [0.90, 10.10]
 	for _, sx in ipairs({ -9.15, 9.15 }) do
@@ -793,7 +1407,16 @@ local function buildCozyStylizedBuilding(
 	end
 
 	-- Roof cornice molding [10.10, 10.75]
-	makeBox(f, "RoofCornice", Vector3.new(20.4, 0.65, 14.8), cf * CFrame.new(0, 10.10 + 0.325, 0), Color3.fromRGB(244, 240, 232), Enum.Material.Marble, true, false)
+	makeBox(
+		f,
+		"RoofCornice",
+		Vector3.new(20.4, 0.65, 14.8),
+		cf * CFrame.new(0, 10.10 + 0.325, 0),
+		Color3.fromRGB(244, 240, 232),
+		Enum.Material.Marble,
+		true,
+		false
+	)
 
 	-- TRUE SLOPED GABLE ROOF built from 2 opposite WedgeParts meeting cleanly along ridge X=0 [10.75, 16.55]!
 	makeWedge(
@@ -817,34 +1440,157 @@ local function buildCozyStylizedBuilding(
 		true
 	)
 	-- Ridge beam finial cap [16.55, 17.15]
-	makeBox(f, "RidgeCap", Vector3.new(21.2, 0.60, 0.90), cf * CFrame.new(0, 16.55 + 0.30, 0), accentCol, Enum.Material.Metal, false, false)
+	makeBox(
+		f,
+		"RidgeCap",
+		Vector3.new(21.2, 0.60, 0.90),
+		cf * CFrame.new(0, 16.55 + 0.30, 0),
+		accentCol,
+		Enum.Material.Metal,
+		false,
+		false
+	)
 
 	-- Cozy stone chimney rising strictly behind back slope top? Put on left gable ridge edge cleanly above slope!
-	makeBox(f, "Chimney", Vector3.new(2.1, 3.2, 2.1), cf * CFrame.new(6.8, 17.15 + 1.60, 0), Color3.fromRGB(168, 160, 152), Enum.Material.Brick, false, true)
-	makeBox(f, "ChimneyCap", Vector3.new(2.6, 0.36, 2.6), cf * CFrame.new(6.8, 20.35 + 0.18, 0), Color3.fromRGB(78, 86, 102), Enum.Material.Slate, false, false)
+	makeBox(
+		f,
+		"Chimney",
+		Vector3.new(2.1, 3.2, 2.1),
+		cf * CFrame.new(6.8, 17.15 + 1.60, 0),
+		Color3.fromRGB(168, 160, 152),
+		Enum.Material.Brick,
+		false,
+		true
+	)
+	makeBox(
+		f,
+		"ChimneyCap",
+		Vector3.new(2.6, 0.36, 2.6),
+		cf * CFrame.new(6.8, 20.35 + 0.18, 0),
+		Color3.fromRGB(78, 86, 102),
+		Enum.Material.Slate,
+		false,
+		false
+	)
 
 	-- Warm recessed wooden doorway frame on front face (Z = -6.10 -> mounted at Z = -6.36, disjoint!)
-	makeBox(f, "DoorFrame", Vector3.new(4.2, 5.6, 0.42), cf * CFrame.new(0, 0.90 + 2.80, -6.36), Color3.fromRGB(116, 78, 48), Enum.Material.Wood, false, false)
-	makeBox(f, "DoorAwning", Vector3.new(5.6, 0.46, 2.10), cf * CFrame.new(0, 6.72, -7.20), accentCol, Enum.Material.Fabric, false, true)
+	makeBox(
+		f,
+		"DoorFrame",
+		Vector3.new(4.2, 5.6, 0.42),
+		cf * CFrame.new(0, 0.90 + 2.80, -6.36),
+		Color3.fromRGB(116, 78, 48),
+		Enum.Material.Wood,
+		false,
+		false
+	)
+	makeBox(
+		f,
+		"DoorAwning",
+		Vector3.new(5.6, 0.46, 2.10),
+		cf * CFrame.new(0, 6.72, -7.20),
+		accentCol,
+		Enum.Material.Fabric,
+		false,
+		true
+	)
 
 	-- Two flanking front sunlit windows with warm shutters (no Glass material — SmoothPlastic bright sky reflection!)
 	for _, wx in ipairs({ -5.4, 5.4 }) do
 		local side = if wx < 0 then "L" else "R"
-		makeBox(f, `Window_{side}`, Vector3.new(2.8, 2.6, 0.34), cf * CFrame.new(wx, 5.2, -6.32), Color3.fromRGB(186, 232, 250), Enum.Material.SmoothPlastic, false, false)
-		makeBox(f, `WindowSill_{side}`, Vector3.new(3.4, 0.36, 0.68), cf * CFrame.new(wx, 3.68, -6.48), Color3.fromRGB(238, 234, 224), Enum.Material.Limestone, false, false)
-		makeBall(f, `WindowBush_{side}`, 1.35, (cf * CFrame.new(wx, 4.18, -6.68)).Position, Color3.fromRGB(76, 186, 102), Enum.Material.LeafyGrass, false, false, Vector3.new(1.8, 0.52, 0.65))
-		makeBall(f, `WindowBloom_{side}`, 0.55, (cf * CFrame.new(wx + 0.45, 4.45, -6.72)).Position, accentCol, Enum.Material.SmoothPlastic, false, false)
+		makeBox(
+			f,
+			`Window_{side}`,
+			Vector3.new(2.8, 2.6, 0.34),
+			cf * CFrame.new(wx, 5.2, -6.32),
+			Color3.fromRGB(186, 232, 250),
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
+		makeBox(
+			f,
+			`WindowSill_{side}`,
+			Vector3.new(3.4, 0.36, 0.68),
+			cf * CFrame.new(wx, 3.68, -6.48),
+			Color3.fromRGB(238, 234, 224),
+			Enum.Material.Limestone,
+			false,
+			false
+		)
+		makeBall(
+			f,
+			`WindowBush_{side}`,
+			1.35,
+			(cf * CFrame.new(wx, 4.18, -6.68)).Position,
+			Color3.fromRGB(76, 186, 102),
+			Enum.Material.LeafyGrass,
+			false,
+			false,
+			Vector3.new(1.8, 0.52, 0.65)
+		)
+		makeBall(
+			f,
+			`WindowBloom_{side}`,
+			0.55,
+			(cf * CFrame.new(wx + 0.45, 4.45, -6.72)).Position,
+			accentCol,
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
 	end
 
 	-- Readable shop signboard cleanly above door awning [7.45, 9.65]
-	local signBoard = makeBox(f, "ShopSignBoard", Vector3.new(8.8, 2.20, 0.42), cf * CFrame.new(0, 8.55, -6.40), Color3.fromRGB(36, 46, 70), Enum.Material.Wood, false, false)
+	local signBoard = makeBox(
+		f,
+		"ShopSignBoard",
+		Vector3.new(8.8, 2.20, 0.42),
+		cf * CFrame.new(0, 8.55, -6.40),
+		Color3.fromRGB(36, 46, 70),
+		Enum.Material.Wood,
+		false,
+		false
+	)
 	addShopSign(signBoard, Enum.NormalId.Front, title, subtitle, Color3.fromRGB(34, 46, 72), accentCol)
 
 	-- Flanking porch flowers & golden lantern globes
-	buildFlowerbed(f, "PorchFlowersL", (cf * CFrame.new(-7.4, 0, -9.2)).Position, 0.95, accentCol, Color3.fromRGB(255, 214, 92))
-	buildFlowerbed(f, "PorchFlowersR", (cf * CFrame.new(7.4, 0, -9.2)).Position, 0.95, Color3.fromRGB(252, 148, 178), accentCol)
-	makeBall(f, "PorchLampL", 0.78, (cf * CFrame.new(-2.8, 6.2, -6.8)).Position, Color3.fromRGB(255, 236, 158), Enum.Material.SmoothPlastic, false, false)
-	makeBall(f, "PorchLampR", 0.78, (cf * CFrame.new(2.8, 6.2, -6.8)).Position, Color3.fromRGB(255, 236, 158), Enum.Material.SmoothPlastic, false, false)
+	buildFlowerbed(
+		f,
+		"PorchFlowersL",
+		(cf * CFrame.new(-7.4, 0, -9.2)).Position,
+		0.95,
+		accentCol,
+		Color3.fromRGB(255, 214, 92)
+	)
+	buildFlowerbed(
+		f,
+		"PorchFlowersR",
+		(cf * CFrame.new(7.4, 0, -9.2)).Position,
+		0.95,
+		Color3.fromRGB(252, 148, 178),
+		accentCol
+	)
+	makeBall(
+		f,
+		"PorchLampL",
+		0.78,
+		(cf * CFrame.new(-2.8, 6.2, -6.8)).Position,
+		Color3.fromRGB(255, 236, 158),
+		Enum.Material.SmoothPlastic,
+		false,
+		false
+	)
+	makeBall(
+		f,
+		"PorchLampR",
+		0.78,
+		(cf * CFrame.new(2.8, 6.2, -6.8)).Position,
+		Color3.fromRGB(255, 236, 158),
+		Enum.Material.SmoothPlastic,
+		false,
+		false
+	)
 
 	lastStats.BuildingsBuilt += 1
 end
@@ -879,20 +1625,86 @@ local function buildHabitatNest(
 		local a = (i / 14) * math.pi * 2
 		local rx = center.X + math.cos(a) * 8.1
 		local rz = center.Z + math.sin(a) * 8.1
-		makeBall(f, `NestStone_{i}`, if i % 2 == 0 then 2.8 else 2.2, Vector3.new(rx, 0.65, rz), ringCol, ringMat, false, false, Vector3.new(1.15, 0.62, 1.05))
+		makeBall(
+			f,
+			`NestStone_{i}`,
+			if i % 2 == 0 then 2.8 else 2.2,
+			Vector3.new(rx, 0.65, rz),
+			ringCol,
+			ringMat,
+			false,
+			false,
+			Vector3.new(1.15, 0.62, 1.05)
+		)
 	end
 
 	-- Stylized decorative habitat eggs resting inside the nest
-	makeBall(f, "EggA", 2.0, center + Vector3.new(-1.8, 1.35, 0.9), eggColA, Enum.Material.SmoothPlastic, false, true, Vector3.new(0.84, 1.18, 0.84))
-	makeBall(f, "EggB", 1.7, center + Vector3.new(1.7, 1.18, -0.8), eggColB, Enum.Material.SmoothPlastic, false, true, Vector3.new(0.84, 1.18, 0.84))
-	makeBall(f, "EggC", 1.4, center + Vector3.new(0.1, 1.02, 2.0), Color3.fromRGB(255, 248, 224), Enum.Material.SmoothPlastic, false, false, Vector3.new(0.84, 1.18, 0.84))
+	makeBall(
+		f,
+		"EggA",
+		2.0,
+		center + Vector3.new(-1.8, 1.35, 0.9),
+		eggColA,
+		Enum.Material.SmoothPlastic,
+		false,
+		true,
+		Vector3.new(0.84, 1.18, 0.84)
+	)
+	makeBall(
+		f,
+		"EggB",
+		1.7,
+		center + Vector3.new(1.7, 1.18, -0.8),
+		eggColB,
+		Enum.Material.SmoothPlastic,
+		false,
+		true,
+		Vector3.new(0.84, 1.18, 0.84)
+	)
+	makeBall(
+		f,
+		"EggC",
+		1.4,
+		center + Vector3.new(0.1, 1.02, 2.0),
+		Color3.fromRGB(255, 248, 224),
+		Enum.Material.SmoothPlastic,
+		false,
+		false,
+		Vector3.new(0.84, 1.18, 0.84)
+	)
 
 	-- Cute wooden/stone habitat totem sign strictly outside nest ring
 	local tPos = center + Vector3.new(0, 0, -10.8)
 	local tCF = CFrame.lookAt(tPos, Vector3.new(0, 0, 0))
-	makeCyl(f, "TotemPost", 0.36, 4.4, tCF * CFrame.new(0, 2.2, 0), Color3.fromRGB(122, 86, 56), Enum.Material.Wood, true, false)
-	local board = makeBox(f, "TotemBoard", Vector3.new(5.8, 1.8, 0.36), tCF * CFrame.new(0, 4.4 + 0.90, 0), Color3.fromRGB(36, 48, 72), Enum.Material.Wood, false, false)
-	addShopSign(board, Enum.NormalId.Front, labelText, "CREATURE HABITAT", Color3.fromRGB(32, 44, 68), eggColA)
+	makeCyl(
+		f,
+		"TotemPost",
+		0.36,
+		4.4,
+		tCF * CFrame.new(0, 2.2, 0),
+		Color3.fromRGB(122, 86, 56),
+		Enum.Material.Wood,
+		true,
+		false
+	)
+	local board = makeBox(
+		f,
+		"TotemBoard",
+		Vector3.new(5.8, 1.8, 0.36),
+		tCF * CFrame.new(0, 4.4 + 0.90, 0),
+		Color3.fromRGB(36, 48, 72),
+		Enum.Material.Wood,
+		false,
+		false
+	)
+	addShopSign(
+		board,
+		Enum.NormalId.Front,
+		labelText,
+		"CREATURE HABITAT",
+		Color3.fromRGB(32, 44, 68),
+		eggColA
+	)
 
 	lastStats.HabitatsBuilt += 1
 end
@@ -915,22 +1727,107 @@ local function buildWelcomePergola(parent: Instance)
 	for _, sx in ipairs({ -7.4, 7.4 }) do
 		local side = if sx < 0 then "L" else "R"
 		-- Carved ivory pedestal [0.50, 1.90]
-		makeBox(f, `Pedestal_{side}`, Vector3.new(2.2, 1.40, 2.2), CFrame.new(sx, baseY + 0.70, zPos), Color3.fromRGB(238, 234, 224), Enum.Material.Marble, true, true)
+		makeBox(
+			f,
+			`Pedestal_{side}`,
+			Vector3.new(2.2, 1.40, 2.2),
+			CFrame.new(sx, baseY + 0.70, zPos),
+			Color3.fromRGB(238, 234, 224),
+			Enum.Material.Marble,
+			true,
+			true
+		)
 		-- Fluted marble pillar [1.90, 11.10]
-		makeCyl(f, `Column_{side}`, 0.68, 9.20, CFrame.new(sx, baseY + 1.40 + 4.60, zPos), Color3.fromRGB(246, 243, 236), Enum.Material.Marble, true, true)
+		makeCyl(
+			f,
+			`Column_{side}`,
+			0.68,
+			9.20,
+			CFrame.new(sx, baseY + 1.40 + 4.60, zPos),
+			Color3.fromRGB(246, 243, 236),
+			Enum.Material.Marble,
+			true,
+			true
+		)
 		-- Golden capital [11.10, 11.75]
-		makeBox(f, `Capital_{side}`, Vector3.new(2.3, 0.65, 2.3), CFrame.new(sx, baseY + 10.60 + 0.325, zPos), Color3.fromRGB(240, 194, 68), Enum.Material.Metal, false, false)
+		makeBox(
+			f,
+			`Capital_{side}`,
+			Vector3.new(2.3, 0.65, 2.3),
+			CFrame.new(sx, baseY + 10.60 + 0.325, zPos),
+			Color3.fromRGB(240, 194, 68),
+			Enum.Material.Metal,
+			false,
+			false
+		)
 		-- Hanging warm lantern orb & side blossom bush
-		makeBall(f, `Lantern_{side}`, 1.18, Vector3.new(sx + (if sx < 0 then 1.35 else -1.35), baseY + 10.1, zPos), Color3.fromRGB(255, 234, 148), Enum.Material.SmoothPlastic, false, false)
-		buildFlowerbed(f, `Planter_{side}`, Vector3.new(sx + (if sx < 0 then -2.6 else 2.6), baseY, zPos), 0.78, Color3.fromRGB(252, 152, 186), Color3.fromRGB(255, 214, 78))
+		makeBall(
+			f,
+			`Lantern_{side}`,
+			1.18,
+			Vector3.new(sx + (if sx < 0 then 1.35 else -1.35), baseY + 10.1, zPos),
+			Color3.fromRGB(255, 234, 148),
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
+		buildFlowerbed(
+			f,
+			`Planter_{side}`,
+			Vector3.new(sx + (if sx < 0 then -2.6 else 2.6), baseY, zPos),
+			0.78,
+			Color3.fromRGB(252, 152, 186),
+			Color3.fromRGB(255, 214, 78)
+		)
 	end
 	-- Open overhead timber-and-marble beam [11.75, 13.05] spanning cleanly above players!
-	local beam = makeBox(f, "PergolaHeader", Vector3.new(17.8, 1.30, 2.00), CFrame.new(0, baseY + 11.25 + 0.65, zPos), Color3.fromRGB(42, 56, 88), Enum.Material.Marble, false, true)
-	addShopSign(beam, Enum.NormalId.Back, "★ STEAL & SURVIVE 2027 ★", "EXPLORE 5 WORLDS • COLLECT 100 CREATURES", Color3.fromRGB(32, 46, 78), Color3.fromRGB(248, 206, 74))
-	addShopSign(beam, Enum.NormalId.Front, "★ GRAND NEXUS PLAZA ★", "SHOPS • HABITATS • PORTALS • RAIDS", Color3.fromRGB(32, 46, 78), Color3.fromRGB(72, 218, 240))
+	local beam = makeBox(
+		f,
+		"PergolaHeader",
+		Vector3.new(17.8, 1.30, 2.00),
+		CFrame.new(0, baseY + 11.25 + 0.65, zPos),
+		Color3.fromRGB(42, 56, 88),
+		Enum.Material.Marble,
+		false,
+		true
+	)
+	addShopSign(
+		beam,
+		Enum.NormalId.Back,
+		"★ STEAL & SURVIVE 2027 ★",
+		"EXPLORE 5 WORLDS • COLLECT 100 CREATURES",
+		Color3.fromRGB(32, 46, 78),
+		Color3.fromRGB(248, 206, 74)
+	)
+	addShopSign(
+		beam,
+		Enum.NormalId.Front,
+		"★ GRAND NEXUS PLAZA ★",
+		"SHOPS • HABITATS • PORTALS • RAIDS",
+		Color3.fromRGB(32, 46, 78),
+		Color3.fromRGB(72, 218, 240)
+	)
 	-- Golden sloped crown ridge [13.05, 14.35]
-	makeWedge(f, "CrownF", Vector3.new(18.4, 1.30, 1.15), CFrame.new(0, baseY + 12.55 + 0.65, zPos - 0.60), Color3.fromRGB(240, 194, 68), Enum.Material.Metal, false, false)
-	makeWedge(f, "CrownB", Vector3.new(18.4, 1.30, 1.15), CFrame.new(0, baseY + 12.55 + 0.65, zPos + 0.60) * CFrame.Angles(0, math.pi, 0), Color3.fromRGB(240, 194, 68), Enum.Material.Metal, false, false)
+	makeWedge(
+		f,
+		"CrownF",
+		Vector3.new(18.4, 1.30, 1.15),
+		CFrame.new(0, baseY + 12.55 + 0.65, zPos - 0.60),
+		Color3.fromRGB(240, 194, 68),
+		Enum.Material.Metal,
+		false,
+		false
+	)
+	makeWedge(
+		f,
+		"CrownB",
+		Vector3.new(18.4, 1.30, 1.15),
+		CFrame.new(0, baseY + 12.55 + 0.65, zPos + 0.60) * CFrame.Angles(0, math.pi, 0),
+		Color3.fromRGB(240, 194, 68),
+		Enum.Material.Metal,
+		false,
+		false
+	)
 end
 
 -- =========================================================================
@@ -948,24 +1845,126 @@ local function buildSkyAtmosphereProps(parent: Instance)
 		local y = 84 + (i % 4) * 11
 		local c = polarPos(deg, r, y)
 		local col = Color3.fromRGB(254, 253, 250)
-		makeBall(f, `Cloud_{i}_A`, 18, c, col, Enum.Material.SmoothPlastic, false, false, Vector3.new(1.3, 0.62, 1.0))
-		makeBall(f, `Cloud_{i}_B`, 14, c + Vector3.new(9, 1.5, 4), col, Enum.Material.SmoothPlastic, false, false, Vector3.new(1.2, 0.58, 1.0))
-		makeBall(f, `Cloud_{i}_C`, 13, c + Vector3.new(-8.5, 1.0, -3.5), col, Enum.Material.SmoothPlastic, false, false, Vector3.new(1.15, 0.56, 1.0))
-		makeBall(f, `Cloud_{i}_D`, 11, c + Vector3.new(1.5, 4.2, -1), col, Enum.Material.SmoothPlastic, false, false, Vector3.new(1.1, 0.62, 1.0))
+		makeBall(
+			f,
+			`Cloud_{i}_A`,
+			18,
+			c,
+			col,
+			Enum.Material.SmoothPlastic,
+			false,
+			false,
+			Vector3.new(1.3, 0.62, 1.0)
+		)
+		makeBall(
+			f,
+			`Cloud_{i}_B`,
+			14,
+			c + Vector3.new(9, 1.5, 4),
+			col,
+			Enum.Material.SmoothPlastic,
+			false,
+			false,
+			Vector3.new(1.2, 0.58, 1.0)
+		)
+		makeBall(
+			f,
+			`Cloud_{i}_C`,
+			13,
+			c + Vector3.new(-8.5, 1.0, -3.5),
+			col,
+			Enum.Material.SmoothPlastic,
+			false,
+			false,
+			Vector3.new(1.15, 0.56, 1.0)
+		)
+		makeBall(
+			f,
+			`Cloud_{i}_D`,
+			11,
+			c + Vector3.new(1.5, 4.2, -1),
+			col,
+			Enum.Material.SmoothPlastic,
+			false,
+			false,
+			Vector3.new(1.1, 0.62, 1.0)
+		)
 	end
 
 	-- 4 Scenic Distant Floating Mini-Islands high above the 4 biome corners (Y = 64..78, inside 420x420!)
 	local floaters = {
-		{ name = "VerdantSkyIsle", pos = Vector3.new(152, 66, 152), topCol = Color3.fromRGB(78, 188, 108), rockCol = Color3.fromRGB(132, 136, 140), accent = Color3.fromRGB(252, 158, 194) },
-		{ name = "VoidSkyIsle", pos = Vector3.new(-152, 72, 152), topCol = Color3.fromRGB(98, 62, 152), rockCol = Color3.fromRGB(56, 46, 78), accent = Color3.fromRGB(218, 136, 252) },
-		{ name = "CryoSkyIsle", pos = Vector3.new(-152, 68, -152), topCol = Color3.fromRGB(232, 246, 255), rockCol = Color3.fromRGB(122, 186, 224), accent = Color3.fromRGB(128, 232, 252) },
-		{ name = "SolarSkyIsle", pos = Vector3.new(152, 70, -152), topCol = Color3.fromRGB(236, 192, 118), rockCol = Color3.fromRGB(178, 128, 66), accent = Color3.fromRGB(252, 206, 68) },
+		{
+			name = "VerdantSkyIsle",
+			pos = Vector3.new(152, 66, 152),
+			topCol = Color3.fromRGB(78, 188, 108),
+			rockCol = Color3.fromRGB(132, 136, 140),
+			accent = Color3.fromRGB(252, 158, 194),
+		},
+		{
+			name = "VoidSkyIsle",
+			pos = Vector3.new(-152, 72, 152),
+			topCol = Color3.fromRGB(98, 62, 152),
+			rockCol = Color3.fromRGB(56, 46, 78),
+			accent = Color3.fromRGB(218, 136, 252),
+		},
+		{
+			name = "CryoSkyIsle",
+			pos = Vector3.new(-152, 68, -152),
+			topCol = Color3.fromRGB(232, 246, 255),
+			rockCol = Color3.fromRGB(122, 186, 224),
+			accent = Color3.fromRGB(128, 232, 252),
+		},
+		{
+			name = "SolarSkyIsle",
+			pos = Vector3.new(152, 70, -152),
+			topCol = Color3.fromRGB(236, 192, 118),
+			rockCol = Color3.fromRGB(178, 128, 66),
+			accent = Color3.fromRGB(252, 206, 68),
+		},
 	}
 	for _, fl in ipairs(floaters) do
-		makeBall(f, `{fl.name}_Rock`, 18, fl.pos + Vector3.new(0, -4.5, 0), fl.rockCol, Enum.Material.Rock, false, false, Vector3.new(1.1, 0.92, 1.1))
-		makeBall(f, `{fl.name}_Top`, 21, fl.pos + Vector3.new(0, 1.5, 0), fl.topCol, Enum.Material.Grass, false, false, Vector3.new(1.15, 0.34, 1.15))
-		makeBall(f, `{fl.name}_Canopy`, 8.5, fl.pos + Vector3.new(2.5, 8.2, -1.5), fl.accent, Enum.Material.LeafyGrass, false, false)
-		makeBall(f, `{fl.name}_Pebble`, 4.8, fl.pos + Vector3.new(-6.0, -11.0, 4.5), fl.rockCol, Enum.Material.Rock, false, false)
+		makeBall(
+			f,
+			`{fl.name}_Rock`,
+			18,
+			fl.pos + Vector3.new(0, -4.5, 0),
+			fl.rockCol,
+			Enum.Material.Rock,
+			false,
+			false,
+			Vector3.new(1.1, 0.92, 1.1)
+		)
+		makeBall(
+			f,
+			`{fl.name}_Top`,
+			21,
+			fl.pos + Vector3.new(0, 1.5, 0),
+			fl.topCol,
+			Enum.Material.Grass,
+			false,
+			false,
+			Vector3.new(1.15, 0.34, 1.15)
+		)
+		makeBall(
+			f,
+			`{fl.name}_Canopy`,
+			8.5,
+			fl.pos + Vector3.new(2.5, 8.2, -1.5),
+			fl.accent,
+			Enum.Material.LeafyGrass,
+			false,
+			false
+		)
+		makeBall(
+			f,
+			`{fl.name}_Pebble`,
+			4.8,
+			fl.pos + Vector3.new(-6.0, -11.0, 4.5),
+			fl.rockCol,
+			Enum.Material.Rock,
+			false,
+			false
+		)
 	end
 end
 
@@ -1024,19 +2023,63 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 			local toward = Vector3.new(math.cos(ang) * (r - 10), 0, math.sin(ang) * (r - 10))
 			local roadCF = CFrame.lookAt(mid, toward)
 			-- Existing RoadLanterns sit at r=69.6/97.0 (X=±6.9); place ornate lamps cleanly at r=63.2/103.8 (X=±9.2)!
-			buildStreetlamp(streetFolder, `Lamp_{i + 1}_{math.floor(r)}_L`, roadCF * CFrame.new(-9.2, 0, 0) * CFrame.Angles(0, math.rad(90), 0))
-			buildStreetlamp(streetFolder, `Lamp_{i + 1}_{math.floor(r)}_R`, roadCF * CFrame.new(9.2, 0, 0) * CFrame.Angles(0, math.rad(-90), 0))
+			buildStreetlamp(
+				streetFolder,
+				`Lamp_{i + 1}_{math.floor(r)}_L`,
+				roadCF * CFrame.new(-9.2, 0, 0) * CFrame.Angles(0, math.rad(90), 0)
+			)
+			buildStreetlamp(
+				streetFolder,
+				`Lamp_{i + 1}_{math.floor(r)}_R`,
+				roadCF * CFrame.new(9.2, 0, 0) * CFrame.Angles(0, math.rad(-90), 0)
+			)
 		end
 		-- Mid-boulevard cozy benches & flowerbeds at r = 83.0, X = ±9.6 (strictly outside curbs & clear of biomes!)
 		local mid83 = Vector3.new(math.cos(ang) * 83.0, 0, math.sin(ang) * 83.0)
 		local toward83 = Vector3.new(math.cos(ang) * 73.0, 0, math.sin(ang) * 73.0)
 		local cf83 = CFrame.lookAt(mid83, toward83)
-		buildCozyBench(streetFolder, `RoadBench_{i + 1}_L`, cf83 * CFrame.new(-9.8, 0, 0) * CFrame.Angles(0, math.rad(-90), 0))
-		buildCozyBench(streetFolder, `RoadBench_{i + 1}_R`, cf83 * CFrame.new(9.8, 0, 0) * CFrame.Angles(0, math.rad(90), 0))
-		buildFlowerbed(streetFolder, `RoadBed_{i + 1}_1`, (cf83 * CFrame.new(-9.6, 0, -5.8)).Position, 0.85, pal[1], pal[2])
-		buildFlowerbed(streetFolder, `RoadBed_{i + 1}_2`, (cf83 * CFrame.new(9.6, 0, 5.8)).Position, 0.85, pal[2], pal[1])
-		buildFlowerbed(streetFolder, `RoadBed_{i + 1}_3`, (cf83 * CFrame.new(-9.6, 0, 18.0)).Position, 0.80, pal[1], pal[2])
-		buildFlowerbed(streetFolder, `RoadBed_{i + 1}_4`, (cf83 * CFrame.new(9.6, 0, -18.0)).Position, 0.80, pal[2], pal[1])
+		buildCozyBench(
+			streetFolder,
+			`RoadBench_{i + 1}_L`,
+			cf83 * CFrame.new(-9.8, 0, 0) * CFrame.Angles(0, math.rad(-90), 0)
+		)
+		buildCozyBench(
+			streetFolder,
+			`RoadBench_{i + 1}_R`,
+			cf83 * CFrame.new(9.8, 0, 0) * CFrame.Angles(0, math.rad(90), 0)
+		)
+		buildFlowerbed(
+			streetFolder,
+			`RoadBed_{i + 1}_1`,
+			(cf83 * CFrame.new(-9.6, 0, -5.8)).Position,
+			0.85,
+			pal[1],
+			pal[2]
+		)
+		buildFlowerbed(
+			streetFolder,
+			`RoadBed_{i + 1}_2`,
+			(cf83 * CFrame.new(9.6, 0, 5.8)).Position,
+			0.85,
+			pal[2],
+			pal[1]
+		)
+		buildFlowerbed(
+			streetFolder,
+			`RoadBed_{i + 1}_3`,
+			(cf83 * CFrame.new(-9.6, 0, 18.0)).Position,
+			0.80,
+			pal[1],
+			pal[2]
+		)
+		buildFlowerbed(
+			streetFolder,
+			`RoadBed_{i + 1}_4`,
+			(cf83 * CFrame.new(9.6, 0, -18.0)).Position,
+			0.80,
+			pal[2],
+			pal[1]
+		)
 	end
 
 	-- 4. Three Cozy Pitched-Roof Stylized Buildings in verified open mid-outer pockets (r = 148)!
@@ -1234,56 +2277,57 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 
 	-- 6a) Inner-Mid & Outer Meadow / Biome Groves strictly clear of Roads, PlotPads (±14° in r=[109..167]),
 	--     Biomes (r=90±18), Complexes (r=138±16), and Perimeter Ridges (r=178)!
-	local groveSpecs: { { deg: number, r: number, style: "meadow" | "sakura" | "palm" | "pine" | "willow" | "void", sc: number } } = {
-		-- Verdant Dome sector (0°..45°, mid 22.5°)
-		{ deg = 11.5, r = 74, style = "willow", sc = 0.92 },
-		{ deg = 33.5, r = 74, style = "willow", sc = 0.88 },
-		{ deg = 16.5, r = 117, style = "willow", sc = 1.02 },
-		{ deg = 28.5, r = 117, style = "meadow", sc = 0.96 },
-		{ deg = 14.0, r = 167, style = "willow", sc = 1.15 },
-		{ deg = 31.0, r = 167, style = "meadow", sc = 1.12 },
-		-- Market / Nexus park sector (45°..90°, mid 67.5°)
-		{ deg = 56.5, r = 74, style = "sakura", sc = 0.95 },
-		{ deg = 78.5, r = 74, style = "meadow", sc = 0.90 },
-		{ deg = 58.0, r = 171, style = "sakura", sc = 1.18 },
-		{ deg = 77.0, r = 171, style = "sakura", sc = 1.10 },
-		-- Labs / Guild park sector (90°..135°, mid 112.5°)
-		{ deg = 101.5, r = 74, style = "meadow", sc = 0.92 },
-		{ deg = 123.5, r = 74, style = "sakura", sc = 0.90 },
-		{ deg = 103.0, r = 171, style = "meadow", sc = 1.16 },
-		{ deg = 122.0, r = 171, style = "sakura", sc = 1.08 },
-		-- Void Caldera sector (135°..180°, mid 157.5°)
-		{ deg = 146.5, r = 74, style = "void", sc = 0.94 },
-		{ deg = 168.5, r = 74, style = "void", sc = 0.88 },
-		{ deg = 151.5, r = 117, style = "void", sc = 1.04 },
-		{ deg = 163.5, r = 117, style = "void", sc = 0.96 },
-		{ deg = 149.0, r = 167, style = "void", sc = 1.16 },
-		{ deg = 166.0, r = 167, style = "void", sc = 1.10 },
-		-- Cryo Vault sector (180°..225°, mid 202.5°)
-		{ deg = 191.5, r = 74, style = "pine", sc = 0.96 },
-		{ deg = 213.5, r = 74, style = "pine", sc = 0.90 },
-		{ deg = 196.5, r = 117, style = "pine", sc = 1.06 },
-		{ deg = 208.5, r = 117, style = "pine", sc = 0.98 },
-		{ deg = 194.0, r = 167, style = "pine", sc = 1.22 },
-		{ deg = 211.0, r = 167, style = "pine", sc = 1.14 },
-		-- Fountain Garden / Café sector (225°..270°, mid 247.5°)
-		{ deg = 236.5, r = 74, style = "sakura", sc = 0.98 },
-		{ deg = 258.5, r = 74, style = "sakura", sc = 0.92 },
-		{ deg = 238.0, r = 171, style = "meadow", sc = 1.16 },
-		{ deg = 257.0, r = 171, style = "sakura", sc = 1.14 },
-		-- PvP Arena park sector (270°..315°, mid 292.5°)
-		{ deg = 281.5, r = 74, style = "meadow", sc = 0.92 },
-		{ deg = 303.5, r = 74, style = "palm", sc = 0.90 },
-		{ deg = 283.0, r = 169, style = "meadow", sc = 1.14 },
-		{ deg = 302.0, r = 169, style = "palm", sc = 1.08 },
-		-- Solar Spire sector (315°..360°, mid 337.5°)
-		{ deg = 326.5, r = 74, style = "palm", sc = 0.96 },
-		{ deg = 348.5, r = 74, style = "palm", sc = 0.90 },
-		{ deg = 331.5, r = 117, style = "palm", sc = 1.06 },
-		{ deg = 343.5, r = 117, style = "palm", sc = 0.98 },
-		{ deg = 329.0, r = 167, style = "palm", sc = 1.18 },
-		{ deg = 346.0, r = 167, style = "palm", sc = 1.12 },
-	}
+	local groveSpecs: { { deg: number, r: number, style: "meadow" | "sakura" | "palm" | "pine" | "willow" | "void", sc: number } } =
+		{
+			-- Verdant Dome sector (0°..45°, mid 22.5°)
+			{ deg = 11.5, r = 74, style = "willow", sc = 0.92 },
+			{ deg = 33.5, r = 74, style = "willow", sc = 0.88 },
+			{ deg = 16.5, r = 117, style = "willow", sc = 1.02 },
+			{ deg = 28.5, r = 117, style = "meadow", sc = 0.96 },
+			{ deg = 14.0, r = 167, style = "willow", sc = 1.15 },
+			{ deg = 31.0, r = 167, style = "meadow", sc = 1.12 },
+			-- Market / Nexus park sector (45°..90°, mid 67.5°)
+			{ deg = 56.5, r = 74, style = "sakura", sc = 0.95 },
+			{ deg = 78.5, r = 74, style = "meadow", sc = 0.90 },
+			{ deg = 58.0, r = 171, style = "sakura", sc = 1.18 },
+			{ deg = 77.0, r = 171, style = "sakura", sc = 1.10 },
+			-- Labs / Guild park sector (90°..135°, mid 112.5°)
+			{ deg = 101.5, r = 74, style = "meadow", sc = 0.92 },
+			{ deg = 123.5, r = 74, style = "sakura", sc = 0.90 },
+			{ deg = 103.0, r = 171, style = "meadow", sc = 1.16 },
+			{ deg = 122.0, r = 171, style = "sakura", sc = 1.08 },
+			-- Void Caldera sector (135°..180°, mid 157.5°)
+			{ deg = 146.5, r = 74, style = "void", sc = 0.94 },
+			{ deg = 168.5, r = 74, style = "void", sc = 0.88 },
+			{ deg = 151.5, r = 117, style = "void", sc = 1.04 },
+			{ deg = 163.5, r = 117, style = "void", sc = 0.96 },
+			{ deg = 149.0, r = 167, style = "void", sc = 1.16 },
+			{ deg = 166.0, r = 167, style = "void", sc = 1.10 },
+			-- Cryo Vault sector (180°..225°, mid 202.5°)
+			{ deg = 191.5, r = 74, style = "pine", sc = 0.96 },
+			{ deg = 213.5, r = 74, style = "pine", sc = 0.90 },
+			{ deg = 196.5, r = 117, style = "pine", sc = 1.06 },
+			{ deg = 208.5, r = 117, style = "pine", sc = 0.98 },
+			{ deg = 194.0, r = 167, style = "pine", sc = 1.22 },
+			{ deg = 211.0, r = 167, style = "pine", sc = 1.14 },
+			-- Fountain Garden / Café sector (225°..270°, mid 247.5°)
+			{ deg = 236.5, r = 74, style = "sakura", sc = 0.98 },
+			{ deg = 258.5, r = 74, style = "sakura", sc = 0.92 },
+			{ deg = 238.0, r = 171, style = "meadow", sc = 1.16 },
+			{ deg = 257.0, r = 171, style = "sakura", sc = 1.14 },
+			-- PvP Arena park sector (270°..315°, mid 292.5°)
+			{ deg = 281.5, r = 74, style = "meadow", sc = 0.92 },
+			{ deg = 303.5, r = 74, style = "palm", sc = 0.90 },
+			{ deg = 283.0, r = 169, style = "meadow", sc = 1.14 },
+			{ deg = 302.0, r = 169, style = "palm", sc = 1.08 },
+			-- Solar Spire sector (315°..360°, mid 337.5°)
+			{ deg = 326.5, r = 74, style = "palm", sc = 0.96 },
+			{ deg = 348.5, r = 74, style = "palm", sc = 0.90 },
+			{ deg = 331.5, r = 117, style = "palm", sc = 1.06 },
+			{ deg = 343.5, r = 117, style = "palm", sc = 0.98 },
+			{ deg = 329.0, r = 167, style = "palm", sc = 1.18 },
+			{ deg = 346.0, r = 167, style = "palm", sc = 1.12 },
+		}
 	for idx, g in ipairs(groveSpecs) do
 		local p = polarPos(g.deg, g.r, 0)
 		buildStylizedTree(floraFolder, `GroveTree_{idx}_{g.style}`, p, g.style, g.sc, idx * 37)
@@ -1294,49 +2338,223 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 	buildStylizedTree(floraFolder, "VerdantCornerTree_1", Vector3.new(186, 0, 184), "willow", 1.32, 20)
 	buildStylizedTree(floraFolder, "VerdantCornerTree_2", Vector3.new(192, 0, 134), "meadow", 1.18, 85)
 	buildStylizedTree(floraFolder, "VerdantCornerTree_3", Vector3.new(124, 0, 190), "willow", 1.15, 140)
-	buildGiantMushroom(floraFolder, "VerdantShroom_1", Vector3.new(188, 0, 166), 1.15, Color3.fromRGB(238, 96, 114))
-	buildGiantMushroom(floraFolder, "VerdantShroom_2", Vector3.new(166, 0, 190), 0.92, Color3.fromRGB(246, 148, 84))
-	buildGiantMushroom(floraFolder, "VerdantShroom_3", Vector3.new(134, 0, 162), 0.78, Color3.fromRGB(238, 108, 142))
-	buildBoulderCluster(floraFolder, "VerdantRock_1", Vector3.new(190, 0, 118), 1.15, Color3.fromRGB(132, 142, 132), Color3.fromRGB(164, 174, 160), Enum.Material.Rock)
-	buildBoulderCluster(floraFolder, "VerdantRock_2", Vector3.new(112, 0, 192), 1.05, Color3.fromRGB(128, 138, 128), Color3.fromRGB(158, 170, 156), Enum.Material.Rock)
-	buildCrystalCluster(floraFolder, "VerdantCrystal_1", Vector3.new(192, 0, 150), 1.05, Color3.fromRGB(64, 214, 148), Color3.fromRGB(162, 248, 206), Enum.Material.Rock)
+	buildGiantMushroom(
+		floraFolder,
+		"VerdantShroom_1",
+		Vector3.new(188, 0, 166),
+		1.15,
+		Color3.fromRGB(238, 96, 114)
+	)
+	buildGiantMushroom(
+		floraFolder,
+		"VerdantShroom_2",
+		Vector3.new(166, 0, 190),
+		0.92,
+		Color3.fromRGB(246, 148, 84)
+	)
+	buildGiantMushroom(
+		floraFolder,
+		"VerdantShroom_3",
+		Vector3.new(134, 0, 162),
+		0.78,
+		Color3.fromRGB(238, 108, 142)
+	)
+	buildBoulderCluster(
+		floraFolder,
+		"VerdantRock_1",
+		Vector3.new(190, 0, 118),
+		1.15,
+		Color3.fromRGB(132, 142, 132),
+		Color3.fromRGB(164, 174, 160),
+		Enum.Material.Rock
+	)
+	buildBoulderCluster(
+		floraFolder,
+		"VerdantRock_2",
+		Vector3.new(112, 0, 192),
+		1.05,
+		Color3.fromRGB(128, 138, 128),
+		Color3.fromRGB(158, 170, 156),
+		Enum.Material.Rock
+	)
+	buildCrystalCluster(
+		floraFolder,
+		"VerdantCrystal_1",
+		Vector3.new(192, 0, 150),
+		1.05,
+		Color3.fromRGB(64, 214, 148),
+		Color3.fromRGB(162, 248, 206),
+		Enum.Material.Rock
+	)
 
 	-- Void Corner (-X, +Z)
 	buildStylizedTree(floraFolder, "VoidCornerTree_1", Vector3.new(-186, 0, 184), "void", 1.30, 42)
 	buildStylizedTree(floraFolder, "VoidCornerTree_2", Vector3.new(-192, 0, 134), "void", 1.15, 112)
 	buildStylizedTree(floraFolder, "VoidCornerTree_3", Vector3.new(-124, 0, 190), "void", 1.12, 195)
-	buildCrystalCluster(floraFolder, "VoidCrystal_1", Vector3.new(-188, 0, 166), 1.38, Color3.fromRGB(142, 72, 214), Color3.fromRGB(224, 142, 255), Enum.Material.Basalt)
-	buildCrystalCluster(floraFolder, "VoidCrystal_2", Vector3.new(-166, 0, 190), 1.18, Color3.fromRGB(122, 62, 196), Color3.fromRGB(246, 138, 224), Enum.Material.Basalt)
-	buildCrystalCluster(floraFolder, "VoidCrystal_3", Vector3.new(-132, 0, 162), 0.96, Color3.fromRGB(156, 84, 228), Color3.fromRGB(218, 168, 255), Enum.Material.Basalt)
-	buildBoulderCluster(floraFolder, "VoidRock_1", Vector3.new(-190, 0, 118), 1.22, Color3.fromRGB(56, 44, 78), Color3.fromRGB(78, 60, 108), Enum.Material.Basalt)
-	buildBoulderCluster(floraFolder, "VoidRock_2", Vector3.new(-112, 0, 192), 1.08, Color3.fromRGB(52, 42, 72), Color3.fromRGB(74, 58, 102), Enum.Material.Basalt)
+	buildCrystalCluster(
+		floraFolder,
+		"VoidCrystal_1",
+		Vector3.new(-188, 0, 166),
+		1.38,
+		Color3.fromRGB(142, 72, 214),
+		Color3.fromRGB(224, 142, 255),
+		Enum.Material.Basalt
+	)
+	buildCrystalCluster(
+		floraFolder,
+		"VoidCrystal_2",
+		Vector3.new(-166, 0, 190),
+		1.18,
+		Color3.fromRGB(122, 62, 196),
+		Color3.fromRGB(246, 138, 224),
+		Enum.Material.Basalt
+	)
+	buildCrystalCluster(
+		floraFolder,
+		"VoidCrystal_3",
+		Vector3.new(-132, 0, 162),
+		0.96,
+		Color3.fromRGB(156, 84, 228),
+		Color3.fromRGB(218, 168, 255),
+		Enum.Material.Basalt
+	)
+	buildBoulderCluster(
+		floraFolder,
+		"VoidRock_1",
+		Vector3.new(-190, 0, 118),
+		1.22,
+		Color3.fromRGB(56, 44, 78),
+		Color3.fromRGB(78, 60, 108),
+		Enum.Material.Basalt
+	)
+	buildBoulderCluster(
+		floraFolder,
+		"VoidRock_2",
+		Vector3.new(-112, 0, 192),
+		1.08,
+		Color3.fromRGB(52, 42, 72),
+		Color3.fromRGB(74, 58, 102),
+		Enum.Material.Basalt
+	)
 
 	-- Cryo Corner (-X, -Z)
 	buildStylizedTree(floraFolder, "CryoCornerTree_1", Vector3.new(-186, 0, -184), "pine", 1.38, 15)
 	buildStylizedTree(floraFolder, "CryoCornerTree_2", Vector3.new(-192, 0, -134), "pine", 1.24, 72)
 	buildStylizedTree(floraFolder, "CryoCornerTree_3", Vector3.new(-124, 0, -190), "pine", 1.18, 160)
-	buildCrystalCluster(floraFolder, "CryoCrystal_1", Vector3.new(-188, 0, -166), 1.35, Color3.fromRGB(98, 198, 240), Color3.fromRGB(218, 246, 255), Enum.Material.Snow)
-	buildCrystalCluster(floraFolder, "CryoCrystal_2", Vector3.new(-166, 0, -190), 1.16, Color3.fromRGB(116, 212, 246), Color3.fromRGB(236, 250, 255), Enum.Material.Snow)
-	buildCrystalCluster(floraFolder, "CryoCrystal_3", Vector3.new(-132, 0, -162), 0.94, Color3.fromRGB(84, 186, 232), Color3.fromRGB(204, 242, 255), Enum.Material.Snow)
-	buildBoulderCluster(floraFolder, "CryoRock_1", Vector3.new(-190, 0, -118), 1.18, Color3.fromRGB(204, 232, 248), Color3.fromRGB(236, 248, 255), Enum.Material.Glacier)
-	buildBoulderCluster(floraFolder, "CryoRock_2", Vector3.new(-112, 0, -192), 1.06, Color3.fromRGB(168, 214, 238), Color3.fromRGB(228, 246, 255), Enum.Material.Snow)
+	buildCrystalCluster(
+		floraFolder,
+		"CryoCrystal_1",
+		Vector3.new(-188, 0, -166),
+		1.35,
+		Color3.fromRGB(98, 198, 240),
+		Color3.fromRGB(218, 246, 255),
+		Enum.Material.Snow
+	)
+	buildCrystalCluster(
+		floraFolder,
+		"CryoCrystal_2",
+		Vector3.new(-166, 0, -190),
+		1.16,
+		Color3.fromRGB(116, 212, 246),
+		Color3.fromRGB(236, 250, 255),
+		Enum.Material.Snow
+	)
+	buildCrystalCluster(
+		floraFolder,
+		"CryoCrystal_3",
+		Vector3.new(-132, 0, -162),
+		0.94,
+		Color3.fromRGB(84, 186, 232),
+		Color3.fromRGB(204, 242, 255),
+		Enum.Material.Snow
+	)
+	buildBoulderCluster(
+		floraFolder,
+		"CryoRock_1",
+		Vector3.new(-190, 0, -118),
+		1.18,
+		Color3.fromRGB(204, 232, 248),
+		Color3.fromRGB(236, 248, 255),
+		Enum.Material.Glacier
+	)
+	buildBoulderCluster(
+		floraFolder,
+		"CryoRock_2",
+		Vector3.new(-112, 0, -192),
+		1.06,
+		Color3.fromRGB(168, 214, 238),
+		Color3.fromRGB(228, 246, 255),
+		Enum.Material.Snow
+	)
 
 	-- Solar Corner (+X, -Z)
 	buildStylizedTree(floraFolder, "SolarCornerTree_1", Vector3.new(186, 0, -184), "palm", 1.28, 33)
 	buildStylizedTree(floraFolder, "SolarCornerTree_2", Vector3.new(192, 0, -134), "palm", 1.16, 98)
 	buildStylizedTree(floraFolder, "SolarCornerTree_3", Vector3.new(124, 0, -190), "palm", 1.12, 210)
-	buildBoulderCluster(floraFolder, "SolarRock_1", Vector3.new(188, 0, -166), 1.28, Color3.fromRGB(214, 162, 92), Color3.fromRGB(238, 198, 128), Enum.Material.Sandstone)
-	buildBoulderCluster(floraFolder, "SolarRock_2", Vector3.new(166, 0, -190), 1.12, Color3.fromRGB(196, 144, 78), Color3.fromRGB(228, 184, 114), Enum.Material.Sandstone)
-	buildBoulderCluster(floraFolder, "SolarRock_3", Vector3.new(190, 0, -118), 1.16, Color3.fromRGB(208, 158, 88), Color3.fromRGB(234, 192, 122), Enum.Material.Sandstone)
-	buildBoulderCluster(floraFolder, "SolarRock_4", Vector3.new(112, 0, -192), 1.06, Color3.fromRGB(198, 148, 82), Color3.fromRGB(232, 190, 118), Enum.Material.Sandstone)
-	buildCrystalCluster(floraFolder, "SolarCrystal_1", Vector3.new(132, 0, -162), 1.02, Color3.fromRGB(246, 184, 54), Color3.fromRGB(255, 234, 132), Enum.Material.Sandstone)
+	buildBoulderCluster(
+		floraFolder,
+		"SolarRock_1",
+		Vector3.new(188, 0, -166),
+		1.28,
+		Color3.fromRGB(214, 162, 92),
+		Color3.fromRGB(238, 198, 128),
+		Enum.Material.Sandstone
+	)
+	buildBoulderCluster(
+		floraFolder,
+		"SolarRock_2",
+		Vector3.new(166, 0, -190),
+		1.12,
+		Color3.fromRGB(196, 144, 78),
+		Color3.fromRGB(228, 184, 114),
+		Enum.Material.Sandstone
+	)
+	buildBoulderCluster(
+		floraFolder,
+		"SolarRock_3",
+		Vector3.new(190, 0, -118),
+		1.16,
+		Color3.fromRGB(208, 158, 88),
+		Color3.fromRGB(234, 192, 122),
+		Enum.Material.Sandstone
+	)
+	buildBoulderCluster(
+		floraFolder,
+		"SolarRock_4",
+		Vector3.new(112, 0, -192),
+		1.06,
+		Color3.fromRGB(198, 148, 82),
+		Color3.fromRGB(232, 190, 118),
+		Enum.Material.Sandstone
+	)
+	buildCrystalCluster(
+		floraFolder,
+		"SolarCrystal_1",
+		Vector3.new(132, 0, -162),
+		1.02,
+		Color3.fromRGB(246, 184, 54),
+		Color3.fromRGB(255, 234, 132),
+		Enum.Material.Sandstone
+	)
 
 	-- 6c) Outer Perimeter Meadow Trees, Boulders & Colorful Flowerbeds filling r = 188..198 edges!
 	local outerTreeStyles: { "meadow" | "sakura" | "palm" | "pine" | "willow" | "void" } = {
-		"willow", "willow", "sakura", "sakura",
-		"meadow", "sakura", "void", "void",
-		"pine", "pine", "sakura", "meadow",
-		"meadow", "palm", "palm", "palm",
+		"willow",
+		"willow",
+		"sakura",
+		"sakura",
+		"meadow",
+		"sakura",
+		"void",
+		"void",
+		"pine",
+		"pine",
+		"sakura",
+		"meadow",
+		"meadow",
+		"palm",
+		"palm",
+		"palm",
 	}
 	for i = 0, 15 do
 		local deg = i * 22.5 + 11.25
@@ -1348,21 +2566,30 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 			elseif i % 3 == 1 then
 				buildFlowerbed(floraFolder, `EdgeFlowers_{i}`, p, 1.28, pal[1], pal[2])
 			else
-				buildBoulderCluster(floraFolder, `EdgeRock_{i}`, p, 1.08, Color3.fromRGB(148, 152, 150), Color3.fromRGB(178, 180, 174), Enum.Material.Rock)
+				buildBoulderCluster(
+					floraFolder,
+					`EdgeRock_{i}`,
+					p,
+					1.08,
+					Color3.fromRGB(148, 152, 150),
+					Color3.fromRGB(178, 180, 174),
+					Enum.Material.Rock
+				)
 			end
 		end
 	end
 	-- Additional lush framing trees along the 4 outer square straight aprons (well clear of r=178 ridges!)
-	local apronTrees: { { pos: Vector3, style: "meadow" | "sakura" | "palm" | "pine" | "willow" | "void", sc: number } } = {
-		{ pos = Vector3.new(192, 0, -48), style = "palm", sc = 1.32 },
-		{ pos = Vector3.new(192, 0, 48), style = "willow", sc = 1.34 },
-		{ pos = Vector3.new(-192, 0, -48), style = "pine", sc = 1.38 },
-		{ pos = Vector3.new(-192, 0, 48), style = "void", sc = 1.30 },
-		{ pos = Vector3.new(48, 0, -192), style = "palm", sc = 1.26 },
-		{ pos = Vector3.new(-48, 0, -192), style = "sakura", sc = 1.32 },
-		{ pos = Vector3.new(48, 0, 192), style = "sakura", sc = 1.32 },
-		{ pos = Vector3.new(-48, 0, 192), style = "meadow", sc = 1.30 },
-	}
+	local apronTrees: { { pos: Vector3, style: "meadow" | "sakura" | "palm" | "pine" | "willow" | "void", sc: number } } =
+		{
+			{ pos = Vector3.new(192, 0, -48), style = "palm", sc = 1.32 },
+			{ pos = Vector3.new(192, 0, 48), style = "willow", sc = 1.34 },
+			{ pos = Vector3.new(-192, 0, -48), style = "pine", sc = 1.38 },
+			{ pos = Vector3.new(-192, 0, 48), style = "void", sc = 1.30 },
+			{ pos = Vector3.new(48, 0, -192), style = "palm", sc = 1.26 },
+			{ pos = Vector3.new(-48, 0, -192), style = "sakura", sc = 1.32 },
+			{ pos = Vector3.new(48, 0, 192), style = "sakura", sc = 1.32 },
+			{ pos = Vector3.new(-48, 0, 192), style = "meadow", sc = 1.30 },
+		}
 	for ai, at in ipairs(apronTrees) do
 		buildStylizedTree(floraFolder, `ApronTree_{ai}_{at.style}`, at.pos, at.style, at.sc, ai * 47)
 	end
@@ -1408,21 +2635,126 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 		wmModel.Name = "World1_NexusWindmillPavilion"
 		wmModel.Parent = rc5Folder
 		local wmCF = CFrame.lookAt(Vector3.new(64, 0, -184), Vector3.new(0, 0, 0))
-		makeCyl(wmModel, "WindmillPlinth", 7.6, 0.90, wmCF * CFrame.new(0, 0.45, 0), limestoneCol, Enum.Material.Limestone, true, true)
-		makeCyl(wmModel, "WindmillBase", 5.2, 6.4, wmCF * CFrame.new(0, 0.90 + 3.2, 0), warmIvory, Enum.Material.Plaster, true, true)
-		makeCyl(wmModel, "WindmillCornice", 5.7, 0.50, wmCF * CFrame.new(0, 7.30 + 0.25, 0), brassGold, Enum.Material.Metal, false, false)
-		makeCyl(wmModel, "WindmillUpper", 4.1, 6.2, wmCF * CFrame.new(0, 7.80 + 3.1, 0), warmIvory, Enum.Material.Marble, true, true)
-		makeCyl(wmModel, "WindmillRoofRing", 4.8, 0.50, wmCF * CFrame.new(0, 14.0 + 0.25, 0), Color3.fromRGB(204, 92, 92), Enum.Material.ClayRoofTiles, false, true)
-		makeBall(wmModel, "WindmillDomeCap", 8.6, (wmCF * CFrame.new(0, 15.6, 0)).Position, Color3.fromRGB(212, 98, 96), Enum.Material.ClayRoofTiles, false, true, Vector3.new(1, 0.88, 1))
-		local finOrb = makeBall(wmModel, "WindmillFinial", 1.8, (wmCF * CFrame.new(0, 19.8, 0)).Position, lanternCol, Enum.Material.SmoothPlastic, false, false)
+		makeCyl(
+			wmModel,
+			"WindmillPlinth",
+			7.6,
+			0.90,
+			wmCF * CFrame.new(0, 0.45, 0),
+			limestoneCol,
+			Enum.Material.Limestone,
+			true,
+			true
+		)
+		makeCyl(
+			wmModel,
+			"WindmillBase",
+			5.2,
+			6.4,
+			wmCF * CFrame.new(0, 0.90 + 3.2, 0),
+			warmIvory,
+			Enum.Material.Plaster,
+			true,
+			true
+		)
+		makeCyl(
+			wmModel,
+			"WindmillCornice",
+			5.7,
+			0.50,
+			wmCF * CFrame.new(0, 7.30 + 0.25, 0),
+			brassGold,
+			Enum.Material.Metal,
+			false,
+			false
+		)
+		makeCyl(
+			wmModel,
+			"WindmillUpper",
+			4.1,
+			6.2,
+			wmCF * CFrame.new(0, 7.80 + 3.1, 0),
+			warmIvory,
+			Enum.Material.Marble,
+			true,
+			true
+		)
+		makeCyl(
+			wmModel,
+			"WindmillRoofRing",
+			4.8,
+			0.50,
+			wmCF * CFrame.new(0, 14.0 + 0.25, 0),
+			Color3.fromRGB(204, 92, 92),
+			Enum.Material.ClayRoofTiles,
+			false,
+			true
+		)
+		makeBall(
+			wmModel,
+			"WindmillDomeCap",
+			8.6,
+			(wmCF * CFrame.new(0, 15.6, 0)).Position,
+			Color3.fromRGB(212, 98, 96),
+			Enum.Material.ClayRoofTiles,
+			false,
+			true,
+			Vector3.new(1, 0.88, 1)
+		)
+		local finOrb = makeBall(
+			wmModel,
+			"WindmillFinial",
+			1.8,
+			(wmCF * CFrame.new(0, 19.8, 0)).Position,
+			lanternCol,
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
 		addWarmLanternLight(finOrb, Color3.fromRGB(255, 226, 162), 0.7, 22)
 		-- Animated rotating windmill sail pair (strictly forward of cornice radius 5.7 at Z = -6.2/-6.7!)
-		local sailH = makeBox(wmModel, "WindmillSailA", Vector3.new(13.6, 1.25, 0.26), wmCF * CFrame.new(0, 11.4, -6.2), Color3.fromRGB(250, 244, 226), Enum.Material.Fabric, false, true)
+		local sailH = makeBox(
+			wmModel,
+			"WindmillSailA",
+			Vector3.new(13.6, 1.25, 0.26),
+			wmCF * CFrame.new(0, 11.4, -6.2),
+			Color3.fromRGB(250, 244, 226),
+			Enum.Material.Fabric,
+			false,
+			true
+		)
 		tagAnimProp(sailH, "SpinZ", 0.72, sailH.CFrame)
-		local sailV = makeBox(wmModel, "WindmillSailB", Vector3.new(1.25, 13.6, 0.26), wmCF * CFrame.new(0, 11.4, -6.7), Color3.fromRGB(246, 206, 112), Enum.Material.Fabric, false, true)
+		local sailV = makeBox(
+			wmModel,
+			"WindmillSailB",
+			Vector3.new(1.25, 13.6, 0.26),
+			wmCF * CFrame.new(0, 11.4, -6.7),
+			Color3.fromRGB(246, 206, 112),
+			Enum.Material.Fabric,
+			false,
+			true
+		)
 		tagAnimProp(sailV, "SpinZ", 0.72, sailV.CFrame)
-		makeBall(wmModel, "WindmillHub", 1.8, (wmCF * CFrame.new(0, 11.4, -6.45)).Position, brassGold, Enum.Material.Metal, false, false)
-		local signDoor = makeBox(wmModel, "WindmillDoor", Vector3.new(2.8, 4.2, 0.30), wmCF * CFrame.new(0, 3.0, -5.35), timberCol, Enum.Material.WoodPlanks, false, false)
+		makeBall(
+			wmModel,
+			"WindmillHub",
+			1.8,
+			(wmCF * CFrame.new(0, 11.4, -6.45)).Position,
+			brassGold,
+			Enum.Material.Metal,
+			false,
+			false
+		)
+		local signDoor = makeBox(
+			wmModel,
+			"WindmillDoor",
+			Vector3.new(2.8, 4.2, 0.30),
+			wmCF * CFrame.new(0, 3.0, -5.35),
+			timberCol,
+			Enum.Material.WoodPlanks,
+			false,
+			false
+		)
 		addShopSign(signDoor, "🌬 SANCTUARY MILL", "NEXUS PLAZA", Color3.fromRGB(48, 86, 126))
 		lastStats.WorldLandmarksRC5 += 1
 
@@ -1431,17 +2763,88 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 		wellModel.Name = "HiddenNook_NexusWishingWell"
 		wellModel.Parent = rc5Folder
 		local wCF = CFrame.lookAt(Vector3.new(-102, 0, 178), Vector3.new(0, 0, 0))
-		makeCyl(wellModel, "WellTerrace", 6.2, 0.45, wCF * CFrame.new(0, 0.225, 0), limestoneCol, Enum.Material.Cobblestone, true, false)
-		makeCyl(wellModel, "WellCurb", 2.6, 1.85, wCF * CFrame.new(0, 0.45 + 0.925, 0), Color3.fromRGB(168, 174, 176), Enum.Material.Rock, true, true)
-		makeCyl(wellModel, "WellWater", 2.0, 0.22, wCF * CFrame.new(0, 2.30 + 0.11, 0), Color3.fromRGB(58, 212, 236), Enum.Material.SmoothPlastic, false, false)
+		makeCyl(
+			wellModel,
+			"WellTerrace",
+			6.2,
+			0.45,
+			wCF * CFrame.new(0, 0.225, 0),
+			limestoneCol,
+			Enum.Material.Cobblestone,
+			true,
+			false
+		)
+		makeCyl(
+			wellModel,
+			"WellCurb",
+			2.6,
+			1.85,
+			wCF * CFrame.new(0, 0.45 + 0.925, 0),
+			Color3.fromRGB(168, 174, 176),
+			Enum.Material.Rock,
+			true,
+			true
+		)
+		makeCyl(
+			wellModel,
+			"WellWater",
+			2.0,
+			0.22,
+			wCF * CFrame.new(0, 2.30 + 0.11, 0),
+			Color3.fromRGB(58, 212, 236),
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
 		for _, sx in ipairs({ -2.9, 2.9 }) do
-			makeBox(wellModel, `WellPost_{sx}`, Vector3.new(0.65, 4.8, 0.65), wCF * CFrame.new(sx, 0.45 + 2.4, 0), timberCol, Enum.Material.WoodPlanks, true, true)
+			makeBox(
+				wellModel,
+				`WellPost_{sx}`,
+				Vector3.new(0.65, 4.8, 0.65),
+				wCF * CFrame.new(sx, 0.45 + 2.4, 0),
+				timberCol,
+				Enum.Material.WoodPlanks,
+				true,
+				true
+			)
 		end
-		makeBox(wellModel, "WellBeam", Vector3.new(7.2, 0.60, 0.90), wCF * CFrame.new(0, 5.25 + 0.30, 0), timberCol, Enum.Material.WoodPlanks, false, true)
-		local wl = makeBall(wellModel, "WellLantern", 1.2, (wCF * CFrame.new(0, 4.45, 0)).Position, lanternCol, Enum.Material.SmoothPlastic, false, false)
+		makeBox(
+			wellModel,
+			"WellBeam",
+			Vector3.new(7.2, 0.60, 0.90),
+			wCF * CFrame.new(0, 5.25 + 0.30, 0),
+			timberCol,
+			Enum.Material.WoodPlanks,
+			false,
+			true
+		)
+		local wl = makeBall(
+			wellModel,
+			"WellLantern",
+			1.2,
+			(wCF * CFrame.new(0, 4.45, 0)).Position,
+			lanternCol,
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
 		addWarmLanternLight(wl, Color3.fromRGB(255, 224, 152), 0.65, 16)
-		buildFlowerbed(wellModel, "WellFlowersL", (wCF * CFrame.new(-4.8, 0.45, 2.2)).Position, 0.75, Color3.fromRGB(252, 146, 184), Color3.fromRGB(255, 224, 96))
-		buildFlowerbed(wellModel, "WellFlowersR", (wCF * CFrame.new(4.8, 0.45, -2.2)).Position, 0.75, Color3.fromRGB(118, 218, 248), Color3.fromRGB(252, 146, 184))
+		buildFlowerbed(
+			wellModel,
+			"WellFlowersL",
+			(wCF * CFrame.new(-4.8, 0.45, 2.2)).Position,
+			0.75,
+			Color3.fromRGB(252, 146, 184),
+			Color3.fromRGB(255, 224, 96)
+		)
+		buildFlowerbed(
+			wellModel,
+			"WellFlowersR",
+			(wCF * CFrame.new(4.8, 0.45, -2.2)).Position,
+			0.75,
+			Color3.fromRGB(118, 218, 248),
+			Color3.fromRGB(252, 146, 184)
+		)
 		lastStats.HiddenNooks += 1
 	end
 
@@ -1457,19 +2860,91 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 		local sandDeep = Color3.fromRGB(198, 142, 74)
 		local terracotta = Color3.fromRGB(204, 102, 62)
 		-- 4 strictly stacked pyramid tiers (zero overlap!)
-		makeBox(sunModel, "PyramidTier1", Vector3.new(18.0, 2.2, 18.0), sCF * CFrame.new(0, 1.1, 0), sandWarm, Enum.Material.Sandstone, true, true)
-		makeBox(sunModel, "PyramidTier2", Vector3.new(13.6, 2.2, 13.6), sCF * CFrame.new(0, 2.2 + 1.1, 0), sandDeep, Enum.Material.Sandstone, true, true)
-		makeBox(sunModel, "PyramidTier3", Vector3.new(9.2, 2.2, 9.2), sCF * CFrame.new(0, 4.4 + 1.1, 0), sandWarm, Enum.Material.Sandstone, true, true)
-		makeBox(sunModel, "PyramidSanctum", Vector3.new(5.2, 3.6, 5.2), sCF * CFrame.new(0, 6.6 + 1.8, 0), terracotta, Enum.Material.Sandstone, true, true)
-		makeBox(sunModel, "PyramidCap", Vector3.new(5.8, 0.55, 5.8), sCF * CFrame.new(0, 10.2 + 0.275, 0), brassGold, Enum.Material.Metal, false, true)
+		makeBox(
+			sunModel,
+			"PyramidTier1",
+			Vector3.new(18.0, 2.2, 18.0),
+			sCF * CFrame.new(0, 1.1, 0),
+			sandWarm,
+			Enum.Material.Sandstone,
+			true,
+			true
+		)
+		makeBox(
+			sunModel,
+			"PyramidTier2",
+			Vector3.new(13.6, 2.2, 13.6),
+			sCF * CFrame.new(0, 2.2 + 1.1, 0),
+			sandDeep,
+			Enum.Material.Sandstone,
+			true,
+			true
+		)
+		makeBox(
+			sunModel,
+			"PyramidTier3",
+			Vector3.new(9.2, 2.2, 9.2),
+			sCF * CFrame.new(0, 4.4 + 1.1, 0),
+			sandWarm,
+			Enum.Material.Sandstone,
+			true,
+			true
+		)
+		makeBox(
+			sunModel,
+			"PyramidSanctum",
+			Vector3.new(5.2, 3.6, 5.2),
+			sCF * CFrame.new(0, 6.6 + 1.8, 0),
+			terracotta,
+			Enum.Material.Sandstone,
+			true,
+			true
+		)
+		makeBox(
+			sunModel,
+			"PyramidCap",
+			Vector3.new(5.8, 0.55, 5.8),
+			sCF * CFrame.new(0, 10.2 + 0.275, 0),
+			brassGold,
+			Enum.Material.Metal,
+			false,
+			true
+		)
 		-- Animated rotating golden Sun-Dial Disc floating cleanly above temple cap!
-		local sunDisc = makeBox(sunModel, "SolarSunDial", Vector3.new(5.4, 5.4, 0.55), sCF * CFrame.new(0, 14.6, 0) * CFrame.Angles(0, 0, math.rad(45)), brassGold, Enum.Material.Metal, false, true)
+		local sunDisc = makeBox(
+			sunModel,
+			"SolarSunDial",
+			Vector3.new(5.4, 5.4, 0.55),
+			sCF * CFrame.new(0, 14.6, 0) * CFrame.Angles(0, 0, math.rad(45)),
+			brassGold,
+			Enum.Material.Metal,
+			false,
+			true
+		)
 		tagAnimProp(sunDisc, "FloatSpin", 0.62, sunDisc.CFrame)
-		local sOrb = makeBall(sunModel, "SolarSunOrb", 2.8, (sCF * CFrame.new(0, 14.6, 0)).Position, Color3.fromRGB(255, 224, 102), Enum.Material.SmoothPlastic, false, false)
+		local sOrb = makeBall(
+			sunModel,
+			"SolarSunOrb",
+			2.8,
+			(sCF * CFrame.new(0, 14.6, 0)).Position,
+			Color3.fromRGB(255, 224, 102),
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
 		addWarmLanternLight(sOrb, Color3.fromRGB(255, 214, 128), 0.75, 24)
 		-- Front stepped access pads & corner brass urns
 		for _, sx in ipairs({ -7.4, 7.4 }) do
-			makeBall(sunModel, `SolarBrazier_{sx}`, 1.7, (sCF * CFrame.new(sx, 3.05, -7.4)).Position, Color3.fromRGB(255, 186, 72), Enum.Material.Metal, false, false)
+			makeBall(
+				sunModel,
+				`SolarBrazier_{sx}`,
+				1.7,
+				(sCF * CFrame.new(sx, 3.05, -7.4)).Position,
+				Color3.fromRGB(255, 186, 72),
+				Enum.Material.Metal,
+				false,
+				false
+			)
 		end
 		lastStats.WorldLandmarksRC5 += 1
 
@@ -1478,18 +2953,86 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 		bazModel.Name = "HiddenNook_SolarBazaarStall"
 		bazModel.Parent = rc5Folder
 		local bCF = CFrame.lookAt(Vector3.new(102, 0, -178), Vector3.new(0, 0, 0))
-		makeBox(bazModel, "BazaarFloor", Vector3.new(12.0, 0.45, 7.6), bCF * CFrame.new(0, 0.225, 0), sandWarm, Enum.Material.Sandstone, true, false)
-		makeBox(bazModel, "BazaarCounter", Vector3.new(8.2, 2.1, 1.8), bCF * CFrame.new(0, 0.45 + 1.05, -1.6), timberCol, Enum.Material.WoodPlanks, true, true)
+		makeBox(
+			bazModel,
+			"BazaarFloor",
+			Vector3.new(12.0, 0.45, 7.6),
+			bCF * CFrame.new(0, 0.225, 0),
+			sandWarm,
+			Enum.Material.Sandstone,
+			true,
+			false
+		)
+		makeBox(
+			bazModel,
+			"BazaarCounter",
+			Vector3.new(8.2, 2.1, 1.8),
+			bCF * CFrame.new(0, 0.45 + 1.05, -1.6),
+			timberCol,
+			Enum.Material.WoodPlanks,
+			true,
+			true
+		)
 		for _, sx in ipairs({ -4.8, 4.8 }) do
 			for _, sz in ipairs({ -2.8, 2.8 }) do
-				makeBox(bazModel, `BazaarPost_{sx}_{sz}`, Vector3.new(0.55, 5.4, 0.55), bCF * CFrame.new(sx, 0.45 + 2.7, sz), timberCol, Enum.Material.WoodPlanks, true, true)
+				makeBox(
+					bazModel,
+					`BazaarPost_{sx}_{sz}`,
+					Vector3.new(0.55, 5.4, 0.55),
+					bCF * CFrame.new(sx, 0.45 + 2.7, sz),
+					timberCol,
+					Enum.Material.WoodPlanks,
+					true,
+					true
+				)
 			end
 		end
-		makeWedge(bazModel, "BazaarAwningL", Vector3.new(5.6, 1.5, 6.8), bCF * CFrame.new(-2.8, 5.85 + 0.75, 0), terracotta, Enum.Material.Fabric, false, true)
-		makeWedge(bazModel, "BazaarAwningR", Vector3.new(5.6, 1.5, 6.8), bCF * CFrame.new(2.8, 5.85 + 0.75, 0), Color3.fromRGB(246, 198, 72), Enum.Material.Fabric, false, true)
-		makeBall(bazModel, "SpiceJarA", 1.1, (bCF * CFrame.new(-2.2, 3.1, -1.6)).Position, Color3.fromRGB(224, 96, 72), Enum.Material.SmoothPlastic, false, false)
-		makeBall(bazModel, "SpiceJarB", 1.0, (bCF * CFrame.new(2.0, 3.05, -1.6)).Position, Color3.fromRGB(64, 196, 178), Enum.Material.SmoothPlastic, false, false)
-		addShopSign(bazModel:FindFirstChild("BazaarCounter") :: Part, "☀ OASIS BAZAAR", "SOLAR SPIRE", terracotta)
+		makeWedge(
+			bazModel,
+			"BazaarAwningL",
+			Vector3.new(5.6, 1.5, 6.8),
+			bCF * CFrame.new(-2.8, 5.85 + 0.75, 0),
+			terracotta,
+			Enum.Material.Fabric,
+			false,
+			true
+		)
+		makeWedge(
+			bazModel,
+			"BazaarAwningR",
+			Vector3.new(5.6, 1.5, 6.8),
+			bCF * CFrame.new(2.8, 5.85 + 0.75, 0),
+			Color3.fromRGB(246, 198, 72),
+			Enum.Material.Fabric,
+			false,
+			true
+		)
+		makeBall(
+			bazModel,
+			"SpiceJarA",
+			1.1,
+			(bCF * CFrame.new(-2.2, 3.1, -1.6)).Position,
+			Color3.fromRGB(224, 96, 72),
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
+		makeBall(
+			bazModel,
+			"SpiceJarB",
+			1.0,
+			(bCF * CFrame.new(2.0, 3.05, -1.6)).Position,
+			Color3.fromRGB(64, 196, 178),
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
+		addShopSign(
+			bazModel:FindFirstChild("BazaarCounter") :: Part,
+			"☀ OASIS BAZAAR",
+			"SOLAR SPIRE",
+			terracotta
+		)
 		lastStats.HiddenNooks += 1
 	end
 
@@ -1505,23 +3048,137 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 		local iceCol = Color3.fromRGB(134, 214, 246)
 		local pineWood = Color3.fromRGB(118, 86, 64)
 		local slateBlue = Color3.fromRGB(58, 92, 128)
-		makeBox(cryoModel, "LodgeDeck", Vector3.new(16.0, 0.85, 12.6), cCF * CFrame.new(0, 0.425, 0), Color3.fromRGB(182, 198, 214), Enum.Material.Cobblestone, true, true)
-		makeBox(cryoModel, "LodgeBody", Vector3.new(12.6, 6.8, 9.2), cCF * CFrame.new(0, 0.85 + 3.4, 0.4), pineWood, Enum.Material.WoodPlanks, true, true)
-		makeWedge(cryoModel, "LodgeRoofF", Vector3.new(14.8, 4.0, 5.4), cCF * CFrame.new(0, 7.65 + 2.0, -2.3), snowCol, Enum.Material.Snow, false, true)
-		makeWedge(cryoModel, "LodgeRoofB", Vector3.new(14.8, 4.0, 5.4), cCF * CFrame.new(0, 7.65 + 2.0, 3.1) * CFrame.Angles(0, math.pi, 0), slateBlue, Enum.Material.Slate, false, true)
-		makeBox(cryoModel, "LodgeChimney", Vector3.new(2.0, 3.4, 2.0), cCF * CFrame.new(4.2, 11.65 + 1.7, 1.8), Color3.fromRGB(128, 136, 148), Enum.Material.Rock, false, true)
-		makeBox(cryoModel, "LodgeDoor", Vector3.new(2.6, 4.2, 0.24), cCF * CFrame.new(0, 0.85 + 2.1, -4.32), Color3.fromRGB(82, 56, 38), Enum.Material.Wood, false, false)
+		makeBox(
+			cryoModel,
+			"LodgeDeck",
+			Vector3.new(16.0, 0.85, 12.6),
+			cCF * CFrame.new(0, 0.425, 0),
+			Color3.fromRGB(182, 198, 214),
+			Enum.Material.Cobblestone,
+			true,
+			true
+		)
+		makeBox(
+			cryoModel,
+			"LodgeBody",
+			Vector3.new(12.6, 6.8, 9.2),
+			cCF * CFrame.new(0, 0.85 + 3.4, 0.4),
+			pineWood,
+			Enum.Material.WoodPlanks,
+			true,
+			true
+		)
+		makeWedge(
+			cryoModel,
+			"LodgeRoofF",
+			Vector3.new(14.8, 4.0, 5.4),
+			cCF * CFrame.new(0, 7.65 + 2.0, -2.3),
+			snowCol,
+			Enum.Material.Snow,
+			false,
+			true
+		)
+		makeWedge(
+			cryoModel,
+			"LodgeRoofB",
+			Vector3.new(14.8, 4.0, 5.4),
+			cCF * CFrame.new(0, 7.65 + 2.0, 3.1) * CFrame.Angles(0, math.pi, 0),
+			slateBlue,
+			Enum.Material.Slate,
+			false,
+			true
+		)
+		makeBox(
+			cryoModel,
+			"LodgeChimney",
+			Vector3.new(2.0, 3.4, 2.0),
+			cCF * CFrame.new(4.2, 11.65 + 1.7, 1.8),
+			Color3.fromRGB(128, 136, 148),
+			Enum.Material.Rock,
+			false,
+			true
+		)
+		makeBox(
+			cryoModel,
+			"LodgeDoor",
+			Vector3.new(2.6, 4.2, 0.24),
+			cCF * CFrame.new(0, 0.85 + 2.1, -4.32),
+			Color3.fromRGB(82, 56, 38),
+			Enum.Material.Wood,
+			false,
+			false
+		)
 		for _, wx in ipairs({ -3.8, 3.8 }) do
-			makeBox(cryoModel, `LodgeWindow_{wx}`, Vector3.new(2.4, 2.0, 0.22), cCF * CFrame.new(wx, 4.6, -4.32), Color3.fromRGB(255, 224, 148), Enum.Material.SmoothPlastic, false, false)
+			makeBox(
+				cryoModel,
+				`LodgeWindow_{wx}`,
+				Vector3.new(2.4, 2.0, 0.22),
+				cCF * CFrame.new(wx, 4.6, -4.32),
+				Color3.fromRGB(255, 224, 148),
+				Enum.Material.SmoothPlastic,
+				false,
+				false
+			)
 		end
-		addShopSign(cryoModel:FindFirstChild("LodgeDoor") :: Part, "❄ ALPINE LODGE", "CRYO VAULT", slateBlue)
+		addShopSign(
+			cryoModel:FindFirstChild("LodgeDoor") :: Part,
+			"❄ ALPINE LODGE",
+			"CRYO VAULT",
+			slateBlue
+		)
 		-- Friendly Snow-Guardian Snowman on left front corner of LodgeDeck!
-		makeBall(cryoModel, "SnowmanBase", 2.4, (cCF * CFrame.new(-6.0, 2.05, -4.4)).Position, snowCol, Enum.Material.Snow, false, true)
-		makeBall(cryoModel, "SnowmanMid", 1.75, (cCF * CFrame.new(-6.0, 3.85, -4.4)).Position, snowCol, Enum.Material.Snow, false, true)
-		makeBall(cryoModel, "SnowmanScarf", 1.85, (cCF * CFrame.new(-6.0, 4.55, -4.4)).Position, Color3.fromRGB(224, 76, 92), Enum.Material.Fabric, false, false, Vector3.new(1, 0.32, 1))
-		makeBall(cryoModel, "SnowmanHead", 1.32, (cCF * CFrame.new(-6.0, 5.25, -4.4)).Position, snowCol, Enum.Material.Snow, false, true)
+		makeBall(
+			cryoModel,
+			"SnowmanBase",
+			2.4,
+			(cCF * CFrame.new(-6.0, 2.05, -4.4)).Position,
+			snowCol,
+			Enum.Material.Snow,
+			false,
+			true
+		)
+		makeBall(
+			cryoModel,
+			"SnowmanMid",
+			1.75,
+			(cCF * CFrame.new(-6.0, 3.85, -4.4)).Position,
+			snowCol,
+			Enum.Material.Snow,
+			false,
+			true
+		)
+		makeBall(
+			cryoModel,
+			"SnowmanScarf",
+			1.85,
+			(cCF * CFrame.new(-6.0, 4.55, -4.4)).Position,
+			Color3.fromRGB(224, 76, 92),
+			Enum.Material.Fabric,
+			false,
+			false,
+			Vector3.new(1, 0.32, 1)
+		)
+		makeBall(
+			cryoModel,
+			"SnowmanHead",
+			1.32,
+			(cCF * CFrame.new(-6.0, 5.25, -4.4)).Position,
+			snowCol,
+			Enum.Material.Snow,
+			false,
+			true
+		)
 		-- Animated floating Aurora Ice-Prism Chime strictly outside Lodge roof overhang (X = +10.2)!
-		local chime = makeBox(cryoModel, "CryoAuroraPrism", Vector3.new(1.8, 3.4, 1.8), cCF * CFrame.new(10.2, 7.6, -4.2) * CFrame.Angles(math.rad(18), 0, math.rad(18)), iceCol, Enum.Material.Ice, false, false)
+		local chime = makeBox(
+			cryoModel,
+			"CryoAuroraPrism",
+			Vector3.new(1.8, 3.4, 1.8),
+			cCF * CFrame.new(10.2, 7.6, -4.2) * CFrame.Angles(math.rad(18), 0, math.rad(18)),
+			iceCol,
+			Enum.Material.Ice,
+			false,
+			false
+		)
 		tagAnimProp(chime, "FloatSpin", 0.95, chime.CFrame)
 		addWarmLanternLight(chime, Color3.fromRGB(168, 228, 255), 0.7, 20)
 		lastStats.WorldLandmarksRC5 += 1
@@ -1531,12 +3188,39 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 		fsModel.Name = "HiddenNook_CryoFrostShrine"
 		fsModel.Parent = rc5Folder
 		local fCF = CFrame.lookAt(Vector3.new(-102, 0, -178), Vector3.new(0, 0, 0))
-		makeCyl(fsModel, "ShrinePad", 5.8, 0.50, fCF * CFrame.new(0, 0.25, 0), snowCol, Enum.Material.Snow, true, false)
+		makeCyl(
+			fsModel,
+			"ShrinePad",
+			5.8,
+			0.50,
+			fCF * CFrame.new(0, 0.25, 0),
+			snowCol,
+			Enum.Material.Snow,
+			true,
+			false
+		)
 		for k = 0, 3 do
 			local ang = math.rad(45 + k * 90)
-			makeBox(fsModel, `IcePillar_{k}`, Vector3.new(1.2, 4.6, 1.2), fCF * CFrame.new(math.cos(ang) * 4.0, 0.50 + 2.3, math.sin(ang) * 4.0), iceCol, Enum.Material.Ice, true, true)
+			makeBox(
+				fsModel,
+				`IcePillar_{k}`,
+				Vector3.new(1.2, 4.6, 1.2),
+				fCF * CFrame.new(math.cos(ang) * 4.0, 0.50 + 2.3, math.sin(ang) * 4.0),
+				iceCol,
+				Enum.Material.Ice,
+				true,
+				true
+			)
 		end
-		buildCrystalCluster(fsModel, "ShrineCenterGem", (fCF * CFrame.new(0, 0.50, 0)).Position, 1.35, iceCol, snowCol, Enum.Material.Ice)
+		buildCrystalCluster(
+			fsModel,
+			"ShrineCenterGem",
+			(fCF * CFrame.new(0, 0.50, 0)).Position,
+			1.35,
+			iceCol,
+			snowCol,
+			Enum.Material.Ice
+		)
 		lastStats.HiddenNooks += 1
 	end
 
@@ -1551,17 +3235,111 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 		local barkCol = Color3.fromRGB(116, 78, 48)
 		local emeraldLeaf = Color3.fromRGB(58, 174, 96)
 		local limeLeaf = Color3.fromRGB(116, 214, 112)
-		makeCyl(thModel, "TreehouseRoots", 6.2, 0.70, tCF * CFrame.new(0, 0.35, 0), Color3.fromRGB(78, 152, 82), Enum.Material.LeafyGrass, true, false)
-		makeCyl(thModel, "TreehouseTrunk", 3.4, 7.6, tCF * CFrame.new(0, 0.70 + 3.8, 0), barkCol, Enum.Material.Wood, true, true)
-		makeCyl(thModel, "TreehouseDeck", 7.8, 0.65, tCF * CFrame.new(0, 8.30 + 0.325, 0), timberCol, Enum.Material.WoodPlanks, true, true)
-		makeBox(thModel, "TreehouseCabin", Vector3.new(7.4, 4.8, 6.4), tCF * CFrame.new(0, 8.95 + 2.4, 0), Color3.fromRGB(184, 138, 86), Enum.Material.WoodPlanks, true, true)
-		makeWedge(thModel, "TreehouseRoofF", Vector3.new(9.2, 2.8, 3.9), tCF * CFrame.new(0, 13.75 + 1.4, -1.95), emeraldLeaf, Enum.Material.LeafyGrass, false, true)
-		makeWedge(thModel, "TreehouseRoofB", Vector3.new(9.2, 2.8, 3.9), tCF * CFrame.new(0, 13.75 + 1.4, 1.95) * CFrame.Angles(0, math.pi, 0), limeLeaf, Enum.Material.LeafyGrass, false, true)
+		makeCyl(
+			thModel,
+			"TreehouseRoots",
+			6.2,
+			0.70,
+			tCF * CFrame.new(0, 0.35, 0),
+			Color3.fromRGB(78, 152, 82),
+			Enum.Material.LeafyGrass,
+			true,
+			false
+		)
+		makeCyl(
+			thModel,
+			"TreehouseTrunk",
+			3.4,
+			7.6,
+			tCF * CFrame.new(0, 0.70 + 3.8, 0),
+			barkCol,
+			Enum.Material.Wood,
+			true,
+			true
+		)
+		makeCyl(
+			thModel,
+			"TreehouseDeck",
+			7.8,
+			0.65,
+			tCF * CFrame.new(0, 8.30 + 0.325, 0),
+			timberCol,
+			Enum.Material.WoodPlanks,
+			true,
+			true
+		)
+		makeBox(
+			thModel,
+			"TreehouseCabin",
+			Vector3.new(7.4, 4.8, 6.4),
+			tCF * CFrame.new(0, 8.95 + 2.4, 0),
+			Color3.fromRGB(184, 138, 86),
+			Enum.Material.WoodPlanks,
+			true,
+			true
+		)
+		makeWedge(
+			thModel,
+			"TreehouseRoofF",
+			Vector3.new(9.2, 2.8, 3.9),
+			tCF * CFrame.new(0, 13.75 + 1.4, -1.95),
+			emeraldLeaf,
+			Enum.Material.LeafyGrass,
+			false,
+			true
+		)
+		makeWedge(
+			thModel,
+			"TreehouseRoofB",
+			Vector3.new(9.2, 2.8, 3.9),
+			tCF * CFrame.new(0, 13.75 + 1.4, 1.95) * CFrame.Angles(0, math.pi, 0),
+			limeLeaf,
+			Enum.Material.LeafyGrass,
+			false,
+			true
+		)
 		-- Giant lush multi-puff rounded canopy hovering cleanly behind & around the treehouse roof
-		makeBall(thModel, "CanopyCrownC", 11.5, (tCF * CFrame.new(0, 20.6, 0.8)).Position, emeraldLeaf, Enum.Material.LeafyGrass, false, true, Vector3.new(1.18, 0.78, 1.12))
-		makeBall(thModel, "CanopyCrownL", 8.2, (tCF * CFrame.new(-6.4, 18.2, 1.2)).Position, limeLeaf, Enum.Material.LeafyGrass, false, false)
-		makeBall(thModel, "CanopyCrownR", 8.2, (tCF * CFrame.new(6.4, 18.2, -0.6)).Position, limeLeaf, Enum.Material.LeafyGrass, false, false)
-		local gLant = makeBall(thModel, "TreehouseLantern", 1.5, (tCF * CFrame.new(0, 6.8, -6.2)).Position, lanternCol, Enum.Material.SmoothPlastic, false, false)
+		makeBall(
+			thModel,
+			"CanopyCrownC",
+			11.5,
+			(tCF * CFrame.new(0, 20.6, 0.8)).Position,
+			emeraldLeaf,
+			Enum.Material.LeafyGrass,
+			false,
+			true,
+			Vector3.new(1.18, 0.78, 1.12)
+		)
+		makeBall(
+			thModel,
+			"CanopyCrownL",
+			8.2,
+			(tCF * CFrame.new(-6.4, 18.2, 1.2)).Position,
+			limeLeaf,
+			Enum.Material.LeafyGrass,
+			false,
+			false
+		)
+		makeBall(
+			thModel,
+			"CanopyCrownR",
+			8.2,
+			(tCF * CFrame.new(6.4, 18.2, -0.6)).Position,
+			limeLeaf,
+			Enum.Material.LeafyGrass,
+			false,
+			false
+		)
+		local gLant = makeBall(
+			thModel,
+			"TreehouseLantern",
+			1.5,
+			(tCF * CFrame.new(0, 6.8, -6.2)).Position,
+			lanternCol,
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
 		addWarmLanternLight(gLant, Color3.fromRGB(255, 232, 152), 0.7, 22)
 		lastStats.WorldLandmarksRC5 += 1
 
@@ -1570,7 +3348,17 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 		frModel.Name = "HiddenNook_VerdantFairyRing"
 		frModel.Parent = rc5Folder
 		local frCenter = Vector3.new(186, 0, 102)
-		makeCyl(frModel, "FairyRingMoss", 6.8, 0.32, CFrame.new(frCenter + Vector3.new(0, 0.16, 0)), Color3.fromRGB(98, 198, 112), Enum.Material.LeafyGrass, true, false)
+		makeCyl(
+			frModel,
+			"FairyRingMoss",
+			6.8,
+			0.32,
+			CFrame.new(frCenter + Vector3.new(0, 0.16, 0)),
+			Color3.fromRGB(98, 198, 112),
+			Enum.Material.LeafyGrass,
+			true,
+			false
+		)
 		local capCols = {
 			Color3.fromRGB(234, 86, 98),
 			Color3.fromRGB(248, 196, 72),
@@ -1581,7 +3369,16 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 			local mp = frCenter + Vector3.new(math.cos(ang) * 5.0, 0.32, math.sin(ang) * 5.0)
 			buildGiantMushroom(frModel, `FairyShroom_{m}`, mp, 0.62 + (m % 2) * 0.16, capCols[(m % 3) + 1])
 		end
-		makeBall(frModel, "FairyWishStone", 1.8, frCenter + Vector3.new(0, 1.25, 0), Color3.fromRGB(168, 255, 208), Enum.Material.Marble, false, false)
+		makeBall(
+			frModel,
+			"FairyWishStone",
+			1.8,
+			frCenter + Vector3.new(0, 1.25, 0),
+			Color3.fromRGB(168, 255, 208),
+			Enum.Material.Marble,
+			false,
+			false
+		)
 		lastStats.HiddenNooks += 1
 	end
 
@@ -1596,16 +3393,84 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 		local basaltCol = Color3.fromRGB(64, 56, 88)
 		local amethystCol = Color3.fromRGB(142, 92, 198)
 		local lavSlate = Color3.fromRGB(94, 78, 132)
-		makeCyl(obsModel, "ObsTerrace", 8.2, 0.90, oCF * CFrame.new(0, 0.45, 0), basaltCol, Enum.Material.Basalt, true, true)
-		makeCyl(obsModel, "ObsTower", 5.2, 9.6, oCF * CFrame.new(0, 0.90 + 4.8, 0), lavSlate, Enum.Material.Granite, true, true)
-		makeCyl(obsModel, "ObsBalcony", 6.2, 0.55, oCF * CFrame.new(0, 10.5 + 0.275, 0), brassGold, Enum.Material.Metal, false, true)
-		makeBall(obsModel, "ObsDome", 10.0, (oCF * CFrame.new(0, 12.6, 0)).Position, amethystCol, Enum.Material.Marble, false, true, Vector3.new(1, 0.88, 1))
+		makeCyl(
+			obsModel,
+			"ObsTerrace",
+			8.2,
+			0.90,
+			oCF * CFrame.new(0, 0.45, 0),
+			basaltCol,
+			Enum.Material.Basalt,
+			true,
+			true
+		)
+		makeCyl(
+			obsModel,
+			"ObsTower",
+			5.2,
+			9.6,
+			oCF * CFrame.new(0, 0.90 + 4.8, 0),
+			lavSlate,
+			Enum.Material.Granite,
+			true,
+			true
+		)
+		makeCyl(
+			obsModel,
+			"ObsBalcony",
+			6.2,
+			0.55,
+			oCF * CFrame.new(0, 10.5 + 0.275, 0),
+			brassGold,
+			Enum.Material.Metal,
+			false,
+			true
+		)
+		makeBall(
+			obsModel,
+			"ObsDome",
+			10.0,
+			(oCF * CFrame.new(0, 12.6, 0)).Position,
+			amethystCol,
+			Enum.Material.Marble,
+			false,
+			true,
+			Vector3.new(1, 0.88, 1)
+		)
 		-- Angled brass telescope emerging cleanly above the dome!
-		makeCyl(obsModel, "ObsTelescope", 0.95, 6.2, oCF * CFrame.new(0, 17.8, -3.6) * CFrame.Angles(math.rad(-48), 0, 0), brassGold, Enum.Material.Metal, false, true)
+		makeCyl(
+			obsModel,
+			"ObsTelescope",
+			0.95,
+			6.2,
+			oCF * CFrame.new(0, 17.8, -3.6) * CFrame.Angles(math.rad(-48), 0, 0),
+			brassGold,
+			Enum.Material.Metal,
+			false,
+			true
+		)
 		-- Animated floating Golden Astrolabe orbiting cleanly above telescope summit (top=20.58)!
-		local astro = makeBox(obsModel, "VoidAstrolabeCore", Vector3.new(3.2, 3.2, 0.50), oCF * CFrame.new(0, 23.6, 0) * CFrame.Angles(math.rad(35), 0, math.rad(45)), brassGold, Enum.Material.Metal, false, false)
+		local astro = makeBox(
+			obsModel,
+			"VoidAstrolabeCore",
+			Vector3.new(3.2, 3.2, 0.50),
+			oCF * CFrame.new(0, 23.6, 0) * CFrame.Angles(math.rad(35), 0, math.rad(45)),
+			brassGold,
+			Enum.Material.Metal,
+			false,
+			false
+		)
 		tagAnimProp(astro, "FloatSpin", 0.78, astro.CFrame)
-		local aOrb = makeBall(obsModel, "VoidAstrolabeGem", 1.7, (oCF * CFrame.new(0, 23.6, 0)).Position, Color3.fromRGB(228, 176, 255), Enum.Material.SmoothPlastic, false, false)
+		local aOrb = makeBall(
+			obsModel,
+			"VoidAstrolabeGem",
+			1.7,
+			(oCF * CFrame.new(0, 23.6, 0)).Position,
+			Color3.fromRGB(228, 176, 255),
+			Enum.Material.SmoothPlastic,
+			false,
+			false
+		)
 		addWarmLanternLight(aOrb, Color3.fromRGB(218, 168, 255), 0.75, 24)
 		lastStats.WorldLandmarksRC5 += 1
 
@@ -1614,14 +3479,41 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 		rcModel.Name = "HiddenNook_VoidRunicCircle"
 		rcModel.Parent = rc5Folder
 		local rcCenter = Vector3.new(-186, 0, 102)
-		makeCyl(rcModel, "RunicPad", 6.6, 0.42, CFrame.new(rcCenter + Vector3.new(0, 0.21, 0)), basaltCol, Enum.Material.Basalt, true, false)
+		makeCyl(
+			rcModel,
+			"RunicPad",
+			6.6,
+			0.42,
+			CFrame.new(rcCenter + Vector3.new(0, 0.21, 0)),
+			basaltCol,
+			Enum.Material.Basalt,
+			true,
+			false
+		)
 		for k = 0, 4 do
 			local ang = (k / 5) * math.pi * 2
 			local h = 4.4 + (k % 2) * 1.4
 			local sp = rcCenter + Vector3.new(math.cos(ang) * 4.8, 0.42 + h * 0.5, math.sin(ang) * 4.8)
-			makeBox(rcModel, `RuneMonolith_{k}`, Vector3.new(1.5, h, 0.95), CFrame.lookAt(sp, Vector3.new(rcCenter.X, sp.Y, rcCenter.Z)), lavSlate, Enum.Material.Basalt, true, true)
+			makeBox(
+				rcModel,
+				`RuneMonolith_{k}`,
+				Vector3.new(1.5, h, 0.95),
+				CFrame.lookAt(sp, Vector3.new(rcCenter.X, sp.Y, rcCenter.Z)),
+				lavSlate,
+				Enum.Material.Basalt,
+				true,
+				true
+			)
 		end
-		buildCrystalCluster(rcModel, "RunicHeartCrystal", rcCenter + Vector3.new(0, 0.42, 0), 1.4, amethystCol, brassGold, Enum.Material.Granite)
+		buildCrystalCluster(
+			rcModel,
+			"RunicHeartCrystal",
+			rcCenter + Vector3.new(0, 0.42, 0),
+			1.4,
+			amethystCol,
+			brassGold,
+			Enum.Material.Granite
+		)
 		lastStats.HiddenNooks += 1
 	end
 

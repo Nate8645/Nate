@@ -128,6 +128,9 @@ function DataService.CreateDefaultProfile(): Types.PlayerProfileData
 		},
 		Settings = {
 			SfxVolume = 0.8,
+			MusicVolume = 0.65,
+			UiVolume = 0.80,
+			EnvVolume = 0.70,
 			MusicEnabled = true,
 			LowGraphicsMode = false,
 			GraphicsProfile = Constants.DEFAULT_GRAPHICS_PROFILE :: "LOW" | "MEDIUM" | "HIGH",
@@ -932,6 +935,20 @@ function DataService.ValidateAndRepairProfile(raw: any): (boolean, { string }, T
 		table.insert(issues, "Missing/invalid SchemaVersion normalized.")
 		copy.SchemaVersion = Constants.DATA_SCHEMA_VERSION
 	end
+	if type(copy.Settings) == "table" then
+		local defaults = { SfxVolume = 0.8, MusicVolume = 0.65, UiVolume = 0.80, EnvVolume = 0.70 }
+		for k, defVal in pairs(defaults) do
+			local sv = copy.Settings[k]
+			if sv ~= nil then
+				if type(sv) ~= "number" or sv ~= sv or sv == math.huge or sv == -math.huge then
+					table.insert(issues, `Invalid audio setting '{k}' reset to default.`)
+					copy.Settings[k] = defVal
+				else
+					copy.Settings[k] = math.clamp(sv, 0, 1)
+				end
+			end
+		end
+	end
 	return #issues == 0, issues, copy :: Types.PlayerProfileData
 end
 
@@ -1001,14 +1018,12 @@ function DataService.CreateBackupSnapshot(userId: number): (ProfileBackupSnapsho
 		Checksum = DataService.ComputeProfileChecksum(cloned),
 		StoreNamespace = DataService.ResolveDataStoreName(),
 		Data = cloned,
-	}, nil
+	},
+		nil
 end
 
 --- Restores a backup snapshot ONLY if its integrity checksum matches and data passes corruption checks!
-function DataService.RestoreBackupSnapshot(
-	userId: number,
-	snapshot: ProfileBackupSnapshot
-): (boolean, string)
+function DataService.RestoreBackupSnapshot(userId: number, snapshot: ProfileBackupSnapshot): (boolean, string)
 	if type(snapshot) ~= "table" or snapshot.UserId ~= userId or type(snapshot.Data) ~= "table" then
 		return false, "Invalid backup snapshot or UserId mismatch"
 	end

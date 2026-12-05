@@ -573,7 +573,10 @@ function MockRoblox.CreateEnvironment()
 		table.insert(terrain._ops, { kind = "ball", pos = pos, radius = radius, mat = mat })
 	end
 	function terrain:FillCylinder(cf, height, radius, mat)
-		table.insert(terrain._ops, { kind = "cylinder", cf = cf, height = height, radius = radius, mat = mat })
+		table.insert(
+			terrain._ops,
+			{ kind = "cylinder", cf = cf, height = height, radius = radius, mat = mat }
+		)
 	end
 	function terrain:FillWedge(cf, size, mat)
 		table.insert(terrain._ops, { kind = "wedge", cf = cf, size = size, mat = mat })

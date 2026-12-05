@@ -118,6 +118,34 @@ function SoundController.GetChannelVolumes(): AudioChannels
 	}
 end
 
+local SOUND_KEY_ALIASES: { [string]: string } = {
+	prestige = "prestige_ascend",
+	fanfare_legendary = "rare_discovery_fanfare",
+	fanfare_evolution = "evolution_cinematic",
+	fanfare_victory = "event_victory_fanfare",
+	fanfare_discovery = "rare_discovery_fanfare",
+	fanfare_milestone = "milestone_claim",
+}
+
+local function getSoundFolder(): Instance
+	local existing = SoundService:FindFirstChild("SS27_Sounds")
+	if existing then
+		return existing
+	end
+	local f = Instance.new("Folder")
+	f.Name = "SS27_Sounds"
+	f.Parent = SoundService
+	return f
+end
+
+function SoundController.ResolveKey(key: string): string
+	return SOUND_KEY_ALIASES[key] or key
+end
+
+function SoundController.GetActiveSoundFolder(): Instance
+	return getSoundFolder()
+end
+
 function SoundController.GetCurrentBiomeAmbience(): (string, string)
 	return currentBiome, currentAmbienceKey
 end
@@ -135,6 +163,11 @@ function SoundController.SetBiomeAmbience(biomeId: string): string
 		activeAmbience:Destroy()
 		activeAmbience = nil
 	end
+	-- Avoid doubling ambient_nexus if activeMusic is already playing that exact loop
+	if key == "ambient_nexus" and activeMusic and activeMusic.Parent then
+		syncActiveLoops()
+		return key
+	end
 	local def = AudioConfig[key]
 	if def and isValidAssetId(def.AssetId) then
 		local s = Instance.new("Sound")
@@ -143,7 +176,7 @@ function SoundController.SetBiomeAmbience(biomeId: string): string
 		s.Volume = getEffectiveVolume(def)
 		s.PlaybackSpeed = def.Pitch
 		s.Looped = true
-		s.Parent = SoundService
+		s.Parent = getSoundFolder()
 		s:Play()
 		activeAmbience = s
 	end
@@ -151,7 +184,8 @@ function SoundController.SetBiomeAmbience(biomeId: string): string
 end
 
 function SoundController.Play(key: string)
-	local def = AudioConfig[key]
+	local resolvedKey = SOUND_KEY_ALIASES[key] or key
+	local def = AudioConfig[resolvedKey]
 	if not def then
 		return
 	end
@@ -169,12 +203,12 @@ function SoundController.Play(key: string)
 	end
 
 	local s = Instance.new("Sound")
-	s.Name = `SFX_{key}`
+	s.Name = `SFX_{resolvedKey}`
 	s.SoundId = def.AssetId :: string
 	s.Volume = vol
 	s.PlaybackSpeed = def.Pitch
 	s.Looped = def.Looped
-	s.Parent = SoundService
+	s.Parent = getSoundFolder()
 	s:Play()
 	if not def.Looped then
 		s.Ended:Connect(function()
@@ -201,17 +235,12 @@ function SoundController.Play(key: string)
 end
 
 function SoundController.StartAmbient()
-	SoundController.Play("ambient_nexus")
+	-- Start single Nexus ambience/music loop (avoid duplicate ambient_nexus playback!)
 	SoundController.SetBiomeAmbience("Nexus")
 end
 
 function SoundController.Init()
-	local existing = SoundService:FindFirstChild("SS27_Sounds")
-	if not existing then
-		local f = Instance.new("Folder")
-		f.Name = "SS27_Sounds"
-		f.Parent = SoundService
-	end
+	getSoundFolder()
 	SoundController.StartAmbient()
 end
 

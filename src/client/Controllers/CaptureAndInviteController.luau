@@ -100,11 +100,8 @@ function CaptureAndInviteController.RequestFriendInvite(
 	local okPrompt = pcall(function()
 		local optsAny: any = Instance.new("ExperienceInviteOptions")
 		local socialAny: any = socialSvc
-		optsAny.PromptMessage = string.sub(
-			promptMessage or "Invite friends to explore & collect creatures together!",
-			1,
-			100
-		)
+		optsAny.PromptMessage =
+			string.sub(promptMessage or "Invite friends to explore & collect creatures together!", 1, 100)
 		optsAny.LaunchData = CaptureAndInviteController.BuildSafeLaunchData(lp.UserId, "party_btn")
 		socialAny:PromptGameInvite(lp, optsAny)
 	end)

@@ -96,8 +96,10 @@ return function(MockRoblox, SourceBundle)
 
 	test("V21-01: Version 2.1.0-rc1, tutorial defaults & RC4 visual stability preserved", function()
 		local rbx = makeFreshEnv(true, 0)
-		local Constants = rbx.require(rbx.game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Constants"))
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc5")
+		local Constants = rbx.require(
+			rbx.game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Constants")
+		)
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc6")
 		assertEq(Constants.VISUAL_STABILITY_MODE, true)
 		assertEq(Constants.DEFAULT_TUTORIAL_ARROW_ENABLED, true)
 		assertEq(Constants.TUTORIAL_GRADUATE_NAMETAG, "rift_graduate")
@@ -111,7 +113,11 @@ return function(MockRoblox, SourceBundle)
 	test("V21-02: TutorialData catalog completeness (6 chapters, DE/EN, 4 devices, systems)", function()
 		local rbx = makeFreshEnv(true, 0)
 		local TD = rbx.require(
-			rbx.game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("TutorialData")
+			rbx.game
+				:GetService("ReplicatedStorage")
+				:WaitForChild("Shared")
+				:WaitForChild("Config")
+				:WaitForChild("TutorialData")
 		)
 		assertEq(#TD.Chapters, 6, "6 interactive chapters")
 		local totalE, totalS = TD.GetTotalRewards()
@@ -119,7 +125,10 @@ return function(MockRoblox, SourceBundle)
 		assertEq(totalS, 23, "total free tutorial shards")
 		assert(#TD.Controls >= 20, "at least 20 control bindings")
 		for _, c in ipairs(TD.Controls) do
-			assert(#c.PC > 0 and #c.Phone > 0 and #c.Tablet > 0 and #c.Gamepad > 0, "all 4 device platforms covered")
+			assert(
+				#c.PC > 0 and #c.Phone > 0 and #c.Tablet > 0 and #c.Gamepad > 0,
+				"all 4 device platforms covered"
+			)
 			assert(#c.Action.de > 0 and #c.Action.en > 0, "bilingual control action")
 		end
 		assert(#TD.Systems >= 4, "at least 4 system guides")
@@ -135,28 +144,32 @@ return function(MockRoblox, SourceBundle)
 		assertEq(TD.Pick({ de = "Hallo", en = "Hello" }, "en"), "Hello")
 	end)
 
-	test("V21-03: Permanent HUD Tutorial button stays visible before, during, after skip & completion", function()
-		local rbx, p, _, _, clientScript, Remotes, remFolder = bootFullStack()
-		local HudController = rbx.require(clientScript:WaitForChild("Controllers"):WaitForChild("HudController"))
-		local btn = HudController.GetTutorialButton()
-		assert(btn ~= nil, "TutorialHudBtn exists")
-		assertEq(btn.Visible, true, "visible on initial join")
-		assert(btn.Size.Y.Offset >= 48, "meets 48px minimum mobile touch target height")
+	test(
+		"V21-03: Permanent HUD Tutorial button stays visible before, during, after skip & completion",
+		function()
+			local rbx, p, _, _, clientScript, Remotes, remFolder = bootFullStack()
+			local HudController =
+				rbx.require(clientScript:WaitForChild("Controllers"):WaitForChild("HudController"))
+			local btn = HudController.GetTutorialButton()
+			assert(btn ~= nil, "TutorialHudBtn exists")
+			assertEq(btn.Visible, true, "visible on initial join")
+			assert(btn.Size.Y.Offset >= 48, "meets 48px minimum mobile touch target height")
 
-		local badge = btn:FindFirstChild("TutorialStepBadge")
-		assert(badge ~= nil, "step progress badge exists")
-		assertEq(badge.Text, "2/6", "new player starts at step 1 (chapter 2/6 after auto-claimed base)")
+			local badge = btn:FindFirstChild("TutorialStepBadge")
+			assert(badge ~= nil, "step progress badge exists")
+			assertEq(badge.Text, "2/6", "new player starts at step 1 (chapter 2/6 after auto-claimed base)")
 
-		-- Clicking SkipTutorial MUST hide banner, NEVER hide TutorialHudBtn!
-		remFolder:WaitForChild(Remotes.Names.SkipTutorial).OnServerEvent:Fire(p)
-		assertEq(btn.Visible, true, "permanent HUD button STILL visible after SkipTutorial")
-		assertEq(badge.Text, "✓", "badge updates to checkmark")
+			-- Clicking SkipTutorial MUST hide banner, NEVER hide TutorialHudBtn!
+			remFolder:WaitForChild(Remotes.Names.SkipTutorial).OnServerEvent:Fire(p)
+			assertEq(btn.Visible, true, "permanent HUD button STILL visible after SkipTutorial")
+			assertEq(badge.Text, "✓", "badge updates to checkmark")
 
-		-- RestartTutorial restores active indicator and keeps button visible
-		remFolder:WaitForChild(Remotes.Names.RestartTutorial).OnServerEvent:Fire(p)
-		assertEq(btn.Visible, true, "permanent HUD button visible after RestartTutorial")
-		assertEq(badge.Text, "2/6", "badge resets to 2/6 on replay")
-	end)
+			-- RestartTutorial restores active indicator and keeps button visible
+			remFolder:WaitForChild(Remotes.Names.RestartTutorial).OnServerEvent:Fire(p)
+			assertEq(btn.Visible, true, "permanent HUD button visible after RestartTutorial")
+			assertEq(badge.Text, "2/6", "badge resets to 2/6 on replay")
+		end
+	)
 
 	test("V21-04: [H], [Esc], Gamepad [ButtonSelect] & [ButtonB] toggle/close TutorialOverlay", function()
 		local rbx, _, _, _, clientScript = bootFullStack()
@@ -216,47 +229,55 @@ return function(MockRoblox, SourceBundle)
 		assertEq(TC.IsOpen(), false)
 	end)
 
-	test("V21-07: Animated 3D direction arrow lives in CurrentCamera, SmoothPlastic & non-colliding", function()
-		local rbx, _, _, _, clientScript = bootFullStack()
-		local TC = rbx.require(clientScript:WaitForChild("Controllers"):WaitForChild("TutorialController"))
-		local ws = rbx.game:GetService("Workspace")
-		local cam = ws.CurrentCamera
-		if not cam then
-			cam = rbx.env.Instance.new("Camera")
-			cam.Name = "Camera"
-			cam.CFrame = rbx.env.CFrame.new(0, 12, 48)
-			cam.ViewportSize = rbx.env.Vector2.new(1280, 720)
-			cam.Parent = ws
-			ws.CurrentCamera = cam
+	test(
+		"V21-07: Animated 3D direction arrow lives in CurrentCamera, SmoothPlastic & non-colliding",
+		function()
+			local rbx, _, _, _, clientScript = bootFullStack()
+			local TC =
+				rbx.require(clientScript:WaitForChild("Controllers"):WaitForChild("TutorialController"))
+			local ws = rbx.game:GetService("Workspace")
+			local cam = ws.CurrentCamera
+			if not cam then
+				cam = rbx.env.Instance.new("Camera")
+				cam.Name = "Camera"
+				cam.CFrame = rbx.env.CFrame.new(0, 12, 48)
+				cam.ViewportSize = rbx.env.Vector2.new(1280, 720)
+				cam.Parent = ws
+				ws.CurrentCamera = cam
+			end
+
+			TC.SetArrowEnabled(true)
+			TC.Update3DGuide(1.25)
+			local guide = cam:FindFirstChild("SS27_TutorialGuide")
+			assert(guide ~= nil, "SS27_TutorialGuide created inside CurrentCamera (never SS27_World!)")
+			assertEq(ws:FindFirstChild("SS27_World"):FindFirstChild("SS27_TutorialGuide"), nil)
+
+			local shaft = guide:FindFirstChild("ArrowShaft")
+			assert(shaft ~= nil, "ArrowShaft created")
+			assertEq(shaft.Material, rbx.env.Enum.Material.SmoothPlastic, "zero Neon on guide arrow")
+			assertEq(shaft.CanCollide, false, "non-colliding")
+			assertEq(shaft.CastShadow, false, "no shadow clutter")
+
+			TC.SetArrowEnabled(false)
+			assertEq(shaft.Transparency, 1, "arrow hides cleanly when disabled")
+			TC.DestroyGuide()
 		end
-
-		TC.SetArrowEnabled(true)
-		TC.Update3DGuide(1.25)
-		local guide = cam:FindFirstChild("SS27_TutorialGuide")
-		assert(guide ~= nil, "SS27_TutorialGuide created inside CurrentCamera (never SS27_World!)")
-		assertEq(ws:FindFirstChild("SS27_World"):FindFirstChild("SS27_TutorialGuide"), nil)
-
-		local shaft = guide:FindFirstChild("ArrowShaft")
-		assert(shaft ~= nil, "ArrowShaft created")
-		assertEq(shaft.Material, rbx.env.Enum.Material.SmoothPlastic, "zero Neon on guide arrow")
-		assertEq(shaft.CanCollide, false, "non-colliding")
-		assertEq(shaft.CastShadow, false, "no shadow clutter")
-
-		TC.SetArrowEnabled(false)
-		assertEq(shaft.Transparency, 1, "arrow hides cleanly when disabled")
-		TC.DestroyGuide()
-	end)
+	)
 
 	test("V21-08: 3D direction arrow switches priority to DepositPad while carrying creature", function()
 		local rbx, p, _, sss, clientScript = bootFullStack()
 		local TC = rbx.require(clientScript:WaitForChild("Controllers"):WaitForChild("TutorialController"))
-		local BaseService = rbx.require(sss:WaitForChild("Server"):WaitForChild("Services"):WaitForChild("BaseService"))
+		local BaseService =
+			rbx.require(sss:WaitForChild("Server"):WaitForChild("Services"):WaitForChild("BaseService"))
 		local base = BaseService.GetBase(p.UserId)
 		assert(base ~= nil, "player base exists")
 
 		local targetPos, label = TC.ComputeCurrentTargetPosition(rbx.env.Vector3.new(0, 6, 34))
 		assert(targetPos ~= nil, "has initial wild creature or nexus target")
-		assert(string.find(label, "KREATUR") or string.find(label, "NEXUS"), `expected creature target, got {label}`)
+		assert(
+			string.find(label, "KREATUR") or string.find(label, "NEXUS"),
+			`expected creature target, got {label}`
+		)
 
 		-- Feed a carrying snapshot -> arrow MUST point straight to own DepositPad!
 		TC.UpdateState({
@@ -281,7 +302,12 @@ return function(MockRoblox, SourceBundle)
 			TutorialCompleted = false,
 			SessionSeconds = 5,
 			ClaimedPlaytimeIds = {},
-			Quests = { DayKey = "2026-12-04", Daily = {}, TotalDailyCompleted = 0, TotalServerMissionsCompleted = 0 },
+			Quests = {
+				DayKey = "2026-12-04",
+				Daily = {},
+				TotalDailyCompleted = 0,
+				TotalServerMissionsCompleted = 0,
+			},
 			HasVip = false,
 			HasSupporter = false,
 			HasAudioRadio = false,
@@ -292,103 +318,148 @@ return function(MockRoblox, SourceBundle)
 			Codex = {},
 			CodexMutations = {},
 			Trophies = {},
-			Upgrades = { SlotsLevel = 1, IncomeLevel = 1, VaultLevel = 1, SpeedLevel = 1, GateLevel = 1, ShieldLevel = 1, FloorLevel = 1 },
-			Cosmetics = { ActiveTheme = "cyber_default", UnlockedThemes = { "cyber_default" }, UnlockedDecorations = {}, PlacedDecorations = {}, UnlockedCreatureSkins = {}, UnlockedEmotes = {}, UnlockedNametags = {}, ActiveNametag = nil, ActiveAudioMood = "cyber_chill" },
-			Settings = { SfxVolume = 0.8, MusicEnabled = true, LowGraphicsMode = false, CameraShakeEnabled = false, VisitorsAllowed = true, PvpOptIn = false, PreferredLocale = "de" },
-			Accessibility = { ColorblindMode = "None", ReducedMotion = false, UiScale = 1, HighContrastHud = false, TextSubtitles = true },
+			Upgrades = {
+				SlotsLevel = 1,
+				IncomeLevel = 1,
+				VaultLevel = 1,
+				SpeedLevel = 1,
+				GateLevel = 1,
+				ShieldLevel = 1,
+				FloorLevel = 1,
+			},
+			Cosmetics = {
+				ActiveTheme = "cyber_default",
+				UnlockedThemes = { "cyber_default" },
+				UnlockedDecorations = {},
+				PlacedDecorations = {},
+				UnlockedCreatureSkins = {},
+				UnlockedEmotes = {},
+				UnlockedNametags = {},
+				ActiveNametag = nil,
+				ActiveAudioMood = "cyber_chill",
+			},
+			Settings = {
+				SfxVolume = 0.8,
+				MusicEnabled = true,
+				LowGraphicsMode = false,
+				CameraShakeEnabled = false,
+				VisitorsAllowed = true,
+				PvpOptIn = false,
+				PreferredLocale = "de",
+			},
+			Accessibility = {
+				ColorblindMode = "None",
+				ReducedMotion = false,
+				UiScale = 1,
+				HighContrastHud = false,
+				TextSubtitles = true,
+			},
 			Stats = { TotalEnergyEarned = 0, TotalCreaturesCollected = 1, TotalFusions = 0, TotalCrafts = 0 },
 			PolicyPaidRandomRestricted = false,
 		})
 		local carryTarget, carryLabel = TC.ComputeCurrentTargetPosition(rbx.env.Vector3.new(0, 6, 34))
 		assert(carryTarget ~= nil, "has deposit pad target")
-		assert(string.find(carryLabel, "DROP%-PAD") or string.find(carryLabel, "BASIS"), `expected home drop-pad, got {carryLabel}`)
+		assert(
+			string.find(carryLabel, "DROP%-PAD") or string.find(carryLabel, "BASIS"),
+			`expected home drop-pad, got {carryLabel}`
+		)
 	end)
 
-	test("V21-09: End-to-End 5-step server tutorial flow awards every step without skipping step 1", function()
-		local rbx, p, _, sss, _, Remotes, remFolder = bootFullStack()
-		local Services = sss:WaitForChild("Server"):WaitForChild("Services")
-		local DataService = rbx.require(Services:WaitForChild("DataService"))
-		local CreatureService = rbx.require(Services:WaitForChild("CreatureService"))
-		local QuestService = rbx.require(Services:WaitForChild("QuestService"))
-		local BaseService = rbx.require(Services:WaitForChild("BaseService"))
+	test(
+		"V21-09: End-to-End 5-step server tutorial flow awards every step without skipping step 1",
+		function()
+			local rbx, p, _, sss, _, Remotes, remFolder = bootFullStack()
+			local Services = sss:WaitForChild("Server"):WaitForChild("Services")
+			local DataService = rbx.require(Services:WaitForChild("DataService"))
+			local CreatureService = rbx.require(Services:WaitForChild("CreatureService"))
+			local QuestService = rbx.require(Services:WaitForChild("QuestService"))
+			local BaseService = rbx.require(Services:WaitForChild("BaseService"))
 
-		local data = assert(DataService.GetData(p.UserId))
-		assertEq(data.OnboardingStep, 1, "starter Volt Pup must NOT skip player past Step 1!")
-		assertEq(data.TutorialCompleted, false)
+			local data = assert(DataService.GetData(p.UserId))
+			assertEq(data.OnboardingStep, 1, "starter Volt Pup must NOT skip player past Step 1!")
+			assertEq(data.TutorialCompleted, false)
 
-		-- Step 1: pick up a real wild creature -> fires OnCreaturePickedUp -> CompleteTutorialStep(1)
-		local wildMap = CreatureService.GetWildSpawns()
-		local _, picked = next(wildMap)
-		assert(picked ~= nil, "wild creatures spawned")
-		-- Walk mock player within legal proximity of the wild creature (server anti-cheat enforces distance!)
-		p.Character.HumanoidRootPart.CFrame = rbx.env.CFrame.new(picked.Position)
-		local eBefore1 = data.Energy
-		local okPick, errPick = CreatureService.TryPickupWild(p, picked.SpawnId)
-		assert(okPick, `pickup wild failed: {tostring(errPick)}`)
-		assertEq(data.OnboardingStep, 2, "step 1 completed on wild pickup")
-		assertEq(data.Energy, eBefore1 + 75, "step 1 awarded +75 Energy")
+			-- Step 1: pick up a real wild creature -> fires OnCreaturePickedUp -> CompleteTutorialStep(1)
+			local wildMap = CreatureService.GetWildSpawns()
+			local _, picked = next(wildMap)
+			assert(picked ~= nil, "wild creatures spawned")
+			-- Walk mock player within legal proximity of the wild creature (server anti-cheat enforces distance!)
+			p.Character.HumanoidRootPart.CFrame = rbx.env.CFrame.new(picked.Position)
+			local eBefore1 = data.Energy
+			local okPick, errPick = CreatureService.TryPickupWild(p, picked.SpawnId)
+			assert(okPick, `pickup wild failed: {tostring(errPick)}`)
+			assertEq(data.OnboardingStep, 2, "step 1 completed on wild pickup")
+			assertEq(data.Energy, eBefore1 + 75, "step 1 awarded +75 Energy")
 
-		-- Step 2: deposit carried creature via QuestService hook
-		local okDep = CreatureService.TryDepositCarried(p)
-		assert(okDep, "deposit carried succeeded")
-		assertEq(QuestService.CompleteTutorialStep(p, 2), true, "step 2 completed on deposit")
-		assertEq(data.OnboardingStep, 3)
+			-- Step 2: deposit carried creature via QuestService hook
+			local okDep = CreatureService.TryDepositCarried(p)
+			assert(okDep, "deposit carried succeeded")
+			assertEq(QuestService.CompleteTutorialStep(p, 2), true, "step 2 completed on deposit")
+			assertEq(data.OnboardingStep, 3)
 
-		-- Step 3: collect vault via real RemoteEvent (move player to own base first)
-		local base = assert(BaseService.GetBase(p.UserId))
-		p.Character.HumanoidRootPart.CFrame = base.Anchor.CFrame * rbx.env.CFrame.new(0, 5, 0)
-		data.VaultEnergy = 50
-		local eBefore3 = data.Energy
-		remFolder:WaitForChild(Remotes.Names.CollectVault).OnServerEvent:Fire(p)
-		assertEq(data.OnboardingStep, 4, "step 3 completed after CollectVault")
-		assertEq(data.Energy, eBefore3 + 50 + 120, "vault + step 3 reward (+120) granted")
+			-- Step 3: collect vault via real RemoteEvent (move player to own base first)
+			local base = assert(BaseService.GetBase(p.UserId))
+			p.Character.HumanoidRootPart.CFrame = base.Anchor.CFrame * rbx.env.CFrame.new(0, 5, 0)
+			data.VaultEnergy = 50
+			local eBefore3 = data.Energy
+			remFolder:WaitForChild(Remotes.Names.CollectVault).OnServerEvent:Fire(p)
+			assertEq(data.OnboardingStep, 4, "step 3 completed after CollectVault")
+			assertEq(data.Energy, eBefore3 + 50 + 120, "vault + step 3 reward (+120) granted")
 
-		-- Step 4: purchase upgrade via real RemoteEvent
-		data.Energy = 5000
-		remFolder:WaitForChild(Remotes.Names.PurchaseUpgrade).OnServerEvent:Fire(p, "VaultLevel")
-		assertEq(data.OnboardingStep, 5, "step 4 completed after PurchaseUpgrade")
+			-- Step 4: purchase upgrade via real RemoteEvent
+			data.Energy = 5000
+			remFolder:WaitForChild(Remotes.Names.PurchaseUpgrade).OnServerEvent:Fire(p, "VaultLevel")
+			assertEq(data.OnboardingStep, 5, "step 4 completed after PurchaseUpgrade")
 
-		-- Step 5: activate manual shield via real RemoteEvent
-		base.ShieldEndsAt = 0
-		base.ShieldCooldownEndsAt = 0
-		remFolder:WaitForChild(Remotes.Names.ActivateShield).OnServerEvent:Fire(p)
-		assertEq(data.TutorialCompleted, true, "tutorial completed after Step 5")
-		assertEq(data.Trophies["tutorial_graduate"], true, "tutorial_graduate trophy granted")
-		local hasBadge = false
-		for _, tag in ipairs(data.Cosmetics.UnlockedNametags) do
-			if tag == "rift_graduate" then
-				hasBadge = true
+			-- Step 5: activate manual shield via real RemoteEvent
+			base.ShieldEndsAt = 0
+			base.ShieldCooldownEndsAt = 0
+			remFolder:WaitForChild(Remotes.Names.ActivateShield).OnServerEvent:Fire(p)
+			assertEq(data.TutorialCompleted, true, "tutorial completed after Step 5")
+			assertEq(data.Trophies["tutorial_graduate"], true, "tutorial_graduate trophy granted")
+			local hasBadge = false
+			for _, tag in ipairs(data.Cosmetics.UnlockedNametags) do
+				if tag == "rift_graduate" then
+					hasBadge = true
+				end
 			end
+			assert(hasBadge, "free rift_graduate nametag unlocked")
 		end
-		assert(hasBadge, "free rift_graduate nametag unlocked")
-	end)
+	)
 
-	test("V21-10: Safe Tutorial Replay (RestartTutorial) walks all 5 steps with ZERO duplicate currency", function()
-		local rbx, p, _, sss, _, Remotes, remFolder = bootFullStack()
-		local Services = sss:WaitForChild("Server"):WaitForChild("Services")
-		local DataService = rbx.require(Services:WaitForChild("DataService"))
-		local QuestService = rbx.require(Services:WaitForChild("QuestService"))
+	test(
+		"V21-10: Safe Tutorial Replay (RestartTutorial) walks all 5 steps with ZERO duplicate currency",
+		function()
+			local rbx, p, _, sss, _, Remotes, remFolder = bootFullStack()
+			local Services = sss:WaitForChild("Server"):WaitForChild("Services")
+			local DataService = rbx.require(Services:WaitForChild("DataService"))
+			local QuestService = rbx.require(Services:WaitForChild("QuestService"))
 
-		local data = assert(DataService.GetData(p.UserId))
-		for step = 1, 5 do
-			assertEq(QuestService.CompleteTutorialStep(p, step), true)
+			local data = assert(DataService.GetData(p.UserId))
+			for step = 1, 5 do
+				assertEq(QuestService.CompleteTutorialStep(p, step), true)
+			end
+			assertEq(data.TutorialCompleted, true)
+			local eAfterFirst = data.Energy
+			local sAfterFirst = data.Shards
+
+			-- Trigger replay via RemoteEvent
+			remFolder:WaitForChild(Remotes.Names.RestartTutorial).OnServerEvent:Fire(p)
+			assertEq(data.TutorialCompleted, false, "tutorial active again for replay")
+			assertEq(data.OnboardingStep, 1, "restarted at step 1")
+
+			for step = 1, 5 do
+				assertEq(
+					QuestService.CompleteTutorialStep(p, step),
+					true,
+					`replay step {step} advances cleanly`
+				)
+			end
+			assertEq(data.TutorialCompleted, true, "replay finished cleanly")
+			assertEq(data.Energy, eAfterFirst, "ZERO duplicate Energy granted on replay")
+			assertEq(data.Shards, sAfterFirst, "ZERO duplicate Shards granted on replay")
 		end
-		assertEq(data.TutorialCompleted, true)
-		local eAfterFirst = data.Energy
-		local sAfterFirst = data.Shards
-
-		-- Trigger replay via RemoteEvent
-		remFolder:WaitForChild(Remotes.Names.RestartTutorial).OnServerEvent:Fire(p)
-		assertEq(data.TutorialCompleted, false, "tutorial active again for replay")
-		assertEq(data.OnboardingStep, 1, "restarted at step 1")
-
-		for step = 1, 5 do
-			assertEq(QuestService.CompleteTutorialStep(p, step), true, `replay step {step} advances cleanly`)
-		end
-		assertEq(data.TutorialCompleted, true, "replay finished cleanly")
-		assertEq(data.Energy, eAfterFirst, "ZERO duplicate Energy granted on replay")
-		assertEq(data.Shards, sAfterFirst, "ZERO duplicate Shards granted on replay")
-	end)
+	)
 
 	test("V21-11: New RemoteEvents RestartTutorial & ClaimMilestone registered", function()
 		local _, _, _, _, _, Remotes, remFolder = bootFullStack()
@@ -442,7 +513,11 @@ return function(MockRoblox, SourceBundle)
 	test("V21-14: 24 AudioConfig entries incl. 4 new Phase-5 keys, all nil AssetId", function()
 		local rbx = makeFreshEnv(true, 0)
 		local AudioConfig = rbx.require(
-			rbx.game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("AudioConfig")
+			rbx.game
+				:GetService("ReplicatedStorage")
+				:WaitForChild("Shared")
+				:WaitForChild("Config")
+				:WaitForChild("AudioConfig")
 		)
 		local count = 0
 		for k, def in pairs(AudioConfig) do
@@ -455,38 +530,53 @@ return function(MockRoblox, SourceBundle)
 		end
 	end)
 
-	test("V21-15: WorldBuilder Wayfinders (Tutorial Kiosk, 5 signposts, 3 trees, 4 benches, zero Neon)", function()
-		local rbx = makeFreshEnv(true, 0)
-		local WorldBuilder = rbx.require(
-			rbx.game:GetService("ServerScriptService"):WaitForChild("Server"):WaitForChild("Services"):WaitForChild("WorldBuilder")
-		)
-		local root = WorldBuilder.Build()
-		local wf = root:FindFirstChild("Wayfinders")
-		assert(wf ~= nil, "Wayfinders folder built")
-		local kiosk = wf:FindFirstChild("TutorialKioskBoard")
-		assert(kiosk ~= nil and kiosk:FindFirstChild("TutorialKioskGui") ~= nil, "Tutorial welcome kiosk ready")
-		for _, id in ipairs({ "Solar", "Cryo", "Verdant", "Void", "Pvp" }) do
-			assert(wf:FindFirstChild(`WayfinderArrow_{id}`) ~= nil, `missing WayfinderArrow_{id}`)
-		end
-		for _, id in ipairs({ "East", "West", "North" }) do
-			assert(wf:FindFirstChild(`PlanterCrownTop_{id}`) ~= nil, `missing PlanterCrownTop_{id}`)
-		end
-		for bi = 1, 4 do
-			assert(wf:FindFirstChild(`PlazaBenchSeat_{bi}`) ~= nil, `missing PlazaBenchSeat_{bi}`)
-		end
-		for _, d in ipairs(wf:GetDescendants()) do
-			if d:IsA("BasePart") then
-				assert(d.Material ~= rbx.env.Enum.Material.Neon, `unexpected Neon on {d.Name}`)
-				assert(d.Material ~= rbx.env.Enum.Material.ForceField, `unexpected ForceField on {d.Name}`)
-				assert(d.Material ~= rbx.env.Enum.Material.Glass, `unexpected Glass on {d.Name}`)
+	test(
+		"V21-15: WorldBuilder Wayfinders (Tutorial Kiosk, 5 signposts, 3 trees, 4 benches, zero Neon)",
+		function()
+			local rbx = makeFreshEnv(true, 0)
+			local WorldBuilder = rbx.require(
+				rbx.game
+					:GetService("ServerScriptService")
+					:WaitForChild("Server")
+					:WaitForChild("Services")
+					:WaitForChild("WorldBuilder")
+			)
+			local root = WorldBuilder.Build()
+			local wf = root:FindFirstChild("Wayfinders")
+			assert(wf ~= nil, "Wayfinders folder built")
+			local kiosk = wf:FindFirstChild("TutorialKioskBoard")
+			assert(
+				kiosk ~= nil and kiosk:FindFirstChild("TutorialKioskGui") ~= nil,
+				"Tutorial welcome kiosk ready"
+			)
+			for _, id in ipairs({ "Solar", "Cryo", "Verdant", "Void", "Pvp" }) do
+				assert(wf:FindFirstChild(`WayfinderArrow_{id}`) ~= nil, `missing WayfinderArrow_{id}`)
+			end
+			for _, id in ipairs({ "East", "West", "North" }) do
+				assert(wf:FindFirstChild(`PlanterCrownTop_{id}`) ~= nil, `missing PlanterCrownTop_{id}`)
+			end
+			for bi = 1, 4 do
+				assert(wf:FindFirstChild(`PlazaBenchSeat_{bi}`) ~= nil, `missing PlazaBenchSeat_{bi}`)
+			end
+			for _, d in ipairs(wf:GetDescendants()) do
+				if d:IsA("BasePart") then
+					assert(d.Material ~= rbx.env.Enum.Material.Neon, `unexpected Neon on {d.Name}`)
+					assert(
+						d.Material ~= rbx.env.Enum.Material.ForceField,
+						`unexpected ForceField on {d.Name}`
+					)
+					assert(d.Material ~= rbx.env.Enum.Material.Glass, `unexpected Glass on {d.Name}`)
+				end
 			end
 		end
-	end)
+	)
 
 	test("V21-16: BaseService architectural cornice caps built without Neon", function()
 		local rbx, p, _, sss = bootFullStack()
-		local BaseService = rbx.require(sss:WaitForChild("Server"):WaitForChild("Services"):WaitForChild("BaseService"))
-		local DataService = rbx.require(sss:WaitForChild("Server"):WaitForChild("Services"):WaitForChild("DataService"))
+		local BaseService =
+			rbx.require(sss:WaitForChild("Server"):WaitForChild("Services"):WaitForChild("BaseService"))
+		local DataService =
+			rbx.require(sss:WaitForChild("Server"):WaitForChild("Services"):WaitForChild("DataService"))
 		local d = assert(DataService.GetData(p.UserId))
 		d.Upgrades.FloorLevel = 3
 		BaseService.RebuildBaseVisual(p.UserId)
@@ -502,7 +592,11 @@ return function(MockRoblox, SourceBundle)
 	test("V21-17: CreatureModelBuilder Mk.II/Mk.III evolution crowns & overhead rarity stars", function()
 		local rbx = makeFreshEnv(true, 0)
 		local CMB = rbx.require(
-			rbx.game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Procedural"):WaitForChild("CreatureModelBuilder")
+			rbx.game
+				:GetService("ReplicatedStorage")
+				:WaitForChild("Shared")
+				:WaitForChild("Procedural")
+				:WaitForChild("CreatureModelBuilder")
 		)
 		local origin = rbx.env.CFrame.new(0, 5, 0)
 		local m1 = CMB.Build("volt_pup", origin, { Stage = 1 })
@@ -516,45 +610,55 @@ return function(MockRoblox, SourceBundle)
 		assert(sub ~= nil and string.find(sub.Text, "★") ~= nil, "overhead billboard displays rarity stars")
 	end)
 
-	test("V21-18: Adaptive mobile/weak-PC AnimationController FPS tiering + sprint/majestic styles", function()
-		local rbx = makeFreshEnv(true, 0)
-		local AC = rbx.require(
-			rbx.game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts"):WaitForChild("Client"):WaitForChild("Controllers"):WaitForChild("AnimationController")
-		)
-		assertEq(AC.GetPerformanceTier(), "HIGH")
-		assertEq(AC.GetEffectiveCullDistance(), 225)
-		-- Simulate sustained 20 FPS (dt = 0.05) on a weak phone
-		for _ = 1, 45 do
-			AC.SampleFrameDelta(0.05)
+	test(
+		"V21-18: Adaptive mobile/weak-PC AnimationController FPS tiering + sprint/majestic styles",
+		function()
+			local rbx = makeFreshEnv(true, 0)
+			local AC = rbx.require(
+				rbx.game
+					:GetService("StarterPlayer")
+					:WaitForChild("StarterPlayerScripts")
+					:WaitForChild("Client")
+					:WaitForChild("Controllers")
+					:WaitForChild("AnimationController")
+			)
+			assertEq(AC.GetPerformanceTier(), "HIGH")
+			assertEq(AC.GetEffectiveCullDistance(), 225)
+			-- Simulate sustained 20 FPS (dt = 0.05) on a weak phone
+			for _ = 1, 45 do
+				AC.SampleFrameDelta(0.05)
+			end
+			assertEq(AC.GetPerformanceTier(), "LOW", "auto-drops to LOW tier below 32 FPS")
+			assertEq(AC.GetEffectiveCullDistance(), 105, "tightens cull distance to 105 studs")
+			-- Recover to ~45 FPS (BALANCED)
+			for _ = 1, 60 do
+				AC.SampleFrameDelta(1 / 45)
+			end
+			assertEq(AC.GetPerformanceTier(), "BALANCED", "recovers to BALANCED tier around 45 FPS")
+			assertEq(AC.GetEffectiveCullDistance(), 165)
+			-- Exercise Start + Heartbeat with sprint & majestic styles
+			local cs = rbx.game:GetService("CollectionService")
+			local Constants = rbx.require(
+				rbx.game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Constants")
+			)
+			for i, st in ipairs({ "sprint", "majestic" }) do
+				local m = rbx.env.Instance.new("Model")
+				local rp = rbx.env.Instance.new("Part")
+				rp.CFrame = rbx.env.CFrame.new(i * 4, 3, 0)
+				rp.Parent = m
+				m.PrimaryPart = rp
+				m:SetAttribute("AnimStyle", st)
+				m.Parent = rbx.workspace
+				cs:AddTag(m, Constants.TAG_WILD_CREATURE)
+			end
+			AC.SetReducedMotion(true)
+			AC.Start()
+			local rs = rbx.game:GetService("RunService")
+			for _ = 1, 6 do
+				rs.Heartbeat:Fire(1 / 60)
+			end
 		end
-		assertEq(AC.GetPerformanceTier(), "LOW", "auto-drops to LOW tier below 32 FPS")
-		assertEq(AC.GetEffectiveCullDistance(), 105, "tightens cull distance to 105 studs")
-		-- Recover to ~45 FPS (BALANCED)
-		for _ = 1, 60 do
-			AC.SampleFrameDelta(1 / 45)
-		end
-		assertEq(AC.GetPerformanceTier(), "BALANCED", "recovers to BALANCED tier around 45 FPS")
-		assertEq(AC.GetEffectiveCullDistance(), 165)
-		-- Exercise Start + Heartbeat with sprint & majestic styles
-		local cs = rbx.game:GetService("CollectionService")
-		local Constants = rbx.require(rbx.game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Constants"))
-		for i, st in ipairs({ "sprint", "majestic" }) do
-			local m = rbx.env.Instance.new("Model")
-			local rp = rbx.env.Instance.new("Part")
-			rp.CFrame = rbx.env.CFrame.new(i * 4, 3, 0)
-			rp.Parent = m
-			m.PrimaryPart = rp
-			m:SetAttribute("AnimStyle", st)
-			m.Parent = rbx.workspace
-			cs:AddTag(m, Constants.TAG_WILD_CREATURE)
-		end
-		AC.SetReducedMotion(true)
-		AC.Start()
-		local rs = rbx.game:GetService("RunService")
-		for _ = 1, 6 do
-			rs.Heartbeat:Fire(1 / 60)
-		end
-	end)
+	)
 
 	print(`[v2.1.0-rc1 SUITE] {passed} PASSED, {failed} FAILED`)
 	if failed > 0 then

@@ -230,11 +230,8 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		AlignX = Enum.TextXAlignment.Left,
 		Parent = guideBanner,
 	})
-	local gbBg, gbFill = Components.MakeProgressBar(
-		guideBanner,
-		UDim2.new(1, -162, 0, 6),
-		Theme.Colors.AccentEmerald
-	)
+	local gbBg, gbFill =
+		Components.MakeProgressBar(guideBanner, UDim2.new(1, -162, 0, 6), Theme.Colors.AccentEmerald)
 	gbBg.Position = UDim2.new(0, 12, 1, -10)
 	guideBarFill = gbFill
 
@@ -588,10 +585,13 @@ function HudController.UpdateState(snap: Types.ClientStateSnapshot)
 			guideBanner.Visible = true
 			local locale = if snap.Settings then snap.Settings.PreferredLocale else "de"
 			local ch = TutorialData.GetChapterForServerStep(snap.OnboardingStep, false)
-			guideText.Text =
-				`{ch.Icon} {TutorialData.Pick(ch.Title, locale)}: {TutorialData.Pick(ch.ShortGoal, locale)} (+{stepDef.RewardEnergy} ⚡ +{stepDef.RewardShards} 💎)`
+			guideText.Text = `{ch.Icon} {TutorialData.Pick(ch.Title, locale)}: {TutorialData.Pick(
+				ch.ShortGoal,
+				locale
+			)} (+{stepDef.RewardEnergy} ⚡ +{stepDef.RewardShards} 💎)`
 			if guideBarFill then
-				local ratio = math.clamp((snap.OnboardingStep - 1) / math.max(1, #QuestsConfig.TutorialSteps), 0.08, 1)
+				local ratio =
+					math.clamp((snap.OnboardingStep - 1) / math.max(1, #QuestsConfig.TutorialSteps), 0.08, 1)
 				guideBarFill.Size = UDim2.fromScale(ratio, 1)
 			end
 		else

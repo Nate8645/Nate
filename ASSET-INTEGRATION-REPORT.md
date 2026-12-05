@@ -1,5 +1,13 @@
 # ASSET INTEGRATION & LICENSE REPORT — STEAL & SURVIVE 2027 (`v3.0.0-rc5`)
 
+## Update `v3.0.0-rc6` (`2026-12-05`) — Khronos glTF 2.0 0-Hint-Validierung & Automatisierungs-Pipeline
+
+- Alle **`124` `.glb`-Dateien** (`100` Kreaturen = `89.416` Tris, Ø `894,2`, `minY=0.000` + `24` Umgebung = `9.282` Tris) wurden per `scripts/fix-glb-bufferview-targets.py` mit expliziten `bufferView.target`-Feldern (`34962` / `34963`) ausgestattet und mit dem **offiziellen Khronos `gltf-validator` (`2.0.0-dev.3.10`)** geprüft: **`0` Fehler, `0` Warnungen, `0` Infos, `0` Hints**.
+- Alle **`36` WAV-Dateien** (`38,97 s`) und **`20` PBR-PNG-Maps** (Power-of-Two) sind intakt (`0` Fehler).
+- **`src/shared/Config/MeshAssetCatalog.luau`** registriert alle `100` Kreaturen, `24` Umgebungs-GLBs & `5` PBR-Sets (`20` Maps) — **alle IDs ehrlich `nil`** (kein Fake-`rbxassetid://`).
+- **Automatischer Upload-Workflow (sobald Owner-Auth verfügbar):** Siehe `MCP-STUDIO-SETUP-DE.md`, `scripts/roblox-open-cloud.py` und `scripts/apply-uploaded-assets.py`.
+
+
 **Stand:** `2026-12-04` · **Ziel-Release:** `v3.0.0-rc5` (`PREMIUM QUALITY EDITION — RC4 + RC5`) · **Budget:** **`CHF 0`**  
 **Sicherheitsregel:** Keine externen Toolbox-Scripts, keine bezahlten APIs/Plugins, **keine erfundenen `rbxassetid://`-IDs**, kein automatischer Upload in den Roblox Creator Hub ohne Owner-Freigabe.
 

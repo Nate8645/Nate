@@ -48,6 +48,16 @@ export type CreatureCallbacks = {
 	OnGlobalAnnounce: ((message: string, colorRgb: { number }) -> ())?,
 	OnWalkSpeedRefresh: ((player: Player) -> ())?,
 	OnCreaturePickedUp: ((player: Player, speciesId: string) -> ())?,
+	OnCreatureDiscovered: ((
+		player: Player,
+		speciesId: string,
+		displayName: string,
+		rarityId: string,
+		rarityOrder: number,
+		variant: Types.VariantId,
+		isFirstCodex: boolean,
+		shardReward: number
+	) -> ())?,
 	GetActiveEventId: (() -> string?)?,
 	IsCarryingRaidLoot: ((userId: number) -> boolean)?,
 }
@@ -568,9 +578,13 @@ function CreatureService.GrantCreatureToPlayer(
 	end
 
 	-- New Codex discovery bonus Shards!
+	local isFirstCodex = false
+	local codexReward = 0
 	if not data.Codex[speciesId] then
+		isFirstCodex = true
 		data.Codex[speciesId] = true
 		local reward = rarityCfg.CodexShardReward
+		codexReward = reward
 		data.Shards = MathUtil.SafeAdd(data.Shards, reward)
 		AnalyticsWrapper.LogEconomy(
 			player,
@@ -600,6 +614,19 @@ function CreatureService.GrantCreatureToPlayer(
 		if discoveredCount >= Creatures.GetCount() then
 			data.Trophies.codex_master = true
 		end
+	end
+
+	if callbacks.OnCreatureDiscovered then
+		callbacks.OnCreatureDiscovered(
+			player,
+			speciesId,
+			def.Name,
+			def.Rarity,
+			rarityCfg.Order,
+			instance.Variant,
+			isFirstCodex,
+			codexReward
+		)
 	end
 
 	-- Do NOT silently bump OnboardingStep on starter creature grant; QuestService tracks deposit step 2 authoritatively!
@@ -970,7 +997,10 @@ function CreatureService.StepWildSpawns(players: { Player })
 				if movedFar then
 					local prevSeq = carried.TrailModel:GetAttribute("ServerNetSeq")
 					carried.TrailModel:SetAttribute("TargetPos", curPos)
-					carried.TrailModel:SetAttribute("ServerNetSeq", (if type(prevSeq) == "number" then prevSeq else 0) + 1)
+					carried.TrailModel:SetAttribute(
+						"ServerNetSeq",
+						(if type(prevSeq) == "number" then prevSeq else 0) + 1
+					)
 				end
 			end
 			local base = BaseService.GetBase(player.UserId)

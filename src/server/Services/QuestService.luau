@@ -615,7 +615,8 @@ function QuestService.ClaimMilestone(player: Player, milestoneId: string): (bool
 	end
 	local progress = QuestService.GetMilestoneProgress(data, def)
 	if progress < def.Target then
-		return false, `Progress {MathUtil.FormatCompact(progress)}/{MathUtil.FormatCompact(def.Target)} — keep playing!`
+		return false,
+			`Progress {MathUtil.FormatCompact(progress)}/{MathUtil.FormatCompact(def.Target)} — keep playing!`
 	end
 
 	data.Trophies[key] = true
@@ -649,7 +650,8 @@ function QuestService.ClaimMilestone(player: Player, milestoneId: string): (bool
 	if callbacks.OnStateChanged then
 		callbacks.OnStateChanged(player.UserId)
 	end
-	return true, `Claimed {def.Title}: +{MathUtil.FormatCompact(def.RewardEnergy)} ⚡ & +{def.RewardShards} 💎!`
+	return true,
+		`Claimed {def.Title}: +{MathUtil.FormatCompact(def.RewardEnergy)} ⚡ & +{def.RewardShards} 💎!`
 end
 
 return QuestService

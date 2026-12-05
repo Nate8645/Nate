@@ -1,5 +1,14 @@
 # FINAL PERFORMANCE & HARDWARE COMPATIBILITY REPORT (`v3.0.0-rc2` — Creature Performance Hotfix)
 
+## Update `v3.0.0-rc6` (`2026-12-05`) — Offline-Luau-VM-Messungen *(KEINE echten Roblox-GPU-FPS!)*
+
+- **8 Spieler × 1.000 Ökonomie-Ticks:** `94,95 ms` (`0,095 ms/Tick`)
+- **10.000 FNV-1a-Experimentzuweisungen:** `115,14 ms`
+- **40 Multi-Part-Kreaturen × 60 Frames (`BulkMoveTo`, `MEDIUM`, lokale `luau 0.748` VM):** `195,36 ms` (`3,256 ms/Frame`)
+- **Biom-Ambience-Erkennung (`rc6`):** Auf **2 Hz** (`0,5 s` Akkumulator) gedrosselt — vernachlässigbare CPU-Last.
+- **Echte Zielhardware-FPS (Athlon 3000G / GT 1030 / 8 GB RAM / Mobile / Tablet):** **`BLOCKED` / noch in Roblox Studio mit `[F8]` zu messen!**
+
+
 **Stand:** `2026-12-05`  
 > ⚠️ **Wichtige Klarstellung:** Die Zahlen in Abschnitt 1 sind **Offline-CPU-Messungen in der Luau-`0.748`-CLI-VM** — **KEINE echten Roblox-Studio-/GPU-FPS!** Echte FPS, Frame-Times & Kreaturen-Update-Zeiten misst du direkt in Roblox Studio mit **`[F8]`** (bzw. dem Studio-Button **`PERF [F8]`** unten links).
 

@@ -53,6 +53,9 @@ export type ExpansionCallbacks = {
 	OnApplyCreatureSkin: (uid: string, skinId: string) -> (),
 	OnCraftItem: (recipeId: string) -> (),
 	OnClanAction: (action: string, arg1: string?, arg2: string?) -> (),
+	OnPartyAction: ((action: string, arg: string?) -> ())?,
+	OnSocialPing: ((kind: string, targetUid: number?) -> ())?,
+	OnTriggerEmote: ((emote: string) -> ())?,
 	OnWorldTeleport: (worldId: string, mode: string) -> (),
 	OnFastTravelBiome: (worldId: string) -> (),
 	OnUpdateAccessibility: (key: string, val: any) -> (),
@@ -816,7 +819,6 @@ function ExpansionPanels.RenderClans(
 			AlignX = Enum.TextXAlignment.Center,
 			Parent = empty,
 		})
-		return
 	end
 
 	for idx, row in ipairs(top) do
@@ -848,6 +850,86 @@ function ExpansionPanels.RenderClans(
 				end,
 			})
 		end
+	end
+
+	-- Preset safe social pings, private party & emote bar (zero unmoderated free text!)
+	local socialCard = makeCard(scroll, 58, Theme.Colors.StrokeCyan)
+	local sBar = Instance.new("Frame")
+	sBar.BackgroundTransparency = 1
+	sBar.Size = UDim2.fromScale(1, 1)
+	sBar.Parent = socialCard
+	local sLay = Instance.new("UIListLayout")
+	sLay.FillDirection = Enum.FillDirection.Horizontal
+	sLay.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	sLay.VerticalAlignment = Enum.VerticalAlignment.Center
+	sLay.Padding = UDim.new(0, 6)
+	sLay.Parent = sBar
+	local quickActions = {
+		{
+			Name = "Social_Wave",
+			Text = "👋 Wave",
+			Color = Theme.Colors.AccentCyan,
+			Fn = function()
+				if cbs.OnSocialPing then
+					cbs.OnSocialPing("wave", nil)
+				end
+			end,
+		},
+		{
+			Name = "Social_GG",
+			Text = "🎉 GG",
+			Color = Theme.Colors.AccentEmerald,
+			Fn = function()
+				if cbs.OnSocialPing then
+					cbs.OnSocialPing("gg", nil)
+				end
+			end,
+		},
+		{
+			Name = "Social_Boss",
+			Text = "⚔ Boss!",
+			Color = Theme.Colors.AccentGold,
+			Fn = function()
+				if cbs.OnSocialPing then
+					cbs.OnSocialPing("help_boss", nil)
+				end
+			end,
+		},
+		{
+			Name = "Emote_Sparkle",
+			Text = "✨ Emote",
+			Color = Theme.Colors.AccentMagenta,
+			Fn = function()
+				if cbs.OnTriggerEmote then
+					cbs.OnTriggerEmote("sparkle")
+				end
+			end,
+		},
+		{
+			Name = "Party_Create",
+			Text = "👥 Party",
+			Color = Theme.Colors.AccentCyan,
+			Fn = function()
+				if cbs.OnPartyAction then
+					cbs.OnPartyAction("create", nil)
+				end
+			end,
+		},
+	}
+	for _, qa in ipairs(quickActions) do
+		Components.MakeNeonButton({
+			Name = qa.Name,
+			Text = qa.Text,
+			Size = UDim2.new(0.188, 0, 0, 36),
+			Color = qa.Color,
+			TextColor = Theme.Colors.TextDark,
+			TextSize = 11,
+			Parent = sBar,
+			OnClick = function()
+				cbs.OnClickSound()
+				qa.Fn()
+			end,
+		})
 	end
 end
 

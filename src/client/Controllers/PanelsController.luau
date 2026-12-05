@@ -57,6 +57,9 @@ export type PanelCallbacks = {
 	OnFuse: (uids: { string }) -> (),
 	OnCraftItem: ((recipeId: string) -> ())?,
 	OnClanAction: ((action: string, arg1: string?, arg2: string?) -> ())?,
+	OnPartyAction: ((action: string, arg: string?) -> ())?,
+	OnSocialPing: ((kind: string, targetUid: number?) -> ())?,
+	OnTriggerEmote: ((emote: string) -> ())?,
 	OnWorldTeleport: ((worldId: string, mode: string) -> ())?,
 	OnFastTravelBiome: ((worldId: string) -> ())?,
 	OnUpdateAccessibility: ((key: string, val: any) -> ())?,
@@ -833,9 +836,8 @@ local function renderShopPanel(snap: Types.ClientStateSnapshot)
 	Components.MakeLabel({
 		Text = `✓ FAIR PLAY PROMISE: 100% cosmetic & shared server fun  •  Zero Pay-to-Win  •  Zero paid lootboxes\n⚡ {MathUtil.FormatCompact(
 			snap.Energy
-		)}  •  💎 {MathUtil.FormatCompact(snap.Shards)}  •  💠 {MathUtil.FormatCompact(
-			prisms
-		)} Prisms  •  Events: {paidUsed}/2 hr{if paidCd > 0
+		)}  •  💎 {MathUtil.FormatCompact(snap.Shards)}  •  💠 {MathUtil.FormatCompact(prisms)} Prisms  •  Events: {paidUsed}/2 hr{if paidCd
+				> 0
 			then ` (CD {MathUtil.FormatTimer(paidCd)})`
 			else " (Ready)"}`,
 		Size = UDim2.new(0.72, 0, 1, 0),
@@ -928,10 +930,7 @@ local function renderShopPanel(snap: Types.ClientStateSnapshot)
 			local priceNum = livePriceCache[`gp_{def.GamePassId}`] or def.SuggestedRobuxPrice
 			local btn = Components.MakeNeonButton({
 				Name = `Pass_{key}`,
-				Text = if isOwned
-					then "OWNED ✓"
-					elseif configured then `R$ {priceNum}`
-					else "UNAVAILABLE",
+				Text = if isOwned then "OWNED ✓" elseif configured then `R$ {priceNum}` else "UNAVAILABLE",
 				Size = UDim2.new(0.28, 0, 0, 48),
 				Position = UDim2.new(1, 0, 0.5, 0),
 				AnchorPoint = Vector2.new(1, 0.5),
@@ -1209,6 +1208,64 @@ local function renderSettingsPanel(snap: Types.ClientStateSnapshot)
 		})
 	end
 
+	makeSectionHeader("🔊 AUDIO VOLUME MIXER (4 CHANNELS)", Theme.Colors.AccentCyan)
+	local sAny: any = snap.Settings
+	local volChannels = {
+		{
+			Key = "SfxVolume",
+			Label = "SFX",
+			Value = if type(sAny.SfxVolume) == "number" then sAny.SfxVolume else 0.80,
+		},
+		{
+			Key = "MusicVolume",
+			Label = "Music",
+			Value = if type(sAny.MusicVolume) == "number" then sAny.MusicVolume else 0.65,
+		},
+		{
+			Key = "UiVolume",
+			Label = "UI",
+			Value = if type(sAny.UiVolume) == "number" then sAny.UiVolume else 0.80,
+		},
+		{
+			Key = "EnvVolume",
+			Label = "Biome",
+			Value = if type(sAny.EnvVolume) == "number" then sAny.EnvVolume else 0.70,
+		},
+	}
+	local mixerCard = makeRowCard(56, Theme.Colors.StrokeSoft)
+	local mixerBar = Instance.new("Frame")
+	mixerBar.BackgroundTransparency = 1
+	mixerBar.Size = UDim2.fromScale(1, 1)
+	mixerBar.Parent = mixerCard
+	local mixLayout = Instance.new("UIListLayout")
+	mixLayout.FillDirection = Enum.FillDirection.Horizontal
+	mixLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	mixLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	mixLayout.Padding = UDim.new(0, 6)
+	mixLayout.Parent = mixerBar
+	for _, vc in ipairs(volChannels) do
+		local pct = math.floor(math.clamp(vc.Value, 0, 1) * 100 + 0.5)
+		local nextStep = if pct < 25
+			then 0.25
+			elseif pct < 50 then 0.50
+			elseif pct < 75 then 0.75
+			elseif pct < 100 then 1.00
+			else 0.00
+		Components.MakeNeonButton({
+			Name = `Vol_{vc.Key}`,
+			Text = `{vc.Label}: {pct}%`,
+			Size = UDim2.new(0.235, 0, 0, 36),
+			Color = if pct > 0 then Theme.Colors.AccentCyan else Theme.Colors.AccentMuted,
+			TextColor = if pct > 0 then Theme.Colors.TextDark else Theme.Colors.TextPrimary,
+			TextSize = 11,
+			Parent = mixerBar,
+			OnClick = function()
+				cbs.OnClickSound()
+				cbs.OnUpdateSetting(vc.Key, nextStep)
+			end,
+		})
+	end
+
 	makeSectionHeader("🎵 BASE SYNTH MOODS (COSMETIC)", Theme.Colors.AccentMagenta)
 	local moodRow = makeRowCard(56, Theme.Colors.StrokeSoft)
 	local moodBar = Instance.new("Frame")
@@ -1364,6 +1421,21 @@ local function buildExpansionCallbacks(): ExpansionPanels.ExpansionCallbacks
 		OnChallengePvpDuel = function(targetUid)
 			if cbs.OnChallengePvpDuel then
 				cbs.OnChallengePvpDuel(targetUid)
+			end
+		end,
+		OnPartyAction = function(action, arg)
+			if cbs.OnPartyAction then
+				cbs.OnPartyAction(action, arg)
+			end
+		end,
+		OnSocialPing = function(kind, targetUid)
+			if cbs.OnSocialPing then
+				cbs.OnSocialPing(kind, targetUid)
+			end
+		end,
+		OnTriggerEmote = function(emote)
+			if cbs.OnTriggerEmote then
+				cbs.OnTriggerEmote(emote)
 			end
 		end,
 		OnRefreshRequested = function()

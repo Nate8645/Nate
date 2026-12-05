@@ -231,9 +231,7 @@ local function findNearestWildCreaturePos(origin: Vector3): Vector3?
 end
 
 --- Computes the active 3D objective position, display label & accent color for the direction arrow.
-function TutorialController.ComputeCurrentTargetPosition(
-	origin: Vector3?
-): (Vector3?, string, Color3)
+function TutorialController.ComputeCurrentTargetPosition(origin: Vector3?): (Vector3?, string, Color3)
 	local snap = lastSnapshot
 	local fromPos = origin or Vector3.new(0, 6, 34)
 	if not snap then
@@ -528,7 +526,9 @@ local function updateFooterAndTabs()
 	end
 	if skipBtn then
 		local done = lastSnapshot ~= nil and lastSnapshot.TutorialCompleted == true
-		skipBtn.Text = if done then loc("✓ SCHLIESSEN", "✓ DONE") else loc("⏭ ÜBERSPRINGEN", "⏭ SKIP")
+		skipBtn.Text = if done
+			then loc("✓ SCHLIESSEN", "✓ DONE")
+			else loc("⏭ ÜBERSPRINGEN", "⏭ SKIP")
 		skipBtn.BackgroundColor3 = if done then Theme.Colors.AccentEmerald else Theme.Colors.AccentMuted
 		skipBtn.TextColor3 = if done then Theme.Colors.TextDark else Theme.Colors.TextPrimary
 	end
@@ -1129,7 +1129,8 @@ function TutorialController.Init(parentGui: ScreenGui, callbacks: TutorialCallba
 		Parent = header,
 	})
 
-	local pBg, pFill = Components.MakeProgressBar(header, UDim2.fromOffset(122, 8), Theme.Colors.AccentEmerald)
+	local pBg, pFill =
+		Components.MakeProgressBar(header, UDim2.fromOffset(122, 8), Theme.Colors.AccentEmerald)
 	pBg.Position = UDim2.new(1, -52, 0, 30)
 	pBg.AnchorPoint = Vector2.new(1, 0)
 	progressFill = pFill

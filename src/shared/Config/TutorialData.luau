@@ -320,7 +320,10 @@ local CONTROLS: { ControlBindingEntry } = {
 	},
 	{
 		Icon = "✋",
-		Action = { de = "Interagieren (Aufheben / Ablegen / Raiden)", en = "Interact (Grab / Deposit / Raid)" },
+		Action = {
+			de = "Interagieren (Aufheben / Ablegen / Raiden)",
+			en = "Interact (Grab / Deposit / Raid)",
+		},
 		PC = "E (am Prompt)",
 		Phone = "Prompt antippen",
 		Tablet = "Prompt antippen",
@@ -510,7 +513,10 @@ local SYSTEMS: { SystemGuideEntry } = {
 	{
 		Id = "steal_defend",
 		Icon = "⚔",
-		Title = { de = "Diebstahl- & Verteidigungssystem (Anti-Griefing)", en = "Steal & Defense System (Anti-Griefing)" },
+		Title = {
+			de = "Diebstahl- & Verteidigungssystem (Anti-Griefing)",
+			en = "Steal & Defense System (Anti-Griefing)",
+		},
 		Summary = {
 			de = "Spannende Raids — aber NIEMAND verliert jemals seinen echten Fortschritt!",
 			en = "Exciting fair heists — nobody EVER loses their real collection!",
@@ -670,9 +676,7 @@ local SYSTEMS: { SystemGuideEntry } = {
 	},
 }
 
-local FIRST_FIVE_MINUTES: {
-	{ WindowSec: number, Label: LocalizedText, Goal: LocalizedText }
-} = {
+local FIRST_FIVE_MINUTES: { { WindowSec: number, Label: LocalizedText, Goal: LocalizedText } } = {
 	{
 		WindowSec = 10,
 		Label = { de = "0–10 Sek.", en = "0–10 sec" },
@@ -736,7 +740,10 @@ function TutorialData.Pick(text: LocalizedText, locale: string?): string
 	return text.en
 end
 
-function TutorialData.GetChapterForServerStep(onboardingStep: number, tutorialCompleted: boolean): TutorialChapter
+function TutorialData.GetChapterForServerStep(
+	onboardingStep: number,
+	tutorialCompleted: boolean
+): TutorialChapter
 	if tutorialCompleted then
 		return CHAPTERS[#CHAPTERS]
 	end

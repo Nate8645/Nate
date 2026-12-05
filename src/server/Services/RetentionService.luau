@@ -46,7 +46,13 @@ local DAILY_CALENDAR: { DailyRewardDef } = table.freeze({
 	{ Day = 4, Energy = 800, Shards = 16, FreeCosmeticId = nil, Label = "Day 4: Base Architect" },
 	{ Day = 5, Energy = 1200, Shards = 22, FreeCosmeticId = nil, Label = "Day 5: Creature Friend" },
 	{ Day = 6, Energy = 1800, Shards = 28, FreeCosmeticId = nil, Label = "Day 6: Starlight Keeper" },
-	{ Day = 7, Energy = 2600, Shards = 40, FreeCosmeticId = "acc_explorer_scarf", Label = "Day 7: Explorer Scarf (Free Cosmetic!)" },
+	{
+		Day = 7,
+		Energy = 2600,
+		Shards = 40,
+		FreeCosmeticId = "acc_explorer_scarf",
+		Label = "Day 7: Explorer Scarf (Free Cosmetic!)",
+	},
 })
 
 local DAY_SECONDS = 86400
@@ -167,7 +173,10 @@ function RetentionService.ClaimTenMinuteMilestone(userId: number): (boolean, str
 	local shardBonus = 10
 	data.Energy = MathUtil.SafeAdd(data.Energy, energyBonus)
 	data.Shards = MathUtil.SafeAdd(data.Shards, shardBonus)
-	return true, `10-Minute Explorer Bonus claimed! (+{energyBonus} Energy, +{shardBonus} Shards)`, energyBonus, shardBonus
+	return true,
+		`10-Minute Explorer Bonus claimed! (+{energyBonus} Energy, +{shardBonus} Shards)`,
+		energyBonus,
+		shardBonus
 end
 
 function RetentionService.ClaimWelcomeBackBonus(userId: number, lastSeenTimestamp: number): (boolean, string)
@@ -177,7 +186,11 @@ function RetentionService.ClaimWelcomeBackBonus(userId: number, lastSeenTimestam
 	end
 	local t = nowFn()
 	local st = RetentionService.EnsureState(userId)
-	if type(lastSeenTimestamp) ~= "number" or lastSeenTimestamp <= 0 or (t - lastSeenTimestamp) < DAY_SECONDS then
+	if
+		type(lastSeenTimestamp) ~= "number"
+		or lastSeenTimestamp <= 0
+		or (t - lastSeenTimestamp) < DAY_SECONDS
+	then
 		return false, "Welcome-back bonus unlocks after 24h away."
 	end
 	if (t - st.WelcomeBackClaimedAt) < DAY_SECONDS then

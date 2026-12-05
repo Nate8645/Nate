@@ -290,7 +290,11 @@ function RevenueAnalyticsService.RecordPurchaseAttempt(userId: number, _productK
 	purchaseAttempts += 1
 end
 
-function RevenueAnalyticsService.RecordVerifiedPurchase(userId: number, productKey: string, grossRobux: number)
+function RevenueAnalyticsService.RecordVerifiedPurchase(
+	userId: number,
+	productKey: string,
+	grossRobux: number
+)
 	if type(userId) ~= "number" or userId <= 0 or type(grossRobux) ~= "number" or grossRobux < 0 then
 		return
 	end
@@ -388,7 +392,8 @@ function RevenueAnalyticsService.GetDashboardSnapshot(requesterUserId: number?):
 		NetCreatorRobuxTotal = netTotal,
 		ARPPU_GrossRobux = if payers > 0 then grossRobuxTotal / payers else 0,
 		ARPDAU_GrossRobux = if dau > 0 then grossRobuxTotal / dau else 0,
-		EstimatedStandardDevExUSD = math.floor(netTotal * Constants.DEVEX_RATE_STANDARD_USD * 100 + 0.5) / 100,
+		EstimatedStandardDevExUSD = math.floor(netTotal * Constants.DEVEX_RATE_STANDARD_USD * 100 + 0.5)
+			/ 100,
 		FailureCounts = failsCopy,
 		TopProducts = top,
 	}

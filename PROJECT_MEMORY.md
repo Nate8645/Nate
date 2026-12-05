@@ -1,5 +1,11 @@
 # PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-rc5`)
 
+## Latest Snapshot — `v3.0.0-rc6` (`2026-12-05` — FINAL AUTONOMOUS COMPLETION CANDIDATE)
+- **Tests:** `1.246 / 1.246 PASS (0 FAILED)` · `StyLua 2.6.0 PASS (0 SKIP)` · `101` compiled · `15` strict analyzed · `75+10` security audit `0/0` · `85` `.rbxlx` scripts `0` XML errors · `124/124` `.glb` Khronos `gltf-validator` **`0/0/0/0`**.
+- **Studio Status:** `studio_verified: false`, `public_launch_allowed: false`, `budget: CHF 0`.
+- **New deliverables:** `src/shared/Config/MeshAssetCatalog.luau`, `scripts/fix-glb-bufferview-targets.py`, `scripts/studio-auto-qa.luau`, `scripts/roblox-open-cloud.py`, `scripts/apply-uploaded-assets.py`, `FINAL-ACCEPTANCE-REPORT.md` (`G01–G23`), `FINAL-MULTIPLAYER-REPORT.md`, `MCP-STUDIO-SETUP-DE.md`, 1-click `[F8] -> ▶ RUN AUTO-QA`.
+
+
 > **Persistentes technisches Projektgedächtnis** für `Nate8645/Nate` · Branch: **`arena/b75b80b7-nate`** · Stand: **`2026-12-04`**  
 > **Aktuelles Ziel:** **`v3.0.0-rc3.1` (`COMPLETE VISUAL PROTOTYPE`)** — Schließt die 3 offenen Prototyp-Säulen (`BaseService` Villa-Architektur, erste 10 Flaggschiff-Kreaturen + `.glb`/`.obj`-Exporte, Pill-Chip-HUD + Floating-Text-Entrümpelung) plus Komfort-Kamera-Framing (`FOV=62`, Zoom `7..38`, unverzerrter R6/R15-Avatar) ab. **Volle 5-Welten-/100-Kreaturen-Expansion (`v3.0.0-rc4`) bewusst pausiert bis zur echten Roblox-Studio-Freigabe (Section-2-Gate). Budget `CHF 0`, `auto_publish = false`, `persistent_24_7_daemon = false`.**
 

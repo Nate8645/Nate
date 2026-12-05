@@ -352,7 +352,11 @@ function ArtPalette.GetGraphicsProfile(profileId: string): GraphicsProfileConfig
 	return GRAPHICS_PROFILES[profileId] or GRAPHICS_PROFILES.MEDIUM
 end
 
-function ArtPalette.ResolveArchetypeForShape(shape: string, rarityId: string?, indexHash: number?): CreatureArchetypeDef
+function ArtPalette.ResolveArchetypeForShape(
+	shape: string,
+	rarityId: string?,
+	indexHash: number?
+): CreatureArchetypeDef
 	local key = SHAPE_TO_ARCHETYPE[string.lower(shape or "")]
 	if not key then
 		if rarityId == "Mythic" or rarityId == "Celestial" or rarityId == "Omega" then

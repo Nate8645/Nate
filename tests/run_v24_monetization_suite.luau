@@ -98,8 +98,8 @@ return function(MockRoblox: any, SourceBundle: any): number
 	-- =========================================================================
 	-- GROUP A: Version & Verified 2026 Roblox Economic Constants (8 tests)
 	-- =========================================================================
-	test("V24-001: GAME_VERSION bumped to 3.0.0-rc5", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc5")
+	test("V24-001: GAME_VERSION bumped to 3.0.0-rc6", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc6")
 	end)
 	test("V24-002: Roblox marketplace fee is 30% (0.30)", function()
 		assertEq(Constants.ROBLOX_MARKETPLACE_FEE_RATE, 0.30)
@@ -108,7 +108,10 @@ return function(MockRoblox: any, SourceBundle: any): number
 		assertEq(Constants.ROBLOX_CREATOR_NET_SHARE, 0.70)
 	end)
 	test("V24-004: Fee + Creator share == 1.0", function()
-		assertTrue(math.abs((Constants.ROBLOX_MARKETPLACE_FEE_RATE + Constants.ROBLOX_CREATOR_NET_SHARE) - 1.0) < 1e-9)
+		assertTrue(
+			math.abs((Constants.ROBLOX_MARKETPLACE_FEE_RATE + Constants.ROBLOX_CREATOR_NET_SHARE) - 1.0)
+				< 1e-9
+		)
 	end)
 	test("V24-005: DevEx minimum Earned Robux is 30,000", function()
 		assertEq(Constants.DEVEX_MIN_EARNED_ROBUX, 30000)
@@ -258,8 +261,18 @@ return function(MockRoblox: any, SourceBundle: any): number
 		local p = rbx.addMockPlayer(74003, "IdempotentBuyer")
 		local d = assert(DataService.LoadPlayerProfile(p)).Data
 		local base = d.CosmeticPrisms
-		MonetizationService.HandleReceipt({ PurchaseId = "dup_ok_1", PlayerId = 74003, ProductId = 88003, CurrencySpent = 49 })
-		local r2 = MonetizationService.HandleReceipt({ PurchaseId = "dup_ok_1", PlayerId = 74003, ProductId = 88003, CurrencySpent = 49 })
+		MonetizationService.HandleReceipt({
+			PurchaseId = "dup_ok_1",
+			PlayerId = 74003,
+			ProductId = 88003,
+			CurrencySpent = 49,
+		})
+		local r2 = MonetizationService.HandleReceipt({
+			PurchaseId = "dup_ok_1",
+			PlayerId = 74003,
+			ProductId = 88003,
+			CurrencySpent = 49,
+		})
 		assertEq(r2, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
 		assertEq(d.CosmeticPrisms, base + 60)
 	end)
@@ -269,7 +282,12 @@ return function(MockRoblox: any, SourceBundle: any): number
 		MonetizationService.SetTestProductMap({})
 		local p = rbx.addMockPlayer(74004, "UnknownProdUser")
 		DataService.LoadPlayerProfile(p)
-		local dec = MonetizationService.HandleReceipt({ PurchaseId = "unk_1", PlayerId = 74004, ProductId = 777777, CurrencySpent = 10 })
+		local dec = MonetizationService.HandleReceipt({
+			PurchaseId = "unk_1",
+			PlayerId = 74004,
+			ProductId = 777777,
+			CurrencySpent = 10,
+		})
 		assertEq(dec, rbx.Enum.ProductPurchaseDecision.NotProcessedYet)
 		local snap = assert(RevenueAnalyticsService.GetDashboardSnapshot())
 		assertEq(snap.FailureCounts.UnknownProduct, 1)
@@ -278,7 +296,12 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V24-040: Disconnected/offline player returns NotProcessedYet safely", function()
 		resetEnv()
 		MonetizationService.SetTestProductMap({ [88003] = Monetization.DevProducts.PRISM_PACK_SMALL })
-		local dec = MonetizationService.HandleReceipt({ PurchaseId = "off_1", PlayerId = 999999, ProductId = 88003, CurrencySpent = 49 })
+		local dec = MonetizationService.HandleReceipt({
+			PurchaseId = "off_1",
+			PlayerId = 999999,
+			ProductId = 88003,
+			CurrencySpent = 49,
+		})
 		assertEq(dec, rbx.Enum.ProductPurchaseDecision.NotProcessedYet)
 	end)
 
@@ -288,18 +311,35 @@ return function(MockRoblox: any, SourceBundle: any): number
 		local p = rbx.addMockPlayer(74005, "ThemeBuyer")
 		local d = assert(DataService.LoadPlayerProfile(p)).Data
 		local p0 = d.CosmeticPrisms
-		MonetizationService.HandleReceipt({ PurchaseId = "thm_1", PlayerId = 74005, ProductId = 88004, CurrencySpent = 199 })
+		MonetizationService.HandleReceipt({
+			PurchaseId = "thm_1",
+			PlayerId = 74005,
+			ProductId = 88004,
+			CurrencySpent = 199,
+		})
 		assertTrue(table.find(d.Cosmetics.UnlockedThemes, "cyberpunk_hq") ~= nil)
-		MonetizationService.HandleReceipt({ PurchaseId = "thm_2", PlayerId = 74005, ProductId = 88004, CurrencySpent = 199 })
+		MonetizationService.HandleReceipt({
+			PurchaseId = "thm_2",
+			PlayerId = 74005,
+			ProductId = 88004,
+			CurrencySpent = 199,
+		})
 		assertEq(d.CosmeticPrisms, p0 + 260, "duplicate theme safely grants 260 cosmetic prisms")
 	end)
 
 	test("V24-042: CREATURE_APPEARANCE_BUNDLE unlocks all 4 deterministic pieces", function()
 		resetEnv()
-		MonetizationService.SetTestProductMap({ [88005] = Monetization.DevProducts.CREATURE_APPEARANCE_BUNDLE })
+		MonetizationService.SetTestProductMap({
+			[88005] = Monetization.DevProducts.CREATURE_APPEARANCE_BUNDLE,
+		})
 		local p = rbx.addMockPlayer(74006, "BundleBuyer")
 		local d = assert(DataService.LoadPlayerProfile(p)).Data
-		local dec = MonetizationService.HandleReceipt({ PurchaseId = "bnd_1", PlayerId = 74006, ProductId = 88005, CurrencySpent = 299 })
+		local dec = MonetizationService.HandleReceipt({
+			PurchaseId = "bnd_1",
+			PlayerId = 74006,
+			ProductId = 88005,
+			CurrencySpent = 299,
+		})
 		assertEq(dec, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
 		assertTrue(table.find(d.Cosmetics.UnlockedSkins, "wng_celestial_halo") ~= nil)
 		assertTrue(table.find(d.Cosmetics.UnlockedSkins, "crn_starlight_diadem") ~= nil)
@@ -312,7 +352,12 @@ return function(MockRoblox: any, SourceBundle: any): number
 		MonetizationService.SetTestProductMap({ [88006] = Monetization.DevProducts.CELEBRATION_EFFECTS_PACK })
 		local p = rbx.addMockPlayer(74007, "CelBuyer")
 		local d = assert(DataService.LoadPlayerProfile(p)).Data
-		local dec = MonetizationService.HandleReceipt({ PurchaseId = "cel_1", PlayerId = 74007, ProductId = 88006, CurrencySpent = 99 })
+		local dec = MonetizationService.HandleReceipt({
+			PurchaseId = "cel_1",
+			PlayerId = 74007,
+			ProductId = 88006,
+			CurrencySpent = 99,
+		})
 		assertEq(dec, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
 		assertTrue(table.find(d.Cosmetics.UnlockedSkins, "cel_supernova_bloom") ~= nil)
 		assertTrue(table.find(d.Cosmetics.UnlockedSkins, "cel_prism_confetti") ~= nil)
@@ -324,7 +369,12 @@ return function(MockRoblox: any, SourceBundle: any): number
 		local p = rbx.addMockPlayer(74008, "SeasonBuyer")
 		local d = assert(DataService.LoadPlayerProfile(p)).Data
 		local p0 = d.CosmeticPrisms
-		local dec = MonetizationService.HandleReceipt({ PurchaseId = "sea_1", PlayerId = 74008, ProductId = 88007, CurrencySpent = 399 })
+		local dec = MonetizationService.HandleReceipt({
+			PurchaseId = "sea_1",
+			PlayerId = 74008,
+			ProductId = 88007,
+			CurrencySpent = 399,
+		})
 		assertEq(dec, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
 		assertTrue(table.find(d.Cosmetics.UnlockedThemes, "frozen_citadel") ~= nil)
 		assertTrue(table.find(d.Cosmetics.UnlockedSkins, "crn_frost_tiara") ~= nil)
@@ -338,7 +388,12 @@ return function(MockRoblox: any, SourceBundle: any): number
 		local p = rbx.addMockPlayer(74009, "Patron")
 		local d = assert(DataService.LoadPlayerProfile(p)).Data
 		local e0, s0, pr0 = d.Energy, d.Shards, d.CosmeticPrisms
-		local dec = MonetizationService.HandleReceipt({ PurchaseId = "tip_999", PlayerId = 74009, ProductId = 88008, CurrencySpent = 999 })
+		local dec = MonetizationService.HandleReceipt({
+			PurchaseId = "tip_999",
+			PlayerId = 74009,
+			ProductId = 88008,
+			CurrencySpent = 999,
+		})
 		assertEq(dec, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
 		assertEq(d.Energy, e0)
 		assertEq(d.Shards, s0)
@@ -396,7 +451,12 @@ return function(MockRoblox: any, SourceBundle: any): number
 		local p = rbx.addMockPlayer(74012, "SummaryUser")
 		DataService.LoadPlayerProfile(p)
 		MonetizationService.GrantGamePassEntitlement(p, "VIP")
-		MonetizationService.HandleReceipt({ PurchaseId = "sum_1", PlayerId = 74012, ProductId = 88003, CurrencySpent = 49 })
+		MonetizationService.HandleReceipt({
+			PurchaseId = "sum_1",
+			PlayerId = 74012,
+			ProductId = 88003,
+			CurrencySpent = 49,
+		})
 		local summary = MonetizationService.GetEntitlementSummary(74012)
 		assertEq(summary.IsVip, true)
 		assertEq(summary.PurchaseHistoryCount, 1)
@@ -576,7 +636,15 @@ return function(MockRoblox: any, SourceBundle: any): number
 		end)
 	end
 	test("V24-085: All 7 original themes preserved intact", function()
-		for _, legacy in ipairs({ "neon_cyber", "emerald_bio", "cryo_crystal", "solar_gold", "void_mythic", "aurora_citadel", "prism_palace" }) do
+		for _, legacy in ipairs({
+			"neon_cyber",
+			"emerald_bio",
+			"cryo_crystal",
+			"solar_gold",
+			"void_mythic",
+			"aurora_citadel",
+			"prism_palace",
+		}) do
 			assertTrue(Upgrades.Themes[legacy] ~= nil, `missing legacy theme {legacy}`)
 		end
 	end)
@@ -612,7 +680,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	end)
 	test("V24-089: Tracks unique DAU & MAU across duplicate joins", function()
 		resetEnv()
-		RevenueAnalyticsService.SetClockForTesting(function() return 1700000000 end)
+		RevenueAnalyticsService.SetClockForTesting(function()
+			return 1700000000
+		end)
 		RevenueAnalyticsService.RecordPlayerJoin(1, false)
 		RevenueAnalyticsService.RecordPlayerJoin(1, true)
 		RevenueAnalyticsService.RecordPlayerJoin(2, true)
@@ -624,7 +694,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V24-090: Computes accurate average session duration", function()
 		resetEnv()
 		local t = 1700000000
-		RevenueAnalyticsService.SetClockForTesting(function() return t end)
+		RevenueAnalyticsService.SetClockForTesting(function()
+			return t
+		end)
 		RevenueAnalyticsService.RecordPlayerJoin(10, false)
 		t += 600
 		RevenueAnalyticsService.RecordPlayerLeave(10)
@@ -638,7 +710,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V24-091: Clamps aberrant >12h session timer cleanly", function()
 		resetEnv()
 		local t = 1700000000
-		RevenueAnalyticsService.SetClockForTesting(function() return t end)
+		RevenueAnalyticsService.SetClockForTesting(function()
+			return t
+		end)
 		RevenueAnalyticsService.RecordPlayerJoin(12, false)
 		t += 999999
 		RevenueAnalyticsService.RecordPlayerLeave(12)
@@ -730,7 +804,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V24-102: Day 1 claim grants Energy & Shards and blocks immediate duplicate", function()
 		resetEnv()
 		local t = 1700000000
-		RetentionService.SetClockForTesting(function() return t end)
+		RetentionService.SetClockForTesting(function()
+			return t
+		end)
 		local p = rbx.addMockPlayer(74050, "Streaker")
 		local d = assert(DataService.LoadPlayerProfile(p)).Data
 		local e0, s0 = d.Energy, d.Shards
@@ -744,7 +820,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V24-103: 1-day GRACE PERIOD (40h elapsed) preserves streak without penalty!", function()
 		resetEnv()
 		local t = 1700000000
-		RetentionService.SetClockForTesting(function() return t end)
+		RetentionService.SetClockForTesting(function()
+			return t
+		end)
 		local p = rbx.addMockPlayer(74051, "GraceUser")
 		DataService.LoadPlayerProfile(p)
 		RetentionService.ClaimDailyStreak(74051)
@@ -756,7 +834,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V24-104: After >48h away streak gently resets to Day 1", function()
 		resetEnv()
 		local t = 1700000000
-		RetentionService.SetClockForTesting(function() return t end)
+		RetentionService.SetClockForTesting(function()
+			return t
+		end)
 		local p = rbx.addMockPlayer(74052, "AwayUser")
 		DataService.LoadPlayerProfile(p)
 		RetentionService.ClaimDailyStreak(74052)
@@ -768,7 +848,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V24-105: Full 7-day cycle unlocks free 'acc_explorer_scarf' on Day 7", function()
 		resetEnv()
 		local t = 1700000000
-		RetentionService.SetClockForTesting(function() return t end)
+		RetentionService.SetClockForTesting(function()
+			return t
+		end)
 		local p = rbx.addMockPlayer(74053, "WeekHero")
 		local d = assert(DataService.LoadPlayerProfile(p)).Data
 		for day = 1, 7 do
@@ -782,7 +864,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V24-106: 10-minute milestone rejected before 600s", function()
 		resetEnv()
 		local t = 1700000000
-		RetentionService.SetClockForTesting(function() return t end)
+		RetentionService.SetClockForTesting(function()
+			return t
+		end)
 		local p = rbx.addMockPlayer(74054, "EarlyUser")
 		DataService.LoadPlayerProfile(p)
 		RetentionService.OnPlayerJoin(74054, nil)
@@ -793,7 +877,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V24-107: 10-minute milestone unlocks at 600s and prevents double-claim", function()
 		resetEnv()
 		local t = 1700000000
-		RetentionService.SetClockForTesting(function() return t end)
+		RetentionService.SetClockForTesting(function()
+			return t
+		end)
 		local p = rbx.addMockPlayer(74055, "EngagedUser")
 		local d = assert(DataService.LoadPlayerProfile(p)).Data
 		local e0 = d.Energy
@@ -810,7 +896,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V24-108: Welcome-back bonus triggers after >=24h away & blocks duplicates", function()
 		resetEnv()
 		local t = 1700000000
-		RetentionService.SetClockForTesting(function() return t end)
+		RetentionService.SetClockForTesting(function()
+			return t
+		end)
 		local p = rbx.addMockPlayer(74056, "Returner")
 		local d = assert(DataService.LoadPlayerProfile(p)).Data
 		local lastSeen = t - 90000
@@ -826,7 +914,9 @@ return function(MockRoblox: any, SourceBundle: any): number
 	test("V24-109: Welcome-back bonus rejected for <24h away", function()
 		resetEnv()
 		local t = 1700000000
-		RetentionService.SetClockForTesting(function() return t end)
+		RetentionService.SetClockForTesting(function()
+			return t
+		end)
 		local p = rbx.addMockPlayer(74057, "QuickReturn")
 		DataService.LoadPlayerProfile(p)
 		local ok = RetentionService.ClaimWelcomeBackBonus(74057, t - 3600)
@@ -909,29 +999,34 @@ return function(MockRoblox: any, SourceBundle: any): number
 		assertTrue(card:FindFirstChild("PreviewButton") ~= nil)
 	end)
 	test("V24-116: CreatePurchaseConfirmModal clearly shows UNAVAILABLE for ID=0", function()
-		local m = Components.CreatePurchaseConfirmModal(uiHost, "VIP", 299, false, "100% cosmetic — zero P2W.")
+		local m =
+			Components.CreatePurchaseConfirmModal(uiHost, "VIP", 299, false, "100% cosmetic — zero P2W.")
 		local confirm = assert(m:FindFirstChild("ConfirmButton")) :: TextButton
 		assertEq(confirm.Text, "UNAVAILABLE")
 		assertTrue(confirm.Size.Y.Offset >= Theme.MinTouchSize)
 	end)
 	test("V24-117: CreatePurchaseConfirmModal shows exact Robux when configured", function()
-		local m = Components.CreatePurchaseConfirmModal(uiHost, "VIP", 299, true, "100% cosmetic — zero P2W.")
+		local m =
+			Components.CreatePurchaseConfirmModal(uiHost, "VIP", 299, true, "100% cosmetic — zero P2W.")
 		local confirm = assert(m:FindFirstChild("ConfirmButton")) :: TextButton
 		assertEq(confirm.Text, "CONTINUE (299 R$)")
 	end)
 	test("V24-118: Regression — all 100 creature species preserved untouched", function()
 		assertEq(#Creatures.GetAll(), 100)
 	end)
-	test("V24-119: Regression — TutorialData includes bilingual fair_monetization_retention guide", function()
-		local found = false
-		for _, g in ipairs(TutorialData.Systems) do
-			if g.Id == "fair_monetization_retention" then
-				found = true
-				assertTrue(#g.Title.de > 5 and #g.Title.en > 5)
+	test(
+		"V24-119: Regression — TutorialData includes bilingual fair_monetization_retention guide",
+		function()
+			local found = false
+			for _, g in ipairs(TutorialData.Systems) do
+				if g.Id == "fair_monetization_retention" then
+					found = true
+					assertTrue(#g.Title.de > 5 and #g.Title.en > 5)
+				end
 			end
+			assertTrue(found)
 		end
-		assertTrue(found)
-	end)
+	)
 	test("V24-120: Regression — MonetizationService refuses purchasing unconfigured ID=0 pass", function()
 		resetEnv()
 		local p = rbx.addMockPlayer(74099, "SafeShopper")

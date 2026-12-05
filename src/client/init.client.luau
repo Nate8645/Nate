@@ -89,7 +89,10 @@ end)
 
 -- Resolve all remotes cleanly against verified Remotes.Names keys
 local function ev(name: string): RemoteEvent
-	assert(type(name) == "string" and #name > 0, "[SS27 Client] Attempted to bind nil/empty RemoteEvent name!")
+	assert(
+		type(name) == "string" and #name > 0,
+		"[SS27 Client] Attempted to bind nil/empty RemoteEvent name!"
+	)
 	return Remotes.WaitForClientEvent(name, 30)
 end
 
@@ -127,6 +130,9 @@ local rUpdateAccessibility = ev(Remotes.Names.UpdateAccessibility)
 local rTogglePvpOptIn = ev(Remotes.Names.TogglePvpOptIn)
 local rChallengePvpDuel = ev(Remotes.Names.ChallengePvpDuel)
 local rRestorePurchases = ev(Remotes.Names.RestorePurchases)
+local rPartyAction = ev(Remotes.Names.PartyAction)
+local rSocialPing = ev(Remotes.Names.SocialPing)
+local rTriggerEmote = ev(Remotes.Names.TriggerEmote)
 
 local rStateSync = ev(Remotes.Names.StateSync)
 local rToast = ev(Remotes.Names.Toast)
@@ -159,6 +165,9 @@ clientStep("AtmosphereController.Start", function()
 		if subtitlesEnabled then
 			HudController.PushToast("🌦 Weather Shift", `Sky shifted to {weatherName}`, "info")
 		end
+	end)
+	AtmosphereController.SetOnBiomeChanged(function(biomeId: string)
+		SoundController.SetBiomeAmbience(biomeId)
 	end)
 end)
 
@@ -275,6 +284,15 @@ clientStep("PanelsController.Init", function()
 		end,
 		OnClanAction = function(action, a1, a2)
 			rClanAction:FireServer(action, a1, a2)
+		end,
+		OnPartyAction = function(action, arg)
+			rPartyAction:FireServer(action, arg)
+		end,
+		OnSocialPing = function(kind, targetUid)
+			rSocialPing:FireServer(kind, targetUid)
+		end,
+		OnTriggerEmote = function(emote)
+			rTriggerEmote:FireServer(emote)
 		end,
 		OnWorldTeleport = function(worldId, mode)
 			rWorldTeleport:FireServer(worldId, mode)
@@ -456,7 +474,11 @@ rStateSync.OnClientEvent:Connect(function(snap: Types.ClientStateSnapshot)
 		local reduced = snap.Accessibility ~= nil and snap.Accessibility.ReducedMotion == true
 		SoundController.ApplySettings(vol, mus)
 		local sAny: any = snap.Settings
-		if type(sAny.MusicVolume) == "number" or type(sAny.UiVolume) == "number" or type(sAny.EnvVolume) == "number" then
+		if
+			type(sAny.MusicVolume) == "number"
+			or type(sAny.UiVolume) == "number"
+			or type(sAny.EnvVolume) == "number"
+		then
 			SoundController.SetChannelVolumes({
 				Music = sAny.MusicVolume,
 				SFX = vol,
@@ -524,7 +546,7 @@ rSoundEvent.OnClientEvent:Connect(function(soundKey: string)
 		return
 	end
 	SoundController.Play(soundKey)
-	if soundKey == "prestige" then
+	if soundKey == "prestige_ascend" or soundKey == "prestige" then
 		VisualEffectsController.TriggerCameraShake(0.85, 0.05, 0.65)
 	elseif soundKey == "boss_phase" then
 		VisualEffectsController.TriggerCameraShake(0.55, 0.07, 0.4)

@@ -429,13 +429,22 @@ bootStep("BaseService.Init", function()
 					QuestService.RecordProgress(player, "CollectVault", 1)
 					QuestService.ContributeServerMission("ServerVaultEnergy", amount)
 					QuestService.CompleteTutorialStep(player, 3)
-					evVfx:FireClient(player, "FloatingGain", { Text = `+{MathUtil.FormatCompact(amount)} ⚡` })
+					evVfx:FireClient(
+						player,
+						"FloatingGain",
+						{ Text = `+{MathUtil.FormatCompact(amount)} ⚡` }
+					)
 				elseif err then
 					sendToast(player.UserId, "Vault", err, "info")
 				end
 			else
 				if not LiveOpsService.IsFlagEnabled("RaidsEnabled", player.UserId) then
-					sendToast(player.UserId, "Raids Paused", "Vault raids are temporarily paused for maintenance.", "info")
+					sendToast(
+						player.UserId,
+						"Raids Paused",
+						"Vault raids are temporarily paused for maintenance.",
+						"info"
+					)
 					return
 				end
 				local ok, msg = RaidService.TryStealVaultCore(player, ownerUserId)
@@ -453,7 +462,12 @@ bootStep("BaseService.Init", function()
 				return
 			end
 			if not LiveOpsService.IsFlagEnabled("RaidsEnabled", raider.UserId) then
-				sendToast(raider.UserId, "Raids Paused", "Base raids are temporarily paused for maintenance.", "info")
+				sendToast(
+					raider.UserId,
+					"Raids Paused",
+					"Base raids are temporarily paused for maintenance.",
+					"info"
+				)
 				return
 			end
 			local ok, msg = RaidService.TryBreachGate(raider, ownerUserId)
@@ -467,7 +481,12 @@ bootStep("BaseService.Init", function()
 				sendToast(player.UserId, "Creature Lock", msg, if ok then "info" else "danger")
 			else
 				if not LiveOpsService.IsFlagEnabled("RaidsEnabled", player.UserId) then
-					sendToast(player.UserId, "Raids Paused", "Base raids are temporarily paused for maintenance.", "info")
+					sendToast(
+						player.UserId,
+						"Raids Paused",
+						"Base raids are temporarily paused for maintenance.",
+						"info"
+					)
 					return
 				end
 				local ok, msg = RaidService.TryStealCreatureEcho(player, ownerUserId, creatureUid)
@@ -521,7 +540,12 @@ bootStep("BaseService.Init", function()
 			else
 				local ownerData = DataService.GetData(ownerUserId)
 				if ownerData and not ownerData.Settings.VisitorsAllowed then
-					sendToast(visitor.UserId, "Do Not Disturb", "This player has visitor bells muted.", "info")
+					sendToast(
+						visitor.UserId,
+						"Do Not Disturb",
+						"This player has visitor bells muted.",
+						"info"
+					)
 					return
 				end
 				sendToast(
@@ -545,6 +569,17 @@ bootStep("BaseService.Init", function()
 	})
 end, true)
 
+bootStep("HighlightService.Init", function()
+	HighlightService.Init(function(rec)
+		sendSound(rec.UserId, rec.SoundKey)
+		if rec.ServerBroadcast then
+			local meta = HighlightService.GetCatalog()[rec.Kind]
+			local rgb = if meta then meta.ColorRgb else { 255, 214, 68 }
+			evGlobalAnnounce:FireAllClients(`✨ {rec.DisplayName}: {rec.Detail}`, rgb)
+		end
+	end)
+end)
+
 bootStep("CreatureService.Init", function()
 	CreatureService.Init({
 		OnStateChanged = pushStateToUser,
@@ -557,6 +592,62 @@ bootStep("CreatureService.Init", function()
 		OnWalkSpeedRefresh = refreshWalkSpeed,
 		OnCreaturePickedUp = function(player: Player, _speciesId: string)
 			QuestService.CompleteTutorialStep(player, 1)
+		end,
+		OnCreatureDiscovered = function(
+			player: Player,
+			_speciesId: string,
+			displayName: string,
+			rarityId: string,
+			rarityOrder: number,
+			variant: Types.VariantId,
+			isFirstCodex: boolean,
+			shardReward: number
+		)
+			local isRareMut = variant == "Prismatic" or variant == "Voidtouched"
+			if isFirstCodex or rarityOrder >= 3 or isRareMut then
+				local cardKind = if rarityOrder >= 5
+					then "LegendaryDiscovery"
+					elseif isFirstCodex then "FirstDiscovery"
+					else "RareDiscovery"
+				local sub = if isFirstCodex and shardReward > 0
+					then `New Codex entry! +{shardReward} Shards`
+					elseif isRareMut then `Rare {variant} mutation captured!`
+					else `{rarityId} creature added to your sanctuary!`
+				evVfx:FireClient(player, "CreatureDiscovery", {
+					Kind = cardKind,
+					Name = displayName,
+					Rarity = string.upper(rarityId),
+					Subtitle = sub,
+				})
+				if isFirstCodex or rarityOrder >= 4 or isRareMut then
+					sendSound(player.UserId, "rare_discovery_fanfare")
+				end
+			end
+			if LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId) then
+				if rarityOrder >= 5 then
+					if
+						HighlightService.RecordHighlight(
+							player.UserId,
+							player.DisplayName,
+							"LegendaryDiscovery",
+							`Discovered {displayName} ({rarityId})!`
+						)
+					then
+						RevenueAnalyticsService.RecordHighlightTriggered()
+					end
+				elseif isRareMut then
+					if
+						HighlightService.RecordHighlight(
+							player.UserId,
+							player.DisplayName,
+							"RareMutation",
+							`Found {variant} {displayName}!`
+						)
+					then
+						RevenueAnalyticsService.RecordHighlightTriggered()
+					end
+				end
+			end
 		end,
 		GetActiveEventId = EventService.GetActiveEventId,
 		IsCarryingRaidLoot = RaidService.IsCarryingLoot,
@@ -650,7 +741,15 @@ if earlyHoldConn then
 	earlyHoldConn:Disconnect()
 end
 print(
-	`[SS27 Boot] World gate OPEN (WorldBuilt={tostring(WorldBuilder.IsBuilt())}, StarterSafeZoneRetired={tostring(WorldBuilder.IsStarterSafeZoneRetired())}, Plots={#WorldBuilder.GetPlotAnchors()}, FailedSteps={#bootFailedSteps}, VisualStability={tostring(Constants.VISUAL_STABILITY_MODE)}, Bloom={tostring(Constants.DEFAULT_BLOOM_ENABLED)}, DynamicWeather={tostring(Constants.DEFAULT_DYNAMIC_WEATHER_ENABLED)}, CameraShake={tostring(Constants.DEFAULT_CAMERA_SHAKE_ENABLED)}, PulsingNeon={tostring(Constants.DEFAULT_PULSING_NEON_ENABLED)}, LightingAnim={tostring(Constants.DEFAULT_LIGHTING_ANIMATIONS_ENABLED)}).`
+	`[SS27 Boot] World gate OPEN (WorldBuilt={tostring(WorldBuilder.IsBuilt())}, StarterSafeZoneRetired={tostring(
+		WorldBuilder.IsStarterSafeZoneRetired()
+	)}, Plots={#WorldBuilder.GetPlotAnchors()}, FailedSteps={#bootFailedSteps}, VisualStability={tostring(
+		Constants.VISUAL_STABILITY_MODE
+	)}, Bloom={tostring(Constants.DEFAULT_BLOOM_ENABLED)}, DynamicWeather={tostring(
+		Constants.DEFAULT_DYNAMIC_WEATHER_ENABLED
+	)}, CameraShake={tostring(Constants.DEFAULT_CAMERA_SHAKE_ENABLED)}, PulsingNeon={tostring(
+		Constants.DEFAULT_PULSING_NEON_ENABLED
+	)}, LightingAnim={tostring(Constants.DEFAULT_LIGHTING_ANIMATIONS_ENABLED)}).`
 )
 
 -- 3. Bind Rate-Limited, Strictly Validated RemoteEvent Handlers
@@ -678,8 +777,8 @@ bindRemote(Remotes.Names.CollectVault, function(player: Player)
 	end
 	local pos = SecurityService.GetCharacterPosition(player)
 	local vaultPos = (base.Anchor.CFrame * CFrame.new(0, 4, 17)).Position
-	-- Allow quick collect anywhere inside own base footprint
-	if pos and (pos - vaultPos).Magnitude > 44 then
+	-- Require valid loaded character within own base footprint (blocks nil-character remote exploits)
+	if not pos or (pos - vaultPos).Magnitude > 44 then
 		sendToast(
 			player.UserId,
 			"Too Far",
@@ -693,7 +792,9 @@ bindRemote(Remotes.Names.CollectVault, function(player: Player)
 		QuestService.RecordProgress(player, "CollectVault", 1)
 		QuestService.ContributeServerMission("ServerVaultEnergy", amount)
 		QuestService.CompleteTutorialStep(player, 3)
-		evVfx:FireClient(player, "FloatingGain", { Text = `+{MathUtil.FormatCompact(amount)} ⚡` })
+		local gainText = `+{MathUtil.FormatCompact(amount)} ⚡`
+		evVfx:FireClient(player, "FloatingGain", { Text = gainText })
+		evVfx:FireClient(player, "CurrencyPopup", { Text = gainText, ColorRgb = { 248, 206, 68 } })
 	elseif err then
 		sendToast(player.UserId, "Vault", err, "info")
 	end
@@ -712,6 +813,10 @@ bindRemote(Remotes.Names.PurchaseUpgrade, function(player: Player, rawTrackId: a
 		QuestService.ContributeServerMission("ServerUpgrades", 1)
 		QuestService.CompleteTutorialStep(player, 4)
 		RevenueAnalyticsService.RecordFirstUpgrade(player.UserId)
+		evVfx:FireClient(player, "NamedEffect", { EffectName = "upgrade" })
+		if trackId == "BaseTier" or trackId == "Floors" then
+			sendSound(player.UserId, "base_tier_upgrade")
+		end
 		sendToast(player.UserId, "Upgraded!", msg, "success")
 	else
 		sendToast(player.UserId, "Upgrade", msg, "warning")
@@ -774,11 +879,23 @@ bindRemote(Remotes.Names.FuseCreatures, function(player: Player, rawUids: any)
 	if ok then
 		QuestService.RecordProgress(player, "FuseCreature", 1)
 		if LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId) then
-			if HighlightService.RecordHighlight(player.UserId, player.DisplayName, "SpectacularEvolution", msg) then
+			if
+				HighlightService.RecordHighlight(
+					player.UserId,
+					player.DisplayName,
+					"SpectacularEvolution",
+					msg
+				)
+			then
 				RevenueAnalyticsService.RecordHighlightTriggered()
 			end
 		end
 		sendCelebration(player.UserId, "EVOLUTION COMPLETE!", msg, { 196, 98, 255 })
+		evVfx:FireClient(player, "EvolutionCinematic", {
+			Name = "EVOLUTION COMPLETE",
+			Rarity = "EVOLVED",
+			Subtitle = msg,
+		})
 	end
 	sendToast(
 		player.UserId,
@@ -905,6 +1022,21 @@ bindRemote(Remotes.Names.UpdateSettings, function(player: Player, rawKey: any, r
 		if v ~= nil then
 			data.Settings.SfxVolume = v
 		end
+	elseif key == "MusicVolume" then
+		local v = Sanitizer.ExpectNumber(rawVal, 0, 1)
+		if v ~= nil then
+			data.Settings.MusicVolume = v
+		end
+	elseif key == "UiVolume" then
+		local v = Sanitizer.ExpectNumber(rawVal, 0, 1)
+		if v ~= nil then
+			data.Settings.UiVolume = v
+		end
+	elseif key == "EnvVolume" then
+		local v = Sanitizer.ExpectNumber(rawVal, 0, 1)
+		if v ~= nil then
+			data.Settings.EnvVolume = v
+		end
 	elseif key == "MusicEnabled" then
 		local b = Sanitizer.ExpectBool(rawVal)
 		if b ~= nil then
@@ -954,7 +1086,7 @@ end)
 
 bindRemote(Remotes.Names.AttackBoss, function(player: Player)
 	local pos = SecurityService.GetCharacterPosition(player)
-	if pos and (pos - Vector3.new(0, 4, 0)).Magnitude > 75 then
+	if not pos or (pos - Vector3.new(0, 4, 0)).Magnitude > 75 then
 		sendToast(
 			player.UserId,
 			"Move Closer",
@@ -976,14 +1108,22 @@ bindRemote(Remotes.Names.InterceptRaider, function(player: Player, rawThiefId: a
 	end
 	local intercepted = RaidService.TryIntercept(player, thiefId)
 	if intercepted and LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId) then
-		if HighlightService.RecordHighlight(player.UserId, player.DisplayName, "BaseDefenseVictory", "Base defended!") then
+		if
+			HighlightService.RecordHighlight(
+				player.UserId,
+				player.DisplayName,
+				"BaseDefenseVictory",
+				"Base defended!"
+			)
+		then
 			RevenueAnalyticsService.RecordHighlightTriggered()
 		end
 	end
 end)
 
 bindRemote(Remotes.Names.TriggerEmote, function(player: Player, rawEmote: any)
-	local emote = Sanitizer.ExpectString(rawEmote, 32, 2)
+	-- Strict allowlist prevents broadcasting arbitrary unmoderated client strings
+	local emote = Sanitizer.ExpectEnum(rawEmote, { "wave", "cheer", "dance", "sparkle", "flex", "sit", "gg" })
 	if not emote then
 		return
 	end
@@ -1146,6 +1286,15 @@ end)
 
 -- v2.0.0-rc1: Multi-Place World Travel (modern TeleportAsync + safe PlaceId==0 guard)
 bindRemote(Remotes.Names.WorldTeleport, function(player: Player, rawWorldId: any, rawMode: any)
+	if RaidService.IsCarryingLoot(player.UserId) or CreatureService.IsCarrying(player.UserId) then
+		sendToast(
+			player.UserId,
+			"Carrying Loot",
+			"Deposit what you're carrying before traveling to another world!",
+			"warning"
+		)
+		return
+	end
 	local worldId = Sanitizer.ExpectString(rawWorldId, 48, 2)
 	if not worldId then
 		return
@@ -1505,7 +1654,7 @@ local function onPlayerAdded(player: Player)
 		sendToast(
 			player.UserId,
 			"Welcome to STEAL & SURVIVE 2027!",
-			"Your Newcomer Shield (2m) is ON! Follow the neon road to the Central Rift!",
+			"Your Newcomer Shield (2m) is ON! Follow the sunlit path to the Central Rift!",
 			"info"
 		)
 	end

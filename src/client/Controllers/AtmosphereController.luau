@@ -13,6 +13,7 @@
 
 local Lighting = game:GetService("Lighting")
 local LocalizationService = game:GetService("LocalizationService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -248,9 +249,21 @@ function AtmosphereController.Start()
 		end
 	end)
 
+	local biomeCheckAccum = 0
 	RunService.Heartbeat:Connect(function(dt: number)
 		if dt <= 0 or dt > 1 then
 			return
+		end
+		-- Throttled 2 Hz spatial biome check for dynamic 5-world ambience switching
+		biomeCheckAccum += dt
+		if biomeCheckAccum >= 0.5 then
+			biomeCheckAccum = 0
+			local lp = Players.LocalPlayer
+			local ch = if lp then lp.Character else nil
+			local hrp = if ch then ch:FindFirstChild("HumanoidRootPart") else nil
+			if hrp and hrp:IsA("BasePart") then
+				AtmosphereController.StepBiomeFromPosition(hrp.Position)
+			end
 		end
 		-- Adaptive mobile GFX tier sampling (every 60 frames, real dt — never fabricated!)
 		frameSum += dt
@@ -288,8 +301,13 @@ local manualProfileOverride = false
 
 --- v2.3.0-rc1: Explicit 3-tier graphics profile selector (LOW / MEDIUM / HIGH).
 --- Strictly preserves RC4 visual stability defaults (never turns on Bloom/SunRays!).
-function AtmosphereController.SetGraphicsProfile(profile: "LOW" | "MEDIUM" | "HIGH", isManual: boolean?): ArtPalette.GraphicsProfileConfig
-	local resolved: "LOW" | "MEDIUM" | "HIGH" = if profile == "LOW" or profile == "HIGH" then profile else "MEDIUM"
+function AtmosphereController.SetGraphicsProfile(
+	profile: "LOW" | "MEDIUM" | "HIGH",
+	isManual: boolean?
+): ArtPalette.GraphicsProfileConfig
+	local resolved: "LOW" | "MEDIUM" | "HIGH" = if profile == "LOW" or profile == "HIGH"
+		then profile
+		else "MEDIUM"
 	graphicsProfile = resolved
 	if isManual ~= nil then
 		manualProfileOverride = isManual
@@ -332,6 +350,50 @@ end
 
 function AtmosphereController.GetBiomeAtmosphere(biomeId: string): ArtPalette.BiomePalette
 	return ArtPalette.GetBiome(biomeId)
+end
+
+local lastDetectedBiome: string = "Nexus"
+local onBiomeChangedCb: ((string) -> ())? = nil
+
+--- Maps a world-space XZ position to the active sanctuary biome for dynamic ambience switching.
+--- Anchors match WorldVisualRebuild/WorldBuilder:
+---   SolarSpire (+83.1, -34.4), CryoVault (-83.1, -34.4),
+---   VerdantDome (+83.1, +34.4), VoidCaldera (-83.1, +34.4), center = Nexus.
+function AtmosphereController.DetectBiomeAtPosition(pos: Vector3): string
+	local x = pos.X
+	local z = pos.Z
+	local distCenter = math.sqrt(x * x + z * z)
+	if distCenter < 52 then
+		return "Nexus"
+	end
+	if x >= 0 and z < 0 then
+		return "SolarSpire"
+	elseif x < 0 and z < 0 then
+		return "CryoVault"
+	elseif x >= 0 and z >= 0 then
+		return "VerdantDome"
+	else
+		return "VoidCaldera"
+	end
+end
+
+function AtmosphereController.GetCurrentBiome(): string
+	return lastDetectedBiome
+end
+
+function AtmosphereController.SetOnBiomeChanged(cb: ((string) -> ())?)
+	onBiomeChangedCb = cb
+end
+
+function AtmosphereController.StepBiomeFromPosition(pos: Vector3): string
+	local detected = AtmosphereController.DetectBiomeAtPosition(pos)
+	if detected ~= lastDetectedBiome then
+		lastDetectedBiome = detected
+		if onBiomeChangedCb then
+			onBiomeChangedCb(detected)
+		end
+	end
+	return detected
 end
 
 AtmosphereController.Presets = WEATHER_PRESETS

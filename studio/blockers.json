@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "version": "3.0.0-rc5",
+  "version": "3.0.0-rc6",
   "updated_utc": "2026-12-05",
   "public_launch_allowed": false,
-  "reason": "Mandatory real-world Gates 16-23 require Roblox Studio interactive testing, private publication, closed beta & explicit owner approval.",
+  "reason": "All technically actionable code, asset-validation, security & offline QA work is complete (1,246/1,246 PASS, 124/124 GLBs 0-hint Khronos valid, StyLua 2.6.0 clean). Mandatory real-world gates (G07-G14, G17-G18, G21, G23) require Windows/macOS Roblox Studio execution, apis.roblox.com owner auth, private beta & explicit publication approval.",
   "blockers": [
     {
       "id": "BLK-01",
       "severity": "P0",
       "gate": "GATE_16",
       "status": "OPEN_PENDING_OWNER",
-      "title": "Real Roblox Studio F5 solo playtest not yet run for v3.0.0-rc1",
-      "impact": "Sandbox has no Roblox Studio GUI/GPU runtime; last interactive Studio check was v2.0.0-rc4.",
-      "resolution": "Owner opens releases/StealAndSurvive2027.rbxlx in Roblox Studio, runs F5 checklist in STUDIO-FINAL-TEST-GUIDE-DE.md."
+      "title": "Real Roblox Studio F5 solo playtest & visual inspection pending for v3.0.0-rc6",
+      "impact": "Headless Linux sandbox has no Roblox Studio GUI/GPU binary and blocks apis.roblox.com egress.",
+      "resolution": "Owner opens releases/StealAndSurvive2027.rbxlx in Roblox Studio, presses F5, clicks [F8] -> [RUN AUTO-QA] and follows STUDIO-VISUAL-TEST-GUIDE-DE.md (or runs Open Cloud Luau Execution via scripts/roblox-open-cloud.py)."
     },
     {
       "id": "BLK-02",
       "severity": "P1",
       "gate": "GATE_17",
       "status": "OPEN_PENDING_OWNER",
-      "title": "Real Roblox Studio 2/4/8-player Local Server multiplayer test pending",
+      "title": "Real Roblox Studio 2/4/8-player Local Server multiplayer test pending for v3.0.0-rc6",
       "impact": "Offline Luau VM tests do not prove live Roblox network replication or physics under 8 concurrent clients.",
-      "resolution": "Owner runs Local Server (2, 4, 8 clients) + scripts/studio-multiplayer-qa.luau."
+      "resolution": "Owner runs Local Server (2, 4, 8 clients) + scripts/studio-auto-qa.luau & scripts/studio-multiplayer-qa.luau."
     },
     {
       "id": "BLK-03",
@@ -64,9 +64,9 @@
       "severity": "P2",
       "gate": "GATE_16",
       "status": "OPEN_ASSET_UPLOAD",
-      "title": "36 original WAV audio files have AssetId = nil",
-      "impact": "Game runs cleanly without errors (nil-guarded SoundController), but plays silently until audio files are uploaded (FREE: 100/30d quota).",
-      "resolution": "Import assets/audio/*.wav in Studio Asset Manager, grant Universe ID permission, paste IDs in AudioConfig.luau."
+      "title": "36 WAV audio files, 20 PBR PNG textures & 124 GLB meshes not yet uploaded to Roblox Creator Hub (AssetId = nil)",
+      "impact": "All 180 local assets are verified (0 bad WAVs/PNGs, 124/124 GLBs 0-hint Khronos valid), game runs silently with 100 individualized procedural Luau models until uploaded.",
+      "resolution": "Run `python3 scripts/roblox-open-cloud.py upload-assets --creator-user-id <ID>` (or use Studio Built-in MCP `open_cloud_invoke` / Asset Manager), then `python3 scripts/apply-uploaded-assets.py uploaded-asset-ids.json`."
     },
     {
       "id": "BLK-08",
@@ -100,7 +100,7 @@
       "severity": "P3",
       "gate": "POST_LAUNCH",
       "status": "OPEN_POLISH",
-      "title": "SourceKit.zip is ~60.8 MB (above GitHub 50 MB GH001 advisory, well below 100 MB hard limit)",
+      "title": "SourceKit.zip is ~63.5 MB (above GitHub 50 MB GH001 advisory, well below 100 MB hard limit)",
       "impact": "Non-blocking advisory warning during git push.",
       "resolution": "Keep raw marketing images compressed or archive old concepts outside releases/ before reaching 90 MB."
     }

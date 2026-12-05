@@ -65,15 +65,11 @@ local function toColor3(rgb: { number }): Color3
 end
 
 local function accentMat(): Enum.Material
-	return if Constants.DEFAULT_PULSING_NEON_ENABLED
-		then Enum.Material.Neon
-		else Enum.Material.SmoothPlastic
+	return if Constants.DEFAULT_PULSING_NEON_ENABLED then Enum.Material.Neon else Enum.Material.SmoothPlastic
 end
 
 local function translucentMat(): Enum.Material
-	return if Constants.VISUAL_STABILITY_MODE
-		then Enum.Material.SmoothPlastic
-		else Enum.Material.Glass
+	return if Constants.VISUAL_STABILITY_MODE then Enum.Material.SmoothPlastic else Enum.Material.Glass
 end
 
 local function shieldMat(): Enum.Material
@@ -367,7 +363,8 @@ function BaseService.RefreshDeployedCreatures(ownerUserId: number)
 			local perSec = EconomyCalc.GetCreatureSingleIncome(inst)
 			local lockIcon = if inst.Locked then "🔒 " else ""
 			local incomeText = `{lockIcon}+{MathUtil.FormatCompact(perSec)}/s`
-			local deployKey = `{inst.SpeciesId}:{inst.Stage}:{inst.Variant}:{inst.SkinId or ""}:{inst.SlotIndex}`
+			local deployKey =
+				`{inst.SpeciesId}:{inst.Stage}:{inst.Variant}:{inst.SkinId or ""}:{inst.SlotIndex}`
 
 			local reused = existingByUid[inst.Uid]
 			if reused and reused:GetAttribute("DeployKey") == deployKey then
@@ -626,11 +623,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 					`PillarGlow_{f}_{sx}_{sz}`,
 					Vector3.new(0.36, pillarH - 0.8, 0.36),
 					anchorCF
-						* CFrame.new(
-							sx * (w * 0.5 - 0.02),
-							slabTop + pillarH * 0.5,
-							sz * (d * 0.5 - 0.02)
-						),
+						* CFrame.new(sx * (w * 0.5 - 0.02), slabTop + pillarH * 0.5, sz * (d * 0.5 - 0.02)),
 					if sz < 0 then neonCol else neon2Col,
 					accentMat(),
 					false,
@@ -720,7 +713,8 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 					model,
 					`BaseTierFin_{f}_{tag}`,
 					Vector3.new(2.2, 1.4 + f * 0.8, 1.15),
-					anchorCF * CFrame.new(side * (w * 0.5 - 4.8), capTop + (1.4 + f * 0.8) * 0.5, d * 0.5 - 1.0),
+					anchorCF
+						* CFrame.new(side * (w * 0.5 - 4.8), capTop + (1.4 + f * 0.8) * 0.5, d * 0.5 - 1.0),
 					Color3.fromRGB(44, 54, 84),
 					Enum.Material.Metal,
 					false,

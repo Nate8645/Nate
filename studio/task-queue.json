@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
-  "target_release": "3.0.0-rc5",
-  "codename": "GLOBAL LAUNCH 2027",
+  "target_release": "3.0.0-rc6",
+  "codename": "FINAL AUTONOMOUS COMPLETION CANDIDATE",
   "updated_utc": "2026-12-05",
   "branch": "arena/b75b80b7-nate",
   "authorized_budget_chf": 0,
@@ -103,10 +103,10 @@
       "track": "v3.0.0-launch",
       "priority": "P2",
       "owner_role": "Owner / CFO (#3)",
-      "title": "Decision gate: Expand beyond 16+ free tier to Roblox Kids & Select (ages 5-15) \u2014 requires ID verify, 2FA, 100 engaged plays, and EITHER 2-mo Roblox Plus/Premium OR 1,000 Robux refundable fee",
+      "title": "Decision gate: Expand beyond 16+ free tier to Roblox Kids & Select (ages 5-15) — requires ID verify, 2FA, 100 engaged plays, and EITHER 2-mo Roblox Plus/Premium OR 1,000 Robux refundable fee",
       "status": "HOLD_REQUIRES_COST_DECISION",
       "requires_human_approval": true,
-      "cost_note": "1,000 Robux refundable fee OR existing 2-mo Roblox Plus/Premium (OPTIONAL \u2014 16+ tier is 0 Robux!)"
+      "cost_note": "1,000 Robux refundable fee OR existing 2-mo Roblox Plus/Premium (OPTIONAL — 16+ tier is 0 Robux!)"
     },
     {
       "id": "LAUNCH-10",
@@ -148,6 +148,83 @@
       "status": "DEFERRED_POST_LAUNCH",
       "requires_human_approval": false,
       "cost_chf": 0
+    },
+    {
+      "id": "RC6-01",
+      "track": "v3.0.0-rc6-autonomous",
+      "priority": "P0",
+      "status": "DONE",
+      "title": "Patch all 124 .glb files with explicit Khronos glTF 2.0 bufferView.target (0 errors/warnings/infos/hints)"
+    },
+    {
+      "id": "RC6-02",
+      "track": "v3.0.0-rc6-autonomous",
+      "priority": "P0",
+      "status": "DONE",
+      "title": "Fix 5 broken HighlightService SoundKey mappings & wire HighlightService.Init() on server"
+    },
+    {
+      "id": "RC6-03",
+      "track": "v3.0.0-rc6-autonomous",
+      "priority": "P0",
+      "status": "DONE",
+      "title": "Fix SoundController double ambient_nexus playback, SS27_Sounds folder & dynamic 5-world biome ambience switching"
+    },
+    {
+      "id": "RC6-04",
+      "track": "v3.0.0-rc6-autonomous",
+      "priority": "P0",
+      "status": "DONE",
+      "title": "Security hardening: nil-character CollectVault/AttackBoss guards, WorldTeleport raid-loot block, TriggerEmote enum allowlist, 10 explicit SecurityService rate limits"
+    },
+    {
+      "id": "RC6-05",
+      "track": "v3.0.0-rc6-autonomous",
+      "priority": "P0",
+      "status": "DONE",
+      "title": "Wire live CreatureDiscovery, EvolutionCinematic, CurrencyPopup & NamedEffect server->client VFX pipeline"
+    },
+    {
+      "id": "RC6-06",
+      "track": "v3.0.0-rc6-autonomous",
+      "priority": "P1",
+      "status": "DONE",
+      "title": "Add 4-channel Audio Volume Mixer UI in Settings + DataService persistence & NaN/range clamping"
+    },
+    {
+      "id": "RC6-07",
+      "track": "v3.0.0-rc6-autonomous",
+      "priority": "P1",
+      "status": "DONE",
+      "title": "Wire Social Pings, Private Party & Emote quick-action bar in Clans/Social panel"
+    },
+    {
+      "id": "RC6-08",
+      "track": "v3.0.0-rc6-autonomous",
+      "priority": "P1",
+      "status": "DONE",
+      "title": "Create MeshAssetCatalog.luau (100 creatures + 24 env + 20 PBR maps, nil-guarded, zero InsertService)"
+    },
+    {
+      "id": "RC6-09",
+      "track": "v3.0.0-rc6-autonomous",
+      "priority": "P0",
+      "status": "DONE",
+      "title": "Add 1-click [RUN AUTO-QA] inside Studio [F8] panel + standalone scripts/studio-auto-qa.luau (17 gates)"
+    },
+    {
+      "id": "RC6-10",
+      "track": "v3.0.0-rc6-autonomous",
+      "priority": "P1",
+      "status": "DONE",
+      "title": "Add official Roblox Open Cloud CLI (roblox-open-cloud.py) + apply-uploaded-assets.py + Nov-2026 Studio MCP config"
+    },
+    {
+      "id": "RC6-11",
+      "track": "v3.0.0-rc6-autonomous",
+      "priority": "P1",
+      "status": "DONE",
+      "title": "Install & run official StyLua 2.6.0 across src/ & tests/ + add regression tests V30-121..140"
     }
   ]
 }

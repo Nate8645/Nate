@@ -37,6 +37,13 @@ export type HudCallbacks = {
 
 local HudController = {}
 
+local topBarRef: Frame? = nil
+local topBarConstraintRef: UISizeConstraint? = nil
+local topLayoutRef: UIListLayout? = nil
+local energyChipRef: Frame? = nil
+local shardsChipRef: Frame? = nil
+local incomeChipRef: Frame? = nil
+local shieldChipRef: Frame? = nil
 local energyLbl: TextLabel? = nil
 local shardsLbl: TextLabel? = nil
 local incomeLbl: TextLabel? = nil
@@ -45,6 +52,7 @@ local vaultBtn: TextButton? = nil
 local tutorialHudBtn: TextButton? = nil
 local tutorialBadgeLbl: TextLabel? = nil
 local guideBanner: Frame? = nil
+local guideConstraintRef: UISizeConstraint? = nil
 local guideText: TextLabel? = nil
 local guideBarFill: Frame? = nil
 local goalPill: Frame? = nil
@@ -52,18 +60,361 @@ local goalTitleLbl: TextLabel? = nil
 local goalFill: Frame? = nil
 local statusBadgesLbl: TextLabel? = nil
 local carryPill: Frame? = nil
+local carryConstraintRef: UISizeConstraint? = nil
 local carryText: TextLabel? = nil
 local eventBanner: Frame? = nil
+local eventConstraintRef: UISizeConstraint? = nil
 local eventTitle: TextLabel? = nil
 local eventSub: TextLabel? = nil
 local bossBarBg: Frame? = nil
 local bossBarFill: Frame? = nil
 local bossFireBtn: TextButton? = nil
 local raidBanner: Frame? = nil
+local raidConstraintRef: UISizeConstraint? = nil
 local raidText: TextLabel? = nil
 local announceLbl: TextLabel? = nil
+local dockRef: Frame? = nil
+local dockConstraintRef: UISizeConstraint? = nil
 local toastStack: Frame? = nil
+local viewportConn: RBXScriptConnection? = nil
 local tutorialIsOpen = false
+
+--- Dynamically reflows every HUD region for Mobile Portrait (390x844), Mobile Landscape (844x390),
+--- Tablet, and Desktop (1280x720 / 1920x1080) with ZERO overlaps, ZERO clipping, Roblox 58px Topbar
+--- safe area clearance, and clean mobile DynamicThumbstick / JumpButton margins!
+function HudController.ApplyResponsiveLayout(vw: number, vh: number)
+	if not topBarRef then
+		return
+	end
+	local width = math.max(320, vw)
+	local height = math.max(320, vh)
+	local isPortrait = width < 600
+	local isShortLandscape = (not isPortrait) and height <= 460
+
+	if isPortrait then
+		-- Mobile Portrait (e.g. 390x844): vertical stack cleanly BELOW 58px Roblox Topbar / notch!
+		local barW = math.clamp(width - 24, 312, 460)
+		topBarRef.Size = UDim2.fromOffset(barW, 48)
+		topBarRef.Position = UDim2.new(0.5, 0, 0, 58)
+		topBarRef.AnchorPoint = Vector2.new(0.5, 0)
+		if topBarConstraintRef then
+			topBarConstraintRef.MinSize = Vector2.new(312, 46)
+			topBarConstraintRef.MaxSize = Vector2.new(460, 52)
+		end
+		if topLayoutRef then
+			topLayoutRef.Padding = UDim.new(0, 4)
+		end
+		local inner = barW - 20 - 16 -- padding (10*2) + 4 gaps * 4px
+		if energyChipRef then
+			energyChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.21), 34)
+		end
+		if shardsChipRef then
+			shardsChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.17), 34)
+		end
+		if incomeChipRef then
+			incomeChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.16), 34)
+		end
+		if shieldChipRef then
+			shieldChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.19), 34)
+		end
+		if vaultBtn then
+			vaultBtn.Size = UDim2.fromOffset(math.floor(inner * 0.27), 36)
+			vaultBtn.TextSize = 10
+		end
+		if energyLbl then
+			energyLbl.TextSize = 12
+		end
+		if shardsLbl then
+			shardsLbl.TextSize = 12
+		end
+		if incomeLbl then
+			incomeLbl.TextSize = 10
+		end
+		if shieldLbl then
+			shieldLbl.TextSize = 10
+		end
+
+		-- Row 2 (y=112..154): GoalPill (left) + TutorialHudBtn (right) with 8px gap
+		local tutW = 114
+		local goalW = math.max(176, width - 24 - tutW - 8)
+		if goalPill then
+			goalPill.Size = UDim2.fromOffset(goalW, 42)
+			goalPill.Position = UDim2.new(0, 12, 0, 112)
+		end
+		if tutorialHudBtn then
+			tutorialHudBtn.Size = UDim2.fromOffset(tutW, 42)
+			tutorialHudBtn.Position = UDim2.new(1, -12, 0, 112)
+			tutorialHudBtn.TextSize = 11
+		end
+		-- Row 3 (y=158..176): Season badge
+		if statusBadgesLbl then
+			statusBadgesLbl.Size = UDim2.fromOffset(barW, 18)
+			statusBadgesLbl.Position = UDim2.new(1, -12, 0, 158)
+		end
+		-- Row 4 (y=180..226): OnboardingGuide
+		if guideBanner then
+			guideBanner.Size = UDim2.fromOffset(barW, 46)
+			guideBanner.Position = UDim2.new(0.5, 0, 0, 180)
+		end
+		if guideConstraintRef then
+			guideConstraintRef.MinSize = Vector2.new(300, 44)
+			guideConstraintRef.MaxSize = Vector2.new(460, 48)
+		end
+		if eventBanner then
+			eventBanner.Size = UDim2.fromOffset(barW, 72)
+			eventBanner.Position = UDim2.new(0.5, 0, 0, 232)
+			eventBanner.AnchorPoint = Vector2.new(0.5, 0)
+		end
+		if eventConstraintRef then
+			eventConstraintRef.MaxSize = Vector2.new(barW, 72)
+		end
+		if raidBanner then
+			raidBanner.Size = UDim2.fromOffset(barW, 48)
+			raidBanner.Position = UDim2.new(0.5, 0, 0, 310)
+		end
+		if raidConstraintRef then
+			raidConstraintRef.MaxSize = Vector2.new(barW, 48)
+		end
+		-- ToastStack cleanly between OnboardingGuide (226) and QuickActionCluster (420+)
+		if toastStack then
+			toastStack.Size = UDim2.fromOffset(math.min(260, barW), 140)
+			toastStack.Position = UDim2.new(1, -12, 0, 232)
+			toastStack.AnchorPoint = Vector2.new(1, 0)
+		end
+		if dockRef then
+			dockRef.Size = UDim2.new(0.94, 0, 0, 62)
+			dockRef.Position = UDim2.new(0.5, 0, 1, -10)
+		end
+		if dockConstraintRef then
+			dockConstraintRef.MinSize = Vector2.new(300, 58)
+			dockConstraintRef.MaxSize = Vector2.new(460, 64)
+		end
+		if carryPill then
+			carryPill.Size = UDim2.fromOffset(barW, 36)
+			carryPill.Position = UDim2.new(0.5, 0, 1, -78)
+		end
+		if carryConstraintRef then
+			carryConstraintRef.MaxSize = Vector2.new(barW, 38)
+		end
+	elseif isShortLandscape then
+		-- Mobile Landscape (e.g. 844x390): TopBar centered strictly between Roblox left/right chrome;
+		-- BottomDock centered leaving left 0..160 (DynamicThumbstick) & right vw-150..vw (JumpButton) clear!
+		local barW = math.clamp(width - 360, 360, 520)
+		topBarRef.Size = UDim2.fromOffset(barW, 44)
+		topBarRef.Position = UDim2.new(0.5, 0, 0, 8)
+		topBarRef.AnchorPoint = Vector2.new(0.5, 0)
+		if topBarConstraintRef then
+			topBarConstraintRef.MinSize = Vector2.new(340, 42)
+			topBarConstraintRef.MaxSize = Vector2.new(520, 48)
+		end
+		if topLayoutRef then
+			topLayoutRef.Padding = UDim.new(0, 5)
+		end
+		local inner = barW - 20 - 20
+		if energyChipRef then
+			energyChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.21), 32)
+		end
+		if shardsChipRef then
+			shardsChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.17), 32)
+		end
+		if incomeChipRef then
+			incomeChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.16), 32)
+		end
+		if shieldChipRef then
+			shieldChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.19), 32)
+		end
+		if vaultBtn then
+			vaultBtn.Size = UDim2.fromOffset(math.floor(inner * 0.27), 34)
+			vaultBtn.TextSize = 11
+		end
+		if energyLbl then
+			energyLbl.TextSize = 14
+		end
+		if shardsLbl then
+			shardsLbl.TextSize = 13
+		end
+		if incomeLbl then
+			incomeLbl.TextSize = 11
+		end
+		if shieldLbl then
+			shieldLbl.TextSize = 11
+		end
+
+		-- Row 2 (y=58..100): GoalPill (left), OnboardingGuide (center), TutorialHudBtn (right)
+		local goalW = 212
+		local tutW = 112
+		local guideW = math.clamp(width - goalW - tutW - 56, 220, 420)
+		if goalPill then
+			goalPill.Size = UDim2.fromOffset(goalW, 42)
+			goalPill.Position = UDim2.new(0, 12, 0, 58)
+		end
+		if guideBanner then
+			guideBanner.Size = UDim2.fromOffset(guideW, 42)
+			guideBanner.Position = UDim2.new(0, 12 + goalW + 12, 0, 58)
+			guideBanner.AnchorPoint = Vector2.new(0, 0)
+		end
+		if guideConstraintRef then
+			guideConstraintRef.MinSize = Vector2.new(220, 40)
+			guideConstraintRef.MaxSize = Vector2.new(420, 44)
+		end
+		if tutorialHudBtn then
+			tutorialHudBtn.Size = UDim2.fromOffset(tutW, 42)
+			tutorialHudBtn.Position = UDim2.new(1, -12, 0, 58)
+			tutorialHudBtn.TextSize = 11
+		end
+		if statusBadgesLbl then
+			statusBadgesLbl.Size = UDim2.fromOffset(220, 18)
+			statusBadgesLbl.Position = UDim2.new(1, -12, 0, 102)
+		end
+		if eventBanner then
+			eventBanner.Size = UDim2.fromOffset(310, 64)
+			eventBanner.Position = UDim2.new(0, 12, 0, 106)
+			eventBanner.AnchorPoint = Vector2.new(0, 0)
+		end
+		if eventConstraintRef then
+			eventConstraintRef.MaxSize = Vector2.new(310, 66)
+		end
+		if raidBanner then
+			raidBanner.Size = UDim2.fromOffset(340, 44)
+			raidBanner.Position = UDim2.new(0.5, 0, 0, 106)
+		end
+		if raidConstraintRef then
+			raidConstraintRef.MaxSize = Vector2.new(340, 46)
+		end
+		-- ToastStack tucked top-left above DynamicThumbstick (ends y=206 < vh-160=230!)
+		if toastStack then
+			toastStack.Size = UDim2.fromOffset(230, 96)
+			toastStack.Position = UDim2.new(0, 12, 0, 108)
+			toastStack.AnchorPoint = Vector2.new(0, 0)
+		end
+		-- BottomDock centered safely clear of left DynamicThumbstick (162px) & right JumpButton (146px)
+		local dockW = math.clamp(width - 332, 300, 560)
+		if dockRef then
+			dockRef.Size = UDim2.fromOffset(dockW, 56)
+			dockRef.Position = UDim2.new(0.5, 0, 1, -8)
+		end
+		if dockConstraintRef then
+			dockConstraintRef.MinSize = Vector2.new(300, 52)
+			dockConstraintRef.MaxSize = Vector2.new(560, 58)
+		end
+		if carryPill then
+			carryPill.Size = UDim2.fromOffset(math.min(340, dockW), 32)
+			carryPill.Position = UDim2.new(0.5, 0, 1, -68)
+		end
+		if carryConstraintRef then
+			carryConstraintRef.MaxSize = Vector2.new(340, 34)
+		end
+	else
+		-- Desktop & Tablet (e.g. 1280x720, 1920x1080): full sunlit spacing & below 58px Roblox Topbar!
+		local barW = math.clamp(width - 360, 420, 668)
+		topBarRef.Size = UDim2.fromOffset(barW, 56)
+		topBarRef.Position = UDim2.new(0.5, 0, 0, 12)
+		topBarRef.AnchorPoint = Vector2.new(0.5, 0)
+		if topBarConstraintRef then
+			topBarConstraintRef.MinSize = Vector2.new(320, 50)
+			topBarConstraintRef.MaxSize = Vector2.new(668, 58)
+		end
+		if topLayoutRef then
+			topLayoutRef.Padding = UDim.new(0, if barW >= 600 then 8 else 5)
+		end
+		local scale = math.min(1, barW / 632)
+		if energyChipRef then
+			energyChipRef.Size = UDim2.fromOffset(math.floor(122 * scale), 38)
+		end
+		if shardsChipRef then
+			shardsChipRef.Size = UDim2.fromOffset(math.floor(96 * scale), 38)
+		end
+		if incomeChipRef then
+			incomeChipRef.Size = UDim2.fromOffset(math.floor(92 * scale), 38)
+		end
+		if shieldChipRef then
+			shieldChipRef.Size = UDim2.fromOffset(math.floor(112 * scale), 38)
+		end
+		if vaultBtn then
+			vaultBtn.Size = UDim2.fromOffset(math.floor(138 * scale), 40)
+			vaultBtn.TextSize = 12
+		end
+		if energyLbl then
+			energyLbl.TextSize = 18
+		end
+		if shardsLbl then
+			shardsLbl.TextSize = 17
+		end
+		if incomeLbl then
+			incomeLbl.TextSize = 13
+		end
+		if shieldLbl then
+			shieldLbl.TextSize = 12
+		end
+
+		-- GoalPill sits cleanly BELOW Roblox's 58px left Topbar (Menu + Chat buttons!)
+		local isTabletNarrow = width < 1080
+		local sideRowY = if isTabletNarrow then 74 else 62
+		if goalPill then
+			goalPill.Size = UDim2.fromOffset(250, 50)
+			goalPill.Position = UDim2.new(0, 14, 0, sideRowY)
+		end
+		local tutY = if isTabletNarrow then 74 else 12
+		if tutorialHudBtn then
+			tutorialHudBtn.Size = UDim2.fromOffset(if UserInputService.TouchEnabled then 116 else 156, 48)
+			tutorialHudBtn.Position = UDim2.new(1, -14, 0, tutY)
+			tutorialHudBtn.TextSize = 12
+		end
+		if statusBadgesLbl then
+			statusBadgesLbl.Size = UDim2.fromOffset(270, 20)
+			statusBadgesLbl.Position = UDim2.new(1, -14, 0, tutY + 52)
+		end
+		local guideY = if isTabletNarrow then 152 else 76
+		if guideBanner then
+			guideBanner.Size = UDim2.new(if isTabletNarrow then 0.56 else 0.46, 0, 0, 44)
+			guideBanner.Position = UDim2.new(0.5, 0, 0, guideY)
+			guideBanner.AnchorPoint = Vector2.new(0.5, 0)
+		end
+		if guideConstraintRef then
+			guideConstraintRef.MinSize = Vector2.new(290, 42)
+			guideConstraintRef.MaxSize = Vector2.new(580, 46)
+		end
+		if eventBanner then
+			eventBanner.Size = UDim2.new(0.92, 0, 0, 76)
+			eventBanner.Position = UDim2.new(0, 14, 0, if isTabletNarrow then 204 else 122)
+			eventBanner.AnchorPoint = Vector2.new(0, 0)
+		end
+		if eventConstraintRef then
+			eventConstraintRef.MaxSize = Vector2.new(420, 76)
+		end
+		if raidBanner then
+			raidBanner.Size = UDim2.new(0.92, 0, 0, 52)
+			raidBanner.Position = UDim2.new(0.5, 0, 0, if isTabletNarrow then 206 else 128)
+		end
+		if raidConstraintRef then
+			raidConstraintRef.MaxSize = Vector2.new(520, 52)
+		end
+		-- Cap ToastStack height strictly ABOVE QuickActionCluster (starts around height*0.58 - 98)
+		local clusterTop = math.floor(height * 0.58 - 108)
+		local toastTop = if isTabletNarrow then 204 else (tutY + 78)
+		local toastH = math.clamp(clusterTop - toastTop - 8, 96, 240)
+		if toastStack then
+			toastStack.Size = UDim2.fromOffset(290, toastH)
+			toastStack.Position = UDim2.new(1, -14, 0, toastTop)
+			toastStack.AnchorPoint = Vector2.new(1, 0)
+		end
+		if dockRef then
+			dockRef.Size = UDim2.new(0.94, 0, 0, 64)
+			dockRef.Position = UDim2.new(0.5, 0, 1, -10)
+		end
+		if dockConstraintRef then
+			dockConstraintRef.MinSize = Vector2.new(310, 62)
+			dockConstraintRef.MaxSize = Vector2.new(1020, 66)
+		end
+		if carryPill then
+			carryPill.Size = UDim2.new(0.92, 0, 0, 38)
+			carryPill.Position = UDim2.new(0.5, 0, 1, -86)
+		end
+		if carryConstraintRef then
+			carryConstraintRef.MaxSize = Vector2.new(440, 38)
+		end
+	end
+end
 
 function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	-- v3.0.0-rc3.1: Redesigned sunlit pill-chip Top Resource Bar (clean visual hierarchy + phone-safe!)
@@ -78,10 +429,12 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = parentGui,
 	})
 	topBar:SetAttribute("HudVersion", "rc3.1")
+	topBarRef = topBar
 	local topConstraint = Instance.new("UISizeConstraint")
 	topConstraint.MinSize = Vector2.new(320, 50)
 	topConstraint.MaxSize = Vector2.new(668, 58)
 	topConstraint.Parent = topBar
+	topBarConstraintRef = topConstraint
 	Components.AddPadding(topBar, 10, 6)
 
 	local topLayout = Instance.new("UIListLayout")
@@ -90,6 +443,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	topLayout.VerticalAlignment = Enum.VerticalAlignment.Center
 	topLayout.Padding = UDim.new(0, 8)
 	topLayout.Parent = topBar
+	topLayoutRef = topLayout
 
 	local function makeStatChip(chipName: string, width: number, strokeCol: Color3, bgCol: Color3): Frame
 		local chip = Instance.new("Frame")
@@ -105,6 +459,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	end
 
 	local energyChip = makeStatChip("EnergyChip", 122, Theme.Colors.AccentGold, Color3.fromRGB(58, 46, 22))
+	energyChipRef = energyChip
 	energyLbl = Components.MakeLabel({
 		Name = "Energy",
 		Text = "⚡ 0",
@@ -116,6 +471,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = energyChip,
 	})
 	local shardsChip = makeStatChip("ShardsChip", 96, Theme.Colors.AccentCyan, Color3.fromRGB(22, 48, 68))
+	shardsChipRef = shardsChip
 	shardsLbl = Components.MakeLabel({
 		Name = "Shards",
 		Text = "💎 0",
@@ -127,6 +483,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = shardsChip,
 	})
 	local incomeChip = makeStatChip("IncomeChip", 92, Theme.Colors.AccentEmerald, Color3.fromRGB(20, 52, 42))
+	incomeChipRef = incomeChip
 	incomeLbl = Components.MakeLabel({
 		Name = "Income",
 		Text = "+0/s",
@@ -138,6 +495,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = incomeChip,
 	})
 	local shieldChip = makeStatChip("ShieldChip", 112, Theme.Colors.AccentCyan, Color3.fromRGB(26, 40, 68))
+	shieldChipRef = shieldChip
 	shieldLbl = Components.MakeLabel({
 		Name = "ShieldStatus",
 		Text = "🛡 READY",
@@ -216,9 +574,10 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = parentGui,
 	})
 	local guideConstraint = Instance.new("UISizeConstraint")
-	guideConstraint.MinSize = Vector2.new(290, 40)
-	guideConstraint.MaxSize = Vector2.new(580, 44)
+	guideConstraint.MinSize = Vector2.new(290, 42)
+	guideConstraint.MaxSize = Vector2.new(580, 46)
 	guideConstraint.Parent = guideBanner
+	guideConstraintRef = guideConstraint
 	guideText = Components.MakeLabel({
 		Name = "GuideStepText",
 		Text = QuestsConfig.TutorialSteps[1].Hint,
@@ -238,7 +597,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	Components.MakeNeonButton({
 		Name = "OpenTutGuideBtn",
 		Text = "GUIDE [H]",
-		Size = UDim2.fromOffset(76, 28),
+		Size = UDim2.fromOffset(76, 36),
 		Position = UDim2.new(1, -68, 0.5, 0),
 		AnchorPoint = Vector2.new(1, 0.5),
 		Color = Theme.Colors.AccentGold,
@@ -255,7 +614,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	Components.MakeNeonButton({
 		Name = "SkipTutBtn",
 		Text = "SKIP",
-		Size = UDim2.fromOffset(54, 28),
+		Size = UDim2.fromOffset(54, 36),
 		Position = UDim2.new(1, -8, 0.5, 0),
 		AnchorPoint = Vector2.new(1, 0.5),
 		Color = Theme.Colors.AccentMuted,
@@ -320,8 +679,9 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	})
 	local evConstraint = Instance.new("UISizeConstraint")
 	evConstraint.MaxSize = Vector2.new(420, 76)
-	evConstraint.MinSize = Vector2.new(240, 68)
+	evConstraint.MinSize = Vector2.new(240, 62)
 	evConstraint.Parent = evPanel
+	eventConstraintRef = evConstraint
 	evPanel.Visible = false
 	Components.AddPadding(evPanel, 12, 8)
 	eventBanner = evPanel
@@ -378,8 +738,9 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	})
 	local rConstraint = Instance.new("UISizeConstraint")
 	rConstraint.MaxSize = Vector2.new(520, 52)
-	rConstraint.MinSize = Vector2.new(260, 48)
+	rConstraint.MinSize = Vector2.new(260, 44)
 	rConstraint.Parent = rPanel
+	raidConstraintRef = rConstraint
 	rPanel.Visible = false
 	Components.AddPadding(rPanel, 14, 6)
 	raidBanner = rPanel
@@ -407,16 +768,21 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		end,
 	})
 
-	-- 5. Carrying Indicator Pill above bottom dock
+	-- 5. Carrying Indicator Pill above bottom dock (responsive for 390x844 mobile portrait!)
 	carryPill = Components.MakeGlassPanel({
 		Name = "CarryPill",
-		Size = UDim2.fromOffset(440, 38),
+		Size = UDim2.new(0.92, 0, 0, 38),
 		Position = UDim2.new(0.5, 0, 1, -86),
 		AnchorPoint = Vector2.new(0.5, 1),
 		StrokeColor = Theme.Colors.StrokeSuccess,
 		Radius = Theme.Radii.Pill,
 		Parent = parentGui,
 	})
+	local cConstraint = Instance.new("UISizeConstraint")
+	cConstraint.MinSize = Vector2.new(240, 32)
+	cConstraint.MaxSize = Vector2.new(440, 38)
+	cConstraint.Parent = carryPill
+	carryConstraintRef = cConstraint
 	carryPill.Visible = false
 	carryText = Components.MakeLabel({
 		Text = "",
@@ -454,9 +820,11 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = parentGui,
 	})
 	local dockConstraint = Instance.new("UISizeConstraint")
-	dockConstraint.MinSize = Vector2.new(310, 62)
+	dockConstraint.MinSize = Vector2.new(300, 52)
 	dockConstraint.MaxSize = Vector2.new(1020, 66)
 	dockConstraint.Parent = dock
+	dockRef = dock
+	dockConstraintRef = dockConstraint
 	Components.AddPadding(dock, 8, 6)
 
 	local dockScroll = Instance.new("ScrollingFrame")
@@ -527,6 +895,34 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	sLayout.VerticalAlignment = Enum.VerticalAlignment.Top
 	sLayout.Parent = stack
 	toastStack = stack
+
+	-- Apply initial viewport-aware layout + track live screen rotations / window resizes
+	if viewportConn then
+		pcall(function()
+			viewportConn:Disconnect()
+		end)
+		viewportConn = nil
+	end
+	local cam = workspace.CurrentCamera
+	local initVp = if cam
+			and cam.ViewportSize
+			and cam.ViewportSize.X > 0
+		then cam.ViewportSize
+		else Vector2.new(1280, 720)
+	HudController.ApplyResponsiveLayout(initVp.X, initVp.Y)
+	if cam and type((cam :: any).GetPropertyChangedSignal) == "function" then
+		local okConn, conn = pcall(function()
+			return cam:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+				local vp = cam.ViewportSize
+				if vp and vp.X > 0 and vp.Y > 0 then
+					HudController.ApplyResponsiveLayout(vp.X, vp.Y)
+				end
+			end)
+		end)
+		if okConn and conn then
+			viewportConn = conn
+		end
+	end
 end
 
 function HudController.GetTutorialButton(): TextButton?

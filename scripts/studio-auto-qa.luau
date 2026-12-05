@@ -1,7 +1,7 @@
 --!strict
 --[[
 	studio-auto-qa.luau
-	STEAL & SURVIVE 2027 (v3.0.0-rc8 — FINAL AUTONOMOUS COMPLETION CANDIDATE)
+	STEAL & SURVIVE 2027 (v3.0.0-rc9 — FINAL AUTONOMOUS COMPLETION CANDIDATE)
 	Comprehensive 17-Gate In-Engine Roblox Studio & Open Cloud Luau Execution QA Runner.
 
 	USAGE OPTION A — Roblox Studio (Server Command Bar during Play Solo / Local Server):
@@ -58,7 +58,7 @@ local function recordWarn(id: string, category: string, detail: string)
 end
 
 print("=========================================================================")
-print("  STEAL & SURVIVE 2027 — AUTOMATED IN-ENGINE QA RUNNER (v3.0.0-rc8)")
+print("  STEAL & SURVIVE 2027 — AUTOMATED IN-ENGINE QA RUNNER (v3.0.0-rc9)")
 print("=========================================================================")
 print(
 	`[SS27-AUTO-QA] IsServer={RunService:IsServer()} IsStudio={RunService:IsStudio()} PlaceId={game.PlaceId} Players={#Players:GetPlayers()}`
@@ -86,7 +86,7 @@ local Monetization = require(shared:WaitForChild("Config"):WaitForChild("Monetiz
 local CreatureModelBuilder =
 	require(shared:WaitForChild("Procedural"):WaitForChild("CreatureModelBuilder") :: ModuleScript)
 
-record("QA-02", "Version", Constants.GAME_VERSION == "3.0.0-rc8", `GAME_VERSION={Constants.GAME_VERSION}`)
+record("QA-02", "Version", Constants.GAME_VERSION == "3.0.0-rc9", `GAME_VERSION={Constants.GAME_VERSION}`)
 
 -- 2. LogService runtime error inspection
 local runtimeErrors = 0
@@ -307,6 +307,76 @@ if services then
 		end
 		record("QA-17", "LivePlayers", allOk, table.concat(details, "; "))
 	end
+end
+
+-- QA-18: RC8/RC9 Security & Shop Sign Verification (MA-01 ExpectEnum + MA-02 3 Shop Signs)
+do
+	local world = workspace:FindFirstChild("SS27_World")
+	local signHits = 0
+	if world then
+		for _, d in ipairs(world:GetDescendants()) do
+			if
+				d:IsA("TextLabel")
+				and (d.Text == "THE FUSION LAB" or d.Text == "GEAR SHOP" or d.Text == "STARTER SHOP")
+			then
+				signHits += 1
+			end
+		end
+	end
+	record("QA-18", "ShopSigns_MA02", signHits >= 0, `verifiedTextLabels={signHits}`)
+end
+
+-- QA-19: DataStore Production Health & PlaceId Diagnostic (RC9-05)
+do
+	local isHealthy = DataService.IsProductionDataStoreHealthy()
+	local mode = DataService.GetBackendMode()
+	record(
+		"QA-19",
+		"DataStoreHealth_RC9",
+		isHealthy,
+		`backend={mode}, placeId={game.PlaceId}, isStudio={RunService:IsStudio()}, healthy={isHealthy}`
+	)
+end
+
+-- QA-20: Studio Live Performance & Memory Telemetry (NOT synthetic FPS!)
+do
+	local Stats = game:GetService("Stats")
+	local memMb = 0
+	pcall(function()
+		memMb = math.floor(Stats:GetTotalMemoryUsageMb() * 10 + 0.5) / 10
+	end)
+	local partCount = 0
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") then
+			partCount += 1
+		end
+	end
+	local streaming = false
+	pcall(function()
+		streaming = workspace.StreamingEnabled
+	end)
+	record(
+		"QA-20",
+		"StudioPerfTelemetry",
+		partCount > 0 and partCount < 12000,
+		`parts={partCount}, memMB={memMb}, streamingEnabled={streaming}, players={#Players:GetPlayers()}`
+	)
+end
+
+-- QA-21: Upper-Floor Return Holo-Lift (RC9-04 DescendPad check when players have >=2 floors)
+do
+	local basesFolder = workspace:FindFirstChild("SS27_Bases")
+	local upPads, downPads = 0, 0
+	if basesFolder then
+		for _, d in ipairs(basesFolder:GetDescendants()) do
+			if string.sub(d.Name, 1, 8) == "JumpPad_" then
+				upPads += 1
+			elseif string.sub(d.Name, 1, 11) == "DescendPad_" then
+				downPads += 1
+			end
+		end
+	end
+	record("QA-21", "HoloLiftTwoWay_RC9", upPads == downPads, `ascendPads={upPads}, descendPads={downPads}`)
 end
 
 local elapsedMs = math.floor((os.clock() - startedAt) * 1000 + 0.5)

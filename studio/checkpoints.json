@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
   "branch": "arena/b75b80b7-nate",
-  "current_checkpoint": "v3.0.0-rc8",
+  "current_checkpoint": "v3.0.0-rc9",
   "checkpoints": [
     {
       "tag": "v0.9.0-rc1",
@@ -142,9 +142,9 @@
       "commit": "1c620966ba"
     },
     {
-      "id": "v3.0.0-rc8",
+      "id": "v3.0.0-rc9",
       "phase": "Ultimate Final Master Mission Audit & Hardening",
-      "version": "3.0.0-rc8",
+      "version": "3.0.0-rc9",
       "date_utc": "2026-12-04",
       "tests_passed": 1286,
       "tests_failed": 0,

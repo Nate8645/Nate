@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 roblox-open-cloud.py
-STEAL & SURVIVE 2027 (v3.0.0-rc8) — Official Roblox Open Cloud Automation CLI (CHF 0, stdlib only).
+STEAL & SURVIVE 2027 (v3.0.0-rc9) — Official Roblox Open Cloud Automation CLI (CHF 0, stdlib only).
 
 Capabilities:
   1. `upload-assets`  — Batch-upload all 36 WAV audio files, 20 PBR PNG texture maps,
@@ -123,14 +123,51 @@ def build_multipart(request_json: dict[str, Any], file_path: Path, content_type:
     return bytes(body), f"multipart/form-data; boundary={boundary}"
 
 
-def http_json(url: str, api_key: str, method: str = "GET", data: bytes | None = None, content_type: str | None = None, timeout: int = 60) -> dict[str, Any]:
+def http_json(
+    url: str,
+    api_key: str,
+    method: str = "GET",
+    data: bytes | None = None,
+    content_type: str | None = None,
+    timeout: int = 60,
+    max_retries: int = 4,
+) -> dict[str, Any]:
     headers = {"x-api-key": api_key}
     if content_type:
         headers["Content-Type"] = content_type
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read().decode("utf-8")
-        return json.loads(raw) if raw.strip() else {}
+    retryable = {429, 500, 502, 503, 504}
+    last_err: Exception | None = None
+    for attempt in range(max_retries + 1):
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8")
+                return json.loads(raw) if raw.strip() else {}
+        except urllib.error.HTTPError as exc:
+            last_err = exc
+            if exc.code not in retryable or attempt >= max_retries:
+                raise
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            try:
+                wait_s = float(retry_after) if retry_after else (1.5 * (2**attempt))
+            except ValueError:
+                wait_s = 1.5 * (2**attempt)
+            time.sleep(min(30.0, max(0.5, wait_s)))
+        except urllib.error.URLError as exc:
+            last_err = exc
+            if attempt >= max_retries:
+                raise
+            time.sleep(min(20.0, 1.5 * (2**attempt)))
+    raise RuntimeError(f"Open Cloud request failed after {max_retries + 1} attempts: {last_err}")
+
+
+def normalize_operation_url(op_path: str) -> str:
+    cleaned = op_path.lstrip("/")
+    if cleaned.startswith("http://") or cleaned.startswith("https://"):
+        return cleaned
+    if cleaned.startswith("assets/v1/"):
+        return f"{API_BASE}/{cleaned}"
+    return f"{API_BASE}/assets/v1/{cleaned}"
 
 
 def cmd_upload_assets(args: argparse.Namespace) -> int:
@@ -178,7 +215,11 @@ def cmd_upload_assets(args: argparse.Namespace) -> int:
             "creationContext": {"creator": creator},
         }
         payload, ctype = build_multipart(meta, fpath, it["contentType"])
-        op = http_json(f"{API_BASE}/assets/v1/assets", api_key, method="POST", data=payload, content_type=ctype, timeout=120)
+        try:
+            op = http_json(f"{API_BASE}/assets/v1/assets", api_key, method="POST", data=payload, content_type=ctype, timeout=120)
+        except Exception as exc:
+            print(f"[ERROR] ({idx}/{len(pending)}) Upload failed for {it['path']}: {exc}", file=sys.stderr)
+            continue
         op_path = op.get("path", "")
         deadline = time.time() + 180
         asset_id = None
@@ -187,8 +228,14 @@ def cmd_upload_assets(args: argparse.Namespace) -> int:
                 resp_obj = op.get("response", {})
                 asset_id = resp_obj.get("assetId")
                 break
+            if not op_path:
+                break
             time.sleep(2.5)
-            op = http_json(f"{API_BASE}/assets/v1/{op_path.lstrip('/')}", api_key, method="GET")
+            try:
+                op = http_json(normalize_operation_url(op_path), api_key, method="GET")
+            except Exception as exc:
+                print(f"[WARN] ({idx}/{len(pending)}) Poll error for {it['path']}: {exc}", file=sys.stderr)
+                break
         if not asset_id:
             print(f"[WARN] ({idx}/{len(pending)}) Did not resolve assetId for {it['path']}: {op}", file=sys.stderr)
             continue

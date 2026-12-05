@@ -1,7 +1,7 @@
 --!strict
 --[[
 	studio-multiplayer-qa.luau
-	STEAL & SURVIVE 2027 (v3.0.0-rc8 — FINAL AUTONOMOUS COMPLETION CANDIDATE)
+	STEAL & SURVIVE 2027 (v3.0.0-rc9 — FINAL AUTONOMOUS COMPLETION CANDIDATE)
 	Roblox Studio Command Bar Multiplayer QA & Diagnostics Harness.
 
 	HOW TO USE (Windows / macOS Roblox Studio — SERVER Command Bar!):
@@ -41,7 +41,7 @@ local function noteWarn(name: string, detail: string)
 end
 
 print("=================================================================")
-print("  STEAL & SURVIVE 2027 — STUDIO MULTIPLAYER QA HARNESS (v3.0.0-rc8)")
+print("  STEAL & SURVIVE 2027 — STUDIO MULTIPLAYER QA HARNESS (v3.0.0-rc9)")
 print("=================================================================")
 print(`[SS27-QA] IsServer={RunService:IsServer()} IsStudio={RunService:IsStudio()} PlaceId={game.PlaceId}`)
 
@@ -59,7 +59,7 @@ end
 
 local Constants = require(sharedFolder:WaitForChild("Constants") :: ModuleScript)
 local Remotes = require(sharedFolder:WaitForChild("Net"):WaitForChild("Remotes") :: ModuleScript)
-check("GameVersion", Constants.GAME_VERSION == "3.0.0-rc8", `Version={Constants.GAME_VERSION}`)
+check("GameVersion", Constants.GAME_VERSION == "3.0.0-rc9", `Version={Constants.GAME_VERSION}`)
 check("VisualStabilityMode", Constants.VISUAL_STABILITY_MODE == true, "Flicker-free defaults active")
 check("LightingClockTime", math.abs(Lighting.ClockTime - 14.0) < 0.5, `ClockTime={Lighting.ClockTime}`)
 
@@ -174,10 +174,21 @@ end
 
 print("-----------------------------------------------------------------")
 print(`[SS27-QA] SUMMARY: {passCount} PASS | {failCount} FAIL | {warnCount} WARN`)
-print("  Recommended manual checks during 2/4/8-player session:")
+print("  Recommended manual checks during 2/4/8-player session (v3.0.0-rc9):")
 print("   [ ] Move each client to Central Rift -> pick up wild creature -> deposit on own base")
 print("   [ ] Test simultaneous plot claim / leave & rejoin with Player 2 -> verify energy persists")
 print("   [ ] Attempt raid while Newcomer Shield (120s) is active -> verify blocked")
+print("   [ ] Upgrade Base to Floor 2/3 -> verify BOTH Ascend & Descend Holo-Lift pads work (RC9-04)")
+print("   [ ] Foreign player attempts Holo-Lift on locked base -> verify blocked (MA-03)")
+print(
+	"   [ ] Mobile Emulator 390x844 (Portrait) & 844x390 (Landscape) -> verify 0 HUD overlaps & CarryPill fits (RC9-01/02)"
+)
+print(
+	"   [ ] Gamepad Controller -> verify LB/RB tab switch, B close, R2 boss beam, automatic focus ring (RC9-03)"
+)
 print("   [ ] Press [H] on PC & touch [TUTORIAL] button on Mobile emulator -> verify arrow & text")
 print("   [ ] Press [F8] on Creator/Studio account -> verify Dev Diagnostics panel toggles")
+print(
+	"   [ ] Published Private Test Place (API Services ON) -> verify ProfileStore save across server restart (G14)"
+)
 print("=================================================================")

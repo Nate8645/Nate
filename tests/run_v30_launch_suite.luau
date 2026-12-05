@@ -100,8 +100,8 @@ return function(
 	-- =========================================================================
 	-- GROUP A: Release Config & LiveOps Phase-10 Fixes (V30-001..010)
 	-- =========================================================================
-	test("V30-001: GAME_VERSION is 3.0.0-rc8", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc8")
+	test("V30-001: GAME_VERSION is 3.0.0-rc9", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc9")
 	end)
 	test("V30-002: RELEASE_CODENAME is GLOBAL LAUNCH 2027", function()
 		assertEq(Constants.RELEASE_CODENAME, "GLOBAL LAUNCH 2027")
@@ -117,9 +117,9 @@ return function(
 			assertEq(snap.MinClientVersion, Constants.GAME_VERSION)
 		end
 	)
-	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc8 build", function()
+	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc9 build", function()
 		LiveOpsService.ResetForTesting()
-		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc8"), false)
+		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc9"), false)
 	end)
 	test("V30-006: LiveOps NeedsMigration returns true for older v2.5.0-rc1 build", function()
 		LiveOpsService.ResetForTesting()
@@ -2356,11 +2356,11 @@ return function(
 	end)
 
 	test(
-		"V30-140: Constants.GAME_VERSION matches 3.0.0-rc8 and Monetization remains safely disabled (0 fake IDs)",
+		"V30-140: Constants.GAME_VERSION matches 3.0.0-rc9 and Monetization remains safely disabled (0 fake IDs)",
 		function()
 			local rc6Const = v3Env.require(rc6Shared.Constants)
 			local rc6Mon = v3Env.require(rc6Shared.Config.Monetization)
-			assertEq(rc6Const.GAME_VERSION, "3.0.0-rc8", "GAME_VERSION == 3.0.0-rc8")
+			assertEq(rc6Const.GAME_VERSION, "3.0.0-rc9", "GAME_VERSION == 3.0.0-rc9")
 			assertEq(rc6Mon.HAS_PAID_RANDOM_ITEMS, false, "zero paid random items")
 			local count = 0
 			for _, gp in pairs(rc6Mon.GamePasses) do
@@ -2761,7 +2761,7 @@ return function(
 	end)
 
 	-- =========================================================================
-	-- v3.0.0-rc8 — ULTIMATE FINAL MASTER MISSION SUITE (V30-156..180)
+	-- v3.0.0-rc9 — ULTIMATE FINAL MASTER MISSION SUITE (V30-156..180)
 	-- Verifies MA-01..MA-16, strict runtime property types, adversarial security,
 	-- and 2/4/8-player multiplayer base/economy/raid isolation!
 	-- =========================================================================
@@ -3382,20 +3382,410 @@ return function(
 		assertEq(ds.GetData(ghost.UserId), nil, "ghost profile released with zero leaked session")
 	end)
 
-	test("V30-180: Constants.GAME_VERSION bumped cleanly to 3.0.0-rc8 with 0 real Robux IDs", function()
+	test("V30-180: Constants.GAME_VERSION bumped cleanly to 3.0.0-rc9 with 0 real Robux IDs", function()
 		local c = v3Env.require(rc6Shared.Constants)
 		local mon = v3Env.require(rc6Shared.Config.Monetization)
-		assertEq(c.GAME_VERSION, "3.0.0-rc8", "GAME_VERSION == 3.0.0-rc8")
+		assertEq(c.GAME_VERSION, "3.0.0-rc9", "GAME_VERSION == 3.0.0-rc9")
 		assertEq(mon.GetTotalCatalogCount(), 21, "21 monetization catalog items preserved")
 		assertEq(mon.GetConfiguredCount(), 0, "0 configured Robux IDs (safely disabled preview)")
 	end)
+
+	-- =========================================================================
+	-- v3.0.0-rc9 FINAL RELEASE COMPLETION REGRESSION TESTS (RC9-01..RC9-06)
+	-- =========================================================================
+	local function measureHudLayoutIssues(vw: number, vh: number, checkThumbZones: boolean)
+		local iso = MockRoblox.CreateEnvironment()
+		iso.mountSourceTree(SourceBundle)
+		local ctrls = iso.game
+			:GetService("StarterPlayer")
+			:WaitForChild("StarterPlayerScripts")
+			:WaitForChild("Client")
+			:WaitForChild("Controllers")
+		local hc = iso.require(ctrls:WaitForChild("HudController"))
+		local ic = iso.require(ctrls:WaitForChild("InputController"))
+		local gui = iso.env.Instance.new("ScreenGui")
+		gui.Name = "SS27_HUD_TEST"
+		gui.IgnoreGuiInset = true
+		local noop = function() end
+		hc.Init(gui, {
+			OnTogglePanel = noop,
+			OnToggleTutorial = noop,
+			OnCollectVault = noop,
+			OnTeleportHome = noop,
+			OnAttackBoss = noop,
+			OnSkipTutorial = noop,
+			OnClickSound = noop,
+		})
+		ic.Init(gui, {
+			OnDash = noop,
+			OnTeleportHome = noop,
+			OnActivateShield = noop,
+			OnCollectVault = noop,
+			OnTogglePanel = noop,
+			OnToggleTutorial = noop,
+			OnAttackBoss = noop,
+		})
+		hc.ApplyResponsiveLayout(vw, vh)
+		ic.ApplyResponsiveLayout(vw, vh)
+
+		local function rectOf(inst: any)
+			local s, p, ap = inst.Size, inst.Position, inst.AnchorPoint or { X = 0, Y = 0 }
+			local w = s.X.Scale * vw + s.X.Offset
+			local h = s.Y.Scale * vh + s.Y.Offset
+			local c = inst:FindFirstChildOfClass("UISizeConstraint")
+			if c then
+				w = math.clamp(w, c.MinSize.X, c.MaxSize.X)
+				h = math.clamp(h, c.MinSize.Y, c.MaxSize.Y)
+			end
+			local x = p.X.Scale * vw + p.X.Offset - ap.X * w
+			local y = p.Y.Scale * vh + p.Y.Offset - ap.Y * h
+			return { x1 = x, y1 = y, x2 = x + w, y2 = y + h, w = w, h = h, name = inst.Name }
+		end
+		local function overlaps(a: any, b: any): boolean
+			return (math.min(a.x2, b.x2) - math.max(a.x1, b.x1)) > 0.5
+				and (math.min(a.y2, b.y2) - math.max(a.y1, b.y1)) > 0.5
+		end
+
+		local rects = {}
+		for _, ch in ipairs(gui:GetChildren()) do
+			if ch.Visible ~= false and type(ch.Size) == "table" and type(ch.Size.X) == "table" then
+				table.insert(rects, rectOf(ch))
+			end
+		end
+		local issues = {}
+		local carry = gui:FindFirstChild("CarryPill")
+		local cr = rectOf(carry)
+		if cr.x1 < 0 or cr.x2 > vw then
+			table.insert(issues, `CarryPill clipped [{cr.x1}..{cr.x2}]`)
+		end
+		local topbarLeft = { x1 = 0, y1 = 0, x2 = 165, y2 = 56 }
+		for _, r in ipairs(rects) do
+			if r.x1 < -0.5 or r.x2 > vw + 0.5 or r.y1 < -0.5 or r.y2 > vh + 0.5 then
+				table.insert(issues, `clip:{r.name}`)
+			end
+			if overlaps(r, topbarLeft) then
+				table.insert(issues, `topbar:{r.name}`)
+			end
+			if checkThumbZones then
+				if overlaps(r, { x1 = vw - 145, y1 = vh - 145, x2 = vw, y2 = vh }) then
+					table.insert(issues, `jumpzone:{r.name}`)
+				end
+				if overlaps(r, { x1 = 0, y1 = vh - 155, x2 = 155, y2 = vh }) then
+					table.insert(issues, `thumbstick:{r.name}`)
+				end
+			end
+		end
+		local tb = gui:FindFirstChild("TopResourceBar")
+		local tbr = rectOf(tb)
+		local chipSum = 0
+		for _, nm in ipairs({ "EnergyChip", "ShardsChip", "IncomeChip", "ShieldChip", "CollectVaultBtn" }) do
+			chipSum += (tb:FindFirstChild(nm) :: any).Size.X.Offset
+		end
+		local lay: any = tb:FindFirstChildOfClass("UIListLayout")
+		if chipSum + 4 * lay.Padding.Offset + 20 > tbr.w + 1 then
+			table.insert(issues, `chipOverflow:{chipSum}/{tbr.w}`)
+		end
+		for i = 1, #rects do
+			for j = i + 1, #rects do
+				if overlaps(rects[i], rects[j]) then
+					table.insert(issues, `ov:{rects[i].name}<->{rects[j].name}`)
+				end
+			end
+		end
+		return issues, gui
+	end
+
+	test(
+		"V30-181: RC9-01 Mobile Portrait (390x844) HUD has 0 overlaps, 0 clipping & clears Roblox topbar",
+		function()
+			local issues = measureHudLayoutIssues(390, 844, false)
+			assertEq(#issues, 0, table.concat(issues, ", "))
+		end
+	)
+
+	test(
+		"V30-182: RC9-01/02 Mobile Landscape (844x390) HUD has 0 overlaps & clears thumbstick/jump zones",
+		function()
+			local issues = measureHudLayoutIssues(844, 390, true)
+			assertEq(#issues, 0, table.concat(issues, ", "))
+		end
+	)
+
+	test("V30-183: RC9-01 Tablet Portrait (768x1024) HUD has 0 overlaps & 0 clipping", function()
+		local issues = measureHudLayoutIssues(768, 1024, false)
+		assertEq(#issues, 0, table.concat(issues, ", "))
+	end)
+
+	test(
+		"V30-184: RC9-01 Desktop 720p (1280x720) HUD has 0 overlaps & GoalPill clears Roblox topbar",
+		function()
+			local issues = measureHudLayoutIssues(1280, 720, false)
+			assertEq(#issues, 0, table.concat(issues, ", "))
+		end
+	)
+
+	test(
+		"V30-185: RC9-01 Desktop 1080p (1920x1080) HUD has 0 overlaps & GoalPill clears Roblox topbar",
+		function()
+			local issues = measureHudLayoutIssues(1920, 1080, false)
+			assertEq(#issues, 0, table.concat(issues, ", "))
+		end
+	)
+
+	test("V30-186: RC9-01 OnboardingGuide touch buttons meet >= 36px height ergonomics", function()
+		local _, gui = measureHudLayoutIssues(390, 844, false)
+		local guide = gui:FindFirstChild("OnboardingGuide")
+		local openBtn: any = guide and guide:FindFirstChild("OpenTutGuideBtn")
+		local skipBtn: any = guide and guide:FindFirstChild("SkipTutBtn")
+		assertTrue(openBtn ~= nil and openBtn.Size.Y.Offset >= 36, "OpenTutGuideBtn >= 36px tall")
+		assertTrue(skipBtn ~= nil and skipBtn.Size.Y.Offset >= 36, "SkipTutGuideBtn >= 36px tall")
+	end)
+
+	test("V30-187: RC9-01 CarryPill uses responsive UISizeConstraint instead of fixed 440px clip", function()
+		local _, gui = measureHudLayoutIssues(390, 844, false)
+		local carry: any = gui:FindFirstChild("CarryPill")
+		local c: any = carry and carry:FindFirstChildOfClass("UISizeConstraint")
+		assertTrue(c ~= nil and c.MaxSize.X <= 440 and c.MinSize.X <= 260, "CarryPill constrained cleanly")
+		assertTrue(carry.Size.X.Offset <= 366, "CarryPill fits inside 390px portrait width")
+	end)
+
+	test(
+		"V30-188: RC9-03 PanelsController sets GuiService.SelectedObject on all 12 panels for gamepad",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			iso.game:GetService("UserInputService").GamepadEnabled = true
+			local ctrls = iso.game
+				:GetService("StarterPlayer")
+				:WaitForChild("StarterPlayerScripts")
+				:WaitForChild("Client")
+				:WaitForChild("Controllers")
+			local pc = iso.require(ctrls:WaitForChild("PanelsController"))
+			local gui = iso.env.Instance.new("ScreenGui")
+			local noop = function() end
+			pc.Init(
+				gui,
+				setmetatable({}, {
+					__index = function()
+						return noop
+					end,
+				})
+			)
+			local gs: any = iso.game:GetService("GuiService")
+			local panels = pc.GetRegisteredPanels()
+			assertEq(#panels, 12, "12 registered panels")
+			for _, name in ipairs(panels) do
+				pc.Toggle(name)
+				assertTrue(gs.SelectedObject ~= nil, `SelectedObject set for panel {name}`)
+				pc.Toggle("")
+				assertEq(gs.SelectedObject, nil, `SelectedObject cleared after closing {name}`)
+			end
+		end
+	)
+
+	test("V30-189: RC9-03 TutorialController sets & clears GuiService.SelectedObject for gamepad", function()
+		local iso = MockRoblox.CreateEnvironment()
+		iso.mountSourceTree(SourceBundle)
+		iso.game:GetService("UserInputService").GamepadEnabled = true
+		local ctrls = iso.game
+			:GetService("StarterPlayer")
+			:WaitForChild("StarterPlayerScripts")
+			:WaitForChild("Client")
+			:WaitForChild("Controllers")
+		local tc = iso.require(ctrls:WaitForChild("TutorialController"))
+		local gui = iso.env.Instance.new("ScreenGui")
+		local noop = function() end
+		tc.Init(
+			gui,
+			setmetatable({}, {
+				__index = function()
+					return noop
+				end,
+			})
+		)
+		local gs: any = iso.game:GetService("GuiService")
+		tc.Open()
+		assertTrue(gs.SelectedObject ~= nil, "Tutorial sets gamepad focus on open")
+		tc.Close()
+		assertEq(gs.SelectedObject, nil, "Tutorial clears gamepad focus on close")
+	end)
+
+	test(
+		"V30-190: RC9-03 InputController cycles panel tabs on LB/RB even when UI has focus (gameProcessed=true)",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			local uis = iso.game:GetService("UserInputService")
+			local ctrls = iso.game
+				:GetService("StarterPlayer")
+				:WaitForChild("StarterPlayerScripts")
+				:WaitForChild("Client")
+				:WaitForChild("Controllers")
+			local ic = iso.require(ctrls:WaitForChild("InputController"))
+			local gui = iso.env.Instance.new("ScreenGui")
+			local noop = function() end
+			local cycleSum = 0
+			ic.Init(gui, {
+				OnDash = noop,
+				OnTeleportHome = noop,
+				OnActivateShield = noop,
+				OnCollectVault = noop,
+				OnTogglePanel = noop,
+				IsPanelOpen = function()
+					return true
+				end,
+				OnCyclePanel = function(delta)
+					cycleSum += delta
+				end,
+			})
+			uis.InputBegan:Fire({
+				KeyCode = iso.env.Enum.KeyCode.ButtonR1,
+				UserInputType = iso.env.Enum.UserInputType.Gamepad1,
+			}, true)
+			uis.InputBegan:Fire({
+				KeyCode = iso.env.Enum.KeyCode.ButtonR1,
+				UserInputType = iso.env.Enum.UserInputType.Gamepad1,
+			}, true)
+			uis.InputBegan:Fire({
+				KeyCode = iso.env.Enum.KeyCode.ButtonL1,
+				UserInputType = iso.env.Enum.UserInputType.Gamepad1,
+			}, true)
+			assertEq(cycleSum, 1, "R1+R1+L1 cycled while panel open & gameProcessed=true")
+		end
+	)
+
+	test("V30-191: RC9-03 InputController fires OnAttackBoss on Gamepad ButtonR2", function()
+		local iso = MockRoblox.CreateEnvironment()
+		iso.mountSourceTree(SourceBundle)
+		local uis = iso.game:GetService("UserInputService")
+		local ctrls = iso.game
+			:GetService("StarterPlayer")
+			:WaitForChild("StarterPlayerScripts")
+			:WaitForChild("Client")
+			:WaitForChild("Controllers")
+		local ic = iso.require(ctrls:WaitForChild("InputController"))
+		local gui = iso.env.Instance.new("ScreenGui")
+		local noop = function() end
+		local bossHits = 0
+		ic.Init(gui, {
+			OnDash = noop,
+			OnTeleportHome = noop,
+			OnActivateShield = noop,
+			OnCollectVault = noop,
+			OnTogglePanel = noop,
+			OnAttackBoss = function()
+				bossHits += 1
+			end,
+		})
+		uis.InputBegan:Fire(
+			{ KeyCode = iso.env.Enum.KeyCode.ButtonR2, UserInputType = iso.env.Enum.UserInputType.Gamepad1 },
+			false
+		)
+		assertEq(bossHits, 1, "ButtonR2 triggers co-op boss beam attack")
+	end)
+
+	test(
+		"V30-192: RC9-04 3-Floor Base builds matching DescendPad_2 & DescendPad_3 (anchored, zero Neon/Glass)",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			local s = iso.game:GetService("ServerScriptService").Server.Services
+			local ds = iso.require(s.DataService)
+			local wb = iso.require(s.WorldBuilder)
+			local bs = iso.require(s.BaseService)
+			ds.Init(true)
+			wb.Build(function() end)
+			bs.Init(wb.GetPlotAnchors())
+			local owner = iso.addMockPlayer(95001, "VillaOwner")
+			local prof = ds.LoadPlayerProfile(owner)
+			assertTrue(prof ~= nil, "owner profile loaded")
+			prof.Data.Upgrades.FloorLevel = 3
+			bs.AssignPlot(owner)
+			bs.RebuildBaseVisual(owner.UserId)
+			local rt = bs.GetBase(owner.UserId)
+			assertTrue(rt ~= nil and rt.Model ~= nil, "base model present")
+			local d2 = rt.Model:FindFirstChild("DescendPad_2")
+			local d3 = rt.Model:FindFirstChild("DescendPad_3")
+			assertTrue(d2 ~= nil and d2.Anchored == true, "DescendPad_2 anchored")
+			assertTrue(d3 ~= nil and d3.Anchored == true, "DescendPad_3 anchored")
+			assertTrue(
+				d2.Material ~= iso.env.Enum.Material.Neon and d3.Material ~= iso.env.Enum.Material.Neon,
+				"no Neon"
+			)
+			local p2 = d2:FindFirstChildOfClass("ProximityPrompt")
+			local p3 = d3:FindFirstChildOfClass("ProximityPrompt")
+			assertTrue(p2 ~= nil and p2.ActionText == "Descend to Floor 1", "Floor 2 -> Floor 1 prompt")
+			assertTrue(p3 ~= nil and p3.ActionText == "Descend to Floor 2", "Floor 3 -> Floor 2 prompt")
+		end
+	)
+
+	test(
+		"V30-193: RC9-04 DescendPad_2 & DescendPad_3 teleport player cleanly to lower floor without pedestal overlap",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			local s = iso.game:GetService("ServerScriptService").Server.Services
+			local ds = iso.require(s.DataService)
+			local wb = iso.require(s.WorldBuilder)
+			local bs = iso.require(s.BaseService)
+			ds.Init(true)
+			wb.Build(function() end)
+			bs.Init(wb.GetPlotAnchors())
+			local owner = iso.addMockPlayer(95002, "LiftRider")
+			local prof = ds.LoadPlayerProfile(owner)
+			prof.Data.Upgrades.FloorLevel = 3
+			bs.AssignPlot(owner)
+			bs.RebuildBaseVisual(owner.UserId)
+			local rt = bs.GetBase(owner.UserId)
+			local d2: any = rt.Model:FindFirstChild("DescendPad_2")
+			local j2: any = rt.Model:FindFirstChild("JumpPad_2")
+			assertTrue(d2 ~= nil and j2 ~= nil, "both lift pads exist on Floor 2")
+			local sep = (d2.CFrame.Position - j2.CFrame.Position).Magnitude
+			assertTrue(sep >= 14, `DescendPad separated cleanly from JumpPad ({sep} studs)`)
+		end
+	)
+
+	test(
+		"V30-194: RC9-05 DataService.FlushAllOnShutdown flushes 8 active player profiles cleanly with zero leaks",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			local s = iso.game:GetService("ServerScriptService").Server.Services
+			local ds = iso.require(s.DataService)
+			ds.Init(true)
+			for i = 1, 8 do
+				local p = iso.addMockPlayer(96000 + i, `ShutdownP{i}`)
+				local prof = ds.LoadPlayerProfile(p)
+				assertTrue(prof ~= nil, `loaded player {i}`)
+				prof.Data.Energy = 1000 * i
+			end
+			local done, total = ds.FlushAllOnShutdown(10)
+			assertEq(done, 8, "all 8 profiles flushed")
+			assertEq(total, 8, "total == 8")
+			for i = 1, 8 do
+				assertEq(ds.GetData(96000 + i), nil, `profile {i} released`)
+			end
+		end
+	)
+
+	test(
+		"V30-195: RC9-05 DataService.IsProductionDataStoreHealthy reports safe Studio/mock status",
+		function()
+			local iso = MockRoblox.CreateEnvironment()
+			iso.mountSourceTree(SourceBundle)
+			local s = iso.game:GetService("ServerScriptService").Server.Services
+			local ds = iso.require(s.DataService)
+			ds.Init(true)
+			assertEq(ds.IsProductionDataStoreHealthy(), true, "Studio/mock healthy == true")
+		end
+	)
 
 	print(string.format("[V30 LAUNCH SUITE] %d passed, %d failed", passed, failed))
 	if failed > 0 then
 		for _, line in ipairs(failures) do
 			print(line)
 		end
-		error(`v3.0.0-rc8 launch suite had {failed} failure(s)`)
+		error(`v3.0.0-rc9 launch suite had {failed} failure(s)`)
 	end
 	return passed
 end

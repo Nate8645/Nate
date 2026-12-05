@@ -9,8 +9,10 @@
 	  • Settings (Audio, Mobile Low-GFX Mode, Camera Shake, Visitors, In-Game Feedback)
 ]]
 
+local GuiService = game:GetService("GuiService")
 local MarketplaceService = game:GetService("MarketplaceService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
@@ -1533,6 +1535,28 @@ function PanelsController.CyclePanel(delta: number)
 	PanelsController.Toggle(PANEL_CYCLE_ORDER[nextIdx])
 end
 
+local function setGamepadFocus(targetRoot: Instance?)
+	pcall(function()
+		if not targetRoot then
+			(GuiService :: any).SelectedObject = nil
+			return
+		end
+		if not UserInputService.GamepadEnabled then
+			return
+		end
+		for _, desc in ipairs(targetRoot:GetDescendants()) do
+			if
+				(desc:IsA("TextButton") or desc:IsA("ImageButton"))
+				and (desc :: any).Visible ~= false
+				and (desc :: any).Selectable ~= false
+			then
+				(GuiService :: any).SelectedObject = desc
+				return
+			end
+		end
+	end)
+end
+
 function PanelsController.Toggle(panelName: string)
 	if not container then
 		return
@@ -1543,6 +1567,7 @@ function PanelsController.Toggle(panelName: string)
 		if backdropRef then
 			backdropRef.Visible = false
 		end
+		setGamepadFocus(nil)
 		return
 	end
 	activePanel = panelName
@@ -1573,6 +1598,7 @@ function PanelsController.Toggle(panelName: string)
 		end
 	end
 	PanelsController.Refresh()
+	setGamepadFocus(container)
 end
 
 function PanelsController.SetSnapshot(snap: Types.ClientStateSnapshot)

@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Workspace" referent="RBX000000013855457A">
+	<Item class="Workspace" referent="RBX00000001FBDF1469">
 		<Properties>
 			<string name="Name">Workspace</string>
 			<bool name="FilteringEnabled">true</bool>
@@ -11,12 +11,12 @@
 			<int name="StreamingTargetRadius">512</int>
 			<float name="FallenPartsDestroyHeight">-250</float>
 		</Properties>
-		<Item class="Model" referent="RBX0000000285EA2BC5">
+		<Item class="Model" referent="RBX0000000253A6CB02">
 			<Properties>
 				<string name="Name">SS27_StarterSafeZone</string>
 				<token name="ModelStreamingMode">2</token>
 			</Properties>
-			<Item class="Part" referent="RBX0000000398F82672">
+			<Item class="Part" referent="RBX00000003288AD598">
 				<Properties>
 					<string name="Name">StarterSafeFloor</string>
 					<bool name="Anchored">true</bool>
@@ -53,7 +53,7 @@
 					</CoordinateFrame>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBX000000041D392624">
+			<Item class="SpawnLocation" referent="RBX000000047AA6DC99">
 				<Properties>
 					<string name="Name">StarterSpawnLocation</string>
 					<bool name="Anchored">true</bool>
@@ -94,23 +94,23 @@
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ReplicatedStorage" referent="RBX00000005642DA33C">
+	<Item class="ReplicatedStorage" referent="RBX0000000579680649">
 		<Properties>
 			<string name="Name">ReplicatedStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX000000067FF6FD90">
+		<Item class="Folder" referent="RBX000000064DD422E5">
 			<Properties>
 				<string name="Name">Shared</string>
 			</Properties>
-			<Item class="Folder" referent="RBX00000007278032B9">
+			<Item class="Folder" referent="RBX00000007B31BE986">
 				<Properties>
 					<string name="Name">Config</string>
 				</Properties>
-				<Item class="Folder" referent="RBX000000084B0C1971">
+				<Item class="Folder" referent="RBX0000000823EBC58E">
 					<Properties>
 						<string name="Name">CreaturePacks</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX00000009FDDD6072">
+					<Item class="ModuleScript" referent="RBX00000009AAEA18D8">
 						<Properties>
 							<string name="Name">Pack02_Realms</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -458,7 +458,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000AF98DC1FA">
+					<Item class="ModuleScript" referent="RBX0000000AF9B858DF">
 						<Properties>
 							<string name="Name">Pack03_Cosmos</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -810,7 +810,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000B47C34B81">
+					<Item class="ModuleScript" referent="RBX0000000BCD5BA389">
 						<Properties>
 							<string name="Name">Pack04_WavesAndSkies</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1168,7 +1168,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000CAB031CC5">
+					<Item class="ModuleScript" referent="RBX0000000C64A2AD1A">
 						<Properties>
 							<string name="Name">Pack05_CyberAndRuins</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1547,7 +1547,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000DACED5170">
+					<Item class="ModuleScript" referent="RBX0000000D55B5315D">
 						<Properties>
 							<string name="Name">Pack06_LunarAndVoid</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1928,7 +1928,7 @@ return PACK
 						</Properties>
 					</Item>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000EA38600C3">
+				<Item class="ModuleScript" referent="RBX0000000E77D00AC5">
 					<Properties>
 						<string name="Name">ArtPalette</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2313,7 +2313,7 @@ return table.freeze(ArtPalette)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000FD70F2DE9">
+				<Item class="ModuleScript" referent="RBX0000000F3A86631E">
 					<Properties>
 						<string name="Name">AudioConfig</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2671,7 +2671,7 @@ return table.freeze(SOUNDS)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000010B8410D27">
+				<Item class="ModuleScript" referent="RBX00000010B11A5632">
 					<Properties>
 						<string name="Name">CosmeticsCatalog</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3106,7 +3106,7 @@ return table.freeze(CosmeticsCatalog)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000115CEA69CF">
+				<Item class="ModuleScript" referent="RBX00000011144BC336">
 					<Properties>
 						<string name="Name">Crafting</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3395,7 +3395,7 @@ return table.freeze(Crafting)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000121BACDE0A">
+				<Item class="ModuleScript" referent="RBX000000121429D143">
 					<Properties>
 						<string name="Name">Creatures</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3957,7 +3957,7 @@ return Creatures
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000013FB9E1AD9">
+				<Item class="ModuleScript" referent="RBX0000001342432AE7">
 					<Properties>
 						<string name="Name">Events</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4562,7 +4562,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000014AAEF7426">
+				<Item class="ModuleScript" referent="RBX00000014B4A6A135">
 					<Properties>
 						<string name="Name">GrowthExperiments</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4768,7 +4768,7 @@ return table.freeze(GrowthExperiments)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000015991377C1">
+				<Item class="ModuleScript" referent="RBX0000001541D8461E">
 					<Properties>
 						<string name="Name">Localization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5507,7 +5507,7 @@ return table.freeze(Localization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001684734D30">
+				<Item class="ModuleScript" referent="RBX0000001654A2B458">
 					<Properties>
 						<string name="Name">MeshAssetCatalog</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6577,7 +6577,7 @@ return table.freeze(MeshAssetCatalog)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001733A83152">
+				<Item class="ModuleScript" referent="RBX000000173044453A">
 					<Properties>
 						<string name="Name">Monetization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7201,7 +7201,7 @@ return table.freeze(Monetization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000180A0FF44A">
+				<Item class="ModuleScript" referent="RBX0000001883B6CE17">
 					<Properties>
 						<string name="Name">Quests</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7607,7 +7607,7 @@ return table.freeze(Quests)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000191180E2FB">
+				<Item class="ModuleScript" referent="RBX00000019F3039976">
 					<Properties>
 						<string name="Name">Rarities</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7857,7 +7857,7 @@ return table.freeze(Rarities)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001A039B1460">
+				<Item class="ModuleScript" referent="RBX0000001AB68990CE">
 					<Properties>
 						<string name="Name">RetentionGoals</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8182,7 +8182,7 @@ return table.freeze(RetentionGoals)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001BD5A908C0">
+				<Item class="ModuleScript" referent="RBX0000001BCF63FF28">
 					<Properties>
 						<string name="Name">Seasons</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8289,7 +8289,7 @@ return table.freeze(Seasons)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001CB14D939A">
+				<Item class="ModuleScript" referent="RBX0000001C2CDE07EC">
 					<Properties>
 						<string name="Name">TutorialData</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9064,7 +9064,7 @@ return table.freeze(TutorialData)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001D4906792D">
+				<Item class="ModuleScript" referent="RBX0000001D289282EE">
 					<Properties>
 						<string name="Name">Upgrades</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9533,7 +9533,7 @@ return table.freeze(Upgrades)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001EFADEE00F">
+				<Item class="ModuleScript" referent="RBX0000001E292F3668">
 					<Properties>
 						<string name="Name">Worlds</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9942,11 +9942,11 @@ return table.freeze(Worlds)
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001F1E3C9FFC">
+			<Item class="Folder" referent="RBX0000001FFC154213">
 				<Properties>
 					<string name="Name">Net</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000020FB84F70C">
+				<Item class="ModuleScript" referent="RBX0000002082A1DC2F">
 					<Properties>
 						<string name="Name">Remotes</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10079,11 +10079,11 @@ return Remotes
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000213D0AD2AF">
+			<Item class="Folder" referent="RBX00000021A1BF3DE5">
 				<Properties>
 					<string name="Name">Procedural</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000022BD1562BE">
+				<Item class="ModuleScript" referent="RBX00000022BCE80E90">
 					<Properties>
 						<string name="Name">CreatureModelBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -12746,11 +12746,11 @@ return CreatureModelBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000002355BBAEF7">
+			<Item class="Folder" referent="RBX000000231072518F">
 				<Properties>
 					<string name="Name">Util</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000024BCCFC2AD">
+				<Item class="ModuleScript" referent="RBX0000002401903EE0">
 					<Properties>
 						<string name="Name">BudgetTracker</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13110,7 +13110,7 @@ return BudgetTracker
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000025E2E2698C">
+				<Item class="ModuleScript" referent="RBX000000256A2EC84D">
 					<Properties>
 						<string name="Name">EconomyCalc</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13454,7 +13454,7 @@ return EconomyCalc
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000026CAAD065F">
+				<Item class="ModuleScript" referent="RBX000000268A292A11">
 					<Properties>
 						<string name="Name">MathUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13591,7 +13591,7 @@ return MathUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000278704196B">
+				<Item class="ModuleScript" referent="RBX00000027A636B00D">
 					<Properties>
 						<string name="Name">ObjectPool</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13732,7 +13732,7 @@ return ObjectPool
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000028D6C2DDDE">
+				<Item class="ModuleScript" referent="RBX000000289ACE9957">
 					<Properties>
 						<string name="Name">Resilience</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -14198,7 +14198,7 @@ return Resilience
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000029866E296F">
+				<Item class="ModuleScript" referent="RBX000000291F434DCC">
 					<Properties>
 						<string name="Name">Sanitizer</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -14316,11 +14316,11 @@ return Sanitizer
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000002A225C8F27">
+			<Item class="Folder" referent="RBX0000002A4286A605">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000002BE9408DF6">
+				<Item class="ModuleScript" referent="RBX0000002BD36BE2DF">
 					<Properties>
 						<string name="Name">Option</string>
 						<ProtectedString name="Source"><![CDATA[-- Option
@@ -14815,7 +14815,7 @@ return (Option :: any) :: {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002C6A630E65">
+				<Item class="ModuleScript" referent="RBX0000002C47661917">
 					<Properties>
 						<string name="Name">PID</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -15016,7 +15016,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002D5A019818">
+				<Item class="ModuleScript" referent="RBX0000002DC8CFD5B8">
 					<Properties>
 						<string name="Name">Shake</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -15554,7 +15554,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002E5DBFF6A4">
+				<Item class="ModuleScript" referent="RBX0000002EE39300DC">
 					<Properties>
 						<string name="Name">Signal</string>
 						<ProtectedString name="Source"><![CDATA[-- -----------------------------------------------------------------------------
@@ -15992,7 +15992,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002FFFE88A44">
+				<Item class="ModuleScript" referent="RBX0000002F111ADD93">
 					<Properties>
 						<string name="Name">spr</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -16836,7 +16836,7 @@ return table.freeze(spr)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000030D9E0A441">
+				<Item class="ModuleScript" referent="RBX00000030E4DEC184">
 					<Properties>
 						<string name="Name">Spring</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -16939,7 +16939,7 @@ return Spring
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003179E87E51">
+				<Item class="ModuleScript" referent="RBX0000003103C440BF">
 					<Properties>
 						<string name="Name">TableUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -17883,7 +17883,7 @@ return TableUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000032CE04A745">
+				<Item class="ModuleScript" referent="RBX00000032AC32418E">
 					<Properties>
 						<string name="Name">TaskQueue</string>
 						<ProtectedString name="Source"><![CDATA[-- TaskQueue
@@ -17986,7 +17986,7 @@ return TaskQueue
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000033A5F08A00">
+				<Item class="ModuleScript" referent="RBX00000033F8E0FFD5">
 					<Properties>
 						<string name="Name">Trove</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18780,7 +18780,7 @@ return {
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBX000000342FC1474E">
+			<Item class="ModuleScript" referent="RBX0000003420A046E9">
 				<Properties>
 					<string name="Name">Constants</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -18793,7 +18793,7 @@ return {
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "3.0.0-rc8",
+	GAME_VERSION = "3.0.0-rc9",
 	RELEASE_CODENAME = "GLOBAL LAUNCH 2027",
 	RELEASE_CHANNEL = "RC2_HOTFIX",
 	DATA_SCHEMA_VERSION = 4,
@@ -19013,7 +19013,7 @@ return table.freeze(Constants)
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX000000350FEB4635">
+			<Item class="ModuleScript" referent="RBX00000035C1CA8E9F">
 				<Properties>
 					<string name="Name">Types</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -19369,11 +19369,11 @@ return {}
 				</Properties>
 			</Item>
 		</Item>
-		<Item class="Folder" referent="RBX00000036518490B0">
+		<Item class="Folder" referent="RBX00000036ABBF3759">
 			<Properties>
 				<string name="Name">UI</string>
 			</Properties>
-			<Item class="ModuleScript" referent="RBX000000379CC0F7F6">
+			<Item class="ModuleScript" referent="RBX000000373665E5A3">
 				<Properties>
 					<string name="Name">Components</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -19999,7 +19999,7 @@ return Components
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX00000038380F93F9">
+			<Item class="ModuleScript" referent="RBX00000038EA0C4E94">
 				<Properties>
 					<string name="Name">Theme</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -20091,12 +20091,12 @@ return table.freeze(Theme)
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerScriptService" referent="RBX0000003990C327B6">
+	<Item class="ServerScriptService" referent="RBX000000390BAB962F">
 		<Properties>
 			<string name="Name">ServerScriptService</string>
 			<bool name="LoadStringEnabled">false</bool>
 		</Properties>
-		<Item class="Script" referent="RBX0000003A78191ACA">
+		<Item class="Script" referent="RBX0000003A3099C57F">
 			<Properties>
 				<string name="Name">Server</string>
 				<ProtectedString name="Source"><![CDATA[--!strict
@@ -22214,11 +22214,11 @@ print(
 ]]></ProtectedString>
 				<bool name="Disabled">false</bool>
 			</Properties>
-			<Item class="Folder" referent="RBX0000003B815DCCC9">
+			<Item class="Folder" referent="RBX0000003B54E274E5">
 				<Properties>
 					<string name="Name">Services</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000003C6DE494B1">
+				<Item class="ModuleScript" referent="RBX0000003C400F7EFA">
 					<Properties>
 						<string name="Name">AnalyticsServiceWrapper</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22380,7 +22380,7 @@ return AnalyticsWrapper
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003DD4BBCB36">
+				<Item class="ModuleScript" referent="RBX0000003D6AAAF23E">
 					<Properties>
 						<string name="Name">AuditLogService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22545,7 +22545,7 @@ return AuditLogService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003EA043999C">
+				<Item class="ModuleScript" referent="RBX0000003E77932C28">
 					<Properties>
 						<string name="Name">BaseService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -23582,6 +23582,32 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 				BaseService.SafeTeleportCharacter(p, anchorCF * CFrame.new(0, targetY, -2), 1.5)
 			end)
 		end
+
+		-- Return Holo-lift pad on upper floors (f >= 2) so players can safely descend floor-by-floor!
+		if f > 1 then
+			local downPad = makePart(
+				model,
+				`DescendPad_{f}`,
+				Vector3.new(0.45, 5.2, 5.2),
+				anchorCF * CFrame.new(0, slabTop + 0.225, -10) * CFrame.Angles(0, 0, math.rad(90)),
+				neonCol,
+				accentMat(),
+				true,
+				0,
+				Enum.PartType.Cylinder,
+				false
+			)
+			local downPrompt = Instance.new("ProximityPrompt")
+			downPrompt.ActionText = `Descend to Floor {f - 1}`
+			downPrompt.ObjectText = "Holo-Lift"
+			downPrompt.HoldDuration = 0
+			downPrompt.MaxActivationDistance = 9
+			downPrompt.Parent = downPad
+			local lowerY = (f - 2) * Constants.FLOOR_HEIGHT + 4.5
+			downPrompt.Triggered:Connect(function(p: Player)
+				BaseService.SafeTeleportCharacter(p, anchorCF * CFrame.new(0, lowerY, -2), 1.5)
+			end)
+		end
 	end
 
 	-- Entrance Arch & Security Gate (resting cleanly ON TOP of FloorSlab_1 local Y = 1.0)
@@ -24565,7 +24591,7 @@ return BaseService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003F5269A6B0">
+				<Item class="ModuleScript" referent="RBX0000003F6E64806F">
 					<Properties>
 						<string name="Name">ClanService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24832,7 +24858,7 @@ return ClanService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004042F42982">
+				<Item class="ModuleScript" referent="RBX000000409550D583">
 					<Properties>
 						<string name="Name">CraftingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24977,7 +25003,7 @@ return CraftingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000041087F088D">
+				<Item class="ModuleScript" referent="RBX0000004111B2821D">
 					<Properties>
 						<string name="Name">CreatureService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26020,7 +26046,7 @@ return CreatureService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000424236C843">
+				<Item class="ModuleScript" referent="RBX00000042835CE4AF">
 					<Properties>
 						<string name="Name">CrossServerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -27235,7 +27261,7 @@ return CrossServerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000043422FB55E">
+				<Item class="ModuleScript" referent="RBX00000043BB630E88">
 					<Properties>
 						<string name="Name">DataService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -27617,11 +27643,29 @@ function DataService.Init(forceMemoryMode: boolean?)
 				end
 				return
 			else
-				warn(
-					`[DataService] ProfileStore.New failed, using session-locked memory fallback: {tostring(
-						storeOrErr
-					)}`
-				)
+				local isLiveProd = (not RunService:IsStudio())
+					and type((game :: any).PlaceId) == "number"
+					and (game :: any).PlaceId > 0
+				if isLiveProd then
+					AuditLogService.Record(
+						"DATA",
+						"CRITICAL",
+						"LIVE_PROFILESTORE_INIT_FAILED",
+						0,
+						tostring(storeOrErr)
+					)
+					warn(
+						`[DataService][CRITICAL] ProfileStore.New FAILED on live PlaceId={(game :: any).PlaceId} — refusing silent memory overwrite; inspect DataStore API quota/health! Error: {tostring(
+							storeOrErr
+						)}`
+					)
+				else
+					warn(
+						`[DataService] ProfileStore.New failed, using session-locked memory fallback: {tostring(
+							storeOrErr
+						)}`
+					)
+				end
 			end
 		else
 			warn(`[DataService] Failed to load ProfileStore vendor module: {tostring(modOrErr)}`)
@@ -27946,14 +27990,64 @@ function DataService.SaveAllActive(): number
 	return saved
 end
 
-function DataService.FlushAllOnShutdown()
+function DataService.IsProductionDataStoreHealthy(): boolean
+	local okStudio, isStudio = pcall(function()
+		return RunService:IsStudio()
+	end)
+	local placeId = (game :: any).PlaceId
+	local isLiveProd = okStudio and not isStudio and type(placeId) == "number" and placeId > 0
+	if not isLiveProd then
+		return true
+	end
+	return (not useMemoryFallback) and (profileStoreInstance ~= nil)
+end
+
+function DataService.FlushAllOnShutdown(budgetSeconds: number?): (number, number)
 	local handles: { ProfileHandle } = {}
 	for _, h in pairs(activeProfiles) do
 		table.insert(handles, h)
 	end
-	for _, h in ipairs(handles) do
-		h:EndSession()
+	local total = #handles
+	if total == 0 then
+		return 0, 0
 	end
+	local completed = 0
+	-- Fan out EndSession concurrently so 8 players save well within Roblox's hard 30s BindToClose budget!
+	if useMemoryFallback then
+		for _, h in ipairs(handles) do
+			local ok = pcall(function()
+				h:EndSession()
+			end)
+			if ok then
+				completed += 1
+			end
+		end
+		return completed, total
+	end
+
+	local remaining = total
+	for _, h in ipairs(handles) do
+		task.spawn(function()
+			local ok = pcall(function()
+				h:EndSession()
+			end)
+			if ok then
+				completed += 1
+			end
+			remaining -= 1
+		end)
+	end
+	local cap = math.clamp(budgetSeconds or 25, 1, 28)
+	local deadline = os.clock() + cap
+	while remaining > 0 and os.clock() < deadline do
+		task.wait(0.05)
+	end
+	if remaining > 0 then
+		warn(
+			`[DataService] BindToClose flush hit {cap}s budget with {remaining}/{total} profiles still flushing.`
+		)
+	end
+	return completed, total
 end
 
 function DataService.HasProcessedReceipt(data: Types.PlayerProfileData, purchaseId: string): boolean
@@ -28397,7 +28491,7 @@ return DataService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000044385C2DEC">
+				<Item class="ModuleScript" referent="RBX0000004454A75863">
 					<Properties>
 						<string name="Name">EconomyLedgerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -28768,7 +28862,7 @@ return EconomyLedgerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004590ABD16D">
+				<Item class="ModuleScript" referent="RBX00000045FE75C275">
 					<Properties>
 						<string name="Name">EventService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29635,7 +29729,7 @@ return EventService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000046335696FC">
+				<Item class="ModuleScript" referent="RBX00000046ED2FC20A">
 					<Properties>
 						<string name="Name">FeedbackService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29739,7 +29833,7 @@ return FeedbackService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000047FBD0D4E4">
+				<Item class="ModuleScript" referent="RBX000000478D974B60">
 					<Properties>
 						<string name="Name">HighlightService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29997,7 +30091,7 @@ return HighlightService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000048FBD62ACB">
+				<Item class="ModuleScript" referent="RBX00000048125D645E">
 					<Properties>
 						<string name="Name">LeaderstatsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30170,7 +30264,7 @@ return LeaderstatsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000049369BB612">
+				<Item class="ModuleScript" referent="RBX0000004912C1E0D9">
 					<Properties>
 						<string name="Name">LiveEventCampaignService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30493,7 +30587,7 @@ return LiveEventCampaignService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004A96DE5566">
+				<Item class="ModuleScript" referent="RBX0000004ABC7D35B6">
 					<Properties>
 						<string name="Name">LiveOpsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30870,7 +30964,7 @@ return LiveOpsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004BE804239D">
+				<Item class="ModuleScript" referent="RBX0000004BD930AA97">
 					<Properties>
 						<string name="Name">MatchmakingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -31392,7 +31486,7 @@ return MatchmakingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004C9DFCE74E">
+				<Item class="ModuleScript" referent="RBX0000004CD2971F42">
 					<Properties>
 						<string name="Name">MonetizationService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -32269,7 +32363,7 @@ return MonetizationService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004DACA74B96">
+				<Item class="ModuleScript" referent="RBX0000004D3A7DDB7E">
 					<Properties>
 						<string name="Name">QuestService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -32932,7 +33026,7 @@ return QuestService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004EAA7BF098">
+				<Item class="ModuleScript" referent="RBX0000004E123C9B2C">
 					<Properties>
 						<string name="Name">RaidService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -33743,7 +33837,7 @@ return RaidService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004F2C5479C6">
+				<Item class="ModuleScript" referent="RBX0000004F2F97855A">
 					<Properties>
 						<string name="Name">RetentionService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -33958,7 +34052,7 @@ return RetentionService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000005023862905">
+				<Item class="ModuleScript" referent="RBX00000050C541FD71">
 					<Properties>
 						<string name="Name">RevenueAnalyticsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -34386,7 +34480,7 @@ return RevenueAnalyticsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000518E1397FB">
+				<Item class="ModuleScript" referent="RBX000000514AEE0A68">
 					<Properties>
 						<string name="Name">SecurityService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -34927,7 +35021,7 @@ return SecurityService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000525F576322">
+				<Item class="ModuleScript" referent="RBX00000052809631DB">
 					<Properties>
 						<string name="Name">ServerHealthService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -35171,7 +35265,7 @@ return ServerHealthService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000053E4CEE6F6">
+				<Item class="ModuleScript" referent="RBX00000053D1E9BC3A">
 					<Properties>
 						<string name="Name">SocialService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -35654,7 +35748,7 @@ return SocialService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000054AD732374">
+				<Item class="ModuleScript" referent="RBX00000054D4852511">
 					<Properties>
 						<string name="Name">WorldBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -37671,7 +37765,7 @@ return WorldBuilder
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000554E657323">
+				<Item class="ModuleScript" referent="RBX00000055092BCC91">
 					<Properties>
 						<string name="Name">WorldLandmarkBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -39953,7 +40047,7 @@ return WorldLandmarkBuilder
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000005697787042">
+				<Item class="ModuleScript" referent="RBX00000056745065CA">
 					<Properties>
 						<string name="Name">WorldVisualRebuild</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -43501,11 +43595,11 @@ return WorldVisualRebuild
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000577D0D75D2">
+			<Item class="Folder" referent="RBX00000057AD86E9C3">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000058E986E47C">
+				<Item class="ModuleScript" referent="RBX00000058AC3F28EA">
 					<Properties>
 						<string name="Name">ProfileStore</string>
 						<ProtectedString name="Source"><![CDATA[--[[
@@ -45756,29 +45850,29 @@ return ProfileStore]]></ProtectedString>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerStorage" referent="RBX00000059948B5114">
+	<Item class="ServerStorage" referent="RBX00000059778FFD8E">
 		<Properties>
 			<string name="Name">ServerStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX0000005AB19DF871">
+		<Item class="Folder" referent="RBX0000005A05FB7F63">
 			<Properties>
 				<string name="Name">Templates</string>
 			</Properties>
 		</Item>
-		<Item class="Folder" referent="RBX0000005B510B454C">
+		<Item class="Folder" referent="RBX0000005B1D5E69BA">
 			<Properties>
 				<string name="Name">BackupData</string>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="StarterGui" referent="RBX0000005CD414E490">
+	<Item class="StarterGui" referent="RBX0000005C0BAB705B">
 		<Properties>
 			<string name="Name">StarterGui</string>
 			<bool name="ShowDevelopmentGui">true</bool>
 			<token name="ScreenOrientation">2</token>
 		</Properties>
 	</Item>
-	<Item class="StarterPlayer" referent="RBX0000005D2CA939AD">
+	<Item class="StarterPlayer" referent="RBX0000005DD7350923">
 		<Properties>
 			<string name="Name">StarterPlayer</string>
 			<bool name="AutoJumpEnabled">true</bool>
@@ -45791,11 +45885,11 @@ return ProfileStore]]></ProtectedString>
 			<float name="CameraMinZoomDistance">7</float>
 			<bool name="UserEmotesEnabled">true</bool>
 		</Properties>
-		<Item class="StarterPlayerScripts" referent="RBX0000005E608EDC8F">
+		<Item class="StarterPlayerScripts" referent="RBX0000005E2EA12919">
 			<Properties>
 				<string name="Name">StarterPlayerScripts</string>
 			</Properties>
-			<Item class="LocalScript" referent="RBX0000005F4B33D364">
+			<Item class="LocalScript" referent="RBX0000005F9FA4BB35">
 				<Properties>
 					<string name="Name">Client</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -46250,6 +46344,9 @@ clientStep("InputController.Init", function()
 		OnCloseModal = function()
 			return PanelsController.CloseConfirmModal()
 		end,
+		OnAttackBoss = function()
+			rAttackBoss:FireServer()
+		end,
 	})
 end)
 
@@ -46448,11 +46545,11 @@ print(
 ]]></ProtectedString>
 					<bool name="Disabled">false</bool>
 				</Properties>
-				<Item class="Folder" referent="RBX0000006078C65FC6">
+				<Item class="Folder" referent="RBX000000609CB16E0C">
 					<Properties>
 						<string name="Name">Controllers</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX000000619687F069">
+					<Item class="ModuleScript" referent="RBX00000061E412DDEA">
 						<Properties>
 							<string name="Name">AnimationController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -48722,7 +48819,7 @@ return AnimationController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006222A17994">
+					<Item class="ModuleScript" referent="RBX000000627E04312C">
 						<Properties>
 							<string name="Name">AtmosphereController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -49134,7 +49231,7 @@ return AtmosphereController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000631874C16C">
+					<Item class="ModuleScript" referent="RBX00000063B2D2A15B">
 						<Properties>
 							<string name="Name">CameraController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -49357,7 +49454,7 @@ return CameraController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006429467AFD">
+					<Item class="ModuleScript" referent="RBX00000064CED839A6">
 						<Properties>
 							<string name="Name">CaptureAndInviteController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -49542,7 +49639,7 @@ return CaptureAndInviteController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000065E72C377D">
+					<Item class="ModuleScript" referent="RBX00000065C2C5F05B">
 						<Properties>
 							<string name="Name">DevDiagnosticsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -50096,7 +50193,7 @@ return DevDiagnosticsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000066749DB31A">
+					<Item class="ModuleScript" referent="RBX00000066868D6865">
 						<Properties>
 							<string name="Name">ExpansionPanels</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -51597,7 +51694,7 @@ return ExpansionPanels
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000067ED266A6E">
+					<Item class="ModuleScript" referent="RBX00000067AEED6B30">
 						<Properties>
 							<string name="Name">HudController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -51639,6 +51736,13 @@ export type HudCallbacks = {
 
 local HudController = {}
 
+local topBarRef: Frame? = nil
+local topBarConstraintRef: UISizeConstraint? = nil
+local topLayoutRef: UIListLayout? = nil
+local energyChipRef: Frame? = nil
+local shardsChipRef: Frame? = nil
+local incomeChipRef: Frame? = nil
+local shieldChipRef: Frame? = nil
 local energyLbl: TextLabel? = nil
 local shardsLbl: TextLabel? = nil
 local incomeLbl: TextLabel? = nil
@@ -51647,6 +51751,7 @@ local vaultBtn: TextButton? = nil
 local tutorialHudBtn: TextButton? = nil
 local tutorialBadgeLbl: TextLabel? = nil
 local guideBanner: Frame? = nil
+local guideConstraintRef: UISizeConstraint? = nil
 local guideText: TextLabel? = nil
 local guideBarFill: Frame? = nil
 local goalPill: Frame? = nil
@@ -51654,18 +51759,361 @@ local goalTitleLbl: TextLabel? = nil
 local goalFill: Frame? = nil
 local statusBadgesLbl: TextLabel? = nil
 local carryPill: Frame? = nil
+local carryConstraintRef: UISizeConstraint? = nil
 local carryText: TextLabel? = nil
 local eventBanner: Frame? = nil
+local eventConstraintRef: UISizeConstraint? = nil
 local eventTitle: TextLabel? = nil
 local eventSub: TextLabel? = nil
 local bossBarBg: Frame? = nil
 local bossBarFill: Frame? = nil
 local bossFireBtn: TextButton? = nil
 local raidBanner: Frame? = nil
+local raidConstraintRef: UISizeConstraint? = nil
 local raidText: TextLabel? = nil
 local announceLbl: TextLabel? = nil
+local dockRef: Frame? = nil
+local dockConstraintRef: UISizeConstraint? = nil
 local toastStack: Frame? = nil
+local viewportConn: RBXScriptConnection? = nil
 local tutorialIsOpen = false
+
+--- Dynamically reflows every HUD region for Mobile Portrait (390x844), Mobile Landscape (844x390),
+--- Tablet, and Desktop (1280x720 / 1920x1080) with ZERO overlaps, ZERO clipping, Roblox 58px Topbar
+--- safe area clearance, and clean mobile DynamicThumbstick / JumpButton margins!
+function HudController.ApplyResponsiveLayout(vw: number, vh: number)
+	if not topBarRef then
+		return
+	end
+	local width = math.max(320, vw)
+	local height = math.max(320, vh)
+	local isPortrait = width < 600
+	local isShortLandscape = (not isPortrait) and height <= 460
+
+	if isPortrait then
+		-- Mobile Portrait (e.g. 390x844): vertical stack cleanly BELOW 58px Roblox Topbar / notch!
+		local barW = math.clamp(width - 24, 312, 460)
+		topBarRef.Size = UDim2.fromOffset(barW, 48)
+		topBarRef.Position = UDim2.new(0.5, 0, 0, 58)
+		topBarRef.AnchorPoint = Vector2.new(0.5, 0)
+		if topBarConstraintRef then
+			topBarConstraintRef.MinSize = Vector2.new(312, 46)
+			topBarConstraintRef.MaxSize = Vector2.new(460, 52)
+		end
+		if topLayoutRef then
+			topLayoutRef.Padding = UDim.new(0, 4)
+		end
+		local inner = barW - 20 - 16 -- padding (10*2) + 4 gaps * 4px
+		if energyChipRef then
+			energyChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.21), 34)
+		end
+		if shardsChipRef then
+			shardsChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.17), 34)
+		end
+		if incomeChipRef then
+			incomeChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.16), 34)
+		end
+		if shieldChipRef then
+			shieldChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.19), 34)
+		end
+		if vaultBtn then
+			vaultBtn.Size = UDim2.fromOffset(math.floor(inner * 0.27), 36)
+			vaultBtn.TextSize = 10
+		end
+		if energyLbl then
+			energyLbl.TextSize = 12
+		end
+		if shardsLbl then
+			shardsLbl.TextSize = 12
+		end
+		if incomeLbl then
+			incomeLbl.TextSize = 10
+		end
+		if shieldLbl then
+			shieldLbl.TextSize = 10
+		end
+
+		-- Row 2 (y=112..154): GoalPill (left) + TutorialHudBtn (right) with 8px gap
+		local tutW = 114
+		local goalW = math.max(176, width - 24 - tutW - 8)
+		if goalPill then
+			goalPill.Size = UDim2.fromOffset(goalW, 42)
+			goalPill.Position = UDim2.new(0, 12, 0, 112)
+		end
+		if tutorialHudBtn then
+			tutorialHudBtn.Size = UDim2.fromOffset(tutW, 42)
+			tutorialHudBtn.Position = UDim2.new(1, -12, 0, 112)
+			tutorialHudBtn.TextSize = 11
+		end
+		-- Row 3 (y=158..176): Season badge
+		if statusBadgesLbl then
+			statusBadgesLbl.Size = UDim2.fromOffset(barW, 18)
+			statusBadgesLbl.Position = UDim2.new(1, -12, 0, 158)
+		end
+		-- Row 4 (y=180..226): OnboardingGuide
+		if guideBanner then
+			guideBanner.Size = UDim2.fromOffset(barW, 46)
+			guideBanner.Position = UDim2.new(0.5, 0, 0, 180)
+		end
+		if guideConstraintRef then
+			guideConstraintRef.MinSize = Vector2.new(300, 44)
+			guideConstraintRef.MaxSize = Vector2.new(460, 48)
+		end
+		if eventBanner then
+			eventBanner.Size = UDim2.fromOffset(barW, 72)
+			eventBanner.Position = UDim2.new(0.5, 0, 0, 232)
+			eventBanner.AnchorPoint = Vector2.new(0.5, 0)
+		end
+		if eventConstraintRef then
+			eventConstraintRef.MaxSize = Vector2.new(barW, 72)
+		end
+		if raidBanner then
+			raidBanner.Size = UDim2.fromOffset(barW, 48)
+			raidBanner.Position = UDim2.new(0.5, 0, 0, 310)
+		end
+		if raidConstraintRef then
+			raidConstraintRef.MaxSize = Vector2.new(barW, 48)
+		end
+		-- ToastStack cleanly between OnboardingGuide (226) and QuickActionCluster (420+)
+		if toastStack then
+			toastStack.Size = UDim2.fromOffset(math.min(260, barW), 140)
+			toastStack.Position = UDim2.new(1, -12, 0, 232)
+			toastStack.AnchorPoint = Vector2.new(1, 0)
+		end
+		if dockRef then
+			dockRef.Size = UDim2.new(0.94, 0, 0, 62)
+			dockRef.Position = UDim2.new(0.5, 0, 1, -10)
+		end
+		if dockConstraintRef then
+			dockConstraintRef.MinSize = Vector2.new(300, 58)
+			dockConstraintRef.MaxSize = Vector2.new(460, 64)
+		end
+		if carryPill then
+			carryPill.Size = UDim2.fromOffset(barW, 36)
+			carryPill.Position = UDim2.new(0.5, 0, 1, -78)
+		end
+		if carryConstraintRef then
+			carryConstraintRef.MaxSize = Vector2.new(barW, 38)
+		end
+	elseif isShortLandscape then
+		-- Mobile Landscape (e.g. 844x390): TopBar centered strictly between Roblox left/right chrome;
+		-- BottomDock centered leaving left 0..160 (DynamicThumbstick) & right vw-150..vw (JumpButton) clear!
+		local barW = math.clamp(width - 360, 360, 520)
+		topBarRef.Size = UDim2.fromOffset(barW, 44)
+		topBarRef.Position = UDim2.new(0.5, 0, 0, 8)
+		topBarRef.AnchorPoint = Vector2.new(0.5, 0)
+		if topBarConstraintRef then
+			topBarConstraintRef.MinSize = Vector2.new(340, 42)
+			topBarConstraintRef.MaxSize = Vector2.new(520, 48)
+		end
+		if topLayoutRef then
+			topLayoutRef.Padding = UDim.new(0, 5)
+		end
+		local inner = barW - 20 - 20
+		if energyChipRef then
+			energyChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.21), 32)
+		end
+		if shardsChipRef then
+			shardsChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.17), 32)
+		end
+		if incomeChipRef then
+			incomeChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.16), 32)
+		end
+		if shieldChipRef then
+			shieldChipRef.Size = UDim2.fromOffset(math.floor(inner * 0.19), 32)
+		end
+		if vaultBtn then
+			vaultBtn.Size = UDim2.fromOffset(math.floor(inner * 0.27), 34)
+			vaultBtn.TextSize = 11
+		end
+		if energyLbl then
+			energyLbl.TextSize = 14
+		end
+		if shardsLbl then
+			shardsLbl.TextSize = 13
+		end
+		if incomeLbl then
+			incomeLbl.TextSize = 11
+		end
+		if shieldLbl then
+			shieldLbl.TextSize = 11
+		end
+
+		-- Row 2 (y=58..100): GoalPill (left), OnboardingGuide (center), TutorialHudBtn (right)
+		local goalW = 212
+		local tutW = 112
+		local guideW = math.clamp(width - goalW - tutW - 56, 220, 420)
+		if goalPill then
+			goalPill.Size = UDim2.fromOffset(goalW, 42)
+			goalPill.Position = UDim2.new(0, 12, 0, 58)
+		end
+		if guideBanner then
+			guideBanner.Size = UDim2.fromOffset(guideW, 42)
+			guideBanner.Position = UDim2.new(0, 12 + goalW + 12, 0, 58)
+			guideBanner.AnchorPoint = Vector2.new(0, 0)
+		end
+		if guideConstraintRef then
+			guideConstraintRef.MinSize = Vector2.new(220, 40)
+			guideConstraintRef.MaxSize = Vector2.new(420, 44)
+		end
+		if tutorialHudBtn then
+			tutorialHudBtn.Size = UDim2.fromOffset(tutW, 42)
+			tutorialHudBtn.Position = UDim2.new(1, -12, 0, 58)
+			tutorialHudBtn.TextSize = 11
+		end
+		if statusBadgesLbl then
+			statusBadgesLbl.Size = UDim2.fromOffset(220, 18)
+			statusBadgesLbl.Position = UDim2.new(1, -12, 0, 102)
+		end
+		if eventBanner then
+			eventBanner.Size = UDim2.fromOffset(310, 64)
+			eventBanner.Position = UDim2.new(0, 12, 0, 106)
+			eventBanner.AnchorPoint = Vector2.new(0, 0)
+		end
+		if eventConstraintRef then
+			eventConstraintRef.MaxSize = Vector2.new(310, 66)
+		end
+		if raidBanner then
+			raidBanner.Size = UDim2.fromOffset(340, 44)
+			raidBanner.Position = UDim2.new(0.5, 0, 0, 106)
+		end
+		if raidConstraintRef then
+			raidConstraintRef.MaxSize = Vector2.new(340, 46)
+		end
+		-- ToastStack tucked top-left above DynamicThumbstick (ends y=206 < vh-160=230!)
+		if toastStack then
+			toastStack.Size = UDim2.fromOffset(230, 96)
+			toastStack.Position = UDim2.new(0, 12, 0, 108)
+			toastStack.AnchorPoint = Vector2.new(0, 0)
+		end
+		-- BottomDock centered safely clear of left DynamicThumbstick (162px) & right JumpButton (146px)
+		local dockW = math.clamp(width - 332, 300, 560)
+		if dockRef then
+			dockRef.Size = UDim2.fromOffset(dockW, 56)
+			dockRef.Position = UDim2.new(0.5, 0, 1, -8)
+		end
+		if dockConstraintRef then
+			dockConstraintRef.MinSize = Vector2.new(300, 52)
+			dockConstraintRef.MaxSize = Vector2.new(560, 58)
+		end
+		if carryPill then
+			carryPill.Size = UDim2.fromOffset(math.min(340, dockW), 32)
+			carryPill.Position = UDim2.new(0.5, 0, 1, -68)
+		end
+		if carryConstraintRef then
+			carryConstraintRef.MaxSize = Vector2.new(340, 34)
+		end
+	else
+		-- Desktop & Tablet (e.g. 1280x720, 1920x1080): full sunlit spacing & below 58px Roblox Topbar!
+		local barW = math.clamp(width - 360, 420, 668)
+		topBarRef.Size = UDim2.fromOffset(barW, 56)
+		topBarRef.Position = UDim2.new(0.5, 0, 0, 12)
+		topBarRef.AnchorPoint = Vector2.new(0.5, 0)
+		if topBarConstraintRef then
+			topBarConstraintRef.MinSize = Vector2.new(320, 50)
+			topBarConstraintRef.MaxSize = Vector2.new(668, 58)
+		end
+		if topLayoutRef then
+			topLayoutRef.Padding = UDim.new(0, if barW >= 600 then 8 else 5)
+		end
+		local scale = math.min(1, barW / 632)
+		if energyChipRef then
+			energyChipRef.Size = UDim2.fromOffset(math.floor(122 * scale), 38)
+		end
+		if shardsChipRef then
+			shardsChipRef.Size = UDim2.fromOffset(math.floor(96 * scale), 38)
+		end
+		if incomeChipRef then
+			incomeChipRef.Size = UDim2.fromOffset(math.floor(92 * scale), 38)
+		end
+		if shieldChipRef then
+			shieldChipRef.Size = UDim2.fromOffset(math.floor(112 * scale), 38)
+		end
+		if vaultBtn then
+			vaultBtn.Size = UDim2.fromOffset(math.floor(138 * scale), 40)
+			vaultBtn.TextSize = 12
+		end
+		if energyLbl then
+			energyLbl.TextSize = 18
+		end
+		if shardsLbl then
+			shardsLbl.TextSize = 17
+		end
+		if incomeLbl then
+			incomeLbl.TextSize = 13
+		end
+		if shieldLbl then
+			shieldLbl.TextSize = 12
+		end
+
+		-- GoalPill sits cleanly BELOW Roblox's 58px left Topbar (Menu + Chat buttons!)
+		local isTabletNarrow = width < 1080
+		local sideRowY = if isTabletNarrow then 74 else 62
+		if goalPill then
+			goalPill.Size = UDim2.fromOffset(250, 50)
+			goalPill.Position = UDim2.new(0, 14, 0, sideRowY)
+		end
+		local tutY = if isTabletNarrow then 74 else 12
+		if tutorialHudBtn then
+			tutorialHudBtn.Size = UDim2.fromOffset(if UserInputService.TouchEnabled then 116 else 156, 48)
+			tutorialHudBtn.Position = UDim2.new(1, -14, 0, tutY)
+			tutorialHudBtn.TextSize = 12
+		end
+		if statusBadgesLbl then
+			statusBadgesLbl.Size = UDim2.fromOffset(270, 20)
+			statusBadgesLbl.Position = UDim2.new(1, -14, 0, tutY + 52)
+		end
+		local guideY = if isTabletNarrow then 152 else 76
+		if guideBanner then
+			guideBanner.Size = UDim2.new(if isTabletNarrow then 0.56 else 0.46, 0, 0, 44)
+			guideBanner.Position = UDim2.new(0.5, 0, 0, guideY)
+			guideBanner.AnchorPoint = Vector2.new(0.5, 0)
+		end
+		if guideConstraintRef then
+			guideConstraintRef.MinSize = Vector2.new(290, 42)
+			guideConstraintRef.MaxSize = Vector2.new(580, 46)
+		end
+		if eventBanner then
+			eventBanner.Size = UDim2.new(0.92, 0, 0, 76)
+			eventBanner.Position = UDim2.new(0, 14, 0, if isTabletNarrow then 204 else 122)
+			eventBanner.AnchorPoint = Vector2.new(0, 0)
+		end
+		if eventConstraintRef then
+			eventConstraintRef.MaxSize = Vector2.new(420, 76)
+		end
+		if raidBanner then
+			raidBanner.Size = UDim2.new(0.92, 0, 0, 52)
+			raidBanner.Position = UDim2.new(0.5, 0, 0, if isTabletNarrow then 206 else 128)
+		end
+		if raidConstraintRef then
+			raidConstraintRef.MaxSize = Vector2.new(520, 52)
+		end
+		-- Cap ToastStack height strictly ABOVE QuickActionCluster (starts around height*0.58 - 98)
+		local clusterTop = math.floor(height * 0.58 - 108)
+		local toastTop = if isTabletNarrow then 204 else (tutY + 78)
+		local toastH = math.clamp(clusterTop - toastTop - 8, 96, 240)
+		if toastStack then
+			toastStack.Size = UDim2.fromOffset(290, toastH)
+			toastStack.Position = UDim2.new(1, -14, 0, toastTop)
+			toastStack.AnchorPoint = Vector2.new(1, 0)
+		end
+		if dockRef then
+			dockRef.Size = UDim2.new(0.94, 0, 0, 64)
+			dockRef.Position = UDim2.new(0.5, 0, 1, -10)
+		end
+		if dockConstraintRef then
+			dockConstraintRef.MinSize = Vector2.new(310, 62)
+			dockConstraintRef.MaxSize = Vector2.new(1020, 66)
+		end
+		if carryPill then
+			carryPill.Size = UDim2.new(0.92, 0, 0, 38)
+			carryPill.Position = UDim2.new(0.5, 0, 1, -86)
+		end
+		if carryConstraintRef then
+			carryConstraintRef.MaxSize = Vector2.new(440, 38)
+		end
+	end
+end
 
 function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	-- v3.0.0-rc3.1: Redesigned sunlit pill-chip Top Resource Bar (clean visual hierarchy + phone-safe!)
@@ -51680,10 +52128,12 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = parentGui,
 	})
 	topBar:SetAttribute("HudVersion", "rc3.1")
+	topBarRef = topBar
 	local topConstraint = Instance.new("UISizeConstraint")
 	topConstraint.MinSize = Vector2.new(320, 50)
 	topConstraint.MaxSize = Vector2.new(668, 58)
 	topConstraint.Parent = topBar
+	topBarConstraintRef = topConstraint
 	Components.AddPadding(topBar, 10, 6)
 
 	local topLayout = Instance.new("UIListLayout")
@@ -51692,6 +52142,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	topLayout.VerticalAlignment = Enum.VerticalAlignment.Center
 	topLayout.Padding = UDim.new(0, 8)
 	topLayout.Parent = topBar
+	topLayoutRef = topLayout
 
 	local function makeStatChip(chipName: string, width: number, strokeCol: Color3, bgCol: Color3): Frame
 		local chip = Instance.new("Frame")
@@ -51707,6 +52158,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	end
 
 	local energyChip = makeStatChip("EnergyChip", 122, Theme.Colors.AccentGold, Color3.fromRGB(58, 46, 22))
+	energyChipRef = energyChip
 	energyLbl = Components.MakeLabel({
 		Name = "Energy",
 		Text = "⚡ 0",
@@ -51718,6 +52170,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = energyChip,
 	})
 	local shardsChip = makeStatChip("ShardsChip", 96, Theme.Colors.AccentCyan, Color3.fromRGB(22, 48, 68))
+	shardsChipRef = shardsChip
 	shardsLbl = Components.MakeLabel({
 		Name = "Shards",
 		Text = "💎 0",
@@ -51729,6 +52182,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = shardsChip,
 	})
 	local incomeChip = makeStatChip("IncomeChip", 92, Theme.Colors.AccentEmerald, Color3.fromRGB(20, 52, 42))
+	incomeChipRef = incomeChip
 	incomeLbl = Components.MakeLabel({
 		Name = "Income",
 		Text = "+0/s",
@@ -51740,6 +52194,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = incomeChip,
 	})
 	local shieldChip = makeStatChip("ShieldChip", 112, Theme.Colors.AccentCyan, Color3.fromRGB(26, 40, 68))
+	shieldChipRef = shieldChip
 	shieldLbl = Components.MakeLabel({
 		Name = "ShieldStatus",
 		Text = "🛡 READY",
@@ -51818,9 +52273,10 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = parentGui,
 	})
 	local guideConstraint = Instance.new("UISizeConstraint")
-	guideConstraint.MinSize = Vector2.new(290, 40)
-	guideConstraint.MaxSize = Vector2.new(580, 44)
+	guideConstraint.MinSize = Vector2.new(290, 42)
+	guideConstraint.MaxSize = Vector2.new(580, 46)
 	guideConstraint.Parent = guideBanner
+	guideConstraintRef = guideConstraint
 	guideText = Components.MakeLabel({
 		Name = "GuideStepText",
 		Text = QuestsConfig.TutorialSteps[1].Hint,
@@ -51840,7 +52296,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	Components.MakeNeonButton({
 		Name = "OpenTutGuideBtn",
 		Text = "GUIDE [H]",
-		Size = UDim2.fromOffset(76, 28),
+		Size = UDim2.fromOffset(76, 36),
 		Position = UDim2.new(1, -68, 0.5, 0),
 		AnchorPoint = Vector2.new(1, 0.5),
 		Color = Theme.Colors.AccentGold,
@@ -51857,7 +52313,7 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	Components.MakeNeonButton({
 		Name = "SkipTutBtn",
 		Text = "SKIP",
-		Size = UDim2.fromOffset(54, 28),
+		Size = UDim2.fromOffset(54, 36),
 		Position = UDim2.new(1, -8, 0.5, 0),
 		AnchorPoint = Vector2.new(1, 0.5),
 		Color = Theme.Colors.AccentMuted,
@@ -51922,8 +52378,9 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	})
 	local evConstraint = Instance.new("UISizeConstraint")
 	evConstraint.MaxSize = Vector2.new(420, 76)
-	evConstraint.MinSize = Vector2.new(240, 68)
+	evConstraint.MinSize = Vector2.new(240, 62)
 	evConstraint.Parent = evPanel
+	eventConstraintRef = evConstraint
 	evPanel.Visible = false
 	Components.AddPadding(evPanel, 12, 8)
 	eventBanner = evPanel
@@ -51980,8 +52437,9 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	})
 	local rConstraint = Instance.new("UISizeConstraint")
 	rConstraint.MaxSize = Vector2.new(520, 52)
-	rConstraint.MinSize = Vector2.new(260, 48)
+	rConstraint.MinSize = Vector2.new(260, 44)
 	rConstraint.Parent = rPanel
+	raidConstraintRef = rConstraint
 	rPanel.Visible = false
 	Components.AddPadding(rPanel, 14, 6)
 	raidBanner = rPanel
@@ -52009,16 +52467,21 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		end,
 	})
 
-	-- 5. Carrying Indicator Pill above bottom dock
+	-- 5. Carrying Indicator Pill above bottom dock (responsive for 390x844 mobile portrait!)
 	carryPill = Components.MakeGlassPanel({
 		Name = "CarryPill",
-		Size = UDim2.fromOffset(440, 38),
+		Size = UDim2.new(0.92, 0, 0, 38),
 		Position = UDim2.new(0.5, 0, 1, -86),
 		AnchorPoint = Vector2.new(0.5, 1),
 		StrokeColor = Theme.Colors.StrokeSuccess,
 		Radius = Theme.Radii.Pill,
 		Parent = parentGui,
 	})
+	local cConstraint = Instance.new("UISizeConstraint")
+	cConstraint.MinSize = Vector2.new(240, 32)
+	cConstraint.MaxSize = Vector2.new(440, 38)
+	cConstraint.Parent = carryPill
+	carryConstraintRef = cConstraint
 	carryPill.Visible = false
 	carryText = Components.MakeLabel({
 		Text = "",
@@ -52056,9 +52519,11 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = parentGui,
 	})
 	local dockConstraint = Instance.new("UISizeConstraint")
-	dockConstraint.MinSize = Vector2.new(310, 62)
+	dockConstraint.MinSize = Vector2.new(300, 52)
 	dockConstraint.MaxSize = Vector2.new(1020, 66)
 	dockConstraint.Parent = dock
+	dockRef = dock
+	dockConstraintRef = dockConstraint
 	Components.AddPadding(dock, 8, 6)
 
 	local dockScroll = Instance.new("ScrollingFrame")
@@ -52129,6 +52594,34 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 	sLayout.VerticalAlignment = Enum.VerticalAlignment.Top
 	sLayout.Parent = stack
 	toastStack = stack
+
+	-- Apply initial viewport-aware layout + track live screen rotations / window resizes
+	if viewportConn then
+		pcall(function()
+			viewportConn:Disconnect()
+		end)
+		viewportConn = nil
+	end
+	local cam = workspace.CurrentCamera
+	local initVp = if cam
+			and cam.ViewportSize
+			and cam.ViewportSize.X > 0
+		then cam.ViewportSize
+		else Vector2.new(1280, 720)
+	HudController.ApplyResponsiveLayout(initVp.X, initVp.Y)
+	if cam and type((cam :: any).GetPropertyChangedSignal) == "function" then
+		local okConn, conn = pcall(function()
+			return cam:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+				local vp = cam.ViewportSize
+				if vp and vp.X > 0 and vp.Y > 0 then
+					HudController.ApplyResponsiveLayout(vp.X, vp.Y)
+				end
+			end)
+		end)
+		if okConn and conn then
+			viewportConn = conn
+		end
+	end
 end
 
 function HudController.GetTutorialButton(): TextButton?
@@ -52363,7 +52856,7 @@ return HudController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000068B8DF6A69">
+					<Item class="ModuleScript" referent="RBX00000068927CDD4F">
 						<Properties>
 							<string name="Name">InputController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -52395,6 +52888,7 @@ export type InputActions = {
 	OnCyclePanel: ((delta: number) -> ())?,
 	IsPanelOpen: (() -> boolean)?,
 	OnCloseModal: (() -> boolean)?,
+	OnAttackBoss: (() -> ())?,
 }
 
 local PANEL_HOTKEYS: { [any]: string } = {
@@ -52425,6 +52919,50 @@ function InputController.GetPanelHotkeyCount(): number
 		n += 1
 	end
 	return n
+end
+
+local clusterRef: Frame? = nil
+local clusterLayoutRef: UIListLayout? = nil
+local quickBtnsRef: { TextButton } = {}
+local gpHintRef: TextLabel? = nil
+local inputViewportConn: RBXScriptConnection? = nil
+
+--- Keeps QuickActionCluster ergonomically clear of BottomDock, ToastStack, and Roblox's
+--- bottom-right JumpButton thumbzone on both Mobile Portrait (390x844) & Landscape (844x390)!
+function InputController.ApplyResponsiveLayout(vw: number, vh: number)
+	if not clusterRef or not clusterLayoutRef then
+		return
+	end
+	local isTouch = UserInputService.TouchEnabled
+	local isPortrait = vw < 600
+	local isShortLandscape = (not isPortrait) and vh <= 460
+	if isShortLandscape then
+		-- Compact horizontal row safely above bottom-right JumpButton (y=130..178)
+		clusterLayoutRef.FillDirection = Enum.FillDirection.Horizontal
+		clusterLayoutRef.Padding = UDim.new(0, 6)
+		clusterRef.AnchorPoint = Vector2.new(1, 0)
+		clusterRef.Position = UDim2.new(1, -12, 0, 128)
+		clusterRef.Size = UDim2.fromOffset(216, 48)
+		for _, b in ipairs(quickBtnsRef) do
+			b.Size = UDim2.fromOffset(68, 44)
+		end
+		if gpHintRef then
+			gpHintRef.Visible = false
+		end
+	else
+		local btnSize = if isTouch then 56 else 48
+		clusterLayoutRef.FillDirection = Enum.FillDirection.Vertical
+		clusterLayoutRef.Padding = UDim.new(0, 8)
+		clusterRef.AnchorPoint = Vector2.new(1, 0.5)
+		clusterRef.Position = UDim2.new(1, -12, if isPortrait then 0.61 else 0.58, 0)
+		clusterRef.Size = UDim2.fromOffset(btnSize + 20, (btnSize + 8) * 3 + 22)
+		for _, b in ipairs(quickBtnsRef) do
+			b.Size = UDim2.fromOffset(btnSize + 20, btnSize)
+		end
+		if gpHintRef then
+			gpHintRef.Visible = (lastScheme == "Gamepad")
+		end
+	end
 end
 
 function InputController.Init(parentGui: ScreenGui, actions: InputActions)
@@ -52485,8 +53023,8 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 	-- Gamepad hint bar (auto-visible when controller connected!)
 	local gpHint = Components.MakeLabel({
 		Name = "GamepadHint",
-		Text = "🎮 LB/RB Tabs • Select Guide • B Close • X Vault",
-		Size = UDim2.fromOffset(220, 18),
+		Text = "🎮 LB/RB Tabs • R2 Boss • B Close • X Vault • Y Shield",
+		Size = UDim2.fromOffset(240, 18),
 		Font = Theme.Fonts.Body,
 		TextSize = 10,
 		Color = Theme.Colors.AccentCyan,
@@ -52494,6 +53032,38 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 		Parent = cluster,
 	})
 	gpHint.Visible = isGamepad
+
+	clusterRef = cluster
+	clusterLayoutRef = layout
+	quickBtnsRef = { btnDash, btnShield, btnHome }
+	gpHintRef = gpHint
+
+	if inputViewportConn then
+		pcall(function()
+			inputViewportConn:Disconnect()
+		end)
+		inputViewportConn = nil
+	end
+	local cam = workspace.CurrentCamera
+	local initVp = if cam
+			and cam.ViewportSize
+			and cam.ViewportSize.X > 0
+		then cam.ViewportSize
+		else Vector2.new(1280, 720)
+	InputController.ApplyResponsiveLayout(initVp.X, initVp.Y)
+	if cam and type((cam :: any).GetPropertyChangedSignal) == "function" then
+		local okConn, conn = pcall(function()
+			return cam:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+				local vp = cam.ViewportSize
+				if vp and vp.X > 0 and vp.Y > 0 then
+					InputController.ApplyResponsiveLayout(vp.X, vp.Y)
+				end
+			end)
+		end)
+		if okConn and conn then
+			inputViewportConn = conn
+		end
+	end
 
 	local function refreshGlyphs(scheme: string)
 		lastScheme = scheme
@@ -52557,13 +53127,31 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 			return
 		end
 
+		-- Allow cycling open panel tabs via LB / RB even while a controller button has UI focus
+		if kc == Enum.KeyCode.ButtonL1 and actions.IsPanelOpen and actions.IsPanelOpen() then
+			if actions.OnCyclePanel then
+				actions.OnCyclePanel(-1)
+			end
+			return
+		end
+		if kc == Enum.KeyCode.ButtonR1 and actions.IsPanelOpen and actions.IsPanelOpen() then
+			if actions.OnCyclePanel then
+				actions.OnCyclePanel(1)
+			end
+			return
+		end
+
 		if gameProcessed then
 			return
 		end
 
-		if kc == Enum.KeyCode.H or kc == Enum.KeyCode.ButtonSelect then
+		if kc == Enum.KeyCode.H or kc == Enum.KeyCode.ButtonL3 or kc == Enum.KeyCode.ButtonSelect then
 			if actions.OnToggleTutorial then
 				actions.OnToggleTutorial()
+			end
+		elseif kc == Enum.KeyCode.ButtonR2 then
+			if actions.OnAttackBoss then
+				actions.OnAttackBoss()
 			end
 		elseif kc == Enum.KeyCode.Q or kc == Enum.KeyCode.ButtonL2 then
 			actions.OnDash()
@@ -52597,7 +53185,7 @@ return InputController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006961C328EB">
+					<Item class="ModuleScript" referent="RBX000000691805212E">
 						<Properties>
 							<string name="Name">PanelsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -52611,8 +53199,10 @@ return InputController
 	  • Settings (Audio, Mobile Low-GFX Mode, Camera Shake, Visitors, In-Game Feedback)
 ]]
 
+local GuiService = game:GetService("GuiService")
 local MarketplaceService = game:GetService("MarketplaceService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
@@ -54135,6 +54725,28 @@ function PanelsController.CyclePanel(delta: number)
 	PanelsController.Toggle(PANEL_CYCLE_ORDER[nextIdx])
 end
 
+local function setGamepadFocus(targetRoot: Instance?)
+	pcall(function()
+		if not targetRoot then
+			(GuiService :: any).SelectedObject = nil
+			return
+		end
+		if not UserInputService.GamepadEnabled then
+			return
+		end
+		for _, desc in ipairs(targetRoot:GetDescendants()) do
+			if
+				(desc:IsA("TextButton") or desc:IsA("ImageButton"))
+				and (desc :: any).Visible ~= false
+				and (desc :: any).Selectable ~= false
+			then
+				(GuiService :: any).SelectedObject = desc
+				return
+			end
+		end
+	end)
+end
+
 function PanelsController.Toggle(panelName: string)
 	if not container then
 		return
@@ -54145,6 +54757,7 @@ function PanelsController.Toggle(panelName: string)
 		if backdropRef then
 			backdropRef.Visible = false
 		end
+		setGamepadFocus(nil)
 		return
 	end
 	activePanel = panelName
@@ -54175,6 +54788,7 @@ function PanelsController.Toggle(panelName: string)
 		end
 	end
 	PanelsController.Refresh()
+	setGamepadFocus(container)
 end
 
 function PanelsController.SetSnapshot(snap: Types.ClientStateSnapshot)
@@ -54312,7 +54926,7 @@ return PanelsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006ACFE13698">
+					<Item class="ModuleScript" referent="RBX0000006ACB14268B">
 						<Properties>
 							<string name="Name">SoundController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -54566,7 +55180,7 @@ return SoundController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006B92DD9100">
+					<Item class="ModuleScript" referent="RBX0000006B48096B24">
 						<Properties>
 							<string name="Name">TutorialController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -54586,6 +55200,7 @@ return SoundController
 ]]
 
 local CollectionService = game:GetService("CollectionService")
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -55575,6 +56190,20 @@ function TutorialController.Open(initialTab: TabKind?)
 		cbs.OnOpenChanged(true)
 	end
 	TutorialController.Refresh()
+	pcall(function()
+		if UserInputService.GamepadEnabled and overlay then
+			for _, desc in ipairs(overlay:GetDescendants()) do
+				if
+					(desc:IsA("TextButton") or desc:IsA("ImageButton"))
+					and (desc :: any).Visible ~= false
+					and (desc :: any).Selectable ~= false
+				then
+					(GuiService :: any).SelectedObject = desc
+					return
+				end
+			end
+		end
+	end)
 end
 
 function TutorialController.Close()
@@ -55586,6 +56215,9 @@ function TutorialController.Close()
 	end
 	isOpen = false
 	overlay.Visible = false
+	pcall(function()
+		(GuiService :: any).SelectedObject = nil
+	end)
 	if cbs.OnOpenChanged then
 		cbs.OnOpenChanged(false)
 	end
@@ -55949,7 +56581,7 @@ return TutorialController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006C77D15EBE">
+					<Item class="ModuleScript" referent="RBX0000006C9A741A5D">
 						<Properties>
 							<string name="Name">VisualEffectsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -57064,7 +57696,7 @@ return VisualEffectsController
 			</Item>
 		</Item>
 	</Item>
-	<Item class="Lighting" referent="RBX0000006D34A00F2C">
+	<Item class="Lighting" referent="RBX0000006D33484BB0">
 		<Properties>
 			<string name="Name">Lighting</string>
 			<Color3 name="Ambient">
@@ -57097,14 +57729,14 @@ return VisualEffectsController
 			<token name="Technology">3</token>
 		</Properties>
 	</Item>
-	<Item class="SoundService" referent="RBX0000006E681A35FD">
+	<Item class="SoundService" referent="RBX0000006E03E191F8">
 		<Properties>
 			<string name="Name">SoundService</string>
 			<bool name="RespectFilteringEnabled">true</bool>
 			<token name="AmbientReverb">0</token>
 		</Properties>
 	</Item>
-	<Item class="HttpService" referent="RBX0000006FE5D9F571">
+	<Item class="HttpService" referent="RBX0000006F6A82ADA6">
 		<Properties>
 			<string name="Name">HttpService</string>
 			<bool name="HttpEnabled">false</bool>

@@ -450,6 +450,9 @@ clientStep("InputController.Init", function()
 		OnCloseModal = function()
 			return PanelsController.CloseConfirmModal()
 		end,
+		OnAttackBoss = function()
+			rAttackBoss:FireServer()
+		end,
 	})
 end)
 

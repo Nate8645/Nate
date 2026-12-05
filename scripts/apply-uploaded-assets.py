@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 apply-uploaded-assets.py
-STEAL & SURVIVE 2027 (v3.0.0-rc8) — Safely injects genuine uploaded `rbxassetid://<digits>`
+STEAL & SURVIVE 2027 (v3.0.0-rc9) — Safely injects genuine uploaded `rbxassetid://<digits>`
 IDs from `uploaded-asset-ids.json` into:
   • `src/shared/Config/AudioConfig.luau`       (36 WAV sound keys)
   • `src/shared/Config/MeshAssetCatalog.luau`  (100 creature GLBs, 24 env GLBs, 20 PBR PNG maps)

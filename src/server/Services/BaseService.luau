@@ -1032,6 +1032,32 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 				BaseService.SafeTeleportCharacter(p, anchorCF * CFrame.new(0, targetY, -2), 1.5)
 			end)
 		end
+
+		-- Return Holo-lift pad on upper floors (f >= 2) so players can safely descend floor-by-floor!
+		if f > 1 then
+			local downPad = makePart(
+				model,
+				`DescendPad_{f}`,
+				Vector3.new(0.45, 5.2, 5.2),
+				anchorCF * CFrame.new(0, slabTop + 0.225, -10) * CFrame.Angles(0, 0, math.rad(90)),
+				neonCol,
+				accentMat(),
+				true,
+				0,
+				Enum.PartType.Cylinder,
+				false
+			)
+			local downPrompt = Instance.new("ProximityPrompt")
+			downPrompt.ActionText = `Descend to Floor {f - 1}`
+			downPrompt.ObjectText = "Holo-Lift"
+			downPrompt.HoldDuration = 0
+			downPrompt.MaxActivationDistance = 9
+			downPrompt.Parent = downPad
+			local lowerY = (f - 2) * Constants.FLOOR_HEIGHT + 4.5
+			downPrompt.Triggered:Connect(function(p: Player)
+				BaseService.SafeTeleportCharacter(p, anchorCF * CFrame.new(0, lowerY, -2), 1.5)
+			end)
+		end
 	end
 
 	-- Entrance Arch & Security Gate (resting cleanly ON TOP of FloorSlab_1 local Y = 1.0)

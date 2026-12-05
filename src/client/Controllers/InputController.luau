@@ -27,6 +27,7 @@ export type InputActions = {
 	OnCyclePanel: ((delta: number) -> ())?,
 	IsPanelOpen: (() -> boolean)?,
 	OnCloseModal: (() -> boolean)?,
+	OnAttackBoss: (() -> ())?,
 }
 
 local PANEL_HOTKEYS: { [any]: string } = {
@@ -57,6 +58,50 @@ function InputController.GetPanelHotkeyCount(): number
 		n += 1
 	end
 	return n
+end
+
+local clusterRef: Frame? = nil
+local clusterLayoutRef: UIListLayout? = nil
+local quickBtnsRef: { TextButton } = {}
+local gpHintRef: TextLabel? = nil
+local inputViewportConn: RBXScriptConnection? = nil
+
+--- Keeps QuickActionCluster ergonomically clear of BottomDock, ToastStack, and Roblox's
+--- bottom-right JumpButton thumbzone on both Mobile Portrait (390x844) & Landscape (844x390)!
+function InputController.ApplyResponsiveLayout(vw: number, vh: number)
+	if not clusterRef or not clusterLayoutRef then
+		return
+	end
+	local isTouch = UserInputService.TouchEnabled
+	local isPortrait = vw < 600
+	local isShortLandscape = (not isPortrait) and vh <= 460
+	if isShortLandscape then
+		-- Compact horizontal row safely above bottom-right JumpButton (y=130..178)
+		clusterLayoutRef.FillDirection = Enum.FillDirection.Horizontal
+		clusterLayoutRef.Padding = UDim.new(0, 6)
+		clusterRef.AnchorPoint = Vector2.new(1, 0)
+		clusterRef.Position = UDim2.new(1, -12, 0, 128)
+		clusterRef.Size = UDim2.fromOffset(216, 48)
+		for _, b in ipairs(quickBtnsRef) do
+			b.Size = UDim2.fromOffset(68, 44)
+		end
+		if gpHintRef then
+			gpHintRef.Visible = false
+		end
+	else
+		local btnSize = if isTouch then 56 else 48
+		clusterLayoutRef.FillDirection = Enum.FillDirection.Vertical
+		clusterLayoutRef.Padding = UDim.new(0, 8)
+		clusterRef.AnchorPoint = Vector2.new(1, 0.5)
+		clusterRef.Position = UDim2.new(1, -12, if isPortrait then 0.61 else 0.58, 0)
+		clusterRef.Size = UDim2.fromOffset(btnSize + 20, (btnSize + 8) * 3 + 22)
+		for _, b in ipairs(quickBtnsRef) do
+			b.Size = UDim2.fromOffset(btnSize + 20, btnSize)
+		end
+		if gpHintRef then
+			gpHintRef.Visible = (lastScheme == "Gamepad")
+		end
+	end
 end
 
 function InputController.Init(parentGui: ScreenGui, actions: InputActions)
@@ -117,8 +162,8 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 	-- Gamepad hint bar (auto-visible when controller connected!)
 	local gpHint = Components.MakeLabel({
 		Name = "GamepadHint",
-		Text = "🎮 LB/RB Tabs • Select Guide • B Close • X Vault",
-		Size = UDim2.fromOffset(220, 18),
+		Text = "🎮 LB/RB Tabs • R2 Boss • B Close • X Vault • Y Shield",
+		Size = UDim2.fromOffset(240, 18),
 		Font = Theme.Fonts.Body,
 		TextSize = 10,
 		Color = Theme.Colors.AccentCyan,
@@ -126,6 +171,38 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 		Parent = cluster,
 	})
 	gpHint.Visible = isGamepad
+
+	clusterRef = cluster
+	clusterLayoutRef = layout
+	quickBtnsRef = { btnDash, btnShield, btnHome }
+	gpHintRef = gpHint
+
+	if inputViewportConn then
+		pcall(function()
+			inputViewportConn:Disconnect()
+		end)
+		inputViewportConn = nil
+	end
+	local cam = workspace.CurrentCamera
+	local initVp = if cam
+			and cam.ViewportSize
+			and cam.ViewportSize.X > 0
+		then cam.ViewportSize
+		else Vector2.new(1280, 720)
+	InputController.ApplyResponsiveLayout(initVp.X, initVp.Y)
+	if cam and type((cam :: any).GetPropertyChangedSignal) == "function" then
+		local okConn, conn = pcall(function()
+			return cam:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+				local vp = cam.ViewportSize
+				if vp and vp.X > 0 and vp.Y > 0 then
+					InputController.ApplyResponsiveLayout(vp.X, vp.Y)
+				end
+			end)
+		end)
+		if okConn and conn then
+			inputViewportConn = conn
+		end
+	end
 
 	local function refreshGlyphs(scheme: string)
 		lastScheme = scheme
@@ -189,13 +266,31 @@ function InputController.Init(parentGui: ScreenGui, actions: InputActions)
 			return
 		end
 
+		-- Allow cycling open panel tabs via LB / RB even while a controller button has UI focus
+		if kc == Enum.KeyCode.ButtonL1 and actions.IsPanelOpen and actions.IsPanelOpen() then
+			if actions.OnCyclePanel then
+				actions.OnCyclePanel(-1)
+			end
+			return
+		end
+		if kc == Enum.KeyCode.ButtonR1 and actions.IsPanelOpen and actions.IsPanelOpen() then
+			if actions.OnCyclePanel then
+				actions.OnCyclePanel(1)
+			end
+			return
+		end
+
 		if gameProcessed then
 			return
 		end
 
-		if kc == Enum.KeyCode.H or kc == Enum.KeyCode.ButtonSelect then
+		if kc == Enum.KeyCode.H or kc == Enum.KeyCode.ButtonL3 or kc == Enum.KeyCode.ButtonSelect then
 			if actions.OnToggleTutorial then
 				actions.OnToggleTutorial()
+			end
+		elseif kc == Enum.KeyCode.ButtonR2 then
+			if actions.OnAttackBoss then
+				actions.OnAttackBoss()
 			end
 		elseif kc == Enum.KeyCode.Q or kc == Enum.KeyCode.ButtonL2 then
 			actions.OnDash()

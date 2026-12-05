@@ -377,11 +377,29 @@ function DataService.Init(forceMemoryMode: boolean?)
 				end
 				return
 			else
-				warn(
-					`[DataService] ProfileStore.New failed, using session-locked memory fallback: {tostring(
-						storeOrErr
-					)}`
-				)
+				local isLiveProd = (not RunService:IsStudio())
+					and type((game :: any).PlaceId) == "number"
+					and (game :: any).PlaceId > 0
+				if isLiveProd then
+					AuditLogService.Record(
+						"DATA",
+						"CRITICAL",
+						"LIVE_PROFILESTORE_INIT_FAILED",
+						0,
+						tostring(storeOrErr)
+					)
+					warn(
+						`[DataService][CRITICAL] ProfileStore.New FAILED on live PlaceId={(game :: any).PlaceId} — refusing silent memory overwrite; inspect DataStore API quota/health! Error: {tostring(
+							storeOrErr
+						)}`
+					)
+				else
+					warn(
+						`[DataService] ProfileStore.New failed, using session-locked memory fallback: {tostring(
+							storeOrErr
+						)}`
+					)
+				end
 			end
 		else
 			warn(`[DataService] Failed to load ProfileStore vendor module: {tostring(modOrErr)}`)
@@ -706,14 +724,64 @@ function DataService.SaveAllActive(): number
 	return saved
 end
 
-function DataService.FlushAllOnShutdown()
+function DataService.IsProductionDataStoreHealthy(): boolean
+	local okStudio, isStudio = pcall(function()
+		return RunService:IsStudio()
+	end)
+	local placeId = (game :: any).PlaceId
+	local isLiveProd = okStudio and not isStudio and type(placeId) == "number" and placeId > 0
+	if not isLiveProd then
+		return true
+	end
+	return (not useMemoryFallback) and (profileStoreInstance ~= nil)
+end
+
+function DataService.FlushAllOnShutdown(budgetSeconds: number?): (number, number)
 	local handles: { ProfileHandle } = {}
 	for _, h in pairs(activeProfiles) do
 		table.insert(handles, h)
 	end
-	for _, h in ipairs(handles) do
-		h:EndSession()
+	local total = #handles
+	if total == 0 then
+		return 0, 0
 	end
+	local completed = 0
+	-- Fan out EndSession concurrently so 8 players save well within Roblox's hard 30s BindToClose budget!
+	if useMemoryFallback then
+		for _, h in ipairs(handles) do
+			local ok = pcall(function()
+				h:EndSession()
+			end)
+			if ok then
+				completed += 1
+			end
+		end
+		return completed, total
+	end
+
+	local remaining = total
+	for _, h in ipairs(handles) do
+		task.spawn(function()
+			local ok = pcall(function()
+				h:EndSession()
+			end)
+			if ok then
+				completed += 1
+			end
+			remaining -= 1
+		end)
+	end
+	local cap = math.clamp(budgetSeconds or 25, 1, 28)
+	local deadline = os.clock() + cap
+	while remaining > 0 and os.clock() < deadline do
+		task.wait(0.05)
+	end
+	if remaining > 0 then
+		warn(
+			`[DataService] BindToClose flush hit {cap}s budget with {remaining}/{total} profiles still flushing.`
+		)
+	end
+	return completed, total
 end
 
 function DataService.HasProcessedReceipt(data: Types.PlayerProfileData, purchaseId: string): boolean

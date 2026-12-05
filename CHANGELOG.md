@@ -1,5 +1,34 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## [3.0.0-rc9] — 2026-12-04 — FINAL RELEASE COMPLETION MISSION (`RC8 → FINAL RC9`)
+> **Status:** `studio_verified: false` · `public_launch_allowed: false` · **Budget:** `CHF 0` · **`1.301 / 1.301` automatisierte Luau-VM-Tests PASS (`+15` neue Regressionstests `V30-181..195`, Pipeline `7/7` in `15.261 s`).** Strikte **24-Gate-Abnahme (`G01–G24`)**: `11 PASS · 0 FAIL · 9 BLOCKED · 0 NOT IMPLEMENTED · 4 NOT TESTED` (alle Studio-/Hardware-/Live-DataStore-Gates ehrlich als `BLOCKED`/`NOT TESTED` markiert). Alle vorherigen Releases inkl. **`v3.0.0-rc8`** (`0133de89`) bleiben unverändert erhalten.
+
+### Behobene reale Bugs & Verbesserungen (`RC9-01..RC9-07`)
+- **HIGH — Responsive HUD, Safe-Area & Mobile Portrait/Landscape Layout (`RC9-01`, `src/client/Controllers/HudController.luau`):**
+  - Behoben: Unter `IgnoreGuiInset = true` lag `GoalPill` auf **allen** Auflösungen (inkl. `1920×1080`) hinter der Roblox-Topbar (`y < 58px`); `TopResourceBar`-Chips (`612px`) sprengten den `320px`-Rahmen auf `390×844`; `CarryPill` (`440px` fest) schnitt `-25px/+25px` auf `390×844` ab; `6` HUD-Überlappungen auf `390×844`, `8` auf `844×390`, `3` auf `768×1024` und `1` auf `1280×720` (`ToastStack ↔ QuickActionCluster`); `OpenTutGuideBtn`/`SkipTutBtn` waren nur `28px` hoch.
+  - Fix: Neue `HudController.ApplyResponsiveLayout(vw, vh)` + Live-`Camera:GetPropertyChangedSignal("ViewportSize")`-Listener, `58px` Roblox-Topbar-Schutzzone, dynamische Chip-Skalierung (Chips bleiben direkte Kinder von `TopResourceBar` für `V30-102`), `UISizeConstraint` auf `CarryPill`, `36px` Touch-Höhe für `OpenTutGuideBtn`/`SkipTutBtn` → **`0` Überlappungen, `0` Clips, `0` Topbar-Kollisionen auf allen 5 Viewports (`390×844`, `844×390`, `768×1024`, `1280×720`, `1920×1080`)!**
+- **HIGH — Mobile Landscape Thumbzone-Entflechtung (`RC9-02`, `src/client/Controllers/InputController.luau`):**
+  - Behoben: Auf `844×390` überlappte `QuickActionCluster` sowohl `BottomDock` (`61×8 px`), `ToastStack` (`72×196 px`) als auch die rechte `JumpButton`-Daumenzone.
+  - Fix: `InputController.ApplyResponsiveLayout(vw, vh)` schaltet bei `vh <= 460` auf eine kompakte horizontale Reihe (`216×48 px` bei `y = 128`) **oberhalb** des `JumpButton`; `BottomDock` lässt links `DynamicThumbstick` und rechts `JumpButton` sauber frei.
+- **HIGH — Gamepad-Fokusmanagement & Controller-Navigation (`RC9-03`, `PanelsController.luau`, `TutorialController.luau`, `InputController.luau`, `init.client.luau`):**
+  - Behoben: Es gab **0** `GuiService.SelectedObject`-Aufrufe in `src/client/`; `LB`/`RB`-Tab-Wechsel wurden bei fokussiertem UI-Button (`gameProcessed == true`) blockiert; `ButtonSelect` kollidierte mit dem Roblox-UI-Cursor-Toggle; kein Gamepad-Shortcut für den Co-op-Boss-Strahl.
+  - Fix: Automatisches `GuiService.SelectedObject`-Fokussetzen auf allen **12/12** Modals & im Tutorial-Overlay + sauberes Zurücksetzen (`nil`) beim Schließen; `ButtonL1`/`ButtonR1` wechseln offene Tabs auch bei `gameProcessed == true`; **`ButtonR2`** feuert Co-op-Boss-Angriff (`OnAttackBoss`); **`ButtonL3`** als konfliktfreie Tutorial-Alternative ergänzt.
+- **MEDIUM — Zweiseitiger Basis-Holo-Lift (`RC9-04`, `src/server/Services/BaseService.luau`):**
+  - Behoben: Etagen 2 & 3 besaßen nur Aufwärts-Pads (`JumpPad_1`, `JumpPad_2`), aber **keinen** Rückweg nach unten.
+  - Fix: Symmetrische `DescendPad_2` & `DescendPad_3` (`Anchored = true`, `accentMat()`, **0** Neon/Glass/ForceField, `X = 0, Z = -10`, `>= 14` Studs Abstand zu `JumpPad` & allen Pedestals) mit `Descend to Floor {f-1}`-Prompt (`MA-03`-Aufwärts-Zutrittsisolation bleibt unverändert aktiv!).
+- **HIGH — Live-DataStore Shutdown-Budget & Produktions-Health (`RC9-05`, `src/server/Services/DataService.luau`):**
+  - Behoben: `FlushAllOnShutdown()` speicherte Profile seriell ohne Zeitbudget gegen Roblox' hartes `30s`-`BindToClose`-Limit; ein `ProfileStore.New`-Fehler auf einem Live-Server loggte nur ein normales `warn`.
+  - Fix: Paralleler `task.spawn`-Flush mit `25s`-Deadline-Cap (sofortiger Rückgabewert `(completed, total)`) + `DataService.IsProductionDataStoreHealthy()` + `AuditLogService` `CRITICAL`-Eintrag bei Live-Init-Fehler (`not IsStudio() and PlaceId > 0`).
+- **MEDIUM — Open-Cloud-Upload-CLI Retry & URL-Fix (`RC9-06`, `scripts/roblox-open-cloud.py`):**
+  - Behoben: Fehlender `429`/`5xx`-Retry/Backoff in `http_json()` und Risiko doppelter `assets/v1/assets/v1/`-Operation-URLs beim Polling.
+  - Fix: Exponentielles Backoff + `Retry-After`-Header (max. 4 Retries), `normalize_operation_url()`, nicht-abbrechende Fehlerbehandlung pro Asset unter Erhalt der Checkpoint-JSON.
+- **MEDIUM — Erweiterte Studio-QA, 180-Asset-Manifest & Private-Beta-Dokumentation (`RC9-07`):**
+  - `scripts/studio-auto-qa.luau` um `QA-18..QA-21` erweitert (Shop-Schilder `MA-02`, DataStore-Health `RC9-05`, Studio-Memory/PartCount/Streaming-Telemetrie, zweiseitiger Holo-Lift `RC9-04`).
+  - `scripts/studio-multiplayer-qa.luau` um RC9-Checkliste (`MA-03`, `RC9-01..05`, `G14`) erweitert.
+  - Vollständiges maschinenlesbares **180-Asset-Manifest** (`assets/ASSET_UPLOAD_MANIFEST_RC9.json`, `6.006.159 B`, SHA-256, Dreiecke/Auflösung/Länge, Code-Referenzen, `180/180` kompatibel, `0` unreferenziert, `0/180` hochgeladen).
+  - Neue Berichte: `reports/PRIVATE_BETA_READINESS.md` & `reports/FINAL_RC9_COMPLETION_REPORT.md` (Deutsch, alle 20 Fragen).
+  - `+15` neue Regressionstests `V30-181..195` (`1.286 → 1.301 PASSED, 0 FAILED`).
+
 ## [3.0.0-rc8] — 2026-12-04 — ULTIMATE FINAL MASTER MISSION RELEASE CANDIDATE
 > **Status:** `studio_verified: false` · `public_launch_allowed: false` · **Budget:** `CHF 0` · **`1.286 / 1.286` automatisierte Luau-VM-Tests PASS (`+25` neue Regressionstests `V30-156..180`).** Strikte **24-Gate-Abnahme (`G01–G24`)**: `11 PASS · 0 FAIL · 9 BLOCKED · 0 NOT IMPLEMENTED · 4 NOT TESTED`. Tiefen-Audit deckte **2 CRITICAL Live-Bugs** (`Sanitizer.ExpectEnum` & `WorldVisualRebuild.addShopSign`), **6 HIGH Sicherheits-/Lifecycle-/Packaging-Defekte** und **8 MEDIUM/LOW Bugs** auf (`MA-01..MA-16`) — alle behoben, per Live-VM-Property-Audit & Second-Pass-QA verifiziert.
 

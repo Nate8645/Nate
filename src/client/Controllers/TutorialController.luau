@@ -15,6 +15,7 @@
 ]]
 
 local CollectionService = game:GetService("CollectionService")
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -1004,6 +1005,20 @@ function TutorialController.Open(initialTab: TabKind?)
 		cbs.OnOpenChanged(true)
 	end
 	TutorialController.Refresh()
+	pcall(function()
+		if UserInputService.GamepadEnabled and overlay then
+			for _, desc in ipairs(overlay:GetDescendants()) do
+				if
+					(desc:IsA("TextButton") or desc:IsA("ImageButton"))
+					and (desc :: any).Visible ~= false
+					and (desc :: any).Selectable ~= false
+				then
+					(GuiService :: any).SelectedObject = desc
+					return
+				end
+			end
+		end
+	end)
 end
 
 function TutorialController.Close()
@@ -1015,6 +1030,9 @@ function TutorialController.Close()
 	end
 	isOpen = false
 	overlay.Visible = false
+	pcall(function()
+		(GuiService :: any).SelectedObject = nil
+	end)
 	if cbs.OnOpenChanged then
 		cbs.OnOpenChanged(false)
 	end

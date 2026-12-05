@@ -90,8 +90,8 @@ return function(
 	-- =====================================================================
 	-- SECTION A (01–12): Version, ArtPalette, Biome Palettes & Branding Specs
 	-- =====================================================================
-	test("V23-001: GAME_VERSION is 3.0.0-rc8", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc8")
+	test("V23-001: GAME_VERSION is 3.0.0-rc9", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc9")
 	end)
 
 	test("V23-002: ArtPalette declares Luminous Rift-Futurism 2027 theme", function()

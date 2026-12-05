@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
-  "target_release": "3.0.0-rc8",
+  "target_release": "3.0.0-rc9",
   "codename": "FINAL AUTONOMOUS COMPLETION CANDIDATE",
   "updated_utc": "2026-12-05",
   "branch": "arena/b75b80b7-nate",

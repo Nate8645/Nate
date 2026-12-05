@@ -1,0 +1,29 @@
+# Decisions & Event Log
+
+> Chronologisch. Entscheidungen, Freigaben, Fehler, Wiederherstellungen.
+> Jede Zeile mit Datum (YYYY-MM-DD).
+
+- 2026-12-04 | SETUP | Plugin shopify-autopilot angelegt, 15 Agenten importiert (Quelle: msitarzewski/agency-agents, MIT).
+- 2026-12-04 | PHASE4 | Shopify-MCP-Verifizierung: BLOCKED — Connector abgemeldet ("needs you to sign in again"). Lesender Testaufruf store_info nicht moeglich. Nutzer muss Shopify-Connector in den claude.ai Connector-Einstellungen neu autorisieren; danach store_info/graphql_query (lesend) erneut testen.
+- 2026-12-04 | SETUP | Merchant-Skills importiert (Quelle: Shopify/claude-for-commerce-examples, Apache-2.0). Plugin in nate-marketplace registriert.
+- 2026-12-05 | PHASE5 | Orchestrierung (persistente Queue, Agentenkommunikation, Checkpoints, Recovery) implementiert und per CLI real getestet (seed/claim/msg/block/done/checkpoint/recover). 15 Rollen-Charters + Seed-Aufgaben angelegt.
+- 2026-12-05 | PHASE5 | Shopify-Re-Auth weiterhin noetig: Shop-Inventar (#2) BLOCKED. Live-Shop-Analyse wartet auf Lesezugriff. Keine Shop-Daten erfunden.
+- 2026-12-05 | PHASE5 | 7-Tage-Umsatzplan (Framework) + Infra/MCP-Recherche abgelegt. Empfehlung 24/7: Claude Code Scheduled Task im bestehenden Abo ruft /autopilot; Zustand im Git. LLM-Token-Nutzung ist nicht gratis.
+- 2026-12-05 | PHASE7 | CEO-Nischenentscheidung: Print-on-Demand (Gelato), Nische "Custom Pet-Portrait & Pet-Parent Gifts". 5 Nischen/22 Produkte verglichen (niche-decision.md). Freigabe-Paket erstellt (launch-package.md). Queue 15/15 DONE.
+- 2026-12-05 | PHASE7 | Scheduled Task trig_01MkKs992qKocBGucCPKr2pS angelegt: alle 4h (cron 51 */4 * * *), Cloud/geraeteunabhaengig, naechster Lauf 2026-12-05T20:51Z. EINSCHRAENKUNG: Task ohne MCP-Connector -> Cloud-Laeufe ohne Shopify-Zugriff. Abhilfe: via claude.ai Routines-UI mit Shopify-Connector neu anlegen.
+
+## 2026-12-05 — Phase 8: Build & Launch (Fauna Atelier)
+- ⚖ Markenname **gewechselt zu "Fauna Atelier"**. Grund: Markenprüfung "PAWTRAIT" negativ (mehrere eingetragene/angemeldete US-Marken im Tierporträt-Bereich, u.a. Serial 99776163 = KI-Tierporträt-SaaS, April 2026). User-Entscheid via AskUserQuestion: "Fauna Atelier".
+- ◆ 5 Produkte als **DRAFT** in Shopify angelegt (productSet), POD-fähig (tracked=false), CHF-Preise, SEO gesetzt:
+  - T-Shirt 39 (S–XXL) — gid://shopify/Product/11478754591063
+  - Hoodie 69 (S–XXL) — 11478754623831
+  - Poster 25/35/49 (A4/A3/A2) — 11478754656599
+  - Tasse 27 (330ml) — 11478754722135
+  - Socken 32 (36–40/41–46) — 11478754754903
+- ◆ 4 Collections angelegt, **unveröffentlicht**: Bestseller (704526090583), Kleidung (704526123351), Wohnen & Deko (704526156119), Geschenke unter CHF 40 (704526188887).
+- ◆ Brand-Assets: logo-primary.svg, logo-mark.svg, BRAND.md (Palette Tannengrün/Sandcreme/Terrakotta, Fonts Cormorant/Inter).
+- ◆ Storefront-Texte (COPY.md): Startseite, PDP-Vorlage, Richtlinien. Ehrlich: kein Fake-Testimonial-Block, keine Fake-Streichpreise.
+- ◆ Marketing (GROWTH.md): SEO-Keywords + organische TikTok-7-Tage-Strategie (0 CHF Ads).
+- ◆ Finance (pricing-margins.md): transparente Margen (ESTIMATE), alle >45%.
+- ◆ Ops (launch-readiness.md): Checkout-Audit (read-only), Connector-Fix (Routines-UI), Vercel-Fix (Root Directory in Vercel-Settings).
+- ⚠ Offen für Inhaber: Gelato verbinden, Zahlung/Versand/Steuer aktivieren, Impressum/Datenschutz mit echten Daten, finale Freigabe vor Veröffentlichung.

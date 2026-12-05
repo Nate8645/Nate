@@ -1,0 +1,7 @@
+{
+  "name": "shopify-autopilot",
+  "description": "SHOPIFY AUTOPILOT 2027 — autonomes 15-koepfiges KI-Team fuer den Betrieb eines Shopify-Shops. Zentraler CEO-Orchestrator verteilt Aufgaben an spezialisierte Agenten (Shopify-Manager, Produkt-/Winning-Product-Research, Competitor Intelligence, Store-Design, CRO, SEO, Marketing, TikTok, Meta Ads, Support, Pricing, Finance, Quality Control), arbeitet ueber ein gemeinsames persistentes Gedaechtnis und den Shopify-MCP-Connector. Lesend by default; Ads, Zahlungen, Rueckerstattungen und kritische Shop-Aenderungen nur nach Freigabe.",
+  "version": "0.1.0",
+  "author": { "name": "Nate", "email": "beamswiss@gmail.com" },
+  "keywords": ["shopify","ecommerce","multi-agent","orchestrator","autopilot","mcp","automation"]
+}

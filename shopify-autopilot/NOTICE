@@ -1,0 +1,20 @@
+SHOPIFY AUTOPILOT 2027 — Attribution / Drittanbieter-Lizenzen
+=============================================================
+
+Dieses Plugin integriert Komponenten aus zwei Open-Source-Projekten:
+
+1) Agenten-Profile (agents/*.md)
+   Quelle : https://github.com/msitarzewski/agency-agents
+   Lizenz : MIT License, Copyright (c) 2025 AgentLand Contributors
+   Aenderung: Frontmatter an Claude-Code/Nate-Format angepasst, Shopify-Rollenkontext
+              vorangestellt; der fachliche Profiltext stammt unveraendert aus der Quelle.
+
+2) Shopify-Merchant-Skills (skills/merchant-*/SKILL.md)
+   Quelle : https://github.com/Shopify/claude-for-commerce-examples (vendor/skills/merchant/*)
+   Lizenz : Apache License 2.0
+   Hinweis: Siehe NOTICE des Quellrepositorys (Anthropic commerce-agents Blueprint-Scaffolding).
+   Aenderung: Attributions-Kommentar nach dem Frontmatter eingefuegt, sonst unveraendert.
+
+Die vollstaendigen Lizenztexte liegen in den jeweiligen Quellrepositorys
+(MIT bzw. Apache-2.0). Beide Lizenzen sind permissiv und mit der Nutzung in
+diesem Repository kompatibel.

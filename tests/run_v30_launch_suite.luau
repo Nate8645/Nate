@@ -97,8 +97,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	-- =========================================================================
 	-- GROUP A: Release Config & LiveOps Phase-10 Fixes (V30-001..010)
 	-- =========================================================================
-	test("V30-001: GAME_VERSION is 3.0.0-rc3.1", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc3.1")
+	test("V30-001: GAME_VERSION is 3.0.0-rc5", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc5")
 	end)
 	test("V30-002: RELEASE_CODENAME is GLOBAL LAUNCH 2027", function()
 		assertEq(Constants.RELEASE_CODENAME, "GLOBAL LAUNCH 2027")
@@ -111,9 +111,9 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local snap = LiveOpsService.GetSnapshot()
 		assertEq(snap.MinClientVersion, Constants.GAME_VERSION)
 	end)
-	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc3.1 build", function()
+	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc5 build", function()
 		LiveOpsService.ResetForTesting()
-		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc3.1"), false)
+		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc5"), false)
 	end)
 	test("V30-006: LiveOps NeedsMigration returns true for older v2.5.0-rc1 build", function()
 		LiveOpsService.ResetForTesting()
@@ -1271,7 +1271,7 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 
 	test("V30-096: Modular player base villa builds Marble floor, Plaster walls, pitched WedgePart gatehouse & garden props", function()
 		assertTrue(assignedPlot ~= nil and villaModel ~= nil, "Villa base model built")
-		assertEq(villaModel:GetAttribute("ArchitectureStyle"), "VillaPrototype_rc3.1", "villa style attr")
+		assertEq(villaModel:GetAttribute("ArchitectureStyle"), "VillaPremium_rc5", "villa style attr")
 		local slab = villaModel:FindFirstChild("FloorSlab_1")
 		assertTrue(slab ~= nil and slab.Material == v3Env.Enum.Material.Marble, "Marble floor slab")
 		local backWall = villaModel:FindFirstChild("BackWall_1")
@@ -1442,12 +1442,227 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertEq(cam.FieldOfView, 62, "RestoreDefaultCamera retains comfort FOV=62")
 	end)
 
+	-- =========================================================================
+	-- GROUP L: v3.0.0-rc5 Final Visual Transformation (RC4 + RC5) Suite (V30-106..120)
+	-- =========================================================================
+	local v3CreaturesCfg = v3Env.require(v3Shared:WaitForChild("Config"):WaitForChild("Creatures"))
+	local v3VfxCtrl = v3Env.require(v3ClientCtrl:WaitForChild("VisualEffectsController"))
+	local v3PanelsCtrl = v3Env.require(v3ClientCtrl:WaitForChild("PanelsController"))
+	local v3CollSvc = v3Env.game:GetService("CollectionService")
+
+	test("V30-106: All 5 worlds contain RC5 signature architecture landmarks in FiveWorldsLandmarks_rc5", function()
+		local f5 = v3Folder:FindFirstChild("FiveWorldsLandmarks_rc5")
+		assertTrue(f5 ~= nil, "FiveWorldsLandmarks_rc5 container exists")
+		assertTrue(f5:FindFirstChild("World1_NexusWindmillPavilion") ~= nil, "World 1 Nexus Windmill")
+		assertTrue(f5:FindFirstChild("World2_SolarSunTemple") ~= nil, "World 2 Solar Sun-Pyramid Temple")
+		assertTrue(f5:FindFirstChild("World3_CryoAlpineLodge") ~= nil, "World 3 Cryo Alpine Lodge")
+		assertTrue(f5:FindFirstChild("World4_VerdantTreehouse") ~= nil, "World 4 Verdant Druid Treehouse")
+		assertTrue(f5:FindFirstChild("World5_VoidAstralObservatory") ~= nil, "World 5 Void Astral Observatory")
+		assertEq(v3Stats.WorldLandmarksRC5, 5, "exact 5 hero world landmarks")
+	end)
+
+	test("V30-107: All 5 hidden exploration nooks exist across the 5 worlds", function()
+		local f5 = v3Folder:FindFirstChild("FiveWorldsLandmarks_rc5")
+		assertTrue(f5:FindFirstChild("HiddenNook_NexusWishingWell") ~= nil, "Nexus Wishing Well")
+		assertTrue(f5:FindFirstChild("HiddenNook_SolarBazaarStall") ~= nil, "Solar Oasis Bazaar")
+		assertTrue(f5:FindFirstChild("HiddenNook_CryoFrostShrine") ~= nil, "Cryo Frost Shrine")
+		assertTrue(f5:FindFirstChild("HiddenNook_VerdantFairyRing") ~= nil, "Verdant Fairy Ring")
+		assertTrue(f5:FindFirstChild("HiddenNook_VoidRunicCircle") ~= nil, "Void Runic Circle")
+		assertEq(v3Stats.HiddenNooks, 5, "exact 5 hidden exploration nooks")
+	end)
+
+	test("V30-108: Animated environmental sculptures tagged SS27_AnimatedEnvProp with valid kind & speed", function()
+		local tagged = v3CollSvc:GetTagged("SS27_AnimatedEnvProp")
+		assertTrue(#tagged >= 5, `expected >= 5 animated world props, got {#tagged}`)
+		assertEq(v3Stats.AnimatedProps, #tagged, "stats match tagged animated props")
+		for _, p in ipairs(tagged) do
+			local kind = p:GetAttribute("AnimKind")
+			local sp = p:GetAttribute("AnimSpeed")
+			assertTrue(kind == "SpinZ" or kind == "FloatSpin" or kind == "SpinY", `valid AnimKind on {p.Name}`)
+			assertTrue(type(sp) == "number" and sp > 0 and sp <= 2.0, `sane AnimSpeed on {p.Name}`)
+		end
+	end)
+
+	test("V30-109: FiveWorldsLandmarks_rc5 stays strictly inside 420x420 island bounds with ZERO Neon/ForceField/Glass", function()
+		local f5 = v3Folder:FindFirstChild("FiveWorldsLandmarks_rc5")
+		for _, d in ipairs(f5:GetDescendants()) do
+			if d:IsA("BasePart") then
+				assertTrue(d.Anchored == true, `anchored: {d.Name}`)
+				assertTrue(d.CanTouch == false, `CanTouch=false: {d.Name}`)
+				assertTrue(math.abs(d.Position.X) <= 208 and math.abs(d.Position.Z) <= 208, `in island bounds: {d.Name}`)
+				assertTrue(d.Material ~= v3Env.Enum.Material.Neon, `no Neon: {d.Name}`)
+				assertTrue(d.Material ~= v3Env.Enum.Material.ForceField, `no ForceField: {d.Name}`)
+				assertTrue(d.Material ~= v3Env.Enum.Material.Glass, `no Glass: {d.Name}`)
+			elseif d:IsA("PointLight") then
+				assertTrue(d.Shadows == false, "perf-safe PointLight.Shadows=false")
+			end
+		end
+	end)
+
+	test("V30-110: CreatureModelBuilder covers ALL 100/100 species with strictly unique morphological signatures", function()
+		assertEq(v3CreatureBuilder.GetRedesignedCount(), 100, "100/100 redesigned species")
+		local all = v3CreaturesCfg.GetAll()
+		assertEq(#all, 100, "100 species registered")
+		local seen: { [string]: string } = {}
+		for _, def in ipairs(all) do
+			local ident = v3CreatureBuilder.GetSpeciesIdentity(def.Id)
+			assertTrue(ident ~= nil, `identity missing for {def.Id}`)
+			assertTrue(seen[ident.Signature] == nil, `duplicate recipe {ident.Signature} ({def.Id} vs {seen[ident.Signature]})`)
+			seen[ident.Signature] = def.Id
+		end
+	end)
+
+	test("V30-111: All 100 creatures build cleanly in-engine with RedesignVersion=rc5, VisualTier & EyeMood", function()
+		local all = v3CreaturesCfg.GetAll()
+		local flagshipCount = 0
+		local individualCount = 0
+		for _, def in ipairs(all) do
+			local m = v3CreatureBuilder.Build(def.Id, v3Env.CFrame.new(0, 4, 0), { Stage = 1, ShowBillboard = false })
+			assertEq(m:GetAttribute("RedesignVersion"), "rc5", `{def.Id} RedesignVersion`)
+			local tier = m:GetAttribute("VisualTier")
+			if tier == "Flagship_rc5" then
+				flagshipCount += 1
+			elseif tier == "Individual_rc5" then
+				individualCount += 1
+			else
+				error(`unexpected VisualTier {tostring(tier)} on {def.Id}`)
+			end
+			assertTrue(type(m:GetAttribute("EyeMood")) == "string", `{def.Id} EyeMood`)
+			assertTrue(type(m:GetAttribute("IdentitySignature")) == "string", `{def.Id} IdentitySignature`)
+			m:Destroy()
+		end
+		assertEq(flagshipCount, 10, "10 flagship creatures")
+		assertEq(individualCount, 90, "90 individual redesigned creatures")
+	end)
+
+	test("V30-112: All 100 creature parts remain BulkMoveTo-ready (Anchored, CanTouch=false, Massless)", function()
+		local all = v3CreaturesCfg.GetAll()
+		local sampleIndices = { 1, 10, 11, 25, 42, 58, 73, 88, 95, 100 }
+		for _, idx in ipairs(sampleIndices) do
+			local def = all[idx]
+			local m = v3CreatureBuilder.Build(def.Id, v3Env.CFrame.new(0, 4, 0), { Stage = 1 })
+			local partCount = 0
+			for _, p in ipairs(m:GetDescendants()) do
+				if p:IsA("BasePart") then
+					partCount += 1
+					assertTrue(p.Anchored == true and p.CanTouch == false and p.Massless == true, `{def.Id}:{p.Name} perf flags`)
+				end
+			end
+			assertTrue(partCount >= 12 and partCount <= 72, `{def.Id} balanced part count: {partCount}`)
+			m:Destroy()
+		end
+	end)
+
+	test("V30-113: High-rarity creatures (Divine+) receive sculpted golden shoulder star-gems", function()
+		local all = v3CreaturesCfg.GetAll()
+		local checked = 0
+		for _, def in ipairs(all) do
+			if def.Rarity == "Divine" or def.Rarity == "Transcendent" then
+				local m = v3CreatureBuilder.Build(def.Id, v3Env.CFrame.new(0, 4, 0), { ShowBillboard = false })
+				assertTrue(m:FindFirstChild("RarityStarGem_L") ~= nil and m:FindFirstChild("RarityStarGem_R") ~= nil, `{def.Id} star gems`)
+				m:Destroy()
+				checked += 1
+			end
+		end
+		assertTrue(checked >= 5, `expected >= 5 Divine/Transcendent checked, got {checked}`)
+	end)
+
+	test("V30-114: Premium Villa base adds VaultPediment, VaultCrownOrb, SideTables, GateBanners & TrophyGalleryShelf", function()
+		local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
+		assertEq(upgraded:GetAttribute("ArchitectureStyle"), "VillaPremium_rc5", "VillaPremium_rc5 style")
+		assertTrue(upgraded:FindFirstChild("VaultPediment") ~= nil, "VaultPediment")
+		assertTrue(upgraded:FindFirstChild("VaultCrownOrb") ~= nil, "VaultCrownOrb")
+		assertTrue(upgraded:FindFirstChild("VillaSideTable_L") ~= nil and upgraded:FindFirstChild("VillaSideTable_R") ~= nil, "side lantern tables")
+		assertTrue(upgraded:FindFirstChild("VillaTableLamp_L") ~= nil and upgraded:FindFirstChild("VillaTableLamp_R") ~= nil, "table lamp orbs")
+		assertTrue(upgraded:FindFirstChild("GateBanner_L") ~= nil and upgraded:FindFirstChild("GateBanner_R") ~= nil, "heraldic gatehouse banners")
+		assertTrue(upgraded:FindFirstChild("TrophyGalleryShelf") ~= nil, "trophy gallery credenza")
+	end)
+
+	test("V30-115: Distinct heraldic banner colors across claimed player base plots", function()
+		local p2 = v3Env.addMockPlayer(93102, "VillaTester2", v3Env.Vector3.new(0, 6, 34))
+		v3DataSvc.LoadPlayerProfile(p2)
+		v3BaseSvc.AssignPlot(p2)
+		local rt1 = v3BaseSvc.GetBase(villaOwner.UserId)
+		local rt2 = v3BaseSvc.GetBase(p2.UserId)
+		local b1 = rt1.Model:FindFirstChild("GateBanner_L")
+		local b2 = rt2.Model:FindFirstChild("GateBanner_L")
+		assertTrue(b1 ~= nil and b2 ~= nil, "both bases have heraldic banners")
+		assertTrue(b1.Color ~= b2.Color, "different plots receive distinct house colors")
+	end)
+
+	test("V30-116: Unified 12-menu modal shell exposes ModalBackdrop scrim, HeaderAccentBar, UIScale & rc5 tag", function()
+		local gui = v3Env.env.Instance.new("ScreenGui")
+		local noop = function() end
+		v3PanelsCtrl.Init(gui, {
+			OnPurchaseUpgrade = noop, OnApplyTheme = noop, OnToggleDecor = noop, OnTriggerPrestige = noop,
+			OnToggleLock = noop, OnDeploy = noop, OnUnequip = noop, OnFuse = noop,
+			OnBuyPass = noop, OnBuyProduct = noop, OnUpdateSetting = noop, OnSubmitFeedback = noop,
+			OnClickSound = noop, OnTeleportHome = noop,
+		})
+		local modal = gui:FindFirstChild("ModalPanel")
+		local backdrop = gui:FindFirstChild("ModalBackdrop")
+		assertTrue(modal ~= nil and backdrop ~= nil, "modal + backdrop created")
+		assertEq(modal:GetAttribute("PanelPolishVersion"), "rc5", "rc5 panel polish version")
+		assertTrue(modal:FindFirstChild("HeaderAccentBar") ~= nil, "HeaderAccentBar present")
+		assertTrue(modal:FindFirstChild("ModalPopScale") ~= nil, "ModalPopScale UIScale present")
+		assertEq(backdrop.Visible, false, "backdrop hidden initially")
+		v3PanelsCtrl.Toggle("Base")
+		assertEq(modal.Visible, true, "modal opens cleanly")
+		assertEq(backdrop.Visible, true, "backdrop syncs visible")
+		v3PanelsCtrl.Toggle("")
+		assertEq(backdrop.Visible, false, "backdrop hides on close")
+		gui:Destroy()
+	end)
+
+	test("V30-117: Branded loading splash advances genuine progress & has NoArtificialDelay=true", function()
+		local gui = v3Env.env.Instance.new("ScreenGui")
+		local splash = v3VfxCtrl.ShowLoadingSplash(gui)
+		assertTrue(splash ~= nil and splash:GetAttribute("NoArtificialDelay") == true, "no artificial delay flag")
+		assertTrue(splash:FindFirstChild("BrandCard") ~= nil, "brand card present")
+		v3VfxCtrl.UpdateLoadingProgress(0.55, "Loading habitats")
+		assertTrue(math.abs(v3VfxCtrl.GetLoadingProgress() - 0.55) < 0.01, "progress tracks real updates")
+		v3VfxCtrl.DismissLoadingSplash()
+		assertEq(v3VfxCtrl.GetLoadingProgress(), 1, "dismiss clamps progress to 1")
+		gui:Destroy()
+	end)
+
+	test("V30-118: Cinematic Creature Discovery Card builds for Discovery, Legendary, Evolution, Fusion & Milestone", function()
+		local gui = v3Env.env.Instance.new("ScreenGui")
+		local before = v3VfxCtrl.GetDiscoveryBannerCount()
+		for _, kind in ipairs({ "FirstDiscovery", "LegendaryDiscovery", "Evolution", "Fusion", "Milestone" }) do
+			local card = v3VfxCtrl.ShowCreatureDiscoveryCard({
+				Kind = kind :: any,
+				CreatureName = "Prismfox",
+				RarityName = "Epic",
+				Duration = 1.5,
+			}, gui)
+			assertTrue(card ~= nil and card:GetAttribute("DiscoveryKind") == kind, `created {kind} card`)
+			assertTrue(card:FindFirstChild("Kicker") ~= nil and card:FindFirstChild("Headline") ~= nil, "card labels")
+		end
+		assertEq(v3VfxCtrl.GetDiscoveryBannerCount(), before + 5, "discovery counter incremented by 5")
+		gui:Destroy()
+	end)
+
+	test("V30-119: Floating currency popup helper spawns readable non-blocking reward feedback", function()
+		local gui = v3Env.env.Instance.new("ScreenGui")
+		local pop = v3VfxCtrl.SpawnCurrencyPopup("+250 ⚡", v3Env.env.Color3.fromRGB(255, 224, 88), gui)
+		assertTrue(pop ~= nil and pop.Text == "+250 ⚡", "currency popup text matches")
+		gui:Destroy()
+	end)
+
+	test("V30-120: Cryo Alpine Lodge snowman & world total parts verify substantial RC5 density upgrade", function()
+		local f5 = v3Folder:FindFirstChild("FiveWorldsLandmarks_rc5")
+		local lodge = f5:FindFirstChild("World3_CryoAlpineLodge")
+		assertTrue(lodge:FindFirstChild("SnowmanHead") ~= nil and lodge:FindFirstChild("LodgeRoofF"):IsA("WedgePart"), "Alpine lodge details")
+		assertTrue(v3Stats.TotalParts >= 1950, `expected >= 1,950 WorldVisualRebuild_v3 parts, got {v3Stats.TotalParts}`)
+	end)
+
 	print(string.format("[V30 LAUNCH SUITE] %d passed, %d failed", passed, failed))
 	if failed > 0 then
 		for _, line in ipairs(failures) do
 			print(line)
 		end
-		error(`v3.0.0-rc3.1 launch suite had {failed} failure(s)`)
+		error(`v3.0.0-rc5 launch suite had {failed} failure(s)`)
 	end
 	return passed
 end

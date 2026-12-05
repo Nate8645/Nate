@@ -479,7 +479,7 @@ def build_source_zip() -> None:
             dirnames[:] = sorted(d for d in dirnames if d not in exclude_dirs)
             for fn in sorted(filenames):
                 full = Path(dirpath) / fn
-                if full == OUT_ZIP:
+                if full == OUT_ZIP or (full.parent == ROOT / "releases" and fn.endswith(".zip")):
                     continue
                 if fn.endswith((".pyc", ".tmp", ".log")):
                     continue

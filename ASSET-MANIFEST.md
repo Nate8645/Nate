@@ -121,3 +121,12 @@
 | 8 | `vine_drake` | Vinedrake | Rare | VerdantDome | 2,616 | `54320` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
 | 9 | `prism_jelly` | Prismjelly | Rare | CryoVault | 2,520 | `52436` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
 | 10 | `prism_fox` | Prismfox | Epic | CryoVault | 3,326 | `68952` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
+
+---
+
+## `v3.0.0-rc5` — Alle 100 optimierten Kreaturen-`.glb` (`assets/3d_kit/creatures/`)
+
+- Vollständiges per-Spezies-Manifest inkl. SHA-256, Dreieckszahl & eindeutiger Identitäts-Rezepte: **`assets/3d_kit/creatures-100-manifest.json`** (`100 / 100` einzigartig, `89,416` Tris gesamt, Ø `894.2` Tris/Kreatur, `1.90 MB` roh, Lizenz: `CC0-1.0 / First-Party Original`).
+- Separates Split-Archiv für einfachen Roblox-Studio-Import: **`releases/StealAndSurvive2027-Creatures100-GLB.zip`** (`1.03 MB`).
+- Offline `10×10`-Kontaktbogen *(KEIN Studio-Screenshot!)*: **`assets/3d_kit/previews/all_100_creatures_catalog.png`**.
+- Detaillierter Integrations- & Lizenzbericht: **`ASSET-INTEGRATION-REPORT.md`**.

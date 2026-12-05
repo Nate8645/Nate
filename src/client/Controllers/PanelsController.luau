@@ -136,6 +136,7 @@ end
 local PanelsController = {}
 
 local container: Frame? = nil
+local backdropRef: TextButton? = nil
 local titleLabel: TextLabel? = nil
 local scrollFrame: ScrollingFrame? = nil
 local activePanel = ""
@@ -1462,21 +1463,37 @@ function PanelsController.Toggle(panelName: string)
 	if panelName == "" or activePanel == panelName then
 		activePanel = ""
 		container.Visible = false
+		if backdropRef then
+			backdropRef.Visible = false
+		end
 		return
 	end
 	activePanel = panelName
 	container.Visible = true
+	if backdropRef then
+		backdropRef.Visible = true
+	end
 	-- Smooth spring entrance via vendored fraktality/spr (honors ReducedMotion!)
 	local reduced = lastSnapshot ~= nil
 		and lastSnapshot.Accessibility ~= nil
 		and lastSnapshot.Accessibility.ReducedMotion == true
+	local modalScale = container:FindFirstChild("ModalPopScale")
 	if not reduced and spr and type(spr.target) == "function" then
 		container.Position = UDim2.fromScale(0.5, 0.53)
+		if modalScale and modalScale:IsA("UIScale") then
+			modalScale.Scale = 0.94
+		end
 		pcall(function()
-			spr.target(container, 0.78, 7.0, { Position = UDim2.fromScale(0.5, 0.49) })
+			spr.target(container, 0.78, 7.2, { Position = UDim2.fromScale(0.5, 0.49) })
+			if modalScale and modalScale:IsA("UIScale") then
+				spr.target(modalScale, 0.80, 7.6, { Scale = 1.0 })
+			end
 		end)
 	else
 		container.Position = UDim2.fromScale(0.5, 0.49)
+		if modalScale and modalScale:IsA("UIScale") then
+			modalScale.Scale = 1.0
+		end
 	end
 	PanelsController.Refresh()
 end
@@ -1492,30 +1509,78 @@ function PanelsController.Init(parentGui: ScreenGui, callbacks: PanelCallbacks)
 	cbs = callbacks
 	rootGuiRef = parentGui
 
+	-- v3.0.0-rc5: Soft non-blocking dim scrim behind all 12 modal panels for crisp readability over sunlit world
+	local backdrop = Instance.new("TextButton")
+	backdrop.Name = "ModalBackdrop"
+	backdrop.Text = ""
+	backdrop.AutoButtonColor = false
+	backdrop.BackgroundColor3 = Color3.fromRGB(10, 16, 30)
+	backdrop.BackgroundTransparency = 0.48
+	backdrop.BorderSizePixel = 0
+	backdrop.Size = UDim2.fromScale(1, 1)
+	backdrop.ZIndex = 18
+	backdrop.Visible = false
+	backdrop.Parent = parentGui
+	backdropRef = backdrop
+	backdrop.Activated:Connect(function()
+		PanelsController.Toggle("")
+	end)
+
 	local panel = Components.MakeGlassPanel({
 		Name = "ModalPanel",
-		Size = UDim2.new(0.68, 0, 0.72, 0),
+		Size = UDim2.new(0.70, 0, 0.74, 0),
 		Position = UDim2.fromScale(0.5, 0.49),
-		StrokeColor = Theme.Colors.StrokeCyan,
+		StrokeColor = Theme.Colors.StrokeGold,
+		Transparency = 0.06,
 		Parent = parentGui,
 	})
+	panel:SetAttribute("PanelPolishVersion", "rc5")
 	panel.Visible = false
 	panel.ZIndex = 20
 	container = panel
 
+	local popScale = Instance.new("UIScale")
+	popScale.Name = "ModalPopScale"
+	popScale.Scale = 1.0
+	popScale.Parent = panel
+
 	local sizeConstraint = Instance.new("UISizeConstraint")
-	sizeConstraint.MinSize = Vector2.new(330, 290)
-	sizeConstraint.MaxSize = Vector2.new(760, 560)
+	sizeConstraint.MinSize = Vector2.new(320, 280)
+	sizeConstraint.MaxSize = Vector2.new(800, 590)
 	sizeConstraint.Parent = panel
 
-	-- Header bar
+	-- Polished header bar with luminous gradient & bottom gold-cyan accent divider
 	local header = Instance.new("Frame")
+	header.Name = "PanelHeader"
 	header.BackgroundColor3 = Theme.Colors.PanelSurface
-	header.Size = UDim2.new(1, 0, 0, 52)
+	header.Size = UDim2.new(1, 0, 0, 56)
 	header.BorderSizePixel = 0
 	header.Parent = panel
 	Components.AddCorner(header, Theme.Radii.Large)
 	Components.AddPadding(header, 16, 6)
+
+	local hGrad = Instance.new("UIGradient")
+	hGrad.Rotation = 0
+	hGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(46, 68, 114)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(28, 42, 76)),
+	})
+	hGrad.Parent = header
+
+	local accentBar = Instance.new("Frame")
+	accentBar.Name = "HeaderAccentBar"
+	accentBar.Size = UDim2.new(1, 0, 0, 3)
+	accentBar.Position = UDim2.new(0, 0, 0, 54)
+	accentBar.BackgroundColor3 = Theme.Colors.AccentGold
+	accentBar.BorderSizePixel = 0
+	accentBar.Parent = panel
+	local abGrad = Instance.new("UIGradient")
+	abGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Theme.Colors.AccentCyan),
+		ColorSequenceKeypoint.new(0.5, Theme.Colors.AccentGold),
+		ColorSequenceKeypoint.new(1, Theme.Colors.AccentEmerald),
+	})
+	abGrad.Parent = accentBar
 
 	titleLabel = Components.MakeLabel({
 		Name = "Title",

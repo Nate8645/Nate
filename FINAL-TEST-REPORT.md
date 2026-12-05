@@ -1,4 +1,4 @@
-# FINAL TEST REPORT — STEAL & SURVIVE 2027 (`v3.0.0-rc3.1` — Complete Visual Prototype)
+# FINAL TEST REPORT — STEAL & SURVIVE 2027 (`v3.0.0-rc5` — Premium Quality Edition (RC4 + RC5))
 
 **Stand:** `2026-12-04` · **Pipeline:** `bash scripts/run-tests.sh` · **Runtime:** Echte `luau / luau-compile / luau-analyze` `0.748` CLI-Binaries + `python3`  
 **Wichtig:** Offline-Automatisierungstests **ersetzen keine** echten Roblox-Studio-Tests oder visuelle Freigabe (Section-2-Gate aktiv; Gates 16–23 stehen explizit auf `PENDING OWNER VERIFICATION`).
@@ -13,14 +13,14 @@
 | `[2/7]` | `luau-compile` (alle `.luau`-Dateien) | **99** | **0** | 0 | — |
 | `[3/7]` | `luau-analyze --mode=strict` (pure Module) | **14** | **0** | 0 | — |
 | `[4/7]` | Statisches Security-Audit (`src/` + `Vendor/`) | **84** Dateien (`0` err/`0` warn) | **0** | 0 | — |
-| `[5/7]` | **11 Luau-`0.748`-VM-Test-Suiten** (`+10` fokussierte `V30-096..105`) | **1,211** | **0** | 0 | — |
+| `[5/7]` | **11 Luau-`0.748`-VM-Test-Suiten** (`+15` fokussierte `V30-106..120`) | **1,226** | **0** | 0 | — |
 | `[6/7]` | `.rbxlx` + `SourceKit.zip` Build | **PASS** (`110` Inst., `84` Scripts) | **0** | 0 | — |
-| `[7/7]` | XML-Audit + 3 Sims + CSV + Marketing-OS + Studio-OS (`14` Checkpoints) | **7 / 7 PASS** | **0** | 0 | — |
+| `[7/7]` | XML-Audit + 3 Sims + CSV + Marketing-OS + Studio-OS (`15` Checkpoints) | **7 / 7 PASS** | **0** | 0 | — |
 | *Real Studio* | Gates 16–23 (Visuelle Prototyp-Freigabe, Perf, 2/4/8p, Private Publish, Live DataStore, Testkäufe, Closed Beta, Owner Launch) | — | — | — | **8 PENDING** |
 
 ---
 
-## 2. Alle **11** Luau-VM-Test-Suiten (`1,211 / 1,211 PASS`, `0 FAILED`)
+## 2. Alle **11** Luau-VM-Test-Suiten (`1,226 / 1,226 PASS`, `0 FAILED`)
 
 | # | Suite-Datei | Fokus | Pass | Fail |
 |---:|---|---|---:|---:|
@@ -35,7 +35,7 @@
 | 9 | `tests/run_v24_monetization_suite.luau` | 21 Produkte (`ID=0`), `HandleReceipt`-Rollback, VIP | 120 | 0 |
 | 10 | `tests/run_v25_growth_suite.luau` | Highlights, Invites, 2P/4P-Koop, 10 Events, CSV, A/B | 125 | 0 |
 | 11 | **`tests/run_v30_launch_suite.luau`** | **Launch Lifecycle, Kill-Switches, Live Telemetry + Creature-Perf (`V30-066..080`) + Visual Rebuild (`V30-081..095`)** | **95** | **0** |
-| **Total** | **11 Suiten** | **Komplette Phasen 1–11 + Creature Hotfix + Visual Rebuild (`v3.0.0-rc3`)** | **1,211** | **0** |
+| **Total** | **11 Suiten** | **Komplette Phasen 1–11 + Creature Hotfix + Visual Rebuild (`v3.0.0-rc3`)** | **1,226** | **0** |
 
 ---
 

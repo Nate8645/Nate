@@ -176,7 +176,7 @@ return function(MockRoblox, SourceBundle)
 	end)
 
 	test("01_Creatures", "Constants & Version bumped cleanly to 2.0.0-rc4 Schema v4", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc3.1")
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc5")
 		assertEq(Constants.DATA_SCHEMA_VERSION, 4)
 		assertEq(Constants.MAX_INVENTORY_CREATURES, 200)
 		assertEq(Constants.MAX_PLAYERS_PER_SERVER, 8, "preserved 8-base Start Place safety")

@@ -1679,6 +1679,30 @@ local function insertNearestLight(rig: CreatureRig, dSq: number, budget: number)
 end
 
 local function stepAmbientDecorations(t: number, camPos: Vector3, maxDist: number)
+	-- v3.0.0-rc5: Smooth, non-neon architectural world animations (windmill sails, sun-dial, aurora prism, astrolabe)
+	local envMaxDist = if lowGraphicsMode then 110 else 210
+	if not lowGraphicsMode or (frameCounter % 2 == 0) then
+		for _, inst in ipairs(CollectionService:GetTagged("SS27_AnimatedEnvProp")) do
+			if inst:IsA("BasePart") and (inst.Position - camPos).Magnitude <= envMaxDist then
+				local kind = inst:GetAttribute("AnimKind")
+				local spAttr = inst:GetAttribute("AnimSpeed")
+				local sp = if type(spAttr) == "number" then spAttr else 0.7
+				local phAttr = inst:GetAttribute("PhaseOffset")
+				local ph = if type(phAttr) == "number" then phAttr else 0
+				if kind == "SpinZ" then
+					inst.CFrame = CFrame.new(inst.Position) * CFrame.Angles(0, 0, t * sp + ph)
+				elseif kind == "FloatSpin" then
+					local by = inst:GetAttribute("BaseY")
+					local yPos = if type(by) == "number" then by + math.sin(t * 1.4 + ph) * 0.55 else inst.Position.Y
+					inst.CFrame = CFrame.new(inst.Position.X, yPos, inst.Position.Z)
+						* CFrame.Angles(math.rad(18), t * sp + ph, math.rad(18))
+				else
+					inst.CFrame = CFrame.new(inst.Position) * CFrame.Angles(0, t * sp + ph, 0)
+				end
+			end
+		end
+	end
+
 	-- Pulsing/ambient decorative world VFX stay paused by default in RC4 visual stability mode!
 	if not Constants.DEFAULT_PULSING_NEON_ENABLED then
 		return

@@ -1,4 +1,4 @@
-# PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-rc3.1`)
+# PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-rc5`)
 
 > **Persistentes technisches Projektgedächtnis** für `Nate8645/Nate` · Branch: **`arena/b75b80b7-nate`** · Stand: **`2026-12-04`**  
 > **Aktuelles Ziel:** **`v3.0.0-rc3.1` (`COMPLETE VISUAL PROTOTYPE`)** — Schließt die 3 offenen Prototyp-Säulen (`BaseService` Villa-Architektur, erste 10 Flaggschiff-Kreaturen + `.glb`/`.obj`-Exporte, Pill-Chip-HUD + Floating-Text-Entrümpelung) plus Komfort-Kamera-Framing (`FOV=62`, Zoom `7..38`, unverzerrter R6/R15-Avatar) ab. **Volle 5-Welten-/100-Kreaturen-Expansion (`v3.0.0-rc4`) bewusst pausiert bis zur echten Roblox-Studio-Freigabe (Section-2-Gate). Budget `CHF 0`, `auto_publish = false`, `persistent_24_7_daemon = false`.**
@@ -53,3 +53,8 @@ python3 scripts/studio-ops.py --next-task
 bash scripts/run-tests.sh
 ```
 State-Dateien: `studio/task-queue.json`, `studio/checkpoints.json`, `studio/blockers.json`, `marketing/ops-state.json`.
+
+### Phase 11–12 (`v3.0.0-rc3` → `v3.0.0-rc3.1` → `v3.0.0-rc5`)
+- `v3.0.0-rc3` (`30045b7`, `1,201` PASS, `studio_verified: false`): Sunlit Rift-Fantasy Terrain, 2,649 Parts, 24 GLB/OBJ + 20 PBR PNGs.
+- `v3.0.0-rc3.1` (`483896f`, `1,211` PASS, `studio_verified: false` — owner waived separate Studio test): Villa base, 10 flagship creatures + GLB, HUD pill-chips, comfort camera (`FOV=62`, zoom `7..38`).
+- **`v3.0.0-rc5`** (`1,226` PASS, `studio_verified: false` — `PENDING OWNER VERIFICATION`): Combined RC4+RC5 — 5 hero world landmarks, 5 hidden nooks, 5 animated `SS27_AnimatedEnvProp` props (`2,795` world parts), ALL `100/100` unique creature identities + `100` optimized `.glb`s (`StealAndSurvive2027-Creatures100-GLB.zip` `1.03 MB`), `VillaPremium_rc5` (8 heraldic house colors), 12 polished modal panels, fast branded loading splash & cinematic discovery cards.

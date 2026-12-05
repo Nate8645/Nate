@@ -1,14 +1,37 @@
-# ROBLOX STUDIO VISUELLER TEST-LEITFADEN (DE) — `v3.0.0-rc3.1` (Spielbarer Visual-Prototyp)
+# ROBLOX STUDIO VISUELLER TEST-LEITFADEN (DE) — `v3.0.0-rc5` (`PREMIUM QUALITY EDITION`)
 
-**Projekt:** *STEAL & SURVIVE 2027* (`COMPLETE VISUAL PROTOTYPE — Section 2 Approval Gate vor v3.0.0-rc4`)  
-**Datei:** `releases/StealAndSurvive2027.rbxlx` (`1,488.3 KB`, `84` Scripts, alle 4 Prototyp-Säulen sofort beim Drücken von `F5` aktiv!)  
-**Ziel:** Echte manuelle Prüfung & visuelle Freigabe des Prototyps in **echtem Roblox Studio**, **bevor** die volle 5-Welten-/100-Kreaturen-Expansion (`v3.0.0-rc4`) gestartet wird.
+**Projekt:** *STEAL & SURVIVE 2027* (`FINAL VISUAL TRANSFORMATION — RC4 + RC5`)  
+**Datei:** `releases/StealAndSurvive2027.rbxlx` *(sofort per `F5` spielbar!)* · **Split-GLB-Pack:** `releases/StealAndSurvive2027-Creatures100-GLB.zip` (`100` optimierte `.glb`-Kreaturen, `1.03 MB`)  
+**Ziel:** Echte manuelle Solo- & Multiplayer-Prüfung (2 / 4 / 8 Clients) in **echtem Roblox Studio** vor jedem öffentlichen Publish.
 
-> ⚠️ **Ehrlicher Hinweis:** Alle automatisierten Tests (**`1,211 / 1,211 PASS`, `0` Fehler**) liefen offline in der Luau-`0.748`-VM. Offline-Tests & Python-Mesh-Vorschauen (`assets/3d_kit/previews/*.png`) sind **KEINE echten Roblox-Studio-Screenshots** und ersetzen deine persönliche visuelle Freigabe nicht!
+> ⚠️ **Ehrlicher Hinweis:** Alle automatisierten Tests (**`1,226 / 1,226 PASS`, `0` Fehler**) liefen offline in der Luau-`0.748`-VM. Offline-Vorschauen (`all_100_creatures_catalog.png`, `world_map_topdown_render.png`) sind **KEINE echten Roblox-Studio-Screenshots**. `studio_verified` steht ehrlich auf **`false`**, bis du diesen Test durchführst!
 
 ---
 
-## Abschnitt 0: `v3.0.0-rc3.1` Pflicht-Checkliste (Section-2-Gate vor `v3.0.0-rc4`)
+## Schnell-Checkliste `v3.0.0-rc5` (ca. 5–10 Min. in Roblox Studio)
+
+1. **Solo-Start (`F5`):** `StealAndSurvive2027.rbxlx` öffnen → `View → Output` einschalten (0 rote Fehler prüfen!) → **`F5`**. Prüfe, dass der **neue branded Loading-Splash** kurz erscheint und ohne Wartezeit ausblendet.
+2. **Alle 5 Welten & 5 versteckte Orte (`2,795` Parts):**
+   - [ ] **World 1 — Nexus:** *Sanctuary Windmill* (`+64, -184`, **drehende Flügel!**) + *Blossom Wishing Well* (`-102, +178`).
+   - [ ] **World 2 — Solar Spire:** *Sun-Pyramid Temple* (`+182, -104`, **rotierende Sonnen-Scheibe!**) + *Oasis Bazaar* (`+102, -178`).
+   - [ ] **World 3 — Cryo Vault:** *Alpine Ice-Lodge + Snowman* (`-182, -104`, **schwebendes Eis-Prisma!**) + *Frost Shrine* (`-102, -178`).
+   - [ ] **World 4 — Verdant Dome:** *Druid Treehouse* (`22.5°, r=162`) + *Fairy-Ring Toadstools* (`+186, +102`).
+   - [ ] **World 5 — Void Caldera:** *Astral Observatory* (`157.5°, r=162`, **orbitierendes Astrolabium!**) + *Runic Stone Circle* (`-186, +102`).
+3. **8 Premium Spieler-Basen (`VillaPremium_rc5`):**
+   - [ ] `Marble`-Boden, solide `Plaster`-Wände, Erkerfenster, `WedgePart`-Satteldach-Torhaus, **eigene heraldische Plot-Banner-Farben** (`GateBanner_L/R`), vergoldetes **`VaultPediment` + `VaultCrownOrb`**, `VillaSideTable`/`TableLamp`, `TrophyGalleryShelf`. Floor 1→2→3 Upgrade testen.
+4. **Alle 100 Kreaturen & flüssige Bewegung (`rc2`):**
+   - [ ] Tageslicht-Cartoon-Augen, individuelle Kopfbedeckungen/Kragen/Schweife/Eye-Moods, flüssiges Gleiten ohne Ruckeln; Codex (`[3]`) & Fusion (`[4]`) prüfen.
+5. **HUD, 12 Menüs, Floating-Texte & Kamera:**
+   - [ ] Pill-Chip-Topbar, reduzierte `BillboardGui`-Distanzen, dezenter Tutorial-Pfeil.
+   - [ ] Alle 12 Menüs im `BottomDock` öffnen → **weicher `ModalBackdrop`-Scrim**, Gradient-Header, gold-cyan `HeaderAccentBar`, sanftes Pop-In; Klick ausserhalb schliesst. Auch im **`Device Emulator`** (Handy/Tablet) prüfen!
+   - [ ] Standard-R6/R15-Avatar unverzerrt, angenehmes **`FOV = 62` / Zoom `7..38`**, Kamera frei steuerbar.
+6. **Performance (`[F8]`):** FPS & Frame-Time auf **`LOW`**, **`MEDIUM`**, **`HIGH`** prüfen (Zielhardware: Athlon 3000G, GT 1030, 8 GB RAM, Smartphone).
+7. **Multiplayer-Test (`Test → Clients and Servers`):** Mit **2** (und falls Hardware erlaubt **4 / 8**) Clients testen: verschiedene heraldische Plot-Farben, Kreaturen-Sync, Sammel-Konflikte, Raids & Schild.
+8. **Optionaler Asset-Import:** Siehe `ASSET-INTEGRATION-REPORT.md` für `StealAndSurvive2027-Creatures100-GLB.zip` (`Home → Import 3D`) und `assets/audio/` (`36` `.wav` via `Asset Manager`).
+
+---
+
+## Abschnitt 0: `v3.0.0-rc3.1` Detail-Prüfliste (Basis-Checks weiterhin gültig)
 
 1. **Datei laden & starten (ca. 1 Min.):**
    - Lade **`StealAndSurvive2027.rbxlx`** aus dem GitHub Pre-Release **`v3.0.0-rc3.1`** herunter.

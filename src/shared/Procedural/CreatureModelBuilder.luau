@@ -140,6 +140,17 @@ end
 --- v3.0.0-rc3.1: Bespoke stylized silhouette & facial redesign for the first 10 flagship creatures!
 --- All added parts are rounded, anchored, massless, non-colliding, and tagged inside `model` so
 --- `AnimationController` BulkMoveTo moves them in one single batched call with zero jitter.
+local applyAll100IndividualIdentity: (
+	model: Model,
+	speciesId: string,
+	originCF: CFrame,
+	scale: number,
+	rarityOrder: number,
+	primary: Color3,
+	secondary: Color3,
+	accent: Color3
+) -> ()
+
 local function applyFlagshipRedesign(
 	model: Model,
 	speciesId: string,
@@ -1657,8 +1668,18 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	light:SetAttribute("BaseBrightness", baseBright)
 	light.Parent = root
 
-	-- v3.0.0-rc3.1: Apply handcrafted rounded flagship redesign to first 10 signature species
+	-- v3.0.0-rc3.1 + rc5: Apply handcrafted flagship redesign (10) + unique individual identity (all 100/100!)
 	applyFlagshipRedesign(model, def.Id, originCF, scale, primary, secondary, accent)
+	applyAll100IndividualIdentity(
+		model,
+		def.Id,
+		originCF,
+		scale,
+		if rarity then rarity.Order else 1,
+		primary,
+		secondary,
+		accent
+	)
 
 	-- Lightweight sparkle emitter (BaseRate stored for client LOW/MEDIUM/HIGH scaling!)
 	local emitter = Instance.new("ParticleEmitter")
@@ -1725,6 +1746,294 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	return model
 end
 
+local HEADGEAR_FAMILIES: { string } = {
+	"curved_horns",
+	"sprout_bud",
+	"crystal_tiara",
+	"sun_disc",
+	"feather_plume",
+	"antenna_orbs",
+	"winged_ears",
+	"knight_crest",
+}
+
+local COLLAR_FAMILIES: { string } = {
+	"fluffy_mane",
+	"bell_scarf",
+	"armor_plates",
+	"pearl_necklace",
+	"leaf_cape",
+	"snow_cap",
+	"astral_beads",
+	"cream_rosette",
+}
+
+local BACK_FAMILIES: { string } = {
+	"triple_tail",
+	"double_wings",
+	"ribbon_fin",
+	"float_mittens",
+	"blossom_tail",
+	"crystal_spines",
+	"bubble_halo",
+	"scallop_frill",
+}
+
+local EYE_MOOD_FAMILIES: { string } = {
+	"cheerful",
+	"heroic",
+	"dreamy",
+	"playful",
+	"noble",
+	"guardian",
+	"cozy",
+	"mystic",
+	"starstruck",
+	"wise",
+}
+
+export type SpeciesIdentity = {
+	Headgear: string,
+	Collar: string,
+	BackTail: string,
+	EyeMood: string,
+	HeadgearIdx: number,
+	CollarIdx: number,
+	BackTailIdx: number,
+	EyeMoodIdx: number,
+	Tier: string,
+	Signature: string,
+}
+
+local function fnv1a32(str: string): number
+	local h = 2166136261
+	for i = 1, #str do
+		h = bit32.bxor(h, string.byte(str, i))
+		h = (h * 16777619) % 4294967296
+	end
+	return h
+end
+
+local cachedIdentities: { [string]: SpeciesIdentity }? = nil
+
+local function buildIdentityTable(): { [string]: SpeciesIdentity }
+	if cachedIdentities then
+		return cachedIdentities
+	end
+	local map: { [string]: SpeciesIdentity } = {}
+	local usedRecipes: { [string]: boolean } = {}
+	local allList = Creatures.GetAll()
+	table.sort(allList, function(a, b)
+		return a.Id < b.Id
+	end)
+	for _, def in ipairs(allList) do
+		local h = fnv1a32(def.Id)
+		local hg = (h % 8) + 1
+		local col = (math.floor(h / 8) % 8) + 1
+		local bk = (math.floor(h / 64) % 8) + 1
+		local md = (math.floor(h / 512) % 10) + 1
+		local step = 0
+		local key = `{def.BodyShape}|{hg}|{col}|{bk}|{md}`
+		while usedRecipes[key] do
+			step += 1
+			hg = (hg % 8) + 1
+			col = ((col + (step % 3) - 1) % 8) + 1
+			bk = ((bk + math.floor(step / 3) - 1) % 8) + 1
+			md = (md % 10) + 1
+			key = `{def.BodyShape}|{hg}|{col}|{bk}|{md}`
+		end
+		usedRecipes[key] = true
+		local tier = if FLAGSHIP_SET[def.Id] then "Flagship_rc5" else "Individual_rc5"
+		map[def.Id] = {
+			Headgear = HEADGEAR_FAMILIES[hg],
+			Collar = COLLAR_FAMILIES[col],
+			BackTail = BACK_FAMILIES[bk],
+			EyeMood = EYE_MOOD_FAMILIES[md],
+			HeadgearIdx = hg,
+			CollarIdx = col,
+			BackTailIdx = bk,
+			EyeMoodIdx = md,
+			Tier = tier,
+			Signature = `{def.BodyShape}:{HEADGEAR_FAMILIES[hg]}+{COLLAR_FAMILIES[col]}+{BACK_FAMILIES[bk]}@{EYE_MOOD_FAMILIES[md]}`,
+		}
+	end
+	cachedIdentities = map
+	return map
+end
+
+--- v3.0.0-rc5: Individual non-recolor silhouette, expression & rarity crafting for ALL remaining 90 species
+--- (plus mood accent & VisualTier tags on the 10 flagships -> 100/100 unique visual identities!).
+--- Lean part budget (4-7 anchored, massless, CanTouch=false parts) keeps BulkMoveTo silky on GT 1030 & mobile.
+applyAll100IndividualIdentity = function(
+	model: Model,
+	speciesId: string,
+	originCF: CFrame,
+	scale: number,
+	rarityOrder: number,
+	primary: Color3,
+	secondary: Color3,
+	accent: Color3
+)
+	local idMap = buildIdentityTable()
+	local ident = idMap[speciesId]
+	if not ident then
+		return
+	end
+	model:SetAttribute("VisualTier", ident.Tier)
+	model:SetAttribute("EyeMood", ident.EyeMood)
+	model:SetAttribute("IdentitySignature", ident.Signature)
+	model:SetAttribute("RedesignVersion", "rc5")
+
+	local gold = Color3.fromRGB(248, 206, 72)
+	local cream = Color3.fromRGB(248, 242, 224)
+	local blush = Color3.fromRGB(255, 148, 178)
+	local snow = Color3.fromRGB(240, 248, 255)
+	local darkInk = Color3.fromRGB(22, 28, 46)
+
+	-- Add crisp expressive facial mood ornament on ALL 100 species (flagship + 90 others!)
+	local md = ident.EyeMoodIdx
+	if md == 2 or md == 6 then
+		-- Heroic / guardian sculpted angled brows
+		for _, s in ipairs({ -1, 1 }) do
+			local tag = if s > 0 then "R" else "L"
+			makePart(
+				model,
+				`MoodBrow_{tag}`,
+				Vector3.new(0.28, 0.08, 0.10) * scale,
+				originCF * CFrame.new(s * 0.34 * scale, 1.38 * scale, -0.94 * scale) * CFrame.Angles(0, 0, math.rad(s * 16)),
+				secondary,
+				Enum.Material.SmoothPlastic
+			)
+		end
+	elseif md == 3 then
+		-- Dreamy soft eyelids
+		for _, s in ipairs({ -1, 1 }) do
+			local tag = if s > 0 then "R" else "L"
+			makePart(
+				model,
+				`MoodLid_{tag}`,
+				Vector3.new(0.32, 0.10, 0.12) * scale,
+				originCF * CFrame.new(s * 0.34 * scale, 1.30 * scale, -0.96 * scale),
+				primary,
+				Enum.Material.SmoothPlastic,
+				Enum.PartType.Ball
+			)
+		end
+	elseif md == 8 then
+		-- Mystic forehead third-eye jewel
+		makePart(
+			model,
+			"MoodThirdEye",
+			Vector3.new(0.22, 0.28, 0.14) * scale,
+			originCF * CFrame.new(0, 1.56 * scale, -0.92 * scale),
+			accent,
+			Enum.Material.Metal,
+			Enum.PartType.Ball
+		)
+	elseif md == 10 then
+		-- Wise golden brow crest / spectacles accent
+		makePart(
+			model,
+			"MoodSpectacleBridge",
+			Vector3.new(0.76, 0.08, 0.10) * scale,
+			originCF * CFrame.new(0, 1.24 * scale, -0.98 * scale),
+			gold,
+			Enum.Material.Metal
+		)
+	end
+
+	-- The 10 flagship species already have dedicated handcrafted multi-part silhouettes!
+	if FLAGSHIP_SET[speciesId] then
+		return
+	end
+
+	local function ball(name: string, size: Vector3, cf: CFrame, col: Color3, mat: Enum.Material?)
+		makePart(model, name, size * scale, originCF * cf, col, mat or Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+	end
+
+	-- Rosy animated cheeks for instant charm on all 90 species
+	ball("IdentityBlush_L", Vector3.new(0.22, 0.12, 0.12), CFrame.new(-0.52 * scale, 0.96 * scale, -0.92 * scale), blush)
+	ball("IdentityBlush_R", Vector3.new(0.22, 0.12, 0.12), CFrame.new(0.52 * scale, 0.96 * scale, -0.92 * scale), blush)
+
+	-- 1. Headgear / Horn / Crown family (1-2 parts)
+	local hg = ident.HeadgearIdx
+	if hg == 1 then
+		ball("IdentityHorn_L", Vector3.new(0.22, 0.62, 0.22), CFrame.new(-0.44 * scale, 1.92 * scale, -0.32 * scale) * CFrame.Angles(math.rad(-22), 0, math.rad(24)), cream)
+		ball("IdentityHorn_R", Vector3.new(0.22, 0.62, 0.22), CFrame.new(0.44 * scale, 1.92 * scale, -0.32 * scale) * CFrame.Angles(math.rad(-22), 0, math.rad(-24)), cream)
+	elseif hg == 2 then
+		ball("IdentitySprout_L", Vector3.new(0.40, 0.16, 0.24), CFrame.new(-0.20 * scale, 1.88 * scale, -0.22 * scale) * CFrame.Angles(0, 0, math.rad(-24)), accent, Enum.Material.LeafyGrass)
+		ball("IdentitySprout_R", Vector3.new(0.40, 0.16, 0.24), CFrame.new(0.20 * scale, 1.88 * scale, -0.22 * scale) * CFrame.Angles(0, 0, math.rad(24)), accent, Enum.Material.LeafyGrass)
+	elseif hg == 3 then
+		ball("IdentityTiara", Vector3.new(0.58, 0.56, 0.24), CFrame.new(0, 1.96 * scale, -0.46 * scale), snow, Enum.Material.Ice)
+	elseif hg == 4 then
+		makePart(model, "IdentitySunDisc", Vector3.new(0.12, 0.72, 0.72) * scale, originCF * CFrame.new(0, 2.02 * scale, -0.10 * scale) * CFrame.Angles(0, math.rad(90), 0), gold, Enum.Material.Metal, Enum.PartType.Cylinder)
+	elseif hg == 5 then
+		ball("IdentityPlume", Vector3.new(0.28, 0.74, 0.52), CFrame.new(0, 2.04 * scale, 0.06 * scale), accent)
+	elseif hg == 6 then
+		ball("IdentityAntOrb_L", Vector3.new(0.22, 0.22, 0.22), CFrame.new(-0.42 * scale, 1.96 * scale, -0.68 * scale), accent)
+		ball("IdentityAntOrb_R", Vector3.new(0.22, 0.22, 0.22), CFrame.new(0.42 * scale, 1.96 * scale, -0.68 * scale), accent)
+	elseif hg == 7 then
+		ball("IdentityWingEar_L", Vector3.new(0.58, 0.20, 0.34), CFrame.new(-0.78 * scale, 1.62 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(-26)), accent)
+		ball("IdentityWingEar_R", Vector3.new(0.58, 0.20, 0.34), CFrame.new(0.78 * scale, 1.62 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(26)), accent)
+	else
+		makePart(model, "IdentityKnightCrest", Vector3.new(0.20, 0.52, 0.76) * scale, originCF * CFrame.new(0, 1.96 * scale, -0.18 * scale), gold, Enum.Material.Metal)
+	end
+
+	-- 2. Collar / Mane / Scarf / Armor family (1-2 parts)
+	local col = ident.CollarIdx
+	if col == 1 then
+		ball("IdentityMane", Vector3.new(1.52, 0.72, 1.06), CFrame.new(0, 0.88 * scale, -0.36 * scale), cream)
+	elseif col == 2 then
+		ball("IdentityScarf", Vector3.new(1.26, 0.32, 1.08), CFrame.new(0, 0.64 * scale, -0.44 * scale), accent)
+		ball("IdentityBell", Vector3.new(0.28, 0.28, 0.28), CFrame.new(0, 0.54 * scale, -0.98 * scale), gold, Enum.Material.Metal)
+	elseif col == 3 then
+		makePart(model, "IdentityPauldron_L", Vector3.new(0.36, 0.28, 0.58) * scale, originCF * CFrame.new(-0.88 * scale, 0.82 * scale, -0.12 * scale) * CFrame.Angles(0, 0, math.rad(18)), secondary, Enum.Material.Metal)
+		makePart(model, "IdentityPauldron_R", Vector3.new(0.36, 0.28, 0.58) * scale, originCF * CFrame.new(0.88 * scale, 0.82 * scale, -0.12 * scale) * CFrame.Angles(0, 0, math.rad(-18)), secondary, Enum.Material.Metal)
+	elseif col == 4 then
+		ball("IdentityPearlCollar", Vector3.new(1.18, 0.24, 0.96), CFrame.new(0, 0.68 * scale, -0.42 * scale), snow, Enum.Material.Marble)
+	elseif col == 5 then
+		ball("IdentityLeafCape", Vector3.new(1.38, 0.24, 1.18), CFrame.new(0, 1.08 * scale, 0.48 * scale) * CFrame.Angles(math.rad(18), 0, 0), accent, Enum.Material.LeafyGrass)
+	elseif col == 6 then
+		ball("IdentitySnowMantle", Vector3.new(1.36, 0.42, 1.12), CFrame.new(0, 1.14 * scale, 0.10 * scale), snow, Enum.Material.Snow)
+	elseif col == 7 then
+		ball("IdentityOrbBead_L", Vector3.new(0.32, 0.32, 0.32), CFrame.new(-1.18 * scale, 1.08 * scale, 0), accent, Enum.Material.Metal)
+		ball("IdentityOrbBead_R", Vector3.new(0.32, 0.32, 0.32), CFrame.new(1.18 * scale, 1.08 * scale, 0), accent, Enum.Material.Metal)
+	else
+		ball("IdentityChestRosette", Vector3.new(0.68, 0.56, 0.38), CFrame.new(0, 0.62 * scale, -0.78 * scale), cream)
+	end
+
+	-- 3. Tail / Wing / Orbit accent (1-2 parts)
+	local bk = ident.BackTailIdx
+	if bk == 1 then
+		ball("IdentityFanTail_L", Vector3.new(0.48, 0.72, 0.66), CFrame.new(-0.56 * scale, 1.02 * scale, 1.44 * scale), accent)
+		ball("IdentityFanTail_R", Vector3.new(0.48, 0.72, 0.66), CFrame.new(0.56 * scale, 1.02 * scale, 1.44 * scale), primary)
+	elseif bk == 2 then
+		ball("IdentityAccentWing_L", Vector3.new(0.96, 0.16, 0.52), CFrame.new(-1.26 * scale, 1.18 * scale, 0.22 * scale) * CFrame.Angles(0, 0, math.rad(24)), accent)
+		ball("IdentityAccentWing_R", Vector3.new(0.96, 0.16, 0.52), CFrame.new(1.26 * scale, 1.18 * scale, 0.22 * scale) * CFrame.Angles(0, 0, math.rad(-24)), accent)
+	elseif bk == 3 then
+		ball("IdentityRibbonFin", Vector3.new(0.24, 0.96, 0.92), CFrame.new(0, 0.88 * scale, 1.48 * scale), accent)
+	elseif bk == 4 then
+		ball("IdentityFloatPaw_L", Vector3.new(0.42, 0.38, 0.42), CFrame.new(-1.24 * scale, 0.44 * scale, -0.34 * scale), secondary)
+		ball("IdentityFloatPaw_R", Vector3.new(0.42, 0.38, 0.42), CFrame.new(1.24 * scale, 0.44 * scale, -0.34 * scale), secondary)
+	elseif bk == 5 then
+		ball("IdentityTailBloom", Vector3.new(0.54, 0.54, 0.54), CFrame.new(0, 0.98 * scale, 1.62 * scale), blush)
+	elseif bk == 6 then
+		ball("IdentityCrystalSpine", Vector3.new(0.26, 0.62, 0.92), CFrame.new(0, 1.54 * scale, 0.28 * scale), accent, Enum.Material.Ice)
+	elseif bk == 7 then
+		ball("IdentityBubble_A", Vector3.new(0.28, 0.28, 0.28), CFrame.new(0.58 * scale, 1.98 * scale, 0.22 * scale), snow)
+	else
+		ball("IdentityTailFrill", Vector3.new(0.92, 0.28, 0.64), CFrame.new(0, 0.46 * scale, 1.18 * scale), secondary)
+	end
+
+	-- 4. High-rarity sculpted shoulder star-gems (Divine / Secret / Celestial / Transcendent — zero Neon bloat!)
+	if rarityOrder >= 7 then
+		ball("RarityStarGem_L", Vector3.new(0.28, 0.42, 0.28), CFrame.new(-1.38 * scale, 1.86 * scale, 0), gold, Enum.Material.Metal)
+		ball("RarityStarGem_R", Vector3.new(0.28, 0.42, 0.28), CFrame.new(1.38 * scale, 1.86 * scale, 0), gold, Enum.Material.Metal)
+	elseif rarityOrder == 5 or rarityOrder == 6 then
+		ball("RarityNoseCrest", Vector3.new(0.20, 0.14, 0.14), CFrame.new(0, 1.02 * scale, -1.18 * scale), darkInk)
+	end
+end
+
 --- v3.0.0-rc3.1: Returns the ordered list of the first 10 redesigned flagship creature species IDs.
 function CreatureModelBuilder.GetFlagshipSpeciesIds(): { string }
 	return table.clone(FLAGSHIP_ORDER)
@@ -1733,6 +2042,21 @@ end
 --- v3.0.0-rc3.1: Returns true when `speciesId` includes the bespoke rc3.1 flagship redesign.
 function CreatureModelBuilder.IsFlagshipRedesigned(speciesId: string): boolean
 	return FLAGSHIP_SET[speciesId] == true
+end
+
+--- v3.0.0-rc5: Returns total number of individually redesigned creature species (100/100).
+function CreatureModelBuilder.GetRedesignedCount(): number
+	local idMap = buildIdentityTable()
+	local n = 0
+	for _ in pairs(idMap) do
+		n += 1
+	end
+	return n
+end
+
+--- v3.0.0-rc5: Returns the deterministic unique morphological identity profile for any species.
+function CreatureModelBuilder.GetSpeciesIdentity(speciesId: string): SpeciesIdentity?
+	return buildIdentityTable()[speciesId]
 end
 
 --- v2.3.0-rc1: Returns the visual archetype definition for a creature species ID.

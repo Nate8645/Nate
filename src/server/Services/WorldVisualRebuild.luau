@@ -55,7 +55,12 @@ export type RebuildStats = {
 	CrystalsBuilt: number,
 	TerrainOps: number,
 	HasClouds: boolean,
+	WorldLandmarksRC5: number,
+	AnimatedProps: number,
+	HiddenNooks: number,
 }
+
+local CollectionService = game:GetService("CollectionService")
 
 local lastStats: RebuildStats = {
 	TotalParts = 0,
@@ -70,6 +75,9 @@ local lastStats: RebuildStats = {
 	CrystalsBuilt = 0,
 	TerrainOps = 0,
 	HasClouds = false,
+	WorldLandmarksRC5 = 0,
+	AnimatedProps = 0,
+	HiddenNooks = 0,
 }
 
 -- =========================================================================
@@ -983,6 +991,9 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 		CrystalsBuilt = 0,
 		TerrainOps = 0,
 		HasClouds = false,
+		WorldLandmarksRC5 = 0,
+		AnimatedProps = 0,
+		HiddenNooks = 0,
 	}
 
 	local folder = Instance.new("Folder")
@@ -1358,6 +1369,261 @@ function WorldVisualRebuild.BuildAll(worldRoot: Folder): Folder
 
 	-- 7. Overhead Fluffy Multi-Puff Clouds & 4 Distant Floating Mini-Islands
 	buildSkyAtmosphereProps(folder)
+
+	-- 8. v3.0.0-rc5 COMPLETE 5-WORLD TRANSFORMATION:
+	--    Signature landmarks, market stalls, animated environmental sculptures & 5 hidden exploration nooks!
+	local rc5Folder = Instance.new("Folder")
+	rc5Folder.Name = "FiveWorldsLandmarks_rc5"
+	rc5Folder.Parent = folder
+
+	local function tagAnimProp(p: Part, kind: string, speed: number, baseCF: CFrame)
+		p:SetAttribute("AnimKind", kind)
+		p:SetAttribute("AnimSpeed", speed)
+		p:SetAttribute("BaseY", baseCF.Position.Y)
+		p:SetAttribute("PhaseOffset", (baseCF.Position.X + baseCF.Position.Z) * 0.03)
+		CollectionService:AddTag(p, "SS27_AnimatedEnvProp")
+		lastStats.AnimatedProps += 1
+	end
+
+	local function addWarmLanternLight(parent: Instance, color: Color3, brightness: number, range: number)
+		local pl = Instance.new("PointLight")
+		pl.Color = color
+		pl.Brightness = brightness
+		pl.Range = range
+		pl.Shadows = false
+		pl.Parent = parent
+	end
+
+	local brassGold = Color3.fromRGB(232, 186, 76)
+	local warmIvory = Color3.fromRGB(244, 240, 228)
+	local limestoneCol = Color3.fromRGB(218, 212, 198)
+	local lanternCol = Color3.fromRGB(255, 236, 178)
+	local timberCol = Color3.fromRGB(146, 98, 58)
+
+	-- -------------------------------------------------------------------------
+	-- WORLD 1: CENTRAL NEXUS — Sanctuary Windmill Pavilion + Hidden Wishing Well
+	-- -------------------------------------------------------------------------
+	do
+		local wmModel = Instance.new("Model")
+		wmModel.Name = "World1_NexusWindmillPavilion"
+		wmModel.Parent = rc5Folder
+		local wmCF = CFrame.lookAt(Vector3.new(64, 0, -184), Vector3.new(0, 0, 0))
+		makeCyl(wmModel, "WindmillPlinth", 7.6, 0.90, wmCF * CFrame.new(0, 0.45, 0), limestoneCol, Enum.Material.Limestone, true, true)
+		makeCyl(wmModel, "WindmillBase", 5.2, 6.4, wmCF * CFrame.new(0, 0.90 + 3.2, 0), warmIvory, Enum.Material.Plaster, true, true)
+		makeCyl(wmModel, "WindmillCornice", 5.7, 0.50, wmCF * CFrame.new(0, 7.30 + 0.25, 0), brassGold, Enum.Material.Metal, false, false)
+		makeCyl(wmModel, "WindmillUpper", 4.1, 6.2, wmCF * CFrame.new(0, 7.80 + 3.1, 0), warmIvory, Enum.Material.Marble, true, true)
+		makeCyl(wmModel, "WindmillRoofRing", 4.8, 0.50, wmCF * CFrame.new(0, 14.0 + 0.25, 0), Color3.fromRGB(204, 92, 92), Enum.Material.ClayRoofTiles, false, true)
+		makeBall(wmModel, "WindmillDomeCap", 8.6, (wmCF * CFrame.new(0, 15.6, 0)).Position, Color3.fromRGB(212, 98, 96), Enum.Material.ClayRoofTiles, false, true, Vector3.new(1, 0.88, 1))
+		local finOrb = makeBall(wmModel, "WindmillFinial", 1.8, (wmCF * CFrame.new(0, 19.8, 0)).Position, lanternCol, Enum.Material.SmoothPlastic, false, false)
+		addWarmLanternLight(finOrb, Color3.fromRGB(255, 226, 162), 0.7, 22)
+		-- Animated rotating windmill sail pair (strictly forward of cornice radius 5.7 at Z = -6.2/-6.7!)
+		local sailH = makeBox(wmModel, "WindmillSailA", Vector3.new(13.6, 1.25, 0.26), wmCF * CFrame.new(0, 11.4, -6.2), Color3.fromRGB(250, 244, 226), Enum.Material.Fabric, false, true)
+		tagAnimProp(sailH, "SpinZ", 0.72, sailH.CFrame)
+		local sailV = makeBox(wmModel, "WindmillSailB", Vector3.new(1.25, 13.6, 0.26), wmCF * CFrame.new(0, 11.4, -6.7), Color3.fromRGB(246, 206, 112), Enum.Material.Fabric, false, true)
+		tagAnimProp(sailV, "SpinZ", 0.72, sailV.CFrame)
+		makeBall(wmModel, "WindmillHub", 1.8, (wmCF * CFrame.new(0, 11.4, -6.45)).Position, brassGold, Enum.Material.Metal, false, false)
+		local signDoor = makeBox(wmModel, "WindmillDoor", Vector3.new(2.8, 4.2, 0.30), wmCF * CFrame.new(0, 3.0, -5.35), timberCol, Enum.Material.WoodPlanks, false, false)
+		addShopSign(signDoor, "🌬 SANCTUARY MILL", "NEXUS PLAZA", Color3.fromRGB(48, 86, 126))
+		lastStats.WorldLandmarksRC5 += 1
+
+		-- Hidden Exploration Nook #1: Secret Blossom Wishing Well (-102, 0, 178)
+		local wellModel = Instance.new("Model")
+		wellModel.Name = "HiddenNook_NexusWishingWell"
+		wellModel.Parent = rc5Folder
+		local wCF = CFrame.lookAt(Vector3.new(-102, 0, 178), Vector3.new(0, 0, 0))
+		makeCyl(wellModel, "WellTerrace", 6.2, 0.45, wCF * CFrame.new(0, 0.225, 0), limestoneCol, Enum.Material.Cobblestone, true, false)
+		makeCyl(wellModel, "WellCurb", 2.6, 1.85, wCF * CFrame.new(0, 0.45 + 0.925, 0), Color3.fromRGB(168, 174, 176), Enum.Material.Rock, true, true)
+		makeCyl(wellModel, "WellWater", 2.0, 0.22, wCF * CFrame.new(0, 2.30 + 0.11, 0), Color3.fromRGB(58, 212, 236), Enum.Material.SmoothPlastic, false, false)
+		for _, sx in ipairs({ -2.9, 2.9 }) do
+			makeBox(wellModel, `WellPost_{sx}`, Vector3.new(0.65, 4.8, 0.65), wCF * CFrame.new(sx, 0.45 + 2.4, 0), timberCol, Enum.Material.WoodPlanks, true, true)
+		end
+		makeBox(wellModel, "WellBeam", Vector3.new(7.2, 0.60, 0.90), wCF * CFrame.new(0, 5.25 + 0.30, 0), timberCol, Enum.Material.WoodPlanks, false, true)
+		local wl = makeBall(wellModel, "WellLantern", 1.2, (wCF * CFrame.new(0, 4.45, 0)).Position, lanternCol, Enum.Material.SmoothPlastic, false, false)
+		addWarmLanternLight(wl, Color3.fromRGB(255, 224, 152), 0.65, 16)
+		buildFlowerbed(wellModel, "WellFlowersL", (wCF * CFrame.new(-4.8, 0.45, 2.2)).Position, 0.75, Color3.fromRGB(252, 146, 184), Color3.fromRGB(255, 224, 96))
+		buildFlowerbed(wellModel, "WellFlowersR", (wCF * CFrame.new(4.8, 0.45, -2.2)).Position, 0.75, Color3.fromRGB(118, 218, 248), Color3.fromRGB(252, 146, 184))
+		lastStats.HiddenNooks += 1
+	end
+
+	-- -------------------------------------------------------------------------
+	-- WORLD 2: SOLAR SPIRE — Stepped Sun-Pyramid Temple + Desert Bazaar Stall
+	-- -------------------------------------------------------------------------
+	do
+		local sunModel = Instance.new("Model")
+		sunModel.Name = "World2_SolarSunTemple"
+		sunModel.Parent = rc5Folder
+		local sCF = CFrame.lookAt(Vector3.new(182, 0, -104), Vector3.new(0, 0, 0))
+		local sandWarm = Color3.fromRGB(228, 182, 114)
+		local sandDeep = Color3.fromRGB(198, 142, 74)
+		local terracotta = Color3.fromRGB(204, 102, 62)
+		-- 4 strictly stacked pyramid tiers (zero overlap!)
+		makeBox(sunModel, "PyramidTier1", Vector3.new(18.0, 2.2, 18.0), sCF * CFrame.new(0, 1.1, 0), sandWarm, Enum.Material.Sandstone, true, true)
+		makeBox(sunModel, "PyramidTier2", Vector3.new(13.6, 2.2, 13.6), sCF * CFrame.new(0, 2.2 + 1.1, 0), sandDeep, Enum.Material.Sandstone, true, true)
+		makeBox(sunModel, "PyramidTier3", Vector3.new(9.2, 2.2, 9.2), sCF * CFrame.new(0, 4.4 + 1.1, 0), sandWarm, Enum.Material.Sandstone, true, true)
+		makeBox(sunModel, "PyramidSanctum", Vector3.new(5.2, 3.6, 5.2), sCF * CFrame.new(0, 6.6 + 1.8, 0), terracotta, Enum.Material.Sandstone, true, true)
+		makeBox(sunModel, "PyramidCap", Vector3.new(5.8, 0.55, 5.8), sCF * CFrame.new(0, 10.2 + 0.275, 0), brassGold, Enum.Material.Metal, false, true)
+		-- Animated rotating golden Sun-Dial Disc floating cleanly above temple cap!
+		local sunDisc = makeBox(sunModel, "SolarSunDial", Vector3.new(5.4, 5.4, 0.55), sCF * CFrame.new(0, 14.6, 0) * CFrame.Angles(0, 0, math.rad(45)), brassGold, Enum.Material.Metal, false, true)
+		tagAnimProp(sunDisc, "FloatSpin", 0.62, sunDisc.CFrame)
+		local sOrb = makeBall(sunModel, "SolarSunOrb", 2.8, (sCF * CFrame.new(0, 14.6, 0)).Position, Color3.fromRGB(255, 224, 102), Enum.Material.SmoothPlastic, false, false)
+		addWarmLanternLight(sOrb, Color3.fromRGB(255, 214, 128), 0.75, 24)
+		-- Front stepped access pads & corner brass urns
+		for _, sx in ipairs({ -7.4, 7.4 }) do
+			makeBall(sunModel, `SolarBrazier_{sx}`, 1.7, (sCF * CFrame.new(sx, 3.05, -7.4)).Position, Color3.fromRGB(255, 186, 72), Enum.Material.Metal, false, false)
+		end
+		lastStats.WorldLandmarksRC5 += 1
+
+		-- Hidden Exploration Nook #2: Sunlit Oasis Bazaar Market Stall (102, 0, -178)
+		local bazModel = Instance.new("Model")
+		bazModel.Name = "HiddenNook_SolarBazaarStall"
+		bazModel.Parent = rc5Folder
+		local bCF = CFrame.lookAt(Vector3.new(102, 0, -178), Vector3.new(0, 0, 0))
+		makeBox(bazModel, "BazaarFloor", Vector3.new(12.0, 0.45, 7.6), bCF * CFrame.new(0, 0.225, 0), sandWarm, Enum.Material.Sandstone, true, false)
+		makeBox(bazModel, "BazaarCounter", Vector3.new(8.2, 2.1, 1.8), bCF * CFrame.new(0, 0.45 + 1.05, -1.6), timberCol, Enum.Material.WoodPlanks, true, true)
+		for _, sx in ipairs({ -4.8, 4.8 }) do
+			for _, sz in ipairs({ -2.8, 2.8 }) do
+				makeBox(bazModel, `BazaarPost_{sx}_{sz}`, Vector3.new(0.55, 5.4, 0.55), bCF * CFrame.new(sx, 0.45 + 2.7, sz), timberCol, Enum.Material.WoodPlanks, true, true)
+			end
+		end
+		makeWedge(bazModel, "BazaarAwningL", Vector3.new(5.6, 1.5, 6.8), bCF * CFrame.new(-2.8, 5.85 + 0.75, 0), terracotta, Enum.Material.Fabric, false, true)
+		makeWedge(bazModel, "BazaarAwningR", Vector3.new(5.6, 1.5, 6.8), bCF * CFrame.new(2.8, 5.85 + 0.75, 0), Color3.fromRGB(246, 198, 72), Enum.Material.Fabric, false, true)
+		makeBall(bazModel, "SpiceJarA", 1.1, (bCF * CFrame.new(-2.2, 3.1, -1.6)).Position, Color3.fromRGB(224, 96, 72), Enum.Material.SmoothPlastic, false, false)
+		makeBall(bazModel, "SpiceJarB", 1.0, (bCF * CFrame.new(2.0, 3.05, -1.6)).Position, Color3.fromRGB(64, 196, 178), Enum.Material.SmoothPlastic, false, false)
+		addShopSign(bazModel:FindFirstChild("BazaarCounter") :: Part, "☀ OASIS BAZAAR", "SOLAR SPIRE", terracotta)
+		lastStats.HiddenNooks += 1
+	end
+
+	-- -------------------------------------------------------------------------
+	-- WORLD 3: CRYO VAULT — Pitched-Roof Alpine Ice Lodge + Snowman + Shrine
+	-- -------------------------------------------------------------------------
+	do
+		local cryoModel = Instance.new("Model")
+		cryoModel.Name = "World3_CryoAlpineLodge"
+		cryoModel.Parent = rc5Folder
+		local cCF = CFrame.lookAt(Vector3.new(-182, 0, -104), Vector3.new(0, 0, 0))
+		local snowCol = Color3.fromRGB(238, 246, 254)
+		local iceCol = Color3.fromRGB(134, 214, 246)
+		local pineWood = Color3.fromRGB(118, 86, 64)
+		local slateBlue = Color3.fromRGB(58, 92, 128)
+		makeBox(cryoModel, "LodgeDeck", Vector3.new(16.0, 0.85, 12.6), cCF * CFrame.new(0, 0.425, 0), Color3.fromRGB(182, 198, 214), Enum.Material.Cobblestone, true, true)
+		makeBox(cryoModel, "LodgeBody", Vector3.new(12.6, 6.8, 9.2), cCF * CFrame.new(0, 0.85 + 3.4, 0.4), pineWood, Enum.Material.WoodPlanks, true, true)
+		makeWedge(cryoModel, "LodgeRoofF", Vector3.new(14.8, 4.0, 5.4), cCF * CFrame.new(0, 7.65 + 2.0, -2.3), snowCol, Enum.Material.Snow, false, true)
+		makeWedge(cryoModel, "LodgeRoofB", Vector3.new(14.8, 4.0, 5.4), cCF * CFrame.new(0, 7.65 + 2.0, 3.1) * CFrame.Angles(0, math.pi, 0), slateBlue, Enum.Material.Slate, false, true)
+		makeBox(cryoModel, "LodgeChimney", Vector3.new(2.0, 3.4, 2.0), cCF * CFrame.new(4.2, 11.65 + 1.7, 1.8), Color3.fromRGB(128, 136, 148), Enum.Material.Rock, false, true)
+		makeBox(cryoModel, "LodgeDoor", Vector3.new(2.6, 4.2, 0.24), cCF * CFrame.new(0, 0.85 + 2.1, -4.32), Color3.fromRGB(82, 56, 38), Enum.Material.Wood, false, false)
+		for _, wx in ipairs({ -3.8, 3.8 }) do
+			makeBox(cryoModel, `LodgeWindow_{wx}`, Vector3.new(2.4, 2.0, 0.22), cCF * CFrame.new(wx, 4.6, -4.32), Color3.fromRGB(255, 224, 148), Enum.Material.SmoothPlastic, false, false)
+		end
+		addShopSign(cryoModel:FindFirstChild("LodgeDoor") :: Part, "❄ ALPINE LODGE", "CRYO VAULT", slateBlue)
+		-- Friendly Snow-Guardian Snowman on left front corner of LodgeDeck!
+		makeBall(cryoModel, "SnowmanBase", 2.4, (cCF * CFrame.new(-6.0, 2.05, -4.4)).Position, snowCol, Enum.Material.Snow, false, true)
+		makeBall(cryoModel, "SnowmanMid", 1.75, (cCF * CFrame.new(-6.0, 3.85, -4.4)).Position, snowCol, Enum.Material.Snow, false, true)
+		makeBall(cryoModel, "SnowmanScarf", 1.85, (cCF * CFrame.new(-6.0, 4.55, -4.4)).Position, Color3.fromRGB(224, 76, 92), Enum.Material.Fabric, false, false, Vector3.new(1, 0.32, 1))
+		makeBall(cryoModel, "SnowmanHead", 1.32, (cCF * CFrame.new(-6.0, 5.25, -4.4)).Position, snowCol, Enum.Material.Snow, false, true)
+		-- Animated floating Aurora Ice-Prism Chime strictly outside Lodge roof overhang (X = +10.2)!
+		local chime = makeBox(cryoModel, "CryoAuroraPrism", Vector3.new(1.8, 3.4, 1.8), cCF * CFrame.new(10.2, 7.6, -4.2) * CFrame.Angles(math.rad(18), 0, math.rad(18)), iceCol, Enum.Material.Ice, false, false)
+		tagAnimProp(chime, "FloatSpin", 0.95, chime.CFrame)
+		addWarmLanternLight(chime, Color3.fromRGB(168, 228, 255), 0.7, 20)
+		lastStats.WorldLandmarksRC5 += 1
+
+		-- Hidden Exploration Nook #3: Frost Crystal Shrine (-102, 0, -178)
+		local fsModel = Instance.new("Model")
+		fsModel.Name = "HiddenNook_CryoFrostShrine"
+		fsModel.Parent = rc5Folder
+		local fCF = CFrame.lookAt(Vector3.new(-102, 0, -178), Vector3.new(0, 0, 0))
+		makeCyl(fsModel, "ShrinePad", 5.8, 0.50, fCF * CFrame.new(0, 0.25, 0), snowCol, Enum.Material.Snow, true, false)
+		for k = 0, 3 do
+			local ang = math.rad(45 + k * 90)
+			makeBox(fsModel, `IcePillar_{k}`, Vector3.new(1.2, 4.6, 1.2), fCF * CFrame.new(math.cos(ang) * 4.0, 0.50 + 2.3, math.sin(ang) * 4.0), iceCol, Enum.Material.Ice, true, true)
+		end
+		buildCrystalCluster(fsModel, "ShrineCenterGem", (fCF * CFrame.new(0, 0.50, 0)).Position, 1.35, iceCol, snowCol, Enum.Material.Ice)
+		lastStats.HiddenNooks += 1
+	end
+
+	-- -------------------------------------------------------------------------
+	-- WORLD 4: VERDANT DOME — Druid Treehouse Sanctuary + Fairy-Ring Clearing
+	-- -------------------------------------------------------------------------
+	do
+		local thModel = Instance.new("Model")
+		thModel.Name = "World4_VerdantTreehouse"
+		thModel.Parent = rc5Folder
+		local tCF = polarLookCenter(22.5, 162, 0)
+		local barkCol = Color3.fromRGB(116, 78, 48)
+		local emeraldLeaf = Color3.fromRGB(58, 174, 96)
+		local limeLeaf = Color3.fromRGB(116, 214, 112)
+		makeCyl(thModel, "TreehouseRoots", 6.2, 0.70, tCF * CFrame.new(0, 0.35, 0), Color3.fromRGB(78, 152, 82), Enum.Material.LeafyGrass, true, false)
+		makeCyl(thModel, "TreehouseTrunk", 3.4, 7.6, tCF * CFrame.new(0, 0.70 + 3.8, 0), barkCol, Enum.Material.Wood, true, true)
+		makeCyl(thModel, "TreehouseDeck", 7.8, 0.65, tCF * CFrame.new(0, 8.30 + 0.325, 0), timberCol, Enum.Material.WoodPlanks, true, true)
+		makeBox(thModel, "TreehouseCabin", Vector3.new(7.4, 4.8, 6.4), tCF * CFrame.new(0, 8.95 + 2.4, 0), Color3.fromRGB(184, 138, 86), Enum.Material.WoodPlanks, true, true)
+		makeWedge(thModel, "TreehouseRoofF", Vector3.new(9.2, 2.8, 3.9), tCF * CFrame.new(0, 13.75 + 1.4, -1.95), emeraldLeaf, Enum.Material.LeafyGrass, false, true)
+		makeWedge(thModel, "TreehouseRoofB", Vector3.new(9.2, 2.8, 3.9), tCF * CFrame.new(0, 13.75 + 1.4, 1.95) * CFrame.Angles(0, math.pi, 0), limeLeaf, Enum.Material.LeafyGrass, false, true)
+		-- Giant lush multi-puff rounded canopy hovering cleanly behind & around the treehouse roof
+		makeBall(thModel, "CanopyCrownC", 11.5, (tCF * CFrame.new(0, 20.6, 0.8)).Position, emeraldLeaf, Enum.Material.LeafyGrass, false, true, Vector3.new(1.18, 0.78, 1.12))
+		makeBall(thModel, "CanopyCrownL", 8.2, (tCF * CFrame.new(-6.4, 18.2, 1.2)).Position, limeLeaf, Enum.Material.LeafyGrass, false, false)
+		makeBall(thModel, "CanopyCrownR", 8.2, (tCF * CFrame.new(6.4, 18.2, -0.6)).Position, limeLeaf, Enum.Material.LeafyGrass, false, false)
+		local gLant = makeBall(thModel, "TreehouseLantern", 1.5, (tCF * CFrame.new(0, 6.8, -6.2)).Position, lanternCol, Enum.Material.SmoothPlastic, false, false)
+		addWarmLanternLight(gLant, Color3.fromRGB(255, 232, 152), 0.7, 22)
+		lastStats.WorldLandmarksRC5 += 1
+
+		-- Hidden Exploration Nook #4: Enchanted Fairy-Ring Toadstool Clearing (186, 0, 102)
+		local frModel = Instance.new("Model")
+		frModel.Name = "HiddenNook_VerdantFairyRing"
+		frModel.Parent = rc5Folder
+		local frCenter = Vector3.new(186, 0, 102)
+		makeCyl(frModel, "FairyRingMoss", 6.8, 0.32, CFrame.new(frCenter + Vector3.new(0, 0.16, 0)), Color3.fromRGB(98, 198, 112), Enum.Material.LeafyGrass, true, false)
+		local capCols = {
+			Color3.fromRGB(234, 86, 98),
+			Color3.fromRGB(248, 196, 72),
+			Color3.fromRGB(186, 118, 242),
+		}
+		for m = 0, 5 do
+			local ang = (m / 6) * math.pi * 2
+			local mp = frCenter + Vector3.new(math.cos(ang) * 5.0, 0.32, math.sin(ang) * 5.0)
+			buildGiantMushroom(frModel, `FairyShroom_{m}`, mp, 0.62 + (m % 2) * 0.16, capCols[(m % 3) + 1])
+		end
+		makeBall(frModel, "FairyWishStone", 1.8, frCenter + Vector3.new(0, 1.25, 0), Color3.fromRGB(168, 255, 208), Enum.Material.Marble, false, false)
+		lastStats.HiddenNooks += 1
+	end
+
+	-- -------------------------------------------------------------------------
+	-- WORLD 5: VOID CALDERA — Sunlit-Twilight Astral Observatory + Runic Circle
+	-- -------------------------------------------------------------------------
+	do
+		local obsModel = Instance.new("Model")
+		obsModel.Name = "World5_VoidAstralObservatory"
+		obsModel.Parent = rc5Folder
+		local oCF = polarLookCenter(157.5, 162, 0)
+		local basaltCol = Color3.fromRGB(64, 56, 88)
+		local amethystCol = Color3.fromRGB(142, 92, 198)
+		local lavSlate = Color3.fromRGB(94, 78, 132)
+		makeCyl(obsModel, "ObsTerrace", 8.2, 0.90, oCF * CFrame.new(0, 0.45, 0), basaltCol, Enum.Material.Basalt, true, true)
+		makeCyl(obsModel, "ObsTower", 5.2, 9.6, oCF * CFrame.new(0, 0.90 + 4.8, 0), lavSlate, Enum.Material.Granite, true, true)
+		makeCyl(obsModel, "ObsBalcony", 6.2, 0.55, oCF * CFrame.new(0, 10.5 + 0.275, 0), brassGold, Enum.Material.Metal, false, true)
+		makeBall(obsModel, "ObsDome", 10.0, (oCF * CFrame.new(0, 12.6, 0)).Position, amethystCol, Enum.Material.Marble, false, true, Vector3.new(1, 0.88, 1))
+		-- Angled brass telescope emerging cleanly above the dome!
+		makeCyl(obsModel, "ObsTelescope", 0.95, 6.2, oCF * CFrame.new(0, 17.8, -3.6) * CFrame.Angles(math.rad(-48), 0, 0), brassGold, Enum.Material.Metal, false, true)
+		-- Animated floating Golden Astrolabe orbiting cleanly above telescope summit (top=20.58)!
+		local astro = makeBox(obsModel, "VoidAstrolabeCore", Vector3.new(3.2, 3.2, 0.50), oCF * CFrame.new(0, 23.6, 0) * CFrame.Angles(math.rad(35), 0, math.rad(45)), brassGold, Enum.Material.Metal, false, false)
+		tagAnimProp(astro, "FloatSpin", 0.78, astro.CFrame)
+		local aOrb = makeBall(obsModel, "VoidAstrolabeGem", 1.7, (oCF * CFrame.new(0, 23.6, 0)).Position, Color3.fromRGB(228, 176, 255), Enum.Material.SmoothPlastic, false, false)
+		addWarmLanternLight(aOrb, Color3.fromRGB(218, 168, 255), 0.75, 24)
+		lastStats.WorldLandmarksRC5 += 1
+
+		-- Hidden Exploration Nook #5: Runic Standing Stone Circle (-186, 0, 102)
+		local rcModel = Instance.new("Model")
+		rcModel.Name = "HiddenNook_VoidRunicCircle"
+		rcModel.Parent = rc5Folder
+		local rcCenter = Vector3.new(-186, 0, 102)
+		makeCyl(rcModel, "RunicPad", 6.6, 0.42, CFrame.new(rcCenter + Vector3.new(0, 0.21, 0)), basaltCol, Enum.Material.Basalt, true, false)
+		for k = 0, 4 do
+			local ang = (k / 5) * math.pi * 2
+			local h = 4.4 + (k % 2) * 1.4
+			local sp = rcCenter + Vector3.new(math.cos(ang) * 4.8, 0.42 + h * 0.5, math.sin(ang) * 4.8)
+			makeBox(rcModel, `RuneMonolith_{k}`, Vector3.new(1.5, h, 0.95), CFrame.lookAt(sp, Vector3.new(rcCenter.X, sp.Y, rcCenter.Z)), lavSlate, Enum.Material.Basalt, true, true)
+		end
+		buildCrystalCluster(rcModel, "RunicHeartCrystal", rcCenter + Vector3.new(0, 0.42, 0), 1.4, amethystCol, brassGold, Enum.Material.Granite)
+		lastStats.HiddenNooks += 1
+	end
 
 	return folder
 end

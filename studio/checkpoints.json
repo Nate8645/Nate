@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
   "branch": "arena/b75b80b7-nate",
-  "current_checkpoint": "v3.0.0-rc3.1",
+  "current_checkpoint": "v3.0.0-rc5",
   "checkpoints": [
     {
       "tag": "v0.9.0-rc1",
@@ -116,9 +116,17 @@
     {
       "tag": "v3.0.0-rc3.1",
       "phase": 11,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "commit": "483896f",
+      "note": "Complete Visual Prototype (1,211/1,211 PASS). Owner explicitly waived separate Studio test on rc3.1 to authorize combined RC4+RC5 build directly and test v3.0.0-rc5 in Roblox Studio."
+    },
+    {
+      "tag": "v3.0.0-rc5",
+      "phase": 12,
       "status": "ACTIVE_CANDIDATE",
       "studio_verified": false,
-      "note": "Complete Visual Prototype (Section 2 Approval Gate — holding full 5-world/100-creature v3.0.0-rc4 pending owner Studio approval): Modular Sunlit Sanctuary Villa player base (Marble/Plaster/Limestone, WedgePart pitched gatehouse roof, bay windows, planters, benches, brass capitals & warm non-neon lanterns), first 10 redesigned flagship creatures (layered daylight-crisp cartoon eyes + bespoke rounded silhouettes + 10 exported GLB/OBJ/MTL 3D meshes), redesigned pill-chip HUD + button gloss + decluttered BillboardGui distances + sleek tutorial dart/beam, comfort third-person camera framing (FOV=62, zoom 7..38, CameraOffset Y=0.75, zero R6/R15 avatar distortion)"
+      "note": "Final Visual Transformation (combined RC4 + RC5 — PREMIUM QUALITY EDITION): All 5 worlds upgraded with signature architecture (Nexus Windmill, Solar Sun-Pyramid Temple, Cryo Alpine Lodge + Snowman, Verdant Druid Treehouse, Void Astral Observatory), 5 hidden exploration nooks, 5 animated SS27_AnimatedEnvProp sculptures; ALL 100/100 creatures given unique non-recolor individual visual identities in Luau + 100 optimized GLB models (89,416 total tris, 1.03 MB split ZIP + 10x10 catalog sheet); all 8 player bases upgraded to VillaPremium_rc5 with unique heraldic plot colors, side lantern tables, VaultPediment & TrophyGalleryShelf; all 12 modal panels polished (ModalBackdrop scrim, gradient header, HeaderAccentBar, UIScale spring); fast branded non-blocking loading splash, cinematic creature discovery cards & currency popups. Real Roblox Studio verification remains PENDING OWNER VERIFICATION."
     }
   ]
 }

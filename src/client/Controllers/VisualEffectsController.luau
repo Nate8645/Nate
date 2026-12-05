@@ -648,4 +648,335 @@ function VisualEffectsController.TriggerNamedEffect(effectName: string, pos: Vec
 	return burst
 end
 
+-- =========================================================================
+-- v3.0.0-rc5: FAST BRANDED LOADING SCREEN (ZERO ARTIFICIAL DELAYS!)
+-- Driven strictly by real client startup progress — fades out immediately!
+-- =========================================================================
+local LOADING_TIPS: { string } = {
+	"💡 Tip: Carry wild creatures back to your villa's green Deposit Pad to generate passive Energy!",
+	"💡 Tip: Fuse 3 matching creatures in the Fusion Lab [4] to evolve Mk.II & Mk.III forms — 100% deterministic!",
+	"💡 Tip: Explore all 5 sunlit worlds & search the outer corners for 5 hidden sanctuary landmarks!",
+	"💡 Tip: Upgrade your Villa Floors [1] to unlock Tier 2 & Tier 3 Citadel roofs and extra display slots!",
+	"💡 Tip: Press [H] anytime to reopen the interactive guide, or [F8] in Studio for live performance stats.",
+}
+
+local loadingFrame: Frame? = nil
+local loadingFill: Frame? = nil
+local loadingStatusLbl: TextLabel? = nil
+local loadingProgress = 0
+
+function VisualEffectsController.ShowLoadingSplash(parentGui: ScreenGui): Frame
+	if loadingFrame and loadingFrame.Parent then
+		loadingFrame:Destroy()
+	end
+	loadingProgress = 0
+
+	local root = Instance.new("Frame")
+	root.Name = "SS27_LoadingSplash"
+	root.Size = UDim2.fromScale(1, 1)
+	root.BackgroundColor3 = Color3.fromRGB(20, 38, 72)
+	root.BorderSizePixel = 0
+	root.ZIndex = 50
+	root:SetAttribute("NoArtificialDelay", true)
+	root:SetAttribute("Version", Constants.GAME_VERSION)
+	root.Parent = parentGui
+
+	local bgGrad = Instance.new("UIGradient")
+	bgGrad.Rotation = 135
+	bgGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(36, 98, 152)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(22, 54, 96)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(16, 28, 56)),
+	})
+	bgGrad.Parent = root
+
+	local card = Instance.new("Frame")
+	card.Name = "BrandCard"
+	card.Size = UDim2.new(0.72, 0, 0, 236)
+	card.Position = UDim2.fromScale(0.5, 0.5)
+	card.AnchorPoint = Vector2.new(0.5, 0.5)
+	card.BackgroundColor3 = Color3.fromRGB(18, 30, 56)
+	card.BackgroundTransparency = 0.12
+	card.BorderSizePixel = 0
+	card.ZIndex = 51
+	card.Parent = root
+	local cRad = Instance.new("UICorner")
+	cRad.CornerRadius = UDim.new(0, 22)
+	cRad.Parent = card
+	local cStroke = Instance.new("UIStroke")
+	cStroke.Color = Color3.fromRGB(248, 206, 72)
+	cStroke.Thickness = 2.4
+	cStroke.Parent = card
+	local cLim = Instance.new("UISizeConstraint")
+	cLim.MinSize = Vector2.new(300, 210)
+	cLim.MaxSize = Vector2.new(620, 250)
+	cLim.Parent = card
+
+	local title = Instance.new("TextLabel")
+	title.Name = "BrandTitle"
+	title.BackgroundTransparency = 1
+	title.Size = UDim2.new(1, -32, 0, 52)
+	title.Position = UDim2.new(0.5, 0, 0, 24)
+	title.AnchorPoint = Vector2.new(0.5, 0)
+	title.Font = Enum.Font.FredokaOne
+	title.Text = "✨ STEAL & SURVIVE 2027"
+	title.TextScaled = true
+	title.TextColor3 = Color3.fromRGB(255, 224, 102)
+	title.ZIndex = 52
+	title.Parent = card
+
+	local sub = Instance.new("TextLabel")
+	sub.Name = "BrandSubtitle"
+	sub.BackgroundTransparency = 1
+	sub.Size = UDim2.new(1, -40, 0, 24)
+	sub.Position = UDim2.new(0.5, 0, 0, 78)
+	sub.AnchorPoint = Vector2.new(0.5, 0)
+	sub.Font = Enum.Font.GothamBold
+	sub.Text = `SUNLIT RIFT-FANTASY • 5 WORLDS • 100 CREATURES • v{Constants.GAME_VERSION}`
+	sub.TextSize = 12
+	sub.TextColor3 = Color3.fromRGB(168, 228, 255)
+	sub.ZIndex = 52
+	sub.Parent = card
+
+	local track = Instance.new("Frame")
+	track.Name = "ProgressTrack"
+	track.Size = UDim2.new(0.84, 0, 0, 18)
+	track.Position = UDim2.new(0.5, 0, 0, 122)
+	track.AnchorPoint = Vector2.new(0.5, 0)
+	track.BackgroundColor3 = Color3.fromRGB(12, 20, 38)
+	track.BorderSizePixel = 0
+	track.ZIndex = 52
+	track.Parent = card
+	local tCorner = Instance.new("UICorner")
+	tCorner.CornerRadius = UDim.new(1, 0)
+	tCorner.Parent = track
+
+	local fill = Instance.new("Frame")
+	fill.Name = "ProgressFill"
+	fill.Size = UDim2.fromScale(0.08, 1)
+	fill.BackgroundColor3 = Color3.fromRGB(72, 224, 168)
+	fill.BorderSizePixel = 0
+	fill.ZIndex = 53
+	fill.Parent = track
+	local fCorner = Instance.new("UICorner")
+	fCorner.CornerRadius = UDim.new(1, 0)
+	fCorner.Parent = fill
+
+	local status = Instance.new("TextLabel")
+	status.Name = "StatusLabel"
+	status.BackgroundTransparency = 1
+	status.Size = UDim2.new(0.84, 0, 0, 22)
+	status.Position = UDim2.new(0.5, 0, 0, 146)
+	status.AnchorPoint = Vector2.new(0.5, 0)
+	status.Font = Enum.Font.GothamMedium
+	status.Text = "Initializing sanctuary..."
+	status.TextSize = 12
+	status.TextColor3 = Color3.fromRGB(232, 240, 255)
+	status.ZIndex = 52
+	status.Parent = card
+
+	local tipIdx = (math.floor(os.clock() * 100) % #LOADING_TIPS) + 1
+	local tip = Instance.new("TextLabel")
+	tip.Name = "TipLabel"
+	tip.BackgroundTransparency = 1
+	tip.Size = UDim2.new(0.86, 0, 0, 40)
+	tip.Position = UDim2.new(0.5, 0, 1, -14)
+	tip.AnchorPoint = Vector2.new(0.5, 1)
+	tip.Font = Enum.Font.Gotham
+	tip.Text = LOADING_TIPS[tipIdx]
+	tip.TextSize = 11
+	tip.TextWrapped = true
+	tip.TextColor3 = Color3.fromRGB(204, 220, 244)
+	tip.ZIndex = 52
+	tip.Parent = card
+
+	loadingFrame = root
+	loadingFill = fill
+	loadingStatusLbl = status
+	return root
+end
+
+function VisualEffectsController.UpdateLoadingProgress(fraction: number, label: string?)
+	loadingProgress = math.clamp(fraction, 0, 1)
+	if loadingFill and loadingFill.Parent then
+		loadingFill.Size = UDim2.fromScale(math.max(0.05, loadingProgress), 1)
+	end
+	if label and loadingStatusLbl and loadingStatusLbl.Parent then
+		loadingStatusLbl.Text = `{label} ({math.floor(loadingProgress * 100 + 0.5)}%)`
+	end
+end
+
+function VisualEffectsController.GetLoadingProgress(): number
+	return loadingProgress
+end
+
+function VisualEffectsController.DismissLoadingSplash()
+	local target = loadingFrame
+	if not target then
+		return
+	end
+	loadingProgress = 1
+	if loadingFill and loadingFill.Parent then
+		loadingFill.Size = UDim2.fromScale(1, 1)
+	end
+	loadingFrame = nil
+	loadingFill = nil
+	loadingStatusLbl = nil
+	pcall(function()
+		TweenService:Create(target, TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			BackgroundTransparency = 1,
+		}):Play()
+	end)
+	task.delay(0.30, function()
+		if target and target.Parent then
+			target:Destroy()
+		end
+	end)
+end
+
+-- =========================================================================
+-- v3.0.0-rc5: CINEMATIC CREATURE DISCOVERY / EVOLUTION / FUSION CARD
+-- Short, skippable, comfort-first (zero paid random rewards!).
+-- =========================================================================
+export type DiscoveryCardOptions = {
+	Kind: "FirstDiscovery" | "RareDiscovery" | "LegendaryDiscovery" | "Evolution" | "Fusion" | "Milestone",
+	CreatureName: string,
+	RarityName: string,
+	AccentColor: Color3?,
+	Subtitle: string?,
+	Duration: number?,
+}
+
+local discoveryCount = 0
+
+function VisualEffectsController.GetDiscoveryBannerCount(): number
+	return discoveryCount
+end
+
+function VisualEffectsController.ShowCreatureDiscoveryCard(opts: DiscoveryCardOptions, targetGui: ScreenGui?): Frame?
+	local host = targetGui or screenGui
+	if not host then
+		return nil
+	end
+	discoveryCount += 1
+	local accent = opts.AccentColor or Color3.fromRGB(255, 214, 72)
+	local tagMap: { [string]: string } = {
+		FirstDiscovery = "🌟 NEW CODEX DISCOVERY!",
+		RareDiscovery = "💎 RARE CREATURE FOUND!",
+		LegendaryDiscovery = "👑 LEGENDARY DISCOVERY!",
+		Evolution = "🧬 EVOLUTION COMPLETE!",
+		Fusion = "✨ FUSION SUCCESS!",
+		Milestone = "🏆 COLLECTION MILESTONE!",
+	}
+	local banner = Instance.new("Frame")
+	banner.Name = "SS27_DiscoveryCard"
+	banner.Size = UDim2.new(0.56, 0, 0, 92)
+	banner.Position = UDim2.new(0.5, 0, 0.16, 0)
+	banner.AnchorPoint = Vector2.new(0.5, 0)
+	banner.BackgroundColor3 = Color3.fromRGB(18, 28, 52)
+	banner.BackgroundTransparency = 0.08
+	banner.BorderSizePixel = 0
+	banner.ZIndex = 36
+	banner:SetAttribute("DiscoveryKind", opts.Kind)
+	banner.Parent = host
+
+	local lim = Instance.new("UISizeConstraint")
+	lim.MinSize = Vector2.new(280, 78)
+	lim.MaxSize = Vector2.new(490, 98)
+	lim.Parent = banner
+	local rc = Instance.new("UICorner")
+	rc.CornerRadius = UDim.new(0, 18)
+	rc.Parent = banner
+	local st = Instance.new("UIStroke")
+	st.Color = accent
+	st.Thickness = 2.6
+	st.Parent = banner
+
+	local kicker = Instance.new("TextLabel")
+	kicker.Name = "Kicker"
+	kicker.BackgroundTransparency = 1
+	kicker.Size = UDim2.new(1, -24, 0, 22)
+	kicker.Position = UDim2.fromOffset(12, 8)
+	kicker.Font = Enum.Font.GothamBlack
+	kicker.Text = tagMap[opts.Kind] or "✨ DISCOVERY!"
+	kicker.TextSize = 12
+	kicker.TextColor3 = accent
+	kicker.ZIndex = 37
+	kicker.Parent = banner
+
+	local headline = Instance.new("TextLabel")
+	headline.Name = "Headline"
+	headline.BackgroundTransparency = 1
+	headline.Size = UDim2.new(1, -24, 0, 32)
+	headline.Position = UDim2.fromOffset(12, 28)
+	headline.Font = Enum.Font.FredokaOne
+	headline.Text = `{opts.CreatureName} [{opts.RarityName}]`
+	headline.TextScaled = true
+	headline.TextColor3 = Color3.fromRGB(252, 253, 255)
+	headline.ZIndex = 37
+	headline.Parent = banner
+
+	local detail = Instance.new("TextLabel")
+	detail.Name = "Detail"
+	detail.BackgroundTransparency = 1
+	detail.Size = UDim2.new(1, -24, 0, 20)
+	detail.Position = UDim2.fromOffset(12, 62)
+	detail.Font = Enum.Font.GothamMedium
+	detail.Text = opts.Subtitle or "Added to your Sanctuary Codex!"
+	detail.TextSize = 11
+	detail.TextColor3 = Color3.fromRGB(200, 222, 248)
+	detail.ZIndex = 37
+	detail.Parent = banner
+
+	local dur = math.clamp(opts.Duration or 2.8, 0.8, 4.5)
+	task.delay(dur, function()
+		if banner and banner.Parent then
+			pcall(function()
+				TweenService:Create(banner, TweenInfo.new(0.25), { BackgroundTransparency = 1 }):Play()
+			end)
+			task.delay(0.28, function()
+				if banner and banner.Parent then
+					banner:Destroy()
+				end
+			end)
+		end
+	end)
+	return banner
+end
+
+--- Lightweight rising floating currency/reward counter ("+250 ⚡") for instant player satisfaction.
+function VisualEffectsController.SpawnCurrencyPopup(amountText: string, color: Color3?, targetGui: ScreenGui?): TextLabel?
+	local host = targetGui or screenGui
+	if not host then
+		return nil
+	end
+	local lbl = Instance.new("TextLabel")
+	lbl.Name = "CurrencyPopup"
+	lbl.BackgroundTransparency = 1
+	lbl.Size = UDim2.fromOffset(180, 30)
+	lbl.Position = UDim2.new(0.5, 0, 0.11, 0)
+	lbl.AnchorPoint = Vector2.new(0.5, 0.5)
+	lbl.Font = Enum.Font.FredokaOne
+	lbl.Text = amountText
+	lbl.TextSize = 20
+	lbl.TextColor3 = color or Color3.fromRGB(255, 224, 88)
+	lbl.TextStrokeTransparency = 0.25
+	lbl.TextStrokeColor3 = Color3.fromRGB(14, 20, 38)
+	lbl.ZIndex = 35
+	lbl.Parent = host
+	pcall(function()
+		TweenService:Create(lbl, TweenInfo.new(0.95, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Position = UDim2.new(0.5, 0, 0.06, 0),
+			TextTransparency = 1,
+			TextStrokeTransparency = 1,
+		}):Play()
+	end)
+	task.delay(1.0, function()
+		if lbl and lbl.Parent then
+			lbl:Destroy()
+		end
+	end)
+	return lbl
+end
+
 return VisualEffectsController

@@ -53,3 +53,12 @@ Nur in **Roblox Studio** (für normale Live-Spieler unsichtbar!) zeigt das Overl
 - **Active / Rendered / Stepped Creatures** (+ Frustum-/Distanz-Culled & `LOD Near/Mid/Far/Culled`)
 - **Animation Update Frequency (Hz)** · **Network Update Frequency (Hz)** · **RigPool Reuse %**
 - **Automatische Bottleneck-Diagnose (`Diagnosis ->`):** unterscheidet sofort zwischen `OK`, `MOVEMENT_LOGIC` (CPU > 4 ms), `NETWORK_DELAY` (veraltete Server-Snapshots), `RENDERING_GPU_OR_OTHER` (GT 1030 / Viewport / Non-Creature-Last) und `FRAME_SPIKE`.
+
+---
+
+## `v3.0.0-rc5` Performance-Nachtrag (Offline Luau-`0.748`-VM — KEINE echten Engine-FPS!)
+
+- **Welt-Teile:** `2,795` sichtbare Parts (`100 % Anchored`, `CanTouch = false`, `0` `Neon`/`ForceField`/`Glass`, `0` 3D-OBB-Overlaps, `PointLight.Shadows = false`).
+- **Animierte Umwelt-Skulpturen (`SS27_AnimatedEnvProp`):** `5` Props, distance-culled (`<= 110` Studs auf `LOW`, `<= 210` auf `MEDIUM`/`HIGH`) & auf `LOW` nur jeden 2. Frame aktualisiert.
+- **100 Kreaturen (`BulkMoveTo` + `.glb`-Budget):** Prozedurale `rc5`-Identität fügt nur ~`4–7` leichte `Anchored`/`CanTouch=false`/`Massless`-Parts hinzu; exportierte `.glb`-Meshes liegen bei durchschnittlich **`894.2` Tris/Kreatur** (GT 1030 / Athlon 3000G / 8 GB RAM / Low-End-Smartphone-freundlich).
+- **Offline-VM-Richtwerte (`run-tests.sh`):** 40 Multi-Part-Kreaturen × 60 Frames ≈ `2.87 ms/Frame` (reale Roblox-GPU/CPU-FPS stehen auf **`PENDING OWNER VERIFICATION` via `[F8]`**!).

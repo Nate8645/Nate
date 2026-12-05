@@ -1,5 +1,32 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[3.0.0-rc5]` — 2026-12-04 (`PREMIUM QUALITY EDITION` — Kombinierte Final Visual Transformation: RC4 + RC5)
+
+> **Autorisierung:** Explizite Owner-Freigabe (`approved_waive_build_rc5` + `glb_all_100_optimized`). Echte Roblox-Studio-Verifikation bleibt ehrlich **`studio_verified: false`** (`PENDING OWNER VERIFICATION`) für `v3.0.0-rc3.1` und `v3.0.0-rc5` — Owner testet direkt `v3.0.0-rc5` in Roblox Studio.  
+> **Status:** Pre-Release (`RELEASE_CHANNEL = "RC5_PREMIUM_QUALITY"`, **`1,226 / 1,226` Tests PASS (`0` failed)**, **`0` Security Errors / `0` Warnings**, **`0` 3D OBB Overlaps**, **`0` Coplanar Top Faces**, **`0` `Neon`/`ForceField`/`Glass` in Welt & allen 8 Spieler-Basen**). **Budget: `CHF 0`.**
+
+### Highlights der kombinierten RC4 + RC5 Transformation
+- **1. Alle 5 Welten komplettiert (`WorldVisualRebuild.luau`, `2,795` sichtbare World-Parts total, `2,002` in `WorldVisualRebuild_v3`):**
+  - **5 Hero-Architektur-Landmarks (`FiveWorldsLandmarks_rc5`):** *World 1 Nexus Sanctuary Windmill*, *World 2 Solar Sun-Pyramid Temple*, *World 3 Cryo Alpine Ice-Lodge + Snow-Guardian Snowman*, *World 4 Verdant Druid Treehouse*, *World 5 Void Astral Observatory*.
+  - **5 versteckte Erkundungs-Orte (`HiddenNooks`):** *Blossom Wishing Well*, *Sunlit Oasis Bazaar Stall*, *Frost Crystal Shrine*, *Enchanted Fairy-Ring Toadstool Clearing*, *Runic Standing Stone Circle*.
+  - **5 animierte nicht-Neon Umwelt-Skulpturen (`SS27_AnimatedEnvProp` in `AnimationController.luau`):** Drehende Windmühlen-Flügel, schwebende Sonnen-Scheibe, Aurora-Eis-Prisma, goldenes Astrolabium — distance-culled (`<= 110` Studs auf `LOW`, `<= 210` auf `MEDIUM`/`HIGH`) & `LOW`-throttled!
+- **2. Alle 100 Kreaturen mit einzigartiger visueller Identität + 100 optimierte `.glb`-Modelle:**
+  - `CreatureModelBuilder.luau`: Alle **100 / 100** Spezies (`10` `Flagship_rc5` + `90` `Individual_rc5`) besitzen **100 % eindeutige morphologische Rezepte** (`10` Gesichts-/Augen-Stimmungen, `8` Kopfbedeckungs-/Horn-Familien, `8` Kragen-/Mähnen-/Rüstungs-Familien, `8` Schweif-/Flügel-/Orbit-Familien + goldene Schulter-Sterne ab `Divine+`, null einfache Recolor-Klone!). Volle `rc2` `RenderStepped` + `BulkMoveTo`-Performance erhalten (`~2.87 ms/f` offline VM für 40 Kreaturen).
+  - `scripts/generate-all-100-creatures-glb.py`: **Alle 100 Spezies als echte optimierte Low-Poly-`.glb`-Dateien** (`89,416` Tris gesamt, Ø `894.2` Tris/Kreatur, `1.90 MB` roh, CC0-1.0 / First-Party) + separates **Split-Archiv `releases/StealAndSurvive2027-Creatures100-GLB.zip` (`1.03 MB`)** + `10×10` Offline-Kontaktbogen `all_100_creatures_catalog.png` + `creatures-100-manifest.json` + Blender-Batch-Support in `scripts/blender_export_fbx.py`.
+- **3. Alle 8 Premium Spieler-Basen (`BaseService.luau`, `VillaPremium_rc5`):**
+  - 8 einzigartige **heraldische Plot-Hausfarben** an doppelten Torhaus-Bannern (`GateBanner_L/R`), vergoldetes **`VaultPediment` + `VaultCrownOrb`**, gemütliche **`VillaSideTable_L/R` + `VillaTableLamp_L/R`** neben den Innenhofbänken, **`TrophyGalleryShelf`**-Anrichte — **`0` 3D-OBB-Overlaps** über alle 8 Floor-3-Basen inkl. Deko!
+- **4. Alle 12 Menüs poliert (`PanelsController.luau`):**
+  - Weicher **`ModalBackdrop`**-Scrim (Klick ausserhalb schliesst sauber), Gradient-Header mit leuchtender **`HeaderAccentBar`**, **`ModalPopScale`**-Spring-Animation (`fraktality/spr`, `ReducedMotion`-bewusst), responsive `UISizeConstraint` (`320×280 .. 800×590`).
+- **5. Loading-Screen & Cinematic Experience (`VisualEffectsController.luau`, `init.client.luau`):**
+  - Schneller, markengetreuer **`SS27_LoadingSplash`** mit echtem Startup-Fortschritt (**`NoArtificialDelay = true`**, keine künstlichen Wartezeiten!) & hilfreichen Tipps.
+  - **`ShowCreatureDiscoveryCard`** für *FirstDiscovery, RareDiscovery, LegendaryDiscovery, Evolution, Fusion, Milestone* (kurz, komfortorientiert, keine bezahlten Zufalls-Rewards!).
+  - **`SpawnCurrencyPopup`** für steigende `+⚡`-Belohnungs-Popups.
+- **6. Neue Berichte & fokussierte Regressionstests (`V30-106..120`):**
+  - `ASSET-INTEGRATION-REPORT.md`, `VISUAL-COMPARISON-REPORT.md`, aktualisierte `STUDIO-VISUAL-TEST-GUIDE-DE.md`, `FINAL-TEST-REPORT.md`, `FINAL-PERFORMANCE-REPORT.md`, `ASSET-MANIFEST.md`, `README.md`, `PROJECT_MEMORY.md`.
+  - `15` neue fokussierte Tests (`V30-106..120`) → **`1,226 / 1,226` PASS (`0` FAILED)**. `build-rbxlx.py` schliesst doppeltes Einbetten von `releases/*.zip` in `SourceKit.zip` aus.
+
+---
+
 ## `[3.0.0-rc3.1]` — 2026-12-04 (`COMPLETE VISUAL PROTOTYPE` — Section 2 Approval Gate vor `v3.0.0-rc4`)
 
 > **Scope-Entscheidung (Owner via Section-2-Freigabe-Gate):** Vollständige Fertigstellung aller fehlenden spielbaren Prototyp-Säulen + Kamera-/Avatar-Proportionen — **bewusster Stopp VOR der vollen 5-Welten-/100-Kreaturen-Expansion (`v3.0.0-rc4`)**, bis der Owner den kompletten Prototyp in echtem Roblox Studio geprüft und visuell freigegeben hat.  

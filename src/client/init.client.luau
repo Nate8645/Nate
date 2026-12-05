@@ -81,6 +81,12 @@ rootUiScale.Name = "SS27_UiScale"
 rootUiScale.Scale = 1.0
 rootUiScale.Parent = screenGui
 
+-- v3.0.0-rc5: Fast branded loading splash driven by real init steps (ZERO artificial delays!)
+pcall(function()
+	VisualEffectsController.ShowLoadingSplash(screenGui)
+	VisualEffectsController.UpdateLoadingProgress(0.20, "Connecting sanctuary remotes")
+end)
+
 -- Resolve all remotes cleanly against verified Remotes.Names keys
 local function ev(name: string): RemoteEvent
 	assert(type(name) == "string" and #name > 0, "[SS27 Client] Attempted to bind nil/empty RemoteEvent name!")
@@ -578,7 +584,16 @@ clientStep("CaptureAndInviteController.Init", function()
 end)
 
 -- Pull initial authoritative state immediately so HUD is never empty if StateSync fired during client load
+pcall(function()
+	VisualEffectsController.UpdateLoadingProgress(0.92, "Syncing sanctuary state")
+end)
 rRequestState:FireServer()
+
+-- Immediately fade out branded loading splash — zero artificial waiting!
+pcall(function()
+	VisualEffectsController.UpdateLoadingProgress(1.0, "Welcome to Sunlit Sanctuary!")
+	VisualEffectsController.DismissLoadingSplash()
+end)
 
 -- Friendly first-second arrival toast (non-blocking — player can move immediately!)
 task.delay(1.0, function()

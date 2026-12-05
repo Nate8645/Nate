@@ -469,7 +469,20 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 	model.Name = `Base_Plot{rt.PlotIndex}_{ownerUserId}`
 	model:SetAttribute("OwnerUserId", ownerUserId)
 	model:SetAttribute("PlotIndex", rt.PlotIndex)
-	model:SetAttribute("ArchitectureStyle", "VillaPrototype_rc3.1")
+	model:SetAttribute("ArchitectureStyle", "VillaPremium_rc5")
+	-- v3.0.0-rc5: Unique heraldic villa accent color per plot (1..8) for instant home recognition!
+	local PLOT_HERALDIC_COLORS: { Color3 } = {
+		Color3.fromRGB(52, 168, 226), -- Plot 1: Cerulean
+		Color3.fromRGB(228, 92, 118), -- Plot 2: Rose Coral
+		Color3.fromRGB(58, 186, 118), -- Plot 3: Emerald
+		Color3.fromRGB(242, 178, 56), -- Plot 4: Amber Gold
+		Color3.fromRGB(154, 102, 224), -- Plot 5: Royal Amethyst
+		Color3.fromRGB(48, 198, 188), -- Plot 6: Turquoise
+		Color3.fromRGB(224, 116, 68), -- Plot 7: Terracotta
+		Color3.fromRGB(72, 124, 218), -- Plot 8: Sapphire
+	}
+	local plotHouseCol = PLOT_HERALDIC_COLORS[((rt.PlotIndex - 1) % #PLOT_HERALDIC_COLORS) + 1]
+	model:SetAttribute("PlotHeraldicIndex", rt.PlotIndex)
 	-- Keep assigned player base geometry persistent even if a creator re-enables Workspace.StreamingEnabled
 	pcall(function()
 		(model :: any).ModelStreamingMode = Enum.ModelStreamingMode.Persistent
@@ -914,7 +927,37 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 					false
 				)
 			end
-			-- Welcoming marble walkway runner stepping stones between gate & deposit pad (strictly non-overlapping, Y=1.0..1.16)
+			-- Cozy side lantern tables beside courtyard benches (strictly clear of benches at Z=2.0 ±2.6!)
+			for _, side in ipairs({ -1, 1 }) do
+				local tag = if side > 0 then "R" else "L"
+				local tx = side * (w * 0.5 - 3.6)
+				local tz = 6.2
+				makePart(
+					model,
+					`VillaSideTable_{tag}`,
+					Vector3.new(1.5, 1.35, 1.5),
+					anchorCF * CFrame.new(tx, slabTop + 0.675, tz),
+					warmWoodCol,
+					Enum.Material.WoodPlanks,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+				makePart(
+					model,
+					`VillaTableLamp_{tag}`,
+					Vector3.new(0.92, 0.92, 0.92),
+					anchorCF * CFrame.new(tx, slabTop + 1.35 + 0.46, tz),
+					lanternGlobeCol,
+					Enum.Material.SmoothPlastic,
+					false,
+					0,
+					Enum.PartType.Ball,
+					false
+				)
+			end
+			-- Welcoming marble walkway runner stepping stones between gate & deposit pad (strictly non-overlapping, Y=1.0..1.18)
 			makePart(
 				model,
 				"PorchWelcomeStep",
@@ -922,6 +965,35 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 				anchorCF * CFrame.new(0, slabTop + 0.09, -d * 0.5 + 4.2),
 				wainscotCol,
 				Enum.Material.Limestone,
+				false,
+				0,
+				Enum.PartType.Block,
+				false
+			)
+			-- Twin heraldic house-color cloth banners mounted strictly flush against front face of GateFrameL/R
+			for _, side in ipairs({ -1, 1 }) do
+				local tag = if side > 0 then "R" else "L"
+				makePart(
+					model,
+					`GateBanner_{tag}`,
+					Vector3.new(1.35, 4.8, 0.14),
+					anchorCF * CFrame.new(side * 7.2, 6.8, -Constants.PLOT_SIZE_Z * 0.5 + 1.4 - 1.18),
+					plotHouseCol,
+					Enum.Material.Fabric,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+			end
+			-- Carved wooden trophy gallery credenza resting cleanly along interior back-right wall
+			makePart(
+				model,
+				"TrophyGalleryShelf",
+				Vector3.new(10.8, 1.6, 1.8),
+				anchorCF * CFrame.new(12.2, slabTop + 0.80, 21.0),
+				warmWoodCol,
+				Enum.Material.WoodPlanks,
 				false,
 				0,
 				Enum.PartType.Block,
@@ -1182,7 +1254,32 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		Vector3.new(6.8, 1.2, 6.8),
 		anchorCF * CFrame.new(0, 10.80, 17),
 		wallCol,
-		Enum.Material.Metal
+		Enum.Material.Marble
+	)
+	-- v3.0.0-rc5: Gilded brass pediment cap + radiant sanctuary orb finial strictly atop VaultCap (Y = 11.40)
+	makePart(
+		model,
+		"VaultPediment",
+		Vector3.new(4.8, 0.55, 4.8),
+		anchorCF * CFrame.new(0, 11.40 + 0.275, 17),
+		brassGoldCol,
+		Enum.Material.Metal,
+		false,
+		0,
+		Enum.PartType.Block,
+		false
+	)
+	makePart(
+		model,
+		"VaultCrownOrb",
+		Vector3.new(2.0, 2.0, 2.0),
+		anchorCF * CFrame.new(0, 11.95 + 1.0, 17),
+		plotHouseCol,
+		Enum.Material.SmoothPlastic,
+		false,
+		0,
+		Enum.PartType.Ball,
+		false
 	)
 	rt.VaultFillPart = makePart(
 		model,

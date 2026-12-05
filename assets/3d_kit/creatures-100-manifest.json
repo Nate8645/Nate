@@ -1,0 +1,2914 @@
+{
+  "schema": "ss27-creatures-100-glb-v1",
+  "version": "3.0.0-rc5",
+  "license": "CC0-1.0 / First-Party Original (CHF 0)",
+  "total_creatures": 100,
+  "unique_morphological_recipes": 100,
+  "total_vertices": 50918,
+  "total_triangles": 89416,
+  "avg_triangles_per_creature": 894.2,
+  "total_glb_bytes": 1989300,
+  "preview": "assets/3d_kit/previews/all_100_creatures_catalog.png",
+  "creatures": [
+    {
+      "index": 1,
+      "id": "volt_pup",
+      "name": "Voltpup",
+      "rarity": "Common",
+      "biome": "Nexus",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "bell_scarf",
+        "back_tail": "crystal_spines",
+        "eye_mood": "guardian"
+      },
+      "tier": "flagship_rc3.1_polished",
+      "vertices": 1400,
+      "triangles": 2664,
+      "dimensions_studs_ref": [
+        1.987,
+        3.163,
+        4.254
+      ],
+      "glb": "assets/3d_kit/creatures/volt_pup.glb",
+      "glb_bytes": 55376,
+      "glb_sha256": "b344edcf4066bc94e7ce4c739755119a674d1e7a7882fa6c887fa39a3b97edc0",
+      "has_obj_mtl": true,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 2,
+      "id": "moss_hopper",
+      "name": "Mosshopper",
+      "rarity": "Common",
+      "biome": "VerdantDome",
+      "body_shape": "beetle",
+      "identity_recipe": {
+        "headgear": "crystal_tiara",
+        "collar": "armor_plates",
+        "back_tail": "double_wings",
+        "eye_mood": "playful"
+      },
+      "tier": "flagship_rc3.1_polished",
+      "vertices": 1542,
+      "triangles": 2952,
+      "dimensions_studs_ref": [
+        2.676,
+        2.219,
+        3.204
+      ],
+      "glb": "assets/3d_kit/creatures/moss_hopper.glb",
+      "glb_bytes": 61104,
+      "glb_sha256": "ea2d2f44d15197244f63d63648a9cdd6074b06ff2660a86f463117972a6a0505",
+      "has_obj_mtl": true,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 3,
+      "id": "pebble_core",
+      "name": "Pebblecore",
+      "rarity": "Common",
+      "biome": "SolarSpire",
+      "body_shape": "geode",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "pearl_necklace",
+        "back_tail": "crystal_spines",
+        "eye_mood": "mystic"
+      },
+      "tier": "flagship_rc3.1_polished",
+      "vertices": 844,
+      "triangles": 1596,
+      "dimensions_studs_ref": [
+        3.787,
+        3.409,
+        2.41
+      ],
+      "glb": "assets/3d_kit/creatures/pebble_core.glb",
+      "glb_bytes": 33660,
+      "glb_sha256": "96f78cd5e91408ee6a520ee018714c855a7d64b89c4fd7703762b0a78ca447d1",
+      "has_obj_mtl": true,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 4,
+      "id": "glow_fin",
+      "name": "Glowfin",
+      "rarity": "Uncommon",
+      "biome": "CryoVault",
+      "body_shape": "koi",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "fluffy_mane",
+        "back_tail": "double_wings",
+        "eye_mood": "dreamy"
+      },
+      "tier": "flagship_rc3.1_polished",
+      "vertices": 1128,
+      "triangles": 2160,
+      "dimensions_studs_ref": [
+        3.377,
+        2.673,
+        4.094
+      ],
+      "glb": "assets/3d_kit/creatures/glow_fin.glb",
+      "glb_bytes": 44956,
+      "glb_sha256": "eb808704e11bf3936dac2040bd09d9bf090a6fc04e8eb7b95e597f995b507652",
+      "has_obj_mtl": true,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 5,
+      "id": "spark_owl",
+      "name": "Sparkowl",
+      "rarity": "Uncommon",
+      "biome": "Nexus",
+      "body_shape": "owl",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "cream_rosette",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "cheerful"
+      },
+      "tier": "flagship_rc3.1_polished",
+      "vertices": 1023,
+      "triangles": 1950,
+      "dimensions_studs_ref": [
+        3.059,
+        2.895,
+        2.907
+      ],
+      "glb": "assets/3d_kit/creatures/spark_owl.glb",
+      "glb_bytes": 40776,
+      "glb_sha256": "0bc52d980ce7fa4f47c4b555cbf0a10864a3c9e25940179e2d0fbd33311bc82c",
+      "has_obj_mtl": true,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 6,
+      "id": "frost_mite",
+      "name": "Frostmite",
+      "rarity": "Uncommon",
+      "biome": "CryoVault",
+      "body_shape": "crab",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "astral_beads",
+        "back_tail": "triple_tail",
+        "eye_mood": "cozy"
+      },
+      "tier": "flagship_rc3.1_polished",
+      "vertices": 984,
+      "triangles": 1860,
+      "dimensions_studs_ref": [
+        4.024,
+        2.539,
+        2.767
+      ],
+      "glb": "assets/3d_kit/creatures/frost_mite.glb",
+      "glb_bytes": 39064,
+      "glb_sha256": "89ca49ce94edb7e400fd43cdd68553a2985a3fc0af418919fbb87f48bd1f18d0",
+      "has_obj_mtl": true,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 7,
+      "id": "amber_lynx",
+      "name": "Amberlynx",
+      "rarity": "Rare",
+      "biome": "SolarSpire",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "pearl_necklace",
+        "back_tail": "blossom_tail",
+        "eye_mood": "mystic"
+      },
+      "tier": "flagship_rc3.1_polished",
+      "vertices": 1604,
+      "triangles": 3056,
+      "dimensions_studs_ref": [
+        1.987,
+        3.163,
+        4.254
+      ],
+      "glb": "assets/3d_kit/creatures/amber_lynx.glb",
+      "glb_bytes": 63344,
+      "glb_sha256": "f99a8b2946b7ed1e768c4907dc5d9daabe9c61f1303e3b99f76ca1901e844e6a",
+      "has_obj_mtl": true,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 8,
+      "id": "vine_drake",
+      "name": "Vinedrake",
+      "rarity": "Rare",
+      "biome": "VerdantDome",
+      "body_shape": "dragon",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "astral_beads",
+        "back_tail": "double_wings",
+        "eye_mood": "heroic"
+      },
+      "tier": "flagship_rc3.1_polished",
+      "vertices": 1370,
+      "triangles": 2616,
+      "dimensions_studs_ref": [
+        5.137,
+        3.286,
+        4.76
+      ],
+      "glb": "assets/3d_kit/creatures/vine_drake.glb",
+      "glb_bytes": 54320,
+      "glb_sha256": "9f6cd48e3f30f8f3915c3a9f1fc037483259d154a1bfdb60b4bd5943eb1361f6",
+      "has_obj_mtl": true,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 9,
+      "id": "prism_jelly",
+      "name": "Prismjelly",
+      "rarity": "Rare",
+      "biome": "CryoVault",
+      "body_shape": "jelly",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "bell_scarf",
+        "back_tail": "bubble_halo",
+        "eye_mood": "noble"
+      },
+      "tier": "flagship_rc3.1_polished",
+      "vertices": 1324,
+      "triangles": 2520,
+      "dimensions_studs_ref": [
+        3.133,
+        3.52,
+        3.133
+      ],
+      "glb": "assets/3d_kit/creatures/prism_jelly.glb",
+      "glb_bytes": 52436,
+      "glb_sha256": "d0458d4661e4afccd08316a2c16096028cb56969d0884d9a37a6bd17fcddeb05",
+      "has_obj_mtl": true,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 10,
+      "id": "prism_fox",
+      "name": "Prismfox",
+      "rarity": "Epic",
+      "biome": "CryoVault",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "feather_plume",
+        "collar": "fluffy_mane",
+        "back_tail": "crystal_spines",
+        "eye_mood": "dreamy"
+      },
+      "tier": "flagship_rc3.1_polished",
+      "vertices": 1751,
+      "triangles": 3326,
+      "dimensions_studs_ref": [
+        2.084,
+        3.252,
+        4.286
+      ],
+      "glb": "assets/3d_kit/creatures/prism_fox.glb",
+      "glb_bytes": 68952,
+      "glb_sha256": "7b177a0a9d523e600ee666f343636b63bbb7be9c00f7181f7944c27178ca804f",
+      "has_obj_mtl": true,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 11,
+      "id": "magma_tortoise",
+      "name": "Magmashell",
+      "rarity": "Epic",
+      "biome": "SolarSpire",
+      "body_shape": "tortoise",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "snow_cap",
+        "back_tail": "double_wings",
+        "eye_mood": "cheerful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 392,
+      "triangles": 680,
+      "dimensions_studs_ref": [
+        3.394,
+        2.256,
+        3.089
+      ],
+      "glb": "assets/3d_kit/creatures/magma_tortoise.glb",
+      "glb_bytes": 15432,
+      "glb_sha256": "40a09c67590430e127934a99ac500ec42f672e254ab602f36d8b865cc5bad7ed",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 12,
+      "id": "chrono_moth",
+      "name": "Chronomoth",
+      "rarity": "Epic",
+      "biome": "VoidCaldera",
+      "body_shape": "moth",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "armor_plates",
+        "back_tail": "float_mittens",
+        "eye_mood": "dreamy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 350,
+      "triangles": 600,
+      "dimensions_studs_ref": [
+        4.692,
+        3.094,
+        2.502
+      ],
+      "glb": "assets/3d_kit/creatures/chrono_moth.glb",
+      "glb_bytes": 13824,
+      "glb_sha256": "3363729f7a7ce63b34f1bfa0bf329d6973986476c4455e553b0543cd67f7603b",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 13,
+      "id": "aegis_lion",
+      "name": "Aegislion",
+      "rarity": "Legendary",
+      "biome": "SolarSpire",
+      "body_shape": "lion",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "cream_rosette",
+        "back_tail": "float_mittens",
+        "eye_mood": "cheerful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 572,
+      "triangles": 988,
+      "dimensions_studs_ref": [
+        3.436,
+        3.515,
+        3.088
+      ],
+      "glb": "assets/3d_kit/creatures/aegis_lion.glb",
+      "glb_bytes": 22012,
+      "glb_sha256": "1fd2969802f85a1c885f473161f94deaf52cffef4d7ca42f1d1bfcdb853ef79a",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 14,
+      "id": "void_stalker",
+      "name": "Voidstalker",
+      "rarity": "Legendary",
+      "biome": "VoidCaldera",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "fluffy_mane",
+        "back_tail": "blossom_tail",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 508,
+      "triangles": 872,
+      "dimensions_studs_ref": [
+        1.866,
+        3.515,
+        3.772
+      ],
+      "glb": "assets/3d_kit/creatures/void_stalker.glb",
+      "glb_bytes": 19596,
+      "glb_sha256": "fa0c43775ddf23348b3ff132f10696baa43a5a9565b430a9b9b34ff25747638d",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 15,
+      "id": "nebula_serpent",
+      "name": "Nebulacoil",
+      "rarity": "Mythic",
+      "biome": "VoidCaldera",
+      "body_shape": "serpent",
+      "identity_recipe": {
+        "headgear": "crystal_tiara",
+        "collar": "leaf_cape",
+        "back_tail": "crystal_spines",
+        "eye_mood": "guardian"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 338,
+      "triangles": 572,
+      "dimensions_studs_ref": [
+        2.494,
+        3.909,
+        3.604
+      ],
+      "glb": "assets/3d_kit/creatures/nebula_serpent.glb",
+      "glb_bytes": 13316,
+      "glb_sha256": "bb5f58e2642eb2294985af6ca3ed09535f6dc0d043cc71c4d10d263d0db9ee6a",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 16,
+      "id": "glimmer_stag",
+      "name": "Glimmerstag",
+      "rarity": "Mythic",
+      "biome": "VerdantDome",
+      "body_shape": "stag",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "astral_beads",
+        "back_tail": "float_mittens",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 538,
+      "triangles": 924,
+      "dimensions_studs_ref": [
+        3.436,
+        3.771,
+        3.088
+      ],
+      "glb": "assets/3d_kit/creatures/glimmer_stag.glb",
+      "glb_bytes": 20700,
+      "glb_sha256": "10112afa94ecef7d1a2e44a27fde48a3024f091de57f0551845b544cd6e20e60",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 17,
+      "id": "solaris_phoenix",
+      "name": "Solaris Prime",
+      "rarity": "Divine",
+      "biome": "Nexus",
+      "body_shape": "phoenix",
+      "identity_recipe": {
+        "headgear": "crystal_tiara",
+        "collar": "astral_beads",
+        "back_tail": "bubble_halo",
+        "eye_mood": "cheerful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 455,
+      "triangles": 778,
+      "dimensions_studs_ref": [
+        4.692,
+        3.665,
+        3.011
+      ],
+      "glb": "assets/3d_kit/creatures/solaris_phoenix.glb",
+      "glb_bytes": 17612,
+      "glb_sha256": "28b26f58fdb7a6276651e92e626c0999ddbe00e061231fef00b30c64a1eb5030",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 18,
+      "id": "rift_paradox",
+      "name": "Paradox Echo",
+      "rarity": "Secret",
+      "biome": "AstralSecret",
+      "body_shape": "singularity",
+      "identity_recipe": {
+        "headgear": "feather_plume",
+        "collar": "fluffy_mane",
+        "back_tail": "blossom_tail",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 418,
+      "triangles": 700,
+      "dimensions_studs_ref": [
+        3.568,
+        3.364,
+        3.456
+      ],
+      "glb": "assets/3d_kit/creatures/rift_paradox.glb",
+      "glb_bytes": 16088,
+      "glb_sha256": "6c17db1a247a03085ef906d11fd27aa1af0ece46709ca450e70c384109d3015f",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 19,
+      "id": "astral_leviathan",
+      "name": "Astral Leviathan",
+      "rarity": "Secret",
+      "biome": "AstralSecret",
+      "body_shape": "serpent",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "cream_rosette",
+        "back_tail": "scallop_frill",
+        "eye_mood": "cozy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 406,
+      "triangles": 696,
+      "dimensions_studs_ref": [
+        2.804,
+        3.909,
+        3.681
+      ],
+      "glb": "assets/3d_kit/creatures/astral_leviathan.glb",
+      "glb_bytes": 15848,
+      "glb_sha256": "8dd3485a7d994e9a2ca67e63dc8e74b71573b255f30cbc0d54338dbcd4588ba0",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 20,
+      "id": "chrono_seraph",
+      "name": "Chrono Seraph",
+      "rarity": "Secret",
+      "biome": "Nexus",
+      "body_shape": "phoenix",
+      "identity_recipe": {
+        "headgear": "crystal_tiara",
+        "collar": "leaf_cape",
+        "back_tail": "float_mittens",
+        "eye_mood": "starstruck"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 443,
+      "triangles": 758,
+      "dimensions_studs_ref": [
+        4.692,
+        3.649,
+        3.011
+      ],
+      "glb": "assets/3d_kit/creatures/chrono_seraph.glb",
+      "glb_bytes": 17180,
+      "glb_sha256": "430d7e2225499db622dd70d367e3ddd74d71f17e30dbbc7e44756f593a8e7602",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 21,
+      "id": "spark_beetle",
+      "name": "Sparkbeetle",
+      "rarity": "Common",
+      "biome": "SolarSpire",
+      "body_shape": "beetle",
+      "identity_recipe": {
+        "headgear": "feather_plume",
+        "collar": "cream_rosette",
+        "back_tail": "crystal_spines",
+        "eye_mood": "starstruck"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 408,
+      "triangles": 704,
+      "dimensions_studs_ref": [
+        2.71,
+        2.39,
+        3.089
+      ],
+      "glb": "assets/3d_kit/creatures/spark_beetle.glb",
+      "glb_bytes": 15976,
+      "glb_sha256": "e13c5d1efcf8ebcfb79924fe24718f4bdbcd7361235b7ebbd39f9e1177d4a7c8",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 22,
+      "id": "frost_wisp",
+      "name": "Frostwisp",
+      "rarity": "Common",
+      "biome": "CryoVault",
+      "body_shape": "jelly",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "astral_beads",
+        "back_tail": "scallop_frill",
+        "eye_mood": "playful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 434,
+      "triangles": 732,
+      "dimensions_studs_ref": [
+        2.738,
+        3.592,
+        2.801
+      ],
+      "glb": "assets/3d_kit/creatures/frost_wisp.glb",
+      "glb_bytes": 16712,
+      "glb_sha256": "c7b1edeb9ff819f687a52520b704ace06753b3d9c731afd771c8ccbb5222ed5f",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 23,
+      "id": "ember_kit",
+      "name": "Emberkit",
+      "rarity": "Uncommon",
+      "biome": "SolarSpire",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "astral_beads",
+        "back_tail": "triple_tail",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 478,
+      "triangles": 828,
+      "dimensions_studs_ref": [
+        2.683,
+        3.44,
+        3.738
+      ],
+      "glb": "assets/3d_kit/creatures/ember_kit.glb",
+      "glb_bytes": 18596,
+      "glb_sha256": "1bc4b0dbf9afd3d1b68cfda4dd7ac2234acbfd34a1aa57169160e3660b28ebfa",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 24,
+      "id": "coral_crab",
+      "name": "Coralcrab",
+      "rarity": "Uncommon",
+      "biome": "CryoVault",
+      "body_shape": "crab",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "snow_cap",
+        "back_tail": "scallop_frill",
+        "eye_mood": "starstruck"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 432,
+      "triangles": 740,
+      "dimensions_studs_ref": [
+        3.704,
+        2.474,
+        2.926
+      ],
+      "glb": "assets/3d_kit/creatures/coral_crab.glb",
+      "glb_bytes": 16776,
+      "glb_sha256": "da4c7020d966d7cdf1ceca25b920fc902a3006d484864458beb1610df920a02e",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 25,
+      "id": "cloud_puff",
+      "name": "Cloudpuff",
+      "rarity": "Uncommon",
+      "biome": "Nexus",
+      "body_shape": "owl",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "fluffy_mane",
+        "back_tail": "triple_tail",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 405,
+      "triangles": 690,
+      "dimensions_studs_ref": [
+        3.172,
+        2.896,
+        3.258
+      ],
+      "glb": "assets/3d_kit/creatures/cloud_puff.glb",
+      "glb_bytes": 15776,
+      "glb_sha256": "da9f991bfcc7d34e3ed89c061aea49e31f21ba110d4e050317674d1b91e9cf39",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 26,
+      "id": "arcade_slime",
+      "name": "Arcadeslime",
+      "rarity": "Rare",
+      "biome": "Nexus",
+      "body_shape": "geode",
+      "identity_recipe": {
+        "headgear": "crystal_tiara",
+        "collar": "bell_scarf",
+        "back_tail": "bubble_halo",
+        "eye_mood": "guardian"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 286,
+      "triangles": 480,
+      "dimensions_studs_ref": [
+        2.391,
+        3.379,
+        2.353
+      ],
+      "glb": "assets/3d_kit/creatures/arcade_slime.glb",
+      "glb_bytes": 11396,
+      "glb_sha256": "cec7021d8f369f31d295f241ef86d7541dc5569d78b395694a51ba19fe047b8a",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 27,
+      "id": "spore_moth",
+      "name": "Sporemoth",
+      "rarity": "Rare",
+      "biome": "VerdantDome",
+      "body_shape": "moth",
+      "identity_recipe": {
+        "headgear": "knight_crest",
+        "collar": "cream_rosette",
+        "back_tail": "scallop_frill",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 368,
+      "triangles": 632,
+      "dimensions_studs_ref": [
+        4.692,
+        2.944,
+        2.794
+      ],
+      "glb": "assets/3d_kit/creatures/spore_moth.glb",
+      "glb_bytes": 14480,
+      "glb_sha256": "ab805dbc5b9db65bc57a2391fe0a982aadf9c38f22b49cff848d682e6618d7b6",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 28,
+      "id": "jade_scarab",
+      "name": "Jadescarab",
+      "rarity": "Rare",
+      "biome": "SolarSpire",
+      "body_shape": "beetle",
+      "identity_recipe": {
+        "headgear": "crystal_tiara",
+        "collar": "leaf_cape",
+        "back_tail": "double_wings",
+        "eye_mood": "cheerful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 396,
+      "triangles": 684,
+      "dimensions_studs_ref": [
+        3.394,
+        2.286,
+        3.089
+      ],
+      "glb": "assets/3d_kit/creatures/jade_scarab.glb",
+      "glb_bytes": 15556,
+      "glb_sha256": "4dc2877ceb75655af659c1b9f8f6249c93d6dfb2bf72fda3f8bc6641948c8d9f",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 29,
+      "id": "glacier_owl",
+      "name": "Glacierowl",
+      "rarity": "Epic",
+      "biome": "CryoVault",
+      "body_shape": "owl",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "astral_beads",
+        "back_tail": "double_wings",
+        "eye_mood": "wise"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 373,
+      "triangles": 642,
+      "dimensions_studs_ref": [
+        3.394,
+        3.094,
+        2.38
+      ],
+      "glb": "assets/3d_kit/creatures/glacier_owl.glb",
+      "glb_bytes": 14668,
+      "glb_sha256": "a68b8b77a4928ce5dc491c300e39e1be148afc842f0d4d2e81f1cdaf70db3ed3",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 30,
+      "id": "holo_kitsune",
+      "name": "Holokitsune",
+      "rarity": "Epic",
+      "biome": "Nexus",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "knight_crest",
+        "collar": "pearl_necklace",
+        "back_tail": "blossom_tail",
+        "eye_mood": "guardian"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 484,
+      "triangles": 832,
+      "dimensions_studs_ref": [
+        1.866,
+        3.29,
+        3.772
+      ],
+      "glb": "assets/3d_kit/creatures/holo_kitsune.glb",
+      "glb_bytes": 18772,
+      "glb_sha256": "65eca050df8b3b8cca11f39443ebe5e69a4301509a14fc52cafaed30ff312e46",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 31,
+      "id": "pearl_ray",
+      "name": "Pearlray",
+      "rarity": "Epic",
+      "biome": "CryoVault",
+      "body_shape": "koi",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "fluffy_mane",
+        "back_tail": "crystal_spines",
+        "eye_mood": "heroic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 318,
+      "triangles": 528,
+      "dimensions_studs_ref": [
+        3.464,
+        2.441,
+        3.753
+      ],
+      "glb": "assets/3d_kit/creatures/pearl_ray.glb",
+      "glb_bytes": 12464,
+      "glb_sha256": "5672d4d4d5a7d5c3eae75373b9eccf75e9bf10deff6e02db98ae3893fa2302c3",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 32,
+      "id": "cryo_mammoth",
+      "name": "Cryomammoth",
+      "rarity": "Legendary",
+      "biome": "CryoVault",
+      "body_shape": "mammoth",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "snow_cap",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 498,
+      "triangles": 856,
+      "dimensions_studs_ref": [
+        2.171,
+        3.515,
+        4.111
+      ],
+      "glb": "assets/3d_kit/creatures/cryo_mammoth.glb",
+      "glb_bytes": 19244,
+      "glb_sha256": "457b0957e366f880ab3d9aa63c0971ba01a02909a381d4d510cd3419c0dad0ac",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 33,
+      "id": "obsidian_golem",
+      "name": "Obsidiangolem",
+      "rarity": "Legendary",
+      "biome": "VoidCaldera",
+      "body_shape": "mech",
+      "identity_recipe": {
+        "headgear": "knight_crest",
+        "collar": "snow_cap",
+        "back_tail": "crystal_spines",
+        "eye_mood": "wise"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 260,
+      "triangles": 420,
+      "dimensions_studs_ref": [
+        2.84,
+        3.835,
+        1.694
+      ],
+      "glb": "assets/3d_kit/creatures/obsidian_golem.glb",
+      "glb_bytes": 10228,
+      "glb_sha256": "e8de9ac7423b7acd645704ab9c758c17c84463c18bdd04673a576522bba61e24",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 34,
+      "id": "zephyr_griffin",
+      "name": "Zephyrgriffin",
+      "rarity": "Mythic",
+      "biome": "SolarSpire",
+      "body_shape": "griffin",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "fluffy_mane",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "cozy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 461,
+      "triangles": 802,
+      "dimensions_studs_ref": [
+        4.092,
+        3.649,
+        3.559
+      ],
+      "glb": "assets/3d_kit/creatures/zephyr_griffin.glb",
+      "glb_bytes": 18000,
+      "glb_sha256": "5ad6ecef3a6df447f1b7ec0bc22598fd5870c883af1ff89cb1213e394eb84db1",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 35,
+      "id": "cyber_crane",
+      "name": "Cybercrane",
+      "rarity": "Mythic",
+      "biome": "Nexus",
+      "body_shape": "phoenix",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "bell_scarf",
+        "back_tail": "scallop_frill",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 457,
+      "triangles": 786,
+      "dimensions_studs_ref": [
+        4.692,
+        3.649,
+        3.082
+      ],
+      "glb": "assets/3d_kit/creatures/cyber_crane.glb",
+      "glb_bytes": 17740,
+      "glb_sha256": "0f2c66010d747b7a8990713741fd4668c1135165fa1d869ba0e4f283f0bb8177",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 36,
+      "id": "moon_hare",
+      "name": "Moonhare",
+      "rarity": "Uncommon",
+      "biome": "AstralSecret",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "knight_crest",
+        "collar": "fluffy_mane",
+        "back_tail": "double_wings",
+        "eye_mood": "heroic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 496,
+      "triangles": 852,
+      "dimensions_studs_ref": [
+        3.394,
+        3.29,
+        3.088
+      ],
+      "glb": "assets/3d_kit/creatures/moon_hare.glb",
+      "glb_bytes": 19204,
+      "glb_sha256": "b948c2113c5d437037e75250012235267b918fe891957ced640f7c7e907ff32a",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 37,
+      "id": "nano_drone",
+      "name": "Nanodrone",
+      "rarity": "Rare",
+      "biome": "Nexus",
+      "body_shape": "mech",
+      "identity_recipe": {
+        "headgear": "crystal_tiara",
+        "collar": "armor_plates",
+        "back_tail": "bubble_halo",
+        "eye_mood": "heroic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 250,
+      "triangles": 396,
+      "dimensions_studs_ref": [
+        2.84,
+        3.851,
+        1.35
+      ],
+      "glb": "assets/3d_kit/creatures/nano_drone.glb",
+      "glb_bytes": 9812,
+      "glb_sha256": "3e6b78a6f956e3d59a8d6aa720f95e57d643503d1eb20b94c1f282b9f63604ce",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 38,
+      "id": "cinder_hound",
+      "name": "Cinderhound",
+      "rarity": "Rare",
+      "biome": "VoidCaldera",
+      "body_shape": "lion",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "pearl_necklace",
+        "back_tail": "bubble_halo",
+        "eye_mood": "cozy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 624,
+      "triangles": 1068,
+      "dimensions_studs_ref": [
+        2.129,
+        3.531,
+        3.088
+      ],
+      "glb": "assets/3d_kit/creatures/cinder_hound.glb",
+      "glb_bytes": 23804,
+      "glb_sha256": "11e4b362445f126f4446711f9a96d3f819488adf29df8285bc894a60babf8158",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 39,
+      "id": "pulse_hawk",
+      "name": "Pulsehawk",
+      "rarity": "Epic",
+      "biome": "Nexus",
+      "body_shape": "griffin",
+      "identity_recipe": {
+        "headgear": "crystal_tiara",
+        "collar": "pearl_necklace",
+        "back_tail": "bubble_halo",
+        "eye_mood": "cozy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 451,
+      "triangles": 774,
+      "dimensions_studs_ref": [
+        4.092,
+        3.665,
+        2.79
+      ],
+      "glb": "assets/3d_kit/creatures/pulse_hawk.glb",
+      "glb_bytes": 17520,
+      "glb_sha256": "c3ac4efde65922e30dd05a7353674af3b26fbc8612b160e6baabe12679f573df",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 40,
+      "id": "sand_sphinx",
+      "name": "Sandsphinx",
+      "rarity": "Epic",
+      "biome": "SolarSpire",
+      "body_shape": "lion",
+      "identity_recipe": {
+        "headgear": "crystal_tiara",
+        "collar": "armor_plates",
+        "back_tail": "triple_tail",
+        "eye_mood": "cheerful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 566,
+      "triangles": 964,
+      "dimensions_studs_ref": [
+        2.129,
+        3.272,
+        3.738
+      ],
+      "glb": "assets/3d_kit/creatures/sand_sphinx.glb",
+      "glb_bytes": 21668,
+      "glb_sha256": "3559cfee035525043b24321f7c866d8bcfe6ecede50214aaa62c3a5ae72e3f6e",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 41,
+      "id": "aurora_fox",
+      "name": "Aurorafox",
+      "rarity": "Legendary",
+      "biome": "CryoVault",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "pearl_necklace",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "guardian"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 516,
+      "triangles": 892,
+      "dimensions_studs_ref": [
+        1.866,
+        3.515,
+        3.799
+      ],
+      "glb": "assets/3d_kit/creatures/aurora_fox.glb",
+      "glb_bytes": 20008,
+      "glb_sha256": "d15ca605060077cec3d798a5ccb48cb5455229ad8d1d1e33efe0d4528793a2bc",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 42,
+      "id": "matrix_panther",
+      "name": "Matrixpanther",
+      "rarity": "Legendary",
+      "biome": "Nexus",
+      "body_shape": "lion",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "snow_cap",
+        "back_tail": "double_wings",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 560,
+      "triangles": 964,
+      "dimensions_studs_ref": [
+        3.394,
+        3.515,
+        3.088
+      ],
+      "glb": "assets/3d_kit/creatures/matrix_panther.glb",
+      "glb_bytes": 21528,
+      "glb_sha256": "4ffff9919cc193702a569e6fff33f9ab6f35e889d49d0ee94d2c4acae1fc2cf0",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 43,
+      "id": "tide_kraken",
+      "name": "Tidekraken",
+      "rarity": "Mythic",
+      "biome": "CryoVault",
+      "body_shape": "jelly",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "pearl_necklace",
+        "back_tail": "double_wings",
+        "eye_mood": "playful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 426,
+      "triangles": 720,
+      "dimensions_studs_ref": [
+        3.394,
+        3.757,
+        2.757
+      ],
+      "glb": "assets/3d_kit/creatures/tide_kraken.glb",
+      "glb_bytes": 16456,
+      "glb_sha256": "f3d47e980ee243e57330905ba4bffcdbc8f2afd012770fcc4c854acf8a0717fe",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 44,
+      "id": "inferno_wyvern",
+      "name": "Infernowyvern",
+      "rarity": "Mythic",
+      "biome": "VoidCaldera",
+      "body_shape": "dragon",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "cream_rosette",
+        "back_tail": "double_wings",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 406,
+      "triangles": 692,
+      "dimensions_studs_ref": [
+        4.829,
+        3.735,
+        3.0
+      ],
+      "glb": "assets/3d_kit/creatures/inferno_wyvern.glb",
+      "glb_bytes": 15800,
+      "glb_sha256": "d6dc4a2712db65ec743322d5643da0e33b86b1594746c7cb8d6b09a7bdeeef00",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 45,
+      "id": "borealis_dragon",
+      "name": "Borealisdragon",
+      "rarity": "Divine",
+      "biome": "CryoVault",
+      "body_shape": "dragon",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "leaf_cape",
+        "back_tail": "triple_tail",
+        "eye_mood": "heroic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 440,
+      "triangles": 744,
+      "dimensions_studs_ref": [
+        4.829,
+        3.735,
+        3.769
+      ],
+      "glb": "assets/3d_kit/creatures/borealis_dragon.glb",
+      "glb_bytes": 17012,
+      "glb_sha256": "9b5822148086e8a7cb852b925a255e0d3917d74ac23fee2407c5a37012d41c45",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 46,
+      "id": "sun_emperor",
+      "name": "Sunemperor",
+      "rarity": "Divine",
+      "biome": "SolarSpire",
+      "body_shape": "griffin",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "pearl_necklace",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "playful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 485,
+      "triangles": 834,
+      "dimensions_studs_ref": [
+        4.092,
+        3.649,
+        3.559
+      ],
+      "glb": "assets/3d_kit/creatures/sun_emperor.glb",
+      "glb_bytes": 18772,
+      "glb_sha256": "78612494890d9061f0df9f9cc08a6e7eeb0bcd9c1c6867c87e5f034ef8cbe1d7",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 47,
+      "id": "nebula_whale",
+      "name": "Nebulawhale",
+      "rarity": "Celestial",
+      "biome": "AstralSecret",
+      "body_shape": "whale",
+      "identity_recipe": {
+        "headgear": "feather_plume",
+        "collar": "fluffy_mane",
+        "back_tail": "double_wings",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 388,
+      "triangles": 652,
+      "dimensions_studs_ref": [
+        3.464,
+        2.714,
+        3.882
+      ],
+      "glb": "assets/3d_kit/creatures/nebula_whale.glb",
+      "glb_bytes": 15044,
+      "glb_sha256": "32693641b74b2ce72c4bd3a9ba291ad10d7beb61d963c24a7c34db95612b556e",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 48,
+      "id": "starlight_pegasus",
+      "name": "Starlightpegasus",
+      "rarity": "Celestial",
+      "biome": "AstralSecret",
+      "body_shape": "stag",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "pearl_necklace",
+        "back_tail": "float_mittens",
+        "eye_mood": "cheerful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 600,
+      "triangles": 1020,
+      "dimensions_studs_ref": [
+        3.436,
+        3.771,
+        3.459
+      ],
+      "glb": "assets/3d_kit/creatures/starlight_pegasus.glb",
+      "glb_bytes": 22844,
+      "glb_sha256": "8d72b20d04935b1e2775b3fec755fb57bd3bd15f6c9931cf5a50a0373ef08fd2",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 49,
+      "id": "eternity_archon",
+      "name": "Eternityarchon",
+      "rarity": "Transcendent",
+      "biome": "AstralSecret",
+      "body_shape": "singularity",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "cream_rosette",
+        "back_tail": "scallop_frill",
+        "eye_mood": "dreamy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 410,
+      "triangles": 688,
+      "dimensions_studs_ref": [
+        3.568,
+        3.364,
+        3.36
+      ],
+      "glb": "assets/3d_kit/creatures/eternity_archon.glb",
+      "glb_bytes": 15844,
+      "glb_sha256": "8c1a711b53900f91ce752c4748cb9b3e70693a333e85fea4dc510bc4867e7932",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 50,
+      "id": "omega_singularity",
+      "name": "Omegasingularity",
+      "rarity": "Transcendent",
+      "biome": "AstralSecret",
+      "body_shape": "singularity",
+      "identity_recipe": {
+        "headgear": "feather_plume",
+        "collar": "bell_scarf",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "cheerful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 400,
+      "triangles": 672,
+      "dimensions_studs_ref": [
+        3.568,
+        3.364,
+        3.69
+      ],
+      "glb": "assets/3d_kit/creatures/omega_singularity.glb",
+      "glb_bytes": 15464,
+      "glb_sha256": "56ed9ad27f5519e4b16d4e7859d2a58cf0f2d1ff6ccc3c7d1be849a04d8f3e52",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 51,
+      "id": "kelp_sprite",
+      "name": "Kelpsprite",
+      "rarity": "Common",
+      "biome": "VerdantDome",
+      "body_shape": "jelly",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "armor_plates",
+        "back_tail": "scallop_frill",
+        "eye_mood": "heroic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 392,
+      "triangles": 660,
+      "dimensions_studs_ref": [
+        2.738,
+        3.682,
+        2.795
+      ],
+      "glb": "assets/3d_kit/creatures/kelp_sprite.glb",
+      "glb_bytes": 15236,
+      "glb_sha256": "464b7d9eb2ed5249e10f68ac9ca4d0d748baf15dd7c370f17785031eb1484fe7",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 52,
+      "id": "quartz_fawn",
+      "name": "Quartzfawn",
+      "rarity": "Common",
+      "biome": "VerdantDome",
+      "body_shape": "stag",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "bell_scarf",
+        "back_tail": "crystal_spines",
+        "eye_mood": "cheerful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 516,
+      "triangles": 884,
+      "dimensions_studs_ref": [
+        2.076,
+        3.771,
+        3.088
+      ],
+      "glb": "assets/3d_kit/creatures/quartz_fawn.glb",
+      "glb_bytes": 19864,
+      "glb_sha256": "c1ca069c2eb8d12388903514e41561b15ff4b9e7c9b178df7a15fdc95002a33e",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 53,
+      "id": "prism_pelican",
+      "name": "Prismpelican",
+      "rarity": "Common",
+      "biome": "CryoVault",
+      "body_shape": "owl",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "cream_rosette",
+        "back_tail": "bubble_halo",
+        "eye_mood": "guardian"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 353,
+      "triangles": 606,
+      "dimensions_studs_ref": [
+        3.172,
+        3.185,
+        2.38
+      ],
+      "glb": "assets/3d_kit/creatures/prism_pelican.glb",
+      "glb_bytes": 13964,
+      "glb_sha256": "d5b18c15059e4f71b2e3ee7f4bc872414df117f254e8c343ddcfe39da0426bff",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 54,
+      "id": "abyss_nautilus",
+      "name": "Abyssnautilus",
+      "rarity": "Uncommon",
+      "biome": "CryoVault",
+      "body_shape": "nautilus",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "cream_rosette",
+        "back_tail": "bubble_halo",
+        "eye_mood": "playful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 334,
+      "triangles": 572,
+      "dimensions_studs_ref": [
+        1.49,
+        2.911,
+        2.955
+      ],
+      "glb": "assets/3d_kit/creatures/abyss_nautilus.glb",
+      "glb_bytes": 13208,
+      "glb_sha256": "69bd3f9172c6ad70e83aedd95758951fb42f1f3fb2507e4bc532de8ce3324479",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 55,
+      "id": "gale_kestrel",
+      "name": "Galekestrel",
+      "rarity": "Uncommon",
+      "biome": "SolarSpire",
+      "body_shape": "griffin",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "pearl_necklace",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 427,
+      "triangles": 742,
+      "dimensions_studs_ref": [
+        4.092,
+        3.574,
+        3.559
+      ],
+      "glb": "assets/3d_kit/creatures/gale_kestrel.glb",
+      "glb_bytes": 16752,
+      "glb_sha256": "fb009d9337086970b890a8e8610b3223be7878d2ad580444525deef234f7d3ca",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 56,
+      "id": "canopy_lynx",
+      "name": "Canopylynx",
+      "rarity": "Uncommon",
+      "biome": "VerdantDome",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "knight_crest",
+        "collar": "leaf_cape",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 432,
+      "triangles": 744,
+      "dimensions_studs_ref": [
+        1.866,
+        3.29,
+        3.799
+      ],
+      "glb": "assets/3d_kit/creatures/canopy_lynx.glb",
+      "glb_bytes": 16868,
+      "glb_sha256": "3d19cfcaafb54a5cc88b0b36adb61d4e32c57939b85bf1ad697a3e15e27c0dfa",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 57,
+      "id": "reef_manta",
+      "name": "Reefmanta",
+      "rarity": "Rare",
+      "biome": "CryoVault",
+      "body_shape": "whale",
+      "identity_recipe": {
+        "headgear": "knight_crest",
+        "collar": "cream_rosette",
+        "back_tail": "triple_tail",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 278,
+      "triangles": 468,
+      "dimensions_studs_ref": [
+        3.464,
+        2.489,
+        3.94
+      ],
+      "glb": "assets/3d_kit/creatures/reef_manta.glb",
+      "glb_bytes": 11088,
+      "glb_sha256": "4156983515d0b7d0cfc3d09a1a0ac79d31b1d1d95ba9d880ab17fb9caee0b699",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 58,
+      "id": "nimbus_ram",
+      "name": "Nimbusram",
+      "rarity": "Rare",
+      "biome": "SolarSpire",
+      "body_shape": "mammoth",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "snow_cap",
+        "back_tail": "crystal_spines",
+        "eye_mood": "heroic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 476,
+      "triangles": 808,
+      "dimensions_studs_ref": [
+        2.171,
+        3.242,
+        3.4
+      ],
+      "glb": "assets/3d_kit/creatures/nimbus_ram.glb",
+      "glb_bytes": 18356,
+      "glb_sha256": "3a11cf653b47b278eae54a61cc154a1271bc80460d06e2ff412d75814ecaef62",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 59,
+      "id": "pyro_mantis",
+      "name": "Pyromantis",
+      "rarity": "Rare",
+      "biome": "SolarSpire",
+      "body_shape": "mantis",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "snow_cap",
+        "back_tail": "crystal_spines",
+        "eye_mood": "heroic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 404,
+      "triangles": 692,
+      "dimensions_studs_ref": [
+        2.71,
+        2.715,
+        3.084
+      ],
+      "glb": "assets/3d_kit/creatures/pyro_mantis.glb",
+      "glb_bytes": 15812,
+      "glb_sha256": "48a243909c77574c6b3c080a6b7b7b4541244d87df727a92a8af50e958332257",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 60,
+      "id": "siren_jelly",
+      "name": "Sirenjelly",
+      "rarity": "Epic",
+      "biome": "CryoVault",
+      "body_shape": "jelly",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "cream_rosette",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "playful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 366,
+      "triangles": 620,
+      "dimensions_studs_ref": [
+        2.738,
+        3.602,
+        3.278
+      ],
+      "glb": "assets/3d_kit/creatures/siren_jelly.glb",
+      "glb_bytes": 14284,
+      "glb_sha256": "8a61b26d0222a1c32c3832435f323c191c9306b46e05d0284daf4a4881963a6d",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 61,
+      "id": "basalt_wyrm",
+      "name": "Basaltwyrm",
+      "rarity": "Epic",
+      "biome": "SolarSpire",
+      "body_shape": "wyrm",
+      "identity_recipe": {
+        "headgear": "feather_plume",
+        "collar": "bell_scarf",
+        "back_tail": "crystal_spines",
+        "eye_mood": "playful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 354,
+      "triangles": 604,
+      "dimensions_studs_ref": [
+        2.494,
+        3.77,
+        3.604
+      ],
+      "glb": "assets/3d_kit/creatures/basalt_wyrm.glb",
+      "glb_bytes": 13912,
+      "glb_sha256": "8f6acabb7db51506f070e2bce8f292027c9606254f59c45d1f63b6d964d3b287",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 62,
+      "id": "stratos_drake",
+      "name": "Stratosdrake",
+      "rarity": "Epic",
+      "biome": "Nexus",
+      "body_shape": "dragon",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "bell_scarf",
+        "back_tail": "bubble_halo",
+        "eye_mood": "starstruck"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 430,
+      "triangles": 736,
+      "dimensions_studs_ref": [
+        4.829,
+        3.751,
+        3.0
+      ],
+      "glb": "assets/3d_kit/creatures/stratos_drake.glb",
+      "glb_bytes": 16712,
+      "glb_sha256": "3d9a4669b98993ba748ddfcba353bc5c32080519c831d8bd012393ac33eedbda",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 63,
+      "id": "emerald_dryad",
+      "name": "Emeralddryad",
+      "rarity": "Legendary",
+      "biome": "VerdantDome",
+      "body_shape": "moth",
+      "identity_recipe": {
+        "headgear": "feather_plume",
+        "collar": "leaf_cape",
+        "back_tail": "crystal_spines",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 376,
+      "triangles": 640,
+      "dimensions_studs_ref": [
+        4.692,
+        3.169,
+        2.502
+      ],
+      "glb": "assets/3d_kit/creatures/emerald_dryad.glb",
+      "glb_bytes": 14692,
+      "glb_sha256": "3eb123f61dfe83225a105497fd4f131b25912fc965ef00010fb956e9ac7e60ef",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 64,
+      "id": "thunder_valkyrie",
+      "name": "Thundervalkyrie",
+      "rarity": "Legendary",
+      "biome": "SolarSpire",
+      "body_shape": "phoenix",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "pearl_necklace",
+        "back_tail": "scallop_frill",
+        "eye_mood": "cheerful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 509,
+      "triangles": 882,
+      "dimensions_studs_ref": [
+        4.692,
+        3.649,
+        3.082
+      ],
+      "glb": "assets/3d_kit/creatures/thunder_valkyrie.glb",
+      "glb_bytes": 19728,
+      "glb_sha256": "85d59dc799b27554f2bc659ddedfda79a23d2c996774c201d7185c3c67f02f00",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 65,
+      "id": "poseidon_serpent",
+      "name": "Poseidonserpent",
+      "rarity": "Mythic",
+      "biome": "CryoVault",
+      "body_shape": "wyrm",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "astral_beads",
+        "back_tail": "scallop_frill",
+        "eye_mood": "guardian"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 388,
+      "triangles": 664,
+      "dimensions_studs_ref": [
+        2.748,
+        3.909,
+        3.673
+      ],
+      "glb": "assets/3d_kit/creatures/poseidon_serpent.glb",
+      "glb_bytes": 15220,
+      "glb_sha256": "a47fc6eade7ba787dc9cbf85a23c8e373d0e2d83782af92abd7ac54371141e39",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 66,
+      "id": "sky_sovereign",
+      "name": "Skysovereign",
+      "rarity": "Divine",
+      "biome": "AstralSecret",
+      "body_shape": "griffin",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "astral_beads",
+        "back_tail": "blossom_tail",
+        "eye_mood": "dreamy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 461,
+      "triangles": 790,
+      "dimensions_studs_ref": [
+        4.092,
+        3.649,
+        3.532
+      ],
+      "glb": "assets/3d_kit/creatures/sky_sovereign.glb",
+      "glb_bytes": 17884,
+      "glb_sha256": "9504b81a5a3a52664a383e1a4b31aa4a2bb180b01b35a70311c6e11de69d731f",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 67,
+      "id": "synth_koi",
+      "name": "Synthkoi",
+      "rarity": "Common",
+      "biome": "Nexus",
+      "body_shape": "koi",
+      "identity_recipe": {
+        "headgear": "knight_crest",
+        "collar": "snow_cap",
+        "back_tail": "float_mittens",
+        "eye_mood": "dreamy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 270,
+      "triangles": 456,
+      "dimensions_studs_ref": [
+        3.464,
+        2.489,
+        3.753
+      ],
+      "glb": "assets/3d_kit/creatures/synth_koi.glb",
+      "glb_bytes": 10784,
+      "glb_sha256": "736f8e9387b9dd7649379d1263003d65176d54565c4a147275fbace4ab6a65cc",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 68,
+      "id": "lantern_wisp",
+      "name": "Lanternwisp",
+      "rarity": "Common",
+      "biome": "SolarSpire",
+      "body_shape": "geode",
+      "identity_recipe": {
+        "headgear": "knight_crest",
+        "collar": "pearl_necklace",
+        "back_tail": "blossom_tail",
+        "eye_mood": "cheerful"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 308,
+      "triangles": 524,
+      "dimensions_studs_ref": [
+        2.228,
+        3.139,
+        3.151
+      ],
+      "glb": "assets/3d_kit/creatures/lantern_wisp.glb",
+      "glb_bytes": 12244,
+      "glb_sha256": "f8ae0d4b56069284424c0b3c276efea783476d5f07c7fca7bf43938feb0b12e8",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 69,
+      "id": "lotus_scarab",
+      "name": "Lotusscarab",
+      "rarity": "Common",
+      "biome": "SolarSpire",
+      "body_shape": "beetle",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "fluffy_mane",
+        "back_tail": "bubble_halo",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 432,
+      "triangles": 748,
+      "dimensions_studs_ref": [
+        2.71,
+        2.544,
+        3.084
+      ],
+      "glb": "assets/3d_kit/creatures/lotus_scarab.glb",
+      "glb_bytes": 16888,
+      "glb_sha256": "6022cbbecd1d680fc57d04f6505913d771b13b15525f9235066961535253d771",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 70,
+      "id": "pixel_tanuki",
+      "name": "Pixeltanuki",
+      "rarity": "Uncommon",
+      "biome": "Nexus",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "fluffy_mane",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "heroic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 500,
+      "triangles": 860,
+      "dimensions_studs_ref": [
+        1.983,
+        3.073,
+        3.799
+      ],
+      "glb": "assets/3d_kit/creatures/pixel_tanuki.glb",
+      "glb_bytes": 19368,
+      "glb_sha256": "9109946c5fa0f366185ced1a95f749a66be5fc38ef2d7421bcb1ddbe26c16600",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 71,
+      "id": "fiber_spider",
+      "name": "Fiberspider",
+      "rarity": "Uncommon",
+      "biome": "VoidCaldera",
+      "body_shape": "crab",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "fluffy_mane",
+        "back_tail": "triple_tail",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 426,
+      "triangles": 728,
+      "dimensions_studs_ref": [
+        3.704,
+        2.554,
+        3.342
+      ],
+      "glb": "assets/3d_kit/creatures/fiber_spider.glb",
+      "glb_bytes": 16552,
+      "glb_sha256": "f13de1d196059559687cce885c9688118de7207fa4219d4818233f79eda30668",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 72,
+      "id": "voxel_owl",
+      "name": "Voxelowl",
+      "rarity": "Uncommon",
+      "biome": "Nexus",
+      "body_shape": "owl",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "cream_rosette",
+        "back_tail": "float_mittens",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 355,
+      "triangles": 610,
+      "dimensions_studs_ref": [
+        3.436,
+        2.555,
+        2.38
+      ],
+      "glb": "assets/3d_kit/creatures/voxel_owl.glb",
+      "glb_bytes": 14016,
+      "glb_sha256": "6a94617bf2c4a81d61b612bd8102d7977ba9181635b8e7d36b83efff98b71c84",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 73,
+      "id": "sunburst_ibis",
+      "name": "Sunburstibis",
+      "rarity": "Uncommon",
+      "biome": "SolarSpire",
+      "body_shape": "phoenix",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "leaf_cape",
+        "back_tail": "bubble_halo",
+        "eye_mood": "starstruck"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 429,
+      "triangles": 742,
+      "dimensions_studs_ref": [
+        4.692,
+        3.665,
+        2.79
+      ],
+      "glb": "assets/3d_kit/creatures/sunburst_ibis.glb",
+      "glb_bytes": 16764,
+      "glb_sha256": "14d69835502314aa16008800f00674bca767ace505540fe1117f8e96a47413ad",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 74,
+      "id": "cipher_hound",
+      "name": "Cipherhound",
+      "rarity": "Rare",
+      "biome": "VoidCaldera",
+      "body_shape": "lion",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "snow_cap",
+        "back_tail": "scallop_frill",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 574,
+      "triangles": 988,
+      "dimensions_studs_ref": [
+        2.227,
+        3.44,
+        3.322
+      ],
+      "glb": "assets/3d_kit/creatures/cipher_hound.glb",
+      "glb_bytes": 22056,
+      "glb_sha256": "9c277349bf01a92a5b56b2f90ce6544d65ce03837ba0b9ab4d32f03c6785161a",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 75,
+      "id": "pharaoh_jackal",
+      "name": "Pharaohjackal",
+      "rarity": "Rare",
+      "biome": "SolarSpire",
+      "body_shape": "sphinx",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "armor_plates",
+        "back_tail": "bubble_halo",
+        "eye_mood": "dreamy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 512,
+      "triangles": 876,
+      "dimensions_studs_ref": [
+        3.731,
+        3.531,
+        3.088
+      ],
+      "glb": "assets/3d_kit/creatures/pharaoh_jackal.glb",
+      "glb_bytes": 19736,
+      "glb_sha256": "9430e0c2f3095d3e676c5c19d2cac33a5af0abb01e4aea1eb18253a6febf8072",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 76,
+      "id": "dune_wyrm",
+      "name": "Dunewyrm",
+      "rarity": "Rare",
+      "biome": "SolarSpire",
+      "body_shape": "wyrm",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "fluffy_mane",
+        "back_tail": "double_wings",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 384,
+      "triangles": 660,
+      "dimensions_studs_ref": [
+        3.394,
+        3.754,
+        3.604
+      ],
+      "glb": "assets/3d_kit/creatures/dune_wyrm.glb",
+      "glb_bytes": 15064,
+      "glb_sha256": "9cd6105c029b2f9b61137060438ac4236fbac806582e6d5598fa308ee4f01c3e",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 77,
+      "id": "shogun_mech",
+      "name": "Shogunmech",
+      "rarity": "Epic",
+      "biome": "Nexus",
+      "body_shape": "mech",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "armor_plates",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 260,
+      "triangles": 420,
+      "dimensions_studs_ref": [
+        2.84,
+        3.671,
+        2.32
+      ],
+      "glb": "assets/3d_kit/creatures/shogun_mech.glb",
+      "glb_bytes": 10228,
+      "glb_sha256": "83c9b2b46a057b73db60f4fd9653859ab53b3bb811345d46a06ea3bc09cb702f",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 78,
+      "id": "hyper_falcon",
+      "name": "Hyperfalcon",
+      "rarity": "Epic",
+      "biome": "Nexus",
+      "body_shape": "griffin",
+      "identity_recipe": {
+        "headgear": "knight_crest",
+        "collar": "snow_cap",
+        "back_tail": "triple_tail",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 393,
+      "triangles": 682,
+      "dimensions_studs_ref": [
+        4.092,
+        3.424,
+        3.498
+      ],
+      "glb": "assets/3d_kit/creatures/hyper_falcon.glb",
+      "glb_bytes": 15516,
+      "glb_sha256": "f385bf953c841753df1dd2c1fd4b8b8ffe4583ee0810bc0831742f822106d1af",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 79,
+      "id": "obelisk_golem",
+      "name": "Obeliskgolem",
+      "rarity": "Epic",
+      "biome": "SolarSpire",
+      "body_shape": "golem",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "snow_cap",
+        "back_tail": "scallop_frill",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 304,
+      "triangles": 492,
+      "dimensions_studs_ref": [
+        2.84,
+        3.671,
+        1.843
+      ],
+      "glb": "assets/3d_kit/creatures/obelisk_golem.glb",
+      "glb_bytes": 11796,
+      "glb_sha256": "b0ac6bcefa58cfdf95d4f516a5b8c85be8116ae566bca1e77930cbdf98e51ad8",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 80,
+      "id": "katana_mantis",
+      "name": "Katanamantis",
+      "rarity": "Legendary",
+      "biome": "Nexus",
+      "body_shape": "mantis",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "armor_plates",
+        "back_tail": "scallop_frill",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 458,
+      "triangles": 784,
+      "dimensions_studs_ref": [
+        2.71,
+        3.329,
+        3.335
+      ],
+      "glb": "assets/3d_kit/creatures/katana_mantis.glb",
+      "glb_bytes": 17760,
+      "glb_sha256": "77140829e4f3fe45cb4c7e1baf40ec2cd2e58120b9d8023049be73773961bfcb",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 81,
+      "id": "mirage_sphinx",
+      "name": "Miragesphinx",
+      "rarity": "Legendary",
+      "biome": "SolarSpire",
+      "body_shape": "sphinx",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "pearl_necklace",
+        "back_tail": "double_wings",
+        "eye_mood": "dreamy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 578,
+      "triangles": 992,
+      "dimensions_studs_ref": [
+        3.731,
+        3.515,
+        3.088
+      ],
+      "glb": "assets/3d_kit/creatures/mirage_sphinx.glb",
+      "glb_bytes": 22184,
+      "glb_sha256": "fb9a9ae6c64f319d9d05a6fffcec3f88d1d07717d30331b9d858abb2431eb085",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 82,
+      "id": "quantum_warden",
+      "name": "Quantumwarden",
+      "rarity": "Mythic",
+      "biome": "VoidCaldera",
+      "body_shape": "golem",
+      "identity_recipe": {
+        "headgear": "crystal_tiara",
+        "collar": "bell_scarf",
+        "back_tail": "double_wings",
+        "eye_mood": "wise"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 288,
+      "triangles": 468,
+      "dimensions_studs_ref": [
+        3.394,
+        3.835,
+        1.5
+      ],
+      "glb": "assets/3d_kit/creatures/quantum_warden.glb",
+      "glb_bytes": 11248,
+      "glb_sha256": "4bbc73ad7b7c5030e3ccd9ed2d518e7cc2d1fdcaf424fb79c6cc6ac10766e9b8",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 83,
+      "id": "relic_sentinel",
+      "name": "Relicsentinel",
+      "rarity": "Divine",
+      "biome": "SolarSpire",
+      "body_shape": "golem",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "leaf_cape",
+        "back_tail": "triple_tail",
+        "eye_mood": "wise"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 324,
+      "triangles": 528,
+      "dimensions_studs_ref": [
+        3.1,
+        3.835,
+        3.002
+      ],
+      "glb": "assets/3d_kit/creatures/relic_sentinel.glb",
+      "glb_bytes": 12548,
+      "glb_sha256": "79d62f4f175a98a2930546380c62e07f08e3a3db13315563b10882c73e897c1a",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 84,
+      "id": "orbit_pup",
+      "name": "Orbitpup",
+      "rarity": "Common",
+      "biome": "AstralSecret",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "bell_scarf",
+        "back_tail": "double_wings",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 492,
+      "triangles": 844,
+      "dimensions_studs_ref": [
+        3.394,
+        3.351,
+        3.088
+      ],
+      "glb": "assets/3d_kit/creatures/orbit_pup.glb",
+      "glb_bytes": 19000,
+      "glb_sha256": "2adafc2894acbd2958f79b18557a493d63741e8215692ec637bff634a4aad5e5",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 85,
+      "id": "meteor_crab",
+      "name": "Meteorcrab",
+      "rarity": "Common",
+      "biome": "CryoVault",
+      "body_shape": "crab",
+      "identity_recipe": {
+        "headgear": "feather_plume",
+        "collar": "bell_scarf",
+        "back_tail": "crystal_spines",
+        "eye_mood": "guardian"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 394,
+      "triangles": 668,
+      "dimensions_studs_ref": [
+        3.704,
+        2.49,
+        2.674
+      ],
+      "glb": "assets/3d_kit/creatures/meteor_crab.glb",
+      "glb_bytes": 15364,
+      "glb_sha256": "0a53e920b8924ca64d436da2e9f30135b8b07cc7544e2440263a2be23f015fdf",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 86,
+      "id": "regolith_tortoise",
+      "name": "Regolithtortoise",
+      "rarity": "Uncommon",
+      "biome": "AstralSecret",
+      "body_shape": "tortoise",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "fluffy_mane",
+        "back_tail": "blossom_tail",
+        "eye_mood": "dreamy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 442,
+      "triangles": 764,
+      "dimensions_studs_ref": [
+        2.71,
+        2.374,
+        3.786
+      ],
+      "glb": "assets/3d_kit/creatures/regolith_tortoise.glb",
+      "glb_bytes": 17252,
+      "glb_sha256": "e055087116e9b20caa0148be83be0dbdacf18064601e792cb8e697a1ad97e8a6",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 87,
+      "id": "tundra_bear",
+      "name": "Tundrabear",
+      "rarity": "Uncommon",
+      "biome": "CryoVault",
+      "body_shape": "mammoth",
+      "identity_recipe": {
+        "headgear": "feather_plume",
+        "collar": "pearl_necklace",
+        "back_tail": "triple_tail",
+        "eye_mood": "heroic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 564,
+      "triangles": 964,
+      "dimensions_studs_ref": [
+        2.171,
+        3.376,
+        4.051
+      ],
+      "glb": "assets/3d_kit/creatures/tundra_bear.glb",
+      "glb_bytes": 21640,
+      "glb_sha256": "22c411c5ac0dc010e83fc50ef69b19b44fa6939ee99ee512b0a234a639edcab1",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 88,
+      "id": "echo_moth",
+      "name": "Echomoth",
+      "rarity": "Uncommon",
+      "biome": "VoidCaldera",
+      "body_shape": "moth",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "armor_plates",
+        "back_tail": "scallop_frill",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 408,
+      "triangles": 696,
+      "dimensions_studs_ref": [
+        4.692,
+        3.005,
+        2.794
+      ],
+      "glb": "assets/3d_kit/creatures/echo_moth.glb",
+      "glb_bytes": 15904,
+      "glb_sha256": "9cc5d189129873ac20061cd9813da0a490cb176157b227badd8a86ac23fe286c",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 89,
+      "id": "glacier_narwhal",
+      "name": "Glaciernarwhal",
+      "rarity": "Rare",
+      "biome": "CryoVault",
+      "body_shape": "whale",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "cream_rosette",
+        "back_tail": "bubble_halo",
+        "eye_mood": "dreamy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 286,
+      "triangles": 484,
+      "dimensions_studs_ref": [
+        3.464,
+        2.729,
+        3.882
+      ],
+      "glb": "assets/3d_kit/creatures/glacier_narwhal.glb",
+      "glb_bytes": 11376,
+      "glb_sha256": "35cc1a8de48f2c55eef601bc386faaf1e9d14a367f112e5ed46b589ed6855fc7",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 90,
+      "id": "crater_mech",
+      "name": "Cratermech",
+      "rarity": "Rare",
+      "biome": "AstralSecret",
+      "body_shape": "mech",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "pearl_necklace",
+        "back_tail": "triple_tail",
+        "eye_mood": "heroic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 312,
+      "triangles": 508,
+      "dimensions_studs_ref": [
+        2.84,
+        3.221,
+        2.308
+      ],
+      "glb": "assets/3d_kit/creatures/crater_mech.glb",
+      "glb_bytes": 12100,
+      "glb_sha256": "1f735724dac0d91a4be2cbe4d7c26a050268be9afdfa747269154ce501c687d2",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 91,
+      "id": "rift_nautilus",
+      "name": "Riftnautilus",
+      "rarity": "Rare",
+      "biome": "VoidCaldera",
+      "body_shape": "nautilus",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "astral_beads",
+        "back_tail": "blossom_tail",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 310,
+      "triangles": 532,
+      "dimensions_studs_ref": [
+        2.683,
+        2.281,
+        3.741
+      ],
+      "glb": "assets/3d_kit/creatures/rift_nautilus.glb",
+      "glb_bytes": 12356,
+      "glb_sha256": "be23b76171508243d939e14ce61cd3a1248ce6df527a35c49a26835b0b95c0a8",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 92,
+      "id": "apollo_griffin",
+      "name": "Apollogriffin",
+      "rarity": "Epic",
+      "biome": "AstralSecret",
+      "body_shape": "griffin",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "armor_plates",
+        "back_tail": "double_wings",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 401,
+      "triangles": 694,
+      "dimensions_studs_ref": [
+        4.092,
+        3.035,
+        2.79
+      ],
+      "glb": "assets/3d_kit/creatures/apollo_griffin.glb",
+      "glb_bytes": 15788,
+      "glb_sha256": "f1f64b6982509237fe7eec4a76a5d08587bcdd80c97f5589fe606f7475af4e28",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 93,
+      "id": "comet_serpent",
+      "name": "Cometserpent",
+      "rarity": "Epic",
+      "biome": "AstralSecret",
+      "body_shape": "wyrm",
+      "identity_recipe": {
+        "headgear": "sun_disc",
+        "collar": "astral_beads",
+        "back_tail": "blossom_tail",
+        "eye_mood": "guardian"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 322,
+      "triangles": 556,
+      "dimensions_studs_ref": [
+        2.748,
+        3.834,
+        4.123
+      ],
+      "glb": "assets/3d_kit/creatures/comet_serpent.glb",
+      "glb_bytes": 12868,
+      "glb_sha256": "b20a5b77d4d18bef1e2a938cfc8da870d623b505eca69a0fcd47fbe990d49397",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 94,
+      "id": "solstice_stag",
+      "name": "Solsticestag",
+      "rarity": "Epic",
+      "biome": "CryoVault",
+      "body_shape": "stag",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "armor_plates",
+        "back_tail": "scallop_frill",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 564,
+      "triangles": 960,
+      "dimensions_studs_ref": [
+        2.162,
+        3.771,
+        3.322
+      ],
+      "glb": "assets/3d_kit/creatures/solstice_stag.glb",
+      "glb_bytes": 21572,
+      "glb_sha256": "9f169506869d1965812b864db5b24fff6b4e53db36ea7225621cc4e657e6ffcd",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 95,
+      "id": "void_fox",
+      "name": "Voidfox",
+      "rarity": "Legendary",
+      "biome": "VoidCaldera",
+      "body_shape": "fox",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "snow_cap",
+        "back_tail": "blossom_tail",
+        "eye_mood": "mystic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 490,
+      "triangles": 848,
+      "dimensions_studs_ref": [
+        1.866,
+        3.515,
+        3.772
+      ],
+      "glb": "assets/3d_kit/creatures/void_fox.glb",
+      "glb_bytes": 19032,
+      "glb_sha256": "9153638429a03697b69db40417492fb1293d74c79951a3b4befb52bc6252879d",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 96,
+      "id": "paradox_sphinx",
+      "name": "Paradoxsphinx",
+      "rarity": "Legendary",
+      "biome": "AstralSecret",
+      "body_shape": "sphinx",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "fluffy_mane",
+        "back_tail": "scallop_frill",
+        "eye_mood": "heroic"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 614,
+      "triangles": 1052,
+      "dimensions_studs_ref": [
+        3.731,
+        3.515,
+        3.322
+      ],
+      "glb": "assets/3d_kit/creatures/paradox_sphinx.glb",
+      "glb_bytes": 23496,
+      "glb_sha256": "32a6cc5f25271e32d26263a1215fec3f5b0aa52ba1a4a19e55db23b7bc1ae918",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 97,
+      "id": "nebula_wyrm",
+      "name": "Nebulawyrm",
+      "rarity": "Mythic",
+      "biome": "VoidCaldera",
+      "body_shape": "wyrm",
+      "identity_recipe": {
+        "headgear": "winged_ears",
+        "collar": "fluffy_mane",
+        "back_tail": "bubble_halo",
+        "eye_mood": "cozy"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 406,
+      "triangles": 700,
+      "dimensions_studs_ref": [
+        2.494,
+        3.925,
+        3.604
+      ],
+      "glb": "assets/3d_kit/creatures/nebula_wyrm.glb",
+      "glb_bytes": 15896,
+      "glb_sha256": "714a0b3c0455e99e3b3cac2a4c0898651780b4e0487b9948715d9c118bf2eeb1",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 98,
+      "id": "eclipse_hydra",
+      "name": "Eclipsehydra",
+      "rarity": "Celestial",
+      "biome": "VoidCaldera",
+      "body_shape": "dragon",
+      "identity_recipe": {
+        "headgear": "sprout_bud",
+        "collar": "cream_rosette",
+        "back_tail": "crystal_spines",
+        "eye_mood": "wise"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 458,
+      "triangles": 772,
+      "dimensions_studs_ref": [
+        4.829,
+        3.735,
+        3.389
+      ],
+      "glb": "assets/3d_kit/creatures/eclipse_hydra.glb",
+      "glb_bytes": 17592,
+      "glb_sha256": "10ab625e79e9dcb851bc61359edfd575a67c5e05318a40b792e0425ea872d4f9",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 99,
+      "id": "singularity_titan",
+      "name": "Singularitytitan",
+      "rarity": "Secret",
+      "biome": "AstralSecret",
+      "body_shape": "golem",
+      "identity_recipe": {
+        "headgear": "antenna_orbs",
+        "collar": "snow_cap",
+        "back_tail": "ribbon_fin",
+        "eye_mood": "wise"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 308,
+      "triangles": 500,
+      "dimensions_studs_ref": [
+        3.1,
+        3.835,
+        3.062
+      ],
+      "glb": "assets/3d_kit/creatures/singularity_titan.glb",
+      "glb_bytes": 11956,
+      "glb_sha256": "3efc2f3a8d1fca8d130247856d3d69d66848ce0207756e7aaed64529ab84b600",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    },
+    {
+      "index": 100,
+      "id": "zenith_celestial",
+      "name": "Zenithcelestial",
+      "rarity": "Transcendent",
+      "biome": "AstralSecret",
+      "body_shape": "singularity",
+      "identity_recipe": {
+        "headgear": "curved_horns",
+        "collar": "bell_scarf",
+        "back_tail": "triple_tail",
+        "eye_mood": "noble"
+      },
+      "tier": "optimized_glb_rc5",
+      "vertices": 390,
+      "triangles": 648,
+      "dimensions_studs_ref": [
+        3.568,
+        3.364,
+        3.629
+      ],
+      "glb": "assets/3d_kit/creatures/zenith_celestial.glb",
+      "glb_bytes": 15016,
+      "glb_sha256": "f7f87f40dfd15456c6874de99f7302503ca6ad3192618d3511e13784ca7ccdd3",
+      "has_obj_mtl": false,
+      "status_glb": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "status_luau_rbxlx": "INTEGRATED_PENDING_STUDIO_CHECK",
+      "license": "CC0-1.0 / First-Party Original"
+    }
+  ]
+}

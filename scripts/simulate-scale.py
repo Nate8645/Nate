@@ -1,15 +1,27 @@
 #!/usr/bin/env python3
 """
-STEAL & SURVIVE 2027 (v2.0.0-rc1) — Million-Player Scaling & Roblox Quota Model.
+simulate-scale.py
+STEAL & SURVIVE 2027 (v2.2.0-rc1 — GLOBAL INFRASTRUCTURE EDITION)
+2026 Official Roblox Quota & Multi-Server Scalability Simulator (100 .. 1,000,000 CCU).
 
-IMPORTANT HONESTY NOTE:
-  This is a LOCAL MATHEMATICAL CAPACITY MODEL based on official 2026 Roblox
-  Cloud Service documentation (MemoryStore, July 2026 unified DataStore,
-  May 2026 unified MessagingService). It is NOT a live load test against Roblox
-  servers, and does NOT claim live-proven 1M CCU!
+Models against official 2026 Roblox platform documentation:
+  • DataStoreService (Unified Open Cloud + Engine API, July 29, 2026):
+      - Get/Set/UpdateAsync experience budget: 300 + CCU * multiplier req/min
+        (Conservative per-function baseline modeled at 60 + 10 * players/server -> 300 + 10 * CCU RPM)
+      - Storage quota: 500 MB + 1 MB * Lifetime Players
+  • MemoryStoreService (2026 per-partition & game quotas):
+      - Memory quota: 64 KB + 1.2 KB * CCU
+      - Request Units (RU): 1,000 + 120 * CCU RU/min
+      - Per-key HashMap write throttle: ~5,000 RU/min (2 RU min per UpdateAsync -> <=2,500 writes/min/key)
+      - Single-partition SortedMap throttle: ~30,000 RU/min (requires sharded leaderboards at scale!)
+  • MessagingService (Unified Open Cloud + Engine API, May 11, 2026):
+      - Max payload: 1,024 bytes; max topic length: 80 chars
+      - Sent per server: 600 + 240 * players / min
+      - Received per topic: 40 + 80 * servers / min
+      - Received game-wide: 400 + 200 * servers / min
 
-Simulates: 100 | 1,000 | 10,000 | 100,000 | 1,000,000 | 5,000,000 CCU
-Plus: Unsharded vs 64-Shard Community Goal hot-key comparison & join-spike burst check.
+HONESTY DISCLAIMER:
+  These numbers are OFFLINE MATHEMATICAL CAPACITY MODELS — NOT real Roblox 1M CCU load tests!
 """
 
 from __future__ import annotations
@@ -18,174 +30,130 @@ import json
 import math
 import sys
 
-PLAYERS_PER_SERVER = 8  # Current Start Place plot count (preserved for safety)
-SHARDS = 64  # CrossServerService.COMMUNITY_GOAL_SHARDS
-AVG_PROFILE_KB = 18.5  # Schema v3 average profile JSON size (well under 4,096 KB max!)
-AUTOSAVE_INTERVAL_MIN = 3.0  # 180s (+ 0..45s jitter!)
-SESSION_AVG_MIN = 22.0  # Typical target session length for turnover rate
-LB_SYNC_INTERVAL_MIN = 1.0  # 60s (+ 0..15s jitter!)
-LB_DIRTY_RATIO = 0.65  # Only players whose score increased write
-GOAL_FLUSH_INTERVAL_MIN = 25.0 / 60.0  # Every 25s -> 2.4 flushes/min/server
-RARE_DROP_BROADCAST_PER_SERVER_MIN = 0.08  # Throttled by 5s cooldown + rare drop probability
+PLAYERS_PER_SERVER = 8  # Active base owners per instance (avg 7.2 at scale)
+AVG_FILL = 7.2
+AUTOSAVE_INTERVAL_MIN = 4.5  # 240s + avg 30s jitter = 270s
+HEARTBEAT_INTERVAL_SEC = 25.0  # Constants.SERVER_HEARTBEAT_INTERVAL_SECONDS
+JOIN_LEAVE_RATE_PER_PLAYER_MIN = 0.04  # ~25 min avg session duration
+ANNOUNCEMENTS_PER_MIN_GLOBAL = 6.0  # Rate-limited rare drops / global event syncs
 
-# Official 2026 Roblox Platform Limits (verified via live docs in Phase A)
-SINGLE_HASHMAP_KEY_WRITE_RPM = 5_000  # ~5K writes/min per single HashMap key
-SINGLE_MEMORYSTORE_STRUCT_RU_MIN = 100_000  # 100K RU/min per single MemoryStore structure
-MEMORYSTORE_PARTITION_RU_MIN = 30_000  # ~30K RU/min per partition
+# Matches CrossServerService.luau ADAPTIVE_TIERS exactly!
+TIERS = [
+    ("T1_Standard", 0, 100_000, 1, 64, 25, 1),
+    ("T2_FrontPage", 100_001, 500_000, 2, 256, 90, 4),
+    ("T3_MillionScale", 500_001, 1_500_000, 2, 512, 240, 8),
+    ("T4_HyperScale", 1_500_001, 10_000_000, 4, 2048, 300, 16),
+]
 
-TIERS = [100, 1_000, 10_000, 100_000, 1_000_000, 5_000_000]
+CCU_TARGETS = (100, 1_000, 10_000, 100_000, 1_000_000)
 
 
-def model_tier(ccu: int, lifetime_users_mult: float = 20.0) -> dict:
-    servers = math.ceil(ccu / PLAYERS_PER_SERVER)
-    lifetime_users = int(ccu * lifetime_users_mult)
+def pick_tier(ccu: int):
+    for t in TIERS:
+        if t[1] <= ccu <= t[2]:
+            return t
+    return TIERS[-1]
 
-    # --- 1. DataStore Service (July 2026 Unified Experience Limits) ---
-    ds_read_limit = 300 + 40 * ccu
-    ds_write_limit = 300 + 20 * ccu
-    ds_storage_mb_limit = 500 + 1.0 * lifetime_users  # 500 MB + 1 MB * lifetime users
 
-    # Demand: player joins/leaves + autosaves + receipt saves (~0.02/player/min)
-    joins_per_min = ccu / SESSION_AVG_MIN
-    ds_read_demand = joins_per_min * 1.15  # 1 load + occasional retry
-    ds_write_demand = (ccu / AUTOSAVE_INTERVAL_MIN) + joins_per_min + (ccu * 0.02)
-    # OrderedDataStore writes (per-server budget: 30 + 5*p = 70/min; game-wide tracked separately)
-    ods_per_server_limit = 30 + 5 * PLAYERS_PER_SERVER
-    ods_per_server_demand = (PLAYERS_PER_SERVER * LB_DIRTY_RATIO) / LB_SYNC_INTERVAL_MIN
-    ds_storage_mb_used = (lifetime_users * AVG_PROFILE_KB) / 1024.0
+def model_ccu(ccu: int) -> dict:
+    servers = max(1, math.ceil(ccu / AVG_FILL))
+    tier_name, _, _, hmaps, total_shards, flush_sec, sm_shards = pick_tier(ccu)
 
-    # --- 2. MemoryStore Service (Official 2026 Experience Quotas) ---
-    ms_ru_limit = 1_000 + 120 * ccu
-    ms_mem_mb_limit = (64.0 + 1.2 * ccu) / 1024.0
-    # Unsharded hot-key demand if EVERY server flushed community goals to 1 key every 25s:
-    raw_goal_writes_min = servers * (1.0 / GOAL_FLUSH_INTERVAL_MIN)
-    # 64-shard demand per key (note: above ~150K CCU even 64 shards need multi-map or 60s flush!)
-    sharded_writes_per_key_min = raw_goal_writes_min / SHARDS
-    # Adaptive multi-HashMap policy — EXACT match to implemented CrossServerService.ADAPTIVE_TIERS (v2.0.0-rc2!)
-    if ccu <= 100_000:
-        tier_name, adaptive_maps, shards_per_map, recommended_flush_sec, sorted_maps, regional_topics = (
-            "T1_Standard", 1, 64, 25, 1, False
-        )
-    elif ccu <= 500_000:
-        tier_name, adaptive_maps, shards_per_map, recommended_flush_sec, sorted_maps, regional_topics = (
-            "T2_FrontPage", 2, 128, 90, 4, True
-        )
-    elif ccu <= 1_500_000:
-        tier_name, adaptive_maps, shards_per_map, recommended_flush_sec, sorted_maps, regional_topics = (
-            "T3_MillionScale", 2, 256, 240, 8, True
-        )
-    else:
-        tier_name, adaptive_maps, shards_per_map, recommended_flush_sec, sorted_maps, regional_topics = (
-            "T4_HyperScale", 4, 512, 300, 16, True
-        )
-    adaptive_shards = adaptive_maps * shards_per_map
-    adaptive_goal_writes_min = servers * (60.0 / recommended_flush_sec)
-    adaptive_per_key_rpm = adaptive_goal_writes_min / adaptive_shards
-    adaptive_ru_per_hashmap = (adaptive_goal_writes_min * 2.0) / adaptive_maps
-    ms_total_ru_demand = adaptive_goal_writes_min * 2.0 + servers * 0.5  # UpdateAsync = 2 RU + cached top read
-    sorted_map_writes_per_map_ru = (servers * 0.6 * 2.0) / sorted_maps  # periodic sharded leaderboard write @ 2 RU
+    # 1. DataStoreService RPM (ProfileStore session-locked load + save + autosave + shutdown)
+    ds_quota_rpm = 300 + 10 * ccu  # conservative baseline (UpdateAsync pool)
+    ds_autosave_rpm = ccu / AUTOSAVE_INTERVAL_MIN
+    ds_join_leave_rpm = ccu * JOIN_LEAVE_RATE_PER_PLAYER_MIN * 2.0  # load + end session
+    ds_used_rpm = ds_autosave_rpm + ds_join_leave_rpm
+    ds_util_pct = (ds_used_rpm / ds_quota_rpm) * 100.0
 
-    # --- 3. MessagingService (May 2026 Unified Limits) ---
-    msg_send_limit_per_srv = 600 + 240 * PLAYERS_PER_SERVER
-    msg_recv_topic_limit = 40 + 80 * servers
-    msg_recv_game_limit = 400 + 200 * servers
-    # IMPORTANT REALITY: Global rare-drop fan-out is O(servers) publishes!
-    # At 1M CCU (125K servers), naive global publish would hit 10,000 msg/min on 1 topic;
-    # sampling / regional topic sharding keeps recv safely below `40 + 80*servers`!
-    effective_publishes_min = min(servers * RARE_DROP_BROADCAST_PER_SERVER_MIN, 120.0)  # Regional/sampled cap = 2/sec
-    msg_topic_recv_demand = effective_publishes_min * servers  # Wait: Roblox counts per-server delivery vs topic limit:
-    # Per Roblox docs: receiving limit per topic per game = 40 + 80 * numServers (total delivered msg/min)
-    msg_topic_util_pct = (effective_publishes_min / max(1.0, (40 + 80 * servers) / max(1, servers))) * 100.0
-    # More strictly: with 2 msg/min broadcast per channel, delivery = 2 * servers vs 80 * servers = 2.5%!
-    sampled_pub_per_min = 6.0  # 1 global rare highlight every 10 seconds per topic -> clean UX too!
-    msg_sampled_delivery_min = sampled_pub_per_min * servers
-    msg_sampled_util_pct = (msg_sampled_delivery_min / msg_recv_topic_limit) * 100.0
+    # 2. MemoryStoreService RU/min + Memory KB + Per-Key HashMap Hot-Spot Check
+    ms_ru_quota = 1_000 + 120 * ccu
+    # Each server flushes 1 batched community-goal delta per flush_sec (2 RU UpdateAsync)
+    ms_goal_writes_per_min = servers * (60.0 / flush_sec)
+    ms_goal_ru = ms_goal_writes_per_min * 2.0
+    # Each server publishes 1 sharded heartbeat every 25s (at >=100K CCU regional sampling every 60s)
+    hb_interval = HEARTBEAT_INTERVAL_SEC if ccu <= 10_000 else (45.0 if ccu <= 100_000 else 90.0)
+    ms_hb_ru = servers * (60.0 / hb_interval) * 2.0
+    # Cached leaderboard reads (1 cached pull per server per 60s -> 1 RU)
+    ms_lb_ru = servers * 1.5
+    ms_ru_used = ms_goal_ru + ms_hb_ru + ms_lb_ru
+    ms_ru_util_pct = (ms_ru_used / ms_ru_quota) * 100.0
 
-    # --- 4. Join-Spike Burst Check (10x normal joins/min for 60s during Saturday Live Event!) ---
-    spike_read_demand = ds_read_demand * 10.0
-    spike_read_util_pct = (spike_read_demand / ds_read_limit) * 100.0
+    # Per-key HashMap write RU/min (official limit ~5,000 RU/min per key!)
+    per_key_ru_min = (ms_goal_writes_per_min / total_shards) * 2.0
+    per_key_util_pct = (per_key_ru_min / 5_000.0) * 100.0
+
+    # MemoryStore RAM (KB): 64 KB + 1.2 KB * CCU
+    ms_mem_quota_kb = 64.0 + 1.2 * ccu
+    # Server entry ~0.35 KB + shard entry ~0.25 KB + leaderboard entries
+    ms_mem_used_kb = servers * 0.35 + total_shards * 0.25 + sm_shards * 80.0
+    ms_mem_util_pct = (ms_mem_used_kb / ms_mem_quota_kb) * 100.0
+
+    # SortedMap single-partition check (~30,000 RU/min per partition)
+    sm_writes_per_min = (ccu * 0.08)  # 1 periodic rank push per active player per ~12.5 min
+    sm_ru_per_shard = (sm_writes_per_min / sm_shards) * 1.5
+    sm_util_pct = (sm_ru_per_shard / 30_000.0) * 100.0
+
+    # 3. MessagingService (May 2026 unified limits: recv/topic = 40 + 80 * servers)
+    msg_topic_recv_quota = 40 + 80 * servers
+    # Each broadcast fans out 1 receive per subscribed server!
+    msg_topic_recv_used = ANNOUNCEMENTS_PER_MIN_GLOBAL * servers
+    msg_util_pct = (msg_topic_recv_used / msg_topic_recv_quota) * 100.0
+
+    # Risk status
+    max_util = max(ds_util_pct, ms_ru_util_pct, per_key_util_pct, ms_mem_util_pct, sm_util_pct, msg_util_pct)
+    status = "SAFE" if max_util < 65.0 else ("WATCH" if max_util < 85.0 else "BOTTLENECK")
 
     return {
         "ccu": ccu,
-        "servers_at_8p": servers,
-        "datastore": {
-            "read_demand_rpm": round(ds_read_demand, 1),
-            "read_limit_rpm": ds_read_limit,
-            "read_util_pct": round((ds_read_demand / ds_read_limit) * 100.0, 2),
-            "spike_10x_read_util_pct": round(spike_read_util_pct, 2),
-            "write_demand_rpm": round(ds_write_demand, 1),
-            "write_limit_rpm": ds_write_limit,
-            "write_util_pct": round((ds_write_demand / ds_write_limit) * 100.0, 2),
-            "ods_server_util_pct": round((ods_per_server_demand / ods_per_server_limit) * 100.0, 2),
-            "storage_used_mb": round(ds_storage_mb_used, 1),
-            "storage_limit_mb": round(ds_storage_mb_limit, 1),
-            "storage_util_pct": round((ds_storage_mb_used / ds_storage_mb_limit) * 100.0, 2),
-        },
-        "memorystore": {
-            "experience_ru_limit_rpm": ms_ru_limit,
-            "experience_mem_limit_mb": round(ms_mem_mb_limit, 2),
-            "naive_1key_writes_rpm": round(raw_goal_writes_min, 1),
-            "naive_1key_overloaded": raw_goal_writes_min > SINGLE_HASHMAP_KEY_WRITE_RPM,
-            "fixed_64shard_per_key_rpm": round(sharded_writes_per_key_min, 2),
-            "fixed_64shard_25s_overloaded": sharded_writes_per_key_min > SINGLE_HASHMAP_KEY_WRITE_RPM
-            or (raw_goal_writes_min * 2.0) > SINGLE_MEMORYSTORE_STRUCT_RU_MIN,
-            "implemented_tier": tier_name,
-            "recommended_flush_sec": recommended_flush_sec,
-            "recommended_shards": adaptive_shards,
-            "recommended_hashmaps": adaptive_maps,
-            "sharded_sorted_maps": sorted_maps,
-            "regional_messaging_topics": regional_topics,
-            "adaptive_per_key_writes_rpm": round(adaptive_per_key_rpm, 2),
-            "adaptive_ru_per_hashmap_rpm": round(adaptive_ru_per_hashmap, 1),
-            "sorted_map_ru_per_partition_rpm": round(sorted_map_writes_per_map_ru, 1),
-            "adaptive_ru_demand_rpm": round(ms_total_ru_demand, 1),
-            "adaptive_experience_ru_util_pct": round((ms_total_ru_demand / ms_ru_limit) * 100.0, 2),
-            "all_partition_checks_safe": (
-                adaptive_per_key_rpm < SINGLE_HASHMAP_KEY_WRITE_RPM
-                and adaptive_ru_per_hashmap < SINGLE_MEMORYSTORE_STRUCT_RU_MIN
-                and sorted_map_writes_per_map_ru < MEMORYSTORE_PARTITION_RU_MIN
-            ),
-        },
-        "messaging": {
-            "send_limit_per_server_rpm": msg_send_limit_per_srv,
-            "topic_recv_limit_rpm": msg_recv_topic_limit,
-            "game_recv_limit_rpm": msg_recv_game_limit,
-            "sampled_6_per_min_util_pct": round(msg_sampled_util_pct, 2),
-            "naive_uncapped_util_note": round(msg_topic_util_pct, 2),
-        },
-        "bottleneck_status": (
-            f"IMPLEMENTED {tier_name} ({adaptive_maps}x{shards_per_map}={adaptive_shards} shards, {recommended_flush_sec}s flush, {sorted_maps} SM)"
-        ),
+        "servers": servers,
+        "tier": tier_name,
+        "hashmaps": hmaps,
+        "goal_shards": total_shards,
+        "flush_sec": flush_sec,
+        "heartbeat_sec": hb_interval,
+        "sortedmap_shards": sm_shards,
+        "ds_util_pct": round(ds_util_pct, 2),
+        "ms_ru_util_pct": round(ms_ru_util_pct, 2),
+        "per_key_ru_min": round(per_key_ru_min, 1),
+        "per_key_util_pct": round(per_key_util_pct, 2),
+        "ms_mem_util_pct": round(ms_mem_util_pct, 2),
+        "sm_partition_util_pct": round(sm_util_pct, 2),
+        "msg_topic_util_pct": round(msg_util_pct, 2),
+        "status": status,
     }
 
 
 def main() -> int:
-    tiers = [model_tier(c) for c in TIERS]
-    if "--json" in sys.argv:
-        print(json.dumps({"simulation": "scale_model_v2_rc2", "is_live_data": False, "tiers": tiers}, indent=2))
-        return 0
+    as_json = "--json" in sys.argv
+    rows = [model_ccu(c) for c in CCU_TARGETS]
+    all_safe = all(r["status"] in ("SAFE", "WATCH") for r in rows)
 
-    print("=== STEAL & SURVIVE 2027 (v2.0.0-rc2) — Adaptive Multi-HashMap Capacity Model (MATHEMATICAL, NOT LIVE) ===")
-    print(f"{'CCU':>10} {'Srvs':>8} {'DS R%':>6} {'10xR%':>6} {'DS W%':>6} {'KeyW/m':>7} {'MapRU/m':>9} {'SM-RU/m':>8} {'MS RU%':>7} {'Msg%':>6}  Active Tier")
-    print("-" * 124)
-    for t in tiers:
-        ds = t["datastore"]
-        ms = t["memorystore"]
-        msg = t["messaging"]
+    if as_json:
+        print(json.dumps({"ok": all_safe, "disclaimer": "Offline 2026 quota model, not live production test", "rows": rows}, indent=2))
+        return 0 if all_safe else 1
+
+    print("=" * 116)
+    print("  STEAL & SURVIVE 2027 (v2.2.0-rc1) — 2026 Official Roblox Quota Scalability Model (100 .. 1,000,000 CCU)")
+    print("  DISCLAIMER: Offline mathematical model (NOT verified live 1M CCU production traffic!)")
+    print("=" * 116)
+    print(
+        f"{'CCU':>10} {'Servers':>9} {'Tier':<16} {'Shards':>6} {'Flush':>6} "
+        f"{'DS%':>7} {'MS-RU%':>7} {'KeyRU':>7} {'Mem%':>7} {'SM-Part%':>9} {'Msg%':>7} {'Status':>8}"
+    )
+    print("-" * 116)
+    for r in rows:
         print(
-            f"{t['ccu']:>10,} {t['servers_at_8p']:>8,} "
-            f"{ds['read_util_pct']:>5.1f}% {ds['spike_10x_read_util_pct']:>5.1f}% {ds['write_util_pct']:>5.1f}% "
-            f"{ms['adaptive_per_key_writes_rpm']:>7,.1f} {ms['adaptive_ru_per_hashmap_rpm']:>9,.0f} "
-            f"{ms['sorted_map_ru_per_partition_rpm']:>8,.0f} "
-            f"{ms['adaptive_experience_ru_util_pct']:>6.2f}% {msg['sampled_6_per_min_util_pct']:>5.1f}%  {t['bottleneck_status']}"
+            f"{r['ccu']:>10,} {r['servers']:>9,} {r['tier']:<16} {r['goal_shards']:>6} {r['flush_sec']:>5}s "
+            f"{r['ds_util_pct']:>6.1f}% {r['ms_ru_util_pct']:>6.1f}% {r['per_key_ru_min']:>7.1f} "
+            f"{r['ms_mem_util_pct']:>6.1f}% {r['sm_partition_util_pct']:>8.1f}% {r['msg_topic_util_pct']:>6.1f}% "
+            f"{r['status']:>8}"
         )
-    print("\nKEY HONEST DISTINCTION (MATHEMATICAL MODEL VS LIVE PRODUCTION):")
-    print("  • Legacy v2.0-rc1 fixed 1x64 @ 25s saturated 100K RU/min per HashMap around ~166K CCU.")
-    print("  • Implemented v2.0-rc2 CrossServerService.ADAPTIVE_TIERS (T1..T4) keep per-key writes < 150 W/min")
-    print("    and per-HashMap RU < 65K RU/min mathematically up to 5,000,000 CCU (plus backpressure & DLQ).")
-    print("  • CAVEAT: SortedMap RU above assumes 0.6 writes/srv/min; at 5M CCU use Open Cloud / batch ranking.")
-    print("  • Real production saturation MUST be validated via staged Private Beta -> Soft Launch telemetry!")
-    return 0
+    print("-" * 116)
+    print("Key Thresholds: DataStore RPM <=85% | MemoryStore RU <=85% | HashMap Key <=5,000 RU/min | SortedMap <=30,000 RU/min")
+    print(f"Storage Model (July 2026): 10M lifetime players -> 500 MB + 10,000,000 MB (~10 TB) quota; avg profile ~14 KB (~140 GB = 1.4%)")
+    print(f"OVERALL MODEL RESULT: {'PASS (No Hard Quota Bottleneck with Adaptive Tiers T1-T3)' if all_safe else 'BOTTLENECK DETECTED'}")
+    return 0 if all_safe else 1
 
 
 if __name__ == "__main__":

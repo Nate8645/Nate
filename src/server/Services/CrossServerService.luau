@@ -20,6 +20,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
 local Resilience = require(Shared:WaitForChild("Util"):WaitForChild("Resilience"))
 local BudgetTracker = require(Shared:WaitForChild("Util"):WaitForChild("BudgetTracker"))
 
@@ -1020,5 +1021,189 @@ CrossServerService.Topics = table.freeze({
 	LIVEOPS = TOPIC_LIVEOPS,
 	GLOBAL_EVENT = TOPIC_GLOBAL_EVENT,
 })
+
+-- ============================================================================
+-- v2.2.0-rc1: Multi-Server Discovery, Heartbeat Registry & Latency/Region Routing
+-- (TTL-bounded MemoryStore/loopback directory — degrades gracefully under failure!)
+-- ============================================================================
+export type ServerDirectoryEntry = {
+	ServerId: string,
+	Region: string,
+	PlayerCount: number,
+	MaxPlayers: number,
+	ActiveEventId: string?,
+	FriendUserIds: { number },
+	HealthGrade: string,
+	LastHeartbeatAt: number,
+	ExpiresAt: number,
+	IsReserved: boolean,
+}
+
+local serverDirectory: { [string]: ServerDirectoryEntry } = {}
+local crossServerFailureCount = 0
+
+function CrossServerService.GetBackendMode(): string
+	return if useMemoryBackend then "MemoryFallback" else "RobloxCloud"
+end
+
+function CrossServerService.GetCrossServerFailureCount(): number
+	return crossServerFailureCount
+end
+
+function CrossServerService.RecordCrossServerFailure(reason: string)
+	crossServerFailureCount += 1
+	AuditLogService.Record("CROSS_SERVER", "WARN", "TRANSPORT_FAILURE", 0, reason)
+end
+
+function CrossServerService.ResetServerDirectoryForTesting()
+	table.clear(serverDirectory)
+	crossServerFailureCount = 0
+end
+
+function CrossServerService.PublishServerHeartbeat(
+	serverId: string,
+	region: string,
+	playerCount: number,
+	maxPlayers: number,
+	activeEventId: string?,
+	playerUserIds: { number }?,
+	healthGrade: string?,
+	isReserved: boolean?,
+	ttlSeconds: number?
+): (boolean, string?)
+	if type(serverId) ~= "string" or #serverId == 0 then
+		return false, "Invalid serverId"
+	end
+	if type(playerCount) ~= "number" or playerCount < 0 then
+		return false, "Invalid playerCount"
+	end
+	local cap = math.max(1, math.floor(maxPlayers or Constants.MAX_PLAYERS_PER_SERVER))
+	local ttl = math.clamp(ttlSeconds or Constants.SERVER_HEARTBEAT_TTL_SECONDS, 10, 300)
+	local now = nowFn()
+	local ids: { number } = {}
+	if type(playerUserIds) == "table" then
+		for i = 1, math.min(#playerUserIds, cap) do
+			local uid = playerUserIds[i]
+			if type(uid) == "number" then
+				table.insert(ids, uid)
+			end
+		end
+	end
+	serverDirectory[serverId] = {
+		ServerId = serverId,
+		Region = if type(region) == "string" and #region > 0 then region else "eu-central",
+		PlayerCount = math.floor(playerCount),
+		MaxPlayers = cap,
+		ActiveEventId = activeEventId,
+		FriendUserIds = ids,
+		HealthGrade = healthGrade or "HEALTHY",
+		LastHeartbeatAt = now,
+		ExpiresAt = now + ttl,
+		IsReserved = isReserved == true,
+	}
+	return true, nil
+end
+
+function CrossServerService.PruneExpiredServers(): number
+	local now = nowFn()
+	local removed = 0
+	for sid, entry in pairs(serverDirectory) do
+		if now >= entry.ExpiresAt then
+			serverDirectory[sid] = nil
+			removed += 1
+		end
+	end
+	return removed
+end
+
+function CrossServerService.GetActiveServers(includeReserved: boolean?): { ServerDirectoryEntry }
+	CrossServerService.PruneExpiredServers()
+	local out: { ServerDirectoryEntry } = {}
+	for _, entry in pairs(serverDirectory) do
+		if includeReserved == true or not entry.IsReserved then
+			table.insert(out, entry)
+		end
+	end
+	table.sort(out, function(a, b)
+		return a.ServerId < b.ServerId
+	end)
+	return out
+end
+
+function CrossServerService.GetGlobalPopulationEstimate(): { Servers: number, Players: number, Capacity: number }
+	local servers = CrossServerService.GetActiveServers(true)
+	local totalPlayers = 0
+	local totalCap = 0
+	for _, s in ipairs(servers) do
+		totalPlayers += s.PlayerCount
+		totalCap += s.MaxPlayers
+	end
+	return {
+		Servers = #servers,
+		Players = totalPlayers,
+		Capacity = totalCap,
+	}
+end
+
+--- Finds an active non-reserved server containing a specific Roblox friend with open room.
+function CrossServerService.FindFriendServer(friendUserId: number, partySize: number?): ServerDirectoryEntry?
+	local need = math.max(1, math.floor(partySize or 1))
+	local servers = CrossServerService.GetActiveServers(false)
+	for _, s in ipairs(servers) do
+		if s.HealthGrade ~= "CRITICAL" and (s.MaxPlayers - s.PlayerCount) >= need then
+			for _, uid in ipairs(s.FriendUserIds) do
+				if uid == friendUserId then
+					return s
+				end
+			end
+		end
+	end
+	return nil
+end
+
+--- Latency/region-aware server selector targeting 50–85% fill (social feel without overflowing 8 bases!).
+function CrossServerService.RecommendBestServerForJoin(
+	preferredRegion: string,
+	partySize: number?,
+	friendUserIds: { number }?
+): ServerDirectoryEntry?
+	local need = math.max(1, math.floor(partySize or 1))
+	local servers = CrossServerService.GetActiveServers(false)
+	local friendSet: { [number]: boolean } = {}
+	if type(friendUserIds) == "table" then
+		for _, uid in ipairs(friendUserIds) do
+			friendSet[uid] = true
+		end
+	end
+
+	local best: ServerDirectoryEntry? = nil
+	local bestScore = -1e9
+	for _, s in ipairs(servers) do
+		local freeSlots = s.MaxPlayers - s.PlayerCount
+		if freeSlots >= need and s.HealthGrade ~= "CRITICAL" then
+			local score = 0
+			if s.Region == preferredRegion then
+				score += 100
+			end
+			if s.HealthGrade == "HEALTHY" then
+				score += 40
+			end
+			-- Prefer lively servers (ideal 4..6 of 8 after join) over empty ones
+			local postFill = (s.PlayerCount + need) / s.MaxPlayers
+			score += (1 - math.abs(postFill - 0.75)) * 30
+			-- Strong bonus for joining servers with friends present
+			for _, uid in ipairs(s.FriendUserIds) do
+				if friendSet[uid] then
+					score += 65
+				end
+			end
+			if score > bestScore then
+				bestScore = score
+				best = s
+			end
+		end
+	end
+	return best
+end
 
 return CrossServerService

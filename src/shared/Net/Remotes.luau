@@ -67,6 +67,11 @@ local EVENT_NAMES = {
 	-- v2.1.0-rc1 interactive tutorial replay & free career milestone rewards
 	RestartTutorial = "RestartTutorial",
 	ClaimMilestone = "ClaimMilestone",
+	-- v2.2.0-rc1 global infrastructure: dev-only health diagnostics, private parties & preset social pings
+	RequestServerHealth = "RequestServerHealth",
+	ServerHealthSnapshot = "ServerHealthSnapshot",
+	PartyAction = "PartyAction",
+	SocialPing = "SocialPing",
 }
 
 local Remotes = {

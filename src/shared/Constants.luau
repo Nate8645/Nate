@@ -8,7 +8,7 @@
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "2.1.0-rc1",
+	GAME_VERSION = "2.2.0-rc1",
 	DATA_SCHEMA_VERSION = 4,
 
 	-- RC4+ Visual Stability Defaults: clean, flicker-free baseline for Studio QA (re-enable individually later)
@@ -21,6 +21,13 @@ local Constants = {
 	DEFAULT_TUTORIAL_ARROW_ENABLED = true,
 	TUTORIAL_GRADUATE_NAMETAG = "rift_graduate",
 	DATASTORE_NAME = "StealAndSurvive2027_PlayerData_v1", -- preserved key prefix for seamless v1->v2->v3->v4 migration!
+	DATASTORE_STUDIO_NAME = "StealAndSurvive2027_StudioDev_v1", -- isolated Studio QA namespace (never pollutes live prod!)
+	MAX_CURRENCY_BALANCE = 1_000_000_000_000, -- 1T anti-overflow ceiling
+	MAX_PARTY_SIZE = 4,
+	FRIEND_BONUS_REJOIN_COOLDOWN_SECONDS = 30,
+	SERVER_HEARTBEAT_TTL_SECONDS = 65,
+	SERVER_HEARTBEAT_INTERVAL_SECONDS = 25,
+	RAID_MAX_CONCURRENT_PER_VICTIM = 1,
 	LEADERBOARD_STORE_ENERGY = "StealAndSurvive2027_LB_Energy_v1",
 	LEADERBOARD_STORE_PRESTIGE = "StealAndSurvive2027_LB_Prestige_v1",
 	LEADERBOARD_STORE_SEASON = "StealAndSurvive2027_LB_Season_v2",

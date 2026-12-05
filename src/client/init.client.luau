@@ -38,6 +38,7 @@ local AtmosphereController = require(Controllers:WaitForChild("AtmosphereControl
 local HudController = require(Controllers:WaitForChild("HudController"))
 local PanelsController = require(Controllers:WaitForChild("PanelsController"))
 local TutorialController = require(Controllers:WaitForChild("TutorialController"))
+local DevDiagnosticsController = require(Controllers:WaitForChild("DevDiagnosticsController"))
 local InputController = require(Controllers:WaitForChild("InputController"))
 
 local function clientStep(name: string, fn: () -> ()): boolean
@@ -507,6 +508,11 @@ rBossPhaseUpdate.OnClientEvent:Connect(function(payload: any)
 			HudController.PushToast(`⚡ [AUDIO: BOSS PHASE {pNum}]`, label, "danger")
 		end
 	end
+end)
+
+-- Optional dev-only server health overlay (Studio/Creator only, toggle F8, standalone ScreenGui)
+clientStep("DevDiagnosticsController.Init", function()
+	DevDiagnosticsController.Init()
 end)
 
 -- Pull initial authoritative state immediately so HUD is never empty if StateSync fired during client load

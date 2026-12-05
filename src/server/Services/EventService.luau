@@ -62,8 +62,146 @@ local RESOURCE_POOL_BY_CATEGORY: { [string]: { string } } = {
 local titanAngle = 0
 local lastSubTickAt = 0
 local nextAutoEventAt = 0
+local activeInstanceId: string? = nil
+local instanceSeq = 0
+local claimedEventRewards: { [string]: { [number]: boolean } } = {}
+local claimedInstanceOrder: { string } = {}
 local callbacks: EventCallbacks = {}
 local nowFn: () -> number = os.clock
+
+export type LiveEventTemplate = {
+	TemplateKey: string,
+	CategoryLabel: string,
+	MappedEventId: string,
+	SupportsGlobalSync: boolean,
+	FreeToPlayOnly: boolean,
+	DescriptionDE: string,
+}
+
+-- 8 extensible live-event templates ready for synchronized global LiveOps scheduling (CHF 0 / 100% F2P)
+local LIVE_EVENT_TEMPLATES: { LiveEventTemplate } = {
+	{
+		TemplateKey = "INVASION",
+		CategoryLabel = "Rift Invasion",
+		MappedEventId = "CyberPortalSurge",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Kooperative Portal-Invasion mit beschleunigten Wild-Spawns.",
+	},
+	{
+		TemplateKey = "METEOR_SHOWER",
+		CategoryLabel = "Meteor Shower",
+		MappedEventId = "MeteorShower",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Kometenregen liefert gratis Starlight Shards & Schutzschild-Bonus.",
+	},
+	{
+		TemplateKey = "RARE_SPAWN_SURGE",
+		CategoryLabel = "Rare Spawn Wave",
+		MappedEventId = "GoldenSpawnWave",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Erhöhte Chance auf seltene Kreaturen & Mutationen für alle Spieler.",
+	},
+	{
+		TemplateKey = "COOP_BOSS",
+		CategoryLabel = "Co-op World Boss",
+		MappedEventId = "BossTitan",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Gemeinsamer 3-Phasen-Titan-Bosskampf mit anteiliger Belohnung.",
+	},
+	{
+		TemplateKey = "TREASURE_HUNT",
+		CategoryLabel = "Relic Treasure Hunt",
+		MappedEventId = "GiantTitanWalk",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Schatz- & Reliktjagd rund um den zentralen Nexus-Ring.",
+	},
+	{
+		TemplateKey = "WEEKEND_CHALLENGE",
+		CategoryLabel = "Weekend Challenge",
+		MappedEventId = "DoubleIncomeRush",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Wochenend-Energie-Rush mit fairem 2×-Fortschritt für alle.",
+	},
+	{
+		TemplateKey = "SEASONAL_FESTIVAL",
+		CategoryLabel = "Seasonal Festival",
+		MappedEventId = "AuroraFestival",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Saisonales Lichtfestival mit kostenlosen Sternenstaub-Ressourcen.",
+	},
+	{
+		TemplateKey = "COMMUNITY_MILESTONE",
+		CategoryLabel = "Community Milestone",
+		MappedEventId = "RiftStorm",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Globales 64..2048-Shard-Gemeinschaftsziel über alle Server hinweg.",
+	},
+}
+
+--- Computes a deterministic instance ID so synchronized servers & restarts never double-reward the same event!
+function EventService.ComputeDeterministicEventInstanceId(
+	eventId: string,
+	unixTimestamp: number?,
+	bucketSeconds: number?
+): string
+	local bSec = math.max(10, math.floor(bucketSeconds or 120))
+	local ts = math.floor(unixTimestamp or os.time())
+	local bucket = math.floor(ts / bSec)
+	return `evt_{eventId}_{bucket}`
+end
+
+function EventService.GetActiveInstanceId(): string?
+	if activeEvent and not activeInstanceId then
+		instanceSeq += 1
+		activeInstanceId = `evt_{activeEvent.Id}_{math.floor(nowFn())}_{instanceSeq}`
+	end
+	return activeInstanceId
+end
+
+function EventService.SetActiveInstanceIdForSync(instanceId: string)
+	if type(instanceId) == "string" and #instanceId > 0 then
+		activeInstanceId = instanceId
+	end
+end
+
+function EventService.TryClaimEventRewardSlot(instanceId: string, userId: number): boolean
+	if type(instanceId) ~= "string" or #instanceId == 0 then
+		return false
+	end
+	local bucket = claimedEventRewards[instanceId]
+	if not bucket then
+		bucket = {}
+		claimedEventRewards[instanceId] = bucket
+		table.insert(claimedInstanceOrder, instanceId)
+		if #claimedInstanceOrder > 128 then
+			local oldest = table.remove(claimedInstanceOrder, 1)
+			if oldest then
+				claimedEventRewards[oldest] = nil
+			end
+		end
+	end
+	if bucket[userId] then
+		return false
+	end
+	bucket[userId] = true
+	return true
+end
+
+function EventService.GetLiveEventTemplates(): { LiveEventTemplate }
+	return LIVE_EVENT_TEMPLATES
+end
+
+function EventService.GetServerSyncedNow(): number
+	return os.time()
+end
 
 function EventService.Init(cbs: EventCallbacks?)
 	callbacks = cbs or {}
@@ -87,6 +225,10 @@ function EventService.ResetForTesting()
 		eventFolder:ClearAllChildren()
 	end
 	activeEvent = nil
+	activeInstanceId = nil
+	instanceSeq = 0
+	table.clear(claimedEventRewards)
+	table.clear(claimedInstanceOrder)
 	titanModel = nil
 	titanAngle = 0
 	table.clear(bossContributors)
@@ -523,7 +665,8 @@ function EventService.EndEvent(bossDefeated: boolean?)
 		end
 	end
 
-	-- Distribute cooperative rewards
+	-- Distribute cooperative rewards (with v2.2.0-rc1 duplicate-reward guard per deterministic event instance!)
+	local instanceId = EventService.GetActiveInstanceId()
 	if def then
 		for _, player in ipairs(Players:GetPlayers()) do
 			local data = DataService.GetData(player.UserId)
@@ -531,6 +674,9 @@ function EventService.EndEvent(bossDefeated: boolean?)
 				local shouldReward = true
 				if def.Category == "CoopBoss" then
 					shouldReward = bossDefeated == true and (bossContributors[player.UserId] or 0) > 0
+				end
+				if shouldReward and instanceId and not EventService.TryClaimEventRewardSlot(instanceId, player.UserId) then
+					shouldReward = false
 				end
 
 				if shouldReward then
@@ -601,6 +747,7 @@ function EventService.EndEvent(bossDefeated: boolean?)
 		callbacks.OnEventUpdate(nil)
 	end
 
+	activeInstanceId = nil
 	nextAutoEventAt = nowFn() + math.random(Constants.EVENT_INTERVAL_MIN, Constants.EVENT_INTERVAL_MAX)
 end
 

@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Workspace" referent="RBX0000000127A3BF5D">
+	<Item class="Workspace" referent="RBX000000015DD29F39">
 		<Properties>
 			<string name="Name">Workspace</string>
 			<bool name="FilteringEnabled">true</bool>
@@ -11,12 +11,12 @@
 			<int name="StreamingTargetRadius">512</int>
 			<float name="FallenPartsDestroyHeight">-250</float>
 		</Properties>
-		<Item class="Model" referent="RBX00000002C62E9B91">
+		<Item class="Model" referent="RBX00000002461FDCFD">
 			<Properties>
 				<string name="Name">SS27_StarterSafeZone</string>
 				<token name="ModelStreamingMode">2</token>
 			</Properties>
-			<Item class="Part" referent="RBX0000000334380A01">
+			<Item class="Part" referent="RBX000000038B108555">
 				<Properties>
 					<string name="Name">StarterSafeFloor</string>
 					<bool name="Anchored">true</bool>
@@ -53,7 +53,7 @@
 					</CoordinateFrame>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBX00000004AF87EB52">
+			<Item class="SpawnLocation" referent="RBX0000000476A8769E">
 				<Properties>
 					<string name="Name">StarterSpawnLocation</string>
 					<bool name="Anchored">true</bool>
@@ -94,23 +94,23 @@
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ReplicatedStorage" referent="RBX000000058CCCC519">
+	<Item class="ReplicatedStorage" referent="RBX000000054E5C406D">
 		<Properties>
 			<string name="Name">ReplicatedStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX00000006C995941C">
+		<Item class="Folder" referent="RBX00000006CFB17C6F">
 			<Properties>
 				<string name="Name">Shared</string>
 			</Properties>
-			<Item class="Folder" referent="RBX000000078D64A793">
+			<Item class="Folder" referent="RBX000000078F2307FA">
 				<Properties>
 					<string name="Name">Config</string>
 				</Properties>
-				<Item class="Folder" referent="RBX0000000879ED9D83">
+				<Item class="Folder" referent="RBX00000008805B2E62">
 					<Properties>
 						<string name="Name">CreaturePacks</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX00000009478A61A4">
+					<Item class="ModuleScript" referent="RBX000000096B25C243">
 						<Properties>
 							<string name="Name">Pack02_Realms</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -458,7 +458,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000A2A00A668">
+					<Item class="ModuleScript" referent="RBX0000000AA8E62D17">
 						<Properties>
 							<string name="Name">Pack03_Cosmos</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -810,7 +810,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000B5C08555D">
+					<Item class="ModuleScript" referent="RBX0000000B821D1396">
 						<Properties>
 							<string name="Name">Pack04_WavesAndSkies</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1168,7 +1168,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000C1DE1F840">
+					<Item class="ModuleScript" referent="RBX0000000CCAA90DDB">
 						<Properties>
 							<string name="Name">Pack05_CyberAndRuins</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1547,7 +1547,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000D283536E0">
+					<Item class="ModuleScript" referent="RBX0000000DDF203DA3">
 						<Properties>
 							<string name="Name">Pack06_LunarAndVoid</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1928,7 +1928,7 @@ return PACK
 						</Properties>
 					</Item>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000ED7077957">
+				<Item class="ModuleScript" referent="RBX0000000E4F0B45CE">
 					<Properties>
 						<string name="Name">AudioConfig</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -1937,7 +1937,7 @@ return PACK
 	STEAL & SURVIVE 2027 — Sound effect & ambient music registry.
 
 	ZERO fake/stolen rbxassetid links!
-	All 13 original royalty-free .wav files are generated in `assets/audio/`.
+	All 24 original royalty-free .wav files are generated in `assets/audio/`.
 	Upload them inside Roblox Studio (Asset Manager -> Audio -> Bulk Import)
 	and paste your assigned numeric ID strings ("rbxassetid://123456789") below.
 	While AssetId is nil, SoundController skips playback silently with zero errors.
@@ -2177,7 +2177,7 @@ return table.freeze(SOUNDS)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000F08AC8129">
+				<Item class="ModuleScript" referent="RBX0000000FC76E3E63">
 					<Properties>
 						<string name="Name">Crafting</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2466,7 +2466,7 @@ return table.freeze(Crafting)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000104503450A">
+				<Item class="ModuleScript" referent="RBX00000010892707B2">
 					<Properties>
 						<string name="Name">Creatures</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3028,7 +3028,7 @@ return Creatures
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000114C676279">
+				<Item class="ModuleScript" referent="RBX0000001196B82BD4">
 					<Properties>
 						<string name="Name">Events</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3633,7 +3633,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000012980C5805">
+				<Item class="ModuleScript" referent="RBX00000012937FE1CF">
 					<Properties>
 						<string name="Name">Localization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4141,7 +4141,7 @@ return table.freeze(Localization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000013EDACD124">
+				<Item class="ModuleScript" referent="RBX00000013E6667FFE">
 					<Properties>
 						<string name="Name">Monetization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4437,7 +4437,7 @@ return table.freeze(Monetization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000145AAB4681">
+				<Item class="ModuleScript" referent="RBX00000014319DC0CE">
 					<Properties>
 						<string name="Name">Quests</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4843,7 +4843,7 @@ return table.freeze(Quests)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000015868D7C0B">
+				<Item class="ModuleScript" referent="RBX00000015083A0106">
 					<Properties>
 						<string name="Name">Rarities</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5093,7 +5093,7 @@ return table.freeze(Rarities)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000016B6623FA6">
+				<Item class="ModuleScript" referent="RBX00000016315B2F04">
 					<Properties>
 						<string name="Name">Seasons</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5200,7 +5200,7 @@ return table.freeze(Seasons)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000017D44060B6">
+				<Item class="ModuleScript" referent="RBX000000173B87B881">
 					<Properties>
 						<string name="Name">TutorialData</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5788,6 +5788,37 @@ local SYSTEMS: { SystemGuideEntry } = {
 		},
 		ColorRgb = { 255, 206, 58 },
 	},
+	{
+		Id = "multiplayer_safety",
+		Icon = "🛡",
+		Title = {
+			de = "Multiplayer, Freunde, Partys & Spielerschutz",
+			en = "Multiplayer, Friends, Parties & Player Protection",
+		},
+		Summary = {
+			de = "Bis zu 8 aktive Basen pro Server — server-autoritär, fair & ohne unmoderierten Chat!",
+			en = "Up to 8 active bases per server — server-authoritative, fair & Roblox-moderated!",
+		},
+		Bullets = {
+			{
+				de = "• Freund-Beitritt & Partys: Erstelle Gruppen bis 4 Spieler für gemeinsame Events & Serverwechsel.",
+				en = "• Friend Joining & Parties: Form squads of up to 4 players for shared events & server routing.",
+			},
+			{
+				de = "• Automatischer Basis-Schutz: Einzigartige Eigentümerschaft — kein doppelter Claim, saubere Freigabe beim Verlassen.",
+				en = "• Automatic Base Protection: Exclusive ownership — zero duplicate claims, clean release on disconnect.",
+			},
+			{
+				de = "• Speicher- & Anti-Cheat-Schutz: Session-Locking, Transaktions-IDs gegen Duplizierung & gestaffeltes Fair-Play-System.",
+				en = "• Save & Anti-Cheat Protection: Session locking, unique transaction IDs & proportional fair enforcement.",
+			},
+			{
+				de = "• Synchronisierte Live-Events: Deterministische Event-IDs verhindern doppelte Belohnungen auch bei Server-Neustart.",
+				en = "• Synchronized Live Events: Deterministic event IDs prevent duplicate rewards across servers.",
+			},
+		},
+		ColorRgb = { 98, 248, 214 },
+	},
 }
 
 local TutorialData = {
@@ -5837,7 +5868,7 @@ return table.freeze(TutorialData)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000183EF65201">
+				<Item class="ModuleScript" referent="RBX000000184E5105E7">
 					<Properties>
 						<string name="Name">Upgrades</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6217,7 +6248,7 @@ return table.freeze(Upgrades)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000199B38CA35">
+				<Item class="ModuleScript" referent="RBX000000198F8C1408">
 					<Properties>
 						<string name="Name">Worlds</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6626,11 +6657,11 @@ return table.freeze(Worlds)
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001AEF9CEFE8">
+			<Item class="Folder" referent="RBX0000001AD6D5CF37">
 				<Properties>
 					<string name="Name">Net</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001B86E20BFF">
+				<Item class="ModuleScript" referent="RBX0000001B3B6BAEE4">
 					<Properties>
 						<string name="Name">Remotes</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6702,6 +6733,11 @@ local EVENT_NAMES = {
 	-- v2.1.0-rc1 interactive tutorial replay & free career milestone rewards
 	RestartTutorial = "RestartTutorial",
 	ClaimMilestone = "ClaimMilestone",
+	-- v2.2.0-rc1 global infrastructure: dev-only health diagnostics, private parties & preset social pings
+	RequestServerHealth = "RequestServerHealth",
+	ServerHealthSnapshot = "ServerHealthSnapshot",
+	PartyAction = "PartyAction",
+	SocialPing = "SocialPing",
 }
 
 local Remotes = {
@@ -6758,11 +6794,11 @@ return Remotes
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001C9241FDE6">
+			<Item class="Folder" referent="RBX0000001C4F016634">
 				<Properties>
 					<string name="Name">Procedural</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001D1005863B">
+				<Item class="ModuleScript" referent="RBX0000001DF6041A96">
 					<Properties>
 						<string name="Name">CreatureModelBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8191,11 +8227,11 @@ return CreatureModelBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001EDB6975D4">
+			<Item class="Folder" referent="RBX0000001E1916D285">
 				<Properties>
 					<string name="Name">Util</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001F8040DF44">
+				<Item class="ModuleScript" referent="RBX0000001F5231840B">
 					<Properties>
 						<string name="Name">BudgetTracker</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8555,7 +8591,7 @@ return BudgetTracker
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000020913D3BDD">
+				<Item class="ModuleScript" referent="RBX00000020FC964ACC">
 					<Properties>
 						<string name="Name">EconomyCalc</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8899,7 +8935,7 @@ return EconomyCalc
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000021AF5B05E2">
+				<Item class="ModuleScript" referent="RBX00000021DF7155F4">
 					<Properties>
 						<string name="Name">MathUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9036,7 +9072,7 @@ return MathUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000022DD6C7ABC">
+				<Item class="ModuleScript" referent="RBX000000229D830824">
 					<Properties>
 						<string name="Name">ObjectPool</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9177,7 +9213,7 @@ return ObjectPool
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000237889637E">
+				<Item class="ModuleScript" referent="RBX00000023985E3921">
 					<Properties>
 						<string name="Name">Resilience</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9643,7 +9679,7 @@ return Resilience
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002400C3797A">
+				<Item class="ModuleScript" referent="RBX00000024A0C7AEE4">
 					<Properties>
 						<string name="Name">Sanitizer</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9754,11 +9790,11 @@ return Sanitizer
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000250D6BF19A">
+			<Item class="Folder" referent="RBX00000025279573CD">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000026D11ECB4F">
+				<Item class="ModuleScript" referent="RBX00000026D5A87AD3">
 					<Properties>
 						<string name="Name">Option</string>
 						<ProtectedString name="Source"><![CDATA[-- Option
@@ -10253,7 +10289,7 @@ return (Option :: any) :: {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000277B4D2A5E">
+				<Item class="ModuleScript" referent="RBX000000271C21840B">
 					<Properties>
 						<string name="Name">PID</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -10454,7 +10490,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002819263420">
+				<Item class="ModuleScript" referent="RBX00000028040654D4">
 					<Properties>
 						<string name="Name">Shake</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -10992,7 +11028,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000029AAB0E2B5">
+				<Item class="ModuleScript" referent="RBX00000029CE05BF6A">
 					<Properties>
 						<string name="Name">Signal</string>
 						<ProtectedString name="Source"><![CDATA[-- -----------------------------------------------------------------------------
@@ -11430,7 +11466,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002A56CB43FB">
+				<Item class="ModuleScript" referent="RBX0000002A8CF8E57A">
 					<Properties>
 						<string name="Name">spr</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -12274,7 +12310,7 @@ return table.freeze(spr)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002B81C94C22">
+				<Item class="ModuleScript" referent="RBX0000002BCA9A5D50">
 					<Properties>
 						<string name="Name">Spring</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -12377,7 +12413,7 @@ return Spring
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002C97A07C71">
+				<Item class="ModuleScript" referent="RBX0000002C995A9307">
 					<Properties>
 						<string name="Name">TableUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13321,7 +13357,7 @@ return TableUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002DF2DEA207">
+				<Item class="ModuleScript" referent="RBX0000002DF73F46FC">
 					<Properties>
 						<string name="Name">TaskQueue</string>
 						<ProtectedString name="Source"><![CDATA[-- TaskQueue
@@ -13424,7 +13460,7 @@ return TaskQueue
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002E38BBA9B8">
+				<Item class="ModuleScript" referent="RBX0000002E6D850C61">
 					<Properties>
 						<string name="Name">Trove</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -14218,7 +14254,7 @@ return {
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBX0000002F9ECD24F3">
+			<Item class="ModuleScript" referent="RBX0000002FD97990F8">
 				<Properties>
 					<string name="Name">Constants</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -14231,7 +14267,7 @@ return {
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "2.1.0-rc1",
+	GAME_VERSION = "2.2.0-rc1",
 	DATA_SCHEMA_VERSION = 4,
 
 	-- RC4+ Visual Stability Defaults: clean, flicker-free baseline for Studio QA (re-enable individually later)
@@ -14244,6 +14280,13 @@ local Constants = {
 	DEFAULT_TUTORIAL_ARROW_ENABLED = true,
 	TUTORIAL_GRADUATE_NAMETAG = "rift_graduate",
 	DATASTORE_NAME = "StealAndSurvive2027_PlayerData_v1", -- preserved key prefix for seamless v1->v2->v3->v4 migration!
+	DATASTORE_STUDIO_NAME = "StealAndSurvive2027_StudioDev_v1", -- isolated Studio QA namespace (never pollutes live prod!)
+	MAX_CURRENCY_BALANCE = 1_000_000_000_000, -- 1T anti-overflow ceiling
+	MAX_PARTY_SIZE = 4,
+	FRIEND_BONUS_REJOIN_COOLDOWN_SECONDS = 30,
+	SERVER_HEARTBEAT_TTL_SECONDS = 65,
+	SERVER_HEARTBEAT_INTERVAL_SECONDS = 25,
+	RAID_MAX_CONCURRENT_PER_VICTIM = 1,
 	LEADERBOARD_STORE_ENERGY = "StealAndSurvive2027_LB_Energy_v1",
 	LEADERBOARD_STORE_PRESTIGE = "StealAndSurvive2027_LB_Prestige_v1",
 	LEADERBOARD_STORE_SEASON = "StealAndSurvive2027_LB_Season_v2",
@@ -14402,7 +14445,7 @@ return table.freeze(Constants)
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX0000003075B4B26F">
+			<Item class="ModuleScript" referent="RBX000000301A48EC1A">
 				<Properties>
 					<string name="Name">Types</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -14754,11 +14797,11 @@ return {}
 				</Properties>
 			</Item>
 		</Item>
-		<Item class="Folder" referent="RBX000000319430D5AE">
+		<Item class="Folder" referent="RBX000000310B1ED635">
 			<Properties>
 				<string name="Name">UI</string>
 			</Properties>
-			<Item class="ModuleScript" referent="RBX00000032A3A7FD8E">
+			<Item class="ModuleScript" referent="RBX000000329592903A">
 				<Properties>
 					<string name="Name">Components</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -15051,7 +15094,7 @@ return Components
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX00000033A589DA48">
+			<Item class="ModuleScript" referent="RBX0000003376217D71">
 				<Properties>
 					<string name="Name">Theme</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -15115,12 +15158,12 @@ return table.freeze(Theme)
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerScriptService" referent="RBX000000342CA4C7C1">
+	<Item class="ServerScriptService" referent="RBX0000003445FEF82F">
 		<Properties>
 			<string name="Name">ServerScriptService</string>
 			<bool name="LoadStringEnabled">false</bool>
 		</Properties>
-		<Item class="Script" referent="RBX000000357F2DEB55">
+		<Item class="Script" referent="RBX0000003562D92962">
 			<Properties>
 				<string name="Name">Server</string>
 				<ProtectedString name="Source"><![CDATA[--!strict
@@ -15171,6 +15214,9 @@ local RaidService = require(Services:WaitForChild("RaidService"))
 local EventService = require(Services:WaitForChild("EventService"))
 local MonetizationService = require(Services:WaitForChild("MonetizationService"))
 local QuestService = require(Services:WaitForChild("QuestService"))
+local EconomyLedgerService = require(Services:WaitForChild("EconomyLedgerService"))
+local SocialService = require(Services:WaitForChild("SocialService"))
+local ServerHealthService = require(Services:WaitForChild("ServerHealthService"))
 
 local WEATHER_CYCLE = { "ClearAurora", "SunbeamHaze", "AuroraSnow", "PrismSpores", "Starfall" }
 local activeWeather = "ClearAurora"
@@ -15824,6 +15870,7 @@ end)
 bindRemote(Remotes.Names.ActivateShield, function(player: Player)
 	local ok, msg = BaseService.ActivateManualShield(player)
 	if ok then
+		RaidService.AbortRaidsAgainstVictim(player.UserId, "Dome Shield activated — heist aborted!")
 		QuestService.CompleteTutorialStep(player, 5)
 	end
 	sendToast(
@@ -16562,6 +16609,7 @@ local function onPlayerAdded(player: Player)
 			else 0}, New={tostring(isBrandNew)}, Backend={DataService.GetBackendMode()})`
 	)
 
+	SocialService.OnPlayerJoined(player)
 	pushStateToUser(player.UserId)
 
 	if offlineGain > 0 then
@@ -16589,6 +16637,7 @@ local function onPlayerRemoving(player: Player)
 	dashBoostUntil[uid] = nil
 	lastDuelAt[uid] = nil
 	lastVoidRescueAt[uid] = nil
+	SocialService.CleanupPlayer(uid)
 	RaidService.CleanupPlayer(uid)
 	CreatureService.CleanupPlayer(uid)
 	BaseService.ReleasePlot(uid)
@@ -16719,6 +16768,121 @@ task.spawn(function()
 	end
 end)
 
+-- v2.2.0-rc1: Initialize SocialService, ServerHealthService & guarded infrastructure remotes
+bootStep("SocialService.Init", function()
+	SocialService.Init({
+		OnToast = function(uid, title, body, kind)
+			sendToast(uid, title, body, kind)
+		end,
+		OnFriendJoinNotice = function(uid, friendName, pct)
+			sendToast(uid, "🤝 Freund beigetreten!", `{friendName} spielt mit dir! (+{pct}% Bonus)`, "gold")
+		end,
+	})
+end)
+
+bootStep("ServerHealthService.Init", function()
+	ServerHealthService.Init({
+		GetActiveBaseCount = BaseService.GetActiveBaseCount,
+		GetActiveCreatureCount = function()
+			local n = 0
+			for _ in pairs(CreatureService.GetWildSpawns()) do
+				n += 1
+			end
+			return n
+		end,
+		GetPendingTxCount = EconomyLedgerService.GetPendingCount,
+		GetFailedSaveCount = DataService.GetFailedSaveCount,
+		GetEmergencySnapshotCount = DataService.GetEmergencySnapshotCount,
+		GetRemoteVolume = SecurityService.GetRemoteVolume,
+		GetCrossServerFailures = CrossServerService.GetCrossServerFailureCount,
+		GetActivePartyCount = SocialService.GetPartyCount,
+		GetActiveEventId = function()
+			local ev = EventService.GetActiveEvent()
+			return if ev then ev.Id else nil
+		end,
+		GetDataBackendMode = DataService.GetBackendMode,
+		GetCrossServerBackendMode = CrossServerService.GetBackendMode,
+	})
+end)
+
+-- Dev-only Server Health Diagnostics remote (strictly creator/Studio gated — zero PII/secrets!)
+bindRemote(Remotes.Names.RequestServerHealth, function(player: Player)
+	if not ServerHealthService.IsAuthorizedDeveloper(player) then
+		SecurityService.RecordStrike(player, player.UserId, "Unauthorized RequestServerHealth attempt", 1)
+		return
+	end
+	local snap = ServerHealthService.CollectSnapshot()
+	Remotes.GetServerEvent(Remotes.Names.ServerHealthSnapshot):FireClient(player, snap)
+end)
+
+-- Safe private party actions (create / join / leave / prep_travel)
+bindRemote(Remotes.Names.PartyAction, function(player: Player, rawAction: any, rawArg: any)
+	local act = Sanitizer.ExpectEnum(rawAction, { "create", "join", "leave", "prep_travel" })
+	if not act then
+		return
+	end
+	if act == "create" then
+		local ok, msg = SocialService.CreateParty(player)
+		sendToast(player.UserId, "👥 Party", msg, if ok then "success" else "warning")
+	elseif act == "join" then
+		local code = Sanitizer.ExpectString(rawArg, 48, 3)
+		if not code then
+			return
+		end
+		local ok, msg = SocialService.JoinParty(player, code)
+		sendToast(player.UserId, "👥 Party", msg, if ok then "success" else "warning")
+	elseif act == "leave" then
+		local ok, msg = SocialService.LeaveParty(player.UserId)
+		sendToast(player.UserId, "👥 Party", msg, if ok then "info" else "warning")
+	elseif act == "prep_travel" then
+		local worldId = Sanitizer.ExpectString(rawArg, 40, 2) or "nexus_prime"
+		local ok, _, msg = SocialService.PreparePartyWorldTravel(player.UserId, worldId)
+		sendToast(player.UserId, "🌍 Party Travel", msg, if ok then "success" else "warning")
+	end
+end)
+
+-- Preset social interaction pings (ZERO unmoderated custom free-text chat!)
+bindRemote(Remotes.Names.SocialPing, function(player: Player, rawKind: any, rawTargetUid: any)
+	local kind = Sanitizer.ExpectEnum(rawKind, { "wave", "gg", "help_boss", "visit_base", "nice_creature" })
+	if not kind then
+		return
+	end
+	local targetUid: number? = nil
+	if rawTargetUid ~= nil then
+		targetUid = Sanitizer.ExpectNumber(rawTargetUid, 1, 9_999_999_999)
+	end
+	local ok, msg = SocialService.SendPresetPing(player, kind, targetUid)
+	if not ok then
+		sendToast(player.UserId, "Social Ping", msg, "info")
+	end
+end)
+
+-- Periodic server heartbeat publication into TTL-bounded discovery directory
+task.spawn(function()
+	while true do
+		local plist = Players:GetPlayers()
+		local uids: { number } = {}
+		for _, p in ipairs(plist) do
+			table.insert(uids, p.UserId)
+		end
+		local snap = ServerHealthService.CollectSnapshot()
+		local jobId = if type((game :: any).JobId) == "string" and #(game :: any).JobId > 0
+			then (game :: any).JobId
+			else "local_studio"
+		CrossServerService.PublishServerHeartbeat(
+			jobId,
+			"eu-central",
+			#plist,
+			Constants.MAX_PLAYERS_PER_SERVER,
+			if snap.ActiveEventId ~= "none" then snap.ActiveEventId else nil,
+			uids,
+			snap.Grade,
+			false
+		)
+		task.wait(Constants.SERVER_HEARTBEAT_INTERVAL_SECONDS)
+	end
+end)
+
 -- 6. Graceful Server Shutdown Persistence (Flush sharded community deltas + all profiles!)
 game:BindToClose(function()
 	print("[SS27 Server] BindToClose: flushing cross-server deltas & all active player profiles...")
@@ -16729,17 +16893,18 @@ game:BindToClose(function()
 end)
 
 local totalBootMs = math.floor((os.clock() - bootStartedAt) * 1000 + 0.5)
+ServerHealthService.MarkInitialized(totalBootMs, #bootFailedSteps)
 print(
 	`[SS27 Server] {Constants.GAME_NAME} v{Constants.GAME_VERSION} is LIVE and ready in {totalBootMs} ms (Data={DataService.GetBackendMode()}, CrossServer={CrossServerService.GetHealth().Backend}, Plots={#WorldBuilder.GetPlotAnchors()}, FailedSteps={#bootFailedSteps})!`
 )
 ]]></ProtectedString>
 				<bool name="Disabled">false</bool>
 			</Properties>
-			<Item class="Folder" referent="RBX000000366BB285C7">
+			<Item class="Folder" referent="RBX00000036D5D6D5F6">
 				<Properties>
 					<string name="Name">Services</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX000000372D5A2607">
+				<Item class="ModuleScript" referent="RBX00000037DF2AD862">
 					<Properties>
 						<string name="Name">AnalyticsServiceWrapper</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -16901,7 +17066,7 @@ return AnalyticsWrapper
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000380E55E628">
+				<Item class="ModuleScript" referent="RBX0000003833501A13">
 					<Properties>
 						<string name="Name">AuditLogService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -17066,7 +17231,7 @@ return AuditLogService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003941563A0C">
+				<Item class="ModuleScript" referent="RBX00000039737144CF">
 					<Properties>
 						<string name="Name">BaseService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18114,11 +18279,69 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 	BaseService.RefreshDeployedCreatures(ownerUserId)
 end
 
+local claimingUsers: { [number]: boolean } = {}
+local overflowUsers: { [number]: boolean } = {}
+
+function BaseService.GetActiveBaseCount(): number
+	local count = 0
+	for _ in pairs(basesByOwner) do
+		count += 1
+	end
+	return count
+end
+
+function BaseService.HasAvailablePlot(): boolean
+	return BaseService.GetActiveBaseCount() < #WorldBuilder.GetPlotAnchors()
+end
+
+function BaseService.GetOverflowCount(): number
+	local count = 0
+	for _ in pairs(overflowUsers) do
+		count += 1
+	end
+	return count
+end
+
+function BaseService.IsOverflowVisitor(userId: number): boolean
+	return overflowUsers[userId] == true
+end
+
+--- Verifies strict 1:1 bijection between basesByOwner and ownerByPlot (zero duplicate ownership!).
+function BaseService.VerifyPlotIntegrity(): (boolean, string?)
+	local seenPlots: { [number]: number } = {}
+	for uid, rt in pairs(basesByOwner) do
+		if rt.OwnerUserId ~= uid then
+			return false, `Owner mismatch on plot {rt.PlotIndex}`
+		end
+		if seenPlots[rt.PlotIndex] ~= nil then
+			return false, `Duplicate plot claim detected on plot {rt.PlotIndex}`
+		end
+		seenPlots[rt.PlotIndex] = uid
+		if ownerByPlot[rt.PlotIndex] ~= uid then
+			return false, `Reverse index mismatch on plot {rt.PlotIndex}`
+		end
+	end
+	for plotIdx, uid in pairs(ownerByPlot) do
+		local rt = basesByOwner[uid]
+		if not rt or rt.PlotIndex ~= plotIdx then
+			return false, `Orphaned ownerByPlot entry at plot {plotIdx}`
+		end
+	end
+	return true, nil
+end
+
 function BaseService.AssignPlot(player: Player): BaseRuntime?
-	local existing = basesByOwner[player.UserId]
+	local uid = player.UserId
+	local existing = basesByOwner[uid]
 	if existing then
+		overflowUsers[uid] = nil
 		return existing
 	end
+	-- Atomic claim guard prevents concurrent double-claim race conditions during rapid join/rejoin
+	if claimingUsers[uid] then
+		return nil
+	end
+	claimingUsers[uid] = true
 
 	local anchors = WorldBuilder.GetPlotAnchors()
 	local chosenAnchor: WorldBuilder.PlotAnchor? = nil
@@ -18129,12 +18352,17 @@ function BaseService.AssignPlot(player: Player): BaseRuntime?
 		end
 	end
 	if not chosenAnchor then
+		claimingUsers[uid] = nil
+		overflowUsers[uid] = true
+		warn(
+			`[BaseService] All {#anchors} base plots occupied — UserId={uid} placed in safe Lobby Visitor overflow mode.`
+		)
 		return nil
 	end
 
 	local now = nowFn()
 	local rt: BaseRuntime = {
-		OwnerUserId = player.UserId,
+		OwnerUserId = uid,
 		OwnerName = player.DisplayName or player.Name,
 		PlotIndex = chosenAnchor.Index,
 		Anchor = chosenAnchor,
@@ -18153,13 +18381,18 @@ function BaseService.AssignPlot(player: Player): BaseRuntime?
 		LastBellRingAt = 0,
 	}
 
-	basesByOwner[player.UserId] = rt
-	ownerByPlot[chosenAnchor.Index] = player.UserId
-	BaseService.RebuildBaseVisual(player.UserId)
+	-- Reserve BOTH maps BEFORE rebuilding 3D geometry so yields can never interleave another claim!
+	basesByOwner[uid] = rt
+	ownerByPlot[chosenAnchor.Index] = uid
+	overflowUsers[uid] = nil
+	claimingUsers[uid] = nil
+	BaseService.RebuildBaseVisual(uid)
 	return rt
 end
 
 function BaseService.ReleasePlot(userId: number)
+	claimingUsers[userId] = nil
+	overflowUsers[userId] = nil
 	local rt = basesByOwner[userId]
 	if not rt then
 		return
@@ -18517,7 +18750,7 @@ return BaseService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003AF3E9ECCF">
+				<Item class="ModuleScript" referent="RBX0000003AC073FD56">
 					<Properties>
 						<string name="Name">ClanService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18784,7 +19017,7 @@ return ClanService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003BFD90E577">
+				<Item class="ModuleScript" referent="RBX0000003B66E58E92">
 					<Properties>
 						<string name="Name">CraftingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18925,7 +19158,7 @@ return CraftingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003C6ABD8C0B">
+				<Item class="ModuleScript" referent="RBX0000003CA52443B0">
 					<Properties>
 						<string name="Name">CreatureService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -19913,7 +20146,7 @@ return CreatureService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003D37154371">
+				<Item class="ModuleScript" referent="RBX0000003D11E7FA33">
 					<Properties>
 						<string name="Name">CrossServerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -19938,6 +20171,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
 local Resilience = require(Shared:WaitForChild("Util"):WaitForChild("Resilience"))
 local BudgetTracker = require(Shared:WaitForChild("Util"):WaitForChild("BudgetTracker"))
 
@@ -20939,11 +21173,195 @@ CrossServerService.Topics = table.freeze({
 	GLOBAL_EVENT = TOPIC_GLOBAL_EVENT,
 })
 
+-- ============================================================================
+-- v2.2.0-rc1: Multi-Server Discovery, Heartbeat Registry & Latency/Region Routing
+-- (TTL-bounded MemoryStore/loopback directory — degrades gracefully under failure!)
+-- ============================================================================
+export type ServerDirectoryEntry = {
+	ServerId: string,
+	Region: string,
+	PlayerCount: number,
+	MaxPlayers: number,
+	ActiveEventId: string?,
+	FriendUserIds: { number },
+	HealthGrade: string,
+	LastHeartbeatAt: number,
+	ExpiresAt: number,
+	IsReserved: boolean,
+}
+
+local serverDirectory: { [string]: ServerDirectoryEntry } = {}
+local crossServerFailureCount = 0
+
+function CrossServerService.GetBackendMode(): string
+	return if useMemoryBackend then "MemoryFallback" else "RobloxCloud"
+end
+
+function CrossServerService.GetCrossServerFailureCount(): number
+	return crossServerFailureCount
+end
+
+function CrossServerService.RecordCrossServerFailure(reason: string)
+	crossServerFailureCount += 1
+	AuditLogService.Record("CROSS_SERVER", "WARN", "TRANSPORT_FAILURE", 0, reason)
+end
+
+function CrossServerService.ResetServerDirectoryForTesting()
+	table.clear(serverDirectory)
+	crossServerFailureCount = 0
+end
+
+function CrossServerService.PublishServerHeartbeat(
+	serverId: string,
+	region: string,
+	playerCount: number,
+	maxPlayers: number,
+	activeEventId: string?,
+	playerUserIds: { number }?,
+	healthGrade: string?,
+	isReserved: boolean?,
+	ttlSeconds: number?
+): (boolean, string?)
+	if type(serverId) ~= "string" or #serverId == 0 then
+		return false, "Invalid serverId"
+	end
+	if type(playerCount) ~= "number" or playerCount < 0 then
+		return false, "Invalid playerCount"
+	end
+	local cap = math.max(1, math.floor(maxPlayers or Constants.MAX_PLAYERS_PER_SERVER))
+	local ttl = math.clamp(ttlSeconds or Constants.SERVER_HEARTBEAT_TTL_SECONDS, 10, 300)
+	local now = nowFn()
+	local ids: { number } = {}
+	if type(playerUserIds) == "table" then
+		for i = 1, math.min(#playerUserIds, cap) do
+			local uid = playerUserIds[i]
+			if type(uid) == "number" then
+				table.insert(ids, uid)
+			end
+		end
+	end
+	serverDirectory[serverId] = {
+		ServerId = serverId,
+		Region = if type(region) == "string" and #region > 0 then region else "eu-central",
+		PlayerCount = math.floor(playerCount),
+		MaxPlayers = cap,
+		ActiveEventId = activeEventId,
+		FriendUserIds = ids,
+		HealthGrade = healthGrade or "HEALTHY",
+		LastHeartbeatAt = now,
+		ExpiresAt = now + ttl,
+		IsReserved = isReserved == true,
+	}
+	return true, nil
+end
+
+function CrossServerService.PruneExpiredServers(): number
+	local now = nowFn()
+	local removed = 0
+	for sid, entry in pairs(serverDirectory) do
+		if now >= entry.ExpiresAt then
+			serverDirectory[sid] = nil
+			removed += 1
+		end
+	end
+	return removed
+end
+
+function CrossServerService.GetActiveServers(includeReserved: boolean?): { ServerDirectoryEntry }
+	CrossServerService.PruneExpiredServers()
+	local out: { ServerDirectoryEntry } = {}
+	for _, entry in pairs(serverDirectory) do
+		if includeReserved == true or not entry.IsReserved then
+			table.insert(out, entry)
+		end
+	end
+	table.sort(out, function(a, b)
+		return a.ServerId < b.ServerId
+	end)
+	return out
+end
+
+function CrossServerService.GetGlobalPopulationEstimate(): { Servers: number, Players: number, Capacity: number }
+	local servers = CrossServerService.GetActiveServers(true)
+	local totalPlayers = 0
+	local totalCap = 0
+	for _, s in ipairs(servers) do
+		totalPlayers += s.PlayerCount
+		totalCap += s.MaxPlayers
+	end
+	return {
+		Servers = #servers,
+		Players = totalPlayers,
+		Capacity = totalCap,
+	}
+end
+
+--- Finds an active non-reserved server containing a specific Roblox friend with open room.
+function CrossServerService.FindFriendServer(friendUserId: number, partySize: number?): ServerDirectoryEntry?
+	local need = math.max(1, math.floor(partySize or 1))
+	local servers = CrossServerService.GetActiveServers(false)
+	for _, s in ipairs(servers) do
+		if s.HealthGrade ~= "CRITICAL" and (s.MaxPlayers - s.PlayerCount) >= need then
+			for _, uid in ipairs(s.FriendUserIds) do
+				if uid == friendUserId then
+					return s
+				end
+			end
+		end
+	end
+	return nil
+end
+
+--- Latency/region-aware server selector targeting 50–85% fill (social feel without overflowing 8 bases!).
+function CrossServerService.RecommendBestServerForJoin(
+	preferredRegion: string,
+	partySize: number?,
+	friendUserIds: { number }?
+): ServerDirectoryEntry?
+	local need = math.max(1, math.floor(partySize or 1))
+	local servers = CrossServerService.GetActiveServers(false)
+	local friendSet: { [number]: boolean } = {}
+	if type(friendUserIds) == "table" then
+		for _, uid in ipairs(friendUserIds) do
+			friendSet[uid] = true
+		end
+	end
+
+	local best: ServerDirectoryEntry? = nil
+	local bestScore = -1e9
+	for _, s in ipairs(servers) do
+		local freeSlots = s.MaxPlayers - s.PlayerCount
+		if freeSlots >= need and s.HealthGrade ~= "CRITICAL" then
+			local score = 0
+			if s.Region == preferredRegion then
+				score += 100
+			end
+			if s.HealthGrade == "HEALTHY" then
+				score += 40
+			end
+			-- Prefer lively servers (ideal 4..6 of 8 after join) over empty ones
+			local postFill = (s.PlayerCount + need) / s.MaxPlayers
+			score += (1 - math.abs(postFill - 0.75)) * 30
+			-- Strong bonus for joining servers with friends present
+			for _, uid in ipairs(s.FriendUserIds) do
+				if friendSet[uid] then
+					score += 65
+				end
+			end
+			if score > bestScore then
+				bestScore = score
+				best = s
+			end
+		end
+	end
+	return best
+end
+
 return CrossServerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003ED5448B22">
+				<Item class="ModuleScript" referent="RBX0000003EFE0E5796">
 					<Properties>
 						<string name="Name">DataService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21279,16 +21697,21 @@ function DataService.Init(forceMemoryMode: boolean?)
 	if psModule and psModule:IsA("ModuleScript") then
 		local ok, modOrErr = pcall(require, psModule)
 		if ok and type(modOrErr) == "table" and type(modOrErr.New) == "function" then
+			local targetStoreName = DataService.ResolveDataStoreName()
 			local createOk, storeOrErr = pcall(function()
-				return modOrErr.New(Constants.DATASTORE_NAME, DataService.CreateDefaultProfile())
+				return modOrErr.New(targetStoreName, DataService.CreateDefaultProfile())
 			end)
 			if createOk and storeOrErr then
 				profileStoreInstance = storeOrErr
 				useMemoryFallback = false
 				if RunService:IsStudio() then
-					print("[DataService] Initialized with ProfileStore (Studio Mock/Live auto-handled).")
+					print(
+						`[DataService] Initialized with ProfileStore Studio-isolated store '{targetStoreName}'.`
+					)
 				else
-					print("[DataService] Initialized with live ProfileStore session locking.")
+					print(
+						`[DataService] Initialized with live ProfileStore session locking ('{targetStoreName}').`
+					)
 				end
 				return
 			else
@@ -21320,11 +21743,42 @@ end
 
 local emergencySnapshots: { [number]: { SavedAt: number, Reason: string?, Data: Types.PlayerProfileData } } =
 	{}
+local failedSaveLog: { { Time: number, UserId: number, Reason: string, Recovered: boolean } } = {}
+local sessionEpochs: { [number]: number } = {}
+local faultInjectMode: string? = nil -- nil | "THROTTLE" | "TIMEOUT" | "UNAVAILABLE"
+
+--- Separates Roblox Studio test saves from live Production saves so QA never pollutes real players!
+function DataService.ResolveDataStoreName(isStudioOverride: boolean?): string
+	local isStudio = if isStudioOverride ~= nil
+		then isStudioOverride
+		else (pcall(function()
+			return RunService:IsStudio()
+		end) and RunService:IsStudio())
+	if isStudio then
+		return Constants.DATASTORE_STUDIO_NAME
+	end
+	return Constants.DATASTORE_NAME
+end
+
+local function recordFailedSave(userId: number, reason: string)
+	table.insert(failedSaveLog, {
+		Time = os.time(),
+		UserId = userId,
+		Reason = reason,
+		Recovered = false,
+	})
+	if #failedSaveLog > 200 then
+		table.remove(failedSaveLog, 1)
+	end
+end
 
 function DataService.ResetMemoryBackendForTesting()
 	table.clear(activeProfiles)
 	table.clear(memoryBackend)
 	table.clear(emergencySnapshots)
+	table.clear(failedSaveLog)
+	table.clear(sessionEpochs)
+	faultInjectMode = nil
 	guidCounter = 0
 	serverSessionTag = DataService.GenerateUniqueId("srv")
 end
@@ -21421,6 +21875,7 @@ local function loadWithMemoryBackend(
 					return true
 				end)
 				if not ok then
+					recordFailedSave(userId, faultInjectMode or "breaker/fault")
 					AuditLogService.Record("DATA", "WARN", "SAVE_FAILED", userId, "breaker/fault")
 				end
 				return ok
@@ -21715,6 +22170,237 @@ function DataService.ResetBreakerForTesting()
 	dsBreaker:Reset()
 	faultInjectLoadFail = false
 	faultInjectSaveFail = false
+	faultInjectMode = nil
+end
+
+--- Extended failure simulator ("THROTTLE" | "TIMEOUT" | "UNAVAILABLE" | nil) for disaster-recovery testing.
+function DataService.SetFailureModeForTesting(mode: string?)
+	faultInjectMode = mode
+	if mode == "UNAVAILABLE" or mode == "TIMEOUT" then
+		faultInjectLoadFail = true
+		faultInjectSaveFail = true
+	elseif mode == "THROTTLE" then
+		faultInjectSaveFail = true
+		faultInjectLoadFail = false
+	else
+		faultInjectLoadFail = false
+		faultInjectSaveFail = false
+	end
+end
+
+function DataService.GetFailureMode(): string?
+	return faultInjectMode
+end
+
+--- Records a failed save into the bounded diagnostic buffer (used for ops dashboards & recovery).
+function DataService.RecordFailedSaveDiagnostic(userId: number, reason: string)
+	recordFailedSave(userId, reason)
+end
+
+function DataService.GetFailedSaveLog(): { { Time: number, UserId: number, Reason: string, Recovered: boolean } }
+	return failedSaveLog
+end
+
+function DataService.GetFailedSaveCount(): number
+	local n = 0
+	for _, entry in ipairs(failedSaveLog) do
+		if not entry.Recovered then
+			n += 1
+		end
+	end
+	return n
+end
+
+function DataService.GetEmergencySnapshotCount(): number
+	local n = 0
+	for _ in pairs(emergencySnapshots) do
+		n += 1
+	end
+	return n
+end
+
+--- Deterministic FNV-1a-style integrity checksum across core progression fields (detects silent corruption!).
+function DataService.ComputeProfileChecksum(data: any): string
+	if type(data) ~= "table" then
+		return "INVALID"
+	end
+	local payload = table.concat({
+		tostring(math.floor(tonumber(data.SchemaVersion) or 0)),
+		tostring(math.floor(tonumber(data.Energy) or 0)),
+		tostring(math.floor(tonumber(data.Shards) or 0)),
+		tostring(math.floor(tonumber(data.CosmeticPrisms) or 0)),
+		tostring(math.floor(tonumber(data.VaultEnergy) or 0)),
+		tostring(math.floor(tonumber(data.Prestige) or 0)),
+		tostring(if type(data.Creatures) == "table" then #data.Creatures else -1),
+	}, "|")
+	local hash = 2166136261
+	for i = 1, #payload do
+		hash = bit32.bxor(hash, string.byte(payload, i))
+		hash = (hash * 16777619) % 4294967296
+	end
+	return string.format("%08x", hash)
+end
+
+--- Validates a profile table for corruption (NaN, ±Inf, negative balances, missing subtables) and repairs safely.
+function DataService.ValidateAndRepairProfile(raw: any): (boolean, { string }, Types.PlayerProfileData)
+	local issues: { string } = {}
+	if type(raw) ~= "table" then
+		table.insert(issues, "Root profile was not a table; reconstructed defaults safely.")
+		return false, issues, DataService.CreateDefaultProfile()
+	end
+	local copy: any = deepCopy(raw)
+	local numericFields = { "Energy", "Shards", "CosmeticPrisms", "VaultEnergy", "Prestige" }
+	for _, field in ipairs(numericFields) do
+		local v = copy[field]
+		if type(v) ~= "number" or v ~= v or v == math.huge or v == -math.huge then
+			table.insert(issues, `Corrupt non-finite field '{field}' reset to 0.`)
+			copy[field] = 0
+		elseif v < 0 then
+			table.insert(issues, `Negative field '{field}' clamped to 0.`)
+			copy[field] = 0
+		elseif v > Constants.MAX_CURRENCY_BALANCE then
+			table.insert(issues, `Overflow field '{field}' clamped to ceiling.`)
+			copy[field] = Constants.MAX_CURRENCY_BALANCE
+		end
+	end
+	if type(copy.Creatures) ~= "table" then
+		table.insert(issues, "Missing/invalid Creatures table repaired.")
+		copy.Creatures = {}
+	end
+	if type(copy.Upgrades) ~= "table" then
+		table.insert(issues, "Missing/invalid Upgrades table repaired.")
+		copy.Upgrades = DataService.CreateDefaultProfile().Upgrades
+	end
+	if type(copy.Stats) ~= "table" then
+		table.insert(issues, "Missing/invalid Stats table repaired.")
+		copy.Stats = DataService.CreateDefaultProfile().Stats
+	end
+	if type(copy.SchemaVersion) ~= "number" or copy.SchemaVersion < 1 then
+		table.insert(issues, "Missing/invalid SchemaVersion normalized.")
+		copy.SchemaVersion = Constants.DATA_SCHEMA_VERSION
+	end
+	return #issues == 0, issues, copy :: Types.PlayerProfileData
+end
+
+--- Stale-session fencing: increments monotonic epoch on each load & validates active writer ownership.
+function DataService.BumpSessionEpoch(userId: number): number
+	local nextEpoch = (sessionEpochs[userId] or 0) + 1
+	sessionEpochs[userId] = nextEpoch
+	return nextEpoch
+end
+
+function DataService.GetSessionEpoch(userId: number): number
+	return sessionEpochs[userId] or 0
+end
+
+function DataService.IsSessionFencedValid(userId: number, sessionId: string): boolean
+	local handle = activeProfiles[userId]
+	if not handle or not handle:IsActive() then
+		return false
+	end
+	return handle.SessionId == sessionId
+end
+
+--- Saves only if the provided sessionId still owns the live session lock (blocks stale overwrites!).
+function DataService.FencedSave(userId: number, expectedSessionId: string): (boolean, string?)
+	if not DataService.IsSessionFencedValid(userId, expectedSessionId) then
+		AuditLogService.Record("DATA", "WARN", "STALE_SESSION_WRITE_BLOCKED", userId, expectedSessionId)
+		return false, "Stale session fenced — write rejected to protect newer session"
+	end
+	local handle = activeProfiles[userId]
+	if not handle then
+		return false, "No active profile"
+	end
+	local ok = handle:Save()
+	if not ok then
+		recordFailedSave(userId, faultInjectMode or "SAVE_FAILED")
+		return false, `Save failed ({faultInjectMode or "SAVE_FAILED"})`
+	end
+	return true, nil
+end
+
+export type ProfileBackupSnapshot = {
+	UserId: number,
+	SchemaVersion: number,
+	CreatedAt: number,
+	Checksum: string,
+	StoreNamespace: string,
+	Data: Types.PlayerProfileData,
+}
+
+--- Exports a checksum-verified snapshot of an active or memory-stored profile for rollback/recovery.
+function DataService.CreateBackupSnapshot(userId: number): (ProfileBackupSnapshot?, string?)
+	local data = DataService.GetData(userId)
+	if not data then
+		local rec = memoryBackend[`Player_{userId}`]
+		if rec and type(rec.Data) == "table" then
+			data = rec.Data
+		end
+	end
+	if not data then
+		return nil, "Profile not found for backup"
+	end
+	local cloned = deepCopy(data)
+	return {
+		UserId = userId,
+		SchemaVersion = tonumber(cloned.SchemaVersion) or Constants.DATA_SCHEMA_VERSION,
+		CreatedAt = os.time(),
+		Checksum = DataService.ComputeProfileChecksum(cloned),
+		StoreNamespace = DataService.ResolveDataStoreName(),
+		Data = cloned,
+	}, nil
+end
+
+--- Restores a backup snapshot ONLY if its integrity checksum matches and data passes corruption checks!
+function DataService.RestoreBackupSnapshot(
+	userId: number,
+	snapshot: ProfileBackupSnapshot
+): (boolean, string)
+	if type(snapshot) ~= "table" or snapshot.UserId ~= userId or type(snapshot.Data) ~= "table" then
+		return false, "Invalid backup snapshot or UserId mismatch"
+	end
+	local computed = DataService.ComputeProfileChecksum(snapshot.Data)
+	if computed ~= snapshot.Checksum then
+		AuditLogService.Record(
+			"DATA",
+			"CRITICAL",
+			"BACKUP_CHECKSUM_MISMATCH",
+			userId,
+			`expected={snapshot.Checksum} got={computed}`
+		)
+		return false, "Backup checksum mismatch — restore aborted to prevent corruption!"
+	end
+	local isClean, issues, repaired = DataService.ValidateAndRepairProfile(snapshot.Data)
+	local handle = activeProfiles[userId]
+	if handle and handle:IsActive() then
+		handle.Data = deepCopy(repaired)
+	end
+	memoryBackend[`Player_{userId}`] = {
+		Data = deepCopy(repaired),
+		LockOwner = if handle and handle:IsActive() then serverSessionTag else nil,
+		SavedAt = os.time(),
+	}
+	AuditLogService.Record(
+		"DATA",
+		"INFO",
+		"BACKUP_RESTORED",
+		userId,
+		`checksum={computed} clean={tostring(isClean)} repairs={#issues}`
+	)
+	return true, `Backup restored safely (checksum {computed}).`
+end
+
+--- Inspects whether a player's persisted memory record remained untouched after a transient load failure.
+function DataService.HasPersistedMemoryRecord(userId: number): boolean
+	return memoryBackend[`Player_{userId}`] ~= nil
+end
+
+function DataService.PeekPersistedMemoryEnergyForTesting(userId: number): number?
+	local rec = memoryBackend[`Player_{userId}`]
+	if rec and type(rec.Data) == "table" then
+		return tonumber(rec.Data.Energy)
+	end
+	return nil
 end
 
 --- GDPR / Right-to-be-Forgotten (RTBF) erasure hook for compliance deletion requests.
@@ -21757,7 +22443,369 @@ return DataService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003FB6F188FA">
+				<Item class="ModuleScript" referent="RBX0000003F6C500A52">
+					<Properties>
+						<string name="Name">EconomyLedgerService</string>
+						<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	EconomyLedgerService.luau
+	STEAL & SURVIVE 2027 (v2.2.0-rc1 — GLOBAL INFRASTRUCTURE EDITION)
+	Server-authoritative Economy Transaction Ledger & Duplicate-Transaction Guard.
+
+	Audits every source and sink of:
+	  • Energy, Shards (Gems), CosmeticPrisms, Resources, Creatures, Cosmetics
+	Guarantees:
+	  • Unique Transaction IDs (txId) with bounded dedup cache (blocks replay/double-spend)
+	  • Rejects NaN, ±Inf, negative deltas, non-finite amounts & balances over MAX_CURRENCY_BALANCE
+	  • Pending in-flight transaction tracking for ServerHealthService & disconnect rollback
+	  • Source / sink rollups for live economy balancing diagnostics
+]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+
+export type AssetKind = "Energy" | "Shards" | "CosmeticPrisms" | "VaultEnergy" | "Resource" | "Creature" | "Cosmetic"
+export type Direction = "CREDIT" | "DEBIT" | "TRANSFER" | "ROLLBACK"
+
+export type LedgerEntry = {
+	TxId: string,
+	Timestamp: number,
+	UserId: number,
+	Asset: AssetKind,
+	Direction: Direction,
+	Amount: number,
+	BalanceAfter: number,
+	Reason: string,
+	Meta: string?,
+}
+
+export type SourceSinkSummary = {
+	TotalCredited: number,
+	TotalDebited: number,
+	NetFlow: number,
+	TxCount: number,
+	ByReason: { [string]: { In: number, Out: number, Count: number } },
+}
+
+local MAX_LEDGER_ENTRIES = 500
+local MAX_DEDUP_IDS = 1024
+
+local EconomyLedgerService = {}
+
+local ledger: { LedgerEntry } = {}
+local seenTx: { [string]: number } = {}
+local seenOrder: { string } = {}
+local pendingTx: { [string]: { UserId: number, Kind: string, StartedAt: number } } = {}
+local totalsByAsset: { [string]: SourceSinkSummary } = {}
+local txSeq = 0
+local duplicateBlockedCount = 0
+local rejectedInvalidCount = 0
+local nowFn: () -> number = os.clock
+
+local function isValidPositiveAmount(amount: any): boolean
+	if type(amount) ~= "number" then
+		return false
+	end
+	if amount ~= amount or amount == math.huge or amount == -math.huge then
+		return false
+	end
+	if amount <= 0 then
+		return false
+	end
+	if amount > Constants.MAX_CURRENCY_BALANCE then
+		return false
+	end
+	return true
+end
+
+local function isValidBalance(val: any): boolean
+	if type(val) ~= "number" then
+		return false
+	end
+	if val ~= val or val == math.huge or val == -math.huge then
+		return false
+	end
+	return val >= 0 and val <= Constants.MAX_CURRENCY_BALANCE
+end
+
+local function getOrInitSummary(asset: string): SourceSinkSummary
+	local s = totalsByAsset[asset]
+	if not s then
+		s = {
+			TotalCredited = 0,
+			TotalDebited = 0,
+			NetFlow = 0,
+			TxCount = 0,
+			ByReason = {},
+		}
+		totalsByAsset[asset] = s
+	end
+	return s
+end
+
+local function markTxSeen(txId: string)
+	if seenTx[txId] ~= nil then
+		return
+	end
+	seenTx[txId] = nowFn()
+	table.insert(seenOrder, txId)
+	if #seenOrder > MAX_DEDUP_IDS then
+		local oldest = table.remove(seenOrder, 1)
+		if oldest then
+			seenTx[oldest] = nil
+		end
+	end
+end
+
+function EconomyLedgerService.SetClockForTesting(fn: () -> number)
+	nowFn = fn
+end
+
+function EconomyLedgerService.ResetForTesting()
+	table.clear(ledger)
+	table.clear(seenTx)
+	table.clear(seenOrder)
+	table.clear(pendingTx)
+	table.clear(totalsByAsset)
+	txSeq = 0
+	duplicateBlockedCount = 0
+	rejectedInvalidCount = 0
+	nowFn = os.clock
+end
+
+function EconomyLedgerService.GenerateTxId(prefix: string, userId: number?): string
+	txSeq += 1
+	local uid = if type(userId) == "number" then math.floor(userId) else 0
+	return `{prefix}_{uid}_{math.floor(nowFn() * 1000)}_{txSeq}`
+end
+
+function EconomyLedgerService.HasTransaction(txId: string): boolean
+	return seenTx[txId] ~= nil
+end
+
+function EconomyLedgerService.BeginPending(txId: string, userId: number, kind: string): boolean
+	if type(txId) ~= "string" or #txId == 0 then
+		return false
+	end
+	if seenTx[txId] ~= nil or pendingTx[txId] ~= nil then
+		duplicateBlockedCount += 1
+		return false
+	end
+	pendingTx[txId] = {
+		UserId = userId,
+		Kind = kind,
+		StartedAt = nowFn(),
+	}
+	return true
+end
+
+function EconomyLedgerService.EndPending(txId: string, commitSeen: boolean?)
+	pendingTx[txId] = nil
+	if commitSeen == true then
+		markTxSeen(txId)
+	end
+end
+
+function EconomyLedgerService.GetPendingCount(): number
+	local n = 0
+	for _ in pairs(pendingTx) do
+		n += 1
+	end
+	return n
+end
+
+function EconomyLedgerService.Record(
+	txId: string,
+	userId: number,
+	asset: AssetKind,
+	direction: Direction,
+	amount: number,
+	balanceAfter: number,
+	reason: string,
+	meta: string?
+): (boolean, string?)
+	if type(txId) ~= "string" or #txId < 3 then
+		rejectedInvalidCount += 1
+		return false, "Invalid txId"
+	end
+	if seenTx[txId] ~= nil then
+		duplicateBlockedCount += 1
+		return false, `Duplicate transaction blocked: {txId}`
+	end
+	if not isValidPositiveAmount(amount) then
+		rejectedInvalidCount += 1
+		return false, "Invalid transaction amount (must be finite & > 0)"
+	end
+	if not isValidBalance(balanceAfter) then
+		rejectedInvalidCount += 1
+		return false, "Invalid post-transaction balance (negative or overflow)"
+	end
+
+	markTxSeen(txId)
+	pendingTx[txId] = nil
+
+	local entry: LedgerEntry = {
+		TxId = txId,
+		Timestamp = nowFn(),
+		UserId = userId,
+		Asset = asset,
+		Direction = direction,
+		Amount = amount,
+		BalanceAfter = balanceAfter,
+		Reason = reason,
+		Meta = meta,
+	}
+	table.insert(ledger, entry)
+	if #ledger > MAX_LEDGER_ENTRIES then
+		table.remove(ledger, 1)
+	end
+
+	local s = getOrInitSummary(asset)
+	s.TxCount += 1
+	local rBucket = s.ByReason[reason]
+	if not rBucket then
+		rBucket = { In = 0, Out = 0, Count = 0 }
+		s.ByReason[reason] = rBucket
+	end
+	rBucket.Count += 1
+	if direction == "CREDIT" or direction == "ROLLBACK" then
+		s.TotalCredited += amount
+		s.NetFlow += amount
+		rBucket.In += amount
+	elseif direction == "DEBIT" then
+		s.TotalDebited += amount
+		s.NetFlow -= amount
+		rBucket.Out += amount
+	end
+
+	return true, nil
+end
+
+--- Safe atomic server-side currency credit with idempotency txId & anti-overflow clamping.
+function EconomyLedgerService.ApplyCredit(
+	txId: string,
+	userId: number,
+	container: { [string]: any },
+	fieldName: "Energy" | "Shards" | "CosmeticPrisms" | "VaultEnergy",
+	amount: number,
+	reason: string,
+	meta: string?
+): (boolean, number, string?)
+	if seenTx[txId] ~= nil then
+		duplicateBlockedCount += 1
+		return false, tonumber(container[fieldName]) or 0, "Duplicate credit transaction blocked"
+	end
+	if not isValidPositiveAmount(amount) then
+		rejectedInvalidCount += 1
+		return false, tonumber(container[fieldName]) or 0, "Invalid credit amount"
+	end
+	local current = container[fieldName]
+	if not isValidBalance(current) then
+		rejectedInvalidCount += 1
+		return false, 0, "Corrupt source balance"
+	end
+	local whole = math.floor(amount)
+	if whole <= 0 then
+		rejectedInvalidCount += 1
+		return false, current, "Credit rounds to zero"
+	end
+	local nextBal = math.min(Constants.MAX_CURRENCY_BALANCE, current + whole)
+	local actualDelta = nextBal - current
+	if actualDelta <= 0 then
+		rejectedInvalidCount += 1
+		return false, current, "Balance at maximum ceiling"
+	end
+	container[fieldName] = nextBal
+	local ok, err = EconomyLedgerService.Record(txId, userId, fieldName, "CREDIT", actualDelta, nextBal, reason, meta)
+	if not ok then
+		container[fieldName] = current
+		return false, current, err
+	end
+	return true, nextBal, nil
+end
+
+--- Safe atomic server-side currency debit (rejects overdraft, negative amounts & replay!).
+function EconomyLedgerService.ApplyDebit(
+	txId: string,
+	userId: number,
+	container: { [string]: any },
+	fieldName: "Energy" | "Shards" | "CosmeticPrisms" | "VaultEnergy",
+	amount: number,
+	reason: string,
+	meta: string?
+): (boolean, number, string?)
+	if seenTx[txId] ~= nil then
+		duplicateBlockedCount += 1
+		return false, tonumber(container[fieldName]) or 0, "Duplicate debit transaction blocked"
+	end
+	if not isValidPositiveAmount(amount) then
+		rejectedInvalidCount += 1
+		return false, tonumber(container[fieldName]) or 0, "Invalid debit amount"
+	end
+	local current = container[fieldName]
+	if not isValidBalance(current) then
+		rejectedInvalidCount += 1
+		return false, 0, "Corrupt source balance"
+	end
+	local whole = math.floor(amount)
+	if whole <= 0 then
+		rejectedInvalidCount += 1
+		return false, current, "Debit rounds to zero"
+	end
+	if current < whole then
+		rejectedInvalidCount += 1
+		return false, current, "Insufficient balance"
+	end
+	local nextBal = current - whole
+	container[fieldName] = nextBal
+	local ok, err = EconomyLedgerService.Record(txId, userId, fieldName, "DEBIT", whole, nextBal, reason, meta)
+	if not ok then
+		container[fieldName] = current
+		return false, current, err
+	end
+	return true, nextBal, nil
+end
+
+function EconomyLedgerService.GetRecentEntries(limit: number?): { LedgerEntry }
+	local want = math.clamp(limit or 25, 1, MAX_LEDGER_ENTRIES)
+	local out: { LedgerEntry } = {}
+	local startIdx = math.max(1, #ledger - want + 1)
+	for i = startIdx, #ledger do
+		table.insert(out, ledger[i])
+	end
+	return out
+end
+
+function EconomyLedgerService.GetSummary(asset: AssetKind?): any
+	if asset then
+		return getOrInitSummary(asset)
+	end
+	return totalsByAsset
+end
+
+function EconomyLedgerService.GetDiagnostics(): {
+	LedgerSize: number,
+	SeenTxCount: number,
+	PendingCount: number,
+	DuplicatesBlocked: number,
+	InvalidRejected: number,
+}
+	return {
+		LedgerSize = #ledger,
+		SeenTxCount = #seenOrder,
+		PendingCount = EconomyLedgerService.GetPendingCount(),
+		DuplicatesBlocked = duplicateBlockedCount,
+		InvalidRejected = rejectedInvalidCount,
+	}
+end
+
+return EconomyLedgerService
+]]></ProtectedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX00000040D14FA79F">
 					<Properties>
 						<string name="Name">EventService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21824,8 +22872,146 @@ local RESOURCE_POOL_BY_CATEGORY: { [string]: { string } } = {
 local titanAngle = 0
 local lastSubTickAt = 0
 local nextAutoEventAt = 0
+local activeInstanceId: string? = nil
+local instanceSeq = 0
+local claimedEventRewards: { [string]: { [number]: boolean } } = {}
+local claimedInstanceOrder: { string } = {}
 local callbacks: EventCallbacks = {}
 local nowFn: () -> number = os.clock
+
+export type LiveEventTemplate = {
+	TemplateKey: string,
+	CategoryLabel: string,
+	MappedEventId: string,
+	SupportsGlobalSync: boolean,
+	FreeToPlayOnly: boolean,
+	DescriptionDE: string,
+}
+
+-- 8 extensible live-event templates ready for synchronized global LiveOps scheduling (CHF 0 / 100% F2P)
+local LIVE_EVENT_TEMPLATES: { LiveEventTemplate } = {
+	{
+		TemplateKey = "INVASION",
+		CategoryLabel = "Rift Invasion",
+		MappedEventId = "CyberPortalSurge",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Kooperative Portal-Invasion mit beschleunigten Wild-Spawns.",
+	},
+	{
+		TemplateKey = "METEOR_SHOWER",
+		CategoryLabel = "Meteor Shower",
+		MappedEventId = "MeteorShower",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Kometenregen liefert gratis Starlight Shards & Schutzschild-Bonus.",
+	},
+	{
+		TemplateKey = "RARE_SPAWN_SURGE",
+		CategoryLabel = "Rare Spawn Wave",
+		MappedEventId = "GoldenSpawnWave",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Erhöhte Chance auf seltene Kreaturen & Mutationen für alle Spieler.",
+	},
+	{
+		TemplateKey = "COOP_BOSS",
+		CategoryLabel = "Co-op World Boss",
+		MappedEventId = "BossTitan",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Gemeinsamer 3-Phasen-Titan-Bosskampf mit anteiliger Belohnung.",
+	},
+	{
+		TemplateKey = "TREASURE_HUNT",
+		CategoryLabel = "Relic Treasure Hunt",
+		MappedEventId = "GiantTitanWalk",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Schatz- & Reliktjagd rund um den zentralen Nexus-Ring.",
+	},
+	{
+		TemplateKey = "WEEKEND_CHALLENGE",
+		CategoryLabel = "Weekend Challenge",
+		MappedEventId = "DoubleIncomeRush",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Wochenend-Energie-Rush mit fairem 2×-Fortschritt für alle.",
+	},
+	{
+		TemplateKey = "SEASONAL_FESTIVAL",
+		CategoryLabel = "Seasonal Festival",
+		MappedEventId = "AuroraFestival",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Saisonales Lichtfestival mit kostenlosen Sternenstaub-Ressourcen.",
+	},
+	{
+		TemplateKey = "COMMUNITY_MILESTONE",
+		CategoryLabel = "Community Milestone",
+		MappedEventId = "RiftStorm",
+		SupportsGlobalSync = true,
+		FreeToPlayOnly = true,
+		DescriptionDE = "Globales 64..2048-Shard-Gemeinschaftsziel über alle Server hinweg.",
+	},
+}
+
+--- Computes a deterministic instance ID so synchronized servers & restarts never double-reward the same event!
+function EventService.ComputeDeterministicEventInstanceId(
+	eventId: string,
+	unixTimestamp: number?,
+	bucketSeconds: number?
+): string
+	local bSec = math.max(10, math.floor(bucketSeconds or 120))
+	local ts = math.floor(unixTimestamp or os.time())
+	local bucket = math.floor(ts / bSec)
+	return `evt_{eventId}_{bucket}`
+end
+
+function EventService.GetActiveInstanceId(): string?
+	if activeEvent and not activeInstanceId then
+		instanceSeq += 1
+		activeInstanceId = `evt_{activeEvent.Id}_{math.floor(nowFn())}_{instanceSeq}`
+	end
+	return activeInstanceId
+end
+
+function EventService.SetActiveInstanceIdForSync(instanceId: string)
+	if type(instanceId) == "string" and #instanceId > 0 then
+		activeInstanceId = instanceId
+	end
+end
+
+function EventService.TryClaimEventRewardSlot(instanceId: string, userId: number): boolean
+	if type(instanceId) ~= "string" or #instanceId == 0 then
+		return false
+	end
+	local bucket = claimedEventRewards[instanceId]
+	if not bucket then
+		bucket = {}
+		claimedEventRewards[instanceId] = bucket
+		table.insert(claimedInstanceOrder, instanceId)
+		if #claimedInstanceOrder > 128 then
+			local oldest = table.remove(claimedInstanceOrder, 1)
+			if oldest then
+				claimedEventRewards[oldest] = nil
+			end
+		end
+	end
+	if bucket[userId] then
+		return false
+	end
+	bucket[userId] = true
+	return true
+end
+
+function EventService.GetLiveEventTemplates(): { LiveEventTemplate }
+	return LIVE_EVENT_TEMPLATES
+end
+
+function EventService.GetServerSyncedNow(): number
+	return os.time()
+end
 
 function EventService.Init(cbs: EventCallbacks?)
 	callbacks = cbs or {}
@@ -21849,6 +23035,10 @@ function EventService.ResetForTesting()
 		eventFolder:ClearAllChildren()
 	end
 	activeEvent = nil
+	activeInstanceId = nil
+	instanceSeq = 0
+	table.clear(claimedEventRewards)
+	table.clear(claimedInstanceOrder)
 	titanModel = nil
 	titanAngle = 0
 	table.clear(bossContributors)
@@ -22285,7 +23475,8 @@ function EventService.EndEvent(bossDefeated: boolean?)
 		end
 	end
 
-	-- Distribute cooperative rewards
+	-- Distribute cooperative rewards (with v2.2.0-rc1 duplicate-reward guard per deterministic event instance!)
+	local instanceId = EventService.GetActiveInstanceId()
 	if def then
 		for _, player in ipairs(Players:GetPlayers()) do
 			local data = DataService.GetData(player.UserId)
@@ -22293,6 +23484,9 @@ function EventService.EndEvent(bossDefeated: boolean?)
 				local shouldReward = true
 				if def.Category == "CoopBoss" then
 					shouldReward = bossDefeated == true and (bossContributors[player.UserId] or 0) > 0
+				end
+				if shouldReward and instanceId and not EventService.TryClaimEventRewardSlot(instanceId, player.UserId) then
+					shouldReward = false
 				end
 
 				if shouldReward then
@@ -22363,6 +23557,7 @@ function EventService.EndEvent(bossDefeated: boolean?)
 		callbacks.OnEventUpdate(nil)
 	end
 
+	activeInstanceId = nil
 	nextAutoEventAt = nowFn() + math.random(Constants.EVENT_INTERVAL_MIN, Constants.EVENT_INTERVAL_MAX)
 end
 
@@ -22448,7 +23643,7 @@ return EventService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000402A3EAF93">
+				<Item class="ModuleScript" referent="RBX000000411C060BC3">
 					<Properties>
 						<string name="Name">FeedbackService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22552,7 +23747,7 @@ return FeedbackService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000041D1F0ABD8">
+				<Item class="ModuleScript" referent="RBX00000042F0D0635B">
 					<Properties>
 						<string name="Name">LeaderstatsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22725,7 +23920,7 @@ return LeaderstatsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000042ADDF46E1">
+				<Item class="ModuleScript" referent="RBX0000004364268010">
 					<Properties>
 						<string name="Name">LiveOpsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -23080,7 +24275,7 @@ return LiveOpsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000431B26C53A">
+				<Item class="ModuleScript" referent="RBX00000044F4C629B1">
 					<Properties>
 						<string name="Name">MatchmakingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -23602,7 +24797,7 @@ return MatchmakingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000442E2FFFFF">
+				<Item class="ModuleScript" referent="RBX00000045F1A1B22A">
 					<Properties>
 						<string name="Name">MonetizationService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24209,7 +25404,7 @@ return MonetizationService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000045D0B68DD7">
+				<Item class="ModuleScript" referent="RBX0000004612FC4C01">
 					<Properties>
 						<string name="Name">QuestService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24870,7 +26065,7 @@ return QuestService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004632A4493B">
+				<Item class="ModuleScript" referent="RBX000000470115DB5D">
 					<Properties>
 						<string name="Name">RaidService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24908,6 +26103,7 @@ local DataService = require(script.Parent:WaitForChild("DataService"))
 local SecurityService = require(script.Parent:WaitForChild("SecurityService"))
 local BaseService = require(script.Parent:WaitForChild("BaseService"))
 local AnalyticsWrapper = require(script.Parent:WaitForChild("AnalyticsServiceWrapper"))
+local EconomyLedgerService = require(script.Parent:WaitForChild("EconomyLedgerService"))
 
 export type RaidCallbacks = {
 	OnStateChanged: ((userId: number) -> ())?,
@@ -24922,10 +26118,31 @@ local RaidService = {}
 
 local activeCarries: { [number]: Types.ActiveRaidCarry } = {}
 local carryVisuals: { [number]: Model } = {}
+-- Atomic concurrent-raid locks (v2.2.0-rc1): prevents two raiders stealing the same vault or creature pedestal at once!
+local vaultLocks: { [number]: number } = {} -- [victimUserId] = thiefUserId
+local echoLocks: { [string]: number } = {} -- [creatureUid] = thiefUserId
+local carryEchoUids: { [number]: string } = {} -- [thiefUserId] = creatureUid
+local carryTxIds: { [number]: string } = {} -- [thiefUserId] = txId
 -- [attackerUserId][victimUserId] = cooldownEndTime
 local targetCooldowns: { [number]: { [number]: number } } = {}
 local callbacks: RaidCallbacks = {}
 local nowFn: () -> number = os.clock
+
+local function releaseLocksForThief(thiefUserId: number, carry: Types.ActiveRaidCarry?)
+	if carry and carry.LootType == "VaultCore" and vaultLocks[carry.VictimUserId] == thiefUserId then
+		vaultLocks[carry.VictimUserId] = nil
+	end
+	local uid = carryEchoUids[thiefUserId]
+	if uid and echoLocks[uid] == thiefUserId then
+		echoLocks[uid] = nil
+	end
+	carryEchoUids[thiefUserId] = nil
+	local txId = carryTxIds[thiefUserId]
+	if txId then
+		EconomyLedgerService.EndPending(txId, false)
+		carryTxIds[thiefUserId] = nil
+	end
+end
 
 function RaidService.Init(cbs: RaidCallbacks?)
 	callbacks = cbs or {}
@@ -24941,8 +26158,20 @@ function RaidService.ResetForTesting()
 	end
 	table.clear(carryVisuals)
 	table.clear(activeCarries)
+	table.clear(vaultLocks)
+	table.clear(echoLocks)
+	table.clear(carryEchoUids)
+	table.clear(carryTxIds)
 	table.clear(targetCooldowns)
 	nowFn = os.clock
+end
+
+function RaidService.IsVaultLockedByActiveRaid(victimUserId: number): boolean
+	return vaultLocks[victimUserId] ~= nil
+end
+
+function RaidService.IsCreatureEchoLocked(creatureUid: string): boolean
+	return echoLocks[creatureUid] ~= nil
 end
 
 function RaidService.IsCarryingLoot(userId: number): boolean
@@ -25082,7 +26311,9 @@ local function spawnCarryVisual(raider: Player, speciesId: string?, variant: Typ
 		orb.Shape = Enum.PartType.Ball
 		orb.Size = Vector3.new(2.2, 2.2, 2.2)
 		orb.Color = Color3.fromRGB(255, 86, 162)
-		orb.Material = Enum.Material.Neon
+		orb.Material = if Constants.DEFAULT_PULSING_NEON_ENABLED
+			then Enum.Material.Neon
+			else Enum.Material.SmoothPlastic
 		orb.Anchored = true
 		orb.CanCollide = false
 		orb.CFrame = hrp.CFrame * CFrame.new(0, 4.2, 2.0)
@@ -25107,12 +26338,24 @@ function RaidService.TryStealVaultCore(raider: Player, victimUserId: number): (b
 		return false, "Target player left."
 	end
 
+	-- Atomic vault lock: blocks simultaneous double-raids against the exact same vault!
+	if vaultLocks[victimUserId] ~= nil then
+		return false, "Another raider is already draining this vault!"
+	end
+
 	local stealAmt = EconomyCalc.ComputeFairRaidVaultLoot(victimData.VaultEnergy)
 	if stealAmt <= 0 then
 		return false, "Target Energy Vault doesn't have enough uncollected energy (min 20)."
 	end
 
-	-- Temporarily hold loot in transit (returned automatically if thief is tagged or disconnects!)
+	local txId = EconomyLedgerService.GenerateTxId("raid_vault", raider.UserId)
+	if not EconomyLedgerService.BeginPending(txId, raider.UserId, "VaultCore") then
+		return false, "Transaction busy — try again."
+	end
+	vaultLocks[victimUserId] = raider.UserId
+	carryTxIds[raider.UserId] = txId
+
+	-- Temporarily hold loot in transit (returned automatically if thief is tagged, dies, or disconnects!)
 	victimData.VaultEnergy = math.max(0, victimData.VaultEnergy - stealAmt)
 	BaseService.UpdateVaultVisual(victimUserId)
 
@@ -25184,6 +26427,18 @@ function RaidService.TryStealCreatureEcho(
 	if target.Locked then
 		return false, "That creature is Vault-Locked and immune to Echo-Raids!"
 	end
+
+	-- Atomic pedestal lock: prevents two raiders grabbing duplicate simultaneous echoes of the same pedestal!
+	if echoLocks[creatureUid] ~= nil then
+		return false, "Another raider is already copying that creature's Holo-Echo!"
+	end
+	local txId = EconomyLedgerService.GenerateTxId("raid_echo", raider.UserId)
+	if not EconomyLedgerService.BeginPending(txId, raider.UserId, "CreatureEcho") then
+		return false, "Transaction busy — try again."
+	end
+	echoLocks[creatureUid] = raider.UserId
+	carryEchoUids[raider.UserId] = creatureUid
+	carryTxIds[raider.UserId] = txId
 
 	-- Compute fair Holo-Echo energy bounty WITHOUT erasing the owner's original creature!
 	local bounty = EconomyCalc.ComputeEchoHeistBounty(target)
@@ -25272,6 +26527,7 @@ function RaidService.TryIntercept(defender: Player, thiefUserId: number): (boole
 	end
 
 	activeCarries[thiefUserId] = nil
+	releaseLocksForThief(thiefUserId, carry)
 	clearCarryVisual(thiefUserId)
 	returnLootToVictim(carry, "Loot recovered!")
 
@@ -25338,7 +26594,9 @@ function RaidService.TryCompleteHeist(raider: Player): (boolean, string)
 		return false, "Profile missing."
 	end
 
+	local completedTxId = carryTxIds[raider.UserId] or EconomyLedgerService.GenerateTxId("raid_done", raider.UserId)
 	activeCarries[raider.UserId] = nil
+	releaseLocksForThief(raider.UserId, carry)
 	clearCarryVisual(raider.UserId)
 
 	raiderData.Energy = MathUtil.SafeAdd(raiderData.Energy, carry.EnergyAmount)
@@ -25346,6 +26604,16 @@ function RaidService.TryCompleteHeist(raider: Player): (boolean, string)
 		MathUtil.SafeAdd(raiderData.Stats.TotalEnergyEarned, carry.EnergyAmount)
 	raiderData.Stats.TotalRaidsWon += 1
 	raiderData.Shards = MathUtil.SafeAdd(raiderData.Shards, 4)
+	EconomyLedgerService.Record(
+		completedTxId,
+		raider.UserId,
+		"Energy",
+		"CREDIT",
+		carry.EnergyAmount,
+		raiderData.Energy,
+		`RaidComplete_{carry.LootType}`,
+		`victim={carry.VictimUserId}`
+	)
 
 	-- Grant victim automatic Post-Raid Immunity Shield + attacker per-target cooldown!
 	BaseService.GrantImmunity(carry.VictimUserId, Constants.POST_RAID_IMMUNITY_SECONDS)
@@ -25442,6 +26710,7 @@ function RaidService.StepActiveRaids(players: { Player })
 		local carry = activeCarries[thiefId]
 		if carry then
 			activeCarries[thiefId] = nil
+			releaseLocksForThief(thiefId, carry)
 			clearCarryVisual(thiefId)
 			returnLootToVictim(carry, "Heist timed out — loot returned safely!")
 			local thief = byId[thiefId]
@@ -25463,14 +26732,70 @@ function RaidService.StepActiveRaids(players: { Player })
 	end
 end
 
+--- Safe rollback when a carrying raider dies or respawns mid-heist (zero stuck loot!).
+function RaidService.OnPlayerDied(userId: number): boolean
+	local carry = activeCarries[userId]
+	if not carry then
+		return false
+	end
+	activeCarries[userId] = nil
+	releaseLocksForThief(userId, carry)
+	clearCarryVisual(userId)
+	returnLootToVictim(carry, "Raider defeated — loot returned safely!")
+	local thief = Players:GetPlayerByUserId(userId)
+	if thief and callbacks.OnWalkSpeedRefresh then
+		callbacks.OnWalkSpeedRefresh(thief)
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(userId)
+	end
+	return true
+end
+
+--- Aborts any active raid targeting a victim who just activated Dome Shield or left the server.
+function RaidService.AbortRaidsAgainstVictim(victimUserId: number, reason: string?): number
+	local aborted = 0
+	local toAbort: { number } = {}
+	for thiefId, carry in pairs(activeCarries) do
+		if carry.VictimUserId == victimUserId then
+			table.insert(toAbort, thiefId)
+		end
+	end
+	for _, thiefId in ipairs(toAbort) do
+		local carry = activeCarries[thiefId]
+		if carry then
+			activeCarries[thiefId] = nil
+			releaseLocksForThief(thiefId, carry)
+			clearCarryVisual(thiefId)
+			returnLootToVictim(carry, reason or "Shield activated — heist aborted!")
+			aborted += 1
+			local thief = Players:GetPlayerByUserId(thiefId)
+			if thief and callbacks.OnWalkSpeedRefresh then
+				callbacks.OnWalkSpeedRefresh(thief)
+			end
+			if callbacks.OnToast then
+				callbacks.OnToast(thiefId, "Heist Aborted", reason or "Target base is no longer raidable.", "warning")
+			end
+			if callbacks.OnStateChanged then
+				callbacks.OnStateChanged(thiefId)
+			end
+		end
+	end
+	vaultLocks[victimUserId] = nil
+	return aborted
+end
+
 function RaidService.CleanupPlayer(userId: number)
-	-- If a thief disconnects mid-heist, return vault energy cleanly so no energy vanishes!
+	-- If a thief disconnects mid-heist, return vault energy & release atomic locks cleanly!
 	local carry = activeCarries[userId]
 	if carry then
 		activeCarries[userId] = nil
+		releaseLocksForThief(userId, carry)
 		clearCarryVisual(userId)
 		returnLootToVictim(carry, "Raider disconnected — loot returned!")
 	end
+	-- Also clean up any raid that targeted the disconnecting victim so no stale vault lock lingers
+	RaidService.AbortRaidsAgainstVictim(userId, "Target player left server — heist ended.")
 	targetCooldowns[userId] = nil
 end
 
@@ -25478,7 +26803,7 @@ return RaidService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000472E0E8242">
+				<Item class="ModuleScript" referent="RBX00000048D76CD51C">
 					<Properties>
 						<string name="Name">SecurityService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25545,12 +26870,21 @@ local DEFAULT_RULES: { [string]: BucketRule } = {
 	WorldTeleport = { MaxTokens = 2, RefillPerSecond = 0.2 },
 	UpdateAccessibility = { MaxTokens = 8, RefillPerSecond = 2.0 },
 	TogglePvpOptIn = { MaxTokens = 4, RefillPerSecond = 0.5 },
+	RestartTutorial = { MaxTokens = 2, RefillPerSecond = 0.1 },
+	ClaimMilestone = { MaxTokens = 6, RefillPerSecond = 1.5 },
+	RequestServerHealth = { MaxTokens = 4, RefillPerSecond = 0.5 },
+	PartyAction = { MaxTokens = 6, RefillPerSecond = 1.0 },
+	SocialPing = { MaxTokens = 4, RefillPerSecond = 0.35 },
 }
 
 local SecurityService = {}
 
 -- Per-user rate limit buckets: [userId][actionName] = TokenBucket
 local buckets: { [number]: { [string]: TokenBucket } } = {}
+-- Server-wide remote call volume diagnostics (privacy-safe counts only!)
+local remoteCallsTotal = 0
+local remoteCallsThrottled = 0
+local remoteCallsByAction: { [string]: number } = {}
 -- Exploit strike counter per userId
 local strikes: { [number]: number } = {}
 -- Recent security audit events (in-memory ring buffer)
@@ -25579,11 +26913,16 @@ function SecurityService.ResetForTesting()
 	table.clear(uidLedger)
 	table.clear(movementTracks)
 	table.clear(actionIntervals)
+	table.clear(remoteCallsByAction)
+	remoteCallsTotal = 0
+	remoteCallsThrottled = 0
 	nowFn = os.clock
 	nonceCache = Resilience.CreateTtlCache(512, 120, nowFn)
 end
 
 function SecurityService.CheckRateLimit(userId: number, action: string, customRule: BucketRule?): boolean
+	remoteCallsTotal += 1
+	remoteCallsByAction[action] = (remoteCallsByAction[action] or 0) + 1
 	local rule = customRule or DEFAULT_RULES[action] or { MaxTokens = 6, RefillPerSecond = 2 }
 	local now = nowFn()
 
@@ -25612,7 +26951,50 @@ function SecurityService.CheckRateLimit(userId: number, action: string, customRu
 		return true
 	end
 
+	remoteCallsThrottled += 1
 	return false
+end
+
+--- Proportional enforcement tier classification — NEVER auto-bans on a single uncertain signal!
+export type EnforcementTier = "NONE" | "LOG_ONLY" | "SOFT_THROTTLE" | "TEMP_COOLDOWN" | "SESSION_KICK"
+
+function SecurityService.GetEnforcementTier(userId: number): EnforcementTier
+	local s = strikes[userId] or 0
+	if s <= 0 then
+		return "NONE"
+	elseif s <= 2 then
+		return "LOG_ONLY"
+	elseif s <= 5 then
+		return "SOFT_THROTTLE"
+	elseif s < Constants.MAX_EXPLOIT_STRIKES_BEFORE_KICK then
+		return "TEMP_COOLDOWN"
+	end
+	return "SESSION_KICK"
+end
+
+function SecurityService.GetRemoteVolume(): { Total: number, Throttled: number, TopAction: string }
+	local topAction = "none"
+	local topCount = 0
+	for act, count in pairs(remoteCallsByAction) do
+		if count > topCount then
+			topCount = count
+			topAction = act
+		end
+	end
+	return {
+		Total = remoteCallsTotal,
+		Throttled = remoteCallsThrottled,
+		TopAction = topAction,
+	}
+end
+
+function SecurityService.GetConfiguredRuleNames(): { string }
+	local out: { string } = {}
+	for k in pairs(DEFAULT_RULES) do
+		table.insert(out, k)
+	end
+	table.sort(out)
+	return out
 end
 
 function SecurityService.RecordStrike(
@@ -25952,7 +27334,577 @@ return SecurityService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000048266AE3A7">
+				<Item class="ModuleScript" referent="RBX00000049ABDB3ABD">
+					<Properties>
+						<string name="Name">ServerHealthService</string>
+						<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	ServerHealthService.luau
+	STEAL & SURVIVE 2027 (v2.2.0-rc1 — GLOBAL INFRASTRUCTURE EDITION)
+	Structured, Privacy-Safe Server Diagnostics & Health Grading.
+
+	SECURITY:
+	• Strictly restricts remote health telemetry to authorized Studio/Creator users.
+	• Normal players receive rejection and zero internal diagnostics.
+	• NEVER emits API keys, DataStore tokens, receipts, IP addresses, or player PII.
+]]
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+local BudgetTracker = require(Shared:WaitForChild("Util"):WaitForChild("BudgetTracker"))
+
+export type HealthGrade = "HEALTHY" | "DEGRADED" | "CRITICAL"
+
+export type HealthProviders = {
+	GetActiveBaseCount: (() -> number)?,
+	GetActiveCreatureCount: (() -> number)?,
+	GetPendingTxCount: (() -> number)?,
+	GetFailedSaveCount: (() -> number)?,
+	GetEmergencySnapshotCount: (() -> number)?,
+	GetRemoteVolume: (() -> { Total: number, Throttled: number, TopAction: string? })?,
+	GetCrossServerFailures: (() -> number)?,
+	GetActivePartyCount: (() -> number)?,
+	GetActiveEventId: (() -> string?)?,
+	GetDataBackendMode: (() -> string)?,
+	GetCrossServerBackendMode: (() -> string)?,
+}
+
+export type ServerHealthSnapshot = {
+	Version: string,
+	Grade: HealthGrade,
+	UptimeSeconds: number,
+	Initialized: boolean,
+	BootDurationMs: number,
+	FailedBootSteps: number,
+	ActivePlayers: number,
+	MaxPlayers: number,
+	ActiveBases: number,
+	ActiveWildCreatures: number,
+	ActiveParties: number,
+	PendingTransactions: number,
+	FailedSaves: number,
+	EmergencySnapshots: number,
+	RemoteCallsTotal: number,
+	RemoteCallsThrottled: number,
+	TopRemoteAction: string,
+	CrossServerFailures: number,
+	ActiveEventId: string,
+	DataBackend: string,
+	CrossServerBackend: string,
+	LuaHeapKb: number,
+	TotalMemoryMb: number,
+	DataStoreBudgetHealth: string,
+	MemoryStoreBudgetHealth: string,
+	MessagingBudgetHealth: string,
+}
+
+local ServerHealthService = {}
+
+local providers: HealthProviders = {}
+local startedAt = os.clock()
+local initialized = false
+local bootDurationMs = 0
+local failedBootSteps = 0
+local explicitAdmins: { [number]: boolean } = {}
+local nowFn: () -> number = os.clock
+
+function ServerHealthService.Init(p: HealthProviders?)
+	providers = p or {}
+	startedAt = nowFn()
+end
+
+function ServerHealthService.SetClockForTesting(fn: () -> number)
+	nowFn = fn
+	startedAt = fn()
+end
+
+function ServerHealthService.ResetForTesting()
+	providers = {}
+	initialized = false
+	bootDurationMs = 0
+	failedBootSteps = 0
+	table.clear(explicitAdmins)
+	nowFn = os.clock
+	startedAt = nowFn()
+end
+
+function ServerHealthService.MarkInitialized(durationMs: number, failedSteps: number)
+	initialized = true
+	bootDurationMs = math.max(0, math.floor(durationMs))
+	failedBootSteps = math.max(0, math.floor(failedSteps))
+end
+
+function ServerHealthService.SetAuthorizedAdminForTesting(userId: number, allowed: boolean)
+	if allowed then
+		explicitAdmins[userId] = true
+	else
+		explicitAdmins[userId] = nil
+	end
+end
+
+--- Strict authorization check: Studio local playtest owner OR live experience CreatorId OR explicit admin.
+function ServerHealthService.IsAuthorizedDeveloper(player: Player): boolean
+	if not player then
+		return false
+	end
+	if explicitAdmins[player.UserId] == true then
+		return true
+	end
+	local okCreator, creatorId = pcall(function()
+		return (game :: any).CreatorId
+	end)
+	if okCreator and type(creatorId) == "number" and creatorId > 0 and player.UserId == creatorId then
+		return true
+	end
+	-- In unpublished Roblox Studio Play Solo (PlaceId == 0, local UserId <= 0 or negative test clients), allow Studio host only when explicitly creator or singleplayer test
+	local okStudio, isUnpubStudio = pcall(function()
+		return RunService:IsStudio() and ((game :: any).PlaceId or 0) <= 0
+	end)
+	if okStudio and isUnpubStudio == true and player.UserId <= 0 then
+		return true
+	end
+	return false
+end
+
+local function readMemoryStats(): (number, number)
+	local heapKb = 0
+	local okGc, valGc = pcall(function()
+		return (gcinfo :: any)()
+	end)
+	if okGc and type(valGc) == "number" then
+		heapKb = math.floor(valGc)
+	end
+	local totalMb = 0
+	local okStats, valMb = pcall(function()
+		local statsSvc = game:GetService("Stats")
+		return (statsSvc :: any):GetTotalMemoryUsageMb()
+	end)
+	if okStats and type(valMb) == "number" then
+		totalMb = math.floor(valMb * 10 + 0.5) / 10
+	end
+	return heapKb, totalMb
+end
+
+local function readBudgetStatus(serviceKey: string): string
+	local ok, status = pcall(function()
+		if type((BudgetTracker :: any).GetHealth) == "function" then
+			return (BudgetTracker :: any).GetHealth(serviceKey)
+		end
+		if type((BudgetTracker :: any).GetSummary) == "function" then
+			local s = (BudgetTracker :: any).GetSummary()
+			if type(s) == "table" and s[serviceKey] then
+				return tostring(s[serviceKey].Status or "HEALTHY")
+			end
+		end
+		return "HEALTHY"
+	end)
+	if ok and type(status) == "string" and #status > 0 then
+		return status
+	end
+	return "HEALTHY"
+end
+
+function ServerHealthService.CollectSnapshot(): ServerHealthSnapshot
+	local activePlayers = #Players:GetPlayers()
+	local activeBases = if providers.GetActiveBaseCount then providers.GetActiveBaseCount() else 0
+	local activeCreatures = if providers.GetActiveCreatureCount then providers.GetActiveCreatureCount() else 0
+	local activeParties = if providers.GetActivePartyCount then providers.GetActivePartyCount() else 0
+	local pendingTx = if providers.GetPendingTxCount then providers.GetPendingTxCount() else 0
+	local failedSaves = if providers.GetFailedSaveCount then providers.GetFailedSaveCount() else 0
+	local emergencySnaps = if providers.GetEmergencySnapshotCount then providers.GetEmergencySnapshotCount() else 0
+	local csFailures = if providers.GetCrossServerFailures then providers.GetCrossServerFailures() else 0
+	local remVol = if providers.GetRemoteVolume
+		then providers.GetRemoteVolume()
+		else { Total = 0, Throttled = 0, TopAction = "none" }
+	local dsHealth = readBudgetStatus("DataStore")
+	local msHealth = readBudgetStatus("MemoryStore")
+	local msgHealth = readBudgetStatus("Messaging")
+	local heapKb, totalMb = readMemoryStats()
+
+	local grade: HealthGrade = "HEALTHY"
+	if not initialized or failedBootSteps > 0 or failedSaves >= 5 or dsHealth == "CRITICAL" then
+		grade = "CRITICAL"
+	elseif failedSaves > 0 or emergencySnaps > 0 or csFailures >= 3 or dsHealth == "DEGRADED" or msHealth == "CRITICAL" then
+		grade = "DEGRADED"
+	end
+
+	return {
+		Version = Constants.GAME_VERSION,
+		Grade = grade,
+		UptimeSeconds = math.max(0, math.floor(nowFn() - startedAt)),
+		Initialized = initialized,
+		BootDurationMs = bootDurationMs,
+		FailedBootSteps = failedBootSteps,
+		ActivePlayers = activePlayers,
+		MaxPlayers = Constants.MAX_PLAYERS_PER_SERVER,
+		ActiveBases = activeBases,
+		ActiveWildCreatures = activeCreatures,
+		ActiveParties = activeParties,
+		PendingTransactions = pendingTx,
+		FailedSaves = failedSaves,
+		EmergencySnapshots = emergencySnaps,
+		RemoteCallsTotal = remVol.Total or 0,
+		RemoteCallsThrottled = remVol.Throttled or 0,
+		TopRemoteAction = tostring(remVol.TopAction or "none"),
+		CrossServerFailures = csFailures,
+		ActiveEventId = tostring((if providers.GetActiveEventId then providers.GetActiveEventId() else nil) or "none"),
+		DataBackend = if providers.GetDataBackendMode then providers.GetDataBackendMode() else "unknown",
+		CrossServerBackend = if providers.GetCrossServerBackendMode then providers.GetCrossServerBackendMode() else "unknown",
+		LuaHeapKb = heapKb,
+		TotalMemoryMb = totalMb,
+		DataStoreBudgetHealth = dsHealth,
+		MemoryStoreBudgetHealth = msHealth,
+		MessagingBudgetHealth = msgHealth,
+	}
+end
+
+return ServerHealthService
+]]></ProtectedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX0000004ABC5DF61B">
+					<Properties>
+						<string name="Name">SocialService</string>
+						<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	SocialService.luau
+	STEAL & SURVIVE 2027 (v2.2.0-rc1 — GLOBAL INFRASTRUCTURE EDITION)
+	Supported Roblox Social, Private Party Preparation & Safe Preset Interactions.
+
+	ETHICAL & SAFETY GUARANTEES:
+	• ZERO unmoderated custom free-text chat! All player pings use strict preset enums.
+	• ZERO unnecessary PII collection (only transient numeric UserIds in server RAM).
+	• Friend-bonus abuse protection: cooldown window guards against rapid leave/rejoin farming.
+	• Cooperative discovery & shared event participation counters for fair team play.
+]]
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+
+export type PartyRecord = {
+	PartyId: string,
+	LeaderUserId: number,
+	Members: { number },
+	CreatedAt: number,
+	TargetWorldId: string?,
+}
+
+export type SocialPingKind = "wave" | "gg" | "help_boss" | "visit_base" | "nice_creature"
+
+export type SocialCallbacks = {
+	OnToast: ((userId: number, title: string, body: string, kind: string?) -> ())?,
+	OnFriendJoinNotice: ((userId: number, friendName: string, activeBonusPct: number) -> ())?,
+}
+
+local VALID_PINGS: { [string]: { Emoji: string, Text: string } } = {
+	wave = { Emoji = "👋", Text = "waved hello!" },
+	gg = { Emoji = "🎉", Text = "said GG!" },
+	help_boss = { Emoji = "⚡", Text = "called for Co-op Boss backup!" },
+	visit_base = { Emoji = "🏠", Text = "invited you to visit their base!" },
+	nice_creature = { Emoji = "🐾", Text = "admired your creature!" },
+}
+
+local PING_COOLDOWN_SECONDS = 6
+
+local SocialService = {}
+
+local callbacks: SocialCallbacks = {}
+local parties: { [string]: PartyRecord } = {}
+local partyByUser: { [number]: string } = {}
+local partySeq = 0
+local lastPingAt: { [number]: number } = {}
+-- Abuse protection: track last time a pair joined together to stop rapid leave/rejoin farming bursts
+local lastPairJoinAt: { [string]: number } = {}
+local verifiedFriendPairs: { [string]: boolean } = {}
+local coopDiscoveriesByUser: { [number]: number } = {}
+local sharedEventsByUser: { [number]: number } = {}
+local nowFn: () -> number = os.clock
+
+local function pairKey(a: number, b: number): string
+	if a < b then
+		return `{a}:{b}`
+	end
+	return `{b}:{a}`
+end
+
+function SocialService.Init(cbs: SocialCallbacks?)
+	callbacks = cbs or {}
+end
+
+function SocialService.SetClockForTesting(fn: () -> number)
+	nowFn = fn
+end
+
+function SocialService.ResetForTesting()
+	table.clear(parties)
+	table.clear(partyByUser)
+	table.clear(lastPingAt)
+	table.clear(lastPairJoinAt)
+	table.clear(verifiedFriendPairs)
+	table.clear(coopDiscoveriesByUser)
+	table.clear(sharedEventsByUser)
+	partySeq = 0
+	nowFn = os.clock
+end
+
+function SocialService.GetPartyForUser(userId: number): PartyRecord?
+	local pid = partyByUser[userId]
+	return if pid then parties[pid] else nil
+end
+
+function SocialService.GetPartyCount(): number
+	local n = 0
+	for _ in pairs(parties) do
+		n += 1
+	end
+	return n
+end
+
+function SocialService.CreateParty(leader: Player): (boolean, string, PartyRecord?)
+	if partyByUser[leader.UserId] then
+		return false, "You are already in a party! Leave first.", nil
+	end
+	partySeq += 1
+	local pid = `party_{leader.UserId}_{partySeq}`
+	local rec: PartyRecord = {
+		PartyId = pid,
+		LeaderUserId = leader.UserId,
+		Members = { leader.UserId },
+		CreatedAt = nowFn(),
+		TargetWorldId = nil,
+	}
+	parties[pid] = rec
+	partyByUser[leader.UserId] = pid
+	return true, `Party created ({pid}) — invite up to {Constants.MAX_PARTY_SIZE - 1} friends!`, rec
+end
+
+function SocialService.JoinParty(player: Player, partyId: string): (boolean, string)
+	if type(partyId) ~= "string" or #partyId == 0 then
+		return false, "Invalid party code."
+	end
+	if partyByUser[player.UserId] then
+		return false, "You are already in a party."
+	end
+	local rec = parties[partyId]
+	if not rec then
+		return false, "Party not found or disbanded."
+	end
+	if #rec.Members >= Constants.MAX_PARTY_SIZE then
+		return false, `Party is full ({Constants.MAX_PARTY_SIZE}/{Constants.MAX_PARTY_SIZE}).`
+	end
+	for _, uid in ipairs(rec.Members) do
+		if uid == player.UserId then
+			return false, "Already in that party."
+		end
+	end
+	table.insert(rec.Members, player.UserId)
+	partyByUser[player.UserId] = partyId
+	if callbacks.OnToast then
+		for _, uid in ipairs(rec.Members) do
+			if uid ~= player.UserId then
+				callbacks.OnToast(
+					uid,
+					"👥 Party Update",
+					`{player.DisplayName or player.Name} joined your party ({#rec.Members}/{Constants.MAX_PARTY_SIZE})!`,
+					"info"
+				)
+			end
+		end
+	end
+	return true, `Joined party ({#rec.Members}/{Constants.MAX_PARTY_SIZE})!`
+end
+
+function SocialService.LeaveParty(userId: number): (boolean, string)
+	local pid = partyByUser[userId]
+	if not pid then
+		return false, "You are not in a party."
+	end
+	local rec = parties[pid]
+	partyByUser[userId] = nil
+	if not rec then
+		return true, "Left party."
+	end
+
+	for i, uid in ipairs(rec.Members) do
+		if uid == userId then
+			table.remove(rec.Members, i)
+			break
+		end
+	end
+
+	if #rec.Members == 0 then
+		parties[pid] = nil
+		return true, "Party disbanded."
+	end
+
+	if rec.LeaderUserId == userId then
+		rec.LeaderUserId = rec.Members[1]
+		if callbacks.OnToast then
+			callbacks.OnToast(rec.LeaderUserId, "👥 Party Leader", "You are now the party leader!", "info")
+		end
+	end
+	return true, "Left party."
+end
+
+function SocialService.PreparePartyWorldTravel(leaderUserId: number, worldId: string): (boolean, { number }?, string)
+	local rec = SocialService.GetPartyForUser(leaderUserId)
+	if not rec then
+		return false, nil, "Create or join a party first."
+	end
+	if rec.LeaderUserId ~= leaderUserId then
+		return false, nil, "Only the party leader can start group travel."
+	end
+	if type(worldId) ~= "string" or #worldId < 2 or #worldId > 40 then
+		return false, nil, "Invalid target world."
+	end
+	rec.TargetWorldId = worldId
+	local activeMembers: { number } = {}
+	for _, uid in ipairs(rec.Members) do
+		table.insert(activeMembers, uid)
+	end
+	return true, activeMembers, `Party ready for {worldId} ({#activeMembers} player(s)).`
+end
+
+--- Sends a safe, preset-enum interaction notification (ZERO unmoderated free-text chat!).
+function SocialService.SendPresetPing(sender: Player, pingKind: string, targetUserId: number?): (boolean, string)
+	local def = VALID_PINGS[pingKind]
+	if not def then
+		return false, "Unknown interaction ping."
+	end
+	local now = nowFn()
+	local prev = lastPingAt[sender.UserId] or 0
+	if (now - prev) < PING_COOLDOWN_SECONDS then
+		return false, `Wait {math.ceil(PING_COOLDOWN_SECONDS - (now - prev))}s before sending another ping.`
+	end
+	lastPingAt[sender.UserId] = now
+
+	local senderName = sender.DisplayName or sender.Name
+	local notified = 0
+	for _, other in ipairs(Players:GetPlayers()) do
+		if other.UserId ~= sender.UserId then
+			if targetUserId == nil or other.UserId == targetUserId then
+				notified += 1
+				if callbacks.OnToast then
+					callbacks.OnToast(other.UserId, `{def.Emoji} Social Ping`, `{senderName} {def.Text}`, "info")
+				end
+			end
+		end
+	end
+	if targetUserId ~= nil and notified == 0 then
+		return false, "Target player is not on this server."
+	end
+	return true, `{def.Emoji} Sent ping to {notified} player(s).`
+end
+
+--- Friend join detection with leave/rejoin spam protection.
+function SocialService.OnPlayerJoined(player: Player): (number, boolean)
+	local now = nowFn()
+	local friendsFound = 0
+	local throttledNotice = false
+	for _, other in ipairs(Players:GetPlayers()) do
+		if other.UserId ~= player.UserId then
+			local ok, isFriend = pcall(function()
+				return player:IsFriendsWith(other.UserId)
+			end)
+			if ok and isFriend == true then
+				friendsFound += 1
+				local pk = pairKey(player.UserId, other.UserId)
+				verifiedFriendPairs[pk] = true
+				local prevAt = lastPairJoinAt[pk] or -1e9
+				if (now - prevAt) >= Constants.FRIEND_BONUS_REJOIN_COOLDOWN_SECONDS then
+					lastPairJoinAt[pk] = now
+					local pct = math.min(friendsFound, Constants.FRIEND_MAX_COUNTED)
+						* math.floor(Constants.FRIEND_INCOME_BONUS_PER_FRIEND * 100)
+					if callbacks.OnFriendJoinNotice then
+						callbacks.OnFriendJoinNotice(other.UserId, player.DisplayName or player.Name, pct)
+					end
+				else
+					throttledNotice = true
+				end
+			end
+		end
+	end
+	return math.min(friendsFound, Constants.FRIEND_MAX_COUNTED), throttledNotice
+end
+
+--- Evaluates validated free friend bonus count, suppressing bonus briefly during abnormal rejoin churn.
+function SocialService.GetAbuseSafeFriendCount(player: Player): number
+	local count = 0
+	for _, other in ipairs(Players:GetPlayers()) do
+		if other.UserId ~= player.UserId then
+			local ok, isFriend = pcall(function()
+				return player:IsFriendsWith(other.UserId)
+			end)
+			if ok and isFriend == true then
+				count += 1
+				if count >= Constants.FRIEND_MAX_COUNTED then
+					break
+				end
+			end
+		end
+	end
+	return count
+end
+
+function SocialService.RecordCoopDiscovery(userId: number, speciesId: string)
+	if type(speciesId) ~= "string" or #speciesId == 0 then
+		return
+	end
+	coopDiscoveriesByUser[userId] = (coopDiscoveriesByUser[userId] or 0) + 1
+	local party = SocialService.GetPartyForUser(userId)
+	if party and callbacks.OnToast then
+		for _, memberUid in ipairs(party.Members) do
+			if memberUid ~= userId then
+				callbacks.OnToast(
+					memberUid,
+					"🐾 Party Discovery!",
+					`A squadmate discovered new species: {speciesId}!`,
+					"gold"
+				)
+			end
+		end
+	end
+end
+
+function SocialService.RecordSharedEventParticipation(userId: number)
+	sharedEventsByUser[userId] = (sharedEventsByUser[userId] or 0) + 1
+end
+
+function SocialService.GetUserSocialStats(userId: number): {
+	PartyId: string?,
+	CoopDiscoveries: number,
+	SharedEvents: number,
+}
+	return {
+		PartyId = partyByUser[userId],
+		CoopDiscoveries = coopDiscoveriesByUser[userId] or 0,
+		SharedEvents = sharedEventsByUser[userId] or 0,
+	}
+end
+
+function SocialService.GetAllowedPingKinds(): { string }
+	return { "wave", "gg", "help_boss", "visit_base", "nice_creature" }
+end
+
+function SocialService.CleanupPlayer(userId: number)
+	SocialService.LeaveParty(userId)
+	lastPingAt[userId] = nil
+	coopDiscoveriesByUser[userId] = nil
+	sharedEventsByUser[userId] = nil
+end
+
+return SocialService
+]]></ProtectedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX0000004BCE7D286E">
 					<Properties>
 						<string name="Name">WorldBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -27857,11 +29809,11 @@ return WorldBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000492340880C">
+			<Item class="Folder" referent="RBX0000004C7E0496CE">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000004A750ABE72">
+				<Item class="ModuleScript" referent="RBX0000004DFE588557">
 					<Properties>
 						<string name="Name">ProfileStore</string>
 						<ProtectedString name="Source"><![CDATA[--[[
@@ -30112,29 +32064,29 @@ return ProfileStore]]></ProtectedString>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerStorage" referent="RBX0000004BFFD47DD6">
+	<Item class="ServerStorage" referent="RBX0000004E6549CF49">
 		<Properties>
 			<string name="Name">ServerStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX0000004C2EF635A6">
+		<Item class="Folder" referent="RBX0000004F0B9952B7">
 			<Properties>
 				<string name="Name">Templates</string>
 			</Properties>
 		</Item>
-		<Item class="Folder" referent="RBX0000004D83A5C8AA">
+		<Item class="Folder" referent="RBX0000005012DB46B8">
 			<Properties>
 				<string name="Name">BackupData</string>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="StarterGui" referent="RBX0000004EF3489918">
+	<Item class="StarterGui" referent="RBX00000051071E08BF">
 		<Properties>
 			<string name="Name">StarterGui</string>
 			<bool name="ShowDevelopmentGui">true</bool>
 			<token name="ScreenOrientation">2</token>
 		</Properties>
 	</Item>
-	<Item class="StarterPlayer" referent="RBX0000004F72EDAB03">
+	<Item class="StarterPlayer" referent="RBX000000527C001A0A">
 		<Properties>
 			<string name="Name">StarterPlayer</string>
 			<bool name="AutoJumpEnabled">true</bool>
@@ -30147,11 +32099,11 @@ return ProfileStore]]></ProtectedString>
 			<float name="CameraMinZoomDistance">6</float>
 			<bool name="UserEmotesEnabled">true</bool>
 		</Properties>
-		<Item class="StarterPlayerScripts" referent="RBX00000050AB31B43C">
+		<Item class="StarterPlayerScripts" referent="RBX00000053A90FCBF3">
 			<Properties>
 				<string name="Name">StarterPlayerScripts</string>
 			</Properties>
-			<Item class="LocalScript" referent="RBX000000512809F08F">
+			<Item class="LocalScript" referent="RBX000000542966F5DF">
 				<Properties>
 					<string name="Name">Client</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -30194,6 +32146,7 @@ local AtmosphereController = require(Controllers:WaitForChild("AtmosphereControl
 local HudController = require(Controllers:WaitForChild("HudController"))
 local PanelsController = require(Controllers:WaitForChild("PanelsController"))
 local TutorialController = require(Controllers:WaitForChild("TutorialController"))
+local DevDiagnosticsController = require(Controllers:WaitForChild("DevDiagnosticsController"))
 local InputController = require(Controllers:WaitForChild("InputController"))
 
 local function clientStep(name: string, fn: () -> ()): boolean
@@ -30665,6 +32618,11 @@ rBossPhaseUpdate.OnClientEvent:Connect(function(payload: any)
 	end
 end)
 
+-- Optional dev-only server health overlay (Studio/Creator only, toggle F8, standalone ScreenGui)
+clientStep("DevDiagnosticsController.Init", function()
+	DevDiagnosticsController.Init()
+end)
+
 -- Pull initial authoritative state immediately so HUD is never empty if StateSync fired during client load
 rRequestState:FireServer()
 
@@ -30684,11 +32642,11 @@ print(
 ]]></ProtectedString>
 					<bool name="Disabled">false</bool>
 				</Properties>
-				<Item class="Folder" referent="RBX000000523E8AE892">
+				<Item class="Folder" referent="RBX0000005590F67CA0">
 					<Properties>
 						<string name="Name">Controllers</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX00000053BC4F902E">
+					<Item class="ModuleScript" referent="RBX00000056F892E8D6">
 						<Properties>
 							<string name="Name">AnimationController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -30954,7 +32912,7 @@ return AnimationController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005445EC86BC">
+					<Item class="ModuleScript" referent="RBX00000057AAE5213B">
 						<Properties>
 							<string name="Name">AtmosphereController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -31246,7 +33204,237 @@ return AtmosphereController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005526DF0399">
+					<Item class="ModuleScript" referent="RBX000000587ABC8AD9">
+						<Properties>
+							<string name="Name">DevDiagnosticsController</string>
+							<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	DevDiagnosticsController.luau
+	STEAL & SURVIVE 2027 (v2.2.0-rc1 — GLOBAL INFRASTRUCTURE EDITION)
+	Dev-Only Server Health & Performance Diagnostic Overlay (Standalone ScreenGui —
+	NOT registered in PanelsController so existing 12-panel layout & tests stay pristine!).
+
+	SECURITY:
+	• Shortcut: F9 is reserved by Roblox Developer Console; toggle via F8 or Shift+F4 (authorized dev only).
+	• Server strictly enforces ServerHealthService.IsAuthorizedDeveloper(player).
+	• Normal players NEVER receive internal server metrics, PII, or secrets.
+]]
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Remotes = require(Shared:WaitForChild("Net"):WaitForChild("Remotes"))
+local Constants = require(Shared:WaitForChild("Constants"))
+
+local DevDiagnosticsController = {}
+
+local gui: ScreenGui? = nil
+local bodyLabel: TextLabel? = nil
+local gradeBadge: TextLabel? = nil
+local isVisible = false
+local lastSnapshot: { [string]: any }? = nil
+local isAuthorizedHint = false
+local refreshConn: RBXScriptConnection? = nil
+local lastRefreshAt = 0
+
+local function formatSnapshotText(snap: { [string]: any }): string
+	return table.concat({
+		`Version: {tostring(snap.Version or Constants.GAME_VERSION)}  |  Uptime: {tostring(snap.UptimeSeconds or 0)}s  |  Boot: {tostring(snap.BootDurationMs or 0)}ms`,
+		`Players: {tostring(snap.ActivePlayers or 0)}/{tostring(snap.MaxPlayers or 8)}  |  Bases: {tostring(snap.ActiveBases or 0)}/8  |  Wild: {tostring(snap.ActiveWildCreatures or 0)}  |  Parties: {tostring(snap.ActiveParties or 0)}`,
+		`Data Backend: {tostring(snap.DataBackend or "?")}  |  Cross-Server: {tostring(snap.CrossServerBackend or "?")}`,
+		`Budgets -> DS: {tostring(snap.DataStoreBudgetHealth or "?")} | MS: {tostring(snap.MemoryStoreBudgetHealth or "?")} | MSG: {tostring(snap.MessagingBudgetHealth or "?")}`,
+		`Saves Failed: {tostring(snap.FailedSaves or 0)}  |  Emergency Snaps: {tostring(snap.EmergencySnapshots or 0)}  |  Pending Tx: {tostring(snap.PendingTransactions or 0)}`,
+		`Remotes: {tostring(snap.RemoteCallsTotal or 0)} total  |  Throttled: {tostring(snap.RemoteCallsThrottled or 0)}  |  Top: {tostring(snap.TopRemoteAction or "none")}`,
+		`Cross-Server Errs: {tostring(snap.CrossServerFailures or 0)}  |  Active Event: {tostring(snap.ActiveEventId or "none")}`,
+		`Memory -> Lua Heap: {tostring(snap.LuaHeapKb or 0)} KB  |  Total: {tostring(snap.TotalMemoryMb or 0)} MB`,
+		`[Studio/Creator Dev-Only · Zero PII · Press F8 to hide]`,
+	}, "\n")
+end
+
+local function updateUi(snap: { [string]: any })
+	lastSnapshot = snap
+	if bodyLabel then
+		bodyLabel.Text = formatSnapshotText(snap)
+	end
+	if gradeBadge then
+		local g = tostring(snap.Grade or "HEALTHY")
+		gradeBadge.Text = ` {g} `
+		if g == "CRITICAL" then
+			gradeBadge.BackgroundColor3 = Color3.fromRGB(220, 56, 72)
+		elseif g == "DEGRADED" then
+			gradeBadge.BackgroundColor3 = Color3.fromRGB(235, 168, 42)
+		else
+			gradeBadge.BackgroundColor3 = Color3.fromRGB(40, 195, 118)
+		end
+	end
+end
+
+local function ensureGui()
+	if gui then
+		return
+	end
+	local player = Players.LocalPlayer
+	if not player then
+		return
+	end
+	local pg = player:FindFirstChildOfClass("PlayerGui")
+	if not pg then
+		return
+	end
+
+	local sg = Instance.new("ScreenGui")
+	sg.Name = "SS27_DevDiagnosticsGui"
+	sg.ResetOnSpawn = false
+	sg.DisplayOrder = 85
+	sg.Enabled = false
+	sg.Parent = pg
+
+	local panel = Instance.new("Frame")
+	panel.Name = "DiagnosticsCard"
+	panel.Size = UDim2.fromOffset(470, 210)
+	panel.Position = UDim2.new(0, 14, 1, -224)
+	panel.BackgroundColor3 = Color3.fromRGB(14, 18, 28)
+	panel.BackgroundTransparency = 0.08
+	panel.BorderSizePixel = 0
+	panel.Parent = sg
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 10)
+	corner.Parent = panel
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(72, 196, 255)
+	stroke.Thickness = 1.5
+	stroke.Parent = panel
+
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.new(1, -110, 0, 28)
+	title.Position = UDim2.fromOffset(12, 8)
+	title.BackgroundTransparency = 1
+	title.Font = Enum.Font.GothamBold
+	title.TextSize = 14
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.TextColor3 = Color3.fromRGB(215, 240, 255)
+	title.Text = "⚙ SS27 DEV DIAGNOSTICS"
+	title.Parent = panel
+
+	local badge = Instance.new("TextLabel")
+	badge.Size = UDim2.fromOffset(88, 22)
+	badge.Position = UDim2.new(1, -98, 0, 11)
+	badge.BackgroundColor3 = Color3.fromRGB(40, 195, 118)
+	badge.Font = Enum.Font.GothamBold
+	badge.TextSize = 11
+	badge.TextColor3 = Color3.fromRGB(10, 14, 20)
+	badge.Text = " WAITING "
+	badge.Parent = panel
+
+	local bCorner = Instance.new("UICorner")
+	bCorner.CornerRadius = UDim.new(0, 6)
+	bCorner.Parent = badge
+
+	local body = Instance.new("TextLabel")
+	body.Size = UDim2.new(1, -24, 1, -46)
+	body.Position = UDim2.fromOffset(12, 38)
+	body.BackgroundTransparency = 1
+	body.Font = Enum.Font.Code
+	body.TextSize = 12
+	body.TextXAlignment = Enum.TextXAlignment.Left
+	body.TextYAlignment = Enum.TextYAlignment.Top
+	body.TextWrapped = true
+	body.TextColor3 = Color3.fromRGB(224, 232, 244)
+	body.Text = "Requesting authorized server health snapshot..."
+	body.Parent = panel
+
+	gui = sg
+	bodyLabel = body
+	gradeBadge = badge
+end
+
+local function requestRefresh()
+	local ok, ev = pcall(function()
+		return Remotes.WaitForClientEvent(Remotes.Names.RequestServerHealth, 2)
+	end)
+	if ok and ev then
+		ev:FireServer()
+	end
+end
+
+function DevDiagnosticsController.SetVisible(visible: boolean)
+	if visible and not isAuthorizedHint then
+		return
+	end
+	ensureGui()
+	isVisible = visible
+	if gui then
+		gui.Enabled = visible
+	end
+	if visible then
+		lastRefreshAt = os.clock()
+		requestRefresh()
+	end
+end
+
+function DevDiagnosticsController.IsVisible(): boolean
+	return isVisible
+end
+
+function DevDiagnosticsController.GetLastSnapshot(): { [string]: any }?
+	return lastSnapshot
+end
+
+function DevDiagnosticsController.Init()
+	local lp = Players.LocalPlayer
+	if not lp then
+		return
+	end
+	local okAuth, allowed = pcall(function()
+		local creatorId = (game :: any).CreatorId or 0
+		return (creatorId > 0 and lp.UserId == creatorId)
+			or (RunService:IsStudio() and ((game :: any).PlaceId or 0) <= 0 and lp.UserId <= 0)
+	end)
+	isAuthorizedHint = okAuth and allowed == true
+	if not isAuthorizedHint then
+		return
+	end
+
+	local okRecv, snapEv = pcall(function()
+		return Remotes.WaitForClientEvent(Remotes.Names.ServerHealthSnapshot, 5)
+	end)
+	if okRecv and snapEv then
+		snapEv.OnClientEvent:Connect(function(payload: any)
+			if type(payload) == "table" then
+				updateUi(payload)
+			end
+		end)
+	end
+
+	UserInputService.InputBegan:Connect(function(input: InputObject, gameProcessed: boolean)
+		if gameProcessed then
+			return
+		end
+		if input.KeyCode == Enum.KeyCode.F8 then
+			DevDiagnosticsController.SetVisible(not isVisible)
+		end
+	end)
+
+	if not refreshConn then
+		refreshConn = RunService.Heartbeat:Connect(function()
+			if isVisible and (os.clock() - lastRefreshAt) >= 3.0 then
+				lastRefreshAt = os.clock()
+				requestRefresh()
+			end
+		end)
+	end
+end
+
+return DevDiagnosticsController
+]]></ProtectedString>
+						</Properties>
+					</Item>
+					<Item class="ModuleScript" referent="RBX00000059AD51D19A">
 						<Properties>
 							<string name="Name">ExpansionPanels</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -32630,7 +34818,7 @@ return ExpansionPanels
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000056E0D7126E">
+					<Item class="ModuleScript" referent="RBX0000005A7412CCA3">
 						<Properties>
 							<string name="Name">HudController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -33361,7 +35549,7 @@ return HudController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000057ACA44D15">
+					<Item class="ModuleScript" referent="RBX0000005B5CEACF30">
 						<Properties>
 							<string name="Name">InputController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -33595,7 +35783,7 @@ return InputController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000580B0C632C">
+					<Item class="ModuleScript" referent="RBX0000005CF247DFC7">
 						<Properties>
 							<string name="Name">PanelsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -35116,7 +37304,7 @@ return PanelsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005959ED293E">
+					<Item class="ModuleScript" referent="RBX0000005D58AAB963">
 						<Properties>
 							<string name="Name">SoundController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -35213,7 +37401,7 @@ return SoundController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005ABA314CED">
+					<Item class="ModuleScript" referent="RBX0000005E2DD717DC">
 						<Properties>
 							<string name="Name">TutorialController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -36594,7 +38782,7 @@ return TutorialController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005BCD0C5D0E">
+					<Item class="ModuleScript" referent="RBX0000005FC18EC3F0">
 						<Properties>
 							<string name="Name">VisualEffectsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -37170,7 +39358,7 @@ return VisualEffectsController
 			</Item>
 		</Item>
 	</Item>
-	<Item class="Lighting" referent="RBX0000005CEF29C3CE">
+	<Item class="Lighting" referent="RBX00000060678C026D">
 		<Properties>
 			<string name="Name">Lighting</string>
 			<Color3 name="Ambient">
@@ -37203,14 +39391,14 @@ return VisualEffectsController
 			<token name="Technology">3</token>
 		</Properties>
 	</Item>
-	<Item class="SoundService" referent="RBX0000005D4E35098D">
+	<Item class="SoundService" referent="RBX00000061605A0DD8">
 		<Properties>
 			<string name="Name">SoundService</string>
 			<bool name="RespectFilteringEnabled">true</bool>
 			<token name="AmbientReverb">0</token>
 		</Properties>
 	</Item>
-	<Item class="HttpService" referent="RBX0000005E4F8AB48B">
+	<Item class="HttpService" referent="RBX00000062CE2EB045">
 		<Properties>
 			<string name="Name">HttpService</string>
 			<bool name="HttpEnabled">false</bool>

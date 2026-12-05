@@ -62,12 +62,21 @@ local DEFAULT_RULES: { [string]: BucketRule } = {
 	WorldTeleport = { MaxTokens = 2, RefillPerSecond = 0.2 },
 	UpdateAccessibility = { MaxTokens = 8, RefillPerSecond = 2.0 },
 	TogglePvpOptIn = { MaxTokens = 4, RefillPerSecond = 0.5 },
+	RestartTutorial = { MaxTokens = 2, RefillPerSecond = 0.1 },
+	ClaimMilestone = { MaxTokens = 6, RefillPerSecond = 1.5 },
+	RequestServerHealth = { MaxTokens = 4, RefillPerSecond = 0.5 },
+	PartyAction = { MaxTokens = 6, RefillPerSecond = 1.0 },
+	SocialPing = { MaxTokens = 4, RefillPerSecond = 0.35 },
 }
 
 local SecurityService = {}
 
 -- Per-user rate limit buckets: [userId][actionName] = TokenBucket
 local buckets: { [number]: { [string]: TokenBucket } } = {}
+-- Server-wide remote call volume diagnostics (privacy-safe counts only!)
+local remoteCallsTotal = 0
+local remoteCallsThrottled = 0
+local remoteCallsByAction: { [string]: number } = {}
 -- Exploit strike counter per userId
 local strikes: { [number]: number } = {}
 -- Recent security audit events (in-memory ring buffer)
@@ -96,11 +105,16 @@ function SecurityService.ResetForTesting()
 	table.clear(uidLedger)
 	table.clear(movementTracks)
 	table.clear(actionIntervals)
+	table.clear(remoteCallsByAction)
+	remoteCallsTotal = 0
+	remoteCallsThrottled = 0
 	nowFn = os.clock
 	nonceCache = Resilience.CreateTtlCache(512, 120, nowFn)
 end
 
 function SecurityService.CheckRateLimit(userId: number, action: string, customRule: BucketRule?): boolean
+	remoteCallsTotal += 1
+	remoteCallsByAction[action] = (remoteCallsByAction[action] or 0) + 1
 	local rule = customRule or DEFAULT_RULES[action] or { MaxTokens = 6, RefillPerSecond = 2 }
 	local now = nowFn()
 
@@ -129,7 +143,50 @@ function SecurityService.CheckRateLimit(userId: number, action: string, customRu
 		return true
 	end
 
+	remoteCallsThrottled += 1
 	return false
+end
+
+--- Proportional enforcement tier classification — NEVER auto-bans on a single uncertain signal!
+export type EnforcementTier = "NONE" | "LOG_ONLY" | "SOFT_THROTTLE" | "TEMP_COOLDOWN" | "SESSION_KICK"
+
+function SecurityService.GetEnforcementTier(userId: number): EnforcementTier
+	local s = strikes[userId] or 0
+	if s <= 0 then
+		return "NONE"
+	elseif s <= 2 then
+		return "LOG_ONLY"
+	elseif s <= 5 then
+		return "SOFT_THROTTLE"
+	elseif s < Constants.MAX_EXPLOIT_STRIKES_BEFORE_KICK then
+		return "TEMP_COOLDOWN"
+	end
+	return "SESSION_KICK"
+end
+
+function SecurityService.GetRemoteVolume(): { Total: number, Throttled: number, TopAction: string }
+	local topAction = "none"
+	local topCount = 0
+	for act, count in pairs(remoteCallsByAction) do
+		if count > topCount then
+			topCount = count
+			topAction = act
+		end
+	end
+	return {
+		Total = remoteCallsTotal,
+		Throttled = remoteCallsThrottled,
+		TopAction = topAction,
+	}
+end
+
+function SecurityService.GetConfiguredRuleNames(): { string }
+	local out: { string } = {}
+	for k in pairs(DEFAULT_RULES) do
+		table.insert(out, k)
+	end
+	table.sort(out)
+	return out
 end
 
 function SecurityService.RecordStrike(

@@ -1043,11 +1043,69 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 	BaseService.RefreshDeployedCreatures(ownerUserId)
 end
 
+local claimingUsers: { [number]: boolean } = {}
+local overflowUsers: { [number]: boolean } = {}
+
+function BaseService.GetActiveBaseCount(): number
+	local count = 0
+	for _ in pairs(basesByOwner) do
+		count += 1
+	end
+	return count
+end
+
+function BaseService.HasAvailablePlot(): boolean
+	return BaseService.GetActiveBaseCount() < #WorldBuilder.GetPlotAnchors()
+end
+
+function BaseService.GetOverflowCount(): number
+	local count = 0
+	for _ in pairs(overflowUsers) do
+		count += 1
+	end
+	return count
+end
+
+function BaseService.IsOverflowVisitor(userId: number): boolean
+	return overflowUsers[userId] == true
+end
+
+--- Verifies strict 1:1 bijection between basesByOwner and ownerByPlot (zero duplicate ownership!).
+function BaseService.VerifyPlotIntegrity(): (boolean, string?)
+	local seenPlots: { [number]: number } = {}
+	for uid, rt in pairs(basesByOwner) do
+		if rt.OwnerUserId ~= uid then
+			return false, `Owner mismatch on plot {rt.PlotIndex}`
+		end
+		if seenPlots[rt.PlotIndex] ~= nil then
+			return false, `Duplicate plot claim detected on plot {rt.PlotIndex}`
+		end
+		seenPlots[rt.PlotIndex] = uid
+		if ownerByPlot[rt.PlotIndex] ~= uid then
+			return false, `Reverse index mismatch on plot {rt.PlotIndex}`
+		end
+	end
+	for plotIdx, uid in pairs(ownerByPlot) do
+		local rt = basesByOwner[uid]
+		if not rt or rt.PlotIndex ~= plotIdx then
+			return false, `Orphaned ownerByPlot entry at plot {plotIdx}`
+		end
+	end
+	return true, nil
+end
+
 function BaseService.AssignPlot(player: Player): BaseRuntime?
-	local existing = basesByOwner[player.UserId]
+	local uid = player.UserId
+	local existing = basesByOwner[uid]
 	if existing then
+		overflowUsers[uid] = nil
 		return existing
 	end
+	-- Atomic claim guard prevents concurrent double-claim race conditions during rapid join/rejoin
+	if claimingUsers[uid] then
+		return nil
+	end
+	claimingUsers[uid] = true
 
 	local anchors = WorldBuilder.GetPlotAnchors()
 	local chosenAnchor: WorldBuilder.PlotAnchor? = nil
@@ -1058,12 +1116,17 @@ function BaseService.AssignPlot(player: Player): BaseRuntime?
 		end
 	end
 	if not chosenAnchor then
+		claimingUsers[uid] = nil
+		overflowUsers[uid] = true
+		warn(
+			`[BaseService] All {#anchors} base plots occupied — UserId={uid} placed in safe Lobby Visitor overflow mode.`
+		)
 		return nil
 	end
 
 	local now = nowFn()
 	local rt: BaseRuntime = {
-		OwnerUserId = player.UserId,
+		OwnerUserId = uid,
 		OwnerName = player.DisplayName or player.Name,
 		PlotIndex = chosenAnchor.Index,
 		Anchor = chosenAnchor,
@@ -1082,13 +1145,18 @@ function BaseService.AssignPlot(player: Player): BaseRuntime?
 		LastBellRingAt = 0,
 	}
 
-	basesByOwner[player.UserId] = rt
-	ownerByPlot[chosenAnchor.Index] = player.UserId
-	BaseService.RebuildBaseVisual(player.UserId)
+	-- Reserve BOTH maps BEFORE rebuilding 3D geometry so yields can never interleave another claim!
+	basesByOwner[uid] = rt
+	ownerByPlot[chosenAnchor.Index] = uid
+	overflowUsers[uid] = nil
+	claimingUsers[uid] = nil
+	BaseService.RebuildBaseVisual(uid)
 	return rt
 end
 
 function BaseService.ReleasePlot(userId: number)
+	claimingUsers[userId] = nil
+	overflowUsers[userId] = nil
 	local rt = basesByOwner[userId]
 	if not rt then
 		return

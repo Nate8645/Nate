@@ -4,7 +4,7 @@
 	STEAL & SURVIVE 2027 — Sound effect & ambient music registry.
 
 	ZERO fake/stolen rbxassetid links!
-	All 13 original royalty-free .wav files are generated in `assets/audio/`.
+	All 24 original royalty-free .wav files are generated in `assets/audio/`.
 	Upload them inside Roblox Studio (Asset Manager -> Audio -> Bulk Import)
 	and paste your assigned numeric ID strings ("rbxassetid://123456789") below.
 	While AssetId is nil, SoundController skips playback silently with zero errors.

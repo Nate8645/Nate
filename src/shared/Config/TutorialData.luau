@@ -583,6 +583,37 @@ local SYSTEMS: { SystemGuideEntry } = {
 		},
 		ColorRgb = { 255, 206, 58 },
 	},
+	{
+		Id = "multiplayer_safety",
+		Icon = "🛡",
+		Title = {
+			de = "Multiplayer, Freunde, Partys & Spielerschutz",
+			en = "Multiplayer, Friends, Parties & Player Protection",
+		},
+		Summary = {
+			de = "Bis zu 8 aktive Basen pro Server — server-autoritär, fair & ohne unmoderierten Chat!",
+			en = "Up to 8 active bases per server — server-authoritative, fair & Roblox-moderated!",
+		},
+		Bullets = {
+			{
+				de = "• Freund-Beitritt & Partys: Erstelle Gruppen bis 4 Spieler für gemeinsame Events & Serverwechsel.",
+				en = "• Friend Joining & Parties: Form squads of up to 4 players for shared events & server routing.",
+			},
+			{
+				de = "• Automatischer Basis-Schutz: Einzigartige Eigentümerschaft — kein doppelter Claim, saubere Freigabe beim Verlassen.",
+				en = "• Automatic Base Protection: Exclusive ownership — zero duplicate claims, clean release on disconnect.",
+			},
+			{
+				de = "• Speicher- & Anti-Cheat-Schutz: Session-Locking, Transaktions-IDs gegen Duplizierung & gestaffeltes Fair-Play-System.",
+				en = "• Save & Anti-Cheat Protection: Session locking, unique transaction IDs & proportional fair enforcement.",
+			},
+			{
+				de = "• Synchronisierte Live-Events: Deterministische Event-IDs verhindern doppelte Belohnungen auch bei Server-Neustart.",
+				en = "• Synchronized Live Events: Deterministic event IDs prevent duplicate rewards across servers.",
+			},
+		},
+		ColorRgb = { 98, 248, 214 },
+	},
 }
 
 local TutorialData = {

@@ -33,6 +33,7 @@ local DataService = require(script.Parent:WaitForChild("DataService"))
 local SecurityService = require(script.Parent:WaitForChild("SecurityService"))
 local BaseService = require(script.Parent:WaitForChild("BaseService"))
 local AnalyticsWrapper = require(script.Parent:WaitForChild("AnalyticsServiceWrapper"))
+local EconomyLedgerService = require(script.Parent:WaitForChild("EconomyLedgerService"))
 
 export type RaidCallbacks = {
 	OnStateChanged: ((userId: number) -> ())?,
@@ -47,10 +48,31 @@ local RaidService = {}
 
 local activeCarries: { [number]: Types.ActiveRaidCarry } = {}
 local carryVisuals: { [number]: Model } = {}
+-- Atomic concurrent-raid locks (v2.2.0-rc1): prevents two raiders stealing the same vault or creature pedestal at once!
+local vaultLocks: { [number]: number } = {} -- [victimUserId] = thiefUserId
+local echoLocks: { [string]: number } = {} -- [creatureUid] = thiefUserId
+local carryEchoUids: { [number]: string } = {} -- [thiefUserId] = creatureUid
+local carryTxIds: { [number]: string } = {} -- [thiefUserId] = txId
 -- [attackerUserId][victimUserId] = cooldownEndTime
 local targetCooldowns: { [number]: { [number]: number } } = {}
 local callbacks: RaidCallbacks = {}
 local nowFn: () -> number = os.clock
+
+local function releaseLocksForThief(thiefUserId: number, carry: Types.ActiveRaidCarry?)
+	if carry and carry.LootType == "VaultCore" and vaultLocks[carry.VictimUserId] == thiefUserId then
+		vaultLocks[carry.VictimUserId] = nil
+	end
+	local uid = carryEchoUids[thiefUserId]
+	if uid and echoLocks[uid] == thiefUserId then
+		echoLocks[uid] = nil
+	end
+	carryEchoUids[thiefUserId] = nil
+	local txId = carryTxIds[thiefUserId]
+	if txId then
+		EconomyLedgerService.EndPending(txId, false)
+		carryTxIds[thiefUserId] = nil
+	end
+end
 
 function RaidService.Init(cbs: RaidCallbacks?)
 	callbacks = cbs or {}
@@ -66,8 +88,20 @@ function RaidService.ResetForTesting()
 	end
 	table.clear(carryVisuals)
 	table.clear(activeCarries)
+	table.clear(vaultLocks)
+	table.clear(echoLocks)
+	table.clear(carryEchoUids)
+	table.clear(carryTxIds)
 	table.clear(targetCooldowns)
 	nowFn = os.clock
+end
+
+function RaidService.IsVaultLockedByActiveRaid(victimUserId: number): boolean
+	return vaultLocks[victimUserId] ~= nil
+end
+
+function RaidService.IsCreatureEchoLocked(creatureUid: string): boolean
+	return echoLocks[creatureUid] ~= nil
 end
 
 function RaidService.IsCarryingLoot(userId: number): boolean
@@ -207,7 +241,9 @@ local function spawnCarryVisual(raider: Player, speciesId: string?, variant: Typ
 		orb.Shape = Enum.PartType.Ball
 		orb.Size = Vector3.new(2.2, 2.2, 2.2)
 		orb.Color = Color3.fromRGB(255, 86, 162)
-		orb.Material = Enum.Material.Neon
+		orb.Material = if Constants.DEFAULT_PULSING_NEON_ENABLED
+			then Enum.Material.Neon
+			else Enum.Material.SmoothPlastic
 		orb.Anchored = true
 		orb.CanCollide = false
 		orb.CFrame = hrp.CFrame * CFrame.new(0, 4.2, 2.0)
@@ -232,12 +268,24 @@ function RaidService.TryStealVaultCore(raider: Player, victimUserId: number): (b
 		return false, "Target player left."
 	end
 
+	-- Atomic vault lock: blocks simultaneous double-raids against the exact same vault!
+	if vaultLocks[victimUserId] ~= nil then
+		return false, "Another raider is already draining this vault!"
+	end
+
 	local stealAmt = EconomyCalc.ComputeFairRaidVaultLoot(victimData.VaultEnergy)
 	if stealAmt <= 0 then
 		return false, "Target Energy Vault doesn't have enough uncollected energy (min 20)."
 	end
 
-	-- Temporarily hold loot in transit (returned automatically if thief is tagged or disconnects!)
+	local txId = EconomyLedgerService.GenerateTxId("raid_vault", raider.UserId)
+	if not EconomyLedgerService.BeginPending(txId, raider.UserId, "VaultCore") then
+		return false, "Transaction busy — try again."
+	end
+	vaultLocks[victimUserId] = raider.UserId
+	carryTxIds[raider.UserId] = txId
+
+	-- Temporarily hold loot in transit (returned automatically if thief is tagged, dies, or disconnects!)
 	victimData.VaultEnergy = math.max(0, victimData.VaultEnergy - stealAmt)
 	BaseService.UpdateVaultVisual(victimUserId)
 
@@ -309,6 +357,18 @@ function RaidService.TryStealCreatureEcho(
 	if target.Locked then
 		return false, "That creature is Vault-Locked and immune to Echo-Raids!"
 	end
+
+	-- Atomic pedestal lock: prevents two raiders grabbing duplicate simultaneous echoes of the same pedestal!
+	if echoLocks[creatureUid] ~= nil then
+		return false, "Another raider is already copying that creature's Holo-Echo!"
+	end
+	local txId = EconomyLedgerService.GenerateTxId("raid_echo", raider.UserId)
+	if not EconomyLedgerService.BeginPending(txId, raider.UserId, "CreatureEcho") then
+		return false, "Transaction busy — try again."
+	end
+	echoLocks[creatureUid] = raider.UserId
+	carryEchoUids[raider.UserId] = creatureUid
+	carryTxIds[raider.UserId] = txId
 
 	-- Compute fair Holo-Echo energy bounty WITHOUT erasing the owner's original creature!
 	local bounty = EconomyCalc.ComputeEchoHeistBounty(target)
@@ -397,6 +457,7 @@ function RaidService.TryIntercept(defender: Player, thiefUserId: number): (boole
 	end
 
 	activeCarries[thiefUserId] = nil
+	releaseLocksForThief(thiefUserId, carry)
 	clearCarryVisual(thiefUserId)
 	returnLootToVictim(carry, "Loot recovered!")
 
@@ -463,7 +524,9 @@ function RaidService.TryCompleteHeist(raider: Player): (boolean, string)
 		return false, "Profile missing."
 	end
 
+	local completedTxId = carryTxIds[raider.UserId] or EconomyLedgerService.GenerateTxId("raid_done", raider.UserId)
 	activeCarries[raider.UserId] = nil
+	releaseLocksForThief(raider.UserId, carry)
 	clearCarryVisual(raider.UserId)
 
 	raiderData.Energy = MathUtil.SafeAdd(raiderData.Energy, carry.EnergyAmount)
@@ -471,6 +534,16 @@ function RaidService.TryCompleteHeist(raider: Player): (boolean, string)
 		MathUtil.SafeAdd(raiderData.Stats.TotalEnergyEarned, carry.EnergyAmount)
 	raiderData.Stats.TotalRaidsWon += 1
 	raiderData.Shards = MathUtil.SafeAdd(raiderData.Shards, 4)
+	EconomyLedgerService.Record(
+		completedTxId,
+		raider.UserId,
+		"Energy",
+		"CREDIT",
+		carry.EnergyAmount,
+		raiderData.Energy,
+		`RaidComplete_{carry.LootType}`,
+		`victim={carry.VictimUserId}`
+	)
 
 	-- Grant victim automatic Post-Raid Immunity Shield + attacker per-target cooldown!
 	BaseService.GrantImmunity(carry.VictimUserId, Constants.POST_RAID_IMMUNITY_SECONDS)
@@ -567,6 +640,7 @@ function RaidService.StepActiveRaids(players: { Player })
 		local carry = activeCarries[thiefId]
 		if carry then
 			activeCarries[thiefId] = nil
+			releaseLocksForThief(thiefId, carry)
 			clearCarryVisual(thiefId)
 			returnLootToVictim(carry, "Heist timed out — loot returned safely!")
 			local thief = byId[thiefId]
@@ -588,14 +662,70 @@ function RaidService.StepActiveRaids(players: { Player })
 	end
 end
 
+--- Safe rollback when a carrying raider dies or respawns mid-heist (zero stuck loot!).
+function RaidService.OnPlayerDied(userId: number): boolean
+	local carry = activeCarries[userId]
+	if not carry then
+		return false
+	end
+	activeCarries[userId] = nil
+	releaseLocksForThief(userId, carry)
+	clearCarryVisual(userId)
+	returnLootToVictim(carry, "Raider defeated — loot returned safely!")
+	local thief = Players:GetPlayerByUserId(userId)
+	if thief and callbacks.OnWalkSpeedRefresh then
+		callbacks.OnWalkSpeedRefresh(thief)
+	end
+	if callbacks.OnStateChanged then
+		callbacks.OnStateChanged(userId)
+	end
+	return true
+end
+
+--- Aborts any active raid targeting a victim who just activated Dome Shield or left the server.
+function RaidService.AbortRaidsAgainstVictim(victimUserId: number, reason: string?): number
+	local aborted = 0
+	local toAbort: { number } = {}
+	for thiefId, carry in pairs(activeCarries) do
+		if carry.VictimUserId == victimUserId then
+			table.insert(toAbort, thiefId)
+		end
+	end
+	for _, thiefId in ipairs(toAbort) do
+		local carry = activeCarries[thiefId]
+		if carry then
+			activeCarries[thiefId] = nil
+			releaseLocksForThief(thiefId, carry)
+			clearCarryVisual(thiefId)
+			returnLootToVictim(carry, reason or "Shield activated — heist aborted!")
+			aborted += 1
+			local thief = Players:GetPlayerByUserId(thiefId)
+			if thief and callbacks.OnWalkSpeedRefresh then
+				callbacks.OnWalkSpeedRefresh(thief)
+			end
+			if callbacks.OnToast then
+				callbacks.OnToast(thiefId, "Heist Aborted", reason or "Target base is no longer raidable.", "warning")
+			end
+			if callbacks.OnStateChanged then
+				callbacks.OnStateChanged(thiefId)
+			end
+		end
+	end
+	vaultLocks[victimUserId] = nil
+	return aborted
+end
+
 function RaidService.CleanupPlayer(userId: number)
-	-- If a thief disconnects mid-heist, return vault energy cleanly so no energy vanishes!
+	-- If a thief disconnects mid-heist, return vault energy & release atomic locks cleanly!
 	local carry = activeCarries[userId]
 	if carry then
 		activeCarries[userId] = nil
+		releaseLocksForThief(userId, carry)
 		clearCarryVisual(userId)
 		returnLootToVictim(carry, "Raider disconnected — loot returned!")
 	end
+	-- Also clean up any raid that targeted the disconnecting victim so no stale vault lock lingers
+	RaidService.AbortRaidsAgainstVictim(userId, "Target player left server — heist ended.")
 	targetCooldowns[userId] = nil
 end
 

@@ -9,7 +9,7 @@ echo "============================================================"
 echo "  STEAL & SURVIVE 2027 — Full Local Verification Pipeline"
 echo "============================================================"
 
-echo "[1/6] Formatting check (StyLua)..."
+echo "[1/7] Formatting check (StyLua)..."
 if command -v stylua >/dev/null 2>&1; then
   stylua --check src/ tests/ --glob '!src/server/Vendor/**' --glob '!src/shared/Vendor/**'
   echo "  PASS: StyLua formatting clean."
@@ -17,7 +17,7 @@ else
   echo "  SKIP: stylua not installed."
 fi
 
-echo "[2/6] Luau bytecode compilation check (all .luau files)..."
+echo "[2/7] Luau bytecode compilation check (all .luau files)..."
 compiled=0
 while IFS= read -r -d '' f; do
   luau-compile --binary "$f" > /dev/null
@@ -25,7 +25,7 @@ while IFS= read -r -d '' f; do
 done < <(find src tests scripts -name '*.luau' -print0)
 echo "  PASS: Compiled $compiled Luau files with 0 syntax errors."
 
-echo "[3/6] Static type-check on pure standalone Luau modules (luau-analyze --mode=strict)..."
+echo "[3/7] Static type-check on pure standalone Luau modules (luau-analyze --mode=strict)..."
 luau-analyze --mode=strict \
   src/shared/Constants.luau \
   src/shared/Types.luau \
@@ -39,14 +39,20 @@ luau-analyze --mode=strict \
   src/shared/Config/TutorialData.luau
 echo "  PASS: 10 pure strict modules passed luau-analyze (0 TypeErrors)."
 
-echo "[4/6] Static security & anti-pattern audit..."
+echo "[4/7] Static security & anti-pattern audit..."
 python3 scripts/static-security-audit.py
 
-echo "[5/6] Executing real Luau 0.748 VM unit & integration tests..."
+echo "[5/7] Executing real Luau 0.748 VM unit & integration tests..."
 python3 scripts/run-luau-tests.py
 
-echo "[6/6] Building & validating Roblox Studio XML place (.rbxlx)..."
+echo "[6/7] Building & validating Roblox Studio XML place (.rbxlx)..."
 python3 scripts/build-rbxlx.py
+
+echo "[7/7] Packaged .rbxlx XML forensic security audit + offline simulators..."
+python3 scripts/static-security-audit.py --audit-rbxlx
+python3 scripts/simulate-economy.py > /dev/null
+python3 scripts/simulate-scale.py > /dev/null
+echo "  PASS: Packaged XML clean; economy (5 archetypes x 90d) & scale (100..1M CCU) sims PASSED."
 
 echo "============================================================"
 echo "  ALL LOCAL VERIFICATION GATES PASSED!"

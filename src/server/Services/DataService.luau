@@ -331,16 +331,21 @@ function DataService.Init(forceMemoryMode: boolean?)
 	if psModule and psModule:IsA("ModuleScript") then
 		local ok, modOrErr = pcall(require, psModule)
 		if ok and type(modOrErr) == "table" and type(modOrErr.New) == "function" then
+			local targetStoreName = DataService.ResolveDataStoreName()
 			local createOk, storeOrErr = pcall(function()
-				return modOrErr.New(Constants.DATASTORE_NAME, DataService.CreateDefaultProfile())
+				return modOrErr.New(targetStoreName, DataService.CreateDefaultProfile())
 			end)
 			if createOk and storeOrErr then
 				profileStoreInstance = storeOrErr
 				useMemoryFallback = false
 				if RunService:IsStudio() then
-					print("[DataService] Initialized with ProfileStore (Studio Mock/Live auto-handled).")
+					print(
+						`[DataService] Initialized with ProfileStore Studio-isolated store '{targetStoreName}'.`
+					)
 				else
-					print("[DataService] Initialized with live ProfileStore session locking.")
+					print(
+						`[DataService] Initialized with live ProfileStore session locking ('{targetStoreName}').`
+					)
 				end
 				return
 			else
@@ -372,11 +377,42 @@ end
 
 local emergencySnapshots: { [number]: { SavedAt: number, Reason: string?, Data: Types.PlayerProfileData } } =
 	{}
+local failedSaveLog: { { Time: number, UserId: number, Reason: string, Recovered: boolean } } = {}
+local sessionEpochs: { [number]: number } = {}
+local faultInjectMode: string? = nil -- nil | "THROTTLE" | "TIMEOUT" | "UNAVAILABLE"
+
+--- Separates Roblox Studio test saves from live Production saves so QA never pollutes real players!
+function DataService.ResolveDataStoreName(isStudioOverride: boolean?): string
+	local isStudio = if isStudioOverride ~= nil
+		then isStudioOverride
+		else (pcall(function()
+			return RunService:IsStudio()
+		end) and RunService:IsStudio())
+	if isStudio then
+		return Constants.DATASTORE_STUDIO_NAME
+	end
+	return Constants.DATASTORE_NAME
+end
+
+local function recordFailedSave(userId: number, reason: string)
+	table.insert(failedSaveLog, {
+		Time = os.time(),
+		UserId = userId,
+		Reason = reason,
+		Recovered = false,
+	})
+	if #failedSaveLog > 200 then
+		table.remove(failedSaveLog, 1)
+	end
+end
 
 function DataService.ResetMemoryBackendForTesting()
 	table.clear(activeProfiles)
 	table.clear(memoryBackend)
 	table.clear(emergencySnapshots)
+	table.clear(failedSaveLog)
+	table.clear(sessionEpochs)
+	faultInjectMode = nil
 	guidCounter = 0
 	serverSessionTag = DataService.GenerateUniqueId("srv")
 end
@@ -473,6 +509,7 @@ local function loadWithMemoryBackend(
 					return true
 				end)
 				if not ok then
+					recordFailedSave(userId, faultInjectMode or "breaker/fault")
 					AuditLogService.Record("DATA", "WARN", "SAVE_FAILED", userId, "breaker/fault")
 				end
 				return ok
@@ -767,6 +804,237 @@ function DataService.ResetBreakerForTesting()
 	dsBreaker:Reset()
 	faultInjectLoadFail = false
 	faultInjectSaveFail = false
+	faultInjectMode = nil
+end
+
+--- Extended failure simulator ("THROTTLE" | "TIMEOUT" | "UNAVAILABLE" | nil) for disaster-recovery testing.
+function DataService.SetFailureModeForTesting(mode: string?)
+	faultInjectMode = mode
+	if mode == "UNAVAILABLE" or mode == "TIMEOUT" then
+		faultInjectLoadFail = true
+		faultInjectSaveFail = true
+	elseif mode == "THROTTLE" then
+		faultInjectSaveFail = true
+		faultInjectLoadFail = false
+	else
+		faultInjectLoadFail = false
+		faultInjectSaveFail = false
+	end
+end
+
+function DataService.GetFailureMode(): string?
+	return faultInjectMode
+end
+
+--- Records a failed save into the bounded diagnostic buffer (used for ops dashboards & recovery).
+function DataService.RecordFailedSaveDiagnostic(userId: number, reason: string)
+	recordFailedSave(userId, reason)
+end
+
+function DataService.GetFailedSaveLog(): { { Time: number, UserId: number, Reason: string, Recovered: boolean } }
+	return failedSaveLog
+end
+
+function DataService.GetFailedSaveCount(): number
+	local n = 0
+	for _, entry in ipairs(failedSaveLog) do
+		if not entry.Recovered then
+			n += 1
+		end
+	end
+	return n
+end
+
+function DataService.GetEmergencySnapshotCount(): number
+	local n = 0
+	for _ in pairs(emergencySnapshots) do
+		n += 1
+	end
+	return n
+end
+
+--- Deterministic FNV-1a-style integrity checksum across core progression fields (detects silent corruption!).
+function DataService.ComputeProfileChecksum(data: any): string
+	if type(data) ~= "table" then
+		return "INVALID"
+	end
+	local payload = table.concat({
+		tostring(math.floor(tonumber(data.SchemaVersion) or 0)),
+		tostring(math.floor(tonumber(data.Energy) or 0)),
+		tostring(math.floor(tonumber(data.Shards) or 0)),
+		tostring(math.floor(tonumber(data.CosmeticPrisms) or 0)),
+		tostring(math.floor(tonumber(data.VaultEnergy) or 0)),
+		tostring(math.floor(tonumber(data.Prestige) or 0)),
+		tostring(if type(data.Creatures) == "table" then #data.Creatures else -1),
+	}, "|")
+	local hash = 2166136261
+	for i = 1, #payload do
+		hash = bit32.bxor(hash, string.byte(payload, i))
+		hash = (hash * 16777619) % 4294967296
+	end
+	return string.format("%08x", hash)
+end
+
+--- Validates a profile table for corruption (NaN, ±Inf, negative balances, missing subtables) and repairs safely.
+function DataService.ValidateAndRepairProfile(raw: any): (boolean, { string }, Types.PlayerProfileData)
+	local issues: { string } = {}
+	if type(raw) ~= "table" then
+		table.insert(issues, "Root profile was not a table; reconstructed defaults safely.")
+		return false, issues, DataService.CreateDefaultProfile()
+	end
+	local copy: any = deepCopy(raw)
+	local numericFields = { "Energy", "Shards", "CosmeticPrisms", "VaultEnergy", "Prestige" }
+	for _, field in ipairs(numericFields) do
+		local v = copy[field]
+		if type(v) ~= "number" or v ~= v or v == math.huge or v == -math.huge then
+			table.insert(issues, `Corrupt non-finite field '{field}' reset to 0.`)
+			copy[field] = 0
+		elseif v < 0 then
+			table.insert(issues, `Negative field '{field}' clamped to 0.`)
+			copy[field] = 0
+		elseif v > Constants.MAX_CURRENCY_BALANCE then
+			table.insert(issues, `Overflow field '{field}' clamped to ceiling.`)
+			copy[field] = Constants.MAX_CURRENCY_BALANCE
+		end
+	end
+	if type(copy.Creatures) ~= "table" then
+		table.insert(issues, "Missing/invalid Creatures table repaired.")
+		copy.Creatures = {}
+	end
+	if type(copy.Upgrades) ~= "table" then
+		table.insert(issues, "Missing/invalid Upgrades table repaired.")
+		copy.Upgrades = DataService.CreateDefaultProfile().Upgrades
+	end
+	if type(copy.Stats) ~= "table" then
+		table.insert(issues, "Missing/invalid Stats table repaired.")
+		copy.Stats = DataService.CreateDefaultProfile().Stats
+	end
+	if type(copy.SchemaVersion) ~= "number" or copy.SchemaVersion < 1 then
+		table.insert(issues, "Missing/invalid SchemaVersion normalized.")
+		copy.SchemaVersion = Constants.DATA_SCHEMA_VERSION
+	end
+	return #issues == 0, issues, copy :: Types.PlayerProfileData
+end
+
+--- Stale-session fencing: increments monotonic epoch on each load & validates active writer ownership.
+function DataService.BumpSessionEpoch(userId: number): number
+	local nextEpoch = (sessionEpochs[userId] or 0) + 1
+	sessionEpochs[userId] = nextEpoch
+	return nextEpoch
+end
+
+function DataService.GetSessionEpoch(userId: number): number
+	return sessionEpochs[userId] or 0
+end
+
+function DataService.IsSessionFencedValid(userId: number, sessionId: string): boolean
+	local handle = activeProfiles[userId]
+	if not handle or not handle:IsActive() then
+		return false
+	end
+	return handle.SessionId == sessionId
+end
+
+--- Saves only if the provided sessionId still owns the live session lock (blocks stale overwrites!).
+function DataService.FencedSave(userId: number, expectedSessionId: string): (boolean, string?)
+	if not DataService.IsSessionFencedValid(userId, expectedSessionId) then
+		AuditLogService.Record("DATA", "WARN", "STALE_SESSION_WRITE_BLOCKED", userId, expectedSessionId)
+		return false, "Stale session fenced — write rejected to protect newer session"
+	end
+	local handle = activeProfiles[userId]
+	if not handle then
+		return false, "No active profile"
+	end
+	local ok = handle:Save()
+	if not ok then
+		recordFailedSave(userId, faultInjectMode or "SAVE_FAILED")
+		return false, `Save failed ({faultInjectMode or "SAVE_FAILED"})`
+	end
+	return true, nil
+end
+
+export type ProfileBackupSnapshot = {
+	UserId: number,
+	SchemaVersion: number,
+	CreatedAt: number,
+	Checksum: string,
+	StoreNamespace: string,
+	Data: Types.PlayerProfileData,
+}
+
+--- Exports a checksum-verified snapshot of an active or memory-stored profile for rollback/recovery.
+function DataService.CreateBackupSnapshot(userId: number): (ProfileBackupSnapshot?, string?)
+	local data = DataService.GetData(userId)
+	if not data then
+		local rec = memoryBackend[`Player_{userId}`]
+		if rec and type(rec.Data) == "table" then
+			data = rec.Data
+		end
+	end
+	if not data then
+		return nil, "Profile not found for backup"
+	end
+	local cloned = deepCopy(data)
+	return {
+		UserId = userId,
+		SchemaVersion = tonumber(cloned.SchemaVersion) or Constants.DATA_SCHEMA_VERSION,
+		CreatedAt = os.time(),
+		Checksum = DataService.ComputeProfileChecksum(cloned),
+		StoreNamespace = DataService.ResolveDataStoreName(),
+		Data = cloned,
+	}, nil
+end
+
+--- Restores a backup snapshot ONLY if its integrity checksum matches and data passes corruption checks!
+function DataService.RestoreBackupSnapshot(
+	userId: number,
+	snapshot: ProfileBackupSnapshot
+): (boolean, string)
+	if type(snapshot) ~= "table" or snapshot.UserId ~= userId or type(snapshot.Data) ~= "table" then
+		return false, "Invalid backup snapshot or UserId mismatch"
+	end
+	local computed = DataService.ComputeProfileChecksum(snapshot.Data)
+	if computed ~= snapshot.Checksum then
+		AuditLogService.Record(
+			"DATA",
+			"CRITICAL",
+			"BACKUP_CHECKSUM_MISMATCH",
+			userId,
+			`expected={snapshot.Checksum} got={computed}`
+		)
+		return false, "Backup checksum mismatch — restore aborted to prevent corruption!"
+	end
+	local isClean, issues, repaired = DataService.ValidateAndRepairProfile(snapshot.Data)
+	local handle = activeProfiles[userId]
+	if handle and handle:IsActive() then
+		handle.Data = deepCopy(repaired)
+	end
+	memoryBackend[`Player_{userId}`] = {
+		Data = deepCopy(repaired),
+		LockOwner = if handle and handle:IsActive() then serverSessionTag else nil,
+		SavedAt = os.time(),
+	}
+	AuditLogService.Record(
+		"DATA",
+		"INFO",
+		"BACKUP_RESTORED",
+		userId,
+		`checksum={computed} clean={tostring(isClean)} repairs={#issues}`
+	)
+	return true, `Backup restored safely (checksum {computed}).`
+end
+
+--- Inspects whether a player's persisted memory record remained untouched after a transient load failure.
+function DataService.HasPersistedMemoryRecord(userId: number): boolean
+	return memoryBackend[`Player_{userId}`] ~= nil
+end
+
+function DataService.PeekPersistedMemoryEnergyForTesting(userId: number): number?
+	local rec = memoryBackend[`Player_{userId}`]
+	if rec and type(rec.Data) == "table" then
+		return tonumber(rec.Data.Energy)
+	end
+	return nil
 end
 
 --- GDPR / Right-to-be-Forgotten (RTBF) erasure hook for compliance deletion requests.

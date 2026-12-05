@@ -46,6 +46,9 @@ local RaidService = require(Services:WaitForChild("RaidService"))
 local EventService = require(Services:WaitForChild("EventService"))
 local MonetizationService = require(Services:WaitForChild("MonetizationService"))
 local QuestService = require(Services:WaitForChild("QuestService"))
+local EconomyLedgerService = require(Services:WaitForChild("EconomyLedgerService"))
+local SocialService = require(Services:WaitForChild("SocialService"))
+local ServerHealthService = require(Services:WaitForChild("ServerHealthService"))
 
 local WEATHER_CYCLE = { "ClearAurora", "SunbeamHaze", "AuroraSnow", "PrismSpores", "Starfall" }
 local activeWeather = "ClearAurora"
@@ -699,6 +702,7 @@ end)
 bindRemote(Remotes.Names.ActivateShield, function(player: Player)
 	local ok, msg = BaseService.ActivateManualShield(player)
 	if ok then
+		RaidService.AbortRaidsAgainstVictim(player.UserId, "Dome Shield activated — heist aborted!")
 		QuestService.CompleteTutorialStep(player, 5)
 	end
 	sendToast(
@@ -1437,6 +1441,7 @@ local function onPlayerAdded(player: Player)
 			else 0}, New={tostring(isBrandNew)}, Backend={DataService.GetBackendMode()})`
 	)
 
+	SocialService.OnPlayerJoined(player)
 	pushStateToUser(player.UserId)
 
 	if offlineGain > 0 then
@@ -1464,6 +1469,7 @@ local function onPlayerRemoving(player: Player)
 	dashBoostUntil[uid] = nil
 	lastDuelAt[uid] = nil
 	lastVoidRescueAt[uid] = nil
+	SocialService.CleanupPlayer(uid)
 	RaidService.CleanupPlayer(uid)
 	CreatureService.CleanupPlayer(uid)
 	BaseService.ReleasePlot(uid)
@@ -1594,6 +1600,121 @@ task.spawn(function()
 	end
 end)
 
+-- v2.2.0-rc1: Initialize SocialService, ServerHealthService & guarded infrastructure remotes
+bootStep("SocialService.Init", function()
+	SocialService.Init({
+		OnToast = function(uid, title, body, kind)
+			sendToast(uid, title, body, kind)
+		end,
+		OnFriendJoinNotice = function(uid, friendName, pct)
+			sendToast(uid, "🤝 Freund beigetreten!", `{friendName} spielt mit dir! (+{pct}% Bonus)`, "gold")
+		end,
+	})
+end)
+
+bootStep("ServerHealthService.Init", function()
+	ServerHealthService.Init({
+		GetActiveBaseCount = BaseService.GetActiveBaseCount,
+		GetActiveCreatureCount = function()
+			local n = 0
+			for _ in pairs(CreatureService.GetWildSpawns()) do
+				n += 1
+			end
+			return n
+		end,
+		GetPendingTxCount = EconomyLedgerService.GetPendingCount,
+		GetFailedSaveCount = DataService.GetFailedSaveCount,
+		GetEmergencySnapshotCount = DataService.GetEmergencySnapshotCount,
+		GetRemoteVolume = SecurityService.GetRemoteVolume,
+		GetCrossServerFailures = CrossServerService.GetCrossServerFailureCount,
+		GetActivePartyCount = SocialService.GetPartyCount,
+		GetActiveEventId = function()
+			local ev = EventService.GetActiveEvent()
+			return if ev then ev.Id else nil
+		end,
+		GetDataBackendMode = DataService.GetBackendMode,
+		GetCrossServerBackendMode = CrossServerService.GetBackendMode,
+	})
+end)
+
+-- Dev-only Server Health Diagnostics remote (strictly creator/Studio gated — zero PII/secrets!)
+bindRemote(Remotes.Names.RequestServerHealth, function(player: Player)
+	if not ServerHealthService.IsAuthorizedDeveloper(player) then
+		SecurityService.RecordStrike(player, player.UserId, "Unauthorized RequestServerHealth attempt", 1)
+		return
+	end
+	local snap = ServerHealthService.CollectSnapshot()
+	Remotes.GetServerEvent(Remotes.Names.ServerHealthSnapshot):FireClient(player, snap)
+end)
+
+-- Safe private party actions (create / join / leave / prep_travel)
+bindRemote(Remotes.Names.PartyAction, function(player: Player, rawAction: any, rawArg: any)
+	local act = Sanitizer.ExpectEnum(rawAction, { "create", "join", "leave", "prep_travel" })
+	if not act then
+		return
+	end
+	if act == "create" then
+		local ok, msg = SocialService.CreateParty(player)
+		sendToast(player.UserId, "👥 Party", msg, if ok then "success" else "warning")
+	elseif act == "join" then
+		local code = Sanitizer.ExpectString(rawArg, 48, 3)
+		if not code then
+			return
+		end
+		local ok, msg = SocialService.JoinParty(player, code)
+		sendToast(player.UserId, "👥 Party", msg, if ok then "success" else "warning")
+	elseif act == "leave" then
+		local ok, msg = SocialService.LeaveParty(player.UserId)
+		sendToast(player.UserId, "👥 Party", msg, if ok then "info" else "warning")
+	elseif act == "prep_travel" then
+		local worldId = Sanitizer.ExpectString(rawArg, 40, 2) or "nexus_prime"
+		local ok, _, msg = SocialService.PreparePartyWorldTravel(player.UserId, worldId)
+		sendToast(player.UserId, "🌍 Party Travel", msg, if ok then "success" else "warning")
+	end
+end)
+
+-- Preset social interaction pings (ZERO unmoderated custom free-text chat!)
+bindRemote(Remotes.Names.SocialPing, function(player: Player, rawKind: any, rawTargetUid: any)
+	local kind = Sanitizer.ExpectEnum(rawKind, { "wave", "gg", "help_boss", "visit_base", "nice_creature" })
+	if not kind then
+		return
+	end
+	local targetUid: number? = nil
+	if rawTargetUid ~= nil then
+		targetUid = Sanitizer.ExpectNumber(rawTargetUid, 1, 9_999_999_999)
+	end
+	local ok, msg = SocialService.SendPresetPing(player, kind, targetUid)
+	if not ok then
+		sendToast(player.UserId, "Social Ping", msg, "info")
+	end
+end)
+
+-- Periodic server heartbeat publication into TTL-bounded discovery directory
+task.spawn(function()
+	while true do
+		local plist = Players:GetPlayers()
+		local uids: { number } = {}
+		for _, p in ipairs(plist) do
+			table.insert(uids, p.UserId)
+		end
+		local snap = ServerHealthService.CollectSnapshot()
+		local jobId = if type((game :: any).JobId) == "string" and #(game :: any).JobId > 0
+			then (game :: any).JobId
+			else "local_studio"
+		CrossServerService.PublishServerHeartbeat(
+			jobId,
+			"eu-central",
+			#plist,
+			Constants.MAX_PLAYERS_PER_SERVER,
+			if snap.ActiveEventId ~= "none" then snap.ActiveEventId else nil,
+			uids,
+			snap.Grade,
+			false
+		)
+		task.wait(Constants.SERVER_HEARTBEAT_INTERVAL_SECONDS)
+	end
+end)
+
 -- 6. Graceful Server Shutdown Persistence (Flush sharded community deltas + all profiles!)
 game:BindToClose(function()
 	print("[SS27 Server] BindToClose: flushing cross-server deltas & all active player profiles...")
@@ -1604,6 +1725,7 @@ game:BindToClose(function()
 end)
 
 local totalBootMs = math.floor((os.clock() - bootStartedAt) * 1000 + 0.5)
+ServerHealthService.MarkInitialized(totalBootMs, #bootFailedSteps)
 print(
 	`[SS27 Server] {Constants.GAME_NAME} v{Constants.GAME_VERSION} is LIVE and ready in {totalBootMs} ms (Data={DataService.GetBackendMode()}, CrossServer={CrossServerService.GetHealth().Backend}, Plots={#WorldBuilder.GetPlotAnchors()}, FailedSteps={#bootFailedSteps})!`
 )

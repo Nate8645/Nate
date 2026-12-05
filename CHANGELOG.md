@@ -1,5 +1,33 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[2.2.0-rc1]` — 2026-12-05 (GLOBAL INFRASTRUCTURE EDITION — Multiplayer-Härtung, DataStore-Recovery, 1M-CCU-Modell & Dev-Diagnose)
+
+> **Status:** Pre-Release / Release Candidate (`737 / 737 PASS` in Luau `0.748` CLI VM, `0` Security-Errors/Warnings). **Gate 10 (echter Roblox Studio Solo + 2/4/8-Spieler-Test) ist `PENDING STUDIO VERIFICATION`. Keine Veröffentlichung auf Roblox ohne Nutzer-Zustimmung.**
+
+### Neue `--!strict` Services & Controller (`+4` Module → `21` Server-Services, `10` Client-Controller)
+- **`EconomyLedgerService.luau` (NEU):** Server-autoritäres Transaktions-Ledger für `Energy`, `Shards`, `CosmeticPrisms`, `VaultEnergy`, `Resource`, `Creature`, `Cosmetic`. Eindeutige `txId` + Dedup-Cache (`1.024` IDs), Pending-Tracking, strikte Ablehnung von `NaN`, `±Inf`, `<= 0`, Überziehungen und Überschreitungen von `MAX_CURRENCY_BALANCE = 1T`, Ring-Buffer (`500` Einträge) & Source/Sink-Rollups.
+- **`SocialService.luau` (NEU):** Private Partys (max. `4` Spieler, automatische Leader-Übergabe, `PreparePartyWorldTravel`), **5 sichere Preset-Interaktions-Pings** (`wave`, `gg`, `help_boss`, `visit_base`, `nice_creature`, `6 s` Anti-Spam-Cooldown — **kein unmoderierter Custom-Chat**, **keine unnötige PII!**), Freund-Beitritts-Benachrichtigung mit **`30 s` Leave/Rejoin-Cooldown** gegen Farming-Missbrauch, Co-op-Entdeckungs- & Shared-Event-Zähler.
+- **`ServerHealthService.luau` (NEU):** Privacy-sichere Gesundheitsbewertung (`HEALTHY` / `DEGRADED` / `CRITICAL`) mit Uptime, Boot-Zeit, aktiven Spielern/Basen/Kreaturen/Partys, Pending-Tx, Failed-Saves, Emergency-Snapshots, Remote-Volumen, Cross-Server-Fehlern, Memory-Stats & Budget-Status. Strikt auf autorisierte **Studio-/Creator-Konten** beschränkt (`IsAuthorizedDeveloper`); normale Spieler erhalten keinerlei interne Daten.
+- **`DevDiagnosticsController.luau` (NEU):** Eigenständiges Client-Overlay (`SS27_DevDiagnosticsGui`, **nicht** in `PanelsController` → `12` Panels unverändert!), per **`F8`** umschaltbar (nur Studio/Creator, Refresh alle `3 s` wenn geöffnet).
+
+### Gehärtete Kern-Services (`src/server/Services/`)
+- **`DataService.luau`:** Studio- vs. Produktions-Namespace-Isolation (`ResolveDataStoreName`: `StealAndSurvive2027_StudioDev_v1` vs. `StealAndSurvive2027_PlayerData_v1`), FNV-1a-Integritäts-Checksumme (`ComputeProfileChecksum`), Korruptions-Erkennung & sichere Reparatur (`ValidateAndRepairProfile`), Stale-Session-Fencing (`BumpSessionEpoch`, `IsSessionFencedValid`, `FencedSave`), Failed-Save-Diagnose-Ring-Buffer (`200` Einträge), checksum-geprüftes Backup/Restore (`CreateBackupSnapshot`, `RestoreBackupSnapshot`) und erweiterte Failure-Simulationen (`THROTTLE` / `TIMEOUT` / `UNAVAILABLE` — überschreiben bestehende Saves **niemals** mit Defaults!).
+- **`BaseService.luau`:** Atomarer Re-Entrancy-Claim-Lock (`claimingUsers`), strenge 1:1-Bijektionsprüfung (`VerifyPlotIntegrity`), 8-Spieler-Kapazitätsschutz mit sicherem **Lobby-Visitor-Overflow-Modus** (`IsOverflowVisitor`, `GetOverflowCount`).
+- **`RaidService.luau`:** Atomare Concurrent-Raid-Locks pro Tresor (`vaultLocks`) & pro Kreatur-Sockel (`echoLocks`), `EconomyLedgerService`-`txId`-Verfolgung, `OnPlayerDied(uid)`, `AbortRaidsAgainstVictim(victimUid)` (automatisch bei Dome-Schild & Opfer-Disconnect!), `100 %` Beute-Erhaltung (Vault + Overflow sicher in Bank-Energie!) sowie `CoreOrb`-Visual-Stability-Fix (`DEFAULT_PULSING_NEON_ENABLED`).
+- **`CrossServerService.luau`:** Multi-Server-Discovery & TTL-Heartbeat-Registry (`PublishServerHeartbeat`, `PruneExpiredServers`, `GetActiveServers`, `GetGlobalPopulationEstimate`, `65 s` TTL, reservierte Server standardmäßig privat), `FindFriendServer`, region-/freund-/auslastungsbewusstes `RecommendBestServerForJoin`, Fehlerzähler (`GetCrossServerFailureCount`).
+- **`EventService.luau`:** **8 erweiterbare F2P-Live-Event-Templates** (`INVASION`, `METEOR_SHOWER`, `RARE_SPAWN_SURGE`, `COOP_BOSS`, `TREASURE_HUNT`, `WEEKEND_CHALLENGE`, `SEASONAL_FESTIVAL`, `COMMUNITY_MILESTONE`), deterministische Instanz-IDs (`ComputeDeterministicEventInstanceId`) & Duplikat-Reward-Sperre (`TryClaimEventRewardSlot`).
+- **`SecurityService.luau`:** Remote-Volumen-Metriken (`GetRemoteVolume`), **proportionale Durchsetzungsstufen** (`NONE` → `LOG_ONLY` → `SOFT_THROTTLE` → `TEMP_COOLDOWN` → `SESSION_KICK` ab `12` Strikes — **kein 1-Signal-Auto-Ban!**) & Rate-Limit-Regeln für alle neuen Remotes.
+
+### Remotes, Tutorial, QA-Werkzeuge, Simulatoren & Docs
+- **`Remotes.luau`:** `+4` neue RemoteEvents (`RequestServerHealth`, `ServerHealthSnapshot`, `PartyAction`, `SocialPing` → **`55`** Keys in `Remotes.Names`).
+- **`TutorialData.luau`:** Alle **6** interaktiven Kapitel erhalten + neuer zweisprachiger System-Guide **`multiplayer_safety`** (DE/EN).
+- **Vor-Release-Bugfix (gefunden durch `V22-009`):** `Remotes.GetEvent` → `Remotes.GetServerEvent` (Server) bzw. `Remotes.WaitForClientEvent` (Client) in `init.server.luau` & `DevDiagnosticsController.luau`.
+- **Neue/Erweiterte Skripte:** `scripts/studio-multiplayer-qa.luau` (Studio Server Command Bar QA-Harness), `scripts/simulate-economy.py` (5 Archetypen × `1/7/30/90` Tage, `100 %` F2P, `0` P2W), `scripts/simulate-scale.py` (`100..1.000.000` CCU gegen offizielle Mai/Juli-2026-Roblox-Quotas), `scripts/static-security-audit.py --audit-rbxlx` (XML-Audit), `scripts/run-tests.sh` (**7 Gates**).
+- **Neue Testsuite:** `tests/run_v22_infra_suite.luau` (**`+115` Tests → `737 / 737 PASS`, `0` FAIL**).
+- **Neue/Aktualisierte Dokumentation:** `MULTIPLAYER-ARCHITECTURE.md`, `SCALABILITY-ROADMAP.md`, `SECURITY-AUDIT.md`, `STUDIO-TEST-GUIDE-DE.md` (10 Schritte, anfängerfreundlich), `DATASTORE-RECOVERY.md`, `PERFORMANCE-REPORT.md`, `ASSET-MANIFEST.md` (exakte SHA-256 aller 24 WAVs + 14 PNGs), `RELEASE-CHECKLIST.md` (Gates 1–10), `docs/RESEARCH-EVALUATION-v22.md` (**26** live geprüfte GitHub-Repos + 2026 Roblox-Quotas), `README.md`, `TEST_REPORT.md`, `BLOCKERS.md`, `SECURITY.md`, `PROJECT_MEMORY.md`.
+
+---
+
 ## `[2.1.0-rc1]` — 2026-12-04 (PREMIUM GAME DESIGN EDITION — Interaktives Tutorial [H], 3D-Wegweiser & 2027 Polish)
 
 ### Nach erfolgreichem Roblox-Studio-`F5`-Test von `v2.0.0-rc4` (Client & Server OK, Plugin `5654704133` deaktiviert)

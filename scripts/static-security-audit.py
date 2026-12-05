@@ -151,6 +151,52 @@ def main() -> int:
         f"(+{len(defined_remote_keys)} remote keys, {len(ctrl_defs)} client controllers) -> "
         f"{errors} errors, {warnings} warnings."
     )
+
+    if "--audit-rbxlx" in sys.argv:
+        import xml.etree.ElementTree as ET
+        rbxlx_path = ROOT / "releases" / "StealAndSurvive2027.rbxlx"
+        if not rbxlx_path.exists():
+            print(f"[ERROR] Missing {rbxlx_path} for --audit-rbxlx check!")
+            return 1
+        tree = ET.parse(rbxlx_path)
+        root_el = tree.getroot()
+        xml_scripts = 0
+        xml_errors = 0
+        for item in root_el.iter("Item"):
+            cls = item.attrib.get("class", "")
+            if cls in ("Script", "LocalScript", "ModuleScript"):
+                xml_scripts += 1
+                sname = "unnamed"
+                src_text = ""
+                props = item.find("Properties")
+                if props is not None:
+                    for ch in props:
+                        if ch.attrib.get("name") == "Name" and ch.text:
+                            sname = ch.text
+                        elif ch.attrib.get("name") == "Source" and ch.text:
+                            src_text = ch.text
+                clean_xml_src = strip_comments(src_text)
+                for rule_id, pat in VENDOR_CRITICAL_RULES:
+                    m = pat.search(clean_xml_src)
+                    if m:
+                        print(
+                            f"[ERROR] rbxlx:{cls}:{sname} ({rule_id}): "
+                            f"Forbidden token '{m.group(0)}' inside packaged XML script!"
+                        )
+                        xml_errors += 1
+                m_asset = re.search(r"rbxassetid://[1-9]\d{4,}", clean_xml_src)
+                if m_asset:
+                    print(
+                        f"[ERROR] rbxlx:{cls}:{sname} (NO_FAKE_RBXASSETID): "
+                        f"Hardcoded asset '{m_asset.group(0)}' inside packaged XML!"
+                    )
+                    xml_errors += 1
+        print(
+            f"[static-security-audit] Packaged XML audit: {rbxlx_path.name} "
+            f"({xml_scripts} embedded scripts) -> {xml_errors} errors."
+        )
+        errors += xml_errors
+
     return 1 if errors > 0 else 0
 
 

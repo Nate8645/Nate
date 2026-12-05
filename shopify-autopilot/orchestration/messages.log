@@ -1,0 +1,9 @@
+2026-12-05T14:57:20Z | SEED | 15 Aufgaben geladen
+2026-12-05T14:57:20Z | CLAIM #1 | sa-ceo
+2026-12-05T14:57:20Z | MSG sa-ceo -> sa-shopify-manager | Bitte Shop-Struktur lesend inventarisieren, sobald Shopify-Zugriff da ist.
+2026-12-05T14:57:20Z | CLAIM #2 | sa-shopify-manager
+2026-12-05T14:57:20Z | BLOCKED #2 | Shopify-MCP nicht angemeldet - Lesezugriff fehlt
+2026-12-05T14:57:20Z | DONE #15 | QC-Checkliste in memory/qc/checklist.md angelegt
+2026-12-05T14:57:20Z | CHECKPOINT | 20261205T145720Z_phase5-init.json
+2026-12-05T14:57:20Z | RECOVER | aus 20261205T145720Z_phase5-init.json
+2026-12-05T14:57:46Z | CHECKPOINT | 20261205T145746Z_phase5-qc-real.json

@@ -1,7 +1,7 @@
-# PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-rc1`)
+# PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-final-rc`)
 
 > **Persistentes technisches Projektgedächtnis** für `Nate8645/Nate` · Branch: **`arena/b75b80b7-nate`** · Stand: **`2026-12-05`**  
-> **Aktuelles Ziel:** **`v3.0.0-rc1` (`GLOBAL LAUNCH 2027`)** — Pre-Release (`CHF 0` Budget, `auto_publish = false`, `persistent_24_7_daemon = false`).
+> **Aktuelles Ziel:** **`v3.0.0-final-rc` (`GLOBAL LAUNCH 2027`)** — Finaler Pre-Release (`CHF 0` Budget, `auto_publish = false`, `persistent_24_7_daemon = false`). **Keine Phase 11 starten — nächster Schritt sind echte Roblox-Studio-Tests & Spieler!**
 
 ---
 
@@ -18,7 +18,8 @@
 | 7 | `v2.3.0-rc1` | `f5912208` | 852 | `PENDING` | AAA-Landmarks, 4 Biome, PvP-Stadion, 15-State-Anim, Camera, **36 WAVs** |
 | 8 | `v2.4.0-rc1` | `84e61e09` | 979 | `PENDING` | **21** faire Produkte (`ID=0`), atomarer `HandleReceipt`-Rollback, VIP Lounge |
 | 9 | `v2.5.0-rc1` | `675ad9ea` | 1,106 | `PENDING` | Highlights, Anti-Abuse-Invites, 2P/4P-Koop, 10 Live-Events, **13 Locales** (`+pl`) + CSV, 6 Konzept-Thumbnails |
-| **10** | **`v3.0.0-rc1`** | *HEAD* | **1,166** | **`PENDING`** | **`GLOBAL LAUNCH 2027`:** `LiveOps.MinClientVersion`-Fix, saubere Live-Shop-UI, `studio/`-OS + `studio-ops.py`, 60 End-to-End-Tests, 23 Gates, dt. Creator-Hub-Launch-Guide |
+| **10** | `v3.0.0-rc1` | `2402bde4` | 1,166 | `PENDING` | `LiveOps.MinClientVersion`-Fix, saubere Live-Shop-UI, 60-Rollen Studio-OS, 23 Gates |
+| **Final** | **`v3.0.0-final-rc`** | *HEAD* | **1,171** | **`PENDING`** | **Live-Wiring `RaidsEnabled`-Kill-Switch, `MaintenanceMode`, `HighlightService` & `RevenueAnalyticsService`-Funnel** |
 
 ---
 

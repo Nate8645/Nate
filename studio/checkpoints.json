@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
   "branch": "arena/b75b80b7-nate",
-  "current_checkpoint": "v3.0.0-rc1",
+  "current_checkpoint": "v3.0.0-final-rc",
   "checkpoints": [
     { "tag": "v0.9.0-rc1", "phase": 1, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Core gameplay foundation" },
     { "tag": "v1.0.0-rc2", "phase": 2, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Core loop expansion" },
@@ -13,6 +13,7 @@
     { "tag": "v2.3.0-rc1", "phase": 7, "commit": "f5912208", "tests_passed": 852, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "AAA visual landmarks, 4 biomes, PvP arena, 15-state anim, 36 WAVs" },
     { "tag": "v2.4.0-rc1", "phase": 8, "commit": "84e61e09", "tests_passed": 979, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "21 fair products (ID=0), atomic HandleReceipt rollback, VIP lounge" },
     { "tag": "v2.5.0-rc1", "phase": 9, "commit": "675ad9ea", "tests_passed": 1106, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Highlights, anti-abuse invites, 2P/4P co-op, 10 campaigns, 13-lang CSV, 6 concept thumbs" },
-    { "tag": "v3.0.0-rc1", "phase": 10, "status": "ACTIVE_CANDIDATE", "studio_verified": false, "note": "GLOBAL LAUNCH 2027 pre-release: LiveOps MinClientVersion fix, clean public shop UI, Studio OS CLI, end-to-end launch suite, 23 acceptance gates" }
+    { "tag": "v3.0.0-rc1", "phase": 10, "commit": "2402bde4", "tests_passed": 1166, "status": "PUBLISHED_TAG", "studio_verified": false, "note": "Phase 10 pre-release: LiveOps MinClientVersion fix, clean shop UI, 60-role Studio OS, 23 gates" },
+    { "tag": "v3.0.0-final-rc", "phase": 10, "status": "ACTIVE_CANDIDATE", "studio_verified": false, "note": "Final Launch RC: RaidsEnabled kill-switch & MaintenanceMode live-wired, HighlightService & RevenueAnalytics funnel live-wired, 1,171 tests PASS" }
   ]
 }

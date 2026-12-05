@@ -1,15 +1,15 @@
-# STEAL & SURVIVE 2027 — `v3.0.0-rc1` (`GLOBAL LAUNCH 2027`)
+# STEAL & SURVIVE 2027 — `v3.0.0-final-rc` (`GLOBAL LAUNCH 2027`)
 
-> **Release Candidate Status:** **Pre-Release (`PRE_RELEASE_RC`)** · **`15 / 23` automatisierte Gates `PASS`** · **`1,166 / 1,166` Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: `CHF 0`**  
+> **Release Candidate Status:** **Finaler Pre-Release (`FINAL_RC`)** · **`15 / 23` automatisierte Gates `PASS`** · **`1,171 / 1,171` Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: `CHF 0`**  
 > ⚠️ **Gates 16–23** (*echter Roblox Studio Solo- & Multiplayer-Test, Private Publish, Live-DataStore, optionale Testkäufe, Closed Beta, P0/P1-Freigabe & explizite Owner-Zustimmung*) stehen auf **`PENDING OWNER VERIFICATION`**. **Noch NICHT live auf Roblox veröffentlicht!**
 
 ---
 
-## Direkter Download (`v3.0.0-rc1` — `GLOBAL LAUNCH EDITION`)
+## Direkter Download (`v3.0.0-final-rc` — `FINAL LAUNCH CANDIDATE`)
 
-- **Roblox Studio Place (`.rbxlx`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc1/releases/StealAndSurvive2027.rbxlx`
-- **Komplettes SourceKit (`.zip`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc1/releases/StealAndSurvive2027-SourceKit.zip`
-- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v3.0.0-rc1`
+- **Roblox Studio Place (`.rbxlx`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-final-rc/releases/StealAndSurvive2027.rbxlx`
+- **Komplettes SourceKit (`.zip`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-final-rc/releases/StealAndSurvive2027-SourceKit.zip`
+- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v3.0.0-final-rc`
 
 ---
 
@@ -51,7 +51,7 @@ python3 scripts/marketing-ops.py --validate
 | `[2/7]` | `luau-compile` (`0.748`) | **`98 / 98 PASS`** (`0` Syntaxfehler) |
 | `[3/7]` | `luau-analyze --mode=strict` | **`14 / 14 PASS`** (`0` TypeErrors) |
 | `[4/7]` | Statisches Security-Audit | **`0 Errors, 0 Warnings`** (`73` 1st-Party + `10` Vendor + `12` Controller) |
-| `[5/7]` | **11 Luau-`0.748`-VM-Suiten** | **`1,166 / 1,166 PASS`** (`1,106` bestehend + **`60`** neu) |
+| `[5/7]` | **11 Luau-`0.748`-VM-Suiten** | **`1,171 / 1,171 PASS`** (`0` Fehler) |
 | `[6/7]` | `.rbxlx` + `SourceKit.zip` Build | **PASS** (`109` Instanzen, `83` Scripts) |
 | `[7/7]` | XML-Audit + 3 Sims + CSV + Marketing-OS + Studio-OS | **PASS** (`0` XML-Errors) |
 
@@ -59,7 +59,7 @@ python3 scripts/marketing-ops.py --validate
 
 ## Wichtige Launch-Dokumente
 
-- **Start hier (Deutsch):** `CREATOR-HUB-LAUNCH-GUIDE-DE.md` · `STUDIO-FINAL-TEST-GUIDE-DE.md` · `PRIVATE-BETA-GUIDE.md` · `MONETIZATION-SETUP-GUIDE-DE.md`
+- **Start hier (Deutsch):** `CREATOR-HUB-LAUNCH-GUIDE-DE.md` · `FINAL-STUDIO-TEST-GUIDE-DE.md` · `PRIVATE-BETA-GUIDE.md` · `MONETIZATION-SETUP-GUIDE-DE.md`
 - **Prüfberichte:** `FINAL-TEST-REPORT.md` · `FINAL-SECURITY-AUDIT.md` · `FINAL-PERFORMANCE-REPORT.md` · `BLOCKERS.md` · `RELEASE-CHECKLIST.md` *(23 Gates)*
-- **Katalog, Assets & Marketing:** `PRODUCT-CATALOG.md` · `ASSET-MANIFEST.md` · `GLOBAL-MARKETING-PLAN.md` · `TIKTOK-CONTENT-FACTORY.md` *(50 Konzepte)* · `ROAD-TO-ONE-MILLION.md`
+- **Katalog, Assets & Marketing:** `PRODUCT-CATALOG.md` · `ASSET-MANIFEST.md` · `MARKETING-PACKAGE.md` · `GLOBAL-MARKETING-PLAN.md` · `TIKTOK-CONTENT-FACTORY.md` *(50 Konzepte)* · `ROAD-TO-ONE-MILLION.md`
 - **Autonomous Game Studio OS:** `PROJECT_MEMORY.md` · `AGENTS.md` · `CLAUDE.md` · `STUDIO-MASTERPLAN.md` · `DEVELOPMENT-BACKLOG.md` · `LIVE-OPERATIONS.md` · `CONTENT-ROADMAP-2027.md` · `SECURITY-POLICY.md` · `RELEASE-POLICY.md` · `INCIDENT-RESPONSE.md` · `DAILY-OPERATIONS.md` · `WEEKLY-OPERATIONS.md` · `MONTHLY-OPERATIONS.md` · `BUSINESS-DASHBOARD.md`

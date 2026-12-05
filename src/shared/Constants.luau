@@ -8,9 +8,9 @@
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "3.0.0-rc1",
+	GAME_VERSION = "3.0.0-final-rc",
 	RELEASE_CODENAME = "GLOBAL LAUNCH 2027",
-	RELEASE_CHANNEL = "PRE_RELEASE_RC",
+	RELEASE_CHANNEL = "FINAL_RC",
 	DATA_SCHEMA_VERSION = 4,
 
 	-- Phase 9 (v2.5.0-rc1): Safe, abuse-resistant friend invite & capture limits

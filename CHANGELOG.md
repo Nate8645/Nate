@@ -1,5 +1,19 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[3.0.0-final-rc]` — 2026-12-05 (`GLOBAL LAUNCH 2027` — Final Launch Candidate: Live Kill-Switches, Highlight/Analytics Live-Wiring & `1,171/1,171` Tests)
+
+> **Status:** Finaler GitHub Pre-Release (`RELEASE_CHANNEL = "FINAL_RC"`, **`15 / 23` automatisierte Gates PASS**, **`8 / 23` reale Studio-/Beta-/Approval-Gates `PENDING`**). Keine weiteren Entwicklungsphasen vor echten Spielern!
+
+### Echte Server-/Client-Fixes aus dem finalen Tiefen-Audit
+- **`src/server/init.server.luau` (`FIX-304` — Notfall-Kill-Switch):** `LiveOpsService.IsFlagEnabled("RaidsEnabled", userId)` wird jetzt auf **allen 3** Raid-Einstiegspunkten (*Vault Heist, Gate Breach, Creature Echo*) aktiv erzwungen (vorher beim Klick nicht geprüft!).
+- **`src/server/init.server.luau` (`FIX-305` — Wartungsmodus):** `LiveOpsService.IsMaintenanceMode()` prüft neue Joins in `onPlayerAdded` und weist reguläre Spieler mit gespeicherter Daten-Info ab; **Roblox Studio & `game.CreatorId` behalten immer Zugang**.
+- **`src/server/init.server.luau` (`FIX-306` — Live-Telemetry & Highlights):** `HighlightService.RecordHighlight` für `SpectacularEvolution` (`FuseCreatures`) & `BaseDefenseVictory` (`TryIntercept`, geschützt durch `HighlightCapturesEnabled`) sowie `RevenueAnalyticsService.RecordFirstCreature`, `RecordFirstUpgrade` & `RecordHighlightTriggered` aktiv verdrahtet.
+- **`src/client/init.client.luau` & `src/client/Controllers/ExpansionPanels.luau`:** Veraltete Kommentare `"12 Locales"` → `"13 Locales"`.
+- **`tests/run_v30_launch_suite.luau`:** `+5` gezielte Regressionstests (`V30-061..065`) → **`1,171 / 1,171 PASS` (`0 FAILED`)**.
+- **Final Release Docs (§16):** `FINAL-STUDIO-TEST-GUIDE-DE.md` & `MARKETING-PACKAGE.md` ergänzt; alle Prüfberichte auf `v3.0.0-final-rc` aktualisiert.
+
+---
+
 ## `[3.0.0-rc1]` — 2026-12-05 (`GLOBAL LAUNCH 2027` — Phase 10 Release Candidate, Bugfixes, 60-Rollen Studio OS, 23 Gates, 2026 Launch-Guide & `1,166/1,166` Tests)
 
 > **Status:** GitHub Pre-Release (`RELEASE_CHANNEL = "PRE_RELEASE_RC"`, **`15 / 23` automatisierte Gates PASS**, **`8 / 23` reale Studio-/Beta-/Approval-Gates `PENDING`**). `98/98` Compile · `14/14` Strict · **`0` Security-Errors / `0` Warnings** · **`1,166 / 1,166` VM-Tests PASS**. Budget **`CHF 0`**.

@@ -97,23 +97,23 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	-- =========================================================================
 	-- GROUP A: Release Config & LiveOps Phase-10 Fixes (V30-001..010)
 	-- =========================================================================
-	test("V30-001: GAME_VERSION is 3.0.0-rc1", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc1")
+	test("V30-001: GAME_VERSION is 3.0.0-final-rc", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-final-rc")
 	end)
 	test("V30-002: RELEASE_CODENAME is GLOBAL LAUNCH 2027", function()
 		assertEq(Constants.RELEASE_CODENAME, "GLOBAL LAUNCH 2027")
 	end)
-	test("V30-003: RELEASE_CHANNEL is PRE_RELEASE_RC (not prematurely GA)", function()
-		assertEq(Constants.RELEASE_CHANNEL, "PRE_RELEASE_RC")
+	test("V30-003: RELEASE_CHANNEL is FINAL_RC (not prematurely GA)", function()
+		assertEq(Constants.RELEASE_CHANNEL, "FINAL_RC")
 	end)
 	test("V30-004: LiveOps MinClientVersion matches Constants.GAME_VERSION (fixed stale v2.0.0-rc1 bug)", function()
 		LiveOpsService.ResetForTesting()
 		local snap = LiveOpsService.GetSnapshot()
 		assertEq(snap.MinClientVersion, Constants.GAME_VERSION)
 	end)
-	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc1 build", function()
+	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-final-rc build", function()
 		LiveOpsService.ResetForTesting()
-		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc1"), false)
+		assertEq(LiveOpsService.NeedsMigration("3.0.0-final-rc"), false)
 	end)
 	test("V30-006: LiveOps NeedsMigration returns true for older v2.5.0-rc1 build", function()
 		LiveOpsService.ResetForTesting()
@@ -680,6 +680,41 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 			remoteCount += 1
 		end
 		assertEq(remoteCount, 55)
+	end)
+
+	-- =========================================================================
+	-- GROUP H: v3.0.0-final-rc Server Kill-Switch & Live Telemetry Wiring (V30-061..065)
+	-- =========================================================================
+	test("V30-061: Server enforces LiveOps RaidsEnabled kill-switch on all 3 raid prompts", function()
+		local srv = findSource("ServerScriptService/Server")
+		local count = 0
+		for _ in string.gmatch(srv, 'IsFlagEnabled%("RaidsEnabled"') do
+			count += 1
+		end
+		assertEq(count, 3, "vault heist, gate breach & creature echo must all honor RaidsEnabled")
+	end)
+	test("V30-062: Server enforces LiveOps MaintenanceMode gate on PlayerAdded (allows Studio/Creator)", function()
+		local srv = findSource("ServerScriptService/Server")
+		assertTrue(string.find(srv, "LiveOpsService.IsMaintenanceMode()", 1, true) ~= nil)
+		assertTrue(string.find(srv, "game.CreatorId", 1, true) ~= nil)
+	end)
+	test("V30-063: Server wires HighlightService.RecordHighlight for evolution & base defense", function()
+		local srv = findSource("ServerScriptService/Server")
+		assertTrue(string.find(srv, '"SpectacularEvolution"', 1, true) ~= nil)
+		assertTrue(string.find(srv, '"BaseDefenseVictory"', 1, true) ~= nil)
+		assertTrue(string.find(srv, 'IsFlagEnabled("HighlightCapturesEnabled"', 1, true) ~= nil)
+	end)
+	test("V30-064: Server wires RevenueAnalyticsService live funnel hooks (first creature & upgrade)", function()
+		local srv = findSource("ServerScriptService/Server")
+		assertTrue(string.find(srv, "RevenueAnalyticsService.RecordFirstCreature(", 1, true) ~= nil)
+		assertTrue(string.find(srv, "RevenueAnalyticsService.RecordFirstUpgrade(", 1, true) ~= nil)
+		assertTrue(string.find(srv, "RevenueAnalyticsService.RecordHighlightTriggered()", 1, true) ~= nil)
+	end)
+	test("V30-065: Client header comments accurately reflect 13 Locales (no stale '12 Locales')", function()
+		local cli = findSource("StarterPlayerScripts/Client")
+		local exp = findSource("Controllers/ExpansionPanels")
+		assertEq(string.find(cli, "12 Locales", 1, true), nil)
+		assertEq(string.find(exp, "12 Locales", 1, true), nil)
 	end)
 
 	print(string.format("[V30 LAUNCH SUITE] %d passed, %d failed", passed, failed))

@@ -5,7 +5,7 @@
 	Wires EVERY server RemoteEvent (zero dead buttons, zero unwired channels!):
 	  • HUD, 12 Modal Panels (Base, Inventory, Codex, Fusion, Crafting, Clans,
 	    Worlds, PvP, Quests, Shop w/ Confirm Modal + Restore Purchases, Accessibility
-	    w/ 12 Locales + Arabic RTL, Settings)
+	    w/ 13 Locales + Arabic RTL, Settings)
 	  • Full Keyboard, Mobile Touch & Gamepad Controller input (L1/R1 tab cycling!)
 	  • Dynamic WeatherChanged listener + subtitle cue + weather_shift SFX
 	  • Co-op Boss Phase transitions (BossPhaseUpdate) + GlobalEventSync banner

@@ -7,7 +7,7 @@
 	  • Clans          (Create via TextBox w/ TextService filter, Join top clans, Leave, Rank)
 	  • Worlds         (12-World Atlas, Wave 1–4, 100-Creature discovery counts, Fast Travel & TeleportAsync)
 	  • Pvp            (Optional Opt-In PvP Arena, Peace Mode default, W/L record, Friendly Duel)
-	  • Accessibility  (Colorblind, ReducedMotion, HighContrast, Subtitles, UI Scale, 12 Locales + RTL)
+	  • Accessibility  (Colorblind, ReducedMotion, HighContrast, Subtitles, UI Scale, 13 Locales + RTL)
 	  • PurchaseConfirm Modal (Zero dark patterns, equal-weight Cancel/Confirm, vendored `spr` motion!)
 
 	ZERO placeholder buttons — every interactive control dispatches a real server RemoteEvent!

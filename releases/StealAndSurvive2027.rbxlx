@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Workspace" referent="RBX0000000167E1F6A4">
+	<Item class="Workspace" referent="RBX0000000197B69B6A">
 		<Properties>
 			<string name="Name">Workspace</string>
 			<bool name="FilteringEnabled">true</bool>
@@ -11,12 +11,12 @@
 			<int name="StreamingTargetRadius">512</int>
 			<float name="FallenPartsDestroyHeight">-250</float>
 		</Properties>
-		<Item class="Model" referent="RBX00000002B3685602">
+		<Item class="Model" referent="RBX00000002AB2141AD">
 			<Properties>
 				<string name="Name">SS27_StarterSafeZone</string>
 				<token name="ModelStreamingMode">2</token>
 			</Properties>
-			<Item class="Part" referent="RBX000000035376CFC6">
+			<Item class="Part" referent="RBX00000003BF9D25B6">
 				<Properties>
 					<string name="Name">StarterSafeFloor</string>
 					<bool name="Anchored">true</bool>
@@ -53,7 +53,7 @@
 					</CoordinateFrame>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBX00000004619828F9">
+			<Item class="SpawnLocation" referent="RBX00000004EC23709F">
 				<Properties>
 					<string name="Name">StarterSpawnLocation</string>
 					<bool name="Anchored">true</bool>
@@ -94,23 +94,23 @@
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ReplicatedStorage" referent="RBX000000059BD445AF">
+	<Item class="ReplicatedStorage" referent="RBX000000059B4FBE4B">
 		<Properties>
 			<string name="Name">ReplicatedStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX00000006245892AC">
+		<Item class="Folder" referent="RBX00000006C05DA479">
 			<Properties>
 				<string name="Name">Shared</string>
 			</Properties>
-			<Item class="Folder" referent="RBX00000007C1559EDD">
+			<Item class="Folder" referent="RBX000000074AFA6389">
 				<Properties>
 					<string name="Name">Config</string>
 				</Properties>
-				<Item class="Folder" referent="RBX000000082DA2E99B">
+				<Item class="Folder" referent="RBX00000008161868DF">
 					<Properties>
 						<string name="Name">CreaturePacks</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX0000000928F400C4">
+					<Item class="ModuleScript" referent="RBX000000094254745C">
 						<Properties>
 							<string name="Name">Pack02_Realms</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -458,7 +458,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000AA8395E85">
+					<Item class="ModuleScript" referent="RBX0000000A71B4DB19">
 						<Properties>
 							<string name="Name">Pack03_Cosmos</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -810,7 +810,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000B15025D3D">
+					<Item class="ModuleScript" referent="RBX0000000B4A9CEACD">
 						<Properties>
 							<string name="Name">Pack04_WavesAndSkies</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1168,7 +1168,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000C5BC37A0B">
+					<Item class="ModuleScript" referent="RBX0000000C72103DE1">
 						<Properties>
 							<string name="Name">Pack05_CyberAndRuins</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1547,7 +1547,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000DFD00D76C">
+					<Item class="ModuleScript" referent="RBX0000000DB8C4BF2E">
 						<Properties>
 							<string name="Name">Pack06_LunarAndVoid</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1928,7 +1928,7 @@ return PACK
 						</Properties>
 					</Item>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000E388A61BD">
+				<Item class="ModuleScript" referent="RBX0000000EF6176DCA">
 					<Properties>
 						<string name="Name">ArtPalette</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2309,7 +2309,7 @@ return table.freeze(ArtPalette)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000F8F468C99">
+				<Item class="ModuleScript" referent="RBX0000000F9F917D77">
 					<Properties>
 						<string name="Name">AudioConfig</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2667,7 +2667,7 @@ return table.freeze(SOUNDS)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000010BA9DD4E4">
+				<Item class="ModuleScript" referent="RBX00000010057995D8">
 					<Properties>
 						<string name="Name">CosmeticsCatalog</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2827,7 +2827,7 @@ return table.freeze(CosmeticsCatalog)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000011A367843F">
+				<Item class="ModuleScript" referent="RBX000000117BFF954E">
 					<Properties>
 						<string name="Name">Crafting</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3116,7 +3116,7 @@ return table.freeze(Crafting)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000128806925A">
+				<Item class="ModuleScript" referent="RBX00000012354C747F">
 					<Properties>
 						<string name="Name">Creatures</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3678,7 +3678,7 @@ return Creatures
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001370FD8CEF">
+				<Item class="ModuleScript" referent="RBX0000001303CF7225">
 					<Properties>
 						<string name="Name">Events</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4283,7 +4283,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001486CDEC88">
+				<Item class="ModuleScript" referent="RBX00000014708368C8">
 					<Properties>
 						<string name="Name">GrowthExperiments</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4489,7 +4489,7 @@ return table.freeze(GrowthExperiments)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000015E3A9848D">
+				<Item class="ModuleScript" referent="RBX0000001593BFF368">
 					<Properties>
 						<string name="Name">Localization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5111,7 +5111,7 @@ return table.freeze(Localization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000162C430E42">
+				<Item class="ModuleScript" referent="RBX000000168CBB3D2F">
 					<Properties>
 						<string name="Name">Monetization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5623,7 +5623,7 @@ return table.freeze(Monetization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000017482E5D92">
+				<Item class="ModuleScript" referent="RBX00000017FE16EE75">
 					<Properties>
 						<string name="Name">Quests</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6029,7 +6029,7 @@ return table.freeze(Quests)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000018E572438F">
+				<Item class="ModuleScript" referent="RBX0000001828BDCA53">
 					<Properties>
 						<string name="Name">Rarities</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6279,7 +6279,7 @@ return table.freeze(Rarities)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000019F0F8977D">
+				<Item class="ModuleScript" referent="RBX00000019DAED7A4F">
 					<Properties>
 						<string name="Name">RetentionGoals</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6414,7 +6414,7 @@ return table.freeze(RetentionGoals)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001ACCA63E54">
+				<Item class="ModuleScript" referent="RBX0000001AF4B1F835">
 					<Properties>
 						<string name="Name">Seasons</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6521,7 +6521,7 @@ return table.freeze(Seasons)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001B46C849D6">
+				<Item class="ModuleScript" referent="RBX0000001B8469FF05">
 					<Properties>
 						<string name="Name">TutorialData</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7289,7 +7289,7 @@ return table.freeze(TutorialData)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001CDF179F15">
+				<Item class="ModuleScript" referent="RBX0000001C1B39F766">
 					<Properties>
 						<string name="Name">Upgrades</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7758,7 +7758,7 @@ return table.freeze(Upgrades)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001DCBD8986F">
+				<Item class="ModuleScript" referent="RBX0000001D6B47CDF2">
 					<Properties>
 						<string name="Name">Worlds</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8167,11 +8167,11 @@ return table.freeze(Worlds)
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001E24544BC6">
+			<Item class="Folder" referent="RBX0000001E7073C482">
 				<Properties>
 					<string name="Name">Net</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001F1FEB7E6C">
+				<Item class="ModuleScript" referent="RBX0000001F9C805CD0">
 					<Properties>
 						<string name="Name">Remotes</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8304,11 +8304,11 @@ return Remotes
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000207E6BCAFA">
+			<Item class="Folder" referent="RBX000000208D558128">
 				<Properties>
 					<string name="Name">Procedural</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX000000217817D8B3">
+				<Item class="ModuleScript" referent="RBX00000021DAEC88AC">
 					<Properties>
 						<string name="Name">CreatureModelBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9889,11 +9889,11 @@ return CreatureModelBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000226EC3AFE3">
+			<Item class="Folder" referent="RBX00000022AE10FD83">
 				<Properties>
 					<string name="Name">Util</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000023B80F2C2C">
+				<Item class="ModuleScript" referent="RBX000000234DEC70C3">
 					<Properties>
 						<string name="Name">BudgetTracker</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10253,7 +10253,7 @@ return BudgetTracker
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000024D2F66F1C">
+				<Item class="ModuleScript" referent="RBX00000024ADBC6BE7">
 					<Properties>
 						<string name="Name">EconomyCalc</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10597,7 +10597,7 @@ return EconomyCalc
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000025BB0AC750">
+				<Item class="ModuleScript" referent="RBX000000258352CBF1">
 					<Properties>
 						<string name="Name">MathUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10734,7 +10734,7 @@ return MathUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000262A7A7ECD">
+				<Item class="ModuleScript" referent="RBX000000268C6263E5">
 					<Properties>
 						<string name="Name">ObjectPool</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10875,7 +10875,7 @@ return ObjectPool
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000027694DCA52">
+				<Item class="ModuleScript" referent="RBX00000027945CD1D2">
 					<Properties>
 						<string name="Name">Resilience</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -11341,7 +11341,7 @@ return Resilience
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002865F3A44C">
+				<Item class="ModuleScript" referent="RBX000000282E027B86">
 					<Properties>
 						<string name="Name">Sanitizer</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -11452,11 +11452,11 @@ return Sanitizer
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000295BDBA5DE">
+			<Item class="Folder" referent="RBX00000029ACF58A06">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000002A4F06A40A">
+				<Item class="ModuleScript" referent="RBX0000002A550DBDC7">
 					<Properties>
 						<string name="Name">Option</string>
 						<ProtectedString name="Source"><![CDATA[-- Option
@@ -11951,7 +11951,7 @@ return (Option :: any) :: {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002B06FEEB53">
+				<Item class="ModuleScript" referent="RBX0000002B04E229E2">
 					<Properties>
 						<string name="Name">PID</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -12152,7 +12152,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002C018F2D6E">
+				<Item class="ModuleScript" referent="RBX0000002CE71B66AB">
 					<Properties>
 						<string name="Name">Shake</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -12690,7 +12690,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002D387AF2F5">
+				<Item class="ModuleScript" referent="RBX0000002D2EE947CB">
 					<Properties>
 						<string name="Name">Signal</string>
 						<ProtectedString name="Source"><![CDATA[-- -----------------------------------------------------------------------------
@@ -13128,7 +13128,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002EF3688504">
+				<Item class="ModuleScript" referent="RBX0000002EBF3AC2EE">
 					<Properties>
 						<string name="Name">spr</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13972,7 +13972,7 @@ return table.freeze(spr)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002F6BA39059">
+				<Item class="ModuleScript" referent="RBX0000002F6D8A761F">
 					<Properties>
 						<string name="Name">Spring</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -14075,7 +14075,7 @@ return Spring
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000308891AF3E">
+				<Item class="ModuleScript" referent="RBX000000301C73C5BC">
 					<Properties>
 						<string name="Name">TableUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -15019,7 +15019,7 @@ return TableUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000031E11AC123">
+				<Item class="ModuleScript" referent="RBX00000031B507C979">
 					<Properties>
 						<string name="Name">TaskQueue</string>
 						<ProtectedString name="Source"><![CDATA[-- TaskQueue
@@ -15122,7 +15122,7 @@ return TaskQueue
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000032BD6EE69F">
+				<Item class="ModuleScript" referent="RBX00000032FCFA22E0">
 					<Properties>
 						<string name="Name">Trove</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -15916,7 +15916,7 @@ return {
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBX00000033F4FA5E6D">
+			<Item class="ModuleScript" referent="RBX000000335C0E0DD5">
 				<Properties>
 					<string name="Name">Constants</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -15929,9 +15929,9 @@ return {
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "3.0.0-rc1",
+	GAME_VERSION = "3.0.0-final-rc",
 	RELEASE_CODENAME = "GLOBAL LAUNCH 2027",
-	RELEASE_CHANNEL = "PRE_RELEASE_RC",
+	RELEASE_CHANNEL = "FINAL_RC",
 	DATA_SCHEMA_VERSION = 4,
 
 	-- Phase 9 (v2.5.0-rc1): Safe, abuse-resistant friend invite & capture limits
@@ -16134,7 +16134,7 @@ return table.freeze(Constants)
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX000000348FACDB8D">
+			<Item class="ModuleScript" referent="RBX0000003423F87547">
 				<Properties>
 					<string name="Name">Types</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -16486,11 +16486,11 @@ return {}
 				</Properties>
 			</Item>
 		</Item>
-		<Item class="Folder" referent="RBX000000359161AC20">
+		<Item class="Folder" referent="RBX000000353B5230D4">
 			<Properties>
 				<string name="Name">UI</string>
 			</Properties>
-			<Item class="ModuleScript" referent="RBX00000036712697F4">
+			<Item class="ModuleScript" referent="RBX0000003610079318">
 				<Properties>
 					<string name="Name">Components</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -17090,7 +17090,7 @@ return Components
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX000000378093E6B7">
+			<Item class="ModuleScript" referent="RBX00000037C6C17A1A">
 				<Properties>
 					<string name="Name">Theme</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -17181,12 +17181,12 @@ return table.freeze(Theme)
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerScriptService" referent="RBX000000387B59D604">
+	<Item class="ServerScriptService" referent="RBX0000003844396BC2">
 		<Properties>
 			<string name="Name">ServerScriptService</string>
 			<bool name="LoadStringEnabled">false</bool>
 		</Properties>
-		<Item class="Script" referent="RBX000000396768BDF8">
+		<Item class="Script" referent="RBX000000392A22A2FF">
 			<Properties>
 				<string name="Name">Server</string>
 				<ProtectedString name="Source"><![CDATA[--!strict
@@ -17205,6 +17205,7 @@ return table.freeze(Theme)
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
@@ -17624,6 +17625,10 @@ bootStep("BaseService.Init", function()
 					sendToast(player.UserId, "Vault", err, "info")
 				end
 			else
+				if not LiveOpsService.IsFlagEnabled("RaidsEnabled", player.UserId) then
+					sendToast(player.UserId, "Raids Paused", "Vault raids are temporarily paused for maintenance.", "info")
+					return
+				end
 				local ok, msg = RaidService.TryStealVaultCore(player, ownerUserId)
 				sendToast(
 					player.UserId,
@@ -17638,6 +17643,10 @@ bootStep("BaseService.Init", function()
 				sendToast(raider.UserId, "Your Gate", "You walk right through your own Laser Gate!", "info")
 				return
 			end
+			if not LiveOpsService.IsFlagEnabled("RaidsEnabled", raider.UserId) then
+				sendToast(raider.UserId, "Raids Paused", "Base raids are temporarily paused for maintenance.", "info")
+				return
+			end
 			local ok, msg = RaidService.TryBreachGate(raider, ownerUserId)
 			if not ok then
 				sendToast(raider.UserId, "Gate Locked", msg, "danger")
@@ -17648,6 +17657,10 @@ bootStep("BaseService.Init", function()
 				local ok, msg = CreatureService.ToggleLock(player, creatureUid)
 				sendToast(player.UserId, "Creature Lock", msg, if ok then "info" else "danger")
 			else
+				if not LiveOpsService.IsFlagEnabled("RaidsEnabled", player.UserId) then
+					sendToast(player.UserId, "Raids Paused", "Base raids are temporarily paused for maintenance.", "info")
+					return
+				end
 				local ok, msg = RaidService.TryStealCreatureEcho(player, ownerUserId, creatureUid)
 				sendToast(
 					player.UserId,
@@ -17676,6 +17689,7 @@ bootStep("BaseService.Init", function()
 					QuestService.ContributeServerMission("ServerCreatures", 1)
 					CrossServerService.QueueCommunityGoalDelta("global_creatures_s1", 1)
 					QuestService.CompleteTutorialStep(player, 2)
+					RevenueAnalyticsService.RecordFirstCreature(player.UserId)
 				end
 				sendToast(
 					player.UserId,
@@ -17888,6 +17902,7 @@ bindRemote(Remotes.Names.PurchaseUpgrade, function(player: Player, rawTrackId: a
 		QuestService.RecordProgress(player, "PurchaseUpgrade", 1)
 		QuestService.ContributeServerMission("ServerUpgrades", 1)
 		QuestService.CompleteTutorialStep(player, 4)
+		RevenueAnalyticsService.RecordFirstUpgrade(player.UserId)
 		sendToast(player.UserId, "Upgraded!", msg, "success")
 	else
 		sendToast(player.UserId, "Upgrade", msg, "warning")
@@ -17949,6 +17964,11 @@ bindRemote(Remotes.Names.FuseCreatures, function(player: Player, rawUids: any)
 	local ok, msg = CreatureService.FuseCreatures(player, uids)
 	if ok then
 		QuestService.RecordProgress(player, "FuseCreature", 1)
+		if LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId) then
+			if HighlightService.RecordHighlight(player.UserId, player.DisplayName, "SpectacularEvolution", msg) then
+				RevenueAnalyticsService.RecordHighlightTriggered()
+			end
+		end
 		sendCelebration(player.UserId, "EVOLUTION COMPLETE!", msg, { 196, 98, 255 })
 	end
 	sendToast(
@@ -18134,7 +18154,12 @@ bindRemote(Remotes.Names.InterceptRaider, function(player: Player, rawThiefId: a
 	if not thiefId then
 		return
 	end
-	RaidService.TryIntercept(player, thiefId)
+	local intercepted = RaidService.TryIntercept(player, thiefId)
+	if intercepted and LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId) then
+		if HighlightService.RecordHighlight(player.UserId, player.DisplayName, "BaseDefenseVictory", "Base defended!") then
+			RevenueAnalyticsService.RecordHighlightTriggered()
+		end
+	end
 end)
 
 bindRemote(Remotes.Names.TriggerEmote, function(player: Player, rawEmote: any)
@@ -18563,6 +18588,12 @@ end)
 
 -- 4. Player Lifecycle
 local function onPlayerAdded(player: Player)
+	local inMaint, maintMsg = LiveOpsService.IsMaintenanceMode()
+	if inMaint and not RunService:IsStudio() and player.UserId ~= game.CreatorId then
+		player:Kick(maintMsg)
+		return
+	end
+
 	local profile, loadErr = DataService.LoadPlayerProfile(player)
 	if not profile then
 		warn(`[SS27 Server] Failed to load profile for {player.Name}: {tostring(loadErr)}`)
@@ -18932,11 +18963,11 @@ print(
 ]]></ProtectedString>
 				<bool name="Disabled">false</bool>
 			</Properties>
-			<Item class="Folder" referent="RBX0000003A6F806F85">
+			<Item class="Folder" referent="RBX0000003A0A246935">
 				<Properties>
 					<string name="Name">Services</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000003B48F1B1F5">
+				<Item class="ModuleScript" referent="RBX0000003B57933A7D">
 					<Properties>
 						<string name="Name">AnalyticsServiceWrapper</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -19098,7 +19129,7 @@ return AnalyticsWrapper
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003C2E10B68B">
+				<Item class="ModuleScript" referent="RBX0000003CA3381E17">
 					<Properties>
 						<string name="Name">AuditLogService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -19263,7 +19294,7 @@ return AuditLogService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003D4DD93A0D">
+				<Item class="ModuleScript" referent="RBX0000003DF4A1860C">
 					<Properties>
 						<string name="Name">BaseService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -20845,7 +20876,7 @@ return BaseService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003E267A9F01">
+				<Item class="ModuleScript" referent="RBX0000003EAF6E31CD">
 					<Properties>
 						<string name="Name">ClanService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21112,7 +21143,7 @@ return ClanService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003F09974B15">
+				<Item class="ModuleScript" referent="RBX0000003F4314AD50">
 					<Properties>
 						<string name="Name">CraftingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21253,7 +21284,7 @@ return CraftingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000040B902F2E3">
+				<Item class="ModuleScript" referent="RBX00000040A62E10CB">
 					<Properties>
 						<string name="Name">CreatureService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22241,7 +22272,7 @@ return CreatureService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000416C39DAF5">
+				<Item class="ModuleScript" referent="RBX00000041CEAD581C">
 					<Properties>
 						<string name="Name">CrossServerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -23456,7 +23487,7 @@ return CrossServerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000424E7F2430">
+				<Item class="ModuleScript" referent="RBX00000042628088B5">
 					<Properties>
 						<string name="Name">DataService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24556,7 +24587,7 @@ return DataService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000439AAFCEA6">
+				<Item class="ModuleScript" referent="RBX000000430BFA9311">
 					<Properties>
 						<string name="Name">EconomyLedgerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24918,7 +24949,7 @@ return EconomyLedgerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000447CE2CAA8">
+				<Item class="ModuleScript" referent="RBX00000044BD9D11FD">
 					<Properties>
 						<string name="Name">EventService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25756,7 +25787,7 @@ return EventService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000045EBBF1798">
+				<Item class="ModuleScript" referent="RBX00000045B744AB08">
 					<Properties>
 						<string name="Name">FeedbackService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25860,7 +25891,7 @@ return FeedbackService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000468A9EFDAF">
+				<Item class="ModuleScript" referent="RBX000000465964D8D2">
 					<Properties>
 						<string name="Name">HighlightService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26118,7 +26149,7 @@ return HighlightService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000047E78B677F">
+				<Item class="ModuleScript" referent="RBX0000004793AF699A">
 					<Properties>
 						<string name="Name">LeaderstatsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26291,7 +26322,7 @@ return LeaderstatsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000483F32F102">
+				<Item class="ModuleScript" referent="RBX00000048CD55260B">
 					<Properties>
 						<string name="Name">LiveEventCampaignService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26504,7 +26535,7 @@ return LiveEventCampaignService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000496357D7E3">
+				<Item class="ModuleScript" referent="RBX0000004938B9672B">
 					<Properties>
 						<string name="Name">LiveOpsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26881,7 +26912,7 @@ return LiveOpsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004A5DAA7C42">
+				<Item class="ModuleScript" referent="RBX0000004A2857E8F4">
 					<Properties>
 						<string name="Name">MatchmakingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -27403,7 +27434,7 @@ return MatchmakingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004B5D507758">
+				<Item class="ModuleScript" referent="RBX0000004B62529140">
 					<Properties>
 						<string name="Name">MonetizationService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -28243,7 +28274,7 @@ return MonetizationService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004C76E808D6">
+				<Item class="ModuleScript" referent="RBX0000004CFF272AE8">
 					<Properties>
 						<string name="Name">QuestService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -28904,7 +28935,7 @@ return QuestService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004DCECBB16C">
+				<Item class="ModuleScript" referent="RBX0000004D8E2B2CF9">
 					<Properties>
 						<string name="Name">RaidService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29642,7 +29673,7 @@ return RaidService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004E84655316">
+				<Item class="ModuleScript" referent="RBX0000004E3B9D56CE">
 					<Properties>
 						<string name="Name">RetentionService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29844,7 +29875,7 @@ return RetentionService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004F39409C7B">
+				<Item class="ModuleScript" referent="RBX0000004FB276230E">
 					<Properties>
 						<string name="Name">RevenueAnalyticsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30247,7 +30278,7 @@ return RevenueAnalyticsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000050912BAD11">
+				<Item class="ModuleScript" referent="RBX000000505A22A788">
 					<Properties>
 						<string name="Name">SecurityService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30778,7 +30809,7 @@ return SecurityService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000051C1FCFD15">
+				<Item class="ModuleScript" referent="RBX00000051BBD48732">
 					<Properties>
 						<string name="Name">ServerHealthService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -31010,7 +31041,7 @@ return ServerHealthService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000052FFC1FED0">
+				<Item class="ModuleScript" referent="RBX000000529D19D4BE">
 					<Properties>
 						<string name="Name">SocialService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -31470,7 +31501,7 @@ return SocialService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000053915911EA">
+				<Item class="ModuleScript" referent="RBX00000053B0EF43E1">
 					<Properties>
 						<string name="Name">WorldBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -33379,7 +33410,7 @@ return WorldBuilder
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000005470BEE05C">
+				<Item class="ModuleScript" referent="RBX00000054BE37C712">
 					<Properties>
 						<string name="Name">WorldLandmarkBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -34026,11 +34057,11 @@ return WorldLandmarkBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000556245FE69">
+			<Item class="Folder" referent="RBX000000554FE79032">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000056FA7BA4FA">
+				<Item class="ModuleScript" referent="RBX00000056DA565DB5">
 					<Properties>
 						<string name="Name">ProfileStore</string>
 						<ProtectedString name="Source"><![CDATA[--[[
@@ -36281,29 +36312,29 @@ return ProfileStore]]></ProtectedString>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerStorage" referent="RBX00000057FA7CEB26">
+	<Item class="ServerStorage" referent="RBX000000576229E7F8">
 		<Properties>
 			<string name="Name">ServerStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX00000058F9CC3E2D">
+		<Item class="Folder" referent="RBX00000058E52E4BE1">
 			<Properties>
 				<string name="Name">Templates</string>
 			</Properties>
 		</Item>
-		<Item class="Folder" referent="RBX00000059AEC286AD">
+		<Item class="Folder" referent="RBX0000005954454EA0">
 			<Properties>
 				<string name="Name">BackupData</string>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="StarterGui" referent="RBX0000005ADC0EDB7D">
+	<Item class="StarterGui" referent="RBX0000005A88C63FCF">
 		<Properties>
 			<string name="Name">StarterGui</string>
 			<bool name="ShowDevelopmentGui">true</bool>
 			<token name="ScreenOrientation">2</token>
 		</Properties>
 	</Item>
-	<Item class="StarterPlayer" referent="RBX0000005BC04DD7BD">
+	<Item class="StarterPlayer" referent="RBX0000005B22959F8F">
 		<Properties>
 			<string name="Name">StarterPlayer</string>
 			<bool name="AutoJumpEnabled">true</bool>
@@ -36316,11 +36347,11 @@ return ProfileStore]]></ProtectedString>
 			<float name="CameraMinZoomDistance">6</float>
 			<bool name="UserEmotesEnabled">true</bool>
 		</Properties>
-		<Item class="StarterPlayerScripts" referent="RBX0000005C367EAFAF">
+		<Item class="StarterPlayerScripts" referent="RBX0000005C28E20F8B">
 			<Properties>
 				<string name="Name">StarterPlayerScripts</string>
 			</Properties>
-			<Item class="LocalScript" referent="RBX0000005DA2D2B9E9">
+			<Item class="LocalScript" referent="RBX0000005D8744B66D">
 				<Properties>
 					<string name="Name">Client</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -36330,7 +36361,7 @@ return ProfileStore]]></ProtectedString>
 	Wires EVERY server RemoteEvent (zero dead buttons, zero unwired channels!):
 	  • HUD, 12 Modal Panels (Base, Inventory, Codex, Fusion, Crafting, Clans,
 	    Worlds, PvP, Quests, Shop w/ Confirm Modal + Restore Purchases, Accessibility
-	    w/ 12 Locales + Arabic RTL, Settings)
+	    w/ 13 Locales + Arabic RTL, Settings)
 	  • Full Keyboard, Mobile Touch & Gamepad Controller input (L1/R1 tab cycling!)
 	  • Dynamic WeatherChanged listener + subtitle cue + weather_shift SFX
 	  • Co-op Boss Phase transitions (BossPhaseUpdate) + GlobalEventSync banner
@@ -36899,11 +36930,11 @@ print(
 ]]></ProtectedString>
 					<bool name="Disabled">false</bool>
 				</Properties>
-				<Item class="Folder" referent="RBX0000005E5E4F6DC0">
+				<Item class="Folder" referent="RBX0000005ED930B658">
 					<Properties>
 						<string name="Name">Controllers</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX0000005F57A0CE6A">
+					<Item class="ModuleScript" referent="RBX0000005FB41636E0">
 						<Properties>
 							<string name="Name">AnimationController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -37281,7 +37312,7 @@ return AnimationController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006010A23164">
+					<Item class="ModuleScript" referent="RBX00000060BFBEAF85">
 						<Properties>
 							<string name="Name">AtmosphereController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -37626,7 +37657,7 @@ return AtmosphereController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000061C388073E">
+					<Item class="ModuleScript" referent="RBX00000061E6BF44A1">
 						<Properties>
 							<string name="Name">CameraController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -37794,7 +37825,7 @@ return CameraController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006284148B13">
+					<Item class="ModuleScript" referent="RBX00000062C1139A64">
 						<Properties>
 							<string name="Name">CaptureAndInviteController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -37982,7 +38013,7 @@ return CaptureAndInviteController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000638FF4CC6C">
+					<Item class="ModuleScript" referent="RBX0000006314CF5283">
 						<Properties>
 							<string name="Name">DevDiagnosticsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -38212,7 +38243,7 @@ return DevDiagnosticsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006458925BBA">
+					<Item class="ModuleScript" referent="RBX00000064078FF06F">
 						<Properties>
 							<string name="Name">ExpansionPanels</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -38224,7 +38255,7 @@ return DevDiagnosticsController
 	  • Clans          (Create via TextBox w/ TextService filter, Join top clans, Leave, Rank)
 	  • Worlds         (12-World Atlas, Wave 1–4, 100-Creature discovery counts, Fast Travel & TeleportAsync)
 	  • Pvp            (Optional Opt-In PvP Arena, Peace Mode default, W/L record, Friendly Duel)
-	  • Accessibility  (Colorblind, ReducedMotion, HighContrast, Subtitles, UI Scale, 12 Locales + RTL)
+	  • Accessibility  (Colorblind, ReducedMotion, HighContrast, Subtitles, UI Scale, 13 Locales + RTL)
 	  • PurchaseConfirm Modal (Zero dark patterns, equal-weight Cancel/Confirm, vendored `spr` motion!)
 
 	ZERO placeholder buttons — every interactive control dispatches a real server RemoteEvent!
@@ -39596,7 +39627,7 @@ return ExpansionPanels
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000659BD5F605">
+					<Item class="ModuleScript" referent="RBX000000654C39742E">
 						<Properties>
 							<string name="Name">HudController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -40327,7 +40358,7 @@ return HudController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006673B1C1D0">
+					<Item class="ModuleScript" referent="RBX00000066C47F248A">
 						<Properties>
 							<string name="Name">InputController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -40561,7 +40592,7 @@ return InputController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000677F26C8FC">
+					<Item class="ModuleScript" referent="RBX000000674A262FAA">
 						<Properties>
 							<string name="Name">PanelsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -42082,7 +42113,7 @@ return PanelsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000068B7C27080">
+					<Item class="ModuleScript" referent="RBX0000006822D4B53D">
 						<Properties>
 							<string name="Name">SoundController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -42306,7 +42337,7 @@ return SoundController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006968C3E47B">
+					<Item class="ModuleScript" referent="RBX00000069C2FFD4B2">
 						<Properties>
 							<string name="Name">TutorialController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -43687,7 +43718,7 @@ return TutorialController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006ADDE82F49">
+					<Item class="ModuleScript" referent="RBX0000006A209247FD">
 						<Properties>
 							<string name="Name">VisualEffectsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -44348,7 +44379,7 @@ return VisualEffectsController
 			</Item>
 		</Item>
 	</Item>
-	<Item class="Lighting" referent="RBX0000006B5BEBDCBB">
+	<Item class="Lighting" referent="RBX0000006B65581D0A">
 		<Properties>
 			<string name="Name">Lighting</string>
 			<Color3 name="Ambient">
@@ -44381,14 +44412,14 @@ return VisualEffectsController
 			<token name="Technology">3</token>
 		</Properties>
 	</Item>
-	<Item class="SoundService" referent="RBX0000006C8F4984B7">
+	<Item class="SoundService" referent="RBX0000006C10198B1F">
 		<Properties>
 			<string name="Name">SoundService</string>
 			<bool name="RespectFilteringEnabled">true</bool>
 			<token name="AmbientReverb">0</token>
 		</Properties>
 	</Item>
-	<Item class="HttpService" referent="RBX0000006D5BA32C25">
+	<Item class="HttpService" referent="RBX0000006DDE542B9C">
 		<Properties>
 			<string name="Name">HttpService</string>
 			<bool name="HttpEnabled">false</bool>

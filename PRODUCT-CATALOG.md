@@ -1,4 +1,4 @@
-# FINAL PRODUCT CATALOG — STEAL & SURVIVE 2027 (`v3.0.0-rc1`)
+# FINAL PRODUCT CATALOG — STEAL & SURVIVE 2027 (`v3.0.0-final-rc`)
 
 **Quelle:** `src/shared/Config/Monetization.luau` · `CosmeticsCatalog.luau` · `Upgrades.luau`  
 **Fair-Play-Garantie:** **`HAS_PAID_RANDOM_ITEMS = false`** · **0 % Pay-to-Win** · **0 bezahlte Lootboxen**  

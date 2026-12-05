@@ -1,4 +1,4 @@
-# FINAL TEST REPORT — STEAL & SURVIVE 2027 (`v3.0.0-rc1`)
+# FINAL TEST REPORT — STEAL & SURVIVE 2027 (`v3.0.0-final-rc`)
 
 **Stand:** `2026-12-05` · **Pipeline:** `bash scripts/run-tests.sh` · **Runtime:** Echte `luau / luau-compile / luau-analyze` `0.748` CLI-Binaries + `python3`  
 **Wichtig:** Offline-Automatisierungstests **ersetzen keine** echten Roblox-Studio-Tests (Gates 16–21 stehen explizit auf `PENDING OWNER VERIFICATION`).
@@ -13,14 +13,14 @@
 | `[2/7]` | `luau-compile` (alle `.luau`-Dateien) | **98** | **0** | 0 | — |
 | `[3/7]` | `luau-analyze --mode=strict` (pure Module) | **14** | **0** | 0 | — |
 | `[4/7]` | Statisches Security-Audit (`src/` + `Vendor/`) | **83** Dateien (`0` err/`0` warn) | **0** | 0 | — |
-| `[5/7]` | **11 Luau-`0.748`-VM-Test-Suiten** | **1,166** | **0** | 0 | — |
+| `[5/7]` | **11 Luau-`0.748`-VM-Test-Suiten** | **1,171** | **0** | 0 | — |
 | `[6/7]` | `.rbxlx` + `SourceKit.zip` Build | **PASS** (`109` Inst., `83` Scripts) | **0** | 0 | — |
 | `[7/7]` | XML-Audit + 3 Sims + CSV + Marketing-OS + Studio-OS | **7 / 7 PASS** | **0** | 0 | — |
 | *Real Studio* | Gates 16–21 (Solo, 2/4/8p, Private Publish, Live DataStore, Testkäufe, Closed Beta) | — | — | — | **6 PENDING** |
 
 ---
 
-## 2. Alle **11** Luau-VM-Test-Suiten (`1,166 / 1,166 PASS`, `0 FAILED`)
+## 2. Alle **11** Luau-VM-Test-Suiten (`1,171 / 1,171 PASS`, `0 FAILED`)
 
 | # | Suite-Datei | Fokus | Pass | Fail |
 |---:|---|---|---:|---:|
@@ -34,14 +34,17 @@
 | 8 | `tests/run_v23_visual_suite.luau` | AAA-Welt, 4 Biome, PvP-Arena, Anim, 36 WAVs | 115 | 0 |
 | 9 | `tests/run_v24_monetization_suite.luau` | 21 Produkte (`ID=0`), `HandleReceipt`-Rollback, VIP | 120 | 0 |
 | 10 | `tests/run_v25_growth_suite.luau` | Highlights, Invites, 2P/4P-Koop, 10 Events, CSV, A/B | 125 | 0 |
-| 11 | **`tests/run_v30_launch_suite.luau`** *(NEU)* | **End-to-End Lifecycle, LiveOps-Fix, Public-Shop-UI, Persistence, Security** | **60** | **0** |
-| **Total** | **11 Suiten** | **Komplette Phasen 1–10** | **1,166** | **0** |
+| 11 | **`tests/run_v30_launch_suite.luau`** | **End-to-End Lifecycle, Kill-Switches, Live Telemetry, Shop-UI, Persistence, Security** | **65** | **0** |
+| **Total** | **11 Suiten** | **Komplette Phasen 1–10 (`v3.0.0-final-rc`)** | **1,171** | **0** |
 
 ---
 
-## 3. Echte Fehler, die während Phase 10 gefunden & behoben wurden
+## 3. Echte Fehler & Lücken, die in `v3.0.0-rc1` & `v3.0.0-final-rc` gefunden & behoben wurden
 
-1. **`LiveOpsService.luau:58` (stale `MinClientVersion`):** War noch fest auf `"2.0.0-rc1"` gesetzt, sodass `NeedsMigration("3.0.0-rc1")` fälschlich `true` zurückgab → **behoben** durch `MinClientVersion = Constants.GAME_VERSION` (`V30-004..006`).
-2. **`PanelsController.luau:933 / 1017` (roher Dev-Text im öffentlichen Shop):** Unkonfigurierte Items (`ID == 0`) zeigten `"SETUP ID (~R$ ...)"` → **behoben** zu sauberem `"UNAVAILABLE"` (`V30-049`).
-3. **`src/client/init.client.luau:303 / 327` (interner Dateipfad & veralteter Doc-Name):** Klick auf unkonfigurierte Items zeigte Spielern `Config/Monetization.luau` und `MONETIZATION_ACTIVATION_GUIDE.md` → **behoben** mit `RunService:IsStudio()`-Guard (`V30-050`).
-4. **4 neue LiveOps-Notfall-Flags ergänzt:** `GlobalCampaignsEnabled`, `SocialInvitesEnabled`, `HighlightCapturesEnabled`, `GrowthExperimentsEnabled` *(Default `false`!)* (`V30-007..010`).
+1. **`LiveOpsService.luau:58` (stale `MinClientVersion`):** `"2.0.0-rc1"` → `Constants.GAME_VERSION` (`"3.0.0-final-rc"`) (`V30-004..006`).
+2. **`PanelsController.luau:933 / 1017` (roher Dev-Text im öffentlichen Shop):** `"SETUP ID (~R$ ...)"` → sauberes **`"UNAVAILABLE"`** (`V30-049`).
+3. **`src/client/init.client.luau:303 / 327` (interner Dateipfad im Live-Shop):** `RunService:IsStudio()`-Guard verhindert Leak von `Config/Monetization.luau` (`V30-050`).
+4. **`src/server/init.server.luau` (`RaidsEnabled`-Kill-Switch war unverdrahtet!):** Jetzt auf **allen 3** Raid-Einstiegspunkten (*Vault Heist, Gate Breach, Creature Echo*) aktiv erzwungen (`V30-061`).
+5. **`src/server/init.server.luau` (`MaintenanceMode` war bei Join unverdrahtet!):** `LiveOpsService.IsMaintenanceMode()` blockt bei Wartung neue Live-Joins sauber mit freundlicher Meldung — Studio & `game.CreatorId` behalten immer Zugang (`V30-062`).
+6. **`src/server/init.server.luau` (Live-Wiring `HighlightService` & `RevenueAnalyticsService`):** `SpectacularEvolution` (bei `FuseCreatures`), `BaseDefenseVictory` (bei `TryIntercept`), `RecordFirstCreature`, `RecordFirstUpgrade` & `RecordHighlightTriggered` aktiv verdrahtet (`V30-063..064`).
+7. **`ExpansionPanels.luau` & `init.client.luau`:** Veraltete Kommentare `"12 Locales"` → `"13 Locales"` (`V30-065`).

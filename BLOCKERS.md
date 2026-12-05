@@ -1,4 +1,4 @@
-# RELEASE BLOCKERS — STEAL & SURVIVE 2027 (`v3.0.0-rc1`)
+# RELEASE BLOCKERS — STEAL & SURVIVE 2027 (`v3.0.0-final-rc`)
 
 **Maschinenlesbare Quelle:** `studio/blockers.json` · **Stand:** `2026-12-05`  
 **Öffentliche Veröffentlichung (`v3.0.0`) derzeit erlaubt?** **❌ NEIN** — es bestehen noch **`1 × P0`** und **`4 × P1`** offene Real-World-Verifikations-Blocker *(alle Code-/Test-/Security-Gates `1–15` sind `0` Fehler!)*.
@@ -44,7 +44,10 @@
 
 ---
 
-## Behobene Code-Mängel in Phase 10 *(RESOLVED)*
-- ✅ **`FIX-301` (`LiveOpsService.luau:58`):** Veraltetes `MinClientVersion = "2.0.0-rc1"` → `Constants.GAME_VERSION` (`"3.0.0-rc1"`).
-- ✅ **`FIX-302` (`PanelsController.luau:933/1017`):** Rohes `"SETUP ID"` im öffentlichen Shop → `"UNAVAILABLE"`.
-- ✅ **`FIX-303` (`src/client/init.client.luau:303/327`):** Interner Dateipfad & veralteter Doc-Link im Live-Shop durch `RunService:IsStudio()`-Guard geschützt.
+## Behobene Code-Mängel in `v3.0.0-rc1` & `v3.0.0-final-rc` *(RESOLVED)*
+- ✅ **`FIX-301` (`LiveOpsService.luau`):** Veraltetes `MinClientVersion = "2.0.0-rc1"` → `Constants.GAME_VERSION` (`"3.0.0-final-rc"`).
+- ✅ **`FIX-302` (`PanelsController.luau`):** Rohes `"SETUP ID"` im öffentlichen Shop → `"UNAVAILABLE"`.
+- ✅ **`FIX-303` (`src/client/init.client.luau`):** Interner Dateipfad & veralteter Doc-Link im Live-Shop durch `RunService:IsStudio()`-Guard geschützt.
+- ✅ **`FIX-304` (`src/server/init.server.luau`):** Notfall-Kill-Switch `RaidsEnabled` auf allen 3 Raid-Prompts aktiv verdrahtet (`V30-061`).
+- ✅ **`FIX-305` (`src/server/init.server.luau`):** Notfall-`MaintenanceMode` in `onPlayerAdded` aktiv verdrahtet (Studio & Creator behalten Zugang, `V30-062`).
+- ✅ **`FIX-306` (`src/server/init.server.luau`):** `HighlightService` (`SpectacularEvolution`, `BaseDefenseVictory`) & `RevenueAnalyticsService` (`FirstCreature`, `FirstUpgrade`, `Highlight`) live verdrahtet (`V30-063..064`).

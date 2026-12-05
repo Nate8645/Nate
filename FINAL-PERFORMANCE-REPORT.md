@@ -1,4 +1,4 @@
-# FINAL PERFORMANCE & HARDWARE COMPATIBILITY REPORT (`v3.0.0-rc1`)
+# FINAL PERFORMANCE & HARDWARE COMPATIBILITY REPORT (`v3.0.0-final-rc`)
 
 **Stand:** `2026-12-05`  
 > ⚠️ **Wichtige Klarstellung:** Die Zahlen in Abschnitt 1 sind **Offline-CPU-Messungen in der Luau-`0.748`-CLI-VM** — **KEINE echten Roblox-Studio-/GPU-FPS!** Echte FPS und RAM-Werte müssen auf realen Geräten in Roblox Studio gemessen werden (Abschnitt 3).

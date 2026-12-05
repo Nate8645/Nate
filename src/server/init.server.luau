@@ -14,6 +14,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
@@ -433,6 +434,10 @@ bootStep("BaseService.Init", function()
 					sendToast(player.UserId, "Vault", err, "info")
 				end
 			else
+				if not LiveOpsService.IsFlagEnabled("RaidsEnabled", player.UserId) then
+					sendToast(player.UserId, "Raids Paused", "Vault raids are temporarily paused for maintenance.", "info")
+					return
+				end
 				local ok, msg = RaidService.TryStealVaultCore(player, ownerUserId)
 				sendToast(
 					player.UserId,
@@ -447,6 +452,10 @@ bootStep("BaseService.Init", function()
 				sendToast(raider.UserId, "Your Gate", "You walk right through your own Laser Gate!", "info")
 				return
 			end
+			if not LiveOpsService.IsFlagEnabled("RaidsEnabled", raider.UserId) then
+				sendToast(raider.UserId, "Raids Paused", "Base raids are temporarily paused for maintenance.", "info")
+				return
+			end
 			local ok, msg = RaidService.TryBreachGate(raider, ownerUserId)
 			if not ok then
 				sendToast(raider.UserId, "Gate Locked", msg, "danger")
@@ -457,6 +466,10 @@ bootStep("BaseService.Init", function()
 				local ok, msg = CreatureService.ToggleLock(player, creatureUid)
 				sendToast(player.UserId, "Creature Lock", msg, if ok then "info" else "danger")
 			else
+				if not LiveOpsService.IsFlagEnabled("RaidsEnabled", player.UserId) then
+					sendToast(player.UserId, "Raids Paused", "Base raids are temporarily paused for maintenance.", "info")
+					return
+				end
 				local ok, msg = RaidService.TryStealCreatureEcho(player, ownerUserId, creatureUid)
 				sendToast(
 					player.UserId,
@@ -485,6 +498,7 @@ bootStep("BaseService.Init", function()
 					QuestService.ContributeServerMission("ServerCreatures", 1)
 					CrossServerService.QueueCommunityGoalDelta("global_creatures_s1", 1)
 					QuestService.CompleteTutorialStep(player, 2)
+					RevenueAnalyticsService.RecordFirstCreature(player.UserId)
 				end
 				sendToast(
 					player.UserId,
@@ -697,6 +711,7 @@ bindRemote(Remotes.Names.PurchaseUpgrade, function(player: Player, rawTrackId: a
 		QuestService.RecordProgress(player, "PurchaseUpgrade", 1)
 		QuestService.ContributeServerMission("ServerUpgrades", 1)
 		QuestService.CompleteTutorialStep(player, 4)
+		RevenueAnalyticsService.RecordFirstUpgrade(player.UserId)
 		sendToast(player.UserId, "Upgraded!", msg, "success")
 	else
 		sendToast(player.UserId, "Upgrade", msg, "warning")
@@ -758,6 +773,11 @@ bindRemote(Remotes.Names.FuseCreatures, function(player: Player, rawUids: any)
 	local ok, msg = CreatureService.FuseCreatures(player, uids)
 	if ok then
 		QuestService.RecordProgress(player, "FuseCreature", 1)
+		if LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId) then
+			if HighlightService.RecordHighlight(player.UserId, player.DisplayName, "SpectacularEvolution", msg) then
+				RevenueAnalyticsService.RecordHighlightTriggered()
+			end
+		end
 		sendCelebration(player.UserId, "EVOLUTION COMPLETE!", msg, { 196, 98, 255 })
 	end
 	sendToast(
@@ -943,7 +963,12 @@ bindRemote(Remotes.Names.InterceptRaider, function(player: Player, rawThiefId: a
 	if not thiefId then
 		return
 	end
-	RaidService.TryIntercept(player, thiefId)
+	local intercepted = RaidService.TryIntercept(player, thiefId)
+	if intercepted and LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId) then
+		if HighlightService.RecordHighlight(player.UserId, player.DisplayName, "BaseDefenseVictory", "Base defended!") then
+			RevenueAnalyticsService.RecordHighlightTriggered()
+		end
+	end
 end)
 
 bindRemote(Remotes.Names.TriggerEmote, function(player: Player, rawEmote: any)
@@ -1372,6 +1397,12 @@ end)
 
 -- 4. Player Lifecycle
 local function onPlayerAdded(player: Player)
+	local inMaint, maintMsg = LiveOpsService.IsMaintenanceMode()
+	if inMaint and not RunService:IsStudio() and player.UserId ~= game.CreatorId then
+		player:Kick(maintMsg)
+		return
+	end
+
 	local profile, loadErr = DataService.LoadPlayerProfile(player)
 	if not profile then
 		warn(`[SS27 Server] Failed to load profile for {player.Name}: {tostring(loadErr)}`)

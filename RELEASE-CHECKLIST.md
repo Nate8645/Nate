@@ -1,8 +1,8 @@
-# FINAL RELEASE ACCEPTANCE CHECKLIST (**23 GATES**) — `STEAL & SURVIVE 2027 v3.0.0-rc1`
+# FINAL RELEASE ACCEPTANCE CHECKLIST (**23 GATES**) — `STEAL & SURVIVE 2027 v3.0.0-final-rc`
 
 **Codename:** `GLOBAL LAUNCH 2027` · **Datum:** `2026-12-05` · **Branch:** `arena/b75b80b7-nate`  
 **Ergebnis:** **`15 / 23` automatisierte Gates `PASS` · `8 / 23` Real-World- & Approval-Gates `PENDING`**  
-**Release-Status:** **`v3.0.0-rc1` (GitHub Pre-Release)** — *`v3.0.0` Public Launch erst nach Erfüllung aller verpflichtenden Gates!*
+**Release-Status:** **`v3.0.0-final-rc` (Finaler GitHub Pre-Release)** — *`v3.0.0` Public Launch erst nach Erfüllung aller verpflichtenden Gates!*
 
 ---
 
@@ -13,7 +13,7 @@
 | **GATE 03** | All creature species preserved | Exakt **`100`** originale einzigartige Kreaturen (`V30-022`) | **PASS** *(Offline)* |
 | **GATE 04** | Visual improvements implemented | Nexus, 4 Biome, PvP-Stadion, VIP Lounge, 15 Themes, 24 Kosmetiken, 15-State-Anim, `LOW/MED/HIGH` | **PASS** *(Offline)* |
 | **GATE 05** | Tutorial verified | Permanenter Button + `[H]`, 6 Kapitel, Anti-Replay-Reward-Guard (`V30-012..013`) | **PASS** *(Offline)* |
-| **GATE 06** | Automated tests pass | **`1,166 / 1,166` PASS** (`0` FAIL), `98/98` Compile, `14/14` Strict (`FINAL-TEST-REPORT.md`) | **PASS** *(Offline)* |
+| **GATE 06** | Automated tests pass | **`1,171 / 1,171` PASS** (`0` FAIL), `98/98` Compile, `14/14` Strict (`FINAL-TEST-REPORT.md`) | **PASS** *(Offline)* |
 | **GATE 07** | Multiplayer simulations pass | 8-Spieler-Plots ohne Kollision, 9. Overflow geschützt, 4p-Party, Co-op, `RaidService` (`V30-023..030`) | **PASS** *(Offline)* |
 | **GATE 08** | DataStore simulations pass | Studio/Prod-Isolation, Foreign-Lock, Failed-Load-Schutz, Corruption-Repair, Migration `v4`, Backup, RTBF (`V30-031..039`) | **PASS** *(Offline)* |
 | **GATE 09** | Economy integrity verified | `simulate-economy.py` PASS, `MathUtil.SafeAdd`, `1T`-Cap, Anti-Dupe UID-Audit | **PASS** *(Offline)* |

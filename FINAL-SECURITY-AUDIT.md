@@ -1,4 +1,4 @@
-# FINAL SECURITY AUDIT — STEAL & SURVIVE 2027 (`v3.0.0-rc1`)
+# FINAL SECURITY AUDIT — STEAL & SURVIVE 2027 (`v3.0.0-final-rc`)
 
 **Datum:** `2026-12-05` · **Umfang:** Gesamter Quellcode (`src/`), vendored Bibliotheken (`Vendor/`), exportiertes Place-XML (`releases/StealAndSurvive2027.rbxlx`), Marketing-Daten (`marketing/`), Studio-State (`studio/`)
 

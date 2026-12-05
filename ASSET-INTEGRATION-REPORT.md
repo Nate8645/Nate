@@ -1,6 +1,6 @@
 # ASSET INTEGRATION & LICENSE REPORT — STEAL & SURVIVE 2027 (`v3.0.0-rc5`)
 
-## Update `v3.0.0-rc6` (`2026-12-05`) — Khronos glTF 2.0 0-Hint-Validierung & Automatisierungs-Pipeline
+## Update `v3.0.0-rc7` (`2026-12-05`) — Khronos glTF 2.0 0-Hint-Validierung & Automatisierungs-Pipeline
 
 - Alle **`124` `.glb`-Dateien** (`100` Kreaturen = `89.416` Tris, Ø `894,2`, `minY=0.000` + `24` Umgebung = `9.282` Tris) wurden per `scripts/fix-glb-bufferview-targets.py` mit expliziten `bufferView.target`-Feldern (`34962` / `34963`) ausgestattet und mit dem **offiziellen Khronos `gltf-validator` (`2.0.0-dev.3.10`)** geprüft: **`0` Fehler, `0` Warnungen, `0` Infos, `0` Hints**.
 - Alle **`36` WAV-Dateien** (`38,97 s`) und **`20` PBR-PNG-Maps** (Power-of-Two) sind intakt (`0` Fehler).
@@ -70,3 +70,14 @@ Roblox erfordert für `MeshPart.MeshId`, `SurfaceAppearance.*Map` und `Sound.Sou
   - `Pillow 13.0.0` (HPND) — PBR-PNGs & Offline-Kontaktbögen
   - `git` / `gh` CLI — Versionskontrolle, Release-Publishing & SHA-256-Verifikation
   - *(Nicht installiert in dieser Sandbox: Blender, Roblox Studio, StyLua, Selene, Rojo, ffmpeg — nichts davon wird als installiert behauptet.)*
+
+---
+
+## `v3.0.0-rc7` Runtime-Integration & Deduplikations-Audit (`2026-12-04`)
+
+- **Runtime-Hooks (`0` Fake-IDs, `0` `InsertService`-Tokens):**
+  - `MeshAssetCatalog.IsValidAssetId(id)` & `MeshAssetCatalog.GetPbrSetByBiome(biomeName)` (pure `--!strict` Luau).
+  - `WorldBuilder.luau`: setzt `PbrTextureSetId` auf allen Biom-`GroundPad`s und erzeugt `SurfaceAppearance` **nur** auf `MeshPart`s, sobald `ColorMapId` eine valide hochgeladene `rbxassetid://`-ID trägt (`0` Extra-Instanzen bis Upload).
+  - `CreatureModelBuilder.luau`: setzt `CatalogGlbFile` auf jedem der `100` Kreaturenmodelle und `UploadedMeshAssetId` nur nach echtem Upload (`nil` im unhochgeladenen Zustand).
+- **Integrität & Deduplikation (re-verifiziert):** `100/100` Kreaturen-GLBs unique SHA-256 · `24/24` Env-GLBs unique SHA-256 · `124/124` Khronos `gltf-validator` **`0/0/0/0`** · `36/36` WAVs unique SHA-256 (`38,97 s`, `37/37` Code-Referenzen gemappt) · `20/20` PBR-PNGs `256×256` PoT valide (`19` unique SHA-256; identische all-zero Nichtmetall-`MTL`-Maps bei Sandstein & Wiesenstein sind physikalisch korrekt).
+- **Upload-Status (ehrlich):** `0 / 180` Assets auf Roblox hochgeladen (`apis.roblox.com` durch Sandbox blockiert, kein `ROBLOX_API_KEY`). Alle `100` In-Engine-Luau-Kreaturenmodelle sind sofort ohne Konsolenfehler spielbar.

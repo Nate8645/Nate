@@ -26,10 +26,7 @@ local checks = {
 	{ "Workspace.SS27_StarterSafeZone", safeZone ~= nil },
 	{
 		"StarterSafeFloor (Anchored + CanCollide)",
-		safeFloor ~= nil
-			and safeFloor:IsA("BasePart")
-			and safeFloor.Anchored
-			and safeFloor.CanCollide,
+		safeFloor ~= nil and safeFloor:IsA("BasePart") and safeFloor.Anchored and safeFloor.CanCollide,
 	},
 	{
 		"StarterSpawnLocation (Anchored + Enabled)",

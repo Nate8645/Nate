@@ -99,7 +99,7 @@ return function(MockRoblox, SourceBundle)
 		local Constants = rbx.require(
 			rbx.game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Constants")
 		)
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc6")
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc7")
 		assertEq(Constants.VISUAL_STABILITY_MODE, true)
 		assertEq(Constants.DEFAULT_TUTORIAL_ARROW_ENABLED, true)
 		assertEq(Constants.TUTORIAL_GRADUATE_NAMETAG, "rift_graduate")

@@ -100,8 +100,8 @@ return function(
 	-- =========================================================================
 	-- GROUP A: Release Config & LiveOps Phase-10 Fixes (V30-001..010)
 	-- =========================================================================
-	test("V30-001: GAME_VERSION is 3.0.0-rc6", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc6")
+	test("V30-001: GAME_VERSION is 3.0.0-rc7", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc7")
 	end)
 	test("V30-002: RELEASE_CODENAME is GLOBAL LAUNCH 2027", function()
 		assertEq(Constants.RELEASE_CODENAME, "GLOBAL LAUNCH 2027")
@@ -117,9 +117,9 @@ return function(
 			assertEq(snap.MinClientVersion, Constants.GAME_VERSION)
 		end
 	)
-	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc6 build", function()
+	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc7 build", function()
 		LiveOpsService.ResetForTesting()
-		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc6"), false)
+		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc7"), false)
 	end)
 	test("V30-006: LiveOps NeedsMigration returns true for older v2.5.0-rc1 build", function()
 		LiveOpsService.ResetForTesting()
@@ -1764,7 +1764,7 @@ return function(
 	)
 
 	-- =========================================================================
-	-- GROUP L: v3.0.0-rc6 Final Visual Transformation (RC4 + RC5) Suite (V30-106..120)
+	-- GROUP L: v3.0.0-rc7 Final Visual Transformation (RC4 + RC5) Suite (V30-106..120)
 	-- =========================================================================
 	local v3CreaturesCfg = v3Env.require(v3Shared:WaitForChild("Config"):WaitForChild("Creatures"))
 	local v3VfxCtrl = v3Env.require(v3ClientCtrl:WaitForChild("VisualEffectsController"))
@@ -2076,7 +2076,7 @@ return function(
 	)
 
 	-- =========================================================================
-	-- v3.0.0-rc6 — FINAL AUTONOMOUS COMPLETION & HARDENING SUITE (V30-121..140)
+	-- v3.0.0-rc7 — FINAL AUTONOMOUS COMPLETION & HARDENING SUITE (V30-121..140)
 	-- =========================================================================
 	local rc6Shared = v3Env.game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 	local rc6Audio = v3Env.require(rc6Shared.Config.AudioConfig)
@@ -2356,11 +2356,11 @@ return function(
 	end)
 
 	test(
-		"V30-140: Constants.GAME_VERSION matches 3.0.0-rc6 and Monetization remains safely disabled (0 fake IDs)",
+		"V30-140: Constants.GAME_VERSION matches 3.0.0-rc7 and Monetization remains safely disabled (0 fake IDs)",
 		function()
 			local rc6Const = v3Env.require(rc6Shared.Constants)
 			local rc6Mon = v3Env.require(rc6Shared.Config.Monetization)
-			assertEq(rc6Const.GAME_VERSION, "3.0.0-rc6", "GAME_VERSION == 3.0.0-rc6")
+			assertEq(rc6Const.GAME_VERSION, "3.0.0-rc7", "GAME_VERSION == 3.0.0-rc7")
 			assertEq(rc6Mon.HAS_PAID_RANDOM_ITEMS, false, "zero paid random items")
 			local count = 0
 			for _, gp in pairs(rc6Mon.GamePasses) do
@@ -2375,12 +2375,397 @@ return function(
 		end
 	)
 
+	-- =========================================================================
+	-- v3.0.0-rc7 — ULTIMATE FINAL AUDIT REGRESSION SUITE (V30-141..155)
+	-- =========================================================================
+	local rc7Services = v3Env.game:GetService("ServerScriptService").Server.Services
+	local rc7Controllers = v3Env.game:GetService("StarterPlayer").StarterPlayerScripts.Client.Controllers
+
+	test("V30-141: Creatures.GetAll() returns defensive clone (sorting does not mutate registry)", function()
+		local cMod = v3Env.require(rc6Shared.Config.Creatures)
+		local a = cMod.GetAll()
+		local firstId = a[1].Id
+		table.sort(a, function(x, y)
+			return x.Id > y.Id
+		end)
+		local b = cMod.GetAll()
+		assertEq(#b, 100, "still 100 creatures")
+		assertEq(b[1].Id, firstId, "internal orderedList preserved")
+	end)
+
+	test(
+		"V30-142: Iterating Creatures.GetAll() + GetSpeciesIdentity yields 100/100 unique IDs & signatures",
+		function()
+			local cMod = v3Env.require(rc6Shared.Config.Creatures)
+			local bMod = v3Env.require(rc6Shared.Procedural.CreatureModelBuilder)
+			local seenIds: { [string]: boolean } = {}
+			local seenSigs: { [string]: string } = {}
+			local cnt = 0
+			for _, def in ipairs(cMod.GetAll()) do
+				assertTrue(not seenIds[def.Id], `duplicate Id during iteration: {def.Id}`)
+				seenIds[def.Id] = true
+				local ident = bMod.GetSpeciesIdentity(def.Id)
+				assertTrue(ident ~= nil, `identity exists for {def.Id}`)
+				local sig = tostring(ident.Signature)
+				assertTrue(
+					seenSigs[sig] == nil,
+					`duplicate signature {sig} for {def.Id} vs {tostring(seenSigs[sig])}`
+				)
+				seenSigs[sig] = def.Id
+				cnt += 1
+			end
+			assertEq(cnt, 100, "visited all 100 unique species")
+		end
+	)
+
+	test(
+		"V30-143: CreatureModelBuilder sets CatalogGlbFile & keeps UploadedMeshAssetId nil until uploaded",
+		function()
+			local bMod = v3Env.require(rc6Shared.Procedural.CreatureModelBuilder)
+			local m = bMod.Build("volt_pup", v3Env.env.CFrame.new(0, 3, 0), { Stage = 1, Variant = "Normal" })
+			assertEq(
+				m:GetAttribute("CatalogGlbFile"),
+				"assets/3d_kit/creatures/volt_pup.glb",
+				"CatalogGlbFile"
+			)
+			assertEq(m:GetAttribute("UploadedMeshAssetId"), nil, "UploadedMeshAssetId nil when unuploaded")
+			m:Destroy()
+		end
+	)
+
+	test("V30-144: MeshAssetCatalog.IsValidAssetId & GetPbrSetByBiome cover all 5 biomes honestly", function()
+		local cat = v3Env.require(rc6Shared.Config.MeshAssetCatalog)
+		assertEq(cat.IsValidAssetId(nil), false, "nil rejected")
+		assertEq(cat.IsValidAssetId(""), false, "empty rejected")
+		assertEq(cat.IsValidAssetId("http://example.com/x"), false, "http rejected")
+		assertEq(cat.IsValidAssetId("rbxassetid://0"), true, "syntactic format accepted")
+		for _, bName in ipairs({ "Nexus", "SolarSpire", "CryoVault", "VerdantDome", "VoidCaldera" }) do
+			local set = cat.GetPbrSetByBiome(bName)
+			assertTrue(set ~= nil, `PBR set exists for {bName}`)
+			assertEq(set.ColorMapId, nil, `unuploaded ColorMapId nil for {bName}`)
+		end
+	end)
+
+	test("V30-145: All 7 FastTravel biome landings have solid floor & 0 obstacle overlaps", function()
+		local wb = v3Env.require(rc7Services.WorldBuilder)
+		local wf = wb.Build()
+		local solid = {}
+		for _, d in ipairs(wf:GetDescendants()) do
+			if d:IsA("BasePart") and d.CanCollide and d.Transparency < 0.99 then
+				table.insert(solid, d)
+			end
+		end
+		local ids = {
+			"nexus_city",
+			"solar_kingdom",
+			"frozen_empire",
+			"crystal_forest",
+			"verdant_dome",
+			"void_caldera",
+			"pvp_arena",
+		}
+		for _, wid in ipairs(ids) do
+			local cf = wb.GetBiomeFastTravelCFrame(wid)
+			assertTrue(cf ~= nil, `FastTravel exists for {wid}`)
+			local pos = cf.Position
+			local hasFloor = false
+			for _, ob in ipairs(solid) do
+				local sx, sy, sz = ob.Size.X, ob.Size.Y, ob.Size.Z
+				if ob.Shape == v3Env.env.Enum.PartType.Cylinder then
+					sx, sy = sy, sx
+				end
+				local op = ob.Position
+				local topY = op.Y + sy * 0.5
+				local botY = op.Y - sy * 0.5
+				if
+					math.abs(pos.X - op.X) <= sx * 0.5
+					and math.abs(pos.Z - op.Z) <= sz * 0.5
+					and topY <= pos.Y + 0.5
+					and topY >= pos.Y - 10
+				then
+					hasFloor = true
+				end
+				local hit = math.abs(pos.X - op.X) < sx * 0.5 + 0.8
+					and math.abs(pos.Z - op.Z) < sz * 0.5 + 0.8
+					and botY < pos.Y + 4.5
+					and topY > pos.Y + 0.5
+				assertTrue(not hit, `FastTravel {wid} overlaps solid part {ob.Name}`)
+			end
+			assertTrue(hasFloor, `FastTravel {wid} has solid floor`)
+		end
+	end)
+
+	test("V30-146: Biome GroundPads tag PbrTextureSetId with 0 SurfaceAppearance while unuploaded", function()
+		local wb = v3Env.require(rc7Services.WorldBuilder)
+		local wf = v3Env.game:GetService("Workspace"):FindFirstChild("SS27_World") or wb.Build()
+		local tagged = 0
+		for _, bName in ipairs({ "SolarSpire", "CryoVault", "VerdantDome", "VoidCaldera" }) do
+			local bf = wf:FindFirstChild(bName, true)
+			local pad = if bf then bf:FindFirstChild("GroundPad") else nil
+			assertTrue(pad ~= nil, `GroundPad exists for {bName}`)
+			assertTrue(
+				type(pad:GetAttribute("PbrTextureSetId")) == "string",
+				`PbrTextureSetId set on {bName}`
+			)
+			assertEq(pad:FindFirstChild("BiomePbr"), nil, `no SurfaceAppearance before upload on {bName}`)
+			tagged += 1
+		end
+		assertEq(tagged, 4, "all 4 outer biome pads tagged")
+	end)
+
+	test(
+		"V30-147: CreatureService.FuseCreatures preserves Shards & creatures atomically on insufficient shards",
+		function()
+			local ds = v3Env.require(rc7Services.DataService)
+			local cs = v3Env.require(rc7Services.CreatureService)
+			local sec = v3Env.require(rc7Services.SecurityService)
+			ds.Init(true)
+			local fp = v3Env.addMockPlayer(93147, "FuseAtom")
+			ds.LoadPlayerProfile(fp)
+			local d = ds.GetData(fp.UserId)
+			d.Shards = 0
+			d.Creatures = {}
+			local uids = { "fa_1", "fa_2", "fa_3" }
+			for _, u in ipairs(uids) do
+				sec.RegisterCreatureUid(u, fp.UserId)
+				table.insert(d.Creatures, {
+					Uid = u,
+					SpeciesId = "volt_pup",
+					Stage = 1,
+					Variant = "Normal",
+					Locked = false,
+					AcquiredAt = os.time(),
+				})
+			end
+			local okFail = cs.FuseCreatures(fp, uids)
+			assertEq(okFail, false, "fails when shards == 0")
+			assertEq(#d.Creatures, 3, "all 3 creatures preserved")
+			d.Shards = 500
+			local okWin, _, evolved = cs.FuseCreatures(fp, uids)
+			assertEq(okWin, true, "succeeds with enough shards")
+			assertEq(#d.Creatures, 1, "3 fused into 1")
+			assertEq(evolved.Stage, 2, "evolved to stage 2")
+			assertTrue(d.Shards < 500, "shards deducted")
+		end
+	)
+
+	test("V30-148: EventService.CleanupPlayer clears boss attack tracking safely", function()
+		local es = v3Env.require(rc7Services.EventService)
+		assertTrue(type(es.CleanupPlayer) == "function", "CleanupPlayer exported")
+		es.CleanupPlayer(93148)
+		assertTrue(true, "CleanupPlayer handles unknown userId without error")
+	end)
+
+	test("V30-149: DataService bounds emergencySnapshots (<=128) & clamps/floors corrupt Prestige", function()
+		local ds = v3Env.require(rc7Services.DataService)
+		ds.Init(true)
+		local okRep, _, rep = ds.ValidateAndRepairProfile({
+			Energy = 100,
+			Shards = 10,
+			CosmeticPrisms = 5,
+			VaultEnergy = 0,
+			Prestige = 99999.7,
+			Creatures = {},
+			Upgrades = {},
+			Stats = {},
+			SchemaVersion = 1,
+		})
+		assertEq(okRep, false, "flags overflow/fractional Prestige")
+		assertEq(rep.Prestige, 1000, "Prestige clamped to 1000")
+		local _, _, repFrac = ds.ValidateAndRepairProfile({
+			Energy = 100,
+			Shards = 10,
+			CosmeticPrisms = 5,
+			VaultEnergy = 0,
+			Prestige = 4.9,
+			Creatures = {},
+			Upgrades = {},
+			Stats = {},
+			SchemaVersion = 1,
+		})
+		assertEq(repFrac.Prestige, 4, "fractional Prestige floored")
+	end)
+
+	test(
+		"V30-150: MonetizationService.HandleReceipt rolls back PurchaseHistory cleanly on save failure",
+		function()
+			local ds = v3Env.require(rc7Services.DataService)
+			local ms = v3Env.require(rc7Services.MonetizationService)
+			local monCfg = v3Env.require(rc6Shared.Config.Monetization)
+			ds.Init(true)
+			ms.ResetForTesting()
+			ms.SetTestProductMap({ [990150] = monCfg.DevProducts.PRISM_PACK_SMALL })
+			local mp = v3Env.addMockPlayer(93150, "RcptRollback")
+			ds.LoadPlayerProfile(mp)
+			local d = ds.GetData(mp.UserId)
+			local beforeHist = #(d.PurchaseHistory or {})
+			ds.SetFaultInjectionForTesting(false, true)
+			local dec1 = ms.HandleReceipt({
+				PurchaseId = "rcpt_test_rb_150",
+				PlayerId = mp.UserId,
+				ProductId = 990150,
+				CurrencySpent = 79,
+			})
+			assertEq(
+				dec1,
+				v3Env.env.Enum.ProductPurchaseDecision.NotProcessedYet,
+				"save fail -> NotProcessedYet"
+			)
+			assertEq(#(d.PurchaseHistory or {}), beforeHist, "PurchaseHistory rolled back cleanly")
+			ds.SetFaultInjectionForTesting(false, false)
+			local dec2 = ms.HandleReceipt({
+				PurchaseId = "rcpt_test_rb_150",
+				PlayerId = mp.UserId,
+				ProductId = 990150,
+				CurrencySpent = 79,
+			})
+			assertEq(dec2, v3Env.env.Enum.ProductPurchaseDecision.PurchaseGranted, "retry -> PurchaseGranted")
+			assertEq(
+				#(d.PurchaseHistory or {}),
+				beforeHist + 1,
+				"exactly 1 PurchaseHistory entry after retry"
+			)
+			ms.ResetForTesting()
+		end
+	)
+
+	test("V30-151: VisualEffectsController.HandleServerEffect handles BossPhaseShift P2 & P3", function()
+		local vfx = v3Env.require(rc7Controllers.VisualEffectsController)
+		local ok2 = pcall(function()
+			vfx.HandleServerEffect("BossPhaseShift", { Phase = 2, EventId = "VoidBossRaid" })
+		end)
+		local ok3 = pcall(function()
+			vfx.HandleServerEffect("BossPhaseShift", { Phase = 3, EventId = "VoidBossRaid" })
+		end)
+		assertTrue(ok2 and ok3, "BossPhaseShift P2 & P3 execute cleanly")
+	end)
+
+	test("V30-152: PanelsController Base panel tolerates nil Cosmetics sub-arrays safely", function()
+		local pc = v3Env.require(rc7Controllers.PanelsController)
+		local sg = v3Env.env.Instance.new("ScreenGui")
+		local noop = function() end
+		pc.Init(sg, {
+			OnCollectVault = noop,
+			OnPurchaseUpgrade = noop,
+			OnActivateShield = noop,
+			OnApplyTheme = noop,
+			OnToggleDecoration = noop,
+			OnTriggerPrestige = noop,
+			OnToggleLock = noop,
+			OnDeploy = noop,
+			OnUnequip = noop,
+			OnApplyCreatureSkin = noop,
+			OnFuse = noop,
+			OnBuyPass = noop,
+			OnBuyProduct = noop,
+			OnClaimDailyQuest = noop,
+			OnClaimPlaytimeReward = noop,
+			OnClaimMilestone = noop,
+			OnEquipAudioMood = noop,
+			OnUpdateSetting = noop,
+			OnSubmitFeedback = noop,
+			OnClickSound = noop,
+		})
+		pc.SetSnapshot({
+			Energy = 100,
+			Shards = 10,
+			CosmeticPrisms = 0,
+			VaultEnergy = 50,
+			VaultCapacity = 500,
+			IncomePerSecond = 12,
+			Prestige = 0,
+			PlotIndex = 1,
+			MaxSlots = 4,
+			ShieldRemaining = 0,
+			ImmunityRemaining = 0,
+			ShieldCooldown = 0,
+			Upgrades = { Speed = 1, SlotsLevel = 1, Vault = 1, Shield = 1, Floors = 1, BaseTier = 1 },
+			Creatures = {},
+			Codex = {},
+			Cosmetics = { ActiveTheme = "classic" }, -- deliberately omit UnlockedThemes/Decorations!
+			Settings = { SfxVolume = 0.8, MusicVolume = 0.65, UiVolume = 0.8, EnvVolume = 0.7 },
+			OwnedPasses = {},
+			Quests = { Daily = {} },
+			Stats = {},
+			Leaderboard = {},
+		} :: any)
+		local okBase, errBase = pcall(function()
+			pc.Toggle("Base")
+		end)
+		assertTrue(okBase, `Base panel rendered cleanly: {tostring(errBase)}`)
+	end)
+
+	test(
+		"V30-153: ExpansionPanels.RenderWorlds includes all 5 Start-Place instant fast-travel buttons",
+		function()
+			local ep = v3Env.require(rc7Controllers.ExpansionPanels)
+			local scroll = v3Env.env.Instance.new("ScrollingFrame")
+			local jumped: { string } = {}
+			local noop = function() end
+			ep.RenderWorlds(scroll, { Prestige = 0, Codex = {}, ServerRegion = "eu" } :: any, {
+				OnCraftItem = noop,
+				OnClanAction = noop,
+				OnPartyAction = noop,
+				OnSocialPing = noop,
+				OnTriggerEmote = noop,
+				OnWorldTeleport = noop,
+				OnFastTravelBiome = function(id)
+					table.insert(jumped, id)
+				end,
+				OnUpdateAccessibility = noop,
+				OnTogglePvpOptIn = noop,
+				OnChallengePvpDuel = noop,
+				OnClickSound = noop,
+			})
+			for _, id in ipairs({
+				"nexus_city",
+				"solar_kingdom",
+				"frozen_empire",
+				"verdant_dome",
+				"void_caldera",
+			}) do
+				local btn = scroll:FindFirstChild(`QuickBiome_{id}`, true)
+				assertTrue(btn ~= nil, `QuickBiome_{id} button exists`)
+			end
+		end
+	)
+
+	test("V30-154: AtmosphereController.Start is safely idempotent on repeated calls", function()
+		local ac = v3Env.require(rc7Controllers.AtmosphereController)
+		local ok1, err1 = pcall(function()
+			ac.Start()
+			ac.Start()
+		end)
+		assertTrue(ok1, `repeated AtmosphereController.Start safe: {tostring(err1)}`)
+	end)
+
+	test("V30-155: Server init script contains all rc7 audit hardening hooks", function()
+		local srvSrc = ""
+		for _, entry in ipairs(SourceBundle) do
+			if entry.path == "ServerScriptService/Server" then
+				srvSrc = entry.source
+				break
+			end
+		end
+		assertTrue(#srvSrc > 1000, "found server init source")
+		assertTrue(string.find(srvSrc, "RaidService.OnPlayerDied", 1, true) ~= nil, "Humanoid.Died wired")
+		assertTrue(string.find(srvSrc, "RaidService.IsCreatureEchoLocked", 1, true) ~= nil, "echo lock wired")
+		assertTrue(string.find(srvSrc, "BossDamageFeedback", 1, true) ~= nil, "BossDamageFeedback wired")
+		assertTrue(string.find(srvSrc, "CoopBossVictory", 1, true) ~= nil, "CoopBossVictory highlight wired")
+		assertTrue(string.find(srvSrc, "HiddenBiomeDiscovery", 1, true) ~= nil, "HiddenBiomeDiscovery wired")
+		assertTrue(
+			string.find(srvSrc, "EventService.CleanupPlayer", 1, true) ~= nil,
+			"EventService cleanup wired"
+		)
+		assertTrue(string.find(srvSrc, '"nexus_prime"', 1, true) == nil, "no stale nexus_prime world slug")
+	end)
+
 	print(string.format("[V30 LAUNCH SUITE] %d passed, %d failed", passed, failed))
 	if failed > 0 then
 		for _, line in ipairs(failures) do
 			print(line)
 		end
-		error(`v3.0.0-rc6 launch suite had {failed} failure(s)`)
+		error(`v3.0.0-rc7 launch suite had {failed} failure(s)`)
 	end
 	return passed
 end

@@ -177,14 +177,34 @@ function RevenueAnalyticsService.IsAuthorized(requesterUserId: number?): boolean
 	return false
 end
 
+local function pruneBucketMap(map: { [string]: { [number]: boolean } }, maxKeys: number)
+	local keys: { string } = {}
+	for k in pairs(map) do
+		table.insert(keys, k)
+	end
+	if #keys <= maxKeys then
+		return
+	end
+	table.sort(keys)
+	for i = 1, #keys - maxKeys do
+		map[keys[i]] = nil
+	end
+end
+
 function RevenueAnalyticsService.RecordPlayerJoin(userId: number, isReturning: boolean)
 	if type(userId) ~= "number" or userId <= 0 then
 		return
 	end
 	local dayKey, monthKey = getUtcKeys()
-	dauSet[dayKey] = dauSet[dayKey] or {}
+	if not dauSet[dayKey] then
+		dauSet[dayKey] = {}
+		pruneBucketMap(dauSet, 31)
+	end
 	dauSet[dayKey][userId] = true
-	mauSet[monthKey] = mauSet[monthKey] or {}
+	if not mauSet[monthKey] then
+		mauSet[monthKey] = {}
+		pruneBucketMap(mauSet, 12)
+	end
 	mauSet[monthKey][userId] = true
 	if isReturning then
 		returningSet[userId] = true

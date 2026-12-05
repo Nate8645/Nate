@@ -875,6 +875,17 @@ bindRemote(Remotes.Names.FuseCreatures, function(player: Player, rawUids: any)
 		SecurityService.RecordStrike(player, player.UserId, "Malformed FuseCreatures payload", 1)
 		return
 	end
+	for _, uid in ipairs(uids) do
+		if RaidService.IsCreatureEchoLocked(uid) then
+			sendToast(
+				player.UserId,
+				"Fusion Locked",
+				"One of those creatures is locked by an active raid — wait until it ends!",
+				"warning"
+			)
+			return
+		end
+	end
 	local ok, msg = CreatureService.FuseCreatures(player, uids)
 	if ok then
 		QuestService.RecordProgress(player, "FuseCreature", 1)
@@ -1095,9 +1106,24 @@ bindRemote(Remotes.Names.AttackBoss, function(player: Player)
 		)
 		return
 	end
-	local ok, dmg = EventService.AttackBoss(player)
+	local ok, dmg, defeated = EventService.AttackBoss(player)
 	if ok and dmg > 0 then
-		evVfx:FireClient(player, "FloatingGain", { Text = `-{dmg} BOSS HP!` })
+		Remotes.GetServerEvent(Remotes.Names.BossDamageFeedback):FireClient(player, {
+			Damage = dmg,
+			Defeated = defeated == true,
+		})
+	end
+	if defeated and LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId) then
+		if
+			HighlightService.RecordHighlight(
+				player.UserId,
+				player.DisplayName,
+				"CoopBossVictory",
+				"Co-op Boss defeated!"
+			)
+		then
+			RevenueAnalyticsService.RecordHighlightTriggered()
+		end
 	end
 end)
 
@@ -1429,6 +1455,16 @@ bindRemote(Remotes.Names.RestorePurchases, function(player: Player)
 end)
 
 -- v2.0.0-rc2: Safe Start-Place Biome & Arena Fast Travel
+local BIOME_DISPLAY_NAMES: { [string]: string } = {
+	nexus_city = "Central Nexus",
+	solar_kingdom = "Solar Spire",
+	frozen_empire = "Cryo Vault",
+	crystal_forest = "Verdant Dome",
+	verdant_dome = "Verdant Dome",
+	void_caldera = "Void Caldera",
+	pvp_arena = "Opt-In PvP Arena",
+}
+local visitedVoidBiome: { [number]: boolean } = {}
 bindRemote(Remotes.Names.FastTravelBiome, function(player: Player, rawWorldId: any)
 	local worldId = Sanitizer.ExpectString(rawWorldId, 48, 2)
 	if not worldId then
@@ -1450,10 +1486,28 @@ bindRemote(Remotes.Names.FastTravelBiome, function(player: Player, rawWorldId: a
 	end
 	if BaseService.SafeTeleportCharacter(player, destCF, 2.5) then
 		sendSound(player.UserId, "portal_whoosh")
-		sendToast(player.UserId, "Portal Jump!", `Arrived at {worldId}!`, "success")
+		local label = BIOME_DISPLAY_NAMES[worldId] or worldId
+		sendToast(player.UserId, "Portal Jump!", `Arrived at {label}!`, "success")
 		local data = DataService.GetData(player.UserId)
 		if data then
 			data.LastVisitedWorld = worldId
+		end
+		if
+			worldId == "void_caldera"
+			and not visitedVoidBiome[player.UserId]
+			and LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId)
+		then
+			visitedVoidBiome[player.UserId] = true
+			if
+				HighlightService.RecordHighlight(
+					player.UserId,
+					player.DisplayName,
+					"HiddenBiomeDiscovery",
+					"Discovered the Void Caldera!"
+				)
+			then
+				RevenueAnalyticsService.RecordHighlightTriggered()
+			end
 		end
 	end
 end)
@@ -1476,9 +1530,9 @@ bindRemote(Remotes.Names.ChallengePvpDuel, function(player: Player, rawTargetUse
 		return
 	end
 	local target: Player? = nil
-	local requestedUid = tonumber(rawTargetUserId)
+	local requestedUid = Sanitizer.ExpectInt(rawTargetUserId, 1, 9_999_999_999)
 	if requestedUid and requestedUid ~= player.UserId then
-		local cand = Players:GetPlayerByUserId(math.floor(requestedUid))
+		local cand = Players:GetPlayerByUserId(requestedUid)
 		local cd = if cand then DataService.GetData(cand.UserId) else nil
 		if cand and cd and cd.Settings.PvpOptIn then
 			target = cand
@@ -1613,6 +1667,28 @@ local function onPlayerAdded(player: Player)
 				BaseService.SafeTeleportCharacter(player, WorldBuilder.GetSafeSpawnCFrame(), 2.5)
 			end
 			refreshWalkSpeed(player)
+			-- Anti-exploit: dropping stolen raid loot & wild carry if player dies or resets character
+			local hum = char:FindFirstChildOfClass("Humanoid")
+			if hum and (hum :: any).Died ~= nil then
+				pcall(function()
+					hum.Died:Connect(function()
+						local droppedLoot = RaidService.OnPlayerDied(player.UserId)
+						local hadWild = CreatureService.IsCarrying(player.UserId)
+						if hadWild then
+							CreatureService.CleanupPlayer(player.UserId)
+							sendToast(
+								player.UserId,
+								"Creature Escaped",
+								"Your carried wild creature escaped when you fell!",
+								"warning"
+							)
+						end
+						if droppedLoot or hadWild then
+							pushStateToUser(player.UserId)
+						end
+					end)
+				end)
+			end
 			-- Safety re-check after physics settle in case Studio's initial frame pushed the rig below Y=0
 			task.delay(0.45, function()
 				if player.Parent and player.Character == char and hrp.Parent then
@@ -1666,7 +1742,9 @@ local function onPlayerRemoving(player: Player)
 	dashBoostUntil[uid] = nil
 	lastDuelAt[uid] = nil
 	lastVoidRescueAt[uid] = nil
+	visitedVoidBiome[uid] = nil
 	SocialService.CleanupPlayer(uid)
+	EventService.CleanupPlayer(uid)
 	RaidService.CleanupPlayer(uid)
 	CreatureService.CleanupPlayer(uid)
 	BaseService.ReleasePlot(uid)
@@ -1867,7 +1945,7 @@ bindRemote(Remotes.Names.PartyAction, function(player: Player, rawAction: any, r
 		local ok, msg = SocialService.LeaveParty(player.UserId)
 		sendToast(player.UserId, "👥 Party", msg, if ok then "info" else "warning")
 	elseif act == "prep_travel" then
-		local worldId = Sanitizer.ExpectString(rawArg, 40, 2) or "nexus_prime"
+		local worldId = Sanitizer.ExpectString(rawArg, 40, 2) or "nexus_city"
 		local ok, _, msg = SocialService.PreparePartyWorldTravel(player.UserId, worldId)
 		sendToast(player.UserId, "🌍 Party Travel", msg, if ok then "success" else "warning")
 	end
@@ -1881,7 +1959,7 @@ bindRemote(Remotes.Names.SocialPing, function(player: Player, rawKind: any, rawT
 	end
 	local targetUid: number? = nil
 	if rawTargetUid ~= nil then
-		targetUid = Sanitizer.ExpectNumber(rawTargetUid, 1, 9_999_999_999)
+		targetUid = Sanitizer.ExpectInt(rawTargetUid, 1, 9_999_999_999)
 	end
 	local ok, msg = SocialService.SendPresetPing(player, kind, targetUid)
 	if not ok then

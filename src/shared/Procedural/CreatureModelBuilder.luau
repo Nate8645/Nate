@@ -13,6 +13,7 @@ local Constants = require(script.Parent.Parent.Constants)
 local ArtPalette = require(script.Parent.Parent.Config.ArtPalette)
 local Rarities = require(script.Parent.Parent.Config.Rarities)
 local Creatures = require(script.Parent.Parent.Config.Creatures)
+local MeshAssetCatalog = require(script.Parent.Parent.Config.MeshAssetCatalog)
 local Types = require(script.Parent.Parent.Types)
 
 local CreatureModelBuilder = {}
@@ -701,6 +702,13 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	local initLook = originCF.LookVector
 	model:SetAttribute("BaseYaw", math.atan2(-initLook.X, -initLook.Z))
 	model:SetAttribute("PhaseOffset", math.random() * math.pi * 2)
+	local meshEntry = MeshAssetCatalog.GetCreature(def.Id)
+	if meshEntry then
+		model:SetAttribute("CatalogGlbFile", meshEntry.LocalFile)
+		if MeshAssetCatalog.IsValidAssetId(meshEntry.MeshAssetId) then
+			model:SetAttribute("UploadedMeshAssetId", meshEntry.MeshAssetId :: string)
+		end
+	end
 
 	-- Invisible anchor root for smooth procedural animation & proximity prompts
 	local root = makePart(
@@ -2150,7 +2158,7 @@ local function buildIdentityTable(): { [string]: SpeciesIdentity }
 	end
 	local map: { [string]: SpeciesIdentity } = {}
 	local usedRecipes: { [string]: boolean } = {}
-	local allList = Creatures.GetAll()
+	local allList = table.clone(Creatures.GetAll())
 	table.sort(allList, function(a, b)
 		return a.Id < b.Id
 	end)

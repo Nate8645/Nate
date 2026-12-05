@@ -27,6 +27,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
 local EventsConfig = require(Shared:WaitForChild("Config"):WaitForChild("Events"))
+local MeshAssetCatalog = require(Shared:WaitForChild("Config"):WaitForChild("MeshAssetCatalog"))
 local Seasons = require(Shared:WaitForChild("Config"):WaitForChild("Seasons"))
 local WorldLandmarkBuilder = require(script.Parent:WaitForChild("WorldLandmarkBuilder"))
 local WorldVisualRebuild = require(script.Parent:WaitForChild("WorldVisualRebuild"))
@@ -680,7 +681,7 @@ local function buildBiomes(parent: Folder)
 		folder.Parent = biomes
 
 		-- Single solid PBR biome disc (Sandstone / Snow / LeafyGrass / Basalt — not flat plastic!)
-		makePart(
+		local groundPad = makePart(
 			folder,
 			"GroundPad",
 			Vector3.new(padHeight, padDiameter, padDiameter),
@@ -692,6 +693,25 @@ local function buildBiomes(parent: Folder)
 			0,
 			false
 		)
+		local pbrSet = MeshAssetCatalog.GetPbrSetByBiome(b.Name)
+		if pbrSet then
+			groundPad:SetAttribute("PbrTextureSetId", pbrSet.Id)
+			if groundPad:IsA("MeshPart") and MeshAssetCatalog.IsValidAssetId(pbrSet.ColorMapId) then
+				local sa = Instance.new("SurfaceAppearance")
+				sa.Name = "BiomePbr"
+				sa.ColorMap = pbrSet.ColorMapId :: string
+				if MeshAssetCatalog.IsValidAssetId(pbrSet.NormalMapId) then
+					sa.NormalMap = pbrSet.NormalMapId :: string
+				end
+				if MeshAssetCatalog.IsValidAssetId(pbrSet.RoughnessMapId) then
+					sa.RoughnessMap = pbrSet.RoughnessMapId :: string
+				end
+				if MeshAssetCatalog.IsValidAssetId(pbrSet.MetalnessMapId) then
+					sa.MetalnessMap = pbrSet.MetalnessMapId :: string
+				end
+				sa.Parent = groundPad
+			end
+		end
 		buildExteriorCurbSegments(
 			folder,
 			"RimCurb",
@@ -1509,11 +1529,12 @@ function WorldBuilder.GetBiomeFastTravelCFrame(worldId: string): CFrame?
 	local d = BIOME_CENTERS.VoidCaldera
 	local map: { [string]: CFrame } = {
 		nexus_city = CFrame.new(0, 6.0, 22),
-		solar_kingdom = CFrame.new(s.X, 5.5, s.Z + 11),
-		frozen_empire = CFrame.new(c.X, 5.5, c.Z + 11),
-		crystal_forest = CFrame.new(v.X, 5.5, v.Z - 11),
-		verdant_dome = CFrame.new(v.X, 5.5, v.Z - 11),
-		void_caldera = CFrame.new(d.X, 5.5, d.Z - 11),
+		-- Positioned inside wide open inter-monolith arrival gaps (verified 0 solid overlaps!)
+		solar_kingdom = CFrame.lookAt(Vector3.new(s.X - 7.5, 5.5, s.Z + 11.5), Vector3.new(s.X, 5.5, s.Z)),
+		frozen_empire = CFrame.lookAt(Vector3.new(c.X + 7.5, 5.5, c.Z + 11.5), Vector3.new(c.X, 5.5, c.Z)),
+		crystal_forest = CFrame.lookAt(Vector3.new(v.X, 5.5, v.Z - 12.5), Vector3.new(v.X, 5.5, v.Z)),
+		verdant_dome = CFrame.lookAt(Vector3.new(v.X, 5.5, v.Z - 12.5), Vector3.new(v.X, 5.5, v.Z)),
+		void_caldera = CFrame.lookAt(Vector3.new(d.X, 5.5, d.Z - 11.0), Vector3.new(d.X, 5.5, d.Z)),
 		pvp_arena = CFrame.new(PVP_CENTER.X, 5.5, PVP_CENTER.Z + 10),
 	}
 	return map[worldId]

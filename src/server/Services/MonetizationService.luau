@@ -379,6 +379,9 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 	local prevTrailsLen = #data.Cosmetics.UnlockedTrails
 	local prevShieldsLen = #data.Cosmetics.UnlockedShieldSkins
 	local prevActiveShield = data.Cosmetics.ActiveShieldSkin
+	local prevHistorySnapshot = if type(data.PurchaseHistory) == "table"
+		then table.clone(data.PurchaseHistory)
+		else nil
 	local ledgerPrismsAdded = 0
 
 	-- Apply deterministic reward inside pcall (ZERO random rewards, ZERO P2W!)
@@ -492,7 +495,17 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 		while #data.Cosmetics.UnlockedShieldSkins > prevShieldsLen do
 			table.remove(data.Cosmetics.UnlockedShieldSkins)
 		end
+		local shieldChanged = data.Cosmetics.ActiveShieldSkin ~= prevActiveShield
 		data.Cosmetics.ActiveShieldSkin = prevActiveShield
+		if shieldChanged then
+			local rt = BaseService.GetBase(player.UserId)
+			if rt then
+				BaseService.UpdateShieldVisual(rt)
+			end
+		end
+		if prevHistorySnapshot then
+			data.PurchaseHistory = prevHistorySnapshot
+		end
 		DataService.UnrecordProcessedReceipt(data, receipt.PurchaseId)
 	end
 

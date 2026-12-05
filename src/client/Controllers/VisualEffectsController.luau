@@ -556,6 +556,14 @@ function VisualEffectsController.HandleServerEffect(effectType: string, payload:
 			)
 			VisualEffectsController.TriggerCameraShake(0.28, 0.06, 0.2)
 		end
+	elseif effectType == "BossPhaseShift" and type(payload) == "table" then
+		local phaseNum = tonumber(payload.Phase) or 2
+		local label = if phaseNum >= 3
+			then "🔥 BOSS PHASE 3: SUPERNOVA!"
+			else "⚡ BOSS PHASE 2: OVERCHARGED!"
+		local col = if phaseNum >= 3 then Color3.fromRGB(255, 86, 118) else Color3.fromRGB(255, 198, 64)
+		VisualEffectsController.ShowFloatingGain(label, col)
+		VisualEffectsController.TriggerCameraShake(if phaseNum >= 3 then 0.65 else 0.42, 0.05, 0.45)
 	elseif effectType == "PlayerEmoteSparkle" and type(payload) == "table" then
 		VisualEffectsController.SpawnEmoteSparkle(payload.UserId or 0)
 	elseif effectType == "PrestigeBurst" then

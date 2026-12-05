@@ -749,12 +749,29 @@ function DataService.RecordPurchaseHistory(
 	end
 end
 
---- Emergency local snapshot buffer for DataStore outage graceful degradation (bounded per userId).
+local MAX_EMERGENCY_SNAPSHOTS = 128
+
+--- Emergency local snapshot buffer for DataStore outage graceful degradation (bounded per userId & total count).
 -- emergencySnapshots declared at top of module scope for ResetMemoryBackendForTesting()
 function DataService.CaptureEmergencySnapshot(userId: number, reason: string?): boolean
 	local handle = activeProfiles[userId]
 	if not handle then
 		return false
+	end
+	if not emergencySnapshots[userId] then
+		local count = 0
+		local oldestUid: number? = nil
+		local oldestAt = math.huge
+		for uid, entry in pairs(emergencySnapshots) do
+			count += 1
+			if entry.SavedAt < oldestAt then
+				oldestAt = entry.SavedAt
+				oldestUid = uid
+			end
+		end
+		if count >= MAX_EMERGENCY_SNAPSHOTS and oldestUid ~= nil then
+			emergencySnapshots[oldestUid] = nil
+		end
 	end
 	emergencySnapshots[userId] = {
 		SavedAt = os.time(),
@@ -918,6 +935,11 @@ function DataService.ValidateAndRepairProfile(raw: any): (boolean, { string }, T
 			table.insert(issues, `Overflow field '{field}' clamped to ceiling.`)
 			copy[field] = Constants.MAX_CURRENCY_BALANCE
 		end
+	end
+	local prestigeVal = copy.Prestige
+	if type(prestigeVal) == "number" and (prestigeVal > 1000 or prestigeVal ~= math.floor(prestigeVal)) then
+		table.insert(issues, "Out-of-range or fractional Prestige normalized.")
+		copy.Prestige = math.clamp(math.floor(prestigeVal), 0, 1000)
 	end
 	if type(copy.Creatures) ~= "table" then
 		table.insert(issues, "Missing/invalid Creatures table repaired.")

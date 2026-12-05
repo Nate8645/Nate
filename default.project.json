@@ -61,8 +61,8 @@
         "CharacterUseJumpPower": true,
         "EnableMouseLockOption": true,
         "LoadCharacterAppearance": true,
-        "CameraMaxZoomDistance": 75.0,
-        "CameraMinZoomDistance": 6.0,
+        "CameraMaxZoomDistance": 38.0,
+        "CameraMinZoomDistance": 7.0,
         "UserEmotesEnabled": true
       },
       "StarterPlayerScripts": {

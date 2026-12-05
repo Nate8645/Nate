@@ -1,4 +1,4 @@
-# STEAL & SURVIVE 2027 — Final Multiplayer Verification Report (`v3.0.0-rc6`)
+# STEAL & SURVIVE 2027 — Final Multiplayer Verification Report (`v3.0.0-rc7`)
 
 > **Status:** Offline-Multi-Client-Simulationen **`PASS`** · Echte Roblox-Studio-Sessions (`2` / `4` / `8` Spieler): **`PENDING` (`studio_verified: false`)**  
 > **Stand:** `2026-12-05` · **Hinweis:** Es wird ausdrücklich **keine** „1-Million-Spieler-Garantie“ allein aus theoretischen Simulationen abgeleitet.

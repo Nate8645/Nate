@@ -475,7 +475,7 @@ function Creatures.Get(id: string): CreatureDefinition?
 end
 
 function Creatures.GetAll(): { CreatureDefinition }
-	return orderedList
+	return table.clone(orderedList)
 end
 
 function Creatures.GetCount(): number

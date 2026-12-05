@@ -1,6 +1,6 @@
 # ROBLOX STUDIO VISUELLER TEST-LEITFADEN (DE) — `v3.0.0-rc5` (`PREMIUM QUALITY EDITION`)
 
-> **Neu in `v3.0.0-rc6` (1-Klick Studio Auto-QA):** Drücke im Play-Modus **`[F8]`** und klicke oben auf **`▶ RUN AUTO-QA`** (Client-Check). Für den vollständigen **17-Punkte-Server-Check** füge `scripts/studio-auto-qa.luau` in die **SERVER Command Bar** ein — oder nutze Open Cloud (`MCP-STUDIO-SETUP-DE.md`).
+> **Neu in `v3.0.0-rc7` (1-Klick Studio Auto-QA):** Drücke im Play-Modus **`[F8]`** und klicke oben auf **`▶ RUN AUTO-QA`** (Client-Check). Für den vollständigen **17-Punkte-Server-Check** füge `scripts/studio-auto-qa.luau` in die **SERVER Command Bar** ein — oder nutze Open Cloud (`MCP-STUDIO-SETUP-DE.md`).
 
 **Projekt:** *STEAL & SURVIVE 2027* (`FINAL VISUAL TRANSFORMATION — RC4 + RC5`)  
 **Datei:** `releases/StealAndSurvive2027.rbxlx` *(sofort per `F5` spielbar!)* · **Split-GLB-Pack:** `releases/StealAndSurvive2027-Creatures100-GLB.zip` (`100` optimierte `.glb`-Kreaturen, `1.03 MB`)  

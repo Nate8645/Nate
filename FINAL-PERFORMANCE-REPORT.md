@@ -1,6 +1,6 @@
 # FINAL PERFORMANCE & HARDWARE COMPATIBILITY REPORT (`v3.0.0-rc2` — Creature Performance Hotfix)
 
-## Update `v3.0.0-rc6` (`2026-12-05`) — Offline-Luau-VM-Messungen *(KEINE echten Roblox-GPU-FPS!)*
+## Update `v3.0.0-rc7` (`2026-12-05`) — Offline-Luau-VM-Messungen *(KEINE echten Roblox-GPU-FPS!)*
 
 - **8 Spieler × 1.000 Ökonomie-Ticks:** `94,95 ms` (`0,095 ms/Tick`)
 - **10.000 FNV-1a-Experimentzuweisungen:** `115,14 ms`
@@ -71,3 +71,14 @@ Nur in **Roblox Studio** (für normale Live-Spieler unsichtbar!) zeigt das Overl
 - **Animierte Umwelt-Skulpturen (`SS27_AnimatedEnvProp`):** `5` Props, distance-culled (`<= 110` Studs auf `LOW`, `<= 210` auf `MEDIUM`/`HIGH`) & auf `LOW` nur jeden 2. Frame aktualisiert.
 - **100 Kreaturen (`BulkMoveTo` + `.glb`-Budget):** Prozedurale `rc5`-Identität fügt nur ~`4–7` leichte `Anchored`/`CanTouch=false`/`Massless`-Parts hinzu; exportierte `.glb`-Meshes liegen bei durchschnittlich **`894.2` Tris/Kreatur** (GT 1030 / Athlon 3000G / 8 GB RAM / Low-End-Smartphone-freundlich).
 - **Offline-VM-Richtwerte (`run-tests.sh`):** 40 Multi-Part-Kreaturen × 60 Frames ≈ `2.87 ms/Frame` (reale Roblox-GPU/CPU-FPS stehen auf **`PENDING OWNER VERIFICATION` via `[F8]`**!).
+
+---
+
+## `v3.0.0-rc7` Speicher-Härtung & Aktuelle Offline-VM-Messwerte (`2026-12-04`)
+
+> **Wichtiger Ehrlichkeitshinweis:** Alle folgenden Zahlen sind **reine Offline-Luau-0.748-CLI-VM-Timings** auf Linux x86_64 — **KEINE** echten Roblox-Client-GPU-FPS (GT 1030 / Athlon 3000G / Mobile erfordern reale Engine-Messung mit `[F8]`).
+
+- 8 Spieler × 1.000 Ökonomie-Ticks: **`113,38 ms`** (`0,113 ms/Tick`)
+- 10.000 FNV-1a-Experiment-Zuweisungen: **`112,35 ms`**
+- 40 Multi-Part-Kreaturen × 60 Frames (`BulkMoveTo`, `MEDIUM`, lokale VM): **`172,74 ms`** (`2,879 ms/Frame`)
+- **Neu behobene Langzeit-Speicher-Risiken (`rc7`):** `EventService.CleanupPlayer` (beseitigt `bossLastAttackAt`-Leak), `DataService` `MAX_EMERGENCY_SNAPSHOTS = 128` (älteste Verdrängung), `RevenueAnalyticsService` Bucket-Caps (`31` UTC-Tage / `12` Monate), `AtmosphereController` `biomeConn`-Disconnect bei Re-Init.

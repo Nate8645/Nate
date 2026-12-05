@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
   "branch": "arena/b75b80b7-nate",
-  "current_checkpoint": "v3.0.0-rc6",
+  "current_checkpoint": "v3.0.0-rc7",
   "checkpoints": [
     {
       "tag": "v0.9.0-rc1",
@@ -129,9 +129,9 @@
       "note": "Final Visual Transformation (combined RC4 + RC5 — PREMIUM QUALITY EDITION): All 5 worlds upgraded with signature architecture (Nexus Windmill, Solar Sun-Pyramid Temple, Cryo Alpine Lodge + Snowman, Verdant Druid Treehouse, Void Astral Observatory), 5 hidden exploration nooks, 5 animated SS27_AnimatedEnvProp sculptures; ALL 100/100 creatures given unique non-recolor individual visual identities in Luau + 100 optimized GLB models (89,416 total tris, 1.03 MB split ZIP + 10x10 catalog sheet); all 8 player bases upgraded to VillaPremium_rc5 with unique heraldic plot colors, side lantern tables, VaultPediment & TrophyGalleryShelf; all 12 modal panels polished (ModalBackdrop scrim, gradient header, HeaderAccentBar, UIScale spring); fast branded non-blocking loading splash, cinematic creature discovery cards & currency popups. Real Roblox Studio verification remains PENDING OWNER VERIFICATION."
     },
     {
-      "id": "v3.0.0-rc6",
+      "id": "v3.0.0-rc7",
       "phase": "Final Autonomous Completion & Hardening",
-      "version": "3.0.0-rc6",
+      "version": "3.0.0-rc7",
       "date_utc": "2026-12-05",
       "tests_passed": 1246,
       "tests_failed": 0,

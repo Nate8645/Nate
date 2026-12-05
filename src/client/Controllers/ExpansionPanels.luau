@@ -953,6 +953,41 @@ function ExpansionPanels.RenderWorlds(
 		Parent = hdr,
 	})
 
+	-- Instant 1-click Start-Place Fast Travel bar covering ALL 5 physical biomes
+	local quickCard = makeCard(scroll, 62, Theme.Colors.AccentEmerald)
+	Components.MakeLabel({
+		Text = "⚡ INSTANT BIOME FAST TRAVEL (ALL 5 START-PLACE WORLDS)",
+		Size = UDim2.new(1, 0, 0, 16),
+		Font = Theme.Fonts.Heading,
+		TextSize = 10,
+		Color = Theme.Colors.AccentEmerald,
+		Parent = quickCard,
+	})
+	local quickBiomes = {
+		{ Id = "nexus_city", Label = "🏛 Nexus", Color = Color3.fromRGB(72, 206, 250) },
+		{ Id = "solar_kingdom", Label = "☀ Solar", Color = Color3.fromRGB(250, 196, 72) },
+		{ Id = "frozen_empire", Label = "❄ Cryo", Color = Color3.fromRGB(132, 224, 255) },
+		{ Id = "verdant_dome", Label = "🌿 Verdant", Color = Color3.fromRGB(98, 226, 152) },
+		{ Id = "void_caldera", Label = "🌋 Void", Color = Color3.fromRGB(196, 124, 248) },
+	}
+	for idx, qb in ipairs(quickBiomes) do
+		local wFrac = 1 / #quickBiomes
+		Components.MakeNeonButton({
+			Name = `QuickBiome_{qb.Id}`,
+			Text = qb.Label,
+			Size = UDim2.new(wFrac, -4, 0, 28),
+			Position = UDim2.new((idx - 1) * wFrac, 2, 0, 20),
+			Color = qb.Color,
+			TextColor = Theme.Colors.TextDark,
+			TextSize = 10,
+			Parent = quickCard,
+			OnClick = function()
+				cbs.OnClickSound()
+				cbs.OnFastTravelBiome(qb.Id)
+			end,
+		})
+	end
+
 	for _, wId in ipairs(Worlds.Order) do
 		local w = Worlds.ById[wId]
 		if w then

@@ -904,6 +904,15 @@ function CreatureService.FuseCreatures(
 		return false, `Need {shardCost} Starlight Shards to fuse.`, nil
 	end
 
+	-- Pre-register evolved UID BEFORE mutating Shards or removing consumed creatures (100% atomic!)
+	local nextStage = baseStage + 1
+	local bestVariant = EconomyCalc.PromoteVariant(variants)
+	local newUid = DataService.GenerateUniqueId("crt")
+	local okReg, errReg = SecurityService.RegisterCreatureUid(newUid, player.UserId)
+	if not okReg then
+		return false, errReg or "Ledger error during fusion.", nil
+	end
+
 	-- Deduct cost & remove consumed creatures (reverse order to keep array indices valid!)
 	data.Shards -= shardCost
 	table.sort(indices, function(a, b)
@@ -914,14 +923,6 @@ function CreatureService.FuseCreatures(
 		if removed then
 			SecurityService.UnregisterCreatureUid(removed.Uid, player.UserId)
 		end
-	end
-
-	local nextStage = baseStage + 1
-	local bestVariant = EconomyCalc.PromoteVariant(variants)
-	local newUid = DataService.GenerateUniqueId("crt")
-	local okReg, errReg = SecurityService.RegisterCreatureUid(newUid, player.UserId)
-	if not okReg then
-		return false, errReg or "Ledger error during fusion.", nil
 	end
 
 	local evolved: Types.CreatureInstance = {

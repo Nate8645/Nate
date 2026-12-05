@@ -1,7 +1,7 @@
 --!strict
 --[[
 	studio-multiplayer-qa.luau
-	STEAL & SURVIVE 2027 (v3.0.0-rc6 — FINAL AUTONOMOUS COMPLETION CANDIDATE)
+	STEAL & SURVIVE 2027 (v3.0.0-rc7 — FINAL AUTONOMOUS COMPLETION CANDIDATE)
 	Roblox Studio Command Bar Multiplayer QA & Diagnostics Harness.
 
 	HOW TO USE (Windows / macOS Roblox Studio — SERVER Command Bar!):
@@ -41,7 +41,7 @@ local function noteWarn(name: string, detail: string)
 end
 
 print("=================================================================")
-print("  STEAL & SURVIVE 2027 — STUDIO MULTIPLAYER QA HARNESS (v3.0.0-rc6)")
+print("  STEAL & SURVIVE 2027 — STUDIO MULTIPLAYER QA HARNESS (v3.0.0-rc7)")
 print("=================================================================")
 print(`[SS27-QA] IsServer={RunService:IsServer()} IsStudio={RunService:IsStudio()} PlaceId={game.PlaceId}`)
 
@@ -59,12 +59,13 @@ end
 
 local Constants = require(sharedFolder:WaitForChild("Constants") :: ModuleScript)
 local Remotes = require(sharedFolder:WaitForChild("Net"):WaitForChild("Remotes") :: ModuleScript)
-check("GameVersion", Constants.GAME_VERSION == "3.0.0-rc6", `Version={Constants.GAME_VERSION}`)
+check("GameVersion", Constants.GAME_VERSION == "3.0.0-rc7", `Version={Constants.GAME_VERSION}`)
 check("VisualStabilityMode", Constants.VISUAL_STABILITY_MODE == true, "Flicker-free defaults active")
 check("LightingClockTime", math.abs(Lighting.ClockTime - 14.0) < 0.5, `ClockTime={Lighting.ClockTime}`)
 
 -- 2. RemoteEvents integrity
-local remoteFolder = ReplicatedStorage:FindFirstChild("SS27_Remotes") or ReplicatedStorage:FindFirstChild("Remotes")
+local remoteFolder = ReplicatedStorage:FindFirstChild("SS27_Remotes")
+	or ReplicatedStorage:FindFirstChild("Remotes")
 local expectedRemotes = 0
 for _ in pairs(Remotes.Names) do
 	expectedRemotes += 1
@@ -96,13 +97,18 @@ if servicesFolder then
 	local CrossServerService = require(servicesFolder:WaitForChild("CrossServerService") :: ModuleScript)
 	local EventService = require(servicesFolder:WaitForChild("EventService") :: ModuleScript)
 	local EconomyLedgerService = require(servicesFolder:WaitForChild("EconomyLedgerService") :: ModuleScript)
-	local Monetization = require(sharedFolder:WaitForChild("Config"):WaitForChild("Monetization") :: ModuleScript)
+	local Monetization =
+		require(sharedFolder:WaitForChild("Config"):WaitForChild("Monetization") :: ModuleScript)
 
 	-- 5. Active Players & Base Ownership Bijection
 	local plist = Players:GetPlayers()
 	print(`[SS27-QA] Active Players connected: {#plist} / {Constants.MAX_PLAYERS_PER_SERVER}`)
 	local integrityOk, integrityErr = BaseService.VerifyPlotIntegrity()
-	check("BasePlotBijection", integrityOk, integrityErr or `ActiveBases={BaseService.GetActiveBaseCount()}/8`)
+	check(
+		"BasePlotBijection",
+		integrityOk,
+		integrityErr or `ActiveBases={BaseService.GetActiveBaseCount()}/8`
+	)
 
 	local seenPlots: { [number]: number } = {}
 	for _, p in ipairs(plist) do
@@ -136,18 +142,34 @@ if servicesFolder then
 		`Studio uses isolated '{resolvedStore}' (prod='{Constants.DATASTORE_NAME}')`
 	)
 	local snap = ServerHealthService.CollectSnapshot()
-	check("ServerInitialized", snap.Initialized == true, `Boot={snap.BootDurationMs}ms FailedSteps={snap.FailedBootSteps}`)
-	check("HealthGrade", snap.Grade == "HEALTHY", `Grade={snap.Grade} FailedSaves={snap.FailedSaves} Mem={snap.TotalMemoryMb}MB`)
+	check(
+		"ServerInitialized",
+		snap.Initialized == true,
+		`Boot={snap.BootDurationMs}ms FailedSteps={snap.FailedBootSteps}`
+	)
+	check(
+		"HealthGrade",
+		snap.Grade == "HEALTHY",
+		`Grade={snap.Grade} FailedSaves={snap.FailedSaves} Mem={snap.TotalMemoryMb}MB`
+	)
 	check("MonetizationSafe", Monetization.HAS_PAID_RANDOM_ITEMS == false, "Zero paid random items confirmed")
-	check("LiveEventTemplates", #EventService.GetLiveEventTemplates() == 8, "All 8 extensible event templates registered")
+	check(
+		"LiveEventTemplates",
+		#EventService.GetLiveEventTemplates() == 8,
+		"All 8 extensible event templates registered"
+	)
 
 	local ledgerDiag = EconomyLedgerService.GetDiagnostics()
 	local remVol = SecurityService.GetRemoteVolume()
 	local csHealth = CrossServerService.GetBackendMode()
 	print(`[SS27-QA] DataBackend={DataService.GetBackendMode()} CrossServer={csHealth}`)
-	print(`[SS27-QA] Ledger: entries={ledgerDiag.LedgerSize} pending={ledgerDiag.PendingCount} dupBlocked={ledgerDiag.DuplicatesBlocked}`)
+	print(
+		`[SS27-QA] Ledger: entries={ledgerDiag.LedgerSize} pending={ledgerDiag.PendingCount} dupBlocked={ledgerDiag.DuplicatesBlocked}`
+	)
 	print(`[SS27-QA] Remotes: total={remVol.Total} throttled={remVol.Throttled} top={remVol.TopAction}`)
-	print(`[SS27-QA] RaidService loaded: active carries checked cleanly (max concurrent/victim={Constants.RAID_MAX_CONCURRENT_PER_VICTIM}).`)
+	print(
+		`[SS27-QA] RaidService loaded: active carries checked cleanly (max concurrent/victim={Constants.RAID_MAX_CONCURRENT_PER_VICTIM}).`
+	)
 end
 
 print("-----------------------------------------------------------------")

@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Workspace" referent="RBX00000001B74EE7AA">
+	<Item class="Workspace" referent="RBX0000000110AFD679">
 		<Properties>
 			<string name="Name">Workspace</string>
 			<bool name="FilteringEnabled">true</bool>
@@ -11,12 +11,12 @@
 			<int name="StreamingTargetRadius">512</int>
 			<float name="FallenPartsDestroyHeight">-250</float>
 		</Properties>
-		<Item class="Model" referent="RBX00000002CC9FBF58">
+		<Item class="Model" referent="RBX00000002BF98493A">
 			<Properties>
 				<string name="Name">SS27_StarterSafeZone</string>
 				<token name="ModelStreamingMode">2</token>
 			</Properties>
-			<Item class="Part" referent="RBX00000003E1E04342">
+			<Item class="Part" referent="RBX000000038130FD0D">
 				<Properties>
 					<string name="Name">StarterSafeFloor</string>
 					<bool name="Anchored">true</bool>
@@ -53,7 +53,7 @@
 					</CoordinateFrame>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBX0000000480BC8988">
+			<Item class="SpawnLocation" referent="RBX0000000411B5D10E">
 				<Properties>
 					<string name="Name">StarterSpawnLocation</string>
 					<bool name="Anchored">true</bool>
@@ -94,23 +94,23 @@
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ReplicatedStorage" referent="RBX00000005058769E0">
+	<Item class="ReplicatedStorage" referent="RBX00000005018CE4E0">
 		<Properties>
 			<string name="Name">ReplicatedStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX00000006200A5710">
+		<Item class="Folder" referent="RBX00000006B7B9173E">
 			<Properties>
 				<string name="Name">Shared</string>
 			</Properties>
-			<Item class="Folder" referent="RBX0000000744409E36">
+			<Item class="Folder" referent="RBX000000072B60BA07">
 				<Properties>
 					<string name="Name">Config</string>
 				</Properties>
-				<Item class="Folder" referent="RBX00000008331C028F">
+				<Item class="Folder" referent="RBX0000000841A06053">
 					<Properties>
 						<string name="Name">CreaturePacks</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX00000009D5C78E02">
+					<Item class="ModuleScript" referent="RBX000000095821CF3A">
 						<Properties>
 							<string name="Name">Pack02_Realms</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -458,7 +458,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000AC2E103F7">
+					<Item class="ModuleScript" referent="RBX0000000AEEE51DC3">
 						<Properties>
 							<string name="Name">Pack03_Cosmos</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -810,7 +810,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000BA9C79C53">
+					<Item class="ModuleScript" referent="RBX0000000B7E0585C7">
 						<Properties>
 							<string name="Name">Pack04_WavesAndSkies</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1168,7 +1168,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000C431D8C37">
+					<Item class="ModuleScript" referent="RBX0000000C85A2AD77">
 						<Properties>
 							<string name="Name">Pack05_CyberAndRuins</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1547,7 +1547,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000DD456979C">
+					<Item class="ModuleScript" referent="RBX0000000D4404642B">
 						<Properties>
 							<string name="Name">Pack06_LunarAndVoid</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1928,7 +1928,7 @@ return PACK
 						</Properties>
 					</Item>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000E843A0DE4">
+				<Item class="ModuleScript" referent="RBX0000000ED8B8ABCF">
 					<Properties>
 						<string name="Name">ArtPalette</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2313,7 +2313,7 @@ return table.freeze(ArtPalette)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000FFC877052">
+				<Item class="ModuleScript" referent="RBX0000000F47186193">
 					<Properties>
 						<string name="Name">AudioConfig</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2671,7 +2671,7 @@ return table.freeze(SOUNDS)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000106C2B0F0A">
+				<Item class="ModuleScript" referent="RBX0000001082AA6AD5">
 					<Properties>
 						<string name="Name">CosmeticsCatalog</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3106,7 +3106,7 @@ return table.freeze(CosmeticsCatalog)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000114A696C39">
+				<Item class="ModuleScript" referent="RBX0000001151757DE4">
 					<Properties>
 						<string name="Name">Crafting</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3395,7 +3395,7 @@ return table.freeze(Crafting)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000012A521178C">
+				<Item class="ModuleScript" referent="RBX00000012D883CE8E">
 					<Properties>
 						<string name="Name">Creatures</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3875,7 +3875,7 @@ function Creatures.Get(id: string): CreatureDefinition?
 end
 
 function Creatures.GetAll(): { CreatureDefinition }
-	return orderedList
+	return table.clone(orderedList)
 end
 
 function Creatures.GetCount(): number
@@ -3957,7 +3957,7 @@ return Creatures
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000134F235C07">
+				<Item class="ModuleScript" referent="RBX0000001380B62354">
 					<Properties>
 						<string name="Name">Events</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4562,7 +4562,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000014F026B9EF">
+				<Item class="ModuleScript" referent="RBX000000147C3FF790">
 					<Properties>
 						<string name="Name">GrowthExperiments</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4768,7 +4768,7 @@ return table.freeze(GrowthExperiments)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000154DC34BD9">
+				<Item class="ModuleScript" referent="RBX000000151A950116">
 					<Properties>
 						<string name="Name">Localization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5507,7 +5507,7 @@ return table.freeze(Localization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001604C1F985">
+				<Item class="ModuleScript" referent="RBX000000163625CAEC">
 					<Properties>
 						<string name="Name">MeshAssetCatalog</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6515,8 +6515,21 @@ function MeshAssetCatalog.GetEnvironment(assetId: string): MeshAssetEntry?
 	return ENVIRONMENT[assetId]
 end
 
+function MeshAssetCatalog.IsValidAssetId(id: string?): boolean
+	return isValidAssetId(id)
+end
+
 function MeshAssetCatalog.GetPbrSet(setId: string): PbrTextureSet?
 	return PBR_SETS[setId]
+end
+
+function MeshAssetCatalog.GetPbrSetByBiome(biomeName: string): PbrTextureSet?
+	for _, set in pairs(PBR_SETS) do
+		if set.Biome == biomeName then
+			return set
+		end
+	end
+	return nil
 end
 
 function MeshAssetCatalog.GetUploadSummary(): UploadSummary
@@ -6564,7 +6577,7 @@ return table.freeze(MeshAssetCatalog)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000017CBC7C1F7">
+				<Item class="ModuleScript" referent="RBX00000017F6CD44F0">
 					<Properties>
 						<string name="Name">Monetization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7188,7 +7201,7 @@ return table.freeze(Monetization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001877E59710">
+				<Item class="ModuleScript" referent="RBX00000018A71BEFD6">
 					<Properties>
 						<string name="Name">Quests</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7594,7 +7607,7 @@ return table.freeze(Quests)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000019F7973A8A">
+				<Item class="ModuleScript" referent="RBX00000019FBEDC99E">
 					<Properties>
 						<string name="Name">Rarities</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7844,7 +7857,7 @@ return table.freeze(Rarities)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001AB4932352">
+				<Item class="ModuleScript" referent="RBX0000001A0167CCE4">
 					<Properties>
 						<string name="Name">RetentionGoals</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8169,7 +8182,7 @@ return table.freeze(RetentionGoals)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001B7EB27134">
+				<Item class="ModuleScript" referent="RBX0000001B4D413A05">
 					<Properties>
 						<string name="Name">Seasons</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8276,7 +8289,7 @@ return table.freeze(Seasons)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001CAAA92649">
+				<Item class="ModuleScript" referent="RBX0000001C6F568E55">
 					<Properties>
 						<string name="Name">TutorialData</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9051,7 +9064,7 @@ return table.freeze(TutorialData)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001DB96D3859">
+				<Item class="ModuleScript" referent="RBX0000001DEB424AC4">
 					<Properties>
 						<string name="Name">Upgrades</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9520,7 +9533,7 @@ return table.freeze(Upgrades)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001EB9CBB289">
+				<Item class="ModuleScript" referent="RBX0000001E837D075F">
 					<Properties>
 						<string name="Name">Worlds</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9929,11 +9942,11 @@ return table.freeze(Worlds)
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001F191F21C9">
+			<Item class="Folder" referent="RBX0000001FF92BE4C2">
 				<Properties>
 					<string name="Name">Net</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000020BDB8CD43">
+				<Item class="ModuleScript" referent="RBX000000201BC50597">
 					<Properties>
 						<string name="Name">Remotes</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10066,11 +10079,11 @@ return Remotes
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000002147EFCF4A">
+			<Item class="Folder" referent="RBX00000021B275687F">
 				<Properties>
 					<string name="Name">Procedural</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000022DBC5E518">
+				<Item class="ModuleScript" referent="RBX000000228743147C">
 					<Properties>
 						<string name="Name">CreatureModelBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10088,6 +10101,7 @@ local Constants = require(script.Parent.Parent.Constants)
 local ArtPalette = require(script.Parent.Parent.Config.ArtPalette)
 local Rarities = require(script.Parent.Parent.Config.Rarities)
 local Creatures = require(script.Parent.Parent.Config.Creatures)
+local MeshAssetCatalog = require(script.Parent.Parent.Config.MeshAssetCatalog)
 local Types = require(script.Parent.Parent.Types)
 
 local CreatureModelBuilder = {}
@@ -10776,6 +10790,13 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	local initLook = originCF.LookVector
 	model:SetAttribute("BaseYaw", math.atan2(-initLook.X, -initLook.Z))
 	model:SetAttribute("PhaseOffset", math.random() * math.pi * 2)
+	local meshEntry = MeshAssetCatalog.GetCreature(def.Id)
+	if meshEntry then
+		model:SetAttribute("CatalogGlbFile", meshEntry.LocalFile)
+		if MeshAssetCatalog.IsValidAssetId(meshEntry.MeshAssetId) then
+			model:SetAttribute("UploadedMeshAssetId", meshEntry.MeshAssetId :: string)
+		end
+	end
 
 	-- Invisible anchor root for smooth procedural animation & proximity prompts
 	local root = makePart(
@@ -12225,7 +12246,7 @@ local function buildIdentityTable(): { [string]: SpeciesIdentity }
 	end
 	local map: { [string]: SpeciesIdentity } = {}
 	local usedRecipes: { [string]: boolean } = {}
-	local allList = Creatures.GetAll()
+	local allList = table.clone(Creatures.GetAll())
 	table.sort(allList, function(a, b)
 		return a.Id < b.Id
 	end)
@@ -12725,11 +12746,11 @@ return CreatureModelBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000002346CF6FFC">
+			<Item class="Folder" referent="RBX000000236B91D4C2">
 				<Properties>
 					<string name="Name">Util</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000024B2259747">
+				<Item class="ModuleScript" referent="RBX000000244C7FC796">
 					<Properties>
 						<string name="Name">BudgetTracker</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13089,7 +13110,7 @@ return BudgetTracker
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000025C3F972C0">
+				<Item class="ModuleScript" referent="RBX000000256FB8037C">
 					<Properties>
 						<string name="Name">EconomyCalc</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13433,7 +13454,7 @@ return EconomyCalc
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000026D6DF5050">
+				<Item class="ModuleScript" referent="RBX0000002698273AEE">
 					<Properties>
 						<string name="Name">MathUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13570,7 +13591,7 @@ return MathUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000273A7DF90B">
+				<Item class="ModuleScript" referent="RBX000000270647D8C8">
 					<Properties>
 						<string name="Name">ObjectPool</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13711,7 +13732,7 @@ return ObjectPool
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000280C76D7A5">
+				<Item class="ModuleScript" referent="RBX00000028E037AE03">
 					<Properties>
 						<string name="Name">Resilience</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -14177,7 +14198,7 @@ return Resilience
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000029D559B011">
+				<Item class="ModuleScript" referent="RBX000000298DF82613">
 					<Properties>
 						<string name="Name">Sanitizer</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -14288,11 +14309,11 @@ return Sanitizer
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000002A4700FB21">
+			<Item class="Folder" referent="RBX0000002ACDE74A21">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000002B7EEDF409">
+				<Item class="ModuleScript" referent="RBX0000002BFA250DA5">
 					<Properties>
 						<string name="Name">Option</string>
 						<ProtectedString name="Source"><![CDATA[-- Option
@@ -14787,7 +14808,7 @@ return (Option :: any) :: {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002C0FD9E67C">
+				<Item class="ModuleScript" referent="RBX0000002C367C5AEE">
 					<Properties>
 						<string name="Name">PID</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -14988,7 +15009,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002DC58737F7">
+				<Item class="ModuleScript" referent="RBX0000002D3D1B3586">
 					<Properties>
 						<string name="Name">Shake</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -15526,7 +15547,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002E34572AE9">
+				<Item class="ModuleScript" referent="RBX0000002E4AB5981B">
 					<Properties>
 						<string name="Name">Signal</string>
 						<ProtectedString name="Source"><![CDATA[-- -----------------------------------------------------------------------------
@@ -15964,7 +15985,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002F8F1B0380">
+				<Item class="ModuleScript" referent="RBX0000002F28461DAE">
 					<Properties>
 						<string name="Name">spr</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -16808,7 +16829,7 @@ return table.freeze(spr)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000030D44E1566">
+				<Item class="ModuleScript" referent="RBX00000030C186E296">
 					<Properties>
 						<string name="Name">Spring</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -16911,7 +16932,7 @@ return Spring
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000031E098C56F">
+				<Item class="ModuleScript" referent="RBX000000315BEE372C">
 					<Properties>
 						<string name="Name">TableUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -17855,7 +17876,7 @@ return TableUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000320BBD7CD8">
+				<Item class="ModuleScript" referent="RBX000000328FB06DE5">
 					<Properties>
 						<string name="Name">TaskQueue</string>
 						<ProtectedString name="Source"><![CDATA[-- TaskQueue
@@ -17958,7 +17979,7 @@ return TaskQueue
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003340EF192B">
+				<Item class="ModuleScript" referent="RBX000000333D662E49">
 					<Properties>
 						<string name="Name">Trove</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18752,7 +18773,7 @@ return {
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBX000000344AC6B244">
+			<Item class="ModuleScript" referent="RBX00000034B55D7AC4">
 				<Properties>
 					<string name="Name">Constants</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -18765,7 +18786,7 @@ return {
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "3.0.0-rc6",
+	GAME_VERSION = "3.0.0-rc7",
 	RELEASE_CODENAME = "GLOBAL LAUNCH 2027",
 	RELEASE_CHANNEL = "RC2_HOTFIX",
 	DATA_SCHEMA_VERSION = 4,
@@ -18985,7 +19006,7 @@ return table.freeze(Constants)
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX00000035CF85F15C">
+			<Item class="ModuleScript" referent="RBX000000350331497E">
 				<Properties>
 					<string name="Name">Types</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -19341,11 +19362,11 @@ return {}
 				</Properties>
 			</Item>
 		</Item>
-		<Item class="Folder" referent="RBX0000003662DF40D2">
+		<Item class="Folder" referent="RBX0000003651CEF213">
 			<Properties>
 				<string name="Name">UI</string>
 			</Properties>
-			<Item class="ModuleScript" referent="RBX0000003771D2018E">
+			<Item class="ModuleScript" referent="RBX000000374AC50E98">
 				<Properties>
 					<string name="Name">Components</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -19971,7 +19992,7 @@ return Components
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX0000003824B9F7AA">
+			<Item class="ModuleScript" referent="RBX0000003866A491B5">
 				<Properties>
 					<string name="Name">Theme</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -20063,12 +20084,12 @@ return table.freeze(Theme)
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerScriptService" referent="RBX00000039A0A14350">
+	<Item class="ServerScriptService" referent="RBX00000039304443BA">
 		<Properties>
 			<string name="Name">ServerScriptService</string>
 			<bool name="LoadStringEnabled">false</bool>
 		</Properties>
-		<Item class="Script" referent="RBX0000003A8FEA8767">
+		<Item class="Script" referent="RBX0000003AED7FC8B9">
 			<Properties>
 				<string name="Name">Server</string>
 				<ProtectedString name="Source"><![CDATA[--!strict
@@ -20948,6 +20969,17 @@ bindRemote(Remotes.Names.FuseCreatures, function(player: Player, rawUids: any)
 		SecurityService.RecordStrike(player, player.UserId, "Malformed FuseCreatures payload", 1)
 		return
 	end
+	for _, uid in ipairs(uids) do
+		if RaidService.IsCreatureEchoLocked(uid) then
+			sendToast(
+				player.UserId,
+				"Fusion Locked",
+				"One of those creatures is locked by an active raid — wait until it ends!",
+				"warning"
+			)
+			return
+		end
+	end
 	local ok, msg = CreatureService.FuseCreatures(player, uids)
 	if ok then
 		QuestService.RecordProgress(player, "FuseCreature", 1)
@@ -21168,9 +21200,24 @@ bindRemote(Remotes.Names.AttackBoss, function(player: Player)
 		)
 		return
 	end
-	local ok, dmg = EventService.AttackBoss(player)
+	local ok, dmg, defeated = EventService.AttackBoss(player)
 	if ok and dmg > 0 then
-		evVfx:FireClient(player, "FloatingGain", { Text = `-{dmg} BOSS HP!` })
+		Remotes.GetServerEvent(Remotes.Names.BossDamageFeedback):FireClient(player, {
+			Damage = dmg,
+			Defeated = defeated == true,
+		})
+	end
+	if defeated and LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId) then
+		if
+			HighlightService.RecordHighlight(
+				player.UserId,
+				player.DisplayName,
+				"CoopBossVictory",
+				"Co-op Boss defeated!"
+			)
+		then
+			RevenueAnalyticsService.RecordHighlightTriggered()
+		end
 	end
 end)
 
@@ -21502,6 +21549,16 @@ bindRemote(Remotes.Names.RestorePurchases, function(player: Player)
 end)
 
 -- v2.0.0-rc2: Safe Start-Place Biome & Arena Fast Travel
+local BIOME_DISPLAY_NAMES: { [string]: string } = {
+	nexus_city = "Central Nexus",
+	solar_kingdom = "Solar Spire",
+	frozen_empire = "Cryo Vault",
+	crystal_forest = "Verdant Dome",
+	verdant_dome = "Verdant Dome",
+	void_caldera = "Void Caldera",
+	pvp_arena = "Opt-In PvP Arena",
+}
+local visitedVoidBiome: { [number]: boolean } = {}
 bindRemote(Remotes.Names.FastTravelBiome, function(player: Player, rawWorldId: any)
 	local worldId = Sanitizer.ExpectString(rawWorldId, 48, 2)
 	if not worldId then
@@ -21523,10 +21580,28 @@ bindRemote(Remotes.Names.FastTravelBiome, function(player: Player, rawWorldId: a
 	end
 	if BaseService.SafeTeleportCharacter(player, destCF, 2.5) then
 		sendSound(player.UserId, "portal_whoosh")
-		sendToast(player.UserId, "Portal Jump!", `Arrived at {worldId}!`, "success")
+		local label = BIOME_DISPLAY_NAMES[worldId] or worldId
+		sendToast(player.UserId, "Portal Jump!", `Arrived at {label}!`, "success")
 		local data = DataService.GetData(player.UserId)
 		if data then
 			data.LastVisitedWorld = worldId
+		end
+		if
+			worldId == "void_caldera"
+			and not visitedVoidBiome[player.UserId]
+			and LiveOpsService.IsFlagEnabled("HighlightCapturesEnabled", player.UserId)
+		then
+			visitedVoidBiome[player.UserId] = true
+			if
+				HighlightService.RecordHighlight(
+					player.UserId,
+					player.DisplayName,
+					"HiddenBiomeDiscovery",
+					"Discovered the Void Caldera!"
+				)
+			then
+				RevenueAnalyticsService.RecordHighlightTriggered()
+			end
 		end
 	end
 end)
@@ -21549,9 +21624,9 @@ bindRemote(Remotes.Names.ChallengePvpDuel, function(player: Player, rawTargetUse
 		return
 	end
 	local target: Player? = nil
-	local requestedUid = tonumber(rawTargetUserId)
+	local requestedUid = Sanitizer.ExpectInt(rawTargetUserId, 1, 9_999_999_999)
 	if requestedUid and requestedUid ~= player.UserId then
-		local cand = Players:GetPlayerByUserId(math.floor(requestedUid))
+		local cand = Players:GetPlayerByUserId(requestedUid)
 		local cd = if cand then DataService.GetData(cand.UserId) else nil
 		if cand and cd and cd.Settings.PvpOptIn then
 			target = cand
@@ -21686,6 +21761,28 @@ local function onPlayerAdded(player: Player)
 				BaseService.SafeTeleportCharacter(player, WorldBuilder.GetSafeSpawnCFrame(), 2.5)
 			end
 			refreshWalkSpeed(player)
+			-- Anti-exploit: dropping stolen raid loot & wild carry if player dies or resets character
+			local hum = char:FindFirstChildOfClass("Humanoid")
+			if hum and (hum :: any).Died ~= nil then
+				pcall(function()
+					hum.Died:Connect(function()
+						local droppedLoot = RaidService.OnPlayerDied(player.UserId)
+						local hadWild = CreatureService.IsCarrying(player.UserId)
+						if hadWild then
+							CreatureService.CleanupPlayer(player.UserId)
+							sendToast(
+								player.UserId,
+								"Creature Escaped",
+								"Your carried wild creature escaped when you fell!",
+								"warning"
+							)
+						end
+						if droppedLoot or hadWild then
+							pushStateToUser(player.UserId)
+						end
+					end)
+				end)
+			end
 			-- Safety re-check after physics settle in case Studio's initial frame pushed the rig below Y=0
 			task.delay(0.45, function()
 				if player.Parent and player.Character == char and hrp.Parent then
@@ -21739,7 +21836,9 @@ local function onPlayerRemoving(player: Player)
 	dashBoostUntil[uid] = nil
 	lastDuelAt[uid] = nil
 	lastVoidRescueAt[uid] = nil
+	visitedVoidBiome[uid] = nil
 	SocialService.CleanupPlayer(uid)
+	EventService.CleanupPlayer(uid)
 	RaidService.CleanupPlayer(uid)
 	CreatureService.CleanupPlayer(uid)
 	BaseService.ReleasePlot(uid)
@@ -21940,7 +22039,7 @@ bindRemote(Remotes.Names.PartyAction, function(player: Player, rawAction: any, r
 		local ok, msg = SocialService.LeaveParty(player.UserId)
 		sendToast(player.UserId, "👥 Party", msg, if ok then "info" else "warning")
 	elseif act == "prep_travel" then
-		local worldId = Sanitizer.ExpectString(rawArg, 40, 2) or "nexus_prime"
+		local worldId = Sanitizer.ExpectString(rawArg, 40, 2) or "nexus_city"
 		local ok, _, msg = SocialService.PreparePartyWorldTravel(player.UserId, worldId)
 		sendToast(player.UserId, "🌍 Party Travel", msg, if ok then "success" else "warning")
 	end
@@ -21954,7 +22053,7 @@ bindRemote(Remotes.Names.SocialPing, function(player: Player, rawKind: any, rawT
 	end
 	local targetUid: number? = nil
 	if rawTargetUid ~= nil then
-		targetUid = Sanitizer.ExpectNumber(rawTargetUid, 1, 9_999_999_999)
+		targetUid = Sanitizer.ExpectInt(rawTargetUid, 1, 9_999_999_999)
 	end
 	local ok, msg = SocialService.SendPresetPing(player, kind, targetUid)
 	if not ok then
@@ -22005,11 +22104,11 @@ print(
 ]]></ProtectedString>
 				<bool name="Disabled">false</bool>
 			</Properties>
-			<Item class="Folder" referent="RBX0000003B66B04639">
+			<Item class="Folder" referent="RBX0000003BF3243E10">
 				<Properties>
 					<string name="Name">Services</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000003C287175C7">
+				<Item class="ModuleScript" referent="RBX0000003C54AA40CB">
 					<Properties>
 						<string name="Name">AnalyticsServiceWrapper</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22171,7 +22270,7 @@ return AnalyticsWrapper
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003D3BD8DC48">
+				<Item class="ModuleScript" referent="RBX0000003D65E17FA4">
 					<Properties>
 						<string name="Name">AuditLogService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22336,7 +22435,7 @@ return AuditLogService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003EC0B56670">
+				<Item class="ModuleScript" referent="RBX0000003E4F2013B6">
 					<Properties>
 						<string name="Name">BaseService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24344,7 +24443,7 @@ return BaseService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003FF455AE57">
+				<Item class="ModuleScript" referent="RBX0000003FDBC3954C">
 					<Properties>
 						<string name="Name">ClanService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24611,7 +24710,7 @@ return ClanService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000404C0D85C6">
+				<Item class="ModuleScript" referent="RBX0000004043669ABE">
 					<Properties>
 						<string name="Name">CraftingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24752,7 +24851,7 @@ return CraftingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000041E91AB9AD">
+				<Item class="ModuleScript" referent="RBX00000041081BC75F">
 					<Properties>
 						<string name="Name">CreatureService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25661,6 +25760,15 @@ function CreatureService.FuseCreatures(
 		return false, `Need {shardCost} Starlight Shards to fuse.`, nil
 	end
 
+	-- Pre-register evolved UID BEFORE mutating Shards or removing consumed creatures (100% atomic!)
+	local nextStage = baseStage + 1
+	local bestVariant = EconomyCalc.PromoteVariant(variants)
+	local newUid = DataService.GenerateUniqueId("crt")
+	local okReg, errReg = SecurityService.RegisterCreatureUid(newUid, player.UserId)
+	if not okReg then
+		return false, errReg or "Ledger error during fusion.", nil
+	end
+
 	-- Deduct cost & remove consumed creatures (reverse order to keep array indices valid!)
 	data.Shards -= shardCost
 	table.sort(indices, function(a, b)
@@ -25671,14 +25779,6 @@ function CreatureService.FuseCreatures(
 		if removed then
 			SecurityService.UnregisterCreatureUid(removed.Uid, player.UserId)
 		end
-	end
-
-	local nextStage = baseStage + 1
-	local bestVariant = EconomyCalc.PromoteVariant(variants)
-	local newUid = DataService.GenerateUniqueId("crt")
-	local okReg, errReg = SecurityService.RegisterCreatureUid(newUid, player.UserId)
-	if not okReg then
-		return false, errReg or "Ledger error during fusion.", nil
 	end
 
 	local evolved: Types.CreatureInstance = {
@@ -25794,7 +25894,7 @@ return CreatureService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004280FFD587">
+				<Item class="ModuleScript" referent="RBX000000428E8C3C67">
 					<Properties>
 						<string name="Name">CrossServerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -27009,7 +27109,7 @@ return CrossServerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000439599CE6C">
+				<Item class="ModuleScript" referent="RBX000000432904AF4A">
 					<Properties>
 						<string name="Name">DataService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -27763,12 +27863,29 @@ function DataService.RecordPurchaseHistory(
 	end
 end
 
---- Emergency local snapshot buffer for DataStore outage graceful degradation (bounded per userId).
+local MAX_EMERGENCY_SNAPSHOTS = 128
+
+--- Emergency local snapshot buffer for DataStore outage graceful degradation (bounded per userId & total count).
 -- emergencySnapshots declared at top of module scope for ResetMemoryBackendForTesting()
 function DataService.CaptureEmergencySnapshot(userId: number, reason: string?): boolean
 	local handle = activeProfiles[userId]
 	if not handle then
 		return false
+	end
+	if not emergencySnapshots[userId] then
+		local count = 0
+		local oldestUid: number? = nil
+		local oldestAt = math.huge
+		for uid, entry in pairs(emergencySnapshots) do
+			count += 1
+			if entry.SavedAt < oldestAt then
+				oldestAt = entry.SavedAt
+				oldestUid = uid
+			end
+		end
+		if count >= MAX_EMERGENCY_SNAPSHOTS and oldestUid ~= nil then
+			emergencySnapshots[oldestUid] = nil
+		end
 	end
 	emergencySnapshots[userId] = {
 		SavedAt = os.time(),
@@ -27932,6 +28049,11 @@ function DataService.ValidateAndRepairProfile(raw: any): (boolean, { string }, T
 			table.insert(issues, `Overflow field '{field}' clamped to ceiling.`)
 			copy[field] = Constants.MAX_CURRENCY_BALANCE
 		end
+	end
+	local prestigeVal = copy.Prestige
+	if type(prestigeVal) == "number" and (prestigeVal > 1000 or prestigeVal ~= math.floor(prestigeVal)) then
+		table.insert(issues, "Out-of-range or fractional Prestige normalized.")
+		copy.Prestige = math.clamp(math.floor(prestigeVal), 0, 1000)
 	end
 	if type(copy.Creatures) ~= "table" then
 		table.insert(issues, "Missing/invalid Creatures table repaired.")
@@ -28125,7 +28247,7 @@ return DataService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004488DC9AF0">
+				<Item class="ModuleScript" referent="RBX00000044CB835B03">
 					<Properties>
 						<string name="Name">EconomyLedgerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -28496,7 +28618,7 @@ return EconomyLedgerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000045D51AD787">
+				<Item class="ModuleScript" referent="RBX000000455DECC543">
 					<Properties>
 						<string name="Name">EventService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29355,11 +29477,15 @@ function EventService.Step(dt: number)
 	end
 end
 
+function EventService.CleanupPlayer(userId: number)
+	bossLastAttackAt[userId] = nil
+end
+
 return EventService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004631F99F02">
+				<Item class="ModuleScript" referent="RBX0000004639EBBED9">
 					<Properties>
 						<string name="Name">FeedbackService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29463,7 +29589,7 @@ return FeedbackService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004778CE4763">
+				<Item class="ModuleScript" referent="RBX0000004719E9E0B1">
 					<Properties>
 						<string name="Name">HighlightService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29721,7 +29847,7 @@ return HighlightService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000486AD49719">
+				<Item class="ModuleScript" referent="RBX000000482B82B63E">
 					<Properties>
 						<string name="Name">LeaderstatsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29894,7 +30020,7 @@ return LeaderstatsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004993D9D26F">
+				<Item class="ModuleScript" referent="RBX0000004947C1D640">
 					<Properties>
 						<string name="Name">LiveEventCampaignService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30217,7 +30343,7 @@ return LiveEventCampaignService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004A4761ED37">
+				<Item class="ModuleScript" referent="RBX0000004A5D3A6905">
 					<Properties>
 						<string name="Name">LiveOpsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30594,7 +30720,7 @@ return LiveOpsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004B26F23FFB">
+				<Item class="ModuleScript" referent="RBX0000004B6B8564EE">
 					<Properties>
 						<string name="Name">MatchmakingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -31116,7 +31242,7 @@ return MatchmakingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004C6D39978F">
+				<Item class="ModuleScript" referent="RBX0000004CCCDF55B9">
 					<Properties>
 						<string name="Name">MonetizationService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -31500,6 +31626,9 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 	local prevTrailsLen = #data.Cosmetics.UnlockedTrails
 	local prevShieldsLen = #data.Cosmetics.UnlockedShieldSkins
 	local prevActiveShield = data.Cosmetics.ActiveShieldSkin
+	local prevHistorySnapshot = if type(data.PurchaseHistory) == "table"
+		then table.clone(data.PurchaseHistory)
+		else nil
 	local ledgerPrismsAdded = 0
 
 	-- Apply deterministic reward inside pcall (ZERO random rewards, ZERO P2W!)
@@ -31613,7 +31742,17 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 		while #data.Cosmetics.UnlockedShieldSkins > prevShieldsLen do
 			table.remove(data.Cosmetics.UnlockedShieldSkins)
 		end
+		local shieldChanged = data.Cosmetics.ActiveShieldSkin ~= prevActiveShield
 		data.Cosmetics.ActiveShieldSkin = prevActiveShield
+		if shieldChanged then
+			local rt = BaseService.GetBase(player.UserId)
+			if rt then
+				BaseService.UpdateShieldVisual(rt)
+			end
+		end
+		if prevHistorySnapshot then
+			data.PurchaseHistory = prevHistorySnapshot
+		end
 		DataService.UnrecordProcessedReceipt(data, receipt.PurchaseId)
 	end
 
@@ -31980,7 +32119,7 @@ return MonetizationService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004DCC44E267">
+				<Item class="ModuleScript" referent="RBX0000004D48220F3B">
 					<Properties>
 						<string name="Name">QuestService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -32643,7 +32782,7 @@ return QuestService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004E5509D241">
+				<Item class="ModuleScript" referent="RBX0000004E687836F3">
 					<Properties>
 						<string name="Name">RaidService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -33417,7 +33556,7 @@ return RaidService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004FA77CF82C">
+				<Item class="ModuleScript" referent="RBX0000004F7A186CA6">
 					<Properties>
 						<string name="Name">RetentionService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -33632,7 +33771,7 @@ return RetentionService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000005041F47F9C">
+				<Item class="ModuleScript" referent="RBX0000005026E03631">
 					<Properties>
 						<string name="Name">RevenueAnalyticsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -33814,14 +33953,34 @@ function RevenueAnalyticsService.IsAuthorized(requesterUserId: number?): boolean
 	return false
 end
 
+local function pruneBucketMap(map: { [string]: { [number]: boolean } }, maxKeys: number)
+	local keys: { string } = {}
+	for k in pairs(map) do
+		table.insert(keys, k)
+	end
+	if #keys <= maxKeys then
+		return
+	end
+	table.sort(keys)
+	for i = 1, #keys - maxKeys do
+		map[keys[i]] = nil
+	end
+end
+
 function RevenueAnalyticsService.RecordPlayerJoin(userId: number, isReturning: boolean)
 	if type(userId) ~= "number" or userId <= 0 then
 		return
 	end
 	local dayKey, monthKey = getUtcKeys()
-	dauSet[dayKey] = dauSet[dayKey] or {}
+	if not dauSet[dayKey] then
+		dauSet[dayKey] = {}
+		pruneBucketMap(dauSet, 31)
+	end
 	dauSet[dayKey][userId] = true
-	mauSet[monthKey] = mauSet[monthKey] or {}
+	if not mauSet[monthKey] then
+		mauSet[monthKey] = {}
+		pruneBucketMap(mauSet, 12)
+	end
 	mauSet[monthKey][userId] = true
 	if isReturning then
 		returningSet[userId] = true
@@ -34040,7 +34199,7 @@ return RevenueAnalyticsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000005154E7AA2D">
+				<Item class="ModuleScript" referent="RBX000000514121627B">
 					<Properties>
 						<string name="Name">SecurityService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -34581,7 +34740,7 @@ return SecurityService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000052D3E90DE3">
+				<Item class="ModuleScript" referent="RBX00000052EBB2A499">
 					<Properties>
 						<string name="Name">ServerHealthService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -34825,7 +34984,7 @@ return ServerHealthService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000535A7CE666">
+				<Item class="ModuleScript" referent="RBX00000053A9B14445">
 					<Properties>
 						<string name="Name">SocialService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -35308,7 +35467,7 @@ return SocialService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000054CCD36D0A">
+				<Item class="ModuleScript" referent="RBX00000054B96DB1A0">
 					<Properties>
 						<string name="Name">WorldBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -35340,6 +35499,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Constants = require(Shared:WaitForChild("Constants"))
 local EventsConfig = require(Shared:WaitForChild("Config"):WaitForChild("Events"))
+local MeshAssetCatalog = require(Shared:WaitForChild("Config"):WaitForChild("MeshAssetCatalog"))
 local Seasons = require(Shared:WaitForChild("Config"):WaitForChild("Seasons"))
 local WorldLandmarkBuilder = require(script.Parent:WaitForChild("WorldLandmarkBuilder"))
 local WorldVisualRebuild = require(script.Parent:WaitForChild("WorldVisualRebuild"))
@@ -35993,7 +36153,7 @@ local function buildBiomes(parent: Folder)
 		folder.Parent = biomes
 
 		-- Single solid PBR biome disc (Sandstone / Snow / LeafyGrass / Basalt — not flat plastic!)
-		makePart(
+		local groundPad = makePart(
 			folder,
 			"GroundPad",
 			Vector3.new(padHeight, padDiameter, padDiameter),
@@ -36005,6 +36165,25 @@ local function buildBiomes(parent: Folder)
 			0,
 			false
 		)
+		local pbrSet = MeshAssetCatalog.GetPbrSetByBiome(b.Name)
+		if pbrSet then
+			groundPad:SetAttribute("PbrTextureSetId", pbrSet.Id)
+			if groundPad:IsA("MeshPart") and MeshAssetCatalog.IsValidAssetId(pbrSet.ColorMapId) then
+				local sa = Instance.new("SurfaceAppearance")
+				sa.Name = "BiomePbr"
+				sa.ColorMap = pbrSet.ColorMapId :: string
+				if MeshAssetCatalog.IsValidAssetId(pbrSet.NormalMapId) then
+					sa.NormalMap = pbrSet.NormalMapId :: string
+				end
+				if MeshAssetCatalog.IsValidAssetId(pbrSet.RoughnessMapId) then
+					sa.RoughnessMap = pbrSet.RoughnessMapId :: string
+				end
+				if MeshAssetCatalog.IsValidAssetId(pbrSet.MetalnessMapId) then
+					sa.MetalnessMap = pbrSet.MetalnessMapId :: string
+				end
+				sa.Parent = groundPad
+			end
+		end
 		buildExteriorCurbSegments(
 			folder,
 			"RimCurb",
@@ -36822,11 +37001,12 @@ function WorldBuilder.GetBiomeFastTravelCFrame(worldId: string): CFrame?
 	local d = BIOME_CENTERS.VoidCaldera
 	local map: { [string]: CFrame } = {
 		nexus_city = CFrame.new(0, 6.0, 22),
-		solar_kingdom = CFrame.new(s.X, 5.5, s.Z + 11),
-		frozen_empire = CFrame.new(c.X, 5.5, c.Z + 11),
-		crystal_forest = CFrame.new(v.X, 5.5, v.Z - 11),
-		verdant_dome = CFrame.new(v.X, 5.5, v.Z - 11),
-		void_caldera = CFrame.new(d.X, 5.5, d.Z - 11),
+		-- Positioned inside wide open inter-monolith arrival gaps (verified 0 solid overlaps!)
+		solar_kingdom = CFrame.lookAt(Vector3.new(s.X - 7.5, 5.5, s.Z + 11.5), Vector3.new(s.X, 5.5, s.Z)),
+		frozen_empire = CFrame.lookAt(Vector3.new(c.X + 7.5, 5.5, c.Z + 11.5), Vector3.new(c.X, 5.5, c.Z)),
+		crystal_forest = CFrame.lookAt(Vector3.new(v.X, 5.5, v.Z - 12.5), Vector3.new(v.X, 5.5, v.Z)),
+		verdant_dome = CFrame.lookAt(Vector3.new(v.X, 5.5, v.Z - 12.5), Vector3.new(v.X, 5.5, v.Z)),
+		void_caldera = CFrame.lookAt(Vector3.new(d.X, 5.5, d.Z - 11.0), Vector3.new(d.X, 5.5, d.Z)),
 		pvp_arena = CFrame.new(PVP_CENTER.X, 5.5, PVP_CENTER.Z + 10),
 	}
 	return map[worldId]
@@ -37304,7 +37484,7 @@ return WorldBuilder
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000055E9748CC0">
+				<Item class="ModuleScript" referent="RBX00000055B769F934">
 					<Properties>
 						<string name="Name">WorldLandmarkBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -39586,7 +39766,7 @@ return WorldLandmarkBuilder
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000005620F1B4FD">
+				<Item class="ModuleScript" referent="RBX00000056F6007678">
 					<Properties>
 						<string name="Name">WorldVisualRebuild</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -43120,11 +43300,11 @@ return WorldVisualRebuild
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000578D55B021">
+			<Item class="Folder" referent="RBX00000057AD5BF539">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX000000587C21B990">
+				<Item class="ModuleScript" referent="RBX000000589976E838">
 					<Properties>
 						<string name="Name">ProfileStore</string>
 						<ProtectedString name="Source"><![CDATA[--[[
@@ -45375,29 +45555,29 @@ return ProfileStore]]></ProtectedString>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerStorage" referent="RBX00000059C65E8E33">
+	<Item class="ServerStorage" referent="RBX000000591DD72DA0">
 		<Properties>
 			<string name="Name">ServerStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX0000005AA26195E0">
+		<Item class="Folder" referent="RBX0000005A964E0623">
 			<Properties>
 				<string name="Name">Templates</string>
 			</Properties>
 		</Item>
-		<Item class="Folder" referent="RBX0000005BD58D419D">
+		<Item class="Folder" referent="RBX0000005BE10DE854">
 			<Properties>
 				<string name="Name">BackupData</string>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="StarterGui" referent="RBX0000005C3E3B40D1">
+	<Item class="StarterGui" referent="RBX0000005C500ABAEE">
 		<Properties>
 			<string name="Name">StarterGui</string>
 			<bool name="ShowDevelopmentGui">true</bool>
 			<token name="ScreenOrientation">2</token>
 		</Properties>
 	</Item>
-	<Item class="StarterPlayer" referent="RBX0000005DDEAF723F">
+	<Item class="StarterPlayer" referent="RBX0000005D78AD8709">
 		<Properties>
 			<string name="Name">StarterPlayer</string>
 			<bool name="AutoJumpEnabled">true</bool>
@@ -45406,15 +45586,15 @@ return ProfileStore]]></ProtectedString>
 			<bool name="CharacterUseJumpPower">true</bool>
 			<bool name="EnableMouseLockOption">true</bool>
 			<bool name="LoadCharacterAppearance">true</bool>
-			<float name="CameraMaxZoomDistance">75</float>
-			<float name="CameraMinZoomDistance">6</float>
+			<float name="CameraMaxZoomDistance">38</float>
+			<float name="CameraMinZoomDistance">7</float>
 			<bool name="UserEmotesEnabled">true</bool>
 		</Properties>
-		<Item class="StarterPlayerScripts" referent="RBX0000005E309C0607">
+		<Item class="StarterPlayerScripts" referent="RBX0000005E84C6215D">
 			<Properties>
 				<string name="Name">StarterPlayerScripts</string>
 			</Properties>
-			<Item class="LocalScript" referent="RBX0000005FFCC87DB1">
+			<Item class="LocalScript" referent="RBX0000005F50B7930E">
 				<Properties>
 					<string name="Name">Client</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -45565,6 +45745,7 @@ local rMissionUpdate = ev(Remotes.Names.ServerMissionUpdate)
 local rWeatherChanged = ev(Remotes.Names.WeatherChanged)
 local rGlobalEventSync = ev(Remotes.Names.GlobalEventSync)
 local rBossPhaseUpdate = ev(Remotes.Names.BossPhaseUpdate)
+local rBossDamageFeedback = ev(Remotes.Names.BossDamageFeedback)
 
 local subtitlesEnabled = true
 
@@ -46014,6 +46195,16 @@ rBossPhaseUpdate.OnClientEvent:Connect(function(payload: any)
 	end
 end)
 
+rBossDamageFeedback.OnClientEvent:Connect(function(payload: any)
+	if type(payload) == "table" and type(payload.Damage) == "number" and payload.Damage > 0 then
+		if payload.Defeated then
+			SoundController.Play("event_fanfare")
+			VisualEffectsController.ShowFloatingGain("🏆 BOSS DEFEATED!", Color3.fromRGB(255, 220, 88))
+			VisualEffectsController.TriggerCameraShake(0.75, 0.05, 0.55)
+		end
+	end
+end)
+
 -- Optional dev-only server health overlay (Studio/Creator only, toggle F8, standalone ScreenGui)
 clientStep("DevDiagnosticsController.Init", function()
 	DevDiagnosticsController.Init()
@@ -46052,11 +46243,11 @@ print(
 ]]></ProtectedString>
 					<bool name="Disabled">false</bool>
 				</Properties>
-				<Item class="Folder" referent="RBX00000060CB96B0A4">
+				<Item class="Folder" referent="RBX0000006003BA2F09">
 					<Properties>
 						<string name="Name">Controllers</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX000000618DC2F94F">
+					<Item class="ModuleScript" referent="RBX000000617CA8DE04">
 						<Properties>
 							<string name="Name">AnimationController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -48326,7 +48517,7 @@ return AnimationController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000062ED1F342F">
+					<Item class="ModuleScript" referent="RBX00000062ACCE444C">
 						<Properties>
 							<string name="Name">AtmosphereController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -48446,6 +48637,7 @@ local WEATHER_PRESETS: { [string]: WeatherPreset } = {
 local AtmosphereController = {}
 
 local currentWeather = "ClearAurora"
+local biomeConn: RBXScriptConnection? = nil
 local currentTier: GfxTier = "High"
 local manualLowGfx = false
 local reducedMotion = false
@@ -48580,8 +48772,12 @@ function AtmosphereController.Start()
 		end
 	end)
 
+	if biomeConn then
+		biomeConn:Disconnect()
+		biomeConn = nil
+	end
 	local biomeCheckAccum = 0
-	RunService.Heartbeat:Connect(function(dt: number)
+	biomeConn = RunService.Heartbeat:Connect(function(dt: number)
 		if dt <= 0 or dt > 1 then
 			return
 		end
@@ -48733,7 +48929,7 @@ return AtmosphereController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000637D2D49B4">
+					<Item class="ModuleScript" referent="RBX00000063B87A987A">
 						<Properties>
 							<string name="Name">CameraController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -48956,7 +49152,7 @@ return CameraController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000064C7CC0515">
+					<Item class="ModuleScript" referent="RBX000000640FFF6BB6">
 						<Properties>
 							<string name="Name">CaptureAndInviteController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -49141,7 +49337,7 @@ return CaptureAndInviteController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000651C5C79A4">
+					<Item class="ModuleScript" referent="RBX00000065DD941CF0">
 						<Properties>
 							<string name="Name">DevDiagnosticsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -49695,7 +49891,7 @@ return DevDiagnosticsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000066C6D47072">
+					<Item class="ModuleScript" referent="RBX000000669B10ABEA">
 						<Properties>
 							<string name="Name">ExpansionPanels</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -50653,6 +50849,41 @@ function ExpansionPanels.RenderWorlds(
 		Parent = hdr,
 	})
 
+	-- Instant 1-click Start-Place Fast Travel bar covering ALL 5 physical biomes
+	local quickCard = makeCard(scroll, 62, Theme.Colors.AccentEmerald)
+	Components.MakeLabel({
+		Text = "⚡ INSTANT BIOME FAST TRAVEL (ALL 5 START-PLACE WORLDS)",
+		Size = UDim2.new(1, 0, 0, 16),
+		Font = Theme.Fonts.Heading,
+		TextSize = 10,
+		Color = Theme.Colors.AccentEmerald,
+		Parent = quickCard,
+	})
+	local quickBiomes = {
+		{ Id = "nexus_city", Label = "🏛 Nexus", Color = Color3.fromRGB(72, 206, 250) },
+		{ Id = "solar_kingdom", Label = "☀ Solar", Color = Color3.fromRGB(250, 196, 72) },
+		{ Id = "frozen_empire", Label = "❄ Cryo", Color = Color3.fromRGB(132, 224, 255) },
+		{ Id = "verdant_dome", Label = "🌿 Verdant", Color = Color3.fromRGB(98, 226, 152) },
+		{ Id = "void_caldera", Label = "🌋 Void", Color = Color3.fromRGB(196, 124, 248) },
+	}
+	for idx, qb in ipairs(quickBiomes) do
+		local wFrac = 1 / #quickBiomes
+		Components.MakeNeonButton({
+			Name = `QuickBiome_{qb.Id}`,
+			Text = qb.Label,
+			Size = UDim2.new(wFrac, -4, 0, 28),
+			Position = UDim2.new((idx - 1) * wFrac, 2, 0, 20),
+			Color = qb.Color,
+			TextColor = Theme.Colors.TextDark,
+			TextSize = 10,
+			Parent = quickCard,
+			OnClick = function()
+				cbs.OnClickSound()
+				cbs.OnFastTravelBiome(qb.Id)
+			end,
+		})
+	end
+
 	for _, wId in ipairs(Worlds.Order) do
 		local w = Worlds.ById[wId]
 		if w then
@@ -51161,7 +51392,7 @@ return ExpansionPanels
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000676BCBA91D">
+					<Item class="ModuleScript" referent="RBX00000067EB2EC819">
 						<Properties>
 							<string name="Name">HudController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -51919,7 +52150,7 @@ return HudController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000068A44E752E">
+					<Item class="ModuleScript" referent="RBX00000068AFB268F5">
 						<Properties>
 							<string name="Name">InputController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -52153,7 +52384,7 @@ return InputController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000069EE99F6D7">
+					<Item class="ModuleScript" referent="RBX000000692F2E2C18">
 						<Properties>
 							<string name="Name">PanelsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -52304,7 +52535,10 @@ local activePanel = ""
 local lastSnapshot: Types.ClientStateSnapshot? = nil
 local cbs: PanelCallbacks = {} :: any
 
-local function hasValue(list: { string }, target: string): boolean
+local function hasValue(list: { string }?, target: string): boolean
+	if type(list) ~= "table" then
+		return false
+	end
 	for _, v in ipairs(list) do
 		if v == target then
 			return true
@@ -52410,9 +52644,10 @@ local function renderBasePanel(snap: Types.ClientStateSnapshot)
 	end
 
 	makeSectionHeader("🎨 BASE THEMES", Theme.Colors.AccentMagenta)
+	local cosmetics = snap.Cosmetics or ({} :: any)
 	for themeId, def in pairs(Upgrades.Themes) do
-		local owned = hasValue(snap.Cosmetics.UnlockedThemes, themeId)
-		local equipped = snap.Cosmetics.ActiveTheme == themeId
+		local owned = hasValue(cosmetics.UnlockedThemes, themeId)
+		local equipped = cosmetics.ActiveTheme == themeId
 		local card = makeRowCard(56, Theme.FromRGBArray(def.NeonColor))
 		Components.MakeLabel({
 			Text = def.Name,
@@ -52449,8 +52684,8 @@ local function renderBasePanel(snap: Types.ClientStateSnapshot)
 
 	makeSectionHeader("✨ COURTYARD DECORATIONS", Theme.Colors.AccentGold)
 	for decorId, def in pairs(Upgrades.Decorations) do
-		local owned = hasValue(snap.Cosmetics.UnlockedDecorations, decorId)
-		local placed = hasValue(snap.Cosmetics.PlacedDecorations, decorId)
+		local owned = hasValue(cosmetics.UnlockedDecorations, decorId)
+		local placed = hasValue(cosmetics.PlacedDecorations, decorId)
 		local card = makeRowCard(58, Theme.FromRGBArray(def.Color))
 		Components.MakeLabel({
 			Text = def.Name,
@@ -52515,10 +52750,11 @@ local function renderBasePanel(snap: Types.ClientStateSnapshot)
 		Color = Theme.Colors.TextSecondary,
 		Parent = pCard,
 	})
-	local canPrestige = snap.Energy >= snap.PrestigeCost
+	local prestigeCost = snap.PrestigeCost or 1_000_000
+	local canPrestige = (snap.Energy or 0) >= prestigeCost
 	Components.MakeNeonButton({
 		Name = "BtnPrestige",
-		Text = `ASCEND\n⚡ {MathUtil.FormatCompact(snap.PrestigeCost)}`,
+		Text = `ASCEND\n⚡ {MathUtil.FormatCompact(prestigeCost)}`,
 		Size = UDim2.new(0.29, 0, 0, 52),
 		Position = UDim2.new(1, 0, 0.5, 0),
 		AnchorPoint = Vector2.new(1, 0.5),
@@ -53863,7 +54099,7 @@ return PanelsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006A34C41D12">
+					<Item class="ModuleScript" referent="RBX0000006A580E5B82">
 						<Properties>
 							<string name="Name">SoundController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -54116,7 +54352,7 @@ return SoundController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006BEBCC070D">
+					<Item class="ModuleScript" referent="RBX0000006B760B39E0">
 						<Properties>
 							<string name="Name">TutorialController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -55499,7 +55735,7 @@ return TutorialController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006C072496D4">
+					<Item class="ModuleScript" referent="RBX0000006C9A2FDFB8">
 						<Properties>
 							<string name="Name">VisualEffectsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -56060,6 +56296,14 @@ function VisualEffectsController.HandleServerEffect(effectType: string, payload:
 			)
 			VisualEffectsController.TriggerCameraShake(0.28, 0.06, 0.2)
 		end
+	elseif effectType == "BossPhaseShift" and type(payload) == "table" then
+		local phaseNum = tonumber(payload.Phase) or 2
+		local label = if phaseNum >= 3
+			then "🔥 BOSS PHASE 3: SUPERNOVA!"
+			else "⚡ BOSS PHASE 2: OVERCHARGED!"
+		local col = if phaseNum >= 3 then Color3.fromRGB(255, 86, 118) else Color3.fromRGB(255, 198, 64)
+		VisualEffectsController.ShowFloatingGain(label, col)
+		VisualEffectsController.TriggerCameraShake(if phaseNum >= 3 then 0.65 else 0.42, 0.05, 0.45)
 	elseif effectType == "PlayerEmoteSparkle" and type(payload) == "table" then
 		VisualEffectsController.SpawnEmoteSparkle(payload.UserId or 0)
 	elseif effectType == "PrestigeBurst" then
@@ -56606,7 +56850,7 @@ return VisualEffectsController
 			</Item>
 		</Item>
 	</Item>
-	<Item class="Lighting" referent="RBX0000006D1C459E53">
+	<Item class="Lighting" referent="RBX0000006D75AA6728">
 		<Properties>
 			<string name="Name">Lighting</string>
 			<Color3 name="Ambient">
@@ -56639,14 +56883,14 @@ return VisualEffectsController
 			<token name="Technology">3</token>
 		</Properties>
 	</Item>
-	<Item class="SoundService" referent="RBX0000006E41983A2E">
+	<Item class="SoundService" referent="RBX0000006EC1B5991B">
 		<Properties>
 			<string name="Name">SoundService</string>
 			<bool name="RespectFilteringEnabled">true</bool>
 			<token name="AmbientReverb">0</token>
 		</Properties>
 	</Item>
-	<Item class="HttpService" referent="RBX0000006FFD23C6D5">
+	<Item class="HttpService" referent="RBX0000006FAF546F7B">
 		<Properties>
 			<string name="Name">HttpService</string>
 			<bool name="HttpEnabled">false</bool>

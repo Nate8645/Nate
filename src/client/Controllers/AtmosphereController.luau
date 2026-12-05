@@ -115,6 +115,7 @@ local WEATHER_PRESETS: { [string]: WeatherPreset } = {
 local AtmosphereController = {}
 
 local currentWeather = "ClearAurora"
+local biomeConn: RBXScriptConnection? = nil
 local currentTier: GfxTier = "High"
 local manualLowGfx = false
 local reducedMotion = false
@@ -249,8 +250,12 @@ function AtmosphereController.Start()
 		end
 	end)
 
+	if biomeConn then
+		biomeConn:Disconnect()
+		biomeConn = nil
+	end
 	local biomeCheckAccum = 0
-	RunService.Heartbeat:Connect(function(dt: number)
+	biomeConn = RunService.Heartbeat:Connect(function(dt: number)
 		if dt <= 0 or dt > 1 then
 			return
 		end

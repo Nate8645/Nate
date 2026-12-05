@@ -146,6 +146,7 @@ local rMissionUpdate = ev(Remotes.Names.ServerMissionUpdate)
 local rWeatherChanged = ev(Remotes.Names.WeatherChanged)
 local rGlobalEventSync = ev(Remotes.Names.GlobalEventSync)
 local rBossPhaseUpdate = ev(Remotes.Names.BossPhaseUpdate)
+local rBossDamageFeedback = ev(Remotes.Names.BossDamageFeedback)
 
 local subtitlesEnabled = true
 
@@ -591,6 +592,16 @@ rBossPhaseUpdate.OnClientEvent:Connect(function(payload: any)
 		HudController.ShowGlobalAnnouncement(`⚡ BOSS {label}`, { 255, 86, 132 })
 		if subtitlesEnabled then
 			HudController.PushToast(`⚡ [AUDIO: BOSS PHASE {pNum}]`, label, "danger")
+		end
+	end
+end)
+
+rBossDamageFeedback.OnClientEvent:Connect(function(payload: any)
+	if type(payload) == "table" and type(payload.Damage) == "number" and payload.Damage > 0 then
+		if payload.Defeated then
+			SoundController.Play("event_fanfare")
+			VisualEffectsController.ShowFloatingGain("🏆 BOSS DEFEATED!", Color3.fromRGB(255, 220, 88))
+			VisualEffectsController.TriggerCameraShake(0.75, 0.05, 0.55)
 		end
 	end
 end)

@@ -1,6 +1,6 @@
 # RELEASE BLOCKERS — STEAL & SURVIVE 2027 (`v3.0.0-rc2`)
 
-## Aktueller Blocker-Stand `v3.0.0-rc6` (`2026-12-05`)
+## Aktueller Blocker-Stand `v3.0.0-rc7` (`2026-12-05`)
 
 Alle **technisch im Sandbox-Umfeld lösbaren** Aufgaben sind erledigt (`1.246/1.246 PASS`, `124/124` GLBs `0/0/0/0` Khronos-valide, `StyLua 2.6.0` clean, `5` Security-Härtungen, `Audio`/`VFX`/`UI`-Fixes). Es verbleiben ausschließlich **externe Abhängigkeiten** (siehe `FINAL-ACCEPTANCE-REPORT.md` & `studio/blockers.json`):
 1. **Kein Roblox Studio in Linux-Sandbox (`G09`/`G10`/`G11`/`G12`/`G13`):** Roblox Studio erfordert Windows/macOS mit GPU/GUI.

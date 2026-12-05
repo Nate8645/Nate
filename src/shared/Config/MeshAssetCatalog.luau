@@ -1003,8 +1003,21 @@ function MeshAssetCatalog.GetEnvironment(assetId: string): MeshAssetEntry?
 	return ENVIRONMENT[assetId]
 end
 
+function MeshAssetCatalog.IsValidAssetId(id: string?): boolean
+	return isValidAssetId(id)
+end
+
 function MeshAssetCatalog.GetPbrSet(setId: string): PbrTextureSet?
 	return PBR_SETS[setId]
+end
+
+function MeshAssetCatalog.GetPbrSetByBiome(biomeName: string): PbrTextureSet?
+	for _, set in pairs(PBR_SETS) do
+		if set.Biome == biomeName then
+			return set
+		end
+	end
+	return nil
 end
 
 function MeshAssetCatalog.GetUploadSummary(): UploadSummary

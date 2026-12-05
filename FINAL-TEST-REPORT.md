@@ -1,12 +1,12 @@
 # FINAL TEST REPORT — STEAL & SURVIVE 2027 (`v3.0.0-rc5` — Premium Quality Edition (RC4 + RC5))
 
-## Finaler Offline-Testlauf `v3.0.0-rc6` (`2026-12-05`) — `EXIT_CODE=0`, **`0` SKIP**
+## Finaler Offline-Testlauf `v3.0.0-rc7` (`2026-12-05`) — `EXIT_CODE=0`, **`0` SKIP**
 
 - **StyLua `2.6.0` (offiziell `JohnnyMorganz/StyLua`):** **`PASS`** (`0` Diffs, `0` SKIP!)
 - **Luau Bytecode Compile (`luau 0.748`):** **`101 / 101`** `.luau`-Dateien (`0` Syntaxfehler)
 - **Strict Typecheck (`luau-analyze --mode=strict`):** **`15 / 15`** pure strict Module inkl. `MeshAssetCatalog.luau` (`0` TypeErrors)
 - **Static Security & XML Forensic Audit:** `75` First-Party + `10` Vendor + **`85`** `.rbxlx`-Skripte → **`0` Fehler, `0` Warnungen**
-- **Kombinierte Luau-VM-Suite:** **`1.246 / 1.246 PASS (0 FAILED)`** (`V30` Launch Suite: `140/140`, inkl. `V30-121..140`)
+- **Kombinierte Luau-VM-Suite:** **`1.261 / 1.261 PASS (0 FAILED)`** (`V30` Launch Suite: `140/140`, inkl. `V30-121..155`)
 - **Khronos `gltf-validator` (`2.0.0-dev.3.10`):** **`124 / 124`** `.glb`-Dateien → **`0` Fehler, `0` Warnungen, `0` Infos, `0` Hints**
 - **WAV Audio Integrity:** **`36 / 36`** valide WAVs (`38,97 s`, `0` stumm/defekt)
 - **PBR Texture Integrity:** **`20 / 20`** valide Power-of-Two PNGs (`0` defekt)
@@ -64,3 +64,11 @@
 5. **`src/server/init.server.luau` (`MaintenanceMode` war bei Join unverdrahtet!):** `LiveOpsService.IsMaintenanceMode()` blockt bei Wartung neue Live-Joins sauber mit freundlicher Meldung — Studio & `game.CreatorId` behalten immer Zugang (`V30-062`).
 6. **`src/server/init.server.luau` (Live-Wiring `HighlightService` & `RevenueAnalyticsService`):** `SpectacularEvolution` (bei `FuseCreatures`), `BaseDefenseVictory` (bei `TryIntercept`), `RecordFirstCreature`, `RecordFirstUpgrade` & `RecordHighlightTriggered` aktiv verdrahtet (`V30-063..064`).
 7. **`ExpansionPanels.luau` & `init.client.luau`:** Veraltete Kommentare `"12 Locales"` → `"13 Locales"` (`V30-065`).
+
+---
+
+## `v3.0.0-rc7` Ultimate Final Audit — Regressionstests (`V30-141..155`, `2026-12-04`)
+
+- **Kombinierte Suite (`run-luau-tests.py`):** **`1.261 / 1.261 PASS (0 FAILED, 0 SKIP)`** (`55 + 321 + 210 + 17 + 10 + 18 + 115 + 115 + 120 + 125 + 155`).
+- **Neue Tests `+15` (`V30-141..155`):** Defensive Clone in `Creatures.GetAll()`, 100/100 eindeutige IDs & Signaturen bei aktiver Iteration, `CatalogGlbFile`/`UploadedMeshAssetId`-Attribute, `MeshAssetCatalog.IsValidAssetId`/`GetPbrSetByBiome`, `7/7` kollisionsfreie Fast-Travel-Landepunkte, `4/4` Biom-`GroundPad`-PBR-Tags, atomare `FuseCreatures`, `EventService.CleanupPlayer`, `DataService` `Prestige`-Clamp & Emergency-Snapshot-Cap (`<=128`), `MonetizationService` `PurchaseHistory`-Rollback, `"BossPhaseShift"` VFX P2/P3, `PanelsController` Base-Panel-Nil-Toleranz, 5-Biom-Schnellreise-Leiste in `ExpansionPanels.RenderWorlds`, idempotentes `AtmosphereController.Start`, Server-Init-Hardening-Verifikation.
+- **Unabhängige Asset-Prüfung (`2026-12-04`):** `124/124` `.glb`s Khronos `gltf-validator` **`0/0/0/0`** (`100` unique Kreaturen-GLBs `89.416` Tris + `24` unique Env-GLBs `9.282` Tris) · `36/36` WAVs valide & unique (`38,97 s`) · `20/20` 256×256 PoT PBR-PNGs valide (`solar_sandstone_carved_MTL` & `verdant_meadow_stone_MTL` physikalisch korrekt all-zero Nichtmetall).

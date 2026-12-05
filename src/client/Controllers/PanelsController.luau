@@ -146,7 +146,10 @@ local activePanel = ""
 local lastSnapshot: Types.ClientStateSnapshot? = nil
 local cbs: PanelCallbacks = {} :: any
 
-local function hasValue(list: { string }, target: string): boolean
+local function hasValue(list: { string }?, target: string): boolean
+	if type(list) ~= "table" then
+		return false
+	end
 	for _, v in ipairs(list) do
 		if v == target then
 			return true
@@ -252,9 +255,10 @@ local function renderBasePanel(snap: Types.ClientStateSnapshot)
 	end
 
 	makeSectionHeader("🎨 BASE THEMES", Theme.Colors.AccentMagenta)
+	local cosmetics = snap.Cosmetics or ({} :: any)
 	for themeId, def in pairs(Upgrades.Themes) do
-		local owned = hasValue(snap.Cosmetics.UnlockedThemes, themeId)
-		local equipped = snap.Cosmetics.ActiveTheme == themeId
+		local owned = hasValue(cosmetics.UnlockedThemes, themeId)
+		local equipped = cosmetics.ActiveTheme == themeId
 		local card = makeRowCard(56, Theme.FromRGBArray(def.NeonColor))
 		Components.MakeLabel({
 			Text = def.Name,
@@ -291,8 +295,8 @@ local function renderBasePanel(snap: Types.ClientStateSnapshot)
 
 	makeSectionHeader("✨ COURTYARD DECORATIONS", Theme.Colors.AccentGold)
 	for decorId, def in pairs(Upgrades.Decorations) do
-		local owned = hasValue(snap.Cosmetics.UnlockedDecorations, decorId)
-		local placed = hasValue(snap.Cosmetics.PlacedDecorations, decorId)
+		local owned = hasValue(cosmetics.UnlockedDecorations, decorId)
+		local placed = hasValue(cosmetics.PlacedDecorations, decorId)
 		local card = makeRowCard(58, Theme.FromRGBArray(def.Color))
 		Components.MakeLabel({
 			Text = def.Name,
@@ -357,10 +361,11 @@ local function renderBasePanel(snap: Types.ClientStateSnapshot)
 		Color = Theme.Colors.TextSecondary,
 		Parent = pCard,
 	})
-	local canPrestige = snap.Energy >= snap.PrestigeCost
+	local prestigeCost = snap.PrestigeCost or 1_000_000
+	local canPrestige = (snap.Energy or 0) >= prestigeCost
 	Components.MakeNeonButton({
 		Name = "BtnPrestige",
-		Text = `ASCEND\n⚡ {MathUtil.FormatCompact(snap.PrestigeCost)}`,
+		Text = `ASCEND\n⚡ {MathUtil.FormatCompact(prestigeCost)}`,
 		Size = UDim2.new(0.29, 0, 0, 52),
 		Position = UDim2.new(1, 0, 0.5, 0),
 		AnchorPoint = Vector2.new(1, 0.5),

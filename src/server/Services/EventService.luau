@@ -854,4 +854,8 @@ function EventService.Step(dt: number)
 	end
 end
 
+function EventService.CleanupPlayer(userId: number)
+	bossLastAttackAt[userId] = nil
+end
+
 return EventService

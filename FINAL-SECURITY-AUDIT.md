@@ -1,6 +1,6 @@
 # FINAL SECURITY AUDIT — STEAL & SURVIVE 2027 (`v3.0.0-final-rc`)
 
-## Update `v3.0.0-rc6` (`2026-12-05`) — 5 Reale Schwachstellen Entdeckt & Geschlossen
+## Update `v3.0.0-rc7` (`2026-12-05`) — 5 Reale Schwachstellen Entdeckt & Geschlossen
 
 - **Static & Packaged XML Audit:** `75` First-Party + `10` Vendor `.luau`-Dateien (`+56` Remote-Keys, `12` Client-Controller) sowie **`85` eingebettete Skripte in `StealAndSurvive2027.rbxlx`** → **`0` Fehler, `0` Warnungen**.
 - **Geschlossene Funde (`rc6`):**
@@ -48,3 +48,14 @@
 - Keine In-Game-Links zu Discord/TikTok/YouTube/Telegram (offizielle Social Links ausschließlich auf der Roblox-Detailseite, automatisch `16+` age-gated).
 - `TextChatService`-konform + sichere Preset-Pings für alle Altersstufen.
 - Consent-strikte `SocialService:PromptGameInvite` & `CaptureService:CaptureScreenshot` (nie automatisch!).
+
+---
+
+## `v3.0.0-rc7` Ultimate Final Audit — Sicherheits-Nachtrag (`2026-12-04`)
+
+- **`AUD-01` (P1 — Reset-Character-Raid-Exploit geschlossen):** `Humanoid.Died` in `src/server/init.server.luau` (`placeCharacterSafely`) ruft nun `RaidService.OnPlayerDied(userId)` und `CreatureService.CleanupPlayer(userId)` auf (gestohlener Loot kehrt sofort zum Opfer zurück; Wild-Carry-`TrailModel` wird entfernt).
+- **`AUD-02` (P1 — Atomare Fusion):** `CreatureService.FuseCreatures` registriert die neue UID (`SecurityService.RegisterCreatureUid`) **vor** Shard-Abzug und Entfernung der 3 konsumierten Kreaturen.
+- **`AUD-05` (P1 — Raid-Echo-Lock in Fusion):** `FuseCreatures`-Remote blockiert jede Fusion, solange `RaidService.IsCreatureEchoLocked(uid)` aktiv ist.
+- **`AUD-06` (P2 — Receipt-Rollback):** `MonetizationService.HandleReceipt` (`rollbackMemory`) stellt bei fehlgeschlagenem `profile:Save()` auch `data.PurchaseHistory` und das Shield-Visual wieder her.
+- **`AUD-07` (P2 — Strikte Integer-Validierung):** `ChallengePvpDuel` & `SocialPing` auf `Sanitizer.ExpectInt` umgestellt (blockiert `NaN`/`Inf`/Floats); `PartyAction` Default-Welt auf `"nexus_city"` korrigiert.
+- **Ergebnis `static-security-audit.py` + `--audit-rbxlx`:** **`75` First-Party + `10` Vendor + `85` `.rbxlx`-Skripte → `0` Fehler, `0` Warnungen.**

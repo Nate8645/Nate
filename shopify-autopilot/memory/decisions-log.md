@@ -35,3 +35,9 @@
 - ⚠ Echte Marge/Lieferant = Day-2-Validierung (braucht CJ/AliExpress/DSers-Account oder Connector; derzeit nicht verfügbar).
 - ◆ Phase-10-Queue geseedet (15 Agenten-Aufgaben), Launchplan + 7-Tage-Plan dokumentiert.
 - 🔒 Gesperrt: Ads/Zahlungen/Refunds/Abos/Publish/Live-Produktänderungen/Bestellungen — alles nur vorbereitet.
+
+## 2026-12-05 — Phase 10.2: CJ-Verbindungstest
+- ○ CJ-Connector in Session: FAILED (kein CJ-Tool). Shopify-Live-Query: 5 Produkte, alle Fauna-Entwürfe → kein CJ-Produkt importiert.
+- ⚖ Erkenntnis: CJ↔Shopify (App) ≠ CJ↔Claude-Session. Echter LIVE-Pfad: CJ-Produkt als Entwurf importieren → CJ schreibt unitCost/Varianten/Bilder → ich lese via Shopify-MCP → sa-pricing/sa-finance rechnen echte Marge.
+- ⚠ Preise/Lieferzeiten bleiben UNKNOWN bis CJ-Daten in Shopify oder CJ-API-Key vorliegt. Keine Schätzung als echt ausgegeben.
+- 📄 Doku: ops/cj-integration-test.md (Status-Matrix LIVE/PARTIAL/FAILED).

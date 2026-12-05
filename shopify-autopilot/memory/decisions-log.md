@@ -9,3 +9,5 @@
 - 2026-12-05 | PHASE5 | Orchestrierung (persistente Queue, Agentenkommunikation, Checkpoints, Recovery) implementiert und per CLI real getestet (seed/claim/msg/block/done/checkpoint/recover). 15 Rollen-Charters + Seed-Aufgaben angelegt.
 - 2026-12-05 | PHASE5 | Shopify-Re-Auth weiterhin noetig: Shop-Inventar (#2) BLOCKED. Live-Shop-Analyse wartet auf Lesezugriff. Keine Shop-Daten erfunden.
 - 2026-12-05 | PHASE5 | 7-Tage-Umsatzplan (Framework) + Infra/MCP-Recherche abgelegt. Empfehlung 24/7: Claude Code Scheduled Task im bestehenden Abo ruft /autopilot; Zustand im Git. LLM-Token-Nutzung ist nicht gratis.
+- 2026-12-05 | PHASE7 | CEO-Nischenentscheidung: Print-on-Demand (Gelato), Nische "Custom Pet-Portrait & Pet-Parent Gifts". 5 Nischen/22 Produkte verglichen (niche-decision.md). Freigabe-Paket erstellt (launch-package.md). Queue 15/15 DONE.
+- 2026-12-05 | PHASE7 | Scheduled Task trig_01MkKs992qKocBGucCPKr2pS angelegt: alle 4h (cron 51 */4 * * *), Cloud/geraeteunabhaengig, naechster Lauf 2026-12-05T20:51Z. EINSCHRAENKUNG: Task ohne MCP-Connector -> Cloud-Laeufe ohne Shopify-Zugriff. Abhilfe: via claude.ai Routines-UI mit Shopify-Connector neu anlegen.

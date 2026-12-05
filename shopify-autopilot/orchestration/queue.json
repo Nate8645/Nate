@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05T16:15:17Z",
+  "updated": "2026-12-05T16:50:33Z",
   "tasks": [
     {
       "id": 1,
@@ -61,11 +61,11 @@
       "dod": "Teardown in memory/research/competitors.md.",
       "goal": ">=5 Wettbewerber mit Preis-/Angebots-/Positionierungs-Teardown.",
       "prio": 2,
-      "status": "BLOCKED",
-      "claimed_by": null,
-      "result": "Wettbewerbsanalyse",
+      "status": "DONE",
+      "claimed_by": "sa-competitor-intelligence",
+      "result": "Nischen-/Modellvergleich",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T16:15:17Z"
+      "updated": "2026-12-05T16:50:32Z"
     },
     {
       "id": 6,
@@ -74,11 +74,11 @@
       "dod": "Audit in memory/audits/design-audit.md; Live-Teile benoetigen Shop-Zugriff.",
       "goal": "UX-Audit mit >=10 priorisierten Verbesserungen (Impact/Aufwand).",
       "prio": 3,
-      "status": "OPEN",
-      "claimed_by": null,
-      "result": null,
+      "status": "DONE",
+      "claimed_by": "sa-store-designer",
+      "result": "Struktur+Startseite+PDP",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:50:32Z"
     },
     {
       "id": 7,
@@ -87,11 +87,11 @@
       "dod": "Experimentplan in memory/audits/cro-plan.md.",
       "goal": ">=5 CRO-Experimente mit Hypothese, Metrik, erwartetem Uplift.",
       "prio": 2,
-      "status": "OPEN",
-      "claimed_by": null,
-      "result": null,
+      "status": "DONE",
+      "claimed_by": "sa-conversion-optimization",
+      "result": "CRO-Elemente",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:50:32Z"
     },
     {
       "id": 8,
@@ -100,11 +100,11 @@
       "dod": "Audit+Map in memory/audits/seo-audit.md.",
       "goal": "Keyword-Map + >=15 On-Page-Fixes priorisiert.",
       "prio": 3,
-      "status": "OPEN",
-      "claimed_by": null,
-      "result": null,
+      "status": "DONE",
+      "claimed_by": "sa-seo",
+      "result": "SEO-Keywords+Meta",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:50:32Z"
     },
     {
       "id": 9,
@@ -113,11 +113,11 @@
       "dod": "Kalender in memory/plans/marketing-calendar.md.",
       "goal": "30-Tage-Content-/Kampagnenkalender (Kanaele, Frequenz, KPIs).",
       "prio": 3,
-      "status": "OPEN",
-      "claimed_by": null,
-      "result": null,
+      "status": "DONE",
+      "claimed_by": "sa-marketing",
+      "result": "Marketingansatz",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:50:32Z"
     },
     {
       "id": 10,
@@ -126,11 +126,11 @@
       "dod": "Plan in memory/plans/tiktok-plan.md.",
       "goal": ">=15 Content-Hooks + 2-Wochen-Posting-Plan.",
       "prio": 3,
-      "status": "OPEN",
-      "claimed_by": null,
-      "result": null,
+      "status": "DONE",
+      "claimed_by": "sa-tiktok",
+      "result": "TikTok-Hooks",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:50:32Z"
     },
     {
       "id": 11,
@@ -139,11 +139,11 @@
       "dod": "Blueprint in memory/plans/meta-ads-blueprint.md; Live-Schaltung NUR nach Freigabe.",
       "goal": "Kampagnen-Blueprint (Struktur, Zielgruppen, Creative-Angles, Budget-Szenarien).",
       "prio": 2,
-      "status": "OPEN",
-      "claimed_by": null,
-      "result": null,
+      "status": "DONE",
+      "claimed_by": "sa-meta-ads",
+      "result": "Meta-Ads-Blueprint(Entwurf)",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:50:32Z"
     },
     {
       "id": 12,
@@ -152,11 +152,11 @@
       "dod": "Vorlagen in memory/support/templates.md.",
       "goal": "FAQ-Set + >=10 Antwortvorlagen; Policy-Check.",
       "prio": 4,
-      "status": "OPEN",
-      "claimed_by": null,
-      "result": null,
+      "status": "DONE",
+      "claimed_by": "sa-customer-support",
+      "result": "FAQ/Garantie",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:50:32Z"
     },
     {
       "id": 13,
@@ -165,11 +165,11 @@
       "dod": "Modell in memory/plans/pricing-plan.md; benoetigt Kosten/Shop-Daten.",
       "goal": "Preis-/Margen-Modell + Promotion-Kalender fuer 7 Tage.",
       "prio": 2,
-      "status": "BLOCKED",
-      "claimed_by": null,
-      "result": "Pricing/Marge",
+      "status": "DONE",
+      "claimed_by": "sa-pricing",
+      "result": "Preis-/Margenmodell(ESTIMATE)",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T16:15:17Z"
+      "updated": "2026-12-05T16:50:32Z"
     },
     {
       "id": 14,
@@ -178,11 +178,11 @@
       "dod": "KPI-Definition in memory/plans/finance-kpis.md.",
       "goal": "KPI-Dashboard-Definition + Break-even-/ROAS-Zielkorridor.",
       "prio": 2,
-      "status": "OPEN",
-      "claimed_by": null,
-      "result": null,
+      "status": "DONE",
+      "claimed_by": "sa-finance",
+      "result": "Margen-/Break-even-Logik(ESTIMATE)",
       "created": "2026-12-05T14:57:20Z",
-      "updated": "2026-12-05T14:57:20Z"
+      "updated": "2026-12-05T16:50:33Z"
     },
     {
       "id": 15,

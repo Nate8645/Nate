@@ -1,0 +1,9 @@
+# Material for glow_fin
+newmtl mat_glow_fin
+Kd 0.708 0.674 0.802
+Ka 0.150 0.150 0.150
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.0
+illum 2
+map_Kd ../textures/nexus_marble_tile_ALB.png

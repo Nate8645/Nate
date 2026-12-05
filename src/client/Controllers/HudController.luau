@@ -66,69 +66,92 @@ local toastStack: Frame? = nil
 local tutorialIsOpen = false
 
 function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
-	-- 1. Top Resource Bar
+	-- v3.0.0-rc3.1: Redesigned sunlit pill-chip Top Resource Bar (clean visual hierarchy + phone-safe!)
 	local topBar = Components.MakeGlassPanel({
 		Name = "TopResourceBar",
-		Size = UDim2.fromOffset(620, 56),
+		Size = UDim2.new(0.70, 0, 0, 56),
 		Position = UDim2.new(0.5, 0, 0, 12),
 		AnchorPoint = Vector2.new(0.5, 0),
-		StrokeColor = Theme.Colors.StrokeCyan,
+		StrokeColor = Theme.Colors.StrokeGold,
 		Radius = Theme.Radii.Pill,
+		Transparency = 0.08,
 		Parent = parentGui,
 	})
-	Components.AddPadding(topBar, 16, 6)
+	topBar:SetAttribute("HudVersion", "rc3.1")
+	local topConstraint = Instance.new("UISizeConstraint")
+	topConstraint.MinSize = Vector2.new(320, 50)
+	topConstraint.MaxSize = Vector2.new(668, 58)
+	topConstraint.Parent = topBar
+	Components.AddPadding(topBar, 10, 6)
 
 	local topLayout = Instance.new("UIListLayout")
 	topLayout.FillDirection = Enum.FillDirection.Horizontal
 	topLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 	topLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-	topLayout.Padding = UDim.new(0, 14)
+	topLayout.Padding = UDim.new(0, 8)
 	topLayout.Parent = topBar
 
+	local function makeStatChip(chipName: string, width: number, strokeCol: Color3, bgCol: Color3): Frame
+		local chip = Instance.new("Frame")
+		chip.Name = chipName
+		chip.Size = UDim2.fromOffset(width, 38)
+		chip.BackgroundColor3 = bgCol
+		chip.BackgroundTransparency = 0.28
+		chip.BorderSizePixel = 0
+		Components.AddCorner(chip, Theme.Radii.Pill)
+		Components.AddStroke(chip, strokeCol, 1.5, 0.35)
+		chip.Parent = topBar
+		return chip
+	end
+
+	local energyChip = makeStatChip("EnergyChip", 122, Theme.Colors.AccentGold, Color3.fromRGB(58, 46, 22))
 	energyLbl = Components.MakeLabel({
 		Name = "Energy",
 		Text = "⚡ 0",
-		Size = UDim2.fromOffset(115, 36),
+		Size = UDim2.fromScale(1, 1),
 		Font = Theme.Fonts.Display,
-		TextSize = 20,
+		TextSize = 18,
 		Color = Theme.Colors.AccentGold,
 		AlignX = Enum.TextXAlignment.Center,
-		Parent = topBar,
+		Parent = energyChip,
 	})
+	local shardsChip = makeStatChip("ShardsChip", 96, Theme.Colors.AccentCyan, Color3.fromRGB(22, 48, 68))
 	shardsLbl = Components.MakeLabel({
 		Name = "Shards",
 		Text = "💎 0",
-		Size = UDim2.fromOffset(88, 36),
+		Size = UDim2.fromScale(1, 1),
 		Font = Theme.Fonts.Display,
-		TextSize = 19,
+		TextSize = 17,
 		Color = Theme.Colors.AccentCyan,
 		AlignX = Enum.TextXAlignment.Center,
-		Parent = topBar,
+		Parent = shardsChip,
 	})
+	local incomeChip = makeStatChip("IncomeChip", 92, Theme.Colors.AccentEmerald, Color3.fromRGB(20, 52, 42))
 	incomeLbl = Components.MakeLabel({
 		Name = "Income",
 		Text = "+0/s",
-		Size = UDim2.fromOffset(88, 34),
-		Font = Theme.Fonts.Heading,
-		TextSize = 14,
-		Color = Theme.Colors.AccentEmerald,
-		AlignX = Enum.TextXAlignment.Center,
-		Parent = topBar,
-	})
-	shieldLbl = Components.MakeLabel({
-		Name = "ShieldStatus",
-		Text = "🛡 READY",
-		Size = UDim2.fromOffset(110, 34),
+		Size = UDim2.fromScale(1, 1),
 		Font = Theme.Fonts.Heading,
 		TextSize = 13,
 		Color = Theme.Colors.AccentEmerald,
 		AlignX = Enum.TextXAlignment.Center,
-		Parent = topBar,
+		Parent = incomeChip,
+	})
+	local shieldChip = makeStatChip("ShieldChip", 112, Theme.Colors.AccentCyan, Color3.fromRGB(26, 40, 68))
+	shieldLbl = Components.MakeLabel({
+		Name = "ShieldStatus",
+		Text = "🛡 READY",
+		Size = UDim2.fromScale(1, 1),
+		Font = Theme.Fonts.Heading,
+		TextSize = 12,
+		Color = Theme.Colors.AccentEmerald,
+		AlignX = Enum.TextXAlignment.Center,
+		Parent = shieldChip,
 	})
 	vaultBtn = Components.MakeNeonButton({
 		Name = "CollectVaultBtn",
 		Text = "🏦 VAULT: 0",
-		Size = UDim2.fromOffset(132, 38),
+		Size = UDim2.fromOffset(138, 40),
 		Color = Theme.Colors.AccentEmerald,
 		TextSize = 12,
 		Parent = topBar,
@@ -181,17 +204,21 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = tBtn,
 	})
 
-	-- 2. Interactive Live Tutorial Banner (with direct GUIDE [H] button, progress bar & Skip)
+	-- 2. Interactive Live Tutorial Banner (compact uncluttered pill below top bar with phone constraint)
 	guideBanner = Components.MakeGlassPanel({
 		Name = "OnboardingGuide",
-		Size = UDim2.fromOffset(650, 46),
-		Position = UDim2.new(0.5, 0, 0, 74),
+		Size = UDim2.new(0.62, 0, 0, 42),
+		Position = UDim2.new(0.5, 0, 0, 76),
 		AnchorPoint = Vector2.new(0.5, 0),
 		StrokeColor = Theme.Colors.StrokeGold,
-		Radius = Theme.Radii.Medium,
-		Transparency = 0.10,
+		Radius = Theme.Radii.Pill,
+		Transparency = 0.14,
 		Parent = parentGui,
 	})
+	local guideConstraint = Instance.new("UISizeConstraint")
+	guideConstraint.MinSize = Vector2.new(290, 40)
+	guideConstraint.MaxSize = Vector2.new(580, 44)
+	guideConstraint.Parent = guideBanner
 	guideText = Components.MakeLabel({
 		Name = "GuideStepText",
 		Text = QuestsConfig.TutorialSteps[1].Hint,

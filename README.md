@@ -1,16 +1,17 @@
-# STEAL & SURVIVE 2027 — `v3.0.0-rc3` (`ULTIMATE VISUAL REBUILD`)
+# STEAL & SURVIVE 2027 — `v3.0.0-rc3.1` (`COMPLETE VISUAL PROTOTYPE`)
 
-> **Release Candidate Status:** **Pre-Release (`RC3_VISUAL_REBUILD`)** · **`15 / 23` automatisierte Gates `PASS`** · **`1,201 / 1,201` Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: `CHF 0`**  
-> 🎨 **`v3.0.0-rc3` („Sunlit Rift-Fantasy 2027“):** Kompletter visueller Umbau — **`2,649` sichtbare World-Parts** (`+1,856` neu, `0` 3D-OBB-Overlaps, `0` `Neon`/`ForceField`/`Glass`), **`92` native `workspace.Terrain`-Ops** (Türkis-Ozean, Strände, 4 Biome-Gebirgsketten) + volumetrische `Clouds`, **69 Multi-Puff-Bäume & Riesenpilze**, **3 Satteldach-Gebäude (`WedgePart`)**, **5 Kreaturen-Habitate**, **6 Teiche & 5 Bogenbrücken**, **32 Laternen**, **45 Blumenbeete**, plus **`assets/3d_kit/`** (**24 originale `.glb`+`.obj`+`.mtl` 3D-Meshes**, **20 nahtlose PBR-PNGs** `_ALB/_NOR/_RGH/_MTL`, **7 Keyframe-Clips** & `scripts/blender_export_fbx.py`). Alle **100 Spezies** & `rc2`-Creature-Perf-Fixes erhalten! Siehe **`VISUAL-REBUILD-DESIGN-BIBLE.md`**.  
+> **Release Candidate Status:** **Pre-Release (`RC3_1_VISUAL_PROTOTYPE`)** · **Section-2-Freigabe-Gate aktiv** *(volle 5-Welten-/100-Kreaturen-Expansion `v3.0.0-rc4` bewusst pausiert bis zur echten Studio-Freigabe!)* · **`15 / 23` automatisierte Gates `PASS`** · **`1,211 / 1,211` Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: `CHF 0`**  
+> 🎨 **Neu in `v3.0.0-rc3.1`:** (1) **Modulare Spieler-Basis-Villa** (`Marble`, solide `Plaster`-Wände, `Limestone`-Sockel, Erkerfenster, `WedgePart`-Satteldach-Torhaus, Messing-Kapitelle & warme nicht-Neon Laternen, Pflanzkübel & Bänke, `0` `Glass`/`Neon`/`ForceField`), (2) **Erste 10 Flaggschiff-Kreaturen neu gestaltet** (mehrschichtige Tageslicht-Cartoon-Augen, rosige Wangen, individuelle abgerundete Silhouetten + **10 echte `.glb`+`.obj`+`.mtl` 3D-Exporte** in `assets/3d_kit/creatures/`), (3) **Überarbeitetes Pill-Chip-HUD + aufgeräumte `BillboardGui`-Distanzen & schlankerer Tutorial-Pfeil**, (4) **Komfort-Kamera-Framing** (`FOV = 62`, Zoom `7..38`, `CameraOffset Y = 0.75`, Standard-R6/R15-Avatar 100 % unverzerrt!). Alle `rc3`-Welt-/Terrain-Upgrades (`2,649` Parts, `92` Terrain-Ops), **100 Spezies** & `rc2`-Creature-Perf-Fixes bleiben vollständig erhalten!  
 > ⚠️ **Gates 16–23** (*Studio Visual- & Perf-Test, Multiplayer, Private Publish, Live-DataStore, optionale Testkäufe, Closed Beta & explizite Owner-Freigabe*) stehen auf **`PENDING OWNER VERIFICATION`**.
 
 ---
 
-## Direkter Download (`v3.0.0-rc3` — `ULTIMATE VISUAL REBUILD`)
+## Direkter Download (`v3.0.0-rc3.1` — `COMPLETE VISUAL PROTOTYPE`)
 
-- **Roblox Studio Place (`.rbxlx`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc3/releases/StealAndSurvive2027.rbxlx`
-- **Komplettes SourceKit (`.zip`, inkl. `assets/3d_kit/`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc3/releases/StealAndSurvive2027-SourceKit.zip`
-- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v3.0.0-rc3`
+- **Roblox Studio Place (`.rbxlx`):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc3.1/releases/StealAndSurvive2027.rbxlx`
+- **Komplettes SourceKit (`.zip`, inkl. 34 `.glb`+`.obj` 3D-Assets & 20 PBR-PNGs):** `https://github.com/Nate8645/Nate/raw/v3.0.0-rc3.1/releases/StealAndSurvive2027-SourceKit.zip`
+- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v3.0.0-rc3.1`
+- **Studio-Prüfanleitung (DE):** [`STUDIO-VISUAL-TEST-GUIDE-DE.md`](STUDIO-VISUAL-TEST-GUIDE-DE.md)
 - **Visual Design Bible & 38-Tool-Evaluation:** [`VISUAL-REBUILD-DESIGN-BIBLE.md`](VISUAL-REBUILD-DESIGN-BIBLE.md)
 
 ---

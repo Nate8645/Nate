@@ -51,6 +51,24 @@ local function makePart(
 	return part
 end
 
+local FLAGSHIP_ORDER: { string } = {
+	"volt_pup",
+	"moss_hopper",
+	"pebble_core",
+	"glow_fin",
+	"spark_owl",
+	"frost_mite",
+	"amber_lynx",
+	"vine_drake",
+	"prism_jelly",
+	"prism_fox",
+}
+
+local FLAGSHIP_SET: { [string]: boolean } = {}
+for _, fid in ipairs(FLAGSHIP_ORDER) do
+	FLAGSHIP_SET[fid] = true
+end
+
 local function addEyes(
 	model: Model,
 	headCF: CFrame,
@@ -59,37 +77,188 @@ local function addEyes(
 	size: number,
 	color: Color3
 )
-	makePart(
-		model,
-		"LeftEye",
-		Vector3.new(size, size * 1.15, size * 0.5),
-		headCF * CFrame.new(-spacing, size * 0.1, eyeOffsetZ),
-		color,
-		Enum.Material.Neon,
-		Enum.PartType.Ball
-	)
-	makePart(
-		model,
-		"RightEye",
-		Vector3.new(size, size * 1.15, size * 0.5),
-		headCF * CFrame.new(spacing, size * 0.1, eyeOffsetZ),
-		color,
-		Enum.Material.Neon,
-		Enum.PartType.Ball
-	)
-	local function addCatchlight(xOffset: number)
+	-- v3.0.0-rc3.1: Rich multi-layered expressive cartoon eyes (dark rim socket + vivid iris + deep pupil + twin catchlights!)
+	local darkInk = Color3.fromRGB(18, 24, 42)
+	local pureWhite = Color3.fromRGB(252, 253, 255)
+	for _, entry in ipairs({ { -spacing, "LeftEye", "L" }, { spacing, "RightEye", "R" } }) do
+		local xOff = entry[1] :: number
+		local eyeName = entry[2] :: string
+		local tag = entry[3] :: string
+		-- Soft dark rim socket so eyes stay crisp & expressive under bright daylight!
+		makePart(
+			model,
+			`EyeRim_{tag}`,
+			Vector3.new(size * 1.24, size * 1.38, size * 0.42),
+			headCF * CFrame.new(xOff, size * 0.10, eyeOffsetZ + size * 0.04),
+			darkInk,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball
+		)
+		-- Vivid iris (preserves LeftEye/RightEye names for AnimationController!)
+		makePart(
+			model,
+			eyeName,
+			Vector3.new(size * 0.96, size * 1.10, size * 0.42),
+			headCF * CFrame.new(xOff, size * 0.08, eyeOffsetZ - size * 0.06),
+			color,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball
+		)
+		-- Deep glossy pupil center
+		makePart(
+			model,
+			`EyePupil_{tag}`,
+			Vector3.new(size * 0.54, size * 0.64, size * 0.30),
+			headCF * CFrame.new(xOff, size * 0.09, eyeOffsetZ - size * 0.19),
+			darkInk,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball
+		)
+		-- Primary upper-right sparkle catchlight
 		makePart(
 			model,
 			"EyeGlint",
 			Vector3.new(size * 0.34, size * 0.34, size * 0.16),
-			headCF * CFrame.new(xOffset + size * 0.14, size * 0.28, eyeOffsetZ - size * 0.24),
-			Color3.fromRGB(255, 255, 255),
-			Enum.Material.Neon,
+			headCF * CFrame.new(xOff + size * 0.18, size * 0.30, eyeOffsetZ - size * 0.30),
+			pureWhite,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball
+		)
+		-- Secondary micro catchlight (classic stylized anime/pet appeal!)
+		makePart(
+			model,
+			`EyeSpark_{tag}`,
+			Vector3.new(size * 0.16, size * 0.16, size * 0.12),
+			headCF * CFrame.new(xOff - size * 0.16, -size * 0.08, eyeOffsetZ - size * 0.28),
+			pureWhite,
+			Enum.Material.SmoothPlastic,
 			Enum.PartType.Ball
 		)
 	end
-	addCatchlight(-spacing)
-	addCatchlight(spacing)
+end
+
+--- v3.0.0-rc3.1: Bespoke stylized silhouette & facial redesign for the first 10 flagship creatures!
+--- All added parts are rounded, anchored, massless, non-colliding, and tagged inside `model` so
+--- `AnimationController` BulkMoveTo moves them in one single batched call with zero jitter.
+local function applyFlagshipRedesign(
+	model: Model,
+	speciesId: string,
+	originCF: CFrame,
+	scale: number,
+	primary: Color3,
+	secondary: Color3,
+	accent: Color3
+)
+	if not FLAGSHIP_SET[speciesId] then
+		return
+	end
+	model:SetAttribute("FlagshipRedesign", true)
+	model:SetAttribute("FlagshipVersion", "rc3.1")
+
+	local cream = Color3.fromRGB(248, 242, 224)
+	local blush = Color3.fromRGB(255, 148, 178)
+	local gold = Color3.fromRGB(255, 212, 68)
+	local snow = Color3.fromRGB(244, 250, 255)
+	local darkNose = Color3.fromRGB(24, 30, 48)
+
+	local function ball(name: string, size: Vector3, cf: CFrame, col: Color3, mat: Enum.Material?)
+		makePart(model, name, size * scale, originCF * cf, col, mat or Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+	end
+
+	-- Soft rosy blush cheeks on all 10 flagship species
+	for _, s in ipairs({ -1, 1 }) do
+		local tag = if s > 0 then "R" else "L"
+		ball(`FlagshipBlush_{tag}`, Vector3.new(0.28, 0.16, 0.14), CFrame.new(s * 0.56 * scale, 1.02 * scale, -0.96 * scale), blush, Enum.Material.SmoothPlastic)
+	end
+
+	if speciesId == "volt_pup" then
+		-- Lightning scarf collar + gold bell + rounded cream muzzle + nose + fluffy puff tail + bolt crest
+		ball("FlagshipMuzzle", Vector3.new(0.68, 0.42, 0.48), CFrame.new(0, 0.94 * scale, -1.26 * scale), cream)
+		ball("FlagshipNose", Vector3.new(0.24, 0.15, 0.16), CFrame.new(0, 1.04 * scale, -1.48 * scale), darkNose)
+		ball("FlagshipCollar", Vector3.new(1.38, 0.36, 1.18), CFrame.new(0, 0.64 * scale, -0.58 * scale), accent)
+		ball("FlagshipCollarBell", Vector3.new(0.32, 0.32, 0.32), CFrame.new(0, 0.54 * scale, -1.16 * scale), gold, Enum.Material.Metal)
+		ball("FlagshipTailPuff", Vector3.new(0.86, 0.94, 0.98), CFrame.new(0, 1.18 * scale, 1.56 * scale), accent)
+		ball("FlagshipCrestBolt", Vector3.new(0.28, 0.58, 0.28), CFrame.new(0, 1.98 * scale, -0.82 * scale), gold)
+	elseif speciesId == "moss_hopper" then
+		-- Glossy garden sprout crown + antennae orbs + dewdrop pearl shell spots
+		makePart(model, "FlagshipSproutStem", Vector3.new(0.12, 0.52, 0.12) * scale, originCF * CFrame.new(0, 1.44 * scale, -0.68 * scale), secondary, Enum.Material.LeafyGrass)
+		ball("FlagshipSproutLeafL", Vector3.new(0.46, 0.18, 0.28), CFrame.new(-0.24 * scale, 1.72 * scale, -0.68 * scale) * CFrame.Angles(0, 0, math.rad(-26)), accent, Enum.Material.LeafyGrass)
+		ball("FlagshipSproutLeafR", Vector3.new(0.46, 0.18, 0.28), CFrame.new(0.24 * scale, 1.72 * scale, -0.68 * scale) * CFrame.Angles(0, 0, math.rad(26)), accent, Enum.Material.LeafyGrass)
+		for _, s in ipairs({ -1, 1 }) do
+			local tag = if s > 0 then "R" else "L"
+			ball(`FlagshipDewPearl_{tag}`, Vector3.new(0.34, 0.26, 0.34), CFrame.new(s * 0.58 * scale, 1.24 * scale, 0.22 * scale), accent)
+			ball(`FlagshipAntennaOrb_{tag}`, Vector3.new(0.24, 0.24, 0.24), CFrame.new(s * 0.42 * scale, 1.52 * scale, -1.28 * scale), accent)
+		end
+	elseif speciesId == "pebble_core" then
+		-- Beveled golden geode crystal crown + warm sandstone mittens
+		ball("FlagshipCrownGemC", Vector3.new(0.48, 0.88, 0.48), CFrame.new(0, 1.46 * scale, 0), gold, Enum.Material.Metal)
+		ball("FlagshipCrownGemL", Vector3.new(0.36, 0.64, 0.36), CFrame.new(-0.46 * scale, 1.28 * scale, 0) * CFrame.Angles(0, 0, math.rad(24)), accent, Enum.Material.Metal)
+		ball("FlagshipCrownGemR", Vector3.new(0.36, 0.64, 0.36), CFrame.new(0.46 * scale, 1.28 * scale, 0) * CFrame.Angles(0, 0, math.rad(-24)), accent, Enum.Material.Metal)
+		ball("FlagshipMittenL", Vector3.new(0.54, 0.48, 0.54), CFrame.new(-1.26 * scale, 0.08 * scale, -0.22 * scale), secondary, Enum.Material.Granite)
+		ball("FlagshipMittenR", Vector3.new(0.54, 0.48, 0.54), CFrame.new(1.26 * scale, 0.08 * scale, -0.22 * scale), secondary, Enum.Material.Granite)
+	elseif speciesId == "glow_fin" then
+		-- Koi forehead rose patch + cute silk whiskers + floating pearl bubbles + fan tail lobes
+		ball("FlagshipKoiSpot", Vector3.new(0.68, 0.32, 0.68), CFrame.new(0, 0.94 * scale, -0.45 * scale), accent)
+		ball("FlagshipWhiskerL", Vector3.new(0.58, 0.12, 0.12), CFrame.new(-0.56 * scale, 0.22 * scale, -1.16 * scale), snow)
+		ball("FlagshipWhiskerR", Vector3.new(0.58, 0.12, 0.12), CFrame.new(0.56 * scale, 0.22 * scale, -1.16 * scale), snow)
+		ball("FlagshipBubbleA", Vector3.new(0.30, 0.30, 0.30), CFrame.new(0.48 * scale, 1.56 * scale, -0.24 * scale), Color3.fromRGB(218, 248, 255))
+		ball("FlagshipBubbleB", Vector3.new(0.22, 0.22, 0.22), CFrame.new(-0.38 * scale, 1.74 * scale, 0.08 * scale), Color3.fromRGB(218, 248, 255))
+		ball("FlagshipTailFan", Vector3.new(0.34, 1.15, 1.12), CFrame.new(0, 0.48 * scale, 1.56 * scale), accent)
+	elseif speciesId == "spark_owl" then
+		-- Soft cream chest plumage + storybook golden spectacle rings + curved beak + ear tufts
+		ball("FlagshipChestPlume", Vector3.new(1.18, 1.05, 0.72), CFrame.new(0, 0.44 * scale, -0.58 * scale), cream)
+		ball("FlagshipSpecL", Vector3.new(0.54, 0.54, 0.18), CFrame.new(-0.36 * scale, 1.02 * scale, -0.78 * scale), cream)
+		ball("FlagshipSpecR", Vector3.new(0.54, 0.54, 0.18), CFrame.new(0.36 * scale, 1.02 * scale, -0.78 * scale), cream)
+		ball("FlagshipBeakTip", Vector3.new(0.30, 0.28, 0.46), CFrame.new(0, 0.84 * scale, -1.08 * scale), gold)
+		ball("FlagshipTuftL", Vector3.new(0.34, 0.66, 0.28), CFrame.new(-0.62 * scale, 1.78 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(28)), accent)
+		ball("FlagshipTuftR", Vector3.new(0.34, 0.66, 0.28), CFrame.new(0.62 * scale, 1.78 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(-28)), accent)
+	elseif speciesId == "frost_mite" then
+		-- Plump snow-cap glacier dome + twin oversized mitten claws + icicle crown gems
+		ball("FlagshipSnowCap", Vector3.new(1.56, 0.62, 1.28), CFrame.new(0, 0.86 * scale, 0), snow, Enum.Material.Snow)
+		ball("FlagshipIcicleC", Vector3.new(0.30, 0.74, 0.30), CFrame.new(0, 1.44 * scale, 0), snow, Enum.Material.Ice)
+		ball("FlagshipClawMittenL", Vector3.new(0.76, 0.64, 0.88), CFrame.new(-1.32 * scale, 0.38 * scale, -0.82 * scale), secondary, Enum.Material.Ice)
+		ball("FlagshipClawMittenR", Vector3.new(0.76, 0.64, 0.88), CFrame.new(1.32 * scale, 0.38 * scale, -0.82 * scale), secondary, Enum.Material.Ice)
+		ball("FlagshipClawTipL", Vector3.new(0.38, 0.38, 0.38), CFrame.new(-1.18 * scale, 0.52 * scale, -1.16 * scale), snow)
+		ball("FlagshipClawTipR", Vector3.new(0.38, 0.38, 0.38), CFrame.new(1.18 * scale, 0.52 * scale, -1.16 * scale), snow)
+	elseif speciesId == "amber_lynx" then
+		-- Fluffy sunlit cream mane ruff + forehead golden sun-medallion + muzzle + striped tail plume
+		ball("FlagshipMuzzle", Vector3.new(0.68, 0.42, 0.48), CFrame.new(0, 0.94 * scale, -1.26 * scale), cream)
+		ball("FlagshipNose", Vector3.new(0.24, 0.15, 0.16), CFrame.new(0, 1.04 * scale, -1.48 * scale), darkNose)
+		for k = 0, 5 do
+			local ang = math.rad(k * 60)
+			ball(`FlagshipMane_{k}`, Vector3.new(0.52, 0.52, 0.48), CFrame.new(math.cos(ang) * 0.62 * scale, 0.72 * scale, (-0.52 + math.sin(ang) * 0.44) * scale), cream)
+		end
+		ball("FlagshipSunGem", Vector3.new(0.38, 0.38, 0.18), CFrame.new(0, 1.54 * scale, -1.12 * scale), gold, Enum.Material.Metal)
+		ball("FlagshipTailPlume", Vector3.new(0.92, 0.96, 1.02), CFrame.new(0, 1.24 * scale, 1.62 * scale), accent)
+	elseif speciesId == "vine_drake" then
+		-- Stylized dragon snout + cream belly plates + curved ivory horns + blossom tail tip + leaf inner wings
+		ball("FlagshipSnout", Vector3.new(0.76, 0.48, 0.64), CFrame.new(0, 1.18 * scale, -1.32 * scale), primary)
+		ball("FlagshipBelly", Vector3.new(0.98, 0.88, 0.96), CFrame.new(0, 0.48 * scale, -0.18 * scale), cream)
+		ball("FlagshipHornL", Vector3.new(0.28, 0.74, 0.28), CFrame.new(-0.44 * scale, 1.98 * scale, -0.44 * scale) * CFrame.Angles(math.rad(-28), 0, math.rad(22)), cream)
+		ball("FlagshipHornR", Vector3.new(0.28, 0.74, 0.28), CFrame.new(0.44 * scale, 1.98 * scale, -0.44 * scale) * CFrame.Angles(math.rad(-28), 0, math.rad(-22)), cream)
+		ball("FlagshipLeafWingL", Vector3.new(1.18, 0.18, 0.64), CFrame.new(-1.38 * scale, 1.12 * scale, 0.16 * scale) * CFrame.Angles(0, 0, math.rad(26)), accent, Enum.Material.LeafyGrass)
+		ball("FlagshipLeafWingR", Vector3.new(1.18, 0.18, 0.64), CFrame.new(1.38 * scale, 1.12 * scale, 0.16 * scale) * CFrame.Angles(0, 0, math.rad(-26)), accent, Enum.Material.LeafyGrass)
+		ball("FlagshipTailBloom", Vector3.new(0.62, 0.62, 0.62), CFrame.new(0, 0.96 * scale, 1.88 * scale), blush)
+	elseif speciesId == "prism_jelly" then
+		-- Golden star crown + scalloped pastel bell frill skirt + pearl ribbon tips
+		ball("FlagshipStarCrown", Vector3.new(0.46, 0.46, 0.46), CFrame.new(0, 1.88 * scale, 0), gold, Enum.Material.Metal)
+		for i = 1, 6 do
+			local ang = (i / 6) * math.pi * 2
+			local col = if i % 2 == 0 then accent else secondary
+			ball(`FlagshipFrill_{i}`, Vector3.new(0.56, 0.34, 0.56), CFrame.new(math.cos(ang) * 0.98 * scale, 0.42 * scale, math.sin(ang) * 0.98 * scale), col)
+		end
+	elseif speciesId == "prism_fox" then
+		-- Dazzling triple fanned snow-crystal tails + icy diamond tiara + frosted ruff collar
+		ball("FlagshipMuzzle", Vector3.new(0.68, 0.42, 0.48), CFrame.new(0, 0.94 * scale, -1.26 * scale), snow)
+		ball("FlagshipNose", Vector3.new(0.24, 0.15, 0.16), CFrame.new(0, 1.04 * scale, -1.48 * scale), darkNose)
+		ball("FlagshipTiaraC", Vector3.new(0.32, 0.68, 0.26), CFrame.new(0, 1.98 * scale, -0.78 * scale), snow, Enum.Material.Ice)
+		ball("FlagshipTiaraL", Vector3.new(0.24, 0.48, 0.22), CFrame.new(-0.34 * scale, 1.84 * scale, -0.78 * scale) * CFrame.Angles(0, 0, math.rad(18)), primary, Enum.Material.Ice)
+		ball("FlagshipTiaraR", Vector3.new(0.24, 0.48, 0.22), CFrame.new(0.34 * scale, 1.84 * scale, -0.78 * scale) * CFrame.Angles(0, 0, math.rad(-18)), primary, Enum.Material.Ice)
+		for _, angDeg in ipairs({ -36, 0, 36 }) do
+			local rad = math.rad(angDeg)
+			ball(`FlagshipCrystalTail_{angDeg}`, Vector3.new(0.66, 0.92, 0.84), CFrame.new(math.sin(rad) * 1.02 * scale, 1.24 * scale, (1.18 + math.cos(rad) * 0.54) * scale), snow, Enum.Material.Ice)
+		end
+	end
 end
 
 export type BuildOptions = {
@@ -1488,6 +1657,9 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	light:SetAttribute("BaseBrightness", baseBright)
 	light.Parent = root
 
+	-- v3.0.0-rc3.1: Apply handcrafted rounded flagship redesign to first 10 signature species
+	applyFlagshipRedesign(model, def.Id, originCF, scale, primary, secondary, accent)
+
 	-- Lightweight sparkle emitter (BaseRate stored for client LOW/MEDIUM/HIGH scaling!)
 	local emitter = Instance.new("ParticleEmitter")
 	emitter.Name = "RaritySparkles"
@@ -1506,14 +1678,14 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	emitter.SpreadAngle = Vector2.new(35, 35)
 	emitter.Parent = root
 
-	-- Clean readable BillboardGui overhead tag
+	-- Clean uncluttered BillboardGui overhead tag (v3.0.0-rc3.1: tighter radius reduces distant text soup!)
 	if options.ShowBillboard ~= false then
 		local bb = Instance.new("BillboardGui")
 		bb.Name = "InfoTag"
-		bb.Size = UDim2.fromOffset(190, 58)
+		bb.Size = UDim2.fromOffset(156, 46)
 		bb.StudsOffset = Vector3.new(0, 2.75 * scale, 0)
 		bb.AlwaysOnTop = false
-		bb.MaxDistance = 72
+		bb.MaxDistance = 44
 		bb.Parent = root
 
 		local nameLbl = Instance.new("TextLabel")
@@ -1551,6 +1723,16 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	end
 
 	return model
+end
+
+--- v3.0.0-rc3.1: Returns the ordered list of the first 10 redesigned flagship creature species IDs.
+function CreatureModelBuilder.GetFlagshipSpeciesIds(): { string }
+	return table.clone(FLAGSHIP_ORDER)
+end
+
+--- v3.0.0-rc3.1: Returns true when `speciesId` includes the bespoke rc3.1 flagship redesign.
+function CreatureModelBuilder.IsFlagshipRedesigned(speciesId: string): boolean
+	return FLAGSHIP_SET[speciesId] == true
 end
 
 --- v2.3.0-rc1: Returns the visual archetype definition for a creature species ID.

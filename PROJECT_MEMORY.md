@@ -1,7 +1,7 @@
-# PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-rc3`)
+# PROJECT_MEMORY.md — STEAL & SURVIVE 2027 (`v3.0.0-rc3.1`)
 
 > **Persistentes technisches Projektgedächtnis** für `Nate8645/Nate` · Branch: **`arena/b75b80b7-nate`** · Stand: **`2026-12-04`**  
-> **Aktuelles Ziel:** **`v3.0.0-rc3` (`ULTIMATE VISUAL REBUILD`)** — Sunlit Rift-Fantasy 2027 Welt-Redesign (`2,649` Parts, `92` native `Terrain`-Ops, volumetrische `Clouds`, 69 Bäume, 3 Satteldach-Gebäude, 5 Habitate, 6 Teiche, 5 Brücken) + `assets/3d_kit/` (24 `.glb`+`.obj`+`.mtl` Meshes, 20 PBR-PNGs, 7 Keyframe-Clips, `blender_export_fbx.py`). **Budget `CHF 0`, `auto_publish = false`, `persistent_24_7_daemon = false`.**
+> **Aktuelles Ziel:** **`v3.0.0-rc3.1` (`COMPLETE VISUAL PROTOTYPE`)** — Schließt die 3 offenen Prototyp-Säulen (`BaseService` Villa-Architektur, erste 10 Flaggschiff-Kreaturen + `.glb`/`.obj`-Exporte, Pill-Chip-HUD + Floating-Text-Entrümpelung) plus Komfort-Kamera-Framing (`FOV=62`, Zoom `7..38`, unverzerrter R6/R15-Avatar) ab. **Volle 5-Welten-/100-Kreaturen-Expansion (`v3.0.0-rc4`) bewusst pausiert bis zur echten Roblox-Studio-Freigabe (Section-2-Gate). Budget `CHF 0`, `auto_publish = false`, `persistent_24_7_daemon = false`.**
 
 ---
 

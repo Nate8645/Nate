@@ -101,3 +101,23 @@
 | `thumb_6_ultimate_base_progression_1920x1080.jpg` | `1920x1080` | `221337` | `c4b7a10b670c9644dbab3eb2ea7794dc184fa1e0958eaa6e9ad52119a89bfbc5` |
 | `update_announcement_banner_1920x1080.jpg` | `1920x1080` | `309034` | `702f0dd8fa01a29d3cfd5cfa523f7cf0d94ff8278e32a4e61b626b0fe08fc856` |
 | `vertical_9x16_template_1080x1920.jpg` | `1080x1920` | `215056` | `95a443d5c286f9534bbc8b24ccb0f2ac0357efecd977427e4617bd6fa15b2602` |
+
+---
+
+## `v3.0.0-rc3.1` — First 10 Flagship Stylized Creature 3D Exports (`assets/3d_kit/creatures/`, CC0-1.0 / First-Party)
+
+> **Ehrlicher Status:** Alle 10 Spezies sind **sofort als prozedurale mehrteilige Luau-Modelle in `releases/StealAndSurvive2027.rbxlx` integriert** (`Status: Integrated in .rbxlx — Studio Verification Pending`). Die zugehörigen `.glb`+`.obj`+`.mtl`-Meshes sind **exportiert und bereit für optionalen `Home -> Import 3D`-Import in Roblox Studio** (`Status: Exported — Pending Owner Studio Import`; keine gefälschten `rbxassetid://`-IDs!).
+> **Offline-Kontaktbogen (KEIN Studio-Screenshot!):** `assets/3d_kit/previews/flagship_10_creatures_overview.png` · **Gesamt:** `24,700` Tris, `12,970` Verts.
+
+| # | Spezies-ID | Name | Rarity | Biome | Tris | GLB Bytes | Status (GLB) | Status (Luau `.rbxlx`) |
+|---:|---|---|---|---|---:|---:|---|---|
+| 1 | `volt_pup` | Voltpup | Common | Nexus | 2,664 | `55376` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
+| 2 | `moss_hopper` | Mosshopper | Common | VerdantDome | 2,952 | `61104` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
+| 3 | `pebble_core` | Pebblecore | Common | SolarSpire | 1,596 | `33660` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
+| 4 | `glow_fin` | Glowfin | Uncommon | CryoVault | 2,160 | `44956` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
+| 5 | `spark_owl` | Sparkowl | Uncommon | Nexus | 1,950 | `40776` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
+| 6 | `frost_mite` | Frostmite | Uncommon | CryoVault | 1,860 | `39064` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
+| 7 | `amber_lynx` | Amberlynx | Rare | SolarSpire | 3,056 | `63344` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
+| 8 | `vine_drake` | Vinedrake | Rare | VerdantDome | 2,616 | `54320` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
+| 9 | `prism_jelly` | Prismjelly | Rare | CryoVault | 2,520 | `52436` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |
+| 10 | `prism_fox` | Prismfox | Epic | CryoVault | 3,326 | `68952` | `Exported` (Pending Studio Import) | `Integrated` (Pending Studio Check) |

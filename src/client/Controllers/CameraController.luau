@@ -20,15 +20,63 @@ export type CameraMode = "Default" | "Inspect" | "Evolution" | "BaseShowcase" | 
 
 local MAX_TRANSITION_SEC = 4.0
 
+-- v3.0.0-rc3.1: Comfort-first third-person avatar framing (standard R6/R15 avatars stay 100% undistorted!)
+-- Replaces Roblox's 128..400-stud max zoom & 70-deg wide FOV so avatars read warmly & heroically beside pets/bases.
+local COMFORT_FOV = 62
+local COMFORT_MIN_ZOOM = 7
+local COMFORT_MAX_ZOOM = 38
+local COMFORT_CAMERA_OFFSET = Vector3.new(0, 0.75, 0)
+
 local currentMode: CameraMode = "Default"
 local reducedMotion = false
 local activeToken = 0
-local savedFov = 70
+local savedFov = COMFORT_FOV
 local lastFocusPos: Vector3? = nil
 local restoreCount = 0
 
 local function getCamera(): Camera?
 	return workspace.CurrentCamera
+end
+
+function CameraController.GetComfortFramingConfig(): {
+	FieldOfView: number,
+	MinZoom: number,
+	MaxZoom: number,
+	CameraOffsetY: number,
+}
+	return {
+		FieldOfView = COMFORT_FOV,
+		MinZoom = COMFORT_MIN_ZOOM,
+		MaxZoom = COMFORT_MAX_ZOOM,
+		CameraOffsetY = COMFORT_CAMERA_OFFSET.Y,
+	}
+end
+
+--- Applies comfortable, player-controlled camera framing without distorting standard R6/R15 avatars.
+function CameraController.ApplyComfortFraming(player: Player?)
+	savedFov = COMFORT_FOV
+	local cam = getCamera()
+	if cam then
+		pcall(function()
+			cam.CameraType = Enum.CameraType.Custom
+			cam.FieldOfView = COMFORT_FOV
+		end)
+	end
+	if player then
+		pcall(function()
+			player.CameraMinZoomDistance = COMFORT_MIN_ZOOM
+			player.CameraMaxZoomDistance = COMFORT_MAX_ZOOM
+		end)
+		local char = player.Character
+		if char then
+			local hum = char:FindFirstChildOfClass("Humanoid")
+			if hum then
+				pcall(function()
+					hum.CameraOffset = COMFORT_CAMERA_OFFSET
+				end)
+			end
+		end
+	end
 end
 
 function CameraController.SetReducedMotion(enabled: boolean)

@@ -115,6 +115,29 @@ local function makePart(
 	return p
 end
 
+local function makeWedge(
+	parent: Instance,
+	name: string,
+	size: Vector3,
+	cf: CFrame,
+	color: Color3,
+	material: Enum.Material?
+): WedgePart
+	local w = Instance.new("WedgePart")
+	w.Name = name
+	w.Size = size
+	w.CFrame = cf
+	w.Color = color
+	w.Material = material or Enum.Material.Slate
+	w.Anchored = true
+	w.CanCollide = false
+	w.CastShadow = true
+	w.TopSurface = Enum.SurfaceType.Smooth
+	w.BottomSurface = Enum.SurfaceType.Smooth
+	w.Parent = parent
+	return w
+end
+
 local function listContains(arr: { string }, target: string): boolean
 	for _, v in ipairs(arr) do
 		if v == target then
@@ -446,6 +469,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 	model.Name = `Base_Plot{rt.PlotIndex}_{ownerUserId}`
 	model:SetAttribute("OwnerUserId", ownerUserId)
 	model:SetAttribute("PlotIndex", rt.PlotIndex)
+	model:SetAttribute("ArchitectureStyle", "VillaPrototype_rc3.1")
 	-- Keep assigned player base geometry persistent even if a creator re-enables Workspace.StreamingEnabled
 	pcall(function()
 		(model :: any).ModelStreamingMode = Enum.ModelStreamingMode.Persistent
@@ -454,6 +478,15 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		model.Parent = basesFolder
 	end
 	rt.Model = model
+
+	-- v3.0.0-rc3.1: Warm sunlit sanctuary palette accents (harmonizes with owner's equipped BaseTheme!)
+	local roofSlateCol = Color3.fromRGB(48, 86, 126)
+	local brassGoldCol = Color3.fromRGB(228, 184, 78)
+	local warmWoodCol = Color3.fromRGB(168, 118, 72)
+	local wainscotCol = Color3.fromRGB(224, 216, 200)
+	local lanternGlobeCol = Color3.fromRGB(255, 236, 178)
+	local foliageCol = Color3.fromRGB(68, 168, 92)
+	local blossomCol = Color3.fromRGB(252, 152, 184)
 
 	-- Build floors resting cleanly ON TOP of PlotPad (anchorY=0.50 -> FloorSlab_1 spans world [0.50, 1.50]!)
 	for f = 1, numFloors do
@@ -468,7 +501,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			Vector3.new(w, 1.0, d),
 			anchorCF * CFrame.new(0, fy + 0.5, 0),
 			floorCol,
-			Enum.Material.SmoothPlastic,
+			Enum.Material.Marble,
 			true,
 			0,
 			Enum.PartType.Block,
@@ -524,23 +557,57 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			false
 		)
 
-		-- Corner futuristic columns resting cleanly ON TOP of FloorSlab_f (bottom = slabTop)
+		-- Corner carved marble columns resting cleanly ON TOP of FloorSlab_f (bottom = slabTop)
 		local pillarH = Constants.FLOOR_HEIGHT * 0.72
 		for _, sx in ipairs({ -1, 1 }) do
 			for _, sz in ipairs({ -1, 1 }) do
+				local px = sx * (w * 0.5 - 1.4)
+				local pz = sz * (d * 0.5 - 1.4)
 				makePart(
 					model,
 					`Pillar_{f}_{sx}_{sz}`,
 					Vector3.new(2.4, pillarH, 2.4),
-					anchorCF
-						* CFrame.new(
-							sx * (w * 0.5 - 1.4),
-							slabTop + pillarH * 0.5,
-							sz * (d * 0.5 - 1.4)
-						),
+					anchorCF * CFrame.new(px, slabTop + pillarH * 0.5, pz),
 					wallCol,
-					Enum.Material.Metal
+					Enum.Material.Marble
 				)
+				-- v3.0.0-rc3.1: Sculpted brass capital + warm frosted lantern finial resting strictly atop column
+				local capY = slabTop + pillarH + 0.26
+				makePart(
+					model,
+					`BasePillarCap_{f}_{sx}_{sz}`,
+					Vector3.new(3.0, 0.52, 3.0),
+					anchorCF * CFrame.new(px, capY, pz),
+					brassGoldCol,
+					Enum.Material.Metal,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+				if f == numFloors then
+					local globe = makePart(
+						model,
+						`BasePillarLantern_{f}_{sx}_{sz}`,
+						Vector3.new(1.5, 1.5, 1.5),
+						anchorCF * CFrame.new(px, capY + 0.26 + 0.75, pz),
+						lanternGlobeCol,
+						Enum.Material.SmoothPlastic,
+						false,
+						0,
+						Enum.PartType.Ball,
+						false
+					)
+					-- Subtle warm non-neon glow on front entry columns
+					if sz < 0 then
+						local pl = Instance.new("PointLight")
+						pl.Color = Color3.fromRGB(255, 224, 158)
+						pl.Brightness = 0.65
+						pl.Range = 18
+						pl.Shadows = false
+						pl.Parent = globe
+					end
+				end
 				makePart(
 					model,
 					`PillarGlow_{f}_{sx}_{sz}`,
@@ -561,27 +628,69 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			end
 		end
 
-		-- Back accent wall resting cleanly on slabTop, strictly between corner pillars
+		-- Solid warm sanctuary back wall (Plaster villa masonry + carved Limestone wainscot + sloped roof awning!)
 		makePart(
 			model,
 			`BackWall_{f}`,
 			Vector3.new(w - 5.6, 6.8, 1.2),
 			anchorCF * CFrame.new(0, slabTop + 3.4, d * 0.5 - 1.0),
 			wallCol,
-			translucentMat(),
+			Enum.Material.Plaster,
 			true,
-			0.30,
+			0,
+			Enum.PartType.Block,
+			true
+		)
+		-- Exterior & interior limestone wainscot band strictly against BackWall_f face (no overlap!)
+		makePart(
+			model,
+			`BackWallPlinth_{f}`,
+			Vector3.new(w - 6.0, 1.55, 0.28),
+			anchorCF * CFrame.new(0, slabTop + 0.775, d * 0.5 - 1.74),
+			wainscotCol,
+			Enum.Material.Limestone,
+			false,
+			0,
 			Enum.PartType.Block,
 			false
 		)
+		-- Decorative framed bay windows (recessed sky-tinted panels, SmoothPlastic — zero Neon/Glass!)
+		for _, wx in ipairs({ -11.5, 0, 11.5 }) do
+			if math.abs(wx) + 3.2 < (w - 6.0) * 0.5 then
+				makePart(
+					model,
+					`BackWindowFrame_{f}_{wx}`,
+					Vector3.new(4.8, 2.8, 0.20),
+					anchorCF * CFrame.new(wx, slabTop + 4.2, d * 0.5 - 1.70),
+					warmWoodCol,
+					Enum.Material.WoodPlanks,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+				makePart(
+					model,
+					`BackWindowPane_{f}_{wx}`,
+					Vector3.new(4.1, 2.1, 0.12),
+					anchorCF * CFrame.new(wx, slabTop + 4.2, d * 0.5 - 1.86),
+					Color3.fromRGB(162, 218, 246),
+					Enum.Material.SmoothPlastic,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+			end
+		end
 		-- v2.1.0-rc1: Sleek architectural cornice cap resting strictly on top of BackWall_f
 		makePart(
 			model,
 			`BackWallCap_{f}`,
 			Vector3.new(w - 5.6, 0.42, 1.45),
 			anchorCF * CFrame.new(0, slabTop + 6.8 + 0.21, d * 0.5 - 1.0),
-			neonCol,
-			accentMat(),
+			brassGoldCol,
+			Enum.Material.Metal,
 			false,
 			0,
 			Enum.PartType.Block,
@@ -651,27 +760,27 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			end
 		end
 
-		-- Side translucent walls for floor 1 (strictly between corner pillars, resting on slabTop)
+		-- Side solid sanctuary garden walls for floor 1 (low-mid waist wall so interiors stay bright & inviting!)
 		if f == 1 then
 			makePart(
 				model,
 				"SideWallL",
-				Vector3.new(1.2, 6.2, d - 6.0),
-				anchorCF * CFrame.new(-w * 0.5 + 0.8, slabTop + 3.1, 0),
+				Vector3.new(1.2, 4.4, d - 6.0),
+				anchorCF * CFrame.new(-w * 0.5 + 0.8, slabTop + 2.2, 0),
 				wallCol,
-				translucentMat(),
+				Enum.Material.Plaster,
 				true,
-				0.42,
+				0,
 				Enum.PartType.Block,
-				false
+				true
 			)
 			makePart(
 				model,
 				"SideWallCapL",
-				Vector3.new(1.45, 0.42, d - 6.0),
-				anchorCF * CFrame.new(-w * 0.5 + 0.8, slabTop + 6.2 + 0.21, 0),
-				neon2Col,
-				accentMat(),
+				Vector3.new(1.55, 0.42, d - 6.0),
+				anchorCF * CFrame.new(-w * 0.5 + 0.8, slabTop + 4.4 + 0.21, 0),
+				wainscotCol,
+				Enum.Material.Limestone,
 				false,
 				0,
 				Enum.PartType.Block,
@@ -680,22 +789,139 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			makePart(
 				model,
 				"SideWallR",
-				Vector3.new(1.2, 6.2, d - 6.0),
-				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 3.1, 0),
+				Vector3.new(1.2, 4.4, d - 6.0),
+				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 2.2, 0),
 				wallCol,
-				translucentMat(),
+				Enum.Material.Plaster,
 				true,
-				0.42,
+				0,
 				Enum.PartType.Block,
-				false
+				true
 			)
 			makePart(
 				model,
 				"SideWallCapR",
-				Vector3.new(1.45, 0.42, d - 6.0),
-				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 6.2 + 0.21, 0),
-				neon2Col,
-				accentMat(),
+				Vector3.new(1.55, 0.42, d - 6.0),
+				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 4.4 + 0.21, 0),
+				wainscotCol,
+				Enum.Material.Limestone,
+				false,
+				0,
+				Enum.PartType.Block,
+				false
+			)
+			-- Decorative brass balcony fence rail resting cleanly atop side wall caps
+			for _, side in ipairs({ -1, 1 }) do
+				local tag = if side > 0 then "R" else "L"
+				local sx = side * (w * 0.5 - 0.8)
+				for _, pz in ipairs({ -13, 0, 13 }) do
+					makePart(
+						model,
+						`SideWallPost_{tag}_{pz}`,
+						Vector3.new(0.65, 1.4, 0.65),
+						anchorCF * CFrame.new(sx, slabTop + 4.82 + 0.70, pz),
+						brassGoldCol,
+						Enum.Material.Metal,
+						false,
+						0,
+						Enum.PartType.Block,
+						false
+					)
+					makePart(
+						model,
+						`SideWallOrb_{tag}_{pz}`,
+						Vector3.new(0.95, 0.95, 0.95),
+						anchorCF * CFrame.new(sx, slabTop + 4.82 + 1.4 + 0.475, pz),
+						if pz == 0 then blossomCol else lanternGlobeCol,
+						Enum.Material.SmoothPlastic,
+						false,
+						0,
+						Enum.PartType.Ball,
+						false
+					)
+				end
+			end
+			-- Cozy wooden courtyard benches along front-interior perimeter (clear of decorSpots ±19,-18 & pedestals!)
+			for _, side in ipairs({ -1, 1 }) do
+				local tag = if side > 0 then "R" else "L"
+				local bx = side * (w * 0.5 - 3.6)
+				local bz = 2.0
+				makePart(
+					model,
+					`VillaBenchSeat_{tag}`,
+					Vector3.new(1.8, 0.45, 5.2),
+					anchorCF * CFrame.new(bx, slabTop + 1.225, bz),
+					warmWoodCol,
+					Enum.Material.WoodPlanks,
+					true,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+				for _, lz in ipairs({ -1.8, 1.8 }) do
+					makePart(
+						model,
+						`VillaBenchLeg_{tag}_{lz}`,
+						Vector3.new(1.5, 1.0, 0.45),
+						anchorCF * CFrame.new(bx, slabTop + 0.50, bz + lz),
+						Color3.fromRGB(64, 72, 86),
+						Enum.Material.Metal,
+						false,
+						0,
+						Enum.PartType.Block,
+						false
+					)
+				end
+			end
+			-- Sculpted sanctuary planters flanking entrance arch (strictly outside GateFrame ±7.2 & clear of VisitorBell +10.5!)
+			for _, px in ipairs({ -12.8, 14.4 }) do
+				local tag = if px > 0 then "R" else "L"
+				local pz = -d * 0.5 + 1.8
+				makePart(
+					model,
+					`GatePlanterBox_{tag}`,
+					Vector3.new(3.2, 1.6, 2.8),
+					anchorCF * CFrame.new(px, slabTop + 0.80, pz),
+					wainscotCol,
+					Enum.Material.Limestone,
+					true,
+					0,
+					Enum.PartType.Block,
+					true
+				)
+				makePart(
+					model,
+					`GatePlanterBush_{tag}`,
+					Vector3.new(3.0, 2.4, 2.8),
+					anchorCF * CFrame.new(px, slabTop + 1.60 + 1.15, pz),
+					foliageCol,
+					Enum.Material.LeafyGrass,
+					false,
+					0,
+					Enum.PartType.Ball,
+					false
+				)
+				makePart(
+					model,
+					`GatePlanterBloom_{tag}`,
+					Vector3.new(1.0, 1.0, 1.0),
+					anchorCF * CFrame.new(px, slabTop + 4.10, pz),
+					blossomCol,
+					Enum.Material.SmoothPlastic,
+					false,
+					0,
+					Enum.PartType.Ball,
+					false
+				)
+			end
+			-- Welcoming marble walkway runner stepping stones between gate & deposit pad (strictly non-overlapping, Y=1.0..1.16)
+			makePart(
+				model,
+				"PorchWelcomeStep",
+				Vector3.new(11.6, 0.18, 2.2),
+				anchorCF * CFrame.new(0, slabTop + 0.09, -d * 0.5 + 4.2),
+				wainscotCol,
+				Enum.Material.Limestone,
 				false,
 				0,
 				Enum.PartType.Block,
@@ -738,7 +964,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		Vector3.new(2.2, 11.0, 2.2),
 		anchorCF * CFrame.new(-7.2, 6.5, gateZ),
 		wallCol,
-		Enum.Material.Metal
+		Enum.Material.Marble
 	)
 	makePart(
 		model,
@@ -746,7 +972,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		Vector3.new(2.2, 11.0, 2.2),
 		anchorCF * CFrame.new(7.2, 6.5, gateZ),
 		wallCol,
-		Enum.Material.Metal
+		Enum.Material.Marble
 	)
 	makePart(
 		model,
@@ -754,7 +980,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		Vector3.new(17.5, 2.2, 2.4),
 		anchorCF * CFrame.new(0, 13.1, gateZ),
 		wallCol,
-		Enum.Material.Metal
+		Enum.Material.Marble
 	)
 	makePart(
 		model,
@@ -766,6 +992,48 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		false,
 		0,
 		Enum.PartType.Block,
+		false
+	)
+	-- v3.0.0-rc3.1: Sloped pitched-roof villa gatehouse gable resting strictly atop GateTopBar (Y = 14.20)!
+	-- Sized cleanly below optional Decor_star_arch_Arch (world Y >= 16.75) for zero 3D OBB overlap.
+	makeWedge(
+		model,
+		"GateGableFront",
+		Vector3.new(19.2, 1.70, 1.40),
+		anchorCF * CFrame.new(0, 14.20 + 0.85, gateZ - 0.70),
+		roofSlateCol,
+		Enum.Material.Slate
+	)
+	makeWedge(
+		model,
+		"GateGableBack",
+		Vector3.new(19.2, 1.70, 1.40),
+		anchorCF * CFrame.new(0, 14.20 + 0.85, gateZ + 0.70) * CFrame.Angles(0, math.pi, 0),
+		roofSlateCol,
+		Enum.Material.Slate
+	)
+	makePart(
+		model,
+		"GateRidgeBeam",
+		Vector3.new(19.6, 0.22, 0.45),
+		anchorCF * CFrame.new(0, 15.90 + 0.11, gateZ),
+		brassGoldCol,
+		Enum.Material.Metal,
+		false,
+		0,
+		Enum.PartType.Block,
+		false
+	)
+	makePart(
+		model,
+		"GateCrestFinial",
+		Vector3.new(1.3, 1.3, 1.3),
+		anchorCF * CFrame.new(0, 16.12 + 0.65, gateZ),
+		brassGoldCol,
+		Enum.Material.Metal,
+		false,
+		0,
+		Enum.PartType.Ball,
 		false
 	)
 
@@ -848,20 +1116,20 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		end
 	end)
 
-	-- Owner Nameplate & Status Sign above Gate
+	-- Owner Nameplate & Status Sign floating cleanly above pitched gatehouse finial (zero Glass, decluttered radius!)
 	local signBoard = makePart(
 		model,
 		"OwnerSign",
 		Vector3.new(15, 4.2, 0.5),
-		anchorCF * CFrame.new(0, 16.5, gateZ),
+		anchorCF * CFrame.new(0, 19.2, gateZ),
 		floorCol,
-		Enum.Material.Glass,
+		Enum.Material.SmoothPlastic,
 		false,
 		1
 	)
 	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromOffset(250, 62)
-	bb.MaxDistance = 140
+	bb.Size = UDim2.fromOffset(200, 48)
+	bb.MaxDistance = 64
 	bb.Parent = signBoard
 
 	local nameLbl = Instance.new("TextLabel")
@@ -930,9 +1198,9 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 	)
 
 	local vbb = Instance.new("BillboardGui")
-	vbb.Size = UDim2.fromOffset(220, 42)
+	vbb.Size = UDim2.fromOffset(180, 34)
 	vbb.StudsOffset = Vector3.new(0, 6.2, 0)
-	vbb.MaxDistance = 85
+	vbb.MaxDistance = 48
 	vbb.Parent = vaultGlass
 	local vlbl = Instance.new("TextLabel")
 	vlbl.BackgroundTransparency = 1

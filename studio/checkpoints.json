@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "STEAL & SURVIVE 2027",
   "branch": "arena/b75b80b7-nate",
-  "current_checkpoint": "v3.0.0-rc3",
+  "current_checkpoint": "v3.0.0-rc3.1",
   "checkpoints": [
     {
       "tag": "v0.9.0-rc1",
@@ -108,9 +108,17 @@
     {
       "tag": "v3.0.0-rc3",
       "phase": 11,
+      "status": "PUBLISHED_TAG",
+      "studio_verified": false,
+      "commit": "30045b7",
+      "note": "Ultimate Visual Rebuild: Sunlit Rift-Fantasy 2027 palette, 92 native Terrain ocean/beach/4-mountain-range ops, volumetric Clouds, +1,856 stylized parts, 24 modular GLB+OBJ 3D assets + 20 seamless PBR PNGs + Blender export script, 1,201 tests PASS"
+    },
+    {
+      "tag": "v3.0.0-rc3.1",
+      "phase": 11,
       "status": "ACTIVE_CANDIDATE",
       "studio_verified": false,
-      "note": "Ultimate Visual Rebuild: Sunlit Rift-Fantasy 2027 palette, 92 native Terrain ocean/beach/4-mountain-range ops, volumetric Clouds, +1,856 stylized parts (69 multi-puff trees/toadstools, 3 WedgePart buildings, 5 creature habitats, 6 ponds, 5 arched bridges, 32 streetlamps, 45 flowerbeds, WelcomeEntryPergola), 24 modular GLB+OBJ 3D assets + 20 seamless PBR PNGs + Blender export script, 1,201 tests PASS"
+      "note": "Complete Visual Prototype (Section 2 Approval Gate — holding full 5-world/100-creature v3.0.0-rc4 pending owner Studio approval): Modular Sunlit Sanctuary Villa player base (Marble/Plaster/Limestone, WedgePart pitched gatehouse roof, bay windows, planters, benches, brass capitals & warm non-neon lanterns), first 10 redesigned flagship creatures (layered daylight-crisp cartoon eyes + bespoke rounded silhouettes + 10 exported GLB/OBJ/MTL 3D meshes), redesigned pill-chip HUD + button gloss + decluttered BillboardGui distances + sleek tutorial dart/beam, comfort third-person camera framing (FOV=62, zoom 7..38, CameraOffset Y=0.75, zero R6/R15 avatar distortion)"
     }
   ]
 }

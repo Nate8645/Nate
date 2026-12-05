@@ -35,7 +35,7 @@ def cmd_validate() -> int:
 
     with open(OPS_STATE, "r", encoding="utf-8") as f:
         ops = json.load(f)
-    assert ops["version"] == "3.0.0-rc3"
+    assert ops["version"] == "3.0.0-rc3.1"
     assert ops["authorized_budget_chf"] == 0, "Budget MUST remain CHF 0!"
     assert ops["auto_publish_enabled"] is False, "Auto-publish MUST remain disabled!"
     assert ops["autonomous_24_7_daemon"] is False, "Do not claim false 24/7 daemon!"

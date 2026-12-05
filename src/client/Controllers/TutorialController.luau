@@ -327,9 +327,10 @@ local function ensure3DGuide()
 		return p
 	end
 
-	arrowShaft = mkChevronPart("ArrowShaft", Vector3.new(0.45, 0.24, 1.85))
-	arrowWingL = mkChevronPart("ArrowWingL", Vector3.new(0.40, 0.24, 1.25))
-	arrowWingR = mkChevronPart("ArrowWingR", Vector3.new(0.40, 0.24, 1.25))
+	-- v3.0.0-rc3.1: Sleek, tasteful guide compass dart (~40% slimmer so it never dominates the avatar!)
+	arrowShaft = mkChevronPart("ArrowShaft", Vector3.new(0.26, 0.15, 1.05))
+	arrowWingL = mkChevronPart("ArrowWingL", Vector3.new(0.24, 0.15, 0.72))
+	arrowWingR = mkChevronPart("ArrowWingR", Vector3.new(0.24, 0.15, 0.72))
 
 	local att0 = Instance.new("Attachment")
 	att0.Name = "ArrowAtt"
@@ -355,8 +356,8 @@ local function ensure3DGuide()
 	beam.Name = "TutorialWaypointBeam"
 	beam.Attachment0 = att0
 	beam.Attachment1 = att1
-	beam.Width0 = 0.28
-	beam.Width1 = 0.55
+	beam.Width0 = 0.12
+	beam.Width1 = 0.20
 	beam.FaceCamera = true
 	beam.LightEmission = 0
 	beam.Segments = 8

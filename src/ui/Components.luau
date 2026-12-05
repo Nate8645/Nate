@@ -68,10 +68,23 @@ function Components.MakeGlassPanel(props: {
 	local grad = Instance.new("UIGradient")
 	grad.Rotation = 90
 	grad.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.fromRGB(28, 38, 74)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(12, 16, 32)),
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(36, 52, 88)),
+		ColorSequenceKeypoint.new(0.45, Color3.fromRGB(22, 34, 62)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 22, 42)),
 	})
 	grad.Parent = frame
+
+	-- v3.0.0-rc3.1: Subtle top specular rim sheen for luminous stylized UI polish
+	local sheen = Instance.new("Frame")
+	sheen.Name = "TopSheen"
+	sheen.Size = UDim2.new(0.86, 0, 0, 2)
+	sheen.Position = UDim2.new(0.5, 0, 0, 1)
+	sheen.AnchorPoint = Vector2.new(0.5, 0)
+	sheen.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	sheen.BackgroundTransparency = 0.72
+	sheen.BorderSizePixel = 0
+	sheen.ZIndex = 1
+	sheen.Parent = frame
 
 	if props.Parent then
 		frame.Parent = props.Parent
@@ -107,15 +120,28 @@ function Components.MakeNeonButton(props: {
 	btn.TextWrapped = true
 
 	Components.AddCorner(btn, Theme.Radii.Medium)
-	Components.AddStroke(btn, Color3.fromRGB(255, 255, 255), 1.5, 0.6)
+	Components.AddStroke(btn, Color3.fromRGB(255, 255, 255), 1.8, 0.52)
 
 	local grad = Instance.new("UIGradient")
 	grad.Rotation = 90
 	grad.Color = ColorSequence.new({
 		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(198, 212, 232)),
+		ColorSequenceKeypoint.new(0.55, Color3.fromRGB(238, 244, 252)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(184, 202, 226)),
 	})
 	grad.Parent = btn
+
+	-- v3.0.0-rc3.1: Tactile toy-like top gloss strip (Adopt Me / Pet Sim 99 button readability!)
+	local gloss = Instance.new("Frame")
+	gloss.Name = "BtnGloss"
+	gloss.Size = UDim2.new(0.84, 0, 0, 3)
+	gloss.Position = UDim2.new(0.5, 0, 0, 2)
+	gloss.AnchorPoint = Vector2.new(0.5, 0)
+	gloss.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	gloss.BackgroundTransparency = 0.62
+	gloss.BorderSizePixel = 0
+	gloss.Parent = btn
+	Components.AddCorner(gloss, Theme.Radii.Pill)
 
 	local baseSize = props.Size
 	local hoverInfo = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)

@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Workspace" referent="RBX00000001441B116B">
+	<Item class="Workspace" referent="RBX0000000102AD9371">
 		<Properties>
 			<string name="Name">Workspace</string>
 			<bool name="FilteringEnabled">true</bool>
@@ -11,12 +11,12 @@
 			<int name="StreamingTargetRadius">512</int>
 			<float name="FallenPartsDestroyHeight">-250</float>
 		</Properties>
-		<Item class="Model" referent="RBX0000000266EEE3C0">
+		<Item class="Model" referent="RBX000000024BBCF179">
 			<Properties>
 				<string name="Name">SS27_StarterSafeZone</string>
 				<token name="ModelStreamingMode">2</token>
 			</Properties>
-			<Item class="Part" referent="RBX00000003A5504B42">
+			<Item class="Part" referent="RBX00000003571B0068">
 				<Properties>
 					<string name="Name">StarterSafeFloor</string>
 					<bool name="Anchored">true</bool>
@@ -53,7 +53,7 @@
 					</CoordinateFrame>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBX000000041943BDE3">
+			<Item class="SpawnLocation" referent="RBX000000048F56EB02">
 				<Properties>
 					<string name="Name">StarterSpawnLocation</string>
 					<bool name="Anchored">true</bool>
@@ -94,23 +94,23 @@
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ReplicatedStorage" referent="RBX000000052A4CD319">
+	<Item class="ReplicatedStorage" referent="RBX00000005FD020EEA">
 		<Properties>
 			<string name="Name">ReplicatedStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX000000067AB50E41">
+		<Item class="Folder" referent="RBX000000060DF41AED">
 			<Properties>
 				<string name="Name">Shared</string>
 			</Properties>
-			<Item class="Folder" referent="RBX00000007629D0ADB">
+			<Item class="Folder" referent="RBX00000007E9A78D57">
 				<Properties>
 					<string name="Name">Config</string>
 				</Properties>
-				<Item class="Folder" referent="RBX000000087972626D">
+				<Item class="Folder" referent="RBX00000008722C660D">
 					<Properties>
 						<string name="Name">CreaturePacks</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX00000009E8B707E8">
+					<Item class="ModuleScript" referent="RBX00000009E0AE8EFF">
 						<Properties>
 							<string name="Name">Pack02_Realms</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -458,7 +458,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000A3D924E96">
+					<Item class="ModuleScript" referent="RBX0000000A50385223">
 						<Properties>
 							<string name="Name">Pack03_Cosmos</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -810,7 +810,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000B70D7697E">
+					<Item class="ModuleScript" referent="RBX0000000B0E045812">
 						<Properties>
 							<string name="Name">Pack04_WavesAndSkies</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1168,7 +1168,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000C8F093AF5">
+					<Item class="ModuleScript" referent="RBX0000000CBC2D3D4F">
 						<Properties>
 							<string name="Name">Pack05_CyberAndRuins</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1547,7 +1547,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000D4A0427C3">
+					<Item class="ModuleScript" referent="RBX0000000DE2CFC5E1">
 						<Properties>
 							<string name="Name">Pack06_LunarAndVoid</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1928,7 +1928,7 @@ return PACK
 						</Properties>
 					</Item>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000EFAE24FCC">
+				<Item class="ModuleScript" referent="RBX0000000E03E96C4C">
 					<Properties>
 						<string name="Name">ArtPalette</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2309,7 +2309,7 @@ return table.freeze(ArtPalette)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000F38D188DD">
+				<Item class="ModuleScript" referent="RBX0000000F8E7FEC36">
 					<Properties>
 						<string name="Name">AudioConfig</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2667,7 +2667,7 @@ return table.freeze(SOUNDS)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000010FA65D392">
+				<Item class="ModuleScript" referent="RBX00000010FC7CE5D4">
 					<Properties>
 						<string name="Name">CosmeticsCatalog</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2827,7 +2827,7 @@ return table.freeze(CosmeticsCatalog)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000011B10FDFB4">
+				<Item class="ModuleScript" referent="RBX0000001148C23509">
 					<Properties>
 						<string name="Name">Crafting</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3116,7 +3116,7 @@ return table.freeze(Crafting)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000125E69AD1E">
+				<Item class="ModuleScript" referent="RBX00000012D473F4CC">
 					<Properties>
 						<string name="Name">Creatures</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3678,7 +3678,7 @@ return Creatures
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001396FD7AE8">
+				<Item class="ModuleScript" referent="RBX000000131737A9DA">
 					<Properties>
 						<string name="Name">Events</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4283,7 +4283,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000014C61D43E6">
+				<Item class="ModuleScript" referent="RBX0000001438BF7893">
 					<Properties>
 						<string name="Name">GrowthExperiments</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4489,7 +4489,7 @@ return table.freeze(GrowthExperiments)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000015472D3200">
+				<Item class="ModuleScript" referent="RBX0000001580354784">
 					<Properties>
 						<string name="Name">Localization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5111,7 +5111,7 @@ return table.freeze(Localization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000016BD99A697">
+				<Item class="ModuleScript" referent="RBX00000016439D6B61">
 					<Properties>
 						<string name="Name">Monetization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5623,7 +5623,7 @@ return table.freeze(Monetization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000175F550643">
+				<Item class="ModuleScript" referent="RBX0000001703C3E2AB">
 					<Properties>
 						<string name="Name">Quests</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6029,7 +6029,7 @@ return table.freeze(Quests)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001809CEBB7B">
+				<Item class="ModuleScript" referent="RBX00000018D740F75D">
 					<Properties>
 						<string name="Name">Rarities</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6279,7 +6279,7 @@ return table.freeze(Rarities)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000195B61CC02">
+				<Item class="ModuleScript" referent="RBX0000001943B351F6">
 					<Properties>
 						<string name="Name">RetentionGoals</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6414,7 +6414,7 @@ return table.freeze(RetentionGoals)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001ACE0C827C">
+				<Item class="ModuleScript" referent="RBX0000001AE43BEA45">
 					<Properties>
 						<string name="Name">Seasons</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6521,7 +6521,7 @@ return table.freeze(Seasons)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001BAE93D014">
+				<Item class="ModuleScript" referent="RBX0000001BE879F473">
 					<Properties>
 						<string name="Name">TutorialData</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7289,7 +7289,7 @@ return table.freeze(TutorialData)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001C39115348">
+				<Item class="ModuleScript" referent="RBX0000001C156C8BE3">
 					<Properties>
 						<string name="Name">Upgrades</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7758,7 +7758,7 @@ return table.freeze(Upgrades)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001D8CA40F84">
+				<Item class="ModuleScript" referent="RBX0000001DB9E85C4C">
 					<Properties>
 						<string name="Name">Worlds</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8167,11 +8167,11 @@ return table.freeze(Worlds)
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001ECA306C72">
+			<Item class="Folder" referent="RBX0000001E29DDAD95">
 				<Properties>
 					<string name="Name">Net</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001F6ED27C84">
+				<Item class="ModuleScript" referent="RBX0000001F3E396B37">
 					<Properties>
 						<string name="Name">Remotes</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8304,11 +8304,11 @@ return Remotes
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX00000020232D3BB4">
+			<Item class="Folder" referent="RBX00000020A090475E">
 				<Properties>
 					<string name="Name">Procedural</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000002104710D74">
+				<Item class="ModuleScript" referent="RBX00000021258A3D11">
 					<Properties>
 						<string name="Name">CreatureModelBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8364,6 +8364,24 @@ local function makePart(
 	return part
 end
 
+local FLAGSHIP_ORDER: { string } = {
+	"volt_pup",
+	"moss_hopper",
+	"pebble_core",
+	"glow_fin",
+	"spark_owl",
+	"frost_mite",
+	"amber_lynx",
+	"vine_drake",
+	"prism_jelly",
+	"prism_fox",
+}
+
+local FLAGSHIP_SET: { [string]: boolean } = {}
+for _, fid in ipairs(FLAGSHIP_ORDER) do
+	FLAGSHIP_SET[fid] = true
+end
+
 local function addEyes(
 	model: Model,
 	headCF: CFrame,
@@ -8372,37 +8390,188 @@ local function addEyes(
 	size: number,
 	color: Color3
 )
-	makePart(
-		model,
-		"LeftEye",
-		Vector3.new(size, size * 1.15, size * 0.5),
-		headCF * CFrame.new(-spacing, size * 0.1, eyeOffsetZ),
-		color,
-		Enum.Material.Neon,
-		Enum.PartType.Ball
-	)
-	makePart(
-		model,
-		"RightEye",
-		Vector3.new(size, size * 1.15, size * 0.5),
-		headCF * CFrame.new(spacing, size * 0.1, eyeOffsetZ),
-		color,
-		Enum.Material.Neon,
-		Enum.PartType.Ball
-	)
-	local function addCatchlight(xOffset: number)
+	-- v3.0.0-rc3.1: Rich multi-layered expressive cartoon eyes (dark rim socket + vivid iris + deep pupil + twin catchlights!)
+	local darkInk = Color3.fromRGB(18, 24, 42)
+	local pureWhite = Color3.fromRGB(252, 253, 255)
+	for _, entry in ipairs({ { -spacing, "LeftEye", "L" }, { spacing, "RightEye", "R" } }) do
+		local xOff = entry[1] :: number
+		local eyeName = entry[2] :: string
+		local tag = entry[3] :: string
+		-- Soft dark rim socket so eyes stay crisp & expressive under bright daylight!
+		makePart(
+			model,
+			`EyeRim_{tag}`,
+			Vector3.new(size * 1.24, size * 1.38, size * 0.42),
+			headCF * CFrame.new(xOff, size * 0.10, eyeOffsetZ + size * 0.04),
+			darkInk,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball
+		)
+		-- Vivid iris (preserves LeftEye/RightEye names for AnimationController!)
+		makePart(
+			model,
+			eyeName,
+			Vector3.new(size * 0.96, size * 1.10, size * 0.42),
+			headCF * CFrame.new(xOff, size * 0.08, eyeOffsetZ - size * 0.06),
+			color,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball
+		)
+		-- Deep glossy pupil center
+		makePart(
+			model,
+			`EyePupil_{tag}`,
+			Vector3.new(size * 0.54, size * 0.64, size * 0.30),
+			headCF * CFrame.new(xOff, size * 0.09, eyeOffsetZ - size * 0.19),
+			darkInk,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball
+		)
+		-- Primary upper-right sparkle catchlight
 		makePart(
 			model,
 			"EyeGlint",
 			Vector3.new(size * 0.34, size * 0.34, size * 0.16),
-			headCF * CFrame.new(xOffset + size * 0.14, size * 0.28, eyeOffsetZ - size * 0.24),
-			Color3.fromRGB(255, 255, 255),
-			Enum.Material.Neon,
+			headCF * CFrame.new(xOff + size * 0.18, size * 0.30, eyeOffsetZ - size * 0.30),
+			pureWhite,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball
+		)
+		-- Secondary micro catchlight (classic stylized anime/pet appeal!)
+		makePart(
+			model,
+			`EyeSpark_{tag}`,
+			Vector3.new(size * 0.16, size * 0.16, size * 0.12),
+			headCF * CFrame.new(xOff - size * 0.16, -size * 0.08, eyeOffsetZ - size * 0.28),
+			pureWhite,
+			Enum.Material.SmoothPlastic,
 			Enum.PartType.Ball
 		)
 	end
-	addCatchlight(-spacing)
-	addCatchlight(spacing)
+end
+
+--- v3.0.0-rc3.1: Bespoke stylized silhouette & facial redesign for the first 10 flagship creatures!
+--- All added parts are rounded, anchored, massless, non-colliding, and tagged inside `model` so
+--- `AnimationController` BulkMoveTo moves them in one single batched call with zero jitter.
+local function applyFlagshipRedesign(
+	model: Model,
+	speciesId: string,
+	originCF: CFrame,
+	scale: number,
+	primary: Color3,
+	secondary: Color3,
+	accent: Color3
+)
+	if not FLAGSHIP_SET[speciesId] then
+		return
+	end
+	model:SetAttribute("FlagshipRedesign", true)
+	model:SetAttribute("FlagshipVersion", "rc3.1")
+
+	local cream = Color3.fromRGB(248, 242, 224)
+	local blush = Color3.fromRGB(255, 148, 178)
+	local gold = Color3.fromRGB(255, 212, 68)
+	local snow = Color3.fromRGB(244, 250, 255)
+	local darkNose = Color3.fromRGB(24, 30, 48)
+
+	local function ball(name: string, size: Vector3, cf: CFrame, col: Color3, mat: Enum.Material?)
+		makePart(model, name, size * scale, originCF * cf, col, mat or Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+	end
+
+	-- Soft rosy blush cheeks on all 10 flagship species
+	for _, s in ipairs({ -1, 1 }) do
+		local tag = if s > 0 then "R" else "L"
+		ball(`FlagshipBlush_{tag}`, Vector3.new(0.28, 0.16, 0.14), CFrame.new(s * 0.56 * scale, 1.02 * scale, -0.96 * scale), blush, Enum.Material.SmoothPlastic)
+	end
+
+	if speciesId == "volt_pup" then
+		-- Lightning scarf collar + gold bell + rounded cream muzzle + nose + fluffy puff tail + bolt crest
+		ball("FlagshipMuzzle", Vector3.new(0.68, 0.42, 0.48), CFrame.new(0, 0.94 * scale, -1.26 * scale), cream)
+		ball("FlagshipNose", Vector3.new(0.24, 0.15, 0.16), CFrame.new(0, 1.04 * scale, -1.48 * scale), darkNose)
+		ball("FlagshipCollar", Vector3.new(1.38, 0.36, 1.18), CFrame.new(0, 0.64 * scale, -0.58 * scale), accent)
+		ball("FlagshipCollarBell", Vector3.new(0.32, 0.32, 0.32), CFrame.new(0, 0.54 * scale, -1.16 * scale), gold, Enum.Material.Metal)
+		ball("FlagshipTailPuff", Vector3.new(0.86, 0.94, 0.98), CFrame.new(0, 1.18 * scale, 1.56 * scale), accent)
+		ball("FlagshipCrestBolt", Vector3.new(0.28, 0.58, 0.28), CFrame.new(0, 1.98 * scale, -0.82 * scale), gold)
+	elseif speciesId == "moss_hopper" then
+		-- Glossy garden sprout crown + antennae orbs + dewdrop pearl shell spots
+		makePart(model, "FlagshipSproutStem", Vector3.new(0.12, 0.52, 0.12) * scale, originCF * CFrame.new(0, 1.44 * scale, -0.68 * scale), secondary, Enum.Material.LeafyGrass)
+		ball("FlagshipSproutLeafL", Vector3.new(0.46, 0.18, 0.28), CFrame.new(-0.24 * scale, 1.72 * scale, -0.68 * scale) * CFrame.Angles(0, 0, math.rad(-26)), accent, Enum.Material.LeafyGrass)
+		ball("FlagshipSproutLeafR", Vector3.new(0.46, 0.18, 0.28), CFrame.new(0.24 * scale, 1.72 * scale, -0.68 * scale) * CFrame.Angles(0, 0, math.rad(26)), accent, Enum.Material.LeafyGrass)
+		for _, s in ipairs({ -1, 1 }) do
+			local tag = if s > 0 then "R" else "L"
+			ball(`FlagshipDewPearl_{tag}`, Vector3.new(0.34, 0.26, 0.34), CFrame.new(s * 0.58 * scale, 1.24 * scale, 0.22 * scale), accent)
+			ball(`FlagshipAntennaOrb_{tag}`, Vector3.new(0.24, 0.24, 0.24), CFrame.new(s * 0.42 * scale, 1.52 * scale, -1.28 * scale), accent)
+		end
+	elseif speciesId == "pebble_core" then
+		-- Beveled golden geode crystal crown + warm sandstone mittens
+		ball("FlagshipCrownGemC", Vector3.new(0.48, 0.88, 0.48), CFrame.new(0, 1.46 * scale, 0), gold, Enum.Material.Metal)
+		ball("FlagshipCrownGemL", Vector3.new(0.36, 0.64, 0.36), CFrame.new(-0.46 * scale, 1.28 * scale, 0) * CFrame.Angles(0, 0, math.rad(24)), accent, Enum.Material.Metal)
+		ball("FlagshipCrownGemR", Vector3.new(0.36, 0.64, 0.36), CFrame.new(0.46 * scale, 1.28 * scale, 0) * CFrame.Angles(0, 0, math.rad(-24)), accent, Enum.Material.Metal)
+		ball("FlagshipMittenL", Vector3.new(0.54, 0.48, 0.54), CFrame.new(-1.26 * scale, 0.08 * scale, -0.22 * scale), secondary, Enum.Material.Granite)
+		ball("FlagshipMittenR", Vector3.new(0.54, 0.48, 0.54), CFrame.new(1.26 * scale, 0.08 * scale, -0.22 * scale), secondary, Enum.Material.Granite)
+	elseif speciesId == "glow_fin" then
+		-- Koi forehead rose patch + cute silk whiskers + floating pearl bubbles + fan tail lobes
+		ball("FlagshipKoiSpot", Vector3.new(0.68, 0.32, 0.68), CFrame.new(0, 0.94 * scale, -0.45 * scale), accent)
+		ball("FlagshipWhiskerL", Vector3.new(0.58, 0.12, 0.12), CFrame.new(-0.56 * scale, 0.22 * scale, -1.16 * scale), snow)
+		ball("FlagshipWhiskerR", Vector3.new(0.58, 0.12, 0.12), CFrame.new(0.56 * scale, 0.22 * scale, -1.16 * scale), snow)
+		ball("FlagshipBubbleA", Vector3.new(0.30, 0.30, 0.30), CFrame.new(0.48 * scale, 1.56 * scale, -0.24 * scale), Color3.fromRGB(218, 248, 255))
+		ball("FlagshipBubbleB", Vector3.new(0.22, 0.22, 0.22), CFrame.new(-0.38 * scale, 1.74 * scale, 0.08 * scale), Color3.fromRGB(218, 248, 255))
+		ball("FlagshipTailFan", Vector3.new(0.34, 1.15, 1.12), CFrame.new(0, 0.48 * scale, 1.56 * scale), accent)
+	elseif speciesId == "spark_owl" then
+		-- Soft cream chest plumage + storybook golden spectacle rings + curved beak + ear tufts
+		ball("FlagshipChestPlume", Vector3.new(1.18, 1.05, 0.72), CFrame.new(0, 0.44 * scale, -0.58 * scale), cream)
+		ball("FlagshipSpecL", Vector3.new(0.54, 0.54, 0.18), CFrame.new(-0.36 * scale, 1.02 * scale, -0.78 * scale), cream)
+		ball("FlagshipSpecR", Vector3.new(0.54, 0.54, 0.18), CFrame.new(0.36 * scale, 1.02 * scale, -0.78 * scale), cream)
+		ball("FlagshipBeakTip", Vector3.new(0.30, 0.28, 0.46), CFrame.new(0, 0.84 * scale, -1.08 * scale), gold)
+		ball("FlagshipTuftL", Vector3.new(0.34, 0.66, 0.28), CFrame.new(-0.62 * scale, 1.78 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(28)), accent)
+		ball("FlagshipTuftR", Vector3.new(0.34, 0.66, 0.28), CFrame.new(0.62 * scale, 1.78 * scale, -0.18 * scale) * CFrame.Angles(0, 0, math.rad(-28)), accent)
+	elseif speciesId == "frost_mite" then
+		-- Plump snow-cap glacier dome + twin oversized mitten claws + icicle crown gems
+		ball("FlagshipSnowCap", Vector3.new(1.56, 0.62, 1.28), CFrame.new(0, 0.86 * scale, 0), snow, Enum.Material.Snow)
+		ball("FlagshipIcicleC", Vector3.new(0.30, 0.74, 0.30), CFrame.new(0, 1.44 * scale, 0), snow, Enum.Material.Ice)
+		ball("FlagshipClawMittenL", Vector3.new(0.76, 0.64, 0.88), CFrame.new(-1.32 * scale, 0.38 * scale, -0.82 * scale), secondary, Enum.Material.Ice)
+		ball("FlagshipClawMittenR", Vector3.new(0.76, 0.64, 0.88), CFrame.new(1.32 * scale, 0.38 * scale, -0.82 * scale), secondary, Enum.Material.Ice)
+		ball("FlagshipClawTipL", Vector3.new(0.38, 0.38, 0.38), CFrame.new(-1.18 * scale, 0.52 * scale, -1.16 * scale), snow)
+		ball("FlagshipClawTipR", Vector3.new(0.38, 0.38, 0.38), CFrame.new(1.18 * scale, 0.52 * scale, -1.16 * scale), snow)
+	elseif speciesId == "amber_lynx" then
+		-- Fluffy sunlit cream mane ruff + forehead golden sun-medallion + muzzle + striped tail plume
+		ball("FlagshipMuzzle", Vector3.new(0.68, 0.42, 0.48), CFrame.new(0, 0.94 * scale, -1.26 * scale), cream)
+		ball("FlagshipNose", Vector3.new(0.24, 0.15, 0.16), CFrame.new(0, 1.04 * scale, -1.48 * scale), darkNose)
+		for k = 0, 5 do
+			local ang = math.rad(k * 60)
+			ball(`FlagshipMane_{k}`, Vector3.new(0.52, 0.52, 0.48), CFrame.new(math.cos(ang) * 0.62 * scale, 0.72 * scale, (-0.52 + math.sin(ang) * 0.44) * scale), cream)
+		end
+		ball("FlagshipSunGem", Vector3.new(0.38, 0.38, 0.18), CFrame.new(0, 1.54 * scale, -1.12 * scale), gold, Enum.Material.Metal)
+		ball("FlagshipTailPlume", Vector3.new(0.92, 0.96, 1.02), CFrame.new(0, 1.24 * scale, 1.62 * scale), accent)
+	elseif speciesId == "vine_drake" then
+		-- Stylized dragon snout + cream belly plates + curved ivory horns + blossom tail tip + leaf inner wings
+		ball("FlagshipSnout", Vector3.new(0.76, 0.48, 0.64), CFrame.new(0, 1.18 * scale, -1.32 * scale), primary)
+		ball("FlagshipBelly", Vector3.new(0.98, 0.88, 0.96), CFrame.new(0, 0.48 * scale, -0.18 * scale), cream)
+		ball("FlagshipHornL", Vector3.new(0.28, 0.74, 0.28), CFrame.new(-0.44 * scale, 1.98 * scale, -0.44 * scale) * CFrame.Angles(math.rad(-28), 0, math.rad(22)), cream)
+		ball("FlagshipHornR", Vector3.new(0.28, 0.74, 0.28), CFrame.new(0.44 * scale, 1.98 * scale, -0.44 * scale) * CFrame.Angles(math.rad(-28), 0, math.rad(-22)), cream)
+		ball("FlagshipLeafWingL", Vector3.new(1.18, 0.18, 0.64), CFrame.new(-1.38 * scale, 1.12 * scale, 0.16 * scale) * CFrame.Angles(0, 0, math.rad(26)), accent, Enum.Material.LeafyGrass)
+		ball("FlagshipLeafWingR", Vector3.new(1.18, 0.18, 0.64), CFrame.new(1.38 * scale, 1.12 * scale, 0.16 * scale) * CFrame.Angles(0, 0, math.rad(-26)), accent, Enum.Material.LeafyGrass)
+		ball("FlagshipTailBloom", Vector3.new(0.62, 0.62, 0.62), CFrame.new(0, 0.96 * scale, 1.88 * scale), blush)
+	elseif speciesId == "prism_jelly" then
+		-- Golden star crown + scalloped pastel bell frill skirt + pearl ribbon tips
+		ball("FlagshipStarCrown", Vector3.new(0.46, 0.46, 0.46), CFrame.new(0, 1.88 * scale, 0), gold, Enum.Material.Metal)
+		for i = 1, 6 do
+			local ang = (i / 6) * math.pi * 2
+			local col = if i % 2 == 0 then accent else secondary
+			ball(`FlagshipFrill_{i}`, Vector3.new(0.56, 0.34, 0.56), CFrame.new(math.cos(ang) * 0.98 * scale, 0.42 * scale, math.sin(ang) * 0.98 * scale), col)
+		end
+	elseif speciesId == "prism_fox" then
+		-- Dazzling triple fanned snow-crystal tails + icy diamond tiara + frosted ruff collar
+		ball("FlagshipMuzzle", Vector3.new(0.68, 0.42, 0.48), CFrame.new(0, 0.94 * scale, -1.26 * scale), snow)
+		ball("FlagshipNose", Vector3.new(0.24, 0.15, 0.16), CFrame.new(0, 1.04 * scale, -1.48 * scale), darkNose)
+		ball("FlagshipTiaraC", Vector3.new(0.32, 0.68, 0.26), CFrame.new(0, 1.98 * scale, -0.78 * scale), snow, Enum.Material.Ice)
+		ball("FlagshipTiaraL", Vector3.new(0.24, 0.48, 0.22), CFrame.new(-0.34 * scale, 1.84 * scale, -0.78 * scale) * CFrame.Angles(0, 0, math.rad(18)), primary, Enum.Material.Ice)
+		ball("FlagshipTiaraR", Vector3.new(0.24, 0.48, 0.22), CFrame.new(0.34 * scale, 1.84 * scale, -0.78 * scale) * CFrame.Angles(0, 0, math.rad(-18)), primary, Enum.Material.Ice)
+		for _, angDeg in ipairs({ -36, 0, 36 }) do
+			local rad = math.rad(angDeg)
+			ball(`FlagshipCrystalTail_{angDeg}`, Vector3.new(0.66, 0.92, 0.84), CFrame.new(math.sin(rad) * 1.02 * scale, 1.24 * scale, (1.18 + math.cos(rad) * 0.54) * scale), snow, Enum.Material.Ice)
+		end
+	end
 end
 
 export type BuildOptions = {
@@ -9801,6 +9970,9 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	light:SetAttribute("BaseBrightness", baseBright)
 	light.Parent = root
 
+	-- v3.0.0-rc3.1: Apply handcrafted rounded flagship redesign to first 10 signature species
+	applyFlagshipRedesign(model, def.Id, originCF, scale, primary, secondary, accent)
+
 	-- Lightweight sparkle emitter (BaseRate stored for client LOW/MEDIUM/HIGH scaling!)
 	local emitter = Instance.new("ParticleEmitter")
 	emitter.Name = "RaritySparkles"
@@ -9819,14 +9991,14 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	emitter.SpreadAngle = Vector2.new(35, 35)
 	emitter.Parent = root
 
-	-- Clean readable BillboardGui overhead tag
+	-- Clean uncluttered BillboardGui overhead tag (v3.0.0-rc3.1: tighter radius reduces distant text soup!)
 	if options.ShowBillboard ~= false then
 		local bb = Instance.new("BillboardGui")
 		bb.Name = "InfoTag"
-		bb.Size = UDim2.fromOffset(190, 58)
+		bb.Size = UDim2.fromOffset(156, 46)
 		bb.StudsOffset = Vector3.new(0, 2.75 * scale, 0)
 		bb.AlwaysOnTop = false
-		bb.MaxDistance = 72
+		bb.MaxDistance = 44
 		bb.Parent = root
 
 		local nameLbl = Instance.new("TextLabel")
@@ -9866,6 +10038,16 @@ function CreatureModelBuilder.Build(speciesId: string, originCF: CFrame, opts: B
 	return model
 end
 
+--- v3.0.0-rc3.1: Returns the ordered list of the first 10 redesigned flagship creature species IDs.
+function CreatureModelBuilder.GetFlagshipSpeciesIds(): { string }
+	return table.clone(FLAGSHIP_ORDER)
+end
+
+--- v3.0.0-rc3.1: Returns true when `speciesId` includes the bespoke rc3.1 flagship redesign.
+function CreatureModelBuilder.IsFlagshipRedesigned(speciesId: string): boolean
+	return FLAGSHIP_SET[speciesId] == true
+end
+
 --- v2.3.0-rc1: Returns the visual archetype definition for a creature species ID.
 function CreatureModelBuilder.GetArchetype(speciesId: string): ArtPalette.CreatureArchetypeDef
 	local def = Creatures.Get(speciesId)
@@ -9902,11 +10084,11 @@ return CreatureModelBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX00000022EC95EAE5">
+			<Item class="Folder" referent="RBX000000223BAA5DA8">
 				<Properties>
 					<string name="Name">Util</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000002335CF652A">
+				<Item class="ModuleScript" referent="RBX00000023138DA3D3">
 					<Properties>
 						<string name="Name">BudgetTracker</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10266,7 +10448,7 @@ return BudgetTracker
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000024F877B499">
+				<Item class="ModuleScript" referent="RBX00000024D3BF2AC8">
 					<Properties>
 						<string name="Name">EconomyCalc</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10610,7 +10792,7 @@ return EconomyCalc
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000025C47D18FA">
+				<Item class="ModuleScript" referent="RBX00000025EEC9597B">
 					<Properties>
 						<string name="Name">MathUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10747,7 +10929,7 @@ return MathUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002675D9390D">
+				<Item class="ModuleScript" referent="RBX00000026C42FB8B6">
 					<Properties>
 						<string name="Name">ObjectPool</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10888,7 +11070,7 @@ return ObjectPool
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002743070952">
+				<Item class="ModuleScript" referent="RBX000000273C5162A8">
 					<Properties>
 						<string name="Name">Resilience</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -11354,7 +11536,7 @@ return Resilience
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000287F827044">
+				<Item class="ModuleScript" referent="RBX00000028C6402169">
 					<Properties>
 						<string name="Name">Sanitizer</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -11465,11 +11647,11 @@ return Sanitizer
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000297994C23B">
+			<Item class="Folder" referent="RBX000000291F358A85">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000002A7377E897">
+				<Item class="ModuleScript" referent="RBX0000002A71C2117B">
 					<Properties>
 						<string name="Name">Option</string>
 						<ProtectedString name="Source"><![CDATA[-- Option
@@ -11964,7 +12146,7 @@ return (Option :: any) :: {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002BD789E03C">
+				<Item class="ModuleScript" referent="RBX0000002B26A1D0B2">
 					<Properties>
 						<string name="Name">PID</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -12165,7 +12347,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002C091B4B07">
+				<Item class="ModuleScript" referent="RBX0000002CCF033EB1">
 					<Properties>
 						<string name="Name">Shake</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -12703,7 +12885,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002DCF8C16DA">
+				<Item class="ModuleScript" referent="RBX0000002DF9E0EEBB">
 					<Properties>
 						<string name="Name">Signal</string>
 						<ProtectedString name="Source"><![CDATA[-- -----------------------------------------------------------------------------
@@ -13141,7 +13323,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002E512CE737">
+				<Item class="ModuleScript" referent="RBX0000002E3736E51D">
 					<Properties>
 						<string name="Name">spr</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13985,7 +14167,7 @@ return table.freeze(spr)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002F76613161">
+				<Item class="ModuleScript" referent="RBX0000002F9D57BB81">
 					<Properties>
 						<string name="Name">Spring</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -14088,7 +14270,7 @@ return Spring
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000030D270EB79">
+				<Item class="ModuleScript" referent="RBX000000303A49EC90">
 					<Properties>
 						<string name="Name">TableUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -15032,7 +15214,7 @@ return TableUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000316370A26F">
+				<Item class="ModuleScript" referent="RBX000000312CDB4B82">
 					<Properties>
 						<string name="Name">TaskQueue</string>
 						<ProtectedString name="Source"><![CDATA[-- TaskQueue
@@ -15135,7 +15317,7 @@ return TaskQueue
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000324B22DA16">
+				<Item class="ModuleScript" referent="RBX00000032AC09821C">
 					<Properties>
 						<string name="Name">Trove</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -15929,7 +16111,7 @@ return {
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBX00000033596E9316">
+			<Item class="ModuleScript" referent="RBX000000334C04978D">
 				<Properties>
 					<string name="Name">Constants</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -15942,7 +16124,7 @@ return {
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "3.0.0-rc3",
+	GAME_VERSION = "3.0.0-rc3.1",
 	RELEASE_CODENAME = "GLOBAL LAUNCH 2027",
 	RELEASE_CHANNEL = "RC2_HOTFIX",
 	DATA_SCHEMA_VERSION = 4,
@@ -16162,7 +16344,7 @@ return table.freeze(Constants)
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX0000003490733D15">
+			<Item class="ModuleScript" referent="RBX000000347389C528">
 				<Properties>
 					<string name="Name">Types</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -16515,11 +16697,11 @@ return {}
 				</Properties>
 			</Item>
 		</Item>
-		<Item class="Folder" referent="RBX00000035C4CA4FAE">
+		<Item class="Folder" referent="RBX000000353FEF293A">
 			<Properties>
 				<string name="Name">UI</string>
 			</Properties>
-			<Item class="ModuleScript" referent="RBX000000368A551626">
+			<Item class="ModuleScript" referent="RBX00000036389E0183">
 				<Properties>
 					<string name="Name">Components</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -16592,10 +16774,23 @@ function Components.MakeGlassPanel(props: {
 	local grad = Instance.new("UIGradient")
 	grad.Rotation = 90
 	grad.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.fromRGB(28, 38, 74)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(12, 16, 32)),
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(36, 52, 88)),
+		ColorSequenceKeypoint.new(0.45, Color3.fromRGB(22, 34, 62)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 22, 42)),
 	})
 	grad.Parent = frame
+
+	-- v3.0.0-rc3.1: Subtle top specular rim sheen for luminous stylized UI polish
+	local sheen = Instance.new("Frame")
+	sheen.Name = "TopSheen"
+	sheen.Size = UDim2.new(0.86, 0, 0, 2)
+	sheen.Position = UDim2.new(0.5, 0, 0, 1)
+	sheen.AnchorPoint = Vector2.new(0.5, 0)
+	sheen.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	sheen.BackgroundTransparency = 0.72
+	sheen.BorderSizePixel = 0
+	sheen.ZIndex = 1
+	sheen.Parent = frame
 
 	if props.Parent then
 		frame.Parent = props.Parent
@@ -16631,15 +16826,28 @@ function Components.MakeNeonButton(props: {
 	btn.TextWrapped = true
 
 	Components.AddCorner(btn, Theme.Radii.Medium)
-	Components.AddStroke(btn, Color3.fromRGB(255, 255, 255), 1.5, 0.6)
+	Components.AddStroke(btn, Color3.fromRGB(255, 255, 255), 1.8, 0.52)
 
 	local grad = Instance.new("UIGradient")
 	grad.Rotation = 90
 	grad.Color = ColorSequence.new({
 		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(198, 212, 232)),
+		ColorSequenceKeypoint.new(0.55, Color3.fromRGB(238, 244, 252)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(184, 202, 226)),
 	})
 	grad.Parent = btn
+
+	-- v3.0.0-rc3.1: Tactile toy-like top gloss strip (Adopt Me / Pet Sim 99 button readability!)
+	local gloss = Instance.new("Frame")
+	gloss.Name = "BtnGloss"
+	gloss.Size = UDim2.new(0.84, 0, 0, 3)
+	gloss.Position = UDim2.new(0.5, 0, 0, 2)
+	gloss.AnchorPoint = Vector2.new(0.5, 0)
+	gloss.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	gloss.BackgroundTransparency = 0.62
+	gloss.BorderSizePixel = 0
+	gloss.Parent = btn
+	Components.AddCorner(gloss, Theme.Radii.Pill)
 
 	local baseSize = props.Size
 	local hoverInfo = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
@@ -17119,7 +17327,7 @@ return Components
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX0000003715B54644">
+			<Item class="ModuleScript" referent="RBX000000371B3BD22E">
 				<Properties>
 					<string name="Name">Theme</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -17211,12 +17419,12 @@ return table.freeze(Theme)
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerScriptService" referent="RBX00000038E99E3445">
+	<Item class="ServerScriptService" referent="RBX00000038FD7EDE9B">
 		<Properties>
 			<string name="Name">ServerScriptService</string>
 			<bool name="LoadStringEnabled">false</bool>
 		</Properties>
-		<Item class="Script" referent="RBX00000039F9F24668">
+		<Item class="Script" referent="RBX0000003923F428B7">
 			<Properties>
 				<string name="Name">Server</string>
 				<ProtectedString name="Source"><![CDATA[--!strict
@@ -19004,11 +19212,11 @@ print(
 ]]></ProtectedString>
 				<bool name="Disabled">false</bool>
 			</Properties>
-			<Item class="Folder" referent="RBX0000003A88F9DA66">
+			<Item class="Folder" referent="RBX0000003AD846F4DF">
 				<Properties>
 					<string name="Name">Services</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000003BD72FCCD8">
+				<Item class="ModuleScript" referent="RBX0000003BEB335BE4">
 					<Properties>
 						<string name="Name">AnalyticsServiceWrapper</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -19170,7 +19378,7 @@ return AnalyticsWrapper
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003CB5FC440E">
+				<Item class="ModuleScript" referent="RBX0000003C419A5A45">
 					<Properties>
 						<string name="Name">AuditLogService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -19335,7 +19543,7 @@ return AuditLogService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003D72EE1778">
+				<Item class="ModuleScript" referent="RBX0000003DF6302444">
 					<Properties>
 						<string name="Name">BaseService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -19453,6 +19661,29 @@ local function makePart(
 	end
 	p.Parent = parent
 	return p
+end
+
+local function makeWedge(
+	parent: Instance,
+	name: string,
+	size: Vector3,
+	cf: CFrame,
+	color: Color3,
+	material: Enum.Material?
+): WedgePart
+	local w = Instance.new("WedgePart")
+	w.Name = name
+	w.Size = size
+	w.CFrame = cf
+	w.Color = color
+	w.Material = material or Enum.Material.Slate
+	w.Anchored = true
+	w.CanCollide = false
+	w.CastShadow = true
+	w.TopSurface = Enum.SurfaceType.Smooth
+	w.BottomSurface = Enum.SurfaceType.Smooth
+	w.Parent = parent
+	return w
 end
 
 local function listContains(arr: { string }, target: string): boolean
@@ -19786,6 +20017,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 	model.Name = `Base_Plot{rt.PlotIndex}_{ownerUserId}`
 	model:SetAttribute("OwnerUserId", ownerUserId)
 	model:SetAttribute("PlotIndex", rt.PlotIndex)
+	model:SetAttribute("ArchitectureStyle", "VillaPrototype_rc3.1")
 	-- Keep assigned player base geometry persistent even if a creator re-enables Workspace.StreamingEnabled
 	pcall(function()
 		(model :: any).ModelStreamingMode = Enum.ModelStreamingMode.Persistent
@@ -19794,6 +20026,15 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		model.Parent = basesFolder
 	end
 	rt.Model = model
+
+	-- v3.0.0-rc3.1: Warm sunlit sanctuary palette accents (harmonizes with owner's equipped BaseTheme!)
+	local roofSlateCol = Color3.fromRGB(48, 86, 126)
+	local brassGoldCol = Color3.fromRGB(228, 184, 78)
+	local warmWoodCol = Color3.fromRGB(168, 118, 72)
+	local wainscotCol = Color3.fromRGB(224, 216, 200)
+	local lanternGlobeCol = Color3.fromRGB(255, 236, 178)
+	local foliageCol = Color3.fromRGB(68, 168, 92)
+	local blossomCol = Color3.fromRGB(252, 152, 184)
 
 	-- Build floors resting cleanly ON TOP of PlotPad (anchorY=0.50 -> FloorSlab_1 spans world [0.50, 1.50]!)
 	for f = 1, numFloors do
@@ -19808,7 +20049,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			Vector3.new(w, 1.0, d),
 			anchorCF * CFrame.new(0, fy + 0.5, 0),
 			floorCol,
-			Enum.Material.SmoothPlastic,
+			Enum.Material.Marble,
 			true,
 			0,
 			Enum.PartType.Block,
@@ -19864,23 +20105,57 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			false
 		)
 
-		-- Corner futuristic columns resting cleanly ON TOP of FloorSlab_f (bottom = slabTop)
+		-- Corner carved marble columns resting cleanly ON TOP of FloorSlab_f (bottom = slabTop)
 		local pillarH = Constants.FLOOR_HEIGHT * 0.72
 		for _, sx in ipairs({ -1, 1 }) do
 			for _, sz in ipairs({ -1, 1 }) do
+				local px = sx * (w * 0.5 - 1.4)
+				local pz = sz * (d * 0.5 - 1.4)
 				makePart(
 					model,
 					`Pillar_{f}_{sx}_{sz}`,
 					Vector3.new(2.4, pillarH, 2.4),
-					anchorCF
-						* CFrame.new(
-							sx * (w * 0.5 - 1.4),
-							slabTop + pillarH * 0.5,
-							sz * (d * 0.5 - 1.4)
-						),
+					anchorCF * CFrame.new(px, slabTop + pillarH * 0.5, pz),
 					wallCol,
-					Enum.Material.Metal
+					Enum.Material.Marble
 				)
+				-- v3.0.0-rc3.1: Sculpted brass capital + warm frosted lantern finial resting strictly atop column
+				local capY = slabTop + pillarH + 0.26
+				makePart(
+					model,
+					`BasePillarCap_{f}_{sx}_{sz}`,
+					Vector3.new(3.0, 0.52, 3.0),
+					anchorCF * CFrame.new(px, capY, pz),
+					brassGoldCol,
+					Enum.Material.Metal,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+				if f == numFloors then
+					local globe = makePart(
+						model,
+						`BasePillarLantern_{f}_{sx}_{sz}`,
+						Vector3.new(1.5, 1.5, 1.5),
+						anchorCF * CFrame.new(px, capY + 0.26 + 0.75, pz),
+						lanternGlobeCol,
+						Enum.Material.SmoothPlastic,
+						false,
+						0,
+						Enum.PartType.Ball,
+						false
+					)
+					-- Subtle warm non-neon glow on front entry columns
+					if sz < 0 then
+						local pl = Instance.new("PointLight")
+						pl.Color = Color3.fromRGB(255, 224, 158)
+						pl.Brightness = 0.65
+						pl.Range = 18
+						pl.Shadows = false
+						pl.Parent = globe
+					end
+				end
 				makePart(
 					model,
 					`PillarGlow_{f}_{sx}_{sz}`,
@@ -19901,27 +20176,69 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			end
 		end
 
-		-- Back accent wall resting cleanly on slabTop, strictly between corner pillars
+		-- Solid warm sanctuary back wall (Plaster villa masonry + carved Limestone wainscot + sloped roof awning!)
 		makePart(
 			model,
 			`BackWall_{f}`,
 			Vector3.new(w - 5.6, 6.8, 1.2),
 			anchorCF * CFrame.new(0, slabTop + 3.4, d * 0.5 - 1.0),
 			wallCol,
-			translucentMat(),
+			Enum.Material.Plaster,
 			true,
-			0.30,
+			0,
+			Enum.PartType.Block,
+			true
+		)
+		-- Exterior & interior limestone wainscot band strictly against BackWall_f face (no overlap!)
+		makePart(
+			model,
+			`BackWallPlinth_{f}`,
+			Vector3.new(w - 6.0, 1.55, 0.28),
+			anchorCF * CFrame.new(0, slabTop + 0.775, d * 0.5 - 1.74),
+			wainscotCol,
+			Enum.Material.Limestone,
+			false,
+			0,
 			Enum.PartType.Block,
 			false
 		)
+		-- Decorative framed bay windows (recessed sky-tinted panels, SmoothPlastic — zero Neon/Glass!)
+		for _, wx in ipairs({ -11.5, 0, 11.5 }) do
+			if math.abs(wx) + 3.2 < (w - 6.0) * 0.5 then
+				makePart(
+					model,
+					`BackWindowFrame_{f}_{wx}`,
+					Vector3.new(4.8, 2.8, 0.20),
+					anchorCF * CFrame.new(wx, slabTop + 4.2, d * 0.5 - 1.70),
+					warmWoodCol,
+					Enum.Material.WoodPlanks,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+				makePart(
+					model,
+					`BackWindowPane_{f}_{wx}`,
+					Vector3.new(4.1, 2.1, 0.12),
+					anchorCF * CFrame.new(wx, slabTop + 4.2, d * 0.5 - 1.86),
+					Color3.fromRGB(162, 218, 246),
+					Enum.Material.SmoothPlastic,
+					false,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+			end
+		end
 		-- v2.1.0-rc1: Sleek architectural cornice cap resting strictly on top of BackWall_f
 		makePart(
 			model,
 			`BackWallCap_{f}`,
 			Vector3.new(w - 5.6, 0.42, 1.45),
 			anchorCF * CFrame.new(0, slabTop + 6.8 + 0.21, d * 0.5 - 1.0),
-			neonCol,
-			accentMat(),
+			brassGoldCol,
+			Enum.Material.Metal,
 			false,
 			0,
 			Enum.PartType.Block,
@@ -19991,27 +20308,27 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			end
 		end
 
-		-- Side translucent walls for floor 1 (strictly between corner pillars, resting on slabTop)
+		-- Side solid sanctuary garden walls for floor 1 (low-mid waist wall so interiors stay bright & inviting!)
 		if f == 1 then
 			makePart(
 				model,
 				"SideWallL",
-				Vector3.new(1.2, 6.2, d - 6.0),
-				anchorCF * CFrame.new(-w * 0.5 + 0.8, slabTop + 3.1, 0),
+				Vector3.new(1.2, 4.4, d - 6.0),
+				anchorCF * CFrame.new(-w * 0.5 + 0.8, slabTop + 2.2, 0),
 				wallCol,
-				translucentMat(),
+				Enum.Material.Plaster,
 				true,
-				0.42,
+				0,
 				Enum.PartType.Block,
-				false
+				true
 			)
 			makePart(
 				model,
 				"SideWallCapL",
-				Vector3.new(1.45, 0.42, d - 6.0),
-				anchorCF * CFrame.new(-w * 0.5 + 0.8, slabTop + 6.2 + 0.21, 0),
-				neon2Col,
-				accentMat(),
+				Vector3.new(1.55, 0.42, d - 6.0),
+				anchorCF * CFrame.new(-w * 0.5 + 0.8, slabTop + 4.4 + 0.21, 0),
+				wainscotCol,
+				Enum.Material.Limestone,
 				false,
 				0,
 				Enum.PartType.Block,
@@ -20020,22 +20337,139 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 			makePart(
 				model,
 				"SideWallR",
-				Vector3.new(1.2, 6.2, d - 6.0),
-				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 3.1, 0),
+				Vector3.new(1.2, 4.4, d - 6.0),
+				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 2.2, 0),
 				wallCol,
-				translucentMat(),
+				Enum.Material.Plaster,
 				true,
-				0.42,
+				0,
 				Enum.PartType.Block,
-				false
+				true
 			)
 			makePart(
 				model,
 				"SideWallCapR",
-				Vector3.new(1.45, 0.42, d - 6.0),
-				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 6.2 + 0.21, 0),
-				neon2Col,
-				accentMat(),
+				Vector3.new(1.55, 0.42, d - 6.0),
+				anchorCF * CFrame.new(w * 0.5 - 0.8, slabTop + 4.4 + 0.21, 0),
+				wainscotCol,
+				Enum.Material.Limestone,
+				false,
+				0,
+				Enum.PartType.Block,
+				false
+			)
+			-- Decorative brass balcony fence rail resting cleanly atop side wall caps
+			for _, side in ipairs({ -1, 1 }) do
+				local tag = if side > 0 then "R" else "L"
+				local sx = side * (w * 0.5 - 0.8)
+				for _, pz in ipairs({ -13, 0, 13 }) do
+					makePart(
+						model,
+						`SideWallPost_{tag}_{pz}`,
+						Vector3.new(0.65, 1.4, 0.65),
+						anchorCF * CFrame.new(sx, slabTop + 4.82 + 0.70, pz),
+						brassGoldCol,
+						Enum.Material.Metal,
+						false,
+						0,
+						Enum.PartType.Block,
+						false
+					)
+					makePart(
+						model,
+						`SideWallOrb_{tag}_{pz}`,
+						Vector3.new(0.95, 0.95, 0.95),
+						anchorCF * CFrame.new(sx, slabTop + 4.82 + 1.4 + 0.475, pz),
+						if pz == 0 then blossomCol else lanternGlobeCol,
+						Enum.Material.SmoothPlastic,
+						false,
+						0,
+						Enum.PartType.Ball,
+						false
+					)
+				end
+			end
+			-- Cozy wooden courtyard benches along front-interior perimeter (clear of decorSpots ±19,-18 & pedestals!)
+			for _, side in ipairs({ -1, 1 }) do
+				local tag = if side > 0 then "R" else "L"
+				local bx = side * (w * 0.5 - 3.6)
+				local bz = 2.0
+				makePart(
+					model,
+					`VillaBenchSeat_{tag}`,
+					Vector3.new(1.8, 0.45, 5.2),
+					anchorCF * CFrame.new(bx, slabTop + 1.225, bz),
+					warmWoodCol,
+					Enum.Material.WoodPlanks,
+					true,
+					0,
+					Enum.PartType.Block,
+					false
+				)
+				for _, lz in ipairs({ -1.8, 1.8 }) do
+					makePart(
+						model,
+						`VillaBenchLeg_{tag}_{lz}`,
+						Vector3.new(1.5, 1.0, 0.45),
+						anchorCF * CFrame.new(bx, slabTop + 0.50, bz + lz),
+						Color3.fromRGB(64, 72, 86),
+						Enum.Material.Metal,
+						false,
+						0,
+						Enum.PartType.Block,
+						false
+					)
+				end
+			end
+			-- Sculpted sanctuary planters flanking entrance arch (strictly outside GateFrame ±7.2 & clear of VisitorBell +10.5!)
+			for _, px in ipairs({ -12.8, 14.4 }) do
+				local tag = if px > 0 then "R" else "L"
+				local pz = -d * 0.5 + 1.8
+				makePart(
+					model,
+					`GatePlanterBox_{tag}`,
+					Vector3.new(3.2, 1.6, 2.8),
+					anchorCF * CFrame.new(px, slabTop + 0.80, pz),
+					wainscotCol,
+					Enum.Material.Limestone,
+					true,
+					0,
+					Enum.PartType.Block,
+					true
+				)
+				makePart(
+					model,
+					`GatePlanterBush_{tag}`,
+					Vector3.new(3.0, 2.4, 2.8),
+					anchorCF * CFrame.new(px, slabTop + 1.60 + 1.15, pz),
+					foliageCol,
+					Enum.Material.LeafyGrass,
+					false,
+					0,
+					Enum.PartType.Ball,
+					false
+				)
+				makePart(
+					model,
+					`GatePlanterBloom_{tag}`,
+					Vector3.new(1.0, 1.0, 1.0),
+					anchorCF * CFrame.new(px, slabTop + 4.10, pz),
+					blossomCol,
+					Enum.Material.SmoothPlastic,
+					false,
+					0,
+					Enum.PartType.Ball,
+					false
+				)
+			end
+			-- Welcoming marble walkway runner stepping stones between gate & deposit pad (strictly non-overlapping, Y=1.0..1.16)
+			makePart(
+				model,
+				"PorchWelcomeStep",
+				Vector3.new(11.6, 0.18, 2.2),
+				anchorCF * CFrame.new(0, slabTop + 0.09, -d * 0.5 + 4.2),
+				wainscotCol,
+				Enum.Material.Limestone,
 				false,
 				0,
 				Enum.PartType.Block,
@@ -20078,7 +20512,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		Vector3.new(2.2, 11.0, 2.2),
 		anchorCF * CFrame.new(-7.2, 6.5, gateZ),
 		wallCol,
-		Enum.Material.Metal
+		Enum.Material.Marble
 	)
 	makePart(
 		model,
@@ -20086,7 +20520,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		Vector3.new(2.2, 11.0, 2.2),
 		anchorCF * CFrame.new(7.2, 6.5, gateZ),
 		wallCol,
-		Enum.Material.Metal
+		Enum.Material.Marble
 	)
 	makePart(
 		model,
@@ -20094,7 +20528,7 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		Vector3.new(17.5, 2.2, 2.4),
 		anchorCF * CFrame.new(0, 13.1, gateZ),
 		wallCol,
-		Enum.Material.Metal
+		Enum.Material.Marble
 	)
 	makePart(
 		model,
@@ -20106,6 +20540,48 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		false,
 		0,
 		Enum.PartType.Block,
+		false
+	)
+	-- v3.0.0-rc3.1: Sloped pitched-roof villa gatehouse gable resting strictly atop GateTopBar (Y = 14.20)!
+	-- Sized cleanly below optional Decor_star_arch_Arch (world Y >= 16.75) for zero 3D OBB overlap.
+	makeWedge(
+		model,
+		"GateGableFront",
+		Vector3.new(19.2, 1.70, 1.40),
+		anchorCF * CFrame.new(0, 14.20 + 0.85, gateZ - 0.70),
+		roofSlateCol,
+		Enum.Material.Slate
+	)
+	makeWedge(
+		model,
+		"GateGableBack",
+		Vector3.new(19.2, 1.70, 1.40),
+		anchorCF * CFrame.new(0, 14.20 + 0.85, gateZ + 0.70) * CFrame.Angles(0, math.pi, 0),
+		roofSlateCol,
+		Enum.Material.Slate
+	)
+	makePart(
+		model,
+		"GateRidgeBeam",
+		Vector3.new(19.6, 0.22, 0.45),
+		anchorCF * CFrame.new(0, 15.90 + 0.11, gateZ),
+		brassGoldCol,
+		Enum.Material.Metal,
+		false,
+		0,
+		Enum.PartType.Block,
+		false
+	)
+	makePart(
+		model,
+		"GateCrestFinial",
+		Vector3.new(1.3, 1.3, 1.3),
+		anchorCF * CFrame.new(0, 16.12 + 0.65, gateZ),
+		brassGoldCol,
+		Enum.Material.Metal,
+		false,
+		0,
+		Enum.PartType.Ball,
 		false
 	)
 
@@ -20188,20 +20664,20 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 		end
 	end)
 
-	-- Owner Nameplate & Status Sign above Gate
+	-- Owner Nameplate & Status Sign floating cleanly above pitched gatehouse finial (zero Glass, decluttered radius!)
 	local signBoard = makePart(
 		model,
 		"OwnerSign",
 		Vector3.new(15, 4.2, 0.5),
-		anchorCF * CFrame.new(0, 16.5, gateZ),
+		anchorCF * CFrame.new(0, 19.2, gateZ),
 		floorCol,
-		Enum.Material.Glass,
+		Enum.Material.SmoothPlastic,
 		false,
 		1
 	)
 	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromOffset(250, 62)
-	bb.MaxDistance = 140
+	bb.Size = UDim2.fromOffset(200, 48)
+	bb.MaxDistance = 64
 	bb.Parent = signBoard
 
 	local nameLbl = Instance.new("TextLabel")
@@ -20270,9 +20746,9 @@ function BaseService.RebuildBaseVisual(ownerUserId: number)
 	)
 
 	local vbb = Instance.new("BillboardGui")
-	vbb.Size = UDim2.fromOffset(220, 42)
+	vbb.Size = UDim2.fromOffset(180, 34)
 	vbb.StudsOffset = Vector3.new(0, 6.2, 0)
-	vbb.MaxDistance = 85
+	vbb.MaxDistance = 48
 	vbb.Parent = vaultGlass
 	local vlbl = Instance.new("TextLabel")
 	vlbl.BackgroundTransparency = 1
@@ -20984,7 +21460,7 @@ return BaseService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003E08A00C5A">
+				<Item class="ModuleScript" referent="RBX0000003E60CCF46B">
 					<Properties>
 						<string name="Name">ClanService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21251,7 +21727,7 @@ return ClanService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003F43476368">
+				<Item class="ModuleScript" referent="RBX0000003FFD8080B1">
 					<Properties>
 						<string name="Name">CraftingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21392,7 +21868,7 @@ return CraftingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000040112E82C1">
+				<Item class="ModuleScript" referent="RBX000000409CD3FDBD">
 					<Properties>
 						<string name="Name">CreatureService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22404,7 +22880,7 @@ return CreatureService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000413F331BF5">
+				<Item class="ModuleScript" referent="RBX00000041B5E39C5B">
 					<Properties>
 						<string name="Name">CrossServerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -23619,7 +24095,7 @@ return CrossServerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004219C52F5C">
+				<Item class="ModuleScript" referent="RBX000000428BB6EE25">
 					<Properties>
 						<string name="Name">DataService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24720,7 +25196,7 @@ return DataService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000043AFBC73BD">
+				<Item class="ModuleScript" referent="RBX0000004323961031">
 					<Properties>
 						<string name="Name">EconomyLedgerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25082,7 +25558,7 @@ return EconomyLedgerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000440FB1E3F9">
+				<Item class="ModuleScript" referent="RBX00000044B04C321C">
 					<Properties>
 						<string name="Name">EventService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25939,7 +26415,7 @@ return EventService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000045B25E31DE">
+				<Item class="ModuleScript" referent="RBX000000455BCCECB0">
 					<Properties>
 						<string name="Name">FeedbackService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26043,7 +26519,7 @@ return FeedbackService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000460DE4A992">
+				<Item class="ModuleScript" referent="RBX00000046A38F721B">
 					<Properties>
 						<string name="Name">HighlightService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26301,7 +26777,7 @@ return HighlightService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000475A6F6438">
+				<Item class="ModuleScript" referent="RBX00000047B8EB49F1">
 					<Properties>
 						<string name="Name">LeaderstatsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26474,7 +26950,7 @@ return LeaderstatsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004880EB5B5D">
+				<Item class="ModuleScript" referent="RBX000000481C1B0578">
 					<Properties>
 						<string name="Name">LiveEventCampaignService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26687,7 +27163,7 @@ return LiveEventCampaignService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004991337CB8">
+				<Item class="ModuleScript" referent="RBX00000049CC697976">
 					<Properties>
 						<string name="Name">LiveOpsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -27064,7 +27540,7 @@ return LiveOpsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004A8220A4F8">
+				<Item class="ModuleScript" referent="RBX0000004A787E3F96">
 					<Properties>
 						<string name="Name">MatchmakingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -27586,7 +28062,7 @@ return MatchmakingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004B0CCA583B">
+				<Item class="ModuleScript" referent="RBX0000004B4AC7991C">
 					<Properties>
 						<string name="Name">MonetizationService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -28426,7 +28902,7 @@ return MonetizationService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004C1CBB5416">
+				<Item class="ModuleScript" referent="RBX0000004C8CACAFBE">
 					<Properties>
 						<string name="Name">QuestService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29087,7 +29563,7 @@ return QuestService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004D74DE8912">
+				<Item class="ModuleScript" referent="RBX0000004DB3E25F55">
 					<Properties>
 						<string name="Name">RaidService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -29852,7 +30328,7 @@ return RaidService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004E940D3FDD">
+				<Item class="ModuleScript" referent="RBX0000004E72300E01">
 					<Properties>
 						<string name="Name">RetentionService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30054,7 +30530,7 @@ return RetentionService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004F5D90F854">
+				<Item class="ModuleScript" referent="RBX0000004F7749C517">
 					<Properties>
 						<string name="Name">RevenueAnalyticsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30457,7 +30933,7 @@ return RevenueAnalyticsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000509ACBBB28">
+				<Item class="ModuleScript" referent="RBX00000050FC5A63A8">
 					<Properties>
 						<string name="Name">SecurityService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30988,7 +31464,7 @@ return SecurityService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000514B25EF8D">
+				<Item class="ModuleScript" referent="RBX00000051A2E8DA17">
 					<Properties>
 						<string name="Name">ServerHealthService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -31220,7 +31696,7 @@ return ServerHealthService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000005284354A8D">
+				<Item class="ModuleScript" referent="RBX0000005221A7923F">
 					<Properties>
 						<string name="Name">SocialService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -31680,7 +32156,7 @@ return SocialService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000053035BF85C">
+				<Item class="ModuleScript" referent="RBX00000053CDCD78CB">
 					<Properties>
 						<string name="Name">WorldBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -32237,8 +32713,8 @@ local function buildCentralNexus(parent: Folder)
 		false
 	)
 	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromOffset(300, 74)
-	bb.MaxDistance = 160
+	bb.Size = UDim2.fromOffset(230, 56)
+	bb.MaxDistance = 68
 	bb.Parent = signPart
 
 	local t1 = Instance.new("TextLabel")
@@ -32584,8 +33060,8 @@ local function buildBiomes(parent: Folder)
 			false
 		)
 		local bb = Instance.new("BillboardGui")
-		bb.Size = UDim2.fromOffset(180, 40)
-		bb.MaxDistance = 120
+		bb.Size = UDim2.fromOffset(150, 32)
+		bb.MaxDistance = 58
 		bb.Parent = lblAnchor
 		local lbl = Instance.new("TextLabel")
 		lbl.BackgroundTransparency = 1
@@ -32715,8 +33191,8 @@ local function buildPlotSpeedwaysAndAnchors(parent: Folder)
 			false
 		)
 		local pbb = Instance.new("BillboardGui")
-		pbb.Size = UDim2.fromOffset(150, 32)
-		pbb.MaxDistance = 175
+		pbb.Size = UDim2.fromOffset(128, 28)
+		pbb.MaxDistance = 64
 		pbb.Parent = plotSignAnchor
 		local plbl = Instance.new("TextLabel")
 		plbl.BackgroundTransparency = 1
@@ -33023,9 +33499,9 @@ local function buildAnimatedWorldPortalsAndPvpRing(root: Folder)
 
 		local bb = Instance.new("BillboardGui")
 		bb.Name = "PortalSign"
-		bb.Size = UDim2.fromOffset(180, 38)
+		bb.Size = UDim2.fromOffset(148, 32)
 		bb.StudsOffset = Vector3.new(0, 7.2, 0)
-		bb.MaxDistance = 95
+		bb.MaxDistance = 54
 		bb.Parent = frame
 		local lbl = Instance.new("TextLabel")
 		lbl.BackgroundTransparency = 1
@@ -33321,9 +33797,9 @@ function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) 
 	)
 	local kGui = Instance.new("BillboardGui")
 	kGui.Name = "TutorialKioskGui"
-	kGui.Size = UDim2.fromOffset(240, 74)
+	kGui.Size = UDim2.fromOffset(192, 56)
 	kGui.StudsOffset = Vector3.new(0, 3.3, 0)
-	kGui.MaxDistance = 95
+	kGui.MaxDistance = 42
 	kGui.Parent = kBoard
 	local kTitle = Instance.new("TextLabel")
 	kTitle.BackgroundColor3 = Color3.fromRGB(14, 19, 36)
@@ -33402,9 +33878,9 @@ function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) 
 		)
 		local sbb = Instance.new("BillboardGui")
 		sbb.Name = "WayfinderTag"
-		sbb.Size = UDim2.fromOffset(175, 34)
+		sbb.Size = UDim2.fromOffset(145, 28)
 		sbb.StudsOffset = Vector3.new(0, 2.2, 0)
-		sbb.MaxDistance = 90
+		sbb.MaxDistance = 52
 		sbb.Parent = blade
 		local slbl = Instance.new("TextLabel")
 		slbl.BackgroundColor3 = Color3.fromRGB(16, 22, 42)
@@ -33603,7 +34079,7 @@ return WorldBuilder
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000543E3D93DF">
+				<Item class="ModuleScript" referent="RBX00000054E28D1B4A">
 					<Properties>
 						<string name="Name">WorldLandmarkBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -34293,7 +34769,7 @@ return WorldLandmarkBuilder
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000551C11D764">
+				<Item class="ModuleScript" referent="RBX00000055BEBE436A">
 					<Properties>
 						<string name="Name">WorldVisualRebuild</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -35669,11 +36145,11 @@ return WorldVisualRebuild
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000563CD9656C">
+			<Item class="Folder" referent="RBX000000561A7E35AD">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000005772017234">
+				<Item class="ModuleScript" referent="RBX00000057C367E884">
 					<Properties>
 						<string name="Name">ProfileStore</string>
 						<ProtectedString name="Source"><![CDATA[--[[
@@ -37924,29 +38400,29 @@ return ProfileStore]]></ProtectedString>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerStorage" referent="RBX00000058A7B41E15">
+	<Item class="ServerStorage" referent="RBX000000586B483CCE">
 		<Properties>
 			<string name="Name">ServerStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX00000059B87325EF">
+		<Item class="Folder" referent="RBX0000005984D0D042">
 			<Properties>
 				<string name="Name">Templates</string>
 			</Properties>
 		</Item>
-		<Item class="Folder" referent="RBX0000005A45C7A64C">
+		<Item class="Folder" referent="RBX0000005AC4803DA3">
 			<Properties>
 				<string name="Name">BackupData</string>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="StarterGui" referent="RBX0000005B2B7D2F62">
+	<Item class="StarterGui" referent="RBX0000005BC4DFB2A2">
 		<Properties>
 			<string name="Name">StarterGui</string>
 			<bool name="ShowDevelopmentGui">true</bool>
 			<token name="ScreenOrientation">2</token>
 		</Properties>
 	</Item>
-	<Item class="StarterPlayer" referent="RBX0000005CFF642C7F">
+	<Item class="StarterPlayer" referent="RBX0000005C31257BFF">
 		<Properties>
 			<string name="Name">StarterPlayer</string>
 			<bool name="AutoJumpEnabled">true</bool>
@@ -37959,11 +38435,11 @@ return ProfileStore]]></ProtectedString>
 			<float name="CameraMinZoomDistance">6</float>
 			<bool name="UserEmotesEnabled">true</bool>
 		</Properties>
-		<Item class="StarterPlayerScripts" referent="RBX0000005DC363F842">
+		<Item class="StarterPlayerScripts" referent="RBX0000005DA734CA99">
 			<Properties>
 				<string name="Name">StarterPlayerScripts</string>
 			</Properties>
-			<Item class="LocalScript" referent="RBX0000005EE51C65E4">
+			<Item class="LocalScript" referent="RBX0000005E1E6ED60B">
 				<Properties>
 					<string name="Name">Client</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -38023,6 +38499,18 @@ local function clientStep(name: string, fn: () -> ()): boolean
 	warn(`[SS27 Client] [ERROR] {name} ({ms} ms): {tostring(err)}`)
 	return false
 end
+
+-- v3.0.0-rc3.1: Apply warm comfort-first third-person camera framing (keeps R6/R15 avatar scale untouched!)
+clientStep("CameraComfortFraming", function()
+	CameraController.ApplyComfortFraming(localPlayer)
+	if localPlayer then
+		localPlayer.CharacterAdded:Connect(function()
+			task.defer(function()
+				CameraController.ApplyComfortFraming(localPlayer)
+			end)
+		end)
+	end
+end)
 
 -- Create root ScreenGui with dynamic UIScale (responsive for phones + Accessibility scaler!)
 local screenGui = Instance.new("ScreenGui")
@@ -38552,11 +39040,11 @@ print(
 ]]></ProtectedString>
 					<bool name="Disabled">false</bool>
 				</Properties>
-				<Item class="Folder" referent="RBX0000005FCA3B65D9">
+				<Item class="Folder" referent="RBX0000005F7CDC35DE">
 					<Properties>
 						<string name="Name">Controllers</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX00000060AE7845B3">
+					<Item class="ModuleScript" referent="RBX00000060BFB399E5">
 						<Properties>
 							<string name="Name">AnimationController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -40718,7 +41206,7 @@ return AnimationController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006134B880C7">
+					<Item class="ModuleScript" referent="RBX000000611622D880">
 						<Properties>
 							<string name="Name">AtmosphereController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -41063,7 +41551,7 @@ return AtmosphereController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000062744C2E8E">
+					<Item class="ModuleScript" referent="RBX00000062E5AE4B1C">
 						<Properties>
 							<string name="Name">CameraController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -41088,15 +41576,63 @@ export type CameraMode = "Default" | "Inspect" | "Evolution" | "BaseShowcase" | 
 
 local MAX_TRANSITION_SEC = 4.0
 
+-- v3.0.0-rc3.1: Comfort-first third-person avatar framing (standard R6/R15 avatars stay 100% undistorted!)
+-- Replaces Roblox's 128..400-stud max zoom & 70-deg wide FOV so avatars read warmly & heroically beside pets/bases.
+local COMFORT_FOV = 62
+local COMFORT_MIN_ZOOM = 7
+local COMFORT_MAX_ZOOM = 38
+local COMFORT_CAMERA_OFFSET = Vector3.new(0, 0.75, 0)
+
 local currentMode: CameraMode = "Default"
 local reducedMotion = false
 local activeToken = 0
-local savedFov = 70
+local savedFov = COMFORT_FOV
 local lastFocusPos: Vector3? = nil
 local restoreCount = 0
 
 local function getCamera(): Camera?
 	return workspace.CurrentCamera
+end
+
+function CameraController.GetComfortFramingConfig(): {
+	FieldOfView: number,
+	MinZoom: number,
+	MaxZoom: number,
+	CameraOffsetY: number,
+}
+	return {
+		FieldOfView = COMFORT_FOV,
+		MinZoom = COMFORT_MIN_ZOOM,
+		MaxZoom = COMFORT_MAX_ZOOM,
+		CameraOffsetY = COMFORT_CAMERA_OFFSET.Y,
+	}
+end
+
+--- Applies comfortable, player-controlled camera framing without distorting standard R6/R15 avatars.
+function CameraController.ApplyComfortFraming(player: Player?)
+	savedFov = COMFORT_FOV
+	local cam = getCamera()
+	if cam then
+		pcall(function()
+			cam.CameraType = Enum.CameraType.Custom
+			cam.FieldOfView = COMFORT_FOV
+		end)
+	end
+	if player then
+		pcall(function()
+			player.CameraMinZoomDistance = COMFORT_MIN_ZOOM
+			player.CameraMaxZoomDistance = COMFORT_MAX_ZOOM
+		end)
+		local char = player.Character
+		if char then
+			local hum = char:FindFirstChildOfClass("Humanoid")
+			if hum then
+				pcall(function()
+					hum.CameraOffset = COMFORT_CAMERA_OFFSET
+				end)
+			end
+		end
+	end
 end
 
 function CameraController.SetReducedMotion(enabled: boolean)
@@ -41231,7 +41767,7 @@ return CameraController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000063A8F14053">
+					<Item class="ModuleScript" referent="RBX000000638CA2CA2A">
 						<Properties>
 							<string name="Name">CaptureAndInviteController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -41419,7 +41955,7 @@ return CaptureAndInviteController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000064B8779FB8">
+					<Item class="ModuleScript" referent="RBX000000643FD91914">
 						<Properties>
 							<string name="Name">DevDiagnosticsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -41827,7 +42363,7 @@ return DevDiagnosticsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000065E78FA148">
+					<Item class="ModuleScript" referent="RBX000000657DA25E4F">
 						<Properties>
 							<string name="Name">ExpansionPanels</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -43211,7 +43747,7 @@ return ExpansionPanels
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX000000664AC7748A">
+					<Item class="ModuleScript" referent="RBX000000660A235E31">
 						<Properties>
 							<string name="Name">HudController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -43282,69 +43818,92 @@ local toastStack: Frame? = nil
 local tutorialIsOpen = false
 
 function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
-	-- 1. Top Resource Bar
+	-- v3.0.0-rc3.1: Redesigned sunlit pill-chip Top Resource Bar (clean visual hierarchy + phone-safe!)
 	local topBar = Components.MakeGlassPanel({
 		Name = "TopResourceBar",
-		Size = UDim2.fromOffset(620, 56),
+		Size = UDim2.new(0.70, 0, 0, 56),
 		Position = UDim2.new(0.5, 0, 0, 12),
 		AnchorPoint = Vector2.new(0.5, 0),
-		StrokeColor = Theme.Colors.StrokeCyan,
+		StrokeColor = Theme.Colors.StrokeGold,
 		Radius = Theme.Radii.Pill,
+		Transparency = 0.08,
 		Parent = parentGui,
 	})
-	Components.AddPadding(topBar, 16, 6)
+	topBar:SetAttribute("HudVersion", "rc3.1")
+	local topConstraint = Instance.new("UISizeConstraint")
+	topConstraint.MinSize = Vector2.new(320, 50)
+	topConstraint.MaxSize = Vector2.new(668, 58)
+	topConstraint.Parent = topBar
+	Components.AddPadding(topBar, 10, 6)
 
 	local topLayout = Instance.new("UIListLayout")
 	topLayout.FillDirection = Enum.FillDirection.Horizontal
 	topLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 	topLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-	topLayout.Padding = UDim.new(0, 14)
+	topLayout.Padding = UDim.new(0, 8)
 	topLayout.Parent = topBar
 
+	local function makeStatChip(chipName: string, width: number, strokeCol: Color3, bgCol: Color3): Frame
+		local chip = Instance.new("Frame")
+		chip.Name = chipName
+		chip.Size = UDim2.fromOffset(width, 38)
+		chip.BackgroundColor3 = bgCol
+		chip.BackgroundTransparency = 0.28
+		chip.BorderSizePixel = 0
+		Components.AddCorner(chip, Theme.Radii.Pill)
+		Components.AddStroke(chip, strokeCol, 1.5, 0.35)
+		chip.Parent = topBar
+		return chip
+	end
+
+	local energyChip = makeStatChip("EnergyChip", 122, Theme.Colors.AccentGold, Color3.fromRGB(58, 46, 22))
 	energyLbl = Components.MakeLabel({
 		Name = "Energy",
 		Text = "⚡ 0",
-		Size = UDim2.fromOffset(115, 36),
+		Size = UDim2.fromScale(1, 1),
 		Font = Theme.Fonts.Display,
-		TextSize = 20,
+		TextSize = 18,
 		Color = Theme.Colors.AccentGold,
 		AlignX = Enum.TextXAlignment.Center,
-		Parent = topBar,
+		Parent = energyChip,
 	})
+	local shardsChip = makeStatChip("ShardsChip", 96, Theme.Colors.AccentCyan, Color3.fromRGB(22, 48, 68))
 	shardsLbl = Components.MakeLabel({
 		Name = "Shards",
 		Text = "💎 0",
-		Size = UDim2.fromOffset(88, 36),
+		Size = UDim2.fromScale(1, 1),
 		Font = Theme.Fonts.Display,
-		TextSize = 19,
+		TextSize = 17,
 		Color = Theme.Colors.AccentCyan,
 		AlignX = Enum.TextXAlignment.Center,
-		Parent = topBar,
+		Parent = shardsChip,
 	})
+	local incomeChip = makeStatChip("IncomeChip", 92, Theme.Colors.AccentEmerald, Color3.fromRGB(20, 52, 42))
 	incomeLbl = Components.MakeLabel({
 		Name = "Income",
 		Text = "+0/s",
-		Size = UDim2.fromOffset(88, 34),
-		Font = Theme.Fonts.Heading,
-		TextSize = 14,
-		Color = Theme.Colors.AccentEmerald,
-		AlignX = Enum.TextXAlignment.Center,
-		Parent = topBar,
-	})
-	shieldLbl = Components.MakeLabel({
-		Name = "ShieldStatus",
-		Text = "🛡 READY",
-		Size = UDim2.fromOffset(110, 34),
+		Size = UDim2.fromScale(1, 1),
 		Font = Theme.Fonts.Heading,
 		TextSize = 13,
 		Color = Theme.Colors.AccentEmerald,
 		AlignX = Enum.TextXAlignment.Center,
-		Parent = topBar,
+		Parent = incomeChip,
+	})
+	local shieldChip = makeStatChip("ShieldChip", 112, Theme.Colors.AccentCyan, Color3.fromRGB(26, 40, 68))
+	shieldLbl = Components.MakeLabel({
+		Name = "ShieldStatus",
+		Text = "🛡 READY",
+		Size = UDim2.fromScale(1, 1),
+		Font = Theme.Fonts.Heading,
+		TextSize = 12,
+		Color = Theme.Colors.AccentEmerald,
+		AlignX = Enum.TextXAlignment.Center,
+		Parent = shieldChip,
 	})
 	vaultBtn = Components.MakeNeonButton({
 		Name = "CollectVaultBtn",
 		Text = "🏦 VAULT: 0",
-		Size = UDim2.fromOffset(132, 38),
+		Size = UDim2.fromOffset(138, 40),
 		Color = Theme.Colors.AccentEmerald,
 		TextSize = 12,
 		Parent = topBar,
@@ -43397,17 +43956,21 @@ function HudController.Init(parentGui: ScreenGui, cbs: HudCallbacks)
 		Parent = tBtn,
 	})
 
-	-- 2. Interactive Live Tutorial Banner (with direct GUIDE [H] button, progress bar & Skip)
+	-- 2. Interactive Live Tutorial Banner (compact uncluttered pill below top bar with phone constraint)
 	guideBanner = Components.MakeGlassPanel({
 		Name = "OnboardingGuide",
-		Size = UDim2.fromOffset(650, 46),
-		Position = UDim2.new(0.5, 0, 0, 74),
+		Size = UDim2.new(0.62, 0, 0, 42),
+		Position = UDim2.new(0.5, 0, 0, 76),
 		AnchorPoint = Vector2.new(0.5, 0),
 		StrokeColor = Theme.Colors.StrokeGold,
-		Radius = Theme.Radii.Medium,
-		Transparency = 0.10,
+		Radius = Theme.Radii.Pill,
+		Transparency = 0.14,
 		Parent = parentGui,
 	})
+	local guideConstraint = Instance.new("UISizeConstraint")
+	guideConstraint.MinSize = Vector2.new(290, 40)
+	guideConstraint.MaxSize = Vector2.new(580, 44)
+	guideConstraint.Parent = guideBanner
 	guideText = Components.MakeLabel({
 		Name = "GuideStepText",
 		Text = QuestsConfig.TutorialSteps[1].Hint,
@@ -43942,7 +44505,7 @@ return HudController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000067F19FAE5C">
+					<Item class="ModuleScript" referent="RBX00000067C6A7E91A">
 						<Properties>
 							<string name="Name">InputController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -44176,7 +44739,7 @@ return InputController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000068F7300483">
+					<Item class="ModuleScript" referent="RBX000000686EF35A69">
 						<Properties>
 							<string name="Name">PanelsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -45749,7 +46312,7 @@ return PanelsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000069C865E398">
+					<Item class="ModuleScript" referent="RBX0000006941033AED">
 						<Properties>
 							<string name="Name">SoundController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -45973,7 +46536,7 @@ return SoundController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006ADD90A3DB">
+					<Item class="ModuleScript" referent="RBX0000006A72625E59">
 						<Properties>
 							<string name="Name">TutorialController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -46305,9 +46868,10 @@ local function ensure3DGuide()
 		return p
 	end
 
-	arrowShaft = mkChevronPart("ArrowShaft", Vector3.new(0.45, 0.24, 1.85))
-	arrowWingL = mkChevronPart("ArrowWingL", Vector3.new(0.40, 0.24, 1.25))
-	arrowWingR = mkChevronPart("ArrowWingR", Vector3.new(0.40, 0.24, 1.25))
+	-- v3.0.0-rc3.1: Sleek, tasteful guide compass dart (~40% slimmer so it never dominates the avatar!)
+	arrowShaft = mkChevronPart("ArrowShaft", Vector3.new(0.26, 0.15, 1.05))
+	arrowWingL = mkChevronPart("ArrowWingL", Vector3.new(0.24, 0.15, 0.72))
+	arrowWingR = mkChevronPart("ArrowWingR", Vector3.new(0.24, 0.15, 0.72))
 
 	local att0 = Instance.new("Attachment")
 	att0.Name = "ArrowAtt"
@@ -46333,8 +46897,8 @@ local function ensure3DGuide()
 	beam.Name = "TutorialWaypointBeam"
 	beam.Attachment0 = att0
 	beam.Attachment1 = att1
-	beam.Width0 = 0.28
-	beam.Width1 = 0.55
+	beam.Width0 = 0.12
+	beam.Width1 = 0.20
 	beam.FaceCamera = true
 	beam.LightEmission = 0
 	beam.Segments = 8
@@ -47354,7 +47918,7 @@ return TutorialController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006BD09FE3FC">
+					<Item class="ModuleScript" referent="RBX0000006B7EF6B918">
 						<Properties>
 							<string name="Name">VisualEffectsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -48015,7 +48579,7 @@ return VisualEffectsController
 			</Item>
 		</Item>
 	</Item>
-	<Item class="Lighting" referent="RBX0000006C9586DA8D">
+	<Item class="Lighting" referent="RBX0000006C6E3B1B15">
 		<Properties>
 			<string name="Name">Lighting</string>
 			<Color3 name="Ambient">
@@ -48048,14 +48612,14 @@ return VisualEffectsController
 			<token name="Technology">3</token>
 		</Properties>
 	</Item>
-	<Item class="SoundService" referent="RBX0000006D5BB2AD0E">
+	<Item class="SoundService" referent="RBX0000006D67E9E85A">
 		<Properties>
 			<string name="Name">SoundService</string>
 			<bool name="RespectFilteringEnabled">true</bool>
 			<token name="AmbientReverb">0</token>
 		</Properties>
 	</Item>
-	<Item class="HttpService" referent="RBX0000006E89697921">
+	<Item class="HttpService" referent="RBX0000006EDCBEB4B9">
 		<Properties>
 			<string name="Name">HttpService</string>
 			<bool name="HttpEnabled">false</bool>

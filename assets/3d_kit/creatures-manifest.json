@@ -1,0 +1,221 @@
+{
+  "schema": "ss27-flagship-creatures-v1",
+  "version": "3.0.0-rc3.1",
+  "license": "CC0-1.0 / First-Party Original",
+  "total_flagship_creatures": 10,
+  "total_vertices": 12970,
+  "total_triangles": 24700,
+  "preview": "assets/3d_kit/previews/flagship_10_creatures_overview.png",
+  "creatures": [
+    {
+      "id": "volt_pup",
+      "name": "Voltpup",
+      "rarity": "Common",
+      "biome": "Nexus",
+      "vertices": 1400,
+      "triangles": 2664,
+      "dimensions_studs_ref": [
+        1.987,
+        3.163,
+        4.254
+      ],
+      "status": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "in_engine_luau_status": "INTEGRATED_IN_RBXLX",
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/creatures/volt_pup.glb",
+      "glb_bytes": 55376,
+      "glb_sha256": "b344edcf4066bc94e7ce4c739755119a674d1e7a7882fa6c887fa39a3b97edc0",
+      "obj": "assets/3d_kit/creatures/volt_pup.obj",
+      "mtl": "assets/3d_kit/creatures/volt_pup.mtl"
+    },
+    {
+      "id": "moss_hopper",
+      "name": "Mosshopper",
+      "rarity": "Common",
+      "biome": "VerdantDome",
+      "vertices": 1542,
+      "triangles": 2952,
+      "dimensions_studs_ref": [
+        2.676,
+        2.219,
+        3.204
+      ],
+      "status": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "in_engine_luau_status": "INTEGRATED_IN_RBXLX",
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/creatures/moss_hopper.glb",
+      "glb_bytes": 61104,
+      "glb_sha256": "ea2d2f44d15197244f63d63648a9cdd6074b06ff2660a86f463117972a6a0505",
+      "obj": "assets/3d_kit/creatures/moss_hopper.obj",
+      "mtl": "assets/3d_kit/creatures/moss_hopper.mtl"
+    },
+    {
+      "id": "pebble_core",
+      "name": "Pebblecore",
+      "rarity": "Common",
+      "biome": "SolarSpire",
+      "vertices": 844,
+      "triangles": 1596,
+      "dimensions_studs_ref": [
+        3.787,
+        3.409,
+        2.41
+      ],
+      "status": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "in_engine_luau_status": "INTEGRATED_IN_RBXLX",
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/creatures/pebble_core.glb",
+      "glb_bytes": 33660,
+      "glb_sha256": "96f78cd5e91408ee6a520ee018714c855a7d64b89c4fd7703762b0a78ca447d1",
+      "obj": "assets/3d_kit/creatures/pebble_core.obj",
+      "mtl": "assets/3d_kit/creatures/pebble_core.mtl"
+    },
+    {
+      "id": "glow_fin",
+      "name": "Glowfin",
+      "rarity": "Uncommon",
+      "biome": "CryoVault",
+      "vertices": 1128,
+      "triangles": 2160,
+      "dimensions_studs_ref": [
+        3.377,
+        2.673,
+        4.094
+      ],
+      "status": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "in_engine_luau_status": "INTEGRATED_IN_RBXLX",
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/creatures/glow_fin.glb",
+      "glb_bytes": 44956,
+      "glb_sha256": "eb808704e11bf3936dac2040bd09d9bf090a6fc04e8eb7b95e597f995b507652",
+      "obj": "assets/3d_kit/creatures/glow_fin.obj",
+      "mtl": "assets/3d_kit/creatures/glow_fin.mtl"
+    },
+    {
+      "id": "spark_owl",
+      "name": "Sparkowl",
+      "rarity": "Uncommon",
+      "biome": "Nexus",
+      "vertices": 1023,
+      "triangles": 1950,
+      "dimensions_studs_ref": [
+        3.059,
+        2.895,
+        2.907
+      ],
+      "status": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "in_engine_luau_status": "INTEGRATED_IN_RBXLX",
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/creatures/spark_owl.glb",
+      "glb_bytes": 40776,
+      "glb_sha256": "0bc52d980ce7fa4f47c4b555cbf0a10864a3c9e25940179e2d0fbd33311bc82c",
+      "obj": "assets/3d_kit/creatures/spark_owl.obj",
+      "mtl": "assets/3d_kit/creatures/spark_owl.mtl"
+    },
+    {
+      "id": "frost_mite",
+      "name": "Frostmite",
+      "rarity": "Uncommon",
+      "biome": "CryoVault",
+      "vertices": 984,
+      "triangles": 1860,
+      "dimensions_studs_ref": [
+        4.024,
+        2.539,
+        2.767
+      ],
+      "status": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "in_engine_luau_status": "INTEGRATED_IN_RBXLX",
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/creatures/frost_mite.glb",
+      "glb_bytes": 39064,
+      "glb_sha256": "89ca49ce94edb7e400fd43cdd68553a2985a3fc0af418919fbb87f48bd1f18d0",
+      "obj": "assets/3d_kit/creatures/frost_mite.obj",
+      "mtl": "assets/3d_kit/creatures/frost_mite.mtl"
+    },
+    {
+      "id": "amber_lynx",
+      "name": "Amberlynx",
+      "rarity": "Rare",
+      "biome": "SolarSpire",
+      "vertices": 1604,
+      "triangles": 3056,
+      "dimensions_studs_ref": [
+        1.987,
+        3.163,
+        4.254
+      ],
+      "status": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "in_engine_luau_status": "INTEGRATED_IN_RBXLX",
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/creatures/amber_lynx.glb",
+      "glb_bytes": 63344,
+      "glb_sha256": "f99a8b2946b7ed1e768c4907dc5d9daabe9c61f1303e3b99f76ca1901e844e6a",
+      "obj": "assets/3d_kit/creatures/amber_lynx.obj",
+      "mtl": "assets/3d_kit/creatures/amber_lynx.mtl"
+    },
+    {
+      "id": "vine_drake",
+      "name": "Vinedrake",
+      "rarity": "Rare",
+      "biome": "VerdantDome",
+      "vertices": 1370,
+      "triangles": 2616,
+      "dimensions_studs_ref": [
+        5.137,
+        3.286,
+        4.76
+      ],
+      "status": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "in_engine_luau_status": "INTEGRATED_IN_RBXLX",
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/creatures/vine_drake.glb",
+      "glb_bytes": 54320,
+      "glb_sha256": "9f6cd48e3f30f8f3915c3a9f1fc037483259d154a1bfdb60b4bd5943eb1361f6",
+      "obj": "assets/3d_kit/creatures/vine_drake.obj",
+      "mtl": "assets/3d_kit/creatures/vine_drake.mtl"
+    },
+    {
+      "id": "prism_jelly",
+      "name": "Prismjelly",
+      "rarity": "Rare",
+      "biome": "CryoVault",
+      "vertices": 1324,
+      "triangles": 2520,
+      "dimensions_studs_ref": [
+        3.133,
+        3.52,
+        3.133
+      ],
+      "status": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "in_engine_luau_status": "INTEGRATED_IN_RBXLX",
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/creatures/prism_jelly.glb",
+      "glb_bytes": 52436,
+      "glb_sha256": "d0458d4661e4afccd08316a2c16096028cb56969d0884d9a37a6bd17fcddeb05",
+      "obj": "assets/3d_kit/creatures/prism_jelly.obj",
+      "mtl": "assets/3d_kit/creatures/prism_jelly.mtl"
+    },
+    {
+      "id": "prism_fox",
+      "name": "Prismfox",
+      "rarity": "Epic",
+      "biome": "CryoVault",
+      "vertices": 1751,
+      "triangles": 3326,
+      "dimensions_studs_ref": [
+        2.084,
+        3.252,
+        4.286
+      ],
+      "status": "EXPORTED_PENDING_STUDIO_IMPORT",
+      "in_engine_luau_status": "INTEGRATED_IN_RBXLX",
+      "license": "CC0-1.0 / First-Party Original",
+      "glb": "assets/3d_kit/creatures/prism_fox.glb",
+      "glb_bytes": 68952,
+      "glb_sha256": "7b177a0a9d523e600ee666f343636b63bbb7be9c00f7181f7944c27178ca804f",
+      "obj": "assets/3d_kit/creatures/prism_fox.obj",
+      "mtl": "assets/3d_kit/creatures/prism_fox.mtl"
+    }
+  ]
+}

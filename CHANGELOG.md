@@ -1,5 +1,34 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[3.0.0-rc3.1]` — 2026-12-04 (`COMPLETE VISUAL PROTOTYPE` — Section 2 Approval Gate vor `v3.0.0-rc4`)
+
+> **Scope-Entscheidung (Owner via Section-2-Freigabe-Gate):** Vollständige Fertigstellung aller fehlenden spielbaren Prototyp-Säulen + Kamera-/Avatar-Proportionen — **bewusster Stopp VOR der vollen 5-Welten-/100-Kreaturen-Expansion (`v3.0.0-rc4`)**, bis der Owner den kompletten Prototyp in echtem Roblox Studio geprüft und visuell freigegeben hat.  
+> **Status:** Pre-Release (`RELEASE_CHANNEL = "RC3_1_VISUAL_PROTOTYPE"`, **`1,211 / 1,211` Tests PASS (`0` failed)**, **`0` Security Errors / `0` Warnings**, **`0` 3D OBB Overlaps**, **`0` Coplanar Top Faces**, **`0` `Neon`/`ForceField`/`Glass` in Welt & Spieler-Basen**). Echte Roblox-Studio-Verifikation (`F5`) bleibt **`PENDING OWNER VERIFICATION`**.
+
+### Die 4 neuen Prototyp-Upgrades (`v3.0.0-rc3.1`)
+- **1. Modulare Spieler-Basis-Villa (`src/server/Services/BaseService.luau`, `ArchitectureStyle = "VillaPrototype_rc3.1"`):**
+  - Böden auf **`Marble`** aufgewertet; solide warme **`Plaster`**-Villa-Wände (statt halbtransparenter Geister-Wände) mit **`Limestone`**-Sockelleisten, gerahmten **`WoodPlanks`**-Erkerfenstern, Messing-Gesimsen & Balkon-Geländerpfosten mit Kugeln.
+  - **Satteldach-Torhaus** mit echten **`WedgePart`**-Dachflächen (`GateGableFront`/`GateGableBack`, `Slate`), `GateRidgeBeam`, `GateCrestFinial` (`Marble`-Torpfeiler), sauber unterhalb optionaler `star_arch`-Deko positioniert (**`0` 3D-OBB-Overlaps!**).
+  - Geschnitzte **`Marble`**-Ecksäulen mit Messing-Kapitellen (`BasePillarCap_*`), warmen **nicht-Neon** Laternenkugeln & `PointLight`s (`Shadows=false` für Low-End-GPUs).
+  - Einladender Eingangsbereich: `PorchWelcomeStep` (`Limestone`), 2 bepflanzte Blumenkübel (`GatePlanterBox_L/R` mit `LeafyGrass`-Büschen & Blüten), 2 gemütliche Holz-Innenhofbänke (`VillaBenchSeat_L/R`).
+  - **Bonus-Bugfix:** Verstecktes `Enum.Material.Glass` an `OwnerSign` entfernt (`SmoothPlastic`, Höhe `19.2` sauber über dem Giebel, `MaxDistance = 140 -> 64`). Alle Ownership-, Upgrade- (Floor 1–3), Vault-, Schild- & Raid-Systeme vollständig erhalten!
+- **2. Erste 10 Flaggschiff-Kreaturen neu gestaltet (`CreatureModelBuilder.luau` + `assets/3d_kit/creatures/`):**
+  - Spezies: **`volt_pup` (Voltpup)**, **`moss_hopper` (Mosshopper)**, **`pebble_core` (Pebblecore)**, **`glow_fin` (Glowfin)**, **`spark_owl` (Sparkowl)**, **`frost_mite` (Frostmite)**, **`amber_lynx` (Amberlynx)**, **`vine_drake` (Vinedrake)**, **`prism_jelly` (Prismjelly)**, **`prism_fox` (Prismfox)**.
+  - **Mehrschichtige Tageslicht-Cartoon-Augen (`addEyes`):** Dunkle Kontur (`EyeRim_L/R`), farbige Iris (`LeftEye`/`RightEye`, nicht-`Neon` `SmoothPlastic` gegen Überstrahlen im Sonnenlicht!), dunkle Pupille (`EyePupil_L/R`) und doppelte Glanzlichter (`EyeGlint` + `EyeSpark_L/R`).
+  - **Maßgeschneiderte abgerundete Silhouetten (`applyFlagshipRedesign`):** Rosige Wangen, Schnauzen, Blitz-Schal/Glocke, Garten-Spross-Krone, Kristall-Krone & Stein-Fäustlinge, Koi-Barteln & Blasen, Eulen-Brille & Federbüschel, Schneekrabben-Schneekappe & Riesenscheren, Sonnen-Mähne, Drachen-Hörner/Blattflügel/Blütenschwanz, Quallen-Rüschenrock, 3 Kristall-Fuchsschwänze & Tiara (`100% Anchored`, `CanTouch=false`, `Massless=true` — volle `v3.0.0-rc2` `BulkMoveTo`-Animation erhalten!).
+  - **Zusätzliche echte 3D-Exporte (`scripts/generate-flagship-creatures.py`):** **10 `.glb` + `.obj` + `.mtl`**-Dateien (`24,700` Tris, `12,970` Verts, `2,295.3 KB`, CC0-1.0 / First-Party) + Offline-Vorschaublatt `assets/3d_kit/previews/flagship_10_creatures_overview.png` + `creatures-manifest.json` + Batch-Support in `scripts/blender_export_fbx.py`.
+- **3. Überarbeitetes HUD + aufgeräumte Floating-Texte & subtiler Tutorial-Pfeil:**
+  - `Components.luau`: Satteres Frosted-Sapphire-Gradient, feiner **`TopSheen`**-Glanzstreifen, taktiler **`BtnGloss`** auf Buttons.
+  - `HudController.luau`: Farbcodierte **Pill-Chips** in `TopResourceBar` (`EnergyChip`, `ShardsChip`, `IncomeChip`, `ShieldChip`, `CollectVaultBtn`, `HudVersion = "rc3.1"`), mobile-sichere `UISizeConstraint`s für Top-Bar & kompakten `OnboardingGuide`, 12-Tab-`BottomDock` erhalten.
+  - Floating-Text-Entrümpelung: `LobbySign` `160→68`, `BiomeLabel` `120→58`, `PlotSign` `175→64`, `PortalLabel` `95→54`, `WayfinderTag` `90→52`, `TutorialKiosk` `95→42`, `OwnerSign` `140→64`, `VaultGlass` `85→48`, Creature `InfoTag` `72→44` (`156×46`).
+  - `TutorialController.luau`: ~40 % schlankerer 3D-Kompasspfeil (`ArrowShaft`/`WingL/R`) & feinerer `TutorialWaypointBeam` (`0.28→0.12`, `0.55→0.20`).
+- **4. Kamera- & Avatar-Präsenz-Tuning (`CameraController.luau` + `src/client/init.client.luau`):**
+  - Standard-R6/R15-Avatare bleiben **100 % unverzerrt** (keine Skalierungs-Hacks!).
+  - Neues `CameraController.ApplyComfortFraming(player)` beim Join & Respawn: **`FieldOfView = 62`**, **`CameraMinZoomDistance = 7`**, **`CameraMaxZoomDistance = 38`** (verhindert versehentliches 128–400-Stud-Herauszoomen!), **`Humanoid.CameraOffset = Vector3.new(0, 0.75, 0)`**. Volle Spielerkontrolle (`Enum.CameraType.Custom`) bleibt jederzeit erhalten!
+- **10 fokussierte Regressionstests (`V30-096..105`):** Prüfen Villa-Geometrie, Material-Verbot, Upgrade-Pfad 1→3, 10 Flaggschiff-Kreaturen, HUD-Chips, Billboard-Distanzen & Kamera-Framing (`1,201 → 1,211` PASS, keine aufgeblähten Zähler).
+
+---
+
 ## `[3.0.0-rc3]` — 2026-12-04 (`ULTIMATE VISUAL REBUILD` — Sunlit Rift-Fantasy 2027 World, Native Roblox Terrain, 3D Modular Kit & Seamless PBR Pipeline)
 
 > **Trigger:** Owner Roblox Studio feedback that the game still felt like an early prototype (too empty, too blocky, visually inconsistent, lacking professional 3D assets). Note: prompt mentioned attached screenshots, though none were delivered in message context; prompt truncated at `"Use commercially permitted"`.  

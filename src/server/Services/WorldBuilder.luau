@@ -552,8 +552,8 @@ local function buildCentralNexus(parent: Folder)
 		false
 	)
 	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromOffset(300, 74)
-	bb.MaxDistance = 160
+	bb.Size = UDim2.fromOffset(230, 56)
+	bb.MaxDistance = 68
 	bb.Parent = signPart
 
 	local t1 = Instance.new("TextLabel")
@@ -899,8 +899,8 @@ local function buildBiomes(parent: Folder)
 			false
 		)
 		local bb = Instance.new("BillboardGui")
-		bb.Size = UDim2.fromOffset(180, 40)
-		bb.MaxDistance = 120
+		bb.Size = UDim2.fromOffset(150, 32)
+		bb.MaxDistance = 58
 		bb.Parent = lblAnchor
 		local lbl = Instance.new("TextLabel")
 		lbl.BackgroundTransparency = 1
@@ -1030,8 +1030,8 @@ local function buildPlotSpeedwaysAndAnchors(parent: Folder)
 			false
 		)
 		local pbb = Instance.new("BillboardGui")
-		pbb.Size = UDim2.fromOffset(150, 32)
-		pbb.MaxDistance = 175
+		pbb.Size = UDim2.fromOffset(128, 28)
+		pbb.MaxDistance = 64
 		pbb.Parent = plotSignAnchor
 		local plbl = Instance.new("TextLabel")
 		plbl.BackgroundTransparency = 1
@@ -1338,9 +1338,9 @@ local function buildAnimatedWorldPortalsAndPvpRing(root: Folder)
 
 		local bb = Instance.new("BillboardGui")
 		bb.Name = "PortalSign"
-		bb.Size = UDim2.fromOffset(180, 38)
+		bb.Size = UDim2.fromOffset(148, 32)
 		bb.StudsOffset = Vector3.new(0, 7.2, 0)
-		bb.MaxDistance = 95
+		bb.MaxDistance = 54
 		bb.Parent = frame
 		local lbl = Instance.new("TextLabel")
 		lbl.BackgroundTransparency = 1
@@ -1636,9 +1636,9 @@ function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) 
 	)
 	local kGui = Instance.new("BillboardGui")
 	kGui.Name = "TutorialKioskGui"
-	kGui.Size = UDim2.fromOffset(240, 74)
+	kGui.Size = UDim2.fromOffset(192, 56)
 	kGui.StudsOffset = Vector3.new(0, 3.3, 0)
-	kGui.MaxDistance = 95
+	kGui.MaxDistance = 42
 	kGui.Parent = kBoard
 	local kTitle = Instance.new("TextLabel")
 	kTitle.BackgroundColor3 = Color3.fromRGB(14, 19, 36)
@@ -1717,9 +1717,9 @@ function WorldBuilder.Build(onEasterEggFound: ((Player, string, number, string) 
 		)
 		local sbb = Instance.new("BillboardGui")
 		sbb.Name = "WayfinderTag"
-		sbb.Size = UDim2.fromOffset(175, 34)
+		sbb.Size = UDim2.fromOffset(145, 28)
 		sbb.StudsOffset = Vector3.new(0, 2.2, 0)
-		sbb.MaxDistance = 90
+		sbb.MaxDistance = 52
 		sbb.Parent = blade
 		local slbl = Instance.new("TextLabel")
 		slbl.BackgroundColor3 = Color3.fromRGB(16, 22, 42)

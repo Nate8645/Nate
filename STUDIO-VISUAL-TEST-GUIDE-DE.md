@@ -1,16 +1,50 @@
-# ROBLOX STUDIO VISUELLER TEST-LEITFADEN (DE) — `v2.3.0-rc1`
+# ROBLOX STUDIO VISUELLER TEST-LEITFADEN (DE) — `v3.0.0-rc3.1` (Spielbarer Visual-Prototyp)
 
-**Projekt:** *STEAL & SURVIVE 2027* (`NEXT GENERATION VISUAL EXPERIENCE`)  
-**Datei:** `releases/StealAndSurvive2027.rbxlx`  
-**Ziel:** Echte manuelle Prüfung von **Gate 10 (Visuelle Studio-Verifikation)** und **Gate 11 (Multiplayer-Studio-Verifikation)** auf einem echten Windows/macOS-Gerät in Roblox Studio.
+**Projekt:** *STEAL & SURVIVE 2027* (`COMPLETE VISUAL PROTOTYPE — Section 2 Approval Gate vor v3.0.0-rc4`)  
+**Datei:** `releases/StealAndSurvive2027.rbxlx` (`1,488.3 KB`, `84` Scripts, alle 4 Prototyp-Säulen sofort beim Drücken von `F5` aktiv!)  
+**Ziel:** Echte manuelle Prüfung & visuelle Freigabe des Prototyps in **echtem Roblox Studio**, **bevor** die volle 5-Welten-/100-Kreaturen-Expansion (`v3.0.0-rc4`) gestartet wird.
 
-> ⚠️ **Ehrlicher Hinweis:** Alle automatisierten Tests (`852 / 852 PASS`) wurden offline in der Luau-`0.748`-VM ausgeführt. Erst wenn du diese Checkliste in **echtem Roblox Studio** erfolgreich abhakst, gelten Gate 10 und Gate 11 als bestanden!
+> ⚠️ **Ehrlicher Hinweis:** Alle automatisierten Tests (**`1,211 / 1,211 PASS`, `0` Fehler**) liefen offline in der Luau-`0.748`-VM. Offline-Tests & Python-Mesh-Vorschauen (`assets/3d_kit/previews/*.png`) sind **KEINE echten Roblox-Studio-Screenshots** und ersetzen deine persönliche visuelle Freigabe nicht!
 
 ---
 
-## Schritt 1: Datei herunterladen & in Roblox Studio öffnen (ca. 1 Min.)
+## Abschnitt 0: `v3.0.0-rc3.1` Pflicht-Checkliste (Section-2-Gate vor `v3.0.0-rc4`)
 
-1. Lade **`releases/StealAndSurvive2027.rbxlx`** aus dem GitHub Pre-Release **`v2.3.0-rc1`** herunter.
+1. **Datei laden & starten (ca. 1 Min.):**
+   - Lade **`StealAndSurvive2027.rbxlx`** aus dem GitHub Pre-Release **`v3.0.0-rc3.1`** herunter.
+   - Doppelklick → öffnet direkt in **Roblox Studio**.
+   - Öffne **`View -> Output`** (auf rote Fehler achten) und drücke **`F5` (Play)**.
+2. **Säule 1 — Central Plaza & Terrain (`rc3`):**
+   - [ ] Heller sonniger Tageslicht-Look (`ClockTime = 14.0`), `Grass`-Insel, umgebender Türkis-Ozean (`Terrain`), 4 Biome-Horizontgebirge, volumetrische Wolken.
+   - [ ] 3 Satteldach-Gebäude (*Nursery, Guild Hall, Café*), Teiche & Bogenbrücken, abgerundete Bäume, Blumenbeete, Laternen, kein Z-Fighting / Flackern.
+3. **Säule 2 — Neue modulare Spieler-Basis-Villa (`rc3.1`):**
+   - [ ] Folge dem Wegweiser zu deiner zugewiesenen Basis (`Plot 1..8`).
+   - [ ] Prüfe: **`Marble`-Boden**, **solide warme `Plaster`-Wände** (nicht mehr durchsichtig!), Erkerfenster, **`Slate`-Satteldach-Torhaus (`WedgePart`)**, goldene Säulenkapitelle + warme Laternen, 2 Eingangspflanzkübel, 2 Innenhofbänke, `PorchWelcomeStep`.
+   - [ ] Teste: Basis-Upgrade (`BASE [1]` → Floor 2/3), Vault einsammeln, Schild & Besucher-Klingel.
+4. **Säule 3 — Erste 10 Flaggschiff-Kreaturen (`rc3.1`):**
+   - [ ] Beobachte *Voltpup, Mosshopper, Pebblecore, Glowfin, Sparkowl, Frostmite, Amberlynx, Vinedrake, Prismjelly, Prismfox*.
+   - [ ] Prüfe: Mehrschichtige **Tageslicht-Cartoon-Augen** (dunkle Kontur, farbige Iris, Pupille, 2 Glanzlichter), rosige Wangen, charakteristische Details (Blitz-Schal, Spross-Krone, Kristall-Tiara, Blattflügel, 3 Fuchsschwänze usw.).
+   - [ ] Prüfe: **Flüssige `rc2`-Bewegung** (kein Ruckeln/Stottern!).
+5. **Säule 4 — Neues HUD, aufgeräumte Floating-Texte & Kamera/Avatar (`rc3.1`):**
+   - [ ] Oben: Farbcodierte **Pill-Chips** (`⚡ Energy`, `💎 Shards`, `+Income/s`, `🛡 Shield`, `🏦 VAULT`) mit feinem Glanzstreifen; nichts überlappt sich (auch im `Device Emulator` für Smartphone testen!).
+   - [ ] Weniger schwebender Text-Salat aus der Ferne; Tutorial-Pfeil & Leitstrahl deutlich schlanker/dezenter.
+   - [ ] **Avatar & Kamera:** Dein Standard-R6/R15-Avatar ist unverzerrt, wirkt dank **`FOV = 62`**, **`Zoom 7..38`** & leichter Kamera-Höhenanpassung größer/präsenter — Maus-Drehen & Scroll-Zoom bleiben jederzeit frei!
+6. **Optional — Performance-Diagnose (`[F8]`):**
+   - [ ] Drücke **`F8`** und prüfe echte FPS / Frame-Time auf deiner Hardware (*LOW / MEDIUM / HIGH* in `MENU` testen).
+7. **Optional — Eigene `.glb` 3D-Meshes in Studio ansehen (keine Pflicht für `F5`!):**
+   - [ ] Im entpackten **`StealAndSurvive2027-SourceKit.zip`** findest du **`assets/3d_kit/meshes/`** (24 Welt-Assets) und **`assets/3d_kit/creatures/`** (10 Flaggschiff-Kreaturen als `.glb` + `.obj`). Import via **`Home -> Import 3D`**.
+8. **Deine Freigabe-Entscheidung danach:**
+   - Schreibe kurz **„Prototyp freigegeben — starte `v3.0.0-rc4`“** (für die volle 5-Welten-/100-Kreaturen-Expansion) **ODER** nenne konkrete Änderungswünsche (+ gern echte Studio-Screenshots!).
+
+---
+
+## Historischer Detail-Leitfaden (`v2.3.0-rc1` Basis-Schritte)
+
+> **Hinweis:** Die folgenden Detail-Schritte stammen aus `v2.3.0-rc1` und gelten ergänzend weiter (Dateipfad unverändert `releases/StealAndSurvive2027.rbxlx`).
+
+### Schritt 1: Datei herunterladen & in Roblox Studio öffnen (ca. 1 Min.)
+
+1. Lade **`releases/StealAndSurvive2027.rbxlx`** aus dem GitHub Pre-Release **`v3.0.0-rc3.1`** herunter.
 2. Öffne die Datei direkt per Doppelklick in **Roblox Studio** (aktuelle 2026-Version).
 3. Prüfe im **Explorer** unter `Lighting` (Unified Lighting):
    - Empfohlen für hellen stilisierten Look: `LightingStyle = Soft`, `PrioritizeLightingQuality = Enabled`.

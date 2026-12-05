@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "3.0.0-rc3",
+  "version": "3.0.0-rc3.1",
   "updated_utc": "2026-12-05",
   "public_launch_allowed": false,
   "reason": "Mandatory real-world Gates 16-23 require Roblox Studio interactive testing, private publication, closed beta & explicit owner approval.",

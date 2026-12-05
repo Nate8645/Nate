@@ -97,8 +97,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	-- =========================================================================
 	-- GROUP A: Release Config & LiveOps Phase-10 Fixes (V30-001..010)
 	-- =========================================================================
-	test("V30-001: GAME_VERSION is 3.0.0-rc3", function()
-		assertEq(Constants.GAME_VERSION, "3.0.0-rc3")
+	test("V30-001: GAME_VERSION is 3.0.0-rc3.1", function()
+		assertEq(Constants.GAME_VERSION, "3.0.0-rc3.1")
 	end)
 	test("V30-002: RELEASE_CODENAME is GLOBAL LAUNCH 2027", function()
 		assertEq(Constants.RELEASE_CODENAME, "GLOBAL LAUNCH 2027")
@@ -111,9 +111,9 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		local snap = LiveOpsService.GetSnapshot()
 		assertEq(snap.MinClientVersion, Constants.GAME_VERSION)
 	end)
-	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc3 build", function()
+	test("V30-005: LiveOps NeedsMigration returns false for current v3.0.0-rc3.1 build", function()
 		LiveOpsService.ResetForTesting()
-		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc3"), false)
+		assertEq(LiveOpsService.NeedsMigration("3.0.0-rc3.1"), false)
 	end)
 	test("V30-006: LiveOps NeedsMigration returns true for older v2.5.0-rc1 build", function()
 		LiveOpsService.ResetForTesting()
@@ -1246,12 +1246,208 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 		assertTrue(v3Upgrades.Themes.neon_cyber.WallColor[1] >= 220, "bright sunlit starter walls")
 	end)
 
+	-- =========================================================================
+	-- GROUP K: v3.0.0-rc3.1 Complete Visual Prototype Gate Suite (V30-096..105)
+	-- Focused regression tests for modular player base villa, first 10 flagship
+	-- creatures, redesigned HUD, floating-text declutter & comfort camera framing.
+	-- =========================================================================
+	local v3ClientCtrl = v3Env.game:GetService("StarterPlayer"):WaitForChild("StarterPlayerScripts"):WaitForChild("Client"):WaitForChild("Controllers")
+	local v3BaseSvc = v3Env.require(v3Srv:WaitForChild("BaseService"))
+	local v3DataSvc = v3Env.require(v3Srv:WaitForChild("DataService"))
+	local v3CreatureBuilder = v3Env.require(v3Shared:WaitForChild("Procedural"):WaitForChild("CreatureModelBuilder"))
+	local v3HudCtrl = v3Env.require(v3ClientCtrl:WaitForChild("HudController"))
+	local v3CamCtrl = v3Env.require(v3ClientCtrl:WaitForChild("CameraController"))
+	local v3TutCtrl = v3Env.require(v3ClientCtrl:WaitForChild("TutorialController"))
+
+	v3DataSvc.Init()
+	v3BaseSvc.Init({})
+	local villaOwner = v3Env.addMockPlayer(93101, "VillaTester", v3Env.Vector3.new(0, 6, 34))
+	v3DataSvc.LoadPlayerProfile(villaOwner)
+	v3BaseSvc.AssignPlot(villaOwner)
+	local villaRt = v3BaseSvc.GetBase(villaOwner.UserId)
+	local assignedPlot = if villaRt then villaRt.PlotIndex else nil
+	local basesDir = v3Env.workspace:FindFirstChild("SS27_Bases")
+	local villaModel = if villaRt then villaRt.Model else nil
+
+	test("V30-096: Modular player base villa builds Marble floor, Plaster walls, pitched WedgePart gatehouse & garden props", function()
+		assertTrue(assignedPlot ~= nil and villaModel ~= nil, "Villa base model built")
+		assertEq(villaModel:GetAttribute("ArchitectureStyle"), "VillaPrototype_rc3.1", "villa style attr")
+		local slab = villaModel:FindFirstChild("FloorSlab_1")
+		assertTrue(slab ~= nil and slab.Material == v3Env.Enum.Material.Marble, "Marble floor slab")
+		local backWall = villaModel:FindFirstChild("BackWall_1")
+		assertTrue(backWall ~= nil and backWall.Material == v3Env.Enum.Material.Plaster and backWall.Transparency == 0, "solid Plaster back wall")
+		local sideL = villaModel:FindFirstChild("SideWallL")
+		assertTrue(sideL ~= nil and sideL.Material == v3Env.Enum.Material.Plaster and sideL.Transparency == 0, "solid Plaster side wall")
+		local gf = villaModel:FindFirstChild("GateGableFront")
+		local gb = villaModel:FindFirstChild("GateGableBack")
+		assertTrue(gf ~= nil and gf:IsA("WedgePart"), "pitched front gatehouse WedgePart")
+		assertTrue(gb ~= nil and gb:IsA("WedgePart"), "pitched back gatehouse WedgePart")
+		assertTrue(villaModel:FindFirstChild("GateRidgeBeam") ~= nil, "gatehouse ridge beam")
+		assertTrue(villaModel:FindFirstChild("GateCrestFinial") ~= nil, "gatehouse crest finial")
+		assertTrue(villaModel:FindFirstChild("VillaBenchSeat_L") ~= nil and villaModel:FindFirstChild("VillaBenchSeat_R") ~= nil, "courtyard benches")
+		assertTrue(villaModel:FindFirstChild("GatePlanterBox_L") ~= nil and villaModel:FindFirstChild("GatePlanterBox_R") ~= nil, "entrance planters")
+		assertTrue(villaModel:FindFirstChild("PorchWelcomeStep") ~= nil, "welcome porch step")
+	end)
+
+	test("V30-097: Player base villa has ZERO Neon/ForceField/Glass, 100% Anchored & warm front entrance PointLights", function()
+		local lightCount = 0
+		for _, d in ipairs(villaModel:GetDescendants()) do
+			if d:IsA("BasePart") then
+				assertTrue(d.Anchored == true, `unanchored base part: {d.Name}`)
+				assertTrue(d.Material ~= v3Env.Enum.Material.Neon, `banned Neon in base: {d.Name}`)
+				assertTrue(d.Material ~= v3Env.Enum.Material.ForceField, `banned ForceField in base: {d.Name}`)
+				assertTrue(d.Material ~= v3Env.Enum.Material.Glass, `banned Glass in base: {d.Name}`)
+			elseif d:IsA("PointLight") then
+				lightCount += 1
+				assertTrue(d.Shadows == false, "low-end perf PointLight.Shadows=false")
+			end
+		end
+		assertTrue(lightCount >= 2, `expected >= 2 warm entrance PointLights, got {lightCount}`)
+	end)
+
+	test("V30-098: Player base villa preserves Vault/Gate ownership prompts & multi-floor upgrade progression (1->3)", function()
+		local gate = villaModel:FindFirstChild("SecurityGate")
+		local vault = villaModel:FindFirstChild("VaultGlass")
+		assertTrue(gate ~= nil and gate:FindFirstChild("GateBreachPrompt") ~= nil, "raid prompt intact")
+		assertTrue(vault ~= nil and vault:FindFirstChild("VaultPrompt") ~= nil, "vault prompt intact")
+		local pData = v3DataSvc.GetData(villaOwner.UserId)
+		pData.Upgrades.FloorLevel = 3
+		v3BaseSvc.RebuildBaseVisual(villaOwner.UserId)
+		local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
+		assertTrue(upgraded:FindFirstChild("FloorSlab_3") ~= nil, "Floor 3 rebuilt")
+		assertTrue(upgraded:FindFirstChild("BaseCitadelCrown_3") ~= nil, "Tier 3 Citadel crown")
+		assertTrue(upgraded:FindFirstChild("BasePillarCap_3_1_1") ~= nil, "Tier 3 brass pillar capital")
+		-- Check no coplanar top face between FloorSlab_1 and PorchWelcomeStep
+		local slab1 = upgraded:FindFirstChild("FloorSlab_1")
+		local step = upgraded:FindFirstChild("PorchWelcomeStep")
+		local dTop = math.abs((step.Position.Y + step.Size.Y * 0.5) - (slab1.Position.Y + slab1.Size.Y * 0.5))
+		assertTrue(dTop >= 0.14, `PorchWelcomeStep top delta {dTop} must be >= 0.14`)
+	end)
+
+	test("V30-099: Player base villa block/wedge parts remain strictly above PlotPad without interior Gate/Planter/Bench collisions", function()
+		local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
+		local gf = upgraded:FindFirstChild("GateGableFront")
+		local topBar = upgraded:FindFirstChild("GateTopBar")
+		local gfBot = gf.Position.Y - gf.Size.Y * 0.5
+		local tbTop = topBar.Position.Y + topBar.Size.Y * 0.5
+		assertTrue(math.abs(gfBot - tbTop) < 0.05, `GateGableFront rests cleanly on GateTopBar ({gfBot} vs {tbTop})`)
+		local planL = upgraded:FindFirstChild("GatePlanterBox_L")
+		local frameL = upgraded:FindFirstChild("GateFrameL")
+		assertTrue((planL.Position - frameL.Position).Magnitude >= 4.0, "left planter strictly clear of GateFrameL")
+		local planR = upgraded:FindFirstChild("GatePlanterBox_R")
+		local bell = upgraded:FindFirstChild("VisitorBell")
+		assertTrue((planR.Position - bell.Position).Magnitude >= 3.0, "right planter strictly clear of VisitorBell")
+	end)
+
+	test("V30-100: CreatureModelBuilder exposes exact 10 flagship species matching starter roster", function()
+		local ids = v3CreatureBuilder.GetFlagshipSpeciesIds()
+		assertEq(#ids, 10, "exact 10 flagship species")
+		assertTrue(v3CreatureBuilder.IsFlagshipRedesigned("volt_pup"), "volt_pup is flagship")
+		assertTrue(v3CreatureBuilder.IsFlagshipRedesigned("prism_fox"), "prism_fox is flagship")
+		assertEq(v3CreatureBuilder.IsFlagshipRedesigned("magma_tortoise"), false, "non-flagship returns false")
+	end)
+
+	test("V30-101: All 10 flagship creatures build layered daylight eyes, rosy blush, rounded parts & monotonic stage counts", function()
+		local ids = v3CreatureBuilder.GetFlagshipSpeciesIds()
+		for _, cid in ipairs(ids) do
+			local m1 = v3CreatureBuilder.Build(cid, v3Env.CFrame.new(0, 4, 0), { Stage = 1 })
+			local m2 = v3CreatureBuilder.Build(cid, v3Env.CFrame.new(0, 4, 0), { Stage = 2 })
+			local m3 = v3CreatureBuilder.Build(cid, v3Env.CFrame.new(0, 4, 0), { Stage = 3 })
+			assertEq(m1:GetAttribute("FlagshipRedesign"), true, `{cid} FlagshipRedesign attr`)
+			assertEq(m1:GetAttribute("FlagshipVersion"), "rc3.1", `{cid} FlagshipVersion attr`)
+			local lEye = m1:FindFirstChild("LeftEye")
+			assertTrue(lEye ~= nil and lEye.Material == v3Env.Enum.Material.SmoothPlastic, `{cid} daylight non-neon iris`)
+			assertTrue(m1:FindFirstChild("EyeRim_L") ~= nil and m1:FindFirstChild("EyePupil_L") ~= nil and m1:FindFirstChild("EyeSpark_L") ~= nil, `{cid} layered eyes`)
+			assertTrue(m1:FindFirstChild("FlagshipBlush_L") ~= nil and m1:FindFirstChild("FlagshipBlush_R") ~= nil, `{cid} rosy cheeks`)
+			local c1, c2, c3 = 0, 0, 0
+			for _, p in ipairs(m1:GetDescendants()) do
+				if p:IsA("BasePart") then
+					c1 += 1
+					assertTrue(p.Anchored == true and p.CanTouch == false and p.Massless == true, `{cid} BulkMoveTo-ready flags`)
+				end
+			end
+			for _, p in ipairs(m2:GetDescendants()) do
+				if p:IsA("BasePart") then c2 += 1 end
+			end
+			for _, p in ipairs(m3:GetDescendants()) do
+				if p:IsA("BasePart") then c3 += 1 end
+			end
+			assertTrue(c2 >= c1 and c3 >= c2, `{cid} monotonic stages ({c1}/{c2}/{c3})`)
+			m1:Destroy(); m2:Destroy(); m3:Destroy()
+		end
+	end)
+
+	test("V30-102: Redesigned HUD uses pill-chip TopResourceBar, specular sheen, button gloss & responsive UISizeConstraint", function()
+		local gui = v3Env.env.Instance.new("ScreenGui")
+		local noop = function() end
+		v3HudCtrl.Init(gui, {
+			OnClickSound = noop, OnCollectVault = noop, OnOpenPanel = noop,
+			OnTeleportHome = noop, OnAttackBoss = noop, OnSkipTutorial = noop,
+			OnToggleTutorial = noop,
+		})
+		local topBar = gui:FindFirstChild("TopResourceBar")
+		assertTrue(topBar ~= nil and topBar:GetAttribute("HudVersion") == "rc3.1", "HUD rc3.1 version attr")
+		assertTrue(topBar:FindFirstChild("TopSheen") ~= nil, "specular top sheen present")
+		assertTrue(topBar:FindFirstChild("EnergyChip") ~= nil and topBar:FindFirstChild("ShardsChip") ~= nil, "resource pill chips")
+		assertTrue(topBar:FindFirstChild("IncomeChip") ~= nil and topBar:FindFirstChild("ShieldChip") ~= nil, "income & shield chips")
+		local vBtn = topBar:FindFirstChild("CollectVaultBtn")
+		assertTrue(vBtn ~= nil and vBtn:FindFirstChild("BtnGloss") ~= nil, "tactile button gloss")
+		assertTrue(topBar:FindFirstChildOfClass("UISizeConstraint") ~= nil, "phone-safe size constraint")
+		local guide = gui:FindFirstChild("OnboardingGuide")
+		assertTrue(guide ~= nil and guide:FindFirstChildOfClass("UISizeConstraint") ~= nil, "compact guide constraint")
+		gui:Destroy()
+	end)
+
+	test("V30-103: Floating-text BillboardGui distances are decluttered across world, base vault & creatures", function()
+		local worldFolder = v3Env.workspace:FindFirstChild("SS27_World")
+		assertTrue(worldFolder ~= nil, "SS27_World present")
+		for _, d in ipairs(worldFolder:GetDescendants()) do
+			if d:IsA("BillboardGui") then
+				assertTrue(d.MaxDistance <= 68, `World BillboardGui too distant: {d.MaxDistance}`)
+			end
+		end
+		local sample = v3CreatureBuilder.Build("volt_pup", v3Env.CFrame.new(0, 4, 0), {})
+		local info = sample:FindFirstChild("InfoTag", true)
+		assertTrue(info ~= nil and info.MaxDistance <= 44, "Creature InfoTag decluttered <= 44")
+		sample:Destroy()
+		local upgraded = basesDir:FindFirstChild(`Base_Plot{assignedPlot}_{villaOwner.UserId}`)
+		local vGlass = upgraded:FindFirstChild("VaultGlass")
+		local vbb = vGlass:FindFirstChildOfClass("BillboardGui")
+		assertTrue(vbb ~= nil and vbb.MaxDistance <= 48, "Base vault BillboardGui decluttered <= 48")
+	end)
+
+	test("V30-104: TutorialController module cleanly compiles & exposes subtle guide interface without errors", function()
+		assertTrue(type(v3TutCtrl) == "table", "TutorialController loaded")
+		local hasShow = type(v3TutCtrl.Open) == "function" or type(v3TutCtrl.Toggle) == "function" or type(v3TutCtrl.Init) == "function"
+		assertTrue(hasShow, "TutorialController lifecycle API intact")
+	end)
+
+	test("V30-105: CameraController.ApplyComfortFraming sets FOV=62, zoom 7..38, keeps CameraType.Custom & undistorted avatar", function()
+		local cfg = v3CamCtrl.GetComfortFramingConfig()
+		assertEq(cfg.FieldOfView, 62, "comfort FOV 62")
+		assertEq(cfg.MinZoom, 7, "min zoom 7")
+		assertEq(cfg.MaxZoom, 38, "max zoom 38")
+		assertTrue(cfg.CameraOffsetY > 0 and cfg.CameraOffsetY <= 1.2, "subtle positive CameraOffsetY")
+		local cam = v3Env.workspace.CurrentCamera
+		if not cam then
+			cam = v3Env.env.Instance.new("Camera")
+			v3Env.workspace.CurrentCamera = cam
+		end
+		v3CamCtrl.ApplyComfortFraming(villaOwner)
+		assertEq(cam.FieldOfView, 62, "applied camera FOV")
+		assertEq(cam.CameraType, v3Env.Enum.CameraType.Custom, "camera stays player-controlled")
+		assertEq(villaOwner.CameraMinZoomDistance, 7, "applied player min zoom")
+		assertEq(villaOwner.CameraMaxZoomDistance, 38, "applied player max zoom")
+		v3CamCtrl.RestoreDefaultCamera()
+		assertEq(cam.FieldOfView, 62, "RestoreDefaultCamera retains comfort FOV=62")
+	end)
+
 	print(string.format("[V30 LAUNCH SUITE] %d passed, %d failed", passed, failed))
 	if failed > 0 then
 		for _, line in ipairs(failures) do
 			print(line)
 		end
-		error(`v3.0.0-rc3 launch suite had {failed} failure(s)`)
+		error(`v3.0.0-rc3.1 launch suite had {failed} failure(s)`)
 	end
 	return passed
 end

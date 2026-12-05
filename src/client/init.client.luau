@@ -56,6 +56,18 @@ local function clientStep(name: string, fn: () -> ()): boolean
 	return false
 end
 
+-- v3.0.0-rc3.1: Apply warm comfort-first third-person camera framing (keeps R6/R15 avatar scale untouched!)
+clientStep("CameraComfortFraming", function()
+	CameraController.ApplyComfortFraming(localPlayer)
+	if localPlayer then
+		localPlayer.CharacterAdded:Connect(function()
+			task.defer(function()
+				CameraController.ApplyComfortFraming(localPlayer)
+			end)
+		end)
+	end
+end)
+
 -- Create root ScreenGui with dynamic UIScale (responsive for phones + Accessibility scaler!)
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "SS27_HUD"

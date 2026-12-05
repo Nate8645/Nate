@@ -160,4 +160,20 @@ bpy.ops.export_scene.fbx(
     bake_anim=True,
     bake_anim_use_all_actions=True,
 )
-print(f"[blender_export_fbx] Exported {len(MANIFEST['meshes'])} .blend/.fbx meshes + skeletal rig animations!")
+print(f"[blender_export_fbx] Exported {len(MANIFEST['meshes'])} environment .blend/.fbx meshes + skeletal rig animations!")
+
+# v3.0.0-rc3.1: Also export the first 10 flagship stylized creature GLBs if present
+creatures_manifest_path = KIT / "creatures-manifest.json"
+if creatures_manifest_path.is_file():
+    c_manifest = json.loads(creatures_manifest_path.read_text(encoding="utf-8"))
+    c_blend_out = BLEND_OUT / "creatures"
+    c_fbx_out = FBX_OUT / "creatures"
+    c_blend_out.mkdir(parents=True, exist_ok=True)
+    c_fbx_out.mkdir(parents=True, exist_ok=True)
+    for rec in c_manifest.get("creatures", []):
+        clear_scene()
+        glb_path = ROOT / rec["glb"]
+        bpy.ops.import_scene.gltf(filepath=str(glb_path))
+        bpy.ops.wm.save_as_mainfile(filepath=str(c_blend_out / f"{rec['id']}.blend"))
+        bpy.ops.export_scene.fbx(filepath=str(c_fbx_out / f"{rec['id']}.fbx"), use_mesh_modifiers=True)
+    print(f"[blender_export_fbx] Exported {len(c_manifest.get('creatures', []))} flagship creature .blend/.fbx files!")

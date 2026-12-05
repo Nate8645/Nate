@@ -29,6 +29,8 @@ local EventService = require(script.Parent:WaitForChild("EventService"))
 local AnalyticsWrapper = require(script.Parent:WaitForChild("AnalyticsServiceWrapper"))
 local AuditLogService = require(script.Parent:WaitForChild("AuditLogService"))
 local LiveOpsService = require(script.Parent:WaitForChild("LiveOpsService"))
+local EconomyLedgerService = require(script.Parent:WaitForChild("EconomyLedgerService"))
+local RevenueAnalyticsService = require(script.Parent:WaitForChild("RevenueAnalyticsService"))
 
 export type ReceiptInfo = {
 	PurchaseId: string,
@@ -200,6 +202,11 @@ function MonetizationService.GrantGamePassEntitlement(player: Player, passKey: s
 	elseif passKey == "THEME_PACK" then
 		ensureInList(data.Cosmetics.UnlockedThemes, "void_mythic")
 		ensureInList(data.Cosmetics.UnlockedThemes, "aurora_citadel")
+	elseif passKey == "BASE_DECOR_PACK" then
+		ensureInList(data.Cosmetics.UnlockedDecorations, "holo_palm")
+		ensureInList(data.Cosmetics.UnlockedDecorations, "neon_fountain")
+		ensureInList(data.Cosmetics.UnlockedDecorations, "star_arch")
+		ensureInList(data.Cosmetics.UnlockedDecorations, "solar_obelisk")
 	elseif passKey == "EMOTES_TRAILS" then
 		ensureInList(data.Cosmetics.UnlockedTrails, "cyan_pulse")
 		ensureInList(data.Cosmetics.UnlockedTrails, "solar_ribbon")
@@ -361,10 +368,20 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 		warn(
 			`[Monetization] Unknown ProductId={tostring(receipt.ProductId)} for PurchaseId={receipt.PurchaseId}`
 		)
+		RevenueAnalyticsService.RecordPurchaseFailure("UnknownProduct")
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 
-	-- Apply deterministic reward inside pcall
+	-- Snapshot balances & lists BEFORE mutation so a failed DataStore save rolls back cleanly!
+	local prevPrisms = data.CosmeticPrisms or 0
+	local prevThemesLen = #data.Cosmetics.UnlockedThemes
+	local prevSkinsLen = #data.Cosmetics.UnlockedSkins
+	local prevTrailsLen = #data.Cosmetics.UnlockedTrails
+	local prevShieldsLen = #data.Cosmetics.UnlockedShieldSkins
+	local prevActiveShield = data.Cosmetics.ActiveShieldSkin
+	local ledgerPrismsAdded = 0
+
+	-- Apply deterministic reward inside pcall (ZERO random rewards, ZERO P2W!)
 	local grantOk, grantErr = pcall(function()
 		if productDef.RewardType == "GrantPrisms" then
 			local amt = tonumber(productDef.RewardValue) or 0
@@ -372,6 +389,7 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 				error("Invalid cosmetic prism reward amount")
 			end
 			data.CosmeticPrisms = MathUtil.SafeAdd(data.CosmeticPrisms or 0, amt)
+			ledgerPrismsAdded = amt
 			AnalyticsWrapper.LogEconomy(
 				player,
 				true,
@@ -388,6 +406,7 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 				error("Invalid prism conversion amount")
 			end
 			data.CosmeticPrisms = MathUtil.SafeAdd(data.CosmeticPrisms or 0, amt)
+			ledgerPrismsAdded = amt
 			AnalyticsWrapper.LogEconomy(
 				player,
 				true,
@@ -397,6 +416,37 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 				"IAP_LegacyConvert",
 				productDef.Key
 			)
+		elseif productDef.RewardType == "UnlockBaseTheme" then
+			local themeId = tostring(productDef.RewardValue)
+			local already = false
+			for _, tId in ipairs(data.Cosmetics.UnlockedThemes) do
+				if tId == themeId then
+					already = true
+					break
+				end
+			end
+			if already then
+				-- Fair duplicate protection: convert repeat unlock into 260 Cosmetic Prisms
+				data.CosmeticPrisms = MathUtil.SafeAdd(data.CosmeticPrisms or 0, 260)
+				ledgerPrismsAdded = 260
+			else
+				ensureInList(data.Cosmetics.UnlockedThemes, themeId)
+			end
+		elseif productDef.RewardType == "UnlockCreatureBundle" then
+			ensureInList(data.Cosmetics.UnlockedSkins, "col_astral_ink")
+			ensureInList(data.Cosmetics.UnlockedSkins, "wng_celestial_halo")
+			ensureInList(data.Cosmetics.UnlockedSkins, "crn_starlight_diadem")
+			ensureInList(data.Cosmetics.UnlockedSkins, "acc_star_ribbon")
+		elseif productDef.RewardType == "UnlockCelebrationPack" then
+			ensureInList(data.Cosmetics.UnlockedSkins, "cel_supernova_bloom")
+			ensureInList(data.Cosmetics.UnlockedSkins, "cel_prism_confetti")
+			ensureInList(data.Cosmetics.UnlockedSkins, "cel_star_pop")
+		elseif productDef.RewardType == "UnlockSeasonalBundle" then
+			ensureInList(data.Cosmetics.UnlockedThemes, "frozen_citadel")
+			ensureInList(data.Cosmetics.UnlockedSkins, "crn_frost_tiara")
+			ensureInList(data.Cosmetics.UnlockedTrails, "trl_aurora_ribbon")
+			data.CosmeticPrisms = MathUtil.SafeAdd(data.CosmeticPrisms or 0, 120)
+			ledgerPrismsAdded = 120
 		elseif productDef.RewardType == "UnlockShieldSkin" then
 			local skinKey = tostring(productDef.RewardValue)
 			ensureInList(data.Cosmetics.UnlockedShieldSkins, skinKey)
@@ -413,43 +463,79 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 			local eventId = tostring(productDef.RewardValue)
 			local started = EventService.StartEvent(eventId, player.DisplayName or player.Name)
 			if not started then
-				-- If another event is already running, refuse gently so Roblox retries or queues safely
 				error("An event is already running on this server")
 			end
 			recordPaidServerEvent(player.UserId)
 		elseif productDef.RewardType == "TipOnly" then
 			-- Voluntary creator appreciation tip: transparently grants nothing in-game
-			AnalyticsWrapper.LogCustom(player, "CreatorTip", receipt.CurrencySpent or 25)
+			AnalyticsWrapper.LogCustom(player, "CreatorTip", receipt.CurrencySpent or productDef.SuggestedRobuxPrice)
 		else
 			error(`Unsupported RewardType: {productDef.RewardType}`)
 		end
 	end)
 
+	local function rollbackMemory()
+		data.CosmeticPrisms = prevPrisms
+		while #data.Cosmetics.UnlockedThemes > prevThemesLen do
+			table.remove(data.Cosmetics.UnlockedThemes)
+		end
+		while #data.Cosmetics.UnlockedSkins > prevSkinsLen do
+			table.remove(data.Cosmetics.UnlockedSkins)
+		end
+		while #data.Cosmetics.UnlockedTrails > prevTrailsLen do
+			table.remove(data.Cosmetics.UnlockedTrails)
+		end
+		while #data.Cosmetics.UnlockedShieldSkins > prevShieldsLen do
+			table.remove(data.Cosmetics.UnlockedShieldSkins)
+		end
+		data.Cosmetics.ActiveShieldSkin = prevActiveShield
+		DataService.UnrecordProcessedReceipt(data, receipt.PurchaseId)
+	end
+
 	if not grantOk then
+		rollbackMemory()
+		RevenueAnalyticsService.RecordPurchaseFailure("GrantError")
 		warn(`[Monetization] Grant failed for PurchaseId={receipt.PurchaseId}: {tostring(grantErr)}`)
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 
+	local robuxSpent = receipt.CurrencySpent or productDef.SuggestedRobuxPrice
+
 	-- Record receipt + audit history BEFORE saving so even an abrupt crash stays consistent
 	DataService.RecordProcessedReceipt(data, receipt.PurchaseId)
-	DataService.RecordPurchaseHistory(
-		data,
-		receipt.PurchaseId,
-		productDef.Key,
-		receipt.CurrencySpent or productDef.SuggestedRobuxPrice
-	)
+	DataService.RecordPurchaseHistory(data, receipt.PurchaseId, productDef.Key, robuxSpent)
+
+	local saved = profile:Save()
+	if not saved then
+		-- CRITICAL v2.4.0-rc1 security fix: roll back in-memory receipt & balance on save failure
+		-- so Roblox's automatic ProcessReceipt retry cleanly grants & saves later!
+		rollbackMemory()
+		RevenueAnalyticsService.RecordPurchaseFailure("SaveFailed")
+		warn(`[Monetization] Profile save failed — rolled back PurchaseId={receipt.PurchaseId} for safe retry.`)
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	if ledgerPrismsAdded > 0 then
+		pcall(function()
+			EconomyLedgerService.Record({
+				TxId = `rcpt_{receipt.PurchaseId}`,
+				UserId = player.UserId,
+				Currency = "CosmeticPrisms",
+				Direction = "SOURCE",
+				Amount = ledgerPrismsAdded,
+				Reason = `IAP_{productDef.Key}`,
+				BalanceAfter = data.CosmeticPrisms or 0,
+			})
+		end)
+	end
+	RevenueAnalyticsService.RecordVerifiedPurchase(player.UserId, productDef.Key, robuxSpent)
 	AuditLogService.Record(
 		"ECONOMY",
 		"INFO",
 		"RECEIPT_GRANTED",
 		player.UserId,
-		`key={productDef.Key} robux={receipt.CurrencySpent or productDef.SuggestedRobuxPrice} id={receipt.PurchaseId}`
+		`key={productDef.Key} robux={robuxSpent} id={receipt.PurchaseId}`
 	)
-	local saved = profile:Save()
-	if not saved then
-		warn(`[Monetization] Profile save failed after granting PurchaseId={receipt.PurchaseId}`)
-		return Enum.ProductPurchaseDecision.NotProcessedYet
-	end
 
 	if callbacks.OnSound then
 		callbacks.OnSound(player.UserId, "prestige_ascend")
@@ -574,10 +660,28 @@ function MonetizationService.RestorePlayerPurchases(player: Player): (number, st
 	-- 3. Re-query live Roblox MarketplaceService for any configured GamePassId > 0
 	MonetizationService.LoadPlayerEntitlementsAndPolicy(player)
 
-	-- 4. Replay permanent one-time DevProduct unlocks from PurchaseHistory (e.g. Shield Skin)
+	-- 4. Replay permanent one-time DevProduct unlocks from PurchaseHistory
 	for _, entry in ipairs(data.PurchaseHistory) do
 		if entry.ProductKey == "SHIELD_SKIN_AURORA" then
 			ensureInList(data.Cosmetics.UnlockedShieldSkins, "aurora_prism")
+			restored += 1
+		elseif entry.ProductKey == "BASE_THEME_UNLOCK" then
+			ensureInList(data.Cosmetics.UnlockedThemes, "cyberpunk_hq")
+			restored += 1
+		elseif entry.ProductKey == "CREATURE_APPEARANCE_BUNDLE" then
+			ensureInList(data.Cosmetics.UnlockedSkins, "col_astral_ink")
+			ensureInList(data.Cosmetics.UnlockedSkins, "wng_celestial_halo")
+			ensureInList(data.Cosmetics.UnlockedSkins, "crn_starlight_diadem")
+			ensureInList(data.Cosmetics.UnlockedSkins, "acc_star_ribbon")
+			restored += 1
+		elseif entry.ProductKey == "CELEBRATION_EFFECTS_PACK" then
+			ensureInList(data.Cosmetics.UnlockedSkins, "cel_supernova_bloom")
+			ensureInList(data.Cosmetics.UnlockedSkins, "cel_prism_confetti")
+			restored += 1
+		elseif entry.ProductKey == "SEASONAL_COSMETIC_BUNDLE" then
+			ensureInList(data.Cosmetics.UnlockedThemes, "frozen_citadel")
+			ensureInList(data.Cosmetics.UnlockedSkins, "crn_frost_tiara")
+			ensureInList(data.Cosmetics.UnlockedTrails, "trl_aurora_ribbon")
 			restored += 1
 		end
 	end
@@ -590,6 +694,135 @@ function MonetizationService.RestorePlayerPurchases(player: Player): (number, st
 		if restored > 0
 			then `Verified & restored {restored} active entitlement(s)!`
 			else "Checked all Game Passes & history — everything is up to date!"
+end
+
+-- v2.4.0-rc1: Live Regional Pricing lookup (TTL cached, honest ID==0 fallback!)
+local priceCache: { [string]: { Price: number, IsLive: boolean, CachedAt: number } } = {}
+local PRICE_CACHE_TTL_SEC = 300
+
+function MonetizationService.GetRegionalPriceInfo(
+	kind: "GamePass" | "DevProduct",
+	key: string
+): { Key: string, PriceInRobux: number, IsConfigured: boolean, IsLiveRegionalPrice: boolean, AvailableForPurchase: boolean }
+	local assetId = 0
+	local suggested = 0
+	local infoType = Enum.InfoType.Product
+	if kind == "GamePass" then
+		local def = MonetizationConfig.GamePasses[key]
+		if not def then
+			return { Key = key, PriceInRobux = 0, IsConfigured = false, IsLiveRegionalPrice = false, AvailableForPurchase = false }
+		end
+		assetId = def.GamePassId
+		suggested = def.SuggestedRobuxPrice
+		infoType = Enum.InfoType.GamePass
+	else
+		local def = MonetizationConfig.DevProducts[key]
+		if not def then
+			return { Key = key, PriceInRobux = 0, IsConfigured = false, IsLiveRegionalPrice = false, AvailableForPurchase = false }
+		end
+		assetId = def.ProductId
+		suggested = def.SuggestedRobuxPrice
+		infoType = Enum.InfoType.Product
+	end
+
+	-- Unconfigured ID == 0: purchases remain DISABLED and UI clearly shows proposed price!
+	if assetId <= 0 then
+		return {
+			Key = key,
+			PriceInRobux = suggested,
+			IsConfigured = false,
+			IsLiveRegionalPrice = false,
+			AvailableForPurchase = false,
+		}
+	end
+
+	local cacheKey = `{kind}:{assetId}`
+	local t = nowFn()
+	local hit = priceCache[cacheKey]
+	if hit and (t - hit.CachedAt) < PRICE_CACHE_TTL_SEC then
+		return {
+			Key = key,
+			PriceInRobux = hit.Price,
+			IsConfigured = true,
+			IsLiveRegionalPrice = hit.IsLive,
+			AvailableForPurchase = true,
+		}
+	end
+
+	local ok, info = pcall(function()
+		return MarketplaceService:GetProductInfo(assetId, infoType)
+	end)
+	if ok and type(info) == "table" and type(info.PriceInRobux) == "number" and info.PriceInRobux > 0 then
+		priceCache[cacheKey] = { Price = info.PriceInRobux, IsLive = true, CachedAt = t }
+		return {
+			Key = key,
+			PriceInRobux = info.PriceInRobux,
+			IsConfigured = true,
+			IsLiveRegionalPrice = true,
+			AvailableForPurchase = info.IsForSale ~= false,
+		}
+	end
+
+	return {
+		Key = key,
+		PriceInRobux = suggested,
+		IsConfigured = true,
+		IsLiveRegionalPrice = false,
+		AvailableForPurchase = false,
+	}
+end
+
+--- v2.4.0-rc1: 100% Pure-Cosmetic VIP descriptor (explicitly asserts ZERO gameplay advantage!).
+function MonetizationService.GetVipCosmeticBenefits(userId: number)
+	local hasVip, isTrial = MonetizationService.HasPassAccess(userId, "VIP")
+	local data = DataService.GetData(userId)
+	local owned = hasVip or (data ~= nil and data.HasVip == true)
+	return {
+		IsVip = owned,
+		IsTrial = isTrial,
+		NametagText = if owned then "[VIP]" else nil,
+		ProfileFrame = if owned then "gold_sovereign" else "default",
+		TrailId = if owned then "trl_vip_gold_halo" else nil,
+		SocialLoungeAccess = owned,
+		ExclusiveEmotes = if owned then { "vip_holo_bow", "vip_star_wave" } else {},
+		-- Strict Zero-Pay-to-Win invariants (verified by automated tests!):
+		IncomeMultiplier = 1.0,
+		PvpDamageMultiplier = 1.0,
+		ShieldBonusSeconds = 0,
+		RaidBypassAllowed = false,
+	}
+end
+
+--- v2.4.0-rc1: Consolidated server-verified entitlement & history summary for a player.
+function MonetizationService.GetEntitlementSummary(userId: number)
+	local data = DataService.GetData(userId)
+	local ownedList: { string } = {}
+	local cache = ownedPassesCache[userId]
+	if cache then
+		for k, v in pairs(cache) do
+			if v then
+				table.insert(ownedList, k)
+			end
+		end
+	end
+	table.sort(ownedList)
+	local totalRobux = 0
+	local historyCount = 0
+	if data and type(data.PurchaseHistory) == "table" then
+		historyCount = #data.PurchaseHistory
+		for _, row in ipairs(data.PurchaseHistory) do
+			totalRobux += tonumber(row.RobuxSpent) or 0
+		end
+	end
+	return {
+		OwnedPasses = ownedList,
+		PurchaseHistoryCount = historyCount,
+		TotalVerifiedRobuxSpent = totalRobux,
+		CosmeticPrisms = if data then (data.CosmeticPrisms or 0) else 0,
+		UnlockedThemesCount = if data and data.Cosmetics then #data.Cosmetics.UnlockedThemes else 0,
+		UnlockedSkinsCount = if data and data.Cosmetics then #data.Cosmetics.UnlockedSkins else 0,
+		IsVip = (data ~= nil and data.HasVip == true) or (cache ~= nil and cache.VIP == true),
+	}
 end
 
 function MonetizationService.CleanupPlayer(userId: number)

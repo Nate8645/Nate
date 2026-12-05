@@ -387,4 +387,208 @@ function Components.CreateGraphicsProfileStrip(
 	return strip
 end
 
+--- v2.4.0-rc1: Ethical Robux Shop Product Card (NO fake discounts, NO fake countdowns!)
+function Components.CreateShopProductCard(
+	parent: Instance,
+	spec: {
+		Key: string,
+		Title: string,
+		CategoryLabel: string,
+		Description: string,
+		PriceInRobux: number,
+		IsConfigured: boolean,
+		IsLiveRegionalPrice: boolean?,
+		IsOwned: boolean?,
+		IsTrial: boolean?,
+		BadgeTag: string?,
+		OnPreview: (() -> ())?,
+		OnBuy: (() -> ())?,
+	}
+): Frame
+	local card = Instance.new("Frame")
+	card.Name = `ShopCard_{spec.Key}`
+	card.Size = UDim2.new(1, 0, 0, 108)
+	card.BackgroundColor3 = Theme.Colors.Panel
+	card.BorderSizePixel = 0
+	card.Parent = parent
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = Theme.Radii.Medium
+	corner.Parent = card
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = if spec.IsOwned
+		then Theme.Colors.Green
+		elseif spec.BadgeTag then Theme.Colors.Gold
+		else Theme.Colors.Cyan
+	stroke.Thickness = 1.5
+	stroke.Parent = card
+
+	local title = Instance.new("TextLabel")
+	title.Name = "Title"
+	title.Size = UDim2.new(0.66, -16, 0, 26)
+	title.Position = UDim2.new(0, 12, 0, 10)
+	title.BackgroundTransparency = 1
+	title.Text = if spec.BadgeTag then `[{spec.BadgeTag}] {spec.Title}` else spec.Title
+	title.TextColor3 = Theme.Colors.TextPrimary
+	title.Font = Theme.Fonts.Title
+	title.TextSize = 15
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.Parent = card
+
+	local desc = Instance.new("TextLabel")
+	desc.Name = "Description"
+	desc.Size = UDim2.new(0.66, -16, 0, 40)
+	desc.Position = UDim2.new(0, 12, 0, 36)
+	desc.BackgroundTransparency = 1
+	desc.Text = `{spec.CategoryLabel} • {spec.Description}`
+	desc.TextColor3 = Theme.Colors.TextSecondary
+	desc.Font = Theme.Fonts.Body
+	desc.TextSize = 12
+	desc.TextWrapped = true
+	desc.TextXAlignment = Enum.TextXAlignment.Left
+	desc.Parent = card
+
+	local statusText = if spec.IsOwned
+		then "OWNED"
+		elseif spec.IsTrial then "FREE TRIAL"
+		elseif not spec.IsConfigured then `SETUP PENDING (Est. {spec.PriceInRobux} R$)`
+		elseif spec.IsLiveRegionalPrice then `{spec.PriceInRobux} R$ (Regional)`
+		else `{spec.PriceInRobux} R$`
+
+	local buyBtn = Instance.new("TextButton")
+	buyBtn.Name = "BuyButton"
+	buyBtn.Size = UDim2.new(0.30, -12, 0, Theme.MinTouchSize)
+	buyBtn.Position = UDim2.new(0.70, 4, 0, 12)
+	buyBtn.BackgroundColor3 = if spec.IsOwned
+		then Theme.Colors.Green
+		elseif spec.IsConfigured then Theme.Colors.Gold
+		else Theme.Colors.PanelLight
+	buyBtn.TextColor3 = if spec.IsOwned or spec.IsConfigured
+		then Color3.fromRGB(14, 18, 30)
+		else Theme.Colors.TextSecondary
+	buyBtn.Text = statusText
+	buyBtn.Font = Theme.Fonts.Bold
+	buyBtn.TextSize = 12
+	buyBtn.TextWrapped = true
+	buyBtn.BorderSizePixel = 0
+	buyBtn.Parent = card
+
+	local bc = Instance.new("UICorner")
+	bc.CornerRadius = Theme.Radii.Small
+	bc.Parent = buyBtn
+
+	if spec.OnBuy and not spec.IsOwned then
+		buyBtn.Activated:Connect(spec.OnBuy)
+	end
+
+	local prevBtn = Instance.new("TextButton")
+	prevBtn.Name = "PreviewButton"
+	prevBtn.Size = UDim2.new(0.30, -12, 0, 32)
+	prevBtn.Position = UDim2.new(0.70, 4, 0, 66)
+	prevBtn.BackgroundColor3 = Theme.Colors.PanelLight
+	prevBtn.TextColor3 = Theme.Colors.Cyan
+	prevBtn.Text = "PREVIEW"
+	prevBtn.Font = Theme.Fonts.Bold
+	prevBtn.TextSize = 11
+	prevBtn.BorderSizePixel = 0
+	prevBtn.Parent = card
+
+	local pc = Instance.new("UICorner")
+	pc.CornerRadius = Theme.Radii.Small
+	pc.Parent = prevBtn
+
+	if spec.OnPreview then
+		prevBtn.Activated:Connect(spec.OnPreview)
+	end
+
+	return card
+end
+
+--- v2.4.0-rc1: Explicit, Non-Aggressive Purchase Confirmation Modal (transparent pricing & disclosure)
+function Components.CreatePurchaseConfirmModal(
+	parent: Instance,
+	itemName: string,
+	priceInRobux: number,
+	isConfigured: boolean,
+	disclosureText: string,
+	onConfirm: (() -> ())?,
+	onCancel: (() -> ())?
+): Frame
+	local modal = Instance.new("Frame")
+	modal.Name = "PurchaseConfirmModal"
+	modal.Size = UDim2.new(0, 380, 0, 210)
+	modal.Position = UDim2.fromScale(0.5, 0.5)
+	modal.AnchorPoint = Vector2.new(0.5, 0.5)
+	modal.BackgroundColor3 = Theme.Colors.Panel
+	modal.BorderSizePixel = 0
+	modal.Parent = parent
+
+	local c = Instance.new("UICorner")
+	c.CornerRadius = Theme.Radii.Large
+	c.Parent = modal
+
+	local s = Instance.new("UIStroke")
+	s.Color = Theme.Colors.Gold
+	s.Thickness = 2
+	s.Parent = modal
+
+	local hdr = Instance.new("TextLabel")
+	hdr.Name = "Header"
+	hdr.Size = UDim2.new(1, -28, 0, 30)
+	hdr.Position = UDim2.new(0, 14, 0, 14)
+	hdr.BackgroundTransparency = 1
+	hdr.Text = "CONFIRM OPTIONAL PURCHASE"
+	hdr.TextColor3 = Theme.Colors.Gold
+	hdr.Font = Theme.Fonts.Title
+	hdr.TextSize = 17
+	hdr.Parent = modal
+
+	local body = Instance.new("TextLabel")
+	body.Name = "Summary"
+	body.Size = UDim2.new(1, -28, 0, 74)
+	body.Position = UDim2.new(0, 14, 0, 50)
+	body.BackgroundTransparency = 1
+	body.Text = if isConfigured
+		then `{itemName}\nPrice: {priceInRobux} Robux\n{disclosureText}`
+		else `{itemName}\nProposed: {priceInRobux} Robux (Disabled — Creator ID not yet linked)\n{disclosureText}`
+	body.TextColor3 = Theme.Colors.TextPrimary
+	body.Font = Theme.Fonts.Body
+	body.TextSize = 13
+	body.TextWrapped = true
+	body.Parent = modal
+
+	local cancelBtn = Instance.new("TextButton")
+	cancelBtn.Name = "CancelButton"
+	cancelBtn.Size = UDim2.new(0.45, 0, 0, Theme.MinTouchSize)
+	cancelBtn.Position = UDim2.new(0.04, 0, 1, -60)
+	cancelBtn.BackgroundColor3 = Theme.Colors.PanelLight
+	cancelBtn.TextColor3 = Theme.Colors.TextPrimary
+	cancelBtn.Text = "CANCEL"
+	cancelBtn.Font = Theme.Fonts.Bold
+	cancelBtn.TextSize = 14
+	cancelBtn.BorderSizePixel = 0
+	cancelBtn.Parent = modal
+
+	local confirmBtn = Instance.new("TextButton")
+	confirmBtn.Name = "ConfirmButton"
+	confirmBtn.Size = UDim2.new(0.45, 0, 0, Theme.MinTouchSize)
+	confirmBtn.Position = UDim2.new(0.51, 0, 1, -60)
+	confirmBtn.BackgroundColor3 = if isConfigured then Theme.Colors.Gold else Theme.Colors.PanelLight
+	confirmBtn.TextColor3 = if isConfigured then Color3.fromRGB(14, 18, 30) else Theme.Colors.TextSecondary
+	confirmBtn.Text = if isConfigured then `CONTINUE ({priceInRobux} R$)` else "UNAVAILABLE"
+	confirmBtn.Font = Theme.Fonts.Bold
+	confirmBtn.TextSize = 13
+	confirmBtn.BorderSizePixel = 0
+	confirmBtn.Parent = modal
+
+	if onCancel then
+		cancelBtn.Activated:Connect(onCancel)
+	end
+	if onConfirm and isConfigured then
+		confirmBtn.Activated:Connect(onConfirm)
+	end
+	return modal
+end
+
 return Components

@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Workspace" referent="RBX00000001C29F9144">
+	<Item class="Workspace" referent="RBX000000012FC4A5AA">
 		<Properties>
 			<string name="Name">Workspace</string>
 			<bool name="FilteringEnabled">true</bool>
@@ -11,12 +11,12 @@
 			<int name="StreamingTargetRadius">512</int>
 			<float name="FallenPartsDestroyHeight">-250</float>
 		</Properties>
-		<Item class="Model" referent="RBX00000002E8A32C7A">
+		<Item class="Model" referent="RBX0000000276B68317">
 			<Properties>
 				<string name="Name">SS27_StarterSafeZone</string>
 				<token name="ModelStreamingMode">2</token>
 			</Properties>
-			<Item class="Part" referent="RBX00000003CA7B758A">
+			<Item class="Part" referent="RBX00000003C83D4094">
 				<Properties>
 					<string name="Name">StarterSafeFloor</string>
 					<bool name="Anchored">true</bool>
@@ -53,7 +53,7 @@
 					</CoordinateFrame>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBX000000040AF678F7">
+			<Item class="SpawnLocation" referent="RBX00000004B4D05CAF">
 				<Properties>
 					<string name="Name">StarterSpawnLocation</string>
 					<bool name="Anchored">true</bool>
@@ -94,23 +94,23 @@
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ReplicatedStorage" referent="RBX0000000587B5D7C0">
+	<Item class="ReplicatedStorage" referent="RBX00000005E9883D4D">
 		<Properties>
 			<string name="Name">ReplicatedStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX00000006F767B05D">
+		<Item class="Folder" referent="RBX0000000618D72A25">
 			<Properties>
 				<string name="Name">Shared</string>
 			</Properties>
-			<Item class="Folder" referent="RBX000000071BD14D84">
+			<Item class="Folder" referent="RBX00000007F77C5BA1">
 				<Properties>
 					<string name="Name">Config</string>
 				</Properties>
-				<Item class="Folder" referent="RBX00000008858182F2">
+				<Item class="Folder" referent="RBX0000000874010DB6">
 					<Properties>
 						<string name="Name">CreaturePacks</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX00000009E7515D19">
+					<Item class="ModuleScript" referent="RBX000000096A1EFB78">
 						<Properties>
 							<string name="Name">Pack02_Realms</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -458,7 +458,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000A8DFE2040">
+					<Item class="ModuleScript" referent="RBX0000000ABBBD0540">
 						<Properties>
 							<string name="Name">Pack03_Cosmos</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -810,7 +810,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000BB5FDD639">
+					<Item class="ModuleScript" referent="RBX0000000B55127425">
 						<Properties>
 							<string name="Name">Pack04_WavesAndSkies</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1168,7 +1168,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000CCFFB99F7">
+					<Item class="ModuleScript" referent="RBX0000000CB5374A8F">
 						<Properties>
 							<string name="Name">Pack05_CyberAndRuins</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1547,7 +1547,7 @@ return PACK
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000000D993B6EA3">
+					<Item class="ModuleScript" referent="RBX0000000DDBEE9E0F">
 						<Properties>
 							<string name="Name">Pack06_LunarAndVoid</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -1928,7 +1928,7 @@ return PACK
 						</Properties>
 					</Item>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000E3731AAFC">
+				<Item class="ModuleScript" referent="RBX0000000E0CD75731">
 					<Properties>
 						<string name="Name">ArtPalette</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2309,7 +2309,7 @@ return table.freeze(ArtPalette)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000000FB25CE30A">
+				<Item class="ModuleScript" referent="RBX0000000F724AD8CF">
 					<Properties>
 						<string name="Name">AudioConfig</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2667,7 +2667,167 @@ return table.freeze(SOUNDS)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000103CE1EBAD">
+				<Item class="ModuleScript" referent="RBX000000108D0EAFC6">
+					<Properties>
+						<string name="Name">CosmeticsCatalog</string>
+						<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	CosmeticsCatalog.luau
+	STEAL & SURVIVE 2027 (v2.4.0-rc1 — ROBUX MONETIZATION & BUSINESS EMPIRE)
+	Extensible, 100% pure-cosmetic creature appearance catalog (--!strict standalone).
+
+	Supports ALL 8 requested cosmetic categories:
+	  1. Color       (alternative creature palettes)
+	  2. Accessory   (glasses, scarves, visors, badges)
+	  3. Armor       (decorative pauldrons & plating — ZERO defense stat!)
+	  4. Wings       (cosmetic energy/crystal/leaf wings — ZERO speed stat!)
+	  5. Crown       (decorative laurels, crowns & diadems)
+	  6. Trail       (footstep / hover sparkle trails)
+	  7. IdleAnim    (special cosmetic idle animations)
+	  8. Celebration (victory / evolution flourish bursts)
+
+	STRICT FAIR-PLAY RULE:
+	  • Includes BOTH free earnable F2P cosmetics AND premium cosmetic unlocks.
+	  • EVERY item MUST have StatModifier == 0 and PurelyCosmetic == true.
+]]
+
+export type CosmeticSlot =
+	"Color"
+	| "Accessory"
+	| "Armor"
+	| "Wings"
+	| "Crown"
+	| "Trail"
+	| "IdleAnim"
+	| "Celebration"
+
+export type UnlockSource = "FreeGameplay" | "DailyStreak" | "PrismShop" | "GamePass" | "Bundle"
+
+export type CreatureCosmeticDef = {
+	Id: string,
+	Name: string,
+	Slot: CosmeticSlot,
+	Source: UnlockSource,
+	ShardCost: number, -- Free gameplay earned currency (>0 for FreeGameplay items)
+	PrismCost: number, -- Optional CosmeticPrisms price (>0 for PrismShop items)
+	RequiredPassOrBundle: string?,
+	AccentRgb: { number },
+	Description: string,
+	PurelyCosmetic: boolean,
+	StatModifier: number, -- MUST ALWAYS BE 0!
+}
+
+local SLOTS: { CosmeticSlot } = {
+	"Color",
+	"Accessory",
+	"Armor",
+	"Wings",
+	"Crown",
+	"Trail",
+	"IdleAnim",
+	"Celebration",
+}
+
+local ITEMS: { CreatureCosmeticDef } = {
+	-- 1) COLOR (Alternative creature colors)
+	{ Id = "col_sunset_amber", Name = "Sunset Amber Tint", Slot = "Color", Source = "FreeGameplay", ShardCost = 20, PrismCost = 0, AccentRgb = { 248, 174, 68 }, Description = "Warm desert-dusk color finish earned purely through gameplay.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "col_mint_aurora", Name = "Mint Aurora Tint", Slot = "Color", Source = "FreeGameplay", ShardCost = 35, PrismCost = 0, AccentRgb = { 84, 232, 186 }, Description = "Cool emerald-mint finish unlocked via earned Shards.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "col_astral_ink", Name = "Astral Ink Finish", Slot = "Color", Source = "GamePass", ShardCost = 0, PrismCost = 90, RequiredPassOrBundle = "CREATURE_SKINS", AccentRgb = { 136, 98, 248 }, Description = "Deep starlight cosmetic coat.", PurelyCosmetic = true, StatModifier = 0 },
+
+	-- 2) ACCESSORY
+	{ Id = "acc_explorer_scarf", Name = "Rift Explorer Scarf", Slot = "Accessory", Source = "DailyStreak", ShardCost = 0, PrismCost = 0, AccentRgb = { 62, 198, 236 }, Description = "Free Day-7 comeback streak scarf cosmetic!", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "acc_cyber_visor", Name = "Holo Cyber Visor", Slot = "Accessory", Source = "FreeGameplay", ShardCost = 40, PrismCost = 0, AccentRgb = { 76, 236, 255 }, Description = "Sleek futuristic visor unlocked with Shards.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "acc_star_ribbon", Name = "Starlight Bow & Scarf", Slot = "Accessory", Source = "Bundle", ShardCost = 0, PrismCost = 75, RequiredPassOrBundle = "CREATURE_APPEARANCE_BUNDLE", AccentRgb = { 255, 214, 96 }, Description = "Decorative silk ribbon for companions.", PurelyCosmetic = true, StatModifier = 0 },
+
+	-- 3) ARMOR (purely decorative!)
+	{ Id = "arm_moss_plate", Name = "Verdant Bark Pauldrons", Slot = "Armor", Source = "FreeGameplay", ShardCost = 45, PrismCost = 0, AccentRgb = { 78, 184, 102 }, Description = "Decorative woodland shoulder plates (0 defense bonus).", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "arm_gilded_crest", Name = "Solar Sovereign Plating", Slot = "Armor", Source = "PrismShop", ShardCost = 0, PrismCost = 110, AccentRgb = { 248, 198, 62 }, Description = "Ornate golden trim armor (purely visual).", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "arm_cryo_aegis", Name = "Glacier Crystal Mantle", Slot = "Armor", Source = "PrismShop", ShardCost = 0, PrismCost = 120, AccentRgb = { 112, 214, 246 }, Description = "Frosted decorative mantle (0 stat change).", PurelyCosmetic = true, StatModifier = 0 },
+
+	-- 4) WINGS (purely decorative!)
+	{ Id = "wng_leaf_gliders", Name = "Botanical Leaf Wings", Slot = "Wings", Source = "FreeGameplay", ShardCost = 60, PrismCost = 0, AccentRgb = { 82, 212, 122 }, Description = "Earnable leafy cosmetic wing ornaments.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "wng_celestial_halo", Name = "Celestial Halo Wings", Slot = "Wings", Source = "Bundle", ShardCost = 0, PrismCost = 160, RequiredPassOrBundle = "CREATURE_APPEARANCE_BUNDLE", AccentRgb = { 148, 232, 255 }, Description = "Radiant holographic decorative wings.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "wng_void_moth", Name = "Void Prism Wings", Slot = "Wings", Source = "PrismShop", ShardCost = 0, PrismCost = 140, AccentRgb = { 178, 86, 236 }, Description = "Stylized violet geometric wings.", PurelyCosmetic = true, StatModifier = 0 },
+
+	-- 5) CROWN
+	{ Id = "crn_meadow_laurel", Name = "Meadow Laurel Wreath", Slot = "Crown", Source = "FreeGameplay", ShardCost = 30, PrismCost = 0, AccentRgb = { 98, 218, 134 }, Description = "Classic F2P botanical crown earned via Shards.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "crn_starlight_diadem", Name = "Starlight Diadem", Slot = "Crown", Source = "Bundle", ShardCost = 0, PrismCost = 120, RequiredPassOrBundle = "CREATURE_APPEARANCE_BUNDLE", AccentRgb = { 255, 224, 108 }, Description = "Delicate gilded crown with star motif.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "crn_frost_tiara", Name = "Winter Frost Crown", Slot = "Crown", Source = "Bundle", ShardCost = 0, PrismCost = 130, RequiredPassOrBundle = "SEASONAL_COSMETIC_BUNDLE", AccentRgb = { 132, 234, 255 }, Description = "Seasonal crystalline ice crown.", PurelyCosmetic = true, StatModifier = 0 },
+
+	-- 6) TRAIL
+	{ Id = "trl_clover_spark", Name = "Clover Spark Trail", Slot = "Trail", Source = "FreeGameplay", ShardCost = 25, PrismCost = 0, AccentRgb = { 86, 224, 146 }, Description = "Gentle earnable meadow sparkle trail.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "trl_vip_gold_halo", Name = "VIP Gold Halo Trail", Slot = "Trail", Source = "GamePass", ShardCost = 0, PrismCost = 0, RequiredPassOrBundle = "VIP", AccentRgb = { 255, 212, 68 }, Description = "Warm golden trail included with VIP Cosmetic Membership.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "trl_aurora_ribbon", Name = "Aurora Ribbon Trail", Slot = "Trail", Source = "Bundle", ShardCost = 0, PrismCost = 85, RequiredPassOrBundle = "SEASONAL_COSMETIC_BUNDLE", AccentRgb = { 92, 238, 226 }, Description = "Flowing northern-lights cosmetic trail.", PurelyCosmetic = true, StatModifier = 0 },
+
+	-- 7) IDLE ANIMATION
+	{ Id = "idl_playful_hop", Name = "Playful Hop Idle", Slot = "IdleAnim", Source = "FreeGameplay", ShardCost = 30, PrismCost = 0, AccentRgb = { 94, 212, 255 }, Description = "Cheerful bounce idle pose earned with Shards.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "idl_hover_spin", Name = "Orbit Hover Spin", Slot = "IdleAnim", Source = "GamePass", ShardCost = 0, PrismCost = 80, RequiredPassOrBundle = "EMOTES_TRAILS", AccentRgb = { 184, 118, 255 }, Description = "Gentle levitating twirl idle pose.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "idl_royal_bow", Name = "Regal Guardian Stance", Slot = "IdleAnim", Source = "GamePass", ShardCost = 0, PrismCost = 0, RequiredPassOrBundle = "VIP", AccentRgb = { 255, 206, 64 }, Description = "Proud poised stance for companion display.", PurelyCosmetic = true, StatModifier = 0 },
+
+	-- 8) CELEBRATION EFFECT
+	{ Id = "cel_star_pop", Name = "Starburst Pop", Slot = "Celebration", Source = "FreeGameplay", ShardCost = 25, PrismCost = 0, AccentRgb = { 255, 218, 92 }, Description = "Short joyful starburst burst earned for free.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "cel_supernova_bloom", Name = "Supernova Bloom", Slot = "Celebration", Source = "Bundle", ShardCost = 0, PrismCost = 65, RequiredPassOrBundle = "CELEBRATION_EFFECTS_PACK", AccentRgb = { 238, 112, 255 }, Description = "Crisp, reduced-motion-safe victory bloom.", PurelyCosmetic = true, StatModifier = 0 },
+	{ Id = "cel_prism_confetti", Name = "Prism Confetti", Slot = "Celebration", Source = "Bundle", ShardCost = 0, PrismCost = 65, RequiredPassOrBundle = "CELEBRATION_EFFECTS_PACK", AccentRgb = { 76, 236, 248 }, Description = "Short geometric confetti flourish on wins.", PurelyCosmetic = true, StatModifier = 0 },
+}
+
+local BY_ID: { [string]: CreatureCosmeticDef } = {}
+for _, it in ipairs(ITEMS) do
+	BY_ID[it.Id] = it
+end
+
+local CosmeticsCatalog = {
+	Slots = SLOTS,
+	Items = ITEMS,
+}
+
+function CosmeticsCatalog.Get(id: string): CreatureCosmeticDef?
+	return BY_ID[id]
+end
+
+function CosmeticsCatalog.GetBySlot(slot: CosmeticSlot): { CreatureCosmeticDef }
+	local out: { CreatureCosmeticDef } = {}
+	for _, it in ipairs(ITEMS) do
+		if it.Slot == slot then
+			table.insert(out, it)
+		end
+	end
+	return out
+end
+
+function CosmeticsCatalog.GetFreeUnlockables(): { CreatureCosmeticDef }
+	local out: { CreatureCosmeticDef } = {}
+	for _, it in ipairs(ITEMS) do
+		if it.Source == "FreeGameplay" or it.Source == "DailyStreak" then
+			table.insert(out, it)
+		end
+	end
+	return out
+end
+
+function CosmeticsCatalog.GetPremiumItems(): { CreatureCosmeticDef }
+	local out: { CreatureCosmeticDef } = {}
+	for _, it in ipairs(ITEMS) do
+		if it.Source ~= "FreeGameplay" and it.Source ~= "DailyStreak" then
+			table.insert(out, it)
+		end
+	end
+	return out
+end
+
+function CosmeticsCatalog.ValidateNoGameplayStats(): (boolean, string?)
+	for _, it in ipairs(ITEMS) do
+		if it.PurelyCosmetic ~= true or it.StatModifier ~= 0 then
+			return false, `Cosmetic {it.Id} violates zero-stat fair-play invariant`
+		end
+	end
+	return true, nil
+end
+
+return table.freeze(CosmeticsCatalog)
+]]></ProtectedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX0000001169BF849C">
 					<Properties>
 						<string name="Name">Crafting</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -2956,7 +3116,7 @@ return table.freeze(Crafting)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000118F89FB38">
+				<Item class="ModuleScript" referent="RBX00000012C1BB5901">
 					<Properties>
 						<string name="Name">Creatures</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -3518,7 +3678,7 @@ return Creatures
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000012DDB8FC05">
+				<Item class="ModuleScript" referent="RBX00000013FF2A4200">
 					<Properties>
 						<string name="Name">Events</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4123,7 +4283,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001384C52272">
+				<Item class="ModuleScript" referent="RBX000000145BDFEE21">
 					<Properties>
 						<string name="Name">Localization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -4631,38 +4791,39 @@ return table.freeze(Localization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001415F028EE">
+				<Item class="ModuleScript" referent="RBX000000158B8182D7">
 					<Properties>
 						<string name="Name">Monetization</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
 --[[
 	Monetization.luau
-	STEAL & SURVIVE 2027 — Monetization 2.0: Fair, Roblox-compliant Game Passes & Developer Products.
+	STEAL & SURVIVE 2027 (v2.4.0-rc1 — ROBUX MONETIZATION & BUSINESS EMPIRE)
+	Fair, Roblox-2026-compliant Game Passes (8) & Developer Products (13) = 21 total items.
 
-	BENCHMARKED AGAINST NOV 2026 ROBLOX MARKET DATA (21,300 passes across 2,905 chart games):
-	• 7 Game Passes (79 R$ entry -> 299 R$ median VIP -> 499 R$ top anchor; ALL end in `9`!)
-	• 7 Developer Products (25 R$ tip -> 49/129 R$ tiered direct cosmetic packs -> 99/149/199 R$ shared server events!)
-	• Dynamic client-side pricing via MarketplaceService:GetProductInfoAsync() once live IDs are set
-	  (supports Managed/Regional Pricing 30-100%, Roblox Plus 10-20% discounts & Shop Discounts!).
-
-	COMPLIANCE & TRANSPARENCY RULES:
-	1. ZERO Pay-to-Win: No combat advantage, no income multiplier pass, no shield bypass.
-	2. ZERO Paid Random Items in v1.0: No paid lootboxes, spin wheels, paid luck potions,
-	   or mystery Robux eggs (avoids regional restrictions in UK/NL/BE/AU/BR).
-	3. ZERO Fake IDs: All GamePassId / ProductId entries start at 0 (`TODO_CREATOR_HUB`).
-	   Before publishing, create each item in Roblox Creator Hub -> Monetization, then
-	   replace `0` with your real numeric ID.
+	STRICT COMPLIANCE & TRUST GUARANTEES:
+	1. ZERO Pay-to-Win: No combat advantage, no income multiplier, no stronger base shield,
+	   no raid immunity pass, no guaranteed PvP victory.
+	2. ZERO Paid Random Items: No paid lootboxes, spin wheels, mystery Robux eggs, or paid
+	   luck potions (100% compliant with May 2026 Roblox Paid Random Items update incl. UK/NL/BE/AU/BR).
+	3. ZERO Fake IDs: EVERY GamePassId / ProductId starts at 0 (`TODO_CREATOR_HUB`).
+	   Purchases remain safely DISABLED until the creator sets real numeric IDs in Creator Hub.
+	4. ZERO Dark Patterns: No fake crossed-out discounts, no fake countdown timers, no misleading scarcity.
+	5. Dynamic Regional Pricing: Always display live `PriceInRobux` from
+	   `MarketplaceService:GetProductInfo(id, infoType)` once live IDs are configured!
 ]]
 
 export type GamePassDef = {
 	Key: string,
 	Name: string,
-	SuggestedRobuxPrice: number, -- Guide for Creator Dashboard setup (enable Regional Pricing!)
+	SuggestedRobuxPrice: number, -- Reference default price; enable Regional Pricing in Creator Hub!
 	GamePassId: number, -- 0 = NOT YET CREATED in Roblox Creator Hub!
 	Category: "Cosmetic" | "VIP" | "Social",
+	ShopTab: string,
+	Featured: boolean?,
 	BadgeTag: string?,
 	Description: string,
 	Perks: { string },
+	PurelyCosmetic: boolean,
 }
 
 export type DevProductDef = {
@@ -4671,34 +4832,52 @@ export type DevProductDef = {
 	SuggestedRobuxPrice: number,
 	ProductId: number, -- 0 = NOT YET CREATED in Roblox Creator Hub!
 	Category: "Cosmetic" | "SocialEvent" | "Tip",
+	ShopTab: string,
+	Featured: boolean?,
 	BadgeTag: string?,
 	Description: string,
 	RewardType: string,
 	RewardValue: string | number,
+	PurelyCosmetic: boolean,
+}
+
+export type PricingAuditRow = {
+	ProposedName: string,
+	ProposedType: "GamePass" | "DevProduct",
+	ProposedRobux: number,
+	MappedKey: string,
+	FinalRobux: number,
+	Decision: "Adopted" | "Adjusted" | "Merged",
+	Rationale: string,
 }
 
 local GAME_PASSES: { [string]: GamePassDef } = {
 	VIP = {
 		Key = "VIP",
-		Name = "VIP Architect Pass",
-		SuggestedRobuxPrice = 299, -- Exact market median (Nov 2026 study)
-		GamePassId = 0, -- TODO_CREATOR_HUB: Replace with real Game Pass ID after publishing
+		Name = "VIP Cosmetic Membership",
+		SuggestedRobuxPrice = 299,
+		GamePassId = 0, -- TODO_CREATOR_HUB
 		Category = "VIP",
+		ShopTab = "PASSES",
+		Featured = true,
 		BadgeTag = "POPULAR",
-		Description = "Signature golden style, [VIP] chat crown, Solar Sovereign base theme, Sovereign Obelisk decor & gold halo trail (100% cosmetic, zero P2W!).",
+		Description = "Cosmetic VIP membership: [VIP] golden crown tag, Solar Sovereign theme, Sovereign Obelisk decor, exclusive emotes, gold halo trail & VIP Social Lounge access (100% cosmetic, zero P2W!).",
 		Perks = {
-			"Solar Sovereign golden base theme",
-			"Exclusive Sovereign Obelisk courtyard monument",
-			"Golden [VIP] overhead crown tag & halo sprint trail",
-			"VIP Hologram Victory Emote",
+			"Golden [VIP] overhead crown tag & profile frame",
+			"Access to the cosmetic VIP Social Lounge (zero income bonus)",
+			"Solar Sovereign golden base theme & Sovereign Obelisk decor",
+			"Exclusive VIP victory emotes & gold halo sprint trail",
 		},
+		PurelyCosmetic = true,
 	},
 	SUPPORTER_BUNDLE = {
 		Key = "SUPPORTER_BUNDLE",
 		Name = "Founder's Prism Pack",
-		SuggestedRobuxPrice = 499, -- Top cosmetic anchor (matches chart median top pass)
-		GamePassId = 0, -- TODO_CREATOR_HUB: Replace with real Game Pass ID after publishing
+		SuggestedRobuxPrice = 499,
+		GamePassId = 0, -- TODO_CREATOR_HUB
 		Category = "VIP",
+		ShopTab = "PASSES",
+		Featured = true,
 		BadgeTag = "COLLECTOR",
 		Description = "Ultimate cosmetic showcase for dedicated architects: Prism Palace base theme, [FOUNDER] tag, prismatic aura trail & astral ink creature finish.",
 		Perks = {
@@ -4707,175 +4886,349 @@ local GAME_PASSES: { [string]: GamePassDef } = {
 			"Astral Ink holographic creature skin",
 			"Prismatic Starlight sprint trail",
 		},
+		PurelyCosmetic = true,
 	},
 	BASE_AUDIO_RADIO = {
 		Key = "BASE_AUDIO_RADIO",
 		Name = "Neon Synth Base Moods",
 		SuggestedRobuxPrice = 249,
-		GamePassId = 0, -- TODO_CREATOR_HUB: Replace with real Game Pass ID after publishing
+		GamePassId = 0, -- TODO_CREATOR_HUB
 		Category = "Cosmetic",
-		BadgeTag = "NEW",
-		Description = "Customize your personal base ambiance with 4 atmospheric synth moods & pulsing neon floor trim.",
+		ShopTab = "BASE",
+		Featured = false,
+		BadgeTag = "AMBIENCE",
+		Description = "Customize your personal base ambiance with 4 atmospheric synth moods & stylized accent floor trim.",
 		Perks = {
 			"Cyber Chill, Solar Dusk, Cryo Aurora & Void Pulse moods",
 			"Purely atmospheric — toggle anytime in Settings",
 		},
+		PurelyCosmetic = true,
+	},
+	BASE_DECOR_PACK = {
+		Key = "BASE_DECOR_PACK",
+		Name = "Premium Base Decoration Pack",
+		SuggestedRobuxPrice = 199,
+		GamePassId = 0, -- TODO_CREATOR_HUB
+		Category = "Cosmetic",
+		ShopTab = "BASE",
+		Featured = true,
+		BadgeTag = "BASE DECOR",
+		Description = "Permanent collection of architectural courtyard sculptures, fountains, banners & flora for your HQ base (zero defense or income boost).",
+		Perks = {
+			"Holo Crystal Tree, Plasma Fountain, Starlight Arch & Rift Lanterns",
+			"Zero collision exploits & zero gameplay stat boosts",
+		},
+		PurelyCosmetic = true,
 	},
 	CREATURE_SKINS = {
 		Key = "CREATURE_SKINS",
-		Name = "Holo-Prism Creature Skins",
-		SuggestedRobuxPrice = 199,
-		GamePassId = 0, -- TODO_CREATOR_HUB: Replace with real Game Pass ID after publishing
+		Name = "Exclusive Creature Appearance Pack",
+		SuggestedRobuxPrice = 249,
+		GamePassId = 0, -- TODO_CREATOR_HUB
 		Category = "Cosmetic",
-		BadgeTag = nil,
-		Description = "Dress your deployed creatures in 4 purely cosmetic holographic cyber-prism finishes.",
+		ShopTab = "CREATURES",
+		Featured = true,
+		BadgeTag = "SKINS",
+		Description = "Dress your deployed creatures in 4 purely cosmetic holographic finishes plus bonus decorative accessories & crowns.",
 		Perks = {
-			"Crystal Frost, Neon Wireframe, Starlight Gold & Astral Ink",
-			"Toggle anytime in the Creature Codex",
+			"Crystal Frost, Neon Wireframe, Starlight Gold & Astral Ink finishes",
+			"Toggle anytime in the Creature Codex — 0 stat changes",
 		},
+		PurelyCosmetic = true,
 	},
 	THEME_PACK = {
 		Key = "THEME_PACK",
 		Name = "Cosmic Themes Pack",
 		SuggestedRobuxPrice = 149,
-		GamePassId = 0, -- TODO_CREATOR_HUB: Replace with real Game Pass ID after publishing
+		GamePassId = 0, -- TODO_CREATOR_HUB
 		Category = "Cosmetic",
+		ShopTab = "BASE",
+		Featured = false,
 		BadgeTag = "2 THEMES",
 		Description = "Instantly unlocks TWO premium futuristic base themes: Void Singularity & Aurora Citadel.",
 		Perks = {
-			"Void Singularity & Aurora Citadel base themes",
-			"Matching holographic shield accent tint",
+			"Void Singularity & Aurora Citadel visual base themes",
+			"Matching energy dome color tint (same shield duration)",
 		},
+		PurelyCosmetic = true,
 	},
 	EMOTES_TRAILS = {
 		Key = "EMOTES_TRAILS",
-		Name = "Neon Trails & Emotes",
-		SuggestedRobuxPrice = 119,
-		GamePassId = 0, -- TODO_CREATOR_HUB: Replace with real Game Pass ID after publishing
+		Name = "Ultimate Animation Pack",
+		SuggestedRobuxPrice = 149,
+		GamePassId = 0, -- TODO_CREATOR_HUB
 		Category = "Cosmetic",
-		BadgeTag = nil,
-		Description = "Celebrate heists, fusions & boss wins with 5 vibrant neon sprint trails and 4 holographic emotes.",
+		ShopTab = "ANIMATIONS",
+		Featured = false,
+		BadgeTag = "ANIMATIONS",
+		Description = "Express yourself with custom character emotes, 5 sprint trails & special cosmetic creature idle flourishes.",
 		Perks = {
-			"Cyan Pulse, Solar Ribbon, Void Starlight, Emerald Mist & Frost Spark",
+			"Cyan Pulse, Solar Ribbon, Void Starlight, Emerald Mist & Frost Spark trails",
 			"Victory Wave, Hover Spin, Star Salute & Rift Dance emotes",
 		},
+		PurelyCosmetic = true,
 	},
 	NAMETAGS = {
 		Key = "NAMETAGS",
-		Name = "Designer Nametags",
-		SuggestedRobuxPrice = 79, -- Reflex entry tier (Nov 2026 median entry pass)
-		GamePassId = 0, -- TODO_CREATOR_HUB: Replace with real Game Pass ID after publishing
+		Name = "Premium Nametag Collection",
+		SuggestedRobuxPrice = 99,
+		GamePassId = 0, -- TODO_CREATOR_HUB
 		Category = "Social",
+		ShopTab = "NAMETAGS",
+		Featured = false,
 		BadgeTag = "STARTER",
-		Description = "Customize your overhead title plate with 4 stylized gradient title badges.",
+		Description = "Customize your overhead title plate with stylized gradient title badges and crisp borders.",
 		Perks = {
 			"Rift Runner, Vault Legend, Star Keeper & Storm Chaser badges",
+			"Purely social badge — zero competitive perks",
 		},
+		PurelyCosmetic = true,
 	},
 }
 
 local GAME_PASS_ORDER: { string } = {
 	"VIP",
 	"SUPPORTER_BUNDLE",
-	"BASE_AUDIO_RADIO",
+	"BASE_DECOR_PACK",
 	"CREATURE_SKINS",
+	"BASE_AUDIO_RADIO",
 	"THEME_PACK",
 	"EMOTES_TRAILS",
 	"NAMETAGS",
 }
 
--- Direct, deterministic Developer Products ONLY (NO paid random rewards!)
+-- Direct, deterministic Developer Products ONLY (NO paid random rewards, NO P2W!)
 local DEV_PRODUCTS: { [string]: DevProductDef } = {
-	SERVER_PARTY_SURGE = {
-		Key = "SERVER_PARTY_SURGE",
-		Name = "Host Server Golden Surge",
-		SuggestedRobuxPrice = 99,
-		ProductId = 0, -- TODO_CREATOR_HUB: Replace with real Developer Product ID
-		Category = "SocialEvent",
-		BadgeTag = "SHARED FUN",
-		Description = "Launches a shared Golden Surge (4x golden world spawns) for EVERYONE on the server with your name on the banner!",
-		RewardType = "TriggerEvent",
-		RewardValue = "GoldenSurge",
+	PRISM_PACK_SMALL = {
+		Key = "PRISM_PACK_SMALL",
+		Name = "Small Cosmetic Token Pack (60 Prisms)",
+		SuggestedRobuxPrice = 49,
+		ProductId = 0, -- TODO_CREATOR_HUB
+		Category = "Cosmetic",
+		ShopTab = "PRISMS",
+		Featured = false,
+		BadgeTag = "COSMETIC ONLY",
+		Description = "Guaranteed 60 pure Cosmetic Prisms for visual base themes, creature cosmetics & decor ONLY (never usable for Fusion or progression!).",
+		RewardType = "GrantPrisms",
+		RewardValue = 60,
+		PurelyCosmetic = true,
 	},
-	SERVER_BOSS_SUMMON = {
-		Key = "SERVER_BOSS_SUMMON",
-		Name = "Summon Co-op Void Titan",
+	PRISM_PACK_MEDIUM = {
+		Key = "PRISM_PACK_MEDIUM",
+		Name = "Medium Cosmetic Token Pack (200 Prisms)",
 		SuggestedRobuxPrice = 149,
-		ProductId = 0, -- TODO_CREATOR_HUB: Replace with real Developer Product ID
-		Category = "SocialEvent",
-		BadgeTag = "CO-OP",
-		Description = "Calls a cooperative server-wide Void Titan Boss Fight for all players to battle together!",
-		RewardType = "TriggerEvent",
-		RewardValue = "VoidBossRaid",
+		ProductId = 0, -- TODO_CREATOR_HUB
+		Category = "Cosmetic",
+		ShopTab = "PRISMS",
+		Featured = true,
+		BadgeTag = "POPULAR",
+		Description = "Guaranteed 200 pure Cosmetic Prisms for visual themes, skins, wings, crowns & courtyard decor ONLY!",
+		RewardType = "GrantPrisms",
+		RewardValue = 200,
+		PurelyCosmetic = true,
 	},
-	SERVER_PORTAL_KEY = {
-		Key = "SERVER_PORTAL_KEY",
-		Name = "Open Astral Sky Portal",
+	PRISM_PACK_LARGE = {
+		Key = "PRISM_PACK_LARGE",
+		Name = "Large Cosmetic Token Pack (600 Prisms)",
+		SuggestedRobuxPrice = 399,
+		ProductId = 0, -- TODO_CREATOR_HUB
+		Category = "Cosmetic",
+		ShopTab = "PRISMS",
+		Featured = true,
+		BadgeTag = "BUNDLE",
+		Description = "Guaranteed 600 pure Cosmetic Prisms for full base theme & creature appearance customization (zero gameplay stats!).",
+		RewardType = "GrantPrisms",
+		RewardValue = 600,
+		PurelyCosmetic = true,
+	},
+	BASE_THEME_UNLOCK = {
+		Key = "BASE_THEME_UNLOCK",
+		Name = "Premium Base Theme Token",
 		SuggestedRobuxPrice = 199,
-		ProductId = 0, -- TODO_CREATOR_HUB: Replace with real Developer Product ID
-		Category = "SocialEvent",
-		BadgeTag = "EVENT",
-		Description = "Opens the shimmering Astral Secret Sky Island portal for the ENTIRE server for 55 seconds!",
-		RewardType = "TriggerEvent",
-		RewardValue = "SecretPortal",
+		ProductId = 0, -- TODO_CREATOR_HUB
+		Category = "Cosmetic",
+		ShopTab = "BASE",
+		Featured = false,
+		BadgeTag = "BASE THEME",
+		Description = "Unlocks the Cyberpunk HQ theme token (+260 Cosmetic Prisms if already owned) — purely visual, same base collision & income!",
+		RewardType = "UnlockBaseTheme",
+		RewardValue = "cyberpunk_hq",
+		PurelyCosmetic = true,
+	},
+	CREATURE_APPEARANCE_BUNDLE = {
+		Key = "CREATURE_APPEARANCE_BUNDLE",
+		Name = "Creature Appearance Bundle",
+		SuggestedRobuxPrice = 299,
+		ProductId = 0, -- TODO_CREATOR_HUB
+		Category = "Cosmetic",
+		ShopTab = "CREATURES",
+		Featured = true,
+		BadgeTag = "COSMETIC SET",
+		Description = "Deterministic bundle unlocking Celestial Halo Wings, Starlight Diadem Crown, Astral Ink Color & Rift Scarf (0 random rolls!).",
+		RewardType = "UnlockCreatureBundle",
+		RewardValue = "celestial_appearance_set",
+		PurelyCosmetic = true,
+	},
+	CELEBRATION_EFFECTS_PACK = {
+		Key = "CELEBRATION_EFFECTS_PACK",
+		Name = "Celebration Effects Pack",
+		SuggestedRobuxPrice = 99,
+		ProductId = 0, -- TODO_CREATOR_HUB
+		Category = "Cosmetic",
+		ShopTab = "ANIMATIONS",
+		Featured = false,
+		BadgeTag = "VFX PACK",
+		Description = "Unlocks 3 crisp, reduced-motion-safe victory & evolution celebration flourishes (Supernova Bloom, Prism Confetti, Aurora Ring).",
+		RewardType = "UnlockCelebrationPack",
+		RewardValue = "celebration_trio_v1",
+		PurelyCosmetic = true,
+	},
+	SEASONAL_COSMETIC_BUNDLE = {
+		Key = "SEASONAL_COSMETIC_BUNDLE",
+		Name = "Seasonal Cosmetic Bundle",
+		SuggestedRobuxPrice = 399,
+		ProductId = 0, -- TODO_CREATOR_HUB
+		Category = "Cosmetic",
+		ShopTab = "SEASONAL",
+		Featured = true,
+		BadgeTag = "SEASONAL",
+		Description = "Seasonal visual bundle: Frozen Citadel base theme + Frost Crown + Aurora Trail + 120 Cosmetic Prisms (no fake countdown pressure!).",
+		RewardType = "UnlockSeasonalBundle",
+		RewardValue = "frost_festival_2026",
+		PurelyCosmetic = true,
 	},
 	SHIELD_SKIN_AURORA = {
 		Key = "SHIELD_SKIN_AURORA",
 		Name = "Aurora Prism Shield Skin",
 		SuggestedRobuxPrice = 69,
-		ProductId = 0, -- TODO_CREATOR_HUB: Replace with real Developer Product ID
+		ProductId = 0, -- TODO_CREATOR_HUB
 		Category = "Cosmetic",
+		ShopTab = "BASE",
+		Featured = false,
 		BadgeTag = "PERMANENT",
-		Description = "Permanently unlocks the shimmering iridescent Aurora color finish for your dome energy shield.",
+		Description = "Permanently unlocks the iridescent Aurora color finish for your dome energy shield (identical duration & cooldown).",
 		RewardType = "UnlockShieldSkin",
 		RewardValue = "aurora_prism",
+		PurelyCosmetic = true,
 	},
-	-- Phase 3 Fair-Play Audit Fix: Replaced former SHARD_PACK_* (which could be spent on Fusion)
-	-- with 100% pure-cosmetic PRISM_PACK_*! CosmeticPrisms unlock ONLY visual themes, trails & decor —
-	-- ZERO gameplay progression, ZERO Fusion boost, ZERO income boost!
-	PRISM_PACK_SMALL = {
-		Key = "PRISM_PACK_SMALL",
-		Name = "60 Cosmetic Prisms",
-		SuggestedRobuxPrice = 49,
-		ProductId = 0, -- TODO_CREATOR_HUB: Replace with real Developer Product ID
-		Category = "Cosmetic",
-		BadgeTag = "COSMETIC ONLY",
-		Description = "Guaranteed 60 pure Cosmetic Prisms for visual base themes, trails & decor ONLY (never usable for Fusion or progression!).",
-		RewardType = "GrantPrisms",
-		RewardValue = 60,
+	SERVER_PARTY_SURGE = {
+		Key = "SERVER_PARTY_SURGE",
+		Name = "Host Server Golden Surge",
+		SuggestedRobuxPrice = 99,
+		ProductId = 0, -- TODO_CREATOR_HUB
+		Category = "SocialEvent",
+		ShopTab = "EVENTS",
+		Featured = false,
+		BadgeTag = "SHARED FUN",
+		Description = "Launches a shared Golden Surge for EVERYONE on the server with your name on the banner (fair server cooldown applies).",
+		RewardType = "TriggerEvent",
+		RewardValue = "GoldenSurge",
+		PurelyCosmetic = false, -- Shared server social event benefiting all players equally
 	},
-	PRISM_PACK_MEDIUM = {
-		Key = "PRISM_PACK_MEDIUM",
-		Name = "180 Cosmetic Prisms",
-		SuggestedRobuxPrice = 129,
-		ProductId = 0, -- TODO_CREATOR_HUB: Replace with real Developer Product ID
-		Category = "Cosmetic",
-		BadgeTag = "BEST VALUE",
-		Description = "Guaranteed 180 pure Cosmetic Prisms (+14% bonus vs. 3x small pack) for visual themes, skins & courtyard decor ONLY!",
-		RewardType = "GrantPrisms",
-		RewardValue = 180,
+	SERVER_BOSS_SUMMON = {
+		Key = "SERVER_BOSS_SUMMON",
+		Name = "Summon Co-op Void Titan",
+		SuggestedRobuxPrice = 149,
+		ProductId = 0, -- TODO_CREATOR_HUB
+		Category = "SocialEvent",
+		ShopTab = "EVENTS",
+		Featured = false,
+		BadgeTag = "CO-OP",
+		Description = "Calls a cooperative server-wide Void Titan Boss Fight for all players to battle together equally!",
+		RewardType = "TriggerEvent",
+		RewardValue = "VoidBossRaid",
+		PurelyCosmetic = false,
+	},
+	SERVER_PORTAL_KEY = {
+		Key = "SERVER_PORTAL_KEY",
+		Name = "Open Astral Sky Portal",
+		SuggestedRobuxPrice = 199,
+		ProductId = 0, -- TODO_CREATOR_HUB
+		Category = "SocialEvent",
+		ShopTab = "EVENTS",
+		Featured = false,
+		BadgeTag = "EVENT",
+		Description = "Opens the Astral Secret Sky Island portal for the ENTIRE server for 55 seconds!",
+		RewardType = "TriggerEvent",
+		RewardValue = "SecretPortal",
+		PurelyCosmetic = false,
 	},
 	CREATOR_TIP_JAR = {
 		Key = "CREATOR_TIP_JAR",
-		Name = "Support the Creator (Tip)",
-		SuggestedRobuxPrice = 25,
-		ProductId = 0, -- TODO_CREATOR_HUB: Replace with real Developer Product ID
+		Name = "Supporter Donation",
+		SuggestedRobuxPrice = 49,
+		ProductId = 0, -- TODO_CREATOR_HUB
 		Category = "Tip",
+		ShopTab = "SUPPORTER",
+		Featured = false,
 		BadgeTag = "THANK YOU",
-		Description = "Voluntary appreciation tip. Transparently grants NO in-game item or gameplay bonus — thank you for playing!",
+		Description = "Voluntary supporter donation. Transparently grants NO gameplay advantage — supports future free updates!",
 		RewardType = "TipOnly",
 		RewardValue = 0,
+		PurelyCosmetic = true,
+	},
+	ULTIMATE_SUPPORTER_TIP = {
+		Key = "ULTIMATE_SUPPORTER_TIP",
+		Name = "Ultimate Supporter Donation",
+		SuggestedRobuxPrice = 999,
+		ProductId = 0, -- TODO_CREATOR_HUB
+		Category = "Tip",
+		ShopTab = "SUPPORTER",
+		Featured = false,
+		BadgeTag = "PATRON",
+		Description = "Optional high-tier appreciation donation for community patrons. Clearly discloses zero gameplay advantage!",
+		RewardType = "TipOnly",
+		RewardValue = 0,
+		PurelyCosmetic = true,
 	},
 }
 
 local DEV_PRODUCT_ORDER: { string } = {
+	"PRISM_PACK_SMALL",
+	"PRISM_PACK_MEDIUM",
+	"PRISM_PACK_LARGE",
+	"BASE_THEME_UNLOCK",
+	"CREATURE_APPEARANCE_BUNDLE",
+	"CELEBRATION_EFFECTS_PACK",
+	"SEASONAL_COSMETIC_BUNDLE",
+	"SHIELD_SKIN_AURORA",
 	"SERVER_PARTY_SURGE",
 	"SERVER_BOSS_SUMMON",
 	"SERVER_PORTAL_KEY",
-	"SHIELD_SKIN_AURORA",
-	"PRISM_PACK_SMALL",
-	"PRISM_PACK_MEDIUM",
 	"CREATOR_TIP_JAR",
+	"ULTIMATE_SUPPORTER_TIP",
+}
+
+-- Evidence-based audit of all 14 proposed Phase 8 pricing concepts (proposed prices, NOT active!)
+local PROPOSED_PRICING_AUDIT: { PricingAuditRow } = {
+	{ ProposedName = "VIP Cosmetic Membership", ProposedType = "GamePass", ProposedRobux = 299, MappedKey = "VIP", FinalRobux = 299, Decision = "Adopted", Rationale = "Matches Roblox 2026 chart median VIP pass price (299 R$); nets 209 R$ after 30% fee." },
+	{ ProposedName = "Premium Base Decoration Pack", ProposedType = "GamePass", ProposedRobux = 199, MappedKey = "BASE_DECOR_PACK", FinalRobux = 199, Decision = "Adopted", Rationale = "Strong mid-tier permanent visual value for tycoon/base-builder audiences." },
+	{ ProposedName = "Exclusive Creature Appearance Pack", ProposedType = "GamePass", ProposedRobux = 249, MappedKey = "CREATURE_SKINS", FinalRobux = 249, Decision = "Adopted", Rationale = "Upgraded existing CREATURE_SKINS (199->249 R$) with 4 finishes + accessories." },
+	{ ProposedName = "Ultimate Animation Pack", ProposedType = "GamePass", ProposedRobux = 149, MappedKey = "EMOTES_TRAILS", FinalRobux = 149, Decision = "Adopted", Rationale = "Aligned EMOTES_TRAILS (119->149 R$) adding emotes + creature idle flourishes." },
+	{ ProposedName = "Premium Nametag Collection", ProposedType = "GamePass", ProposedRobux = 99, MappedKey = "NAMETAGS", FinalRobux = 99, Decision = "Adopted", Rationale = "Impulse entry pass at 99 R$; Regional Pricing scales down to ~30 R$ in emerging markets." },
+	{ ProposedName = "Small Cosmetic Token Pack", ProposedType = "DevProduct", ProposedRobux = 49, MappedKey = "PRISM_PACK_SMALL", FinalRobux = 49, Decision = "Adopted", Rationale = "60 Cosmetic Prisms (1.22 Prisms/R$); pure cosmetic currency avoids P2W." },
+	{ ProposedName = "Medium Cosmetic Token Pack", ProposedType = "DevProduct", ProposedRobux = 149, MappedKey = "PRISM_PACK_MEDIUM", FinalRobux = 149, Decision = "Adopted", Rationale = "200 Cosmetic Prisms (1.34 Prisms/R$, clean middle anchor between 49 & 399 R$)." },
+	{ ProposedName = "Large Cosmetic Token Pack", ProposedType = "DevProduct", ProposedRobux = 399, MappedKey = "PRISM_PACK_LARGE", FinalRobux = 399, Decision = "Adopted", Rationale = "600 Cosmetic Prisms (1.50 Prisms/R$, transparent volume efficiency, no fake discount!)." },
+	{ ProposedName = "Premium Base Theme", ProposedType = "DevProduct", ProposedRobux = 199, MappedKey = "BASE_THEME_UNLOCK", FinalRobux = 199, Decision = "Adopted", Rationale = "Includes duplicate-ownership Prism conversion safeguard (260 Prisms if owned)." },
+	{ ProposedName = "Creature Appearance Bundle", ProposedType = "DevProduct", ProposedRobux = 299, MappedKey = "CREATURE_APPEARANCE_BUNDLE", FinalRobux = 299, Decision = "Adopted", Rationale = "100% deterministic 4-piece cosmetic set (0% random outcomes)." },
+	{ ProposedName = "Celebration Effects Pack", ProposedType = "DevProduct", ProposedRobux = 99, MappedKey = "CELEBRATION_EFFECTS_PACK", FinalRobux = 99, Decision = "Adopted", Rationale = "Low-friction social celebration pack, reduced-motion safe." },
+	{ ProposedName = "Seasonal Cosmetic Bundle", ProposedType = "DevProduct", ProposedRobux = 399, MappedKey = "SEASONAL_COSMETIC_BUNDLE", FinalRobux = 399, Decision = "Adopted", Rationale = "Rotating seasonal set without aggressive FOMO countdown manipulation." },
+	{ ProposedName = "Supporter Donation", ProposedType = "DevProduct", ProposedRobux = 49, MappedKey = "CREATOR_TIP_JAR", FinalRobux = 49, Decision = "Adjusted", Rationale = "Raised from 25->49 R$ to align with clean net DevEx increment (34 R$ net)." },
+	{ ProposedName = "Ultimate Supporter Donation", ProposedType = "DevProduct", ProposedRobux = 999, MappedKey = "ULTIMATE_SUPPORTER_TIP", FinalRobux = 999, Decision = "Adopted", Rationale = "Clearly disclosed voluntary patron tip (699 R$ net); zero gameplay benefit." },
+}
+
+local SHOP_TABS: { { Id: string, Label: string } } = {
+	{ Id = "ALL", Label = "ALL (21)" },
+	{ Id = "FEATURED", Label = "FEATURED" },
+	{ Id = "PASSES", Label = "PASSES" },
+	{ Id = "PRISMS", Label = "TOKENS" },
+	{ Id = "BASE", Label = "BASE" },
+	{ Id = "CREATURES", Label = "CREATURES" },
+	{ Id = "ANIMATIONS", Label = "ANIMS" },
+	{ Id = "NAMETAGS", Label = "TAGS" },
+	{ Id = "SEASONAL", Label = "SEASONAL" },
+	{ Id = "EVENTS", Label = "EVENTS" },
+	{ Id = "SUPPORTER", Label = "SUPPORT" },
 }
 
 local Monetization = {
@@ -4883,10 +5236,14 @@ local Monetization = {
 	GamePassOrder = GAME_PASS_ORDER,
 	DevProducts = DEV_PRODUCTS,
 	DevProductOrder = DEV_PRODUCT_ORDER,
+	ProposedPricingAudit = PROPOSED_PRICING_AUDIT,
+	ShopTabs = SHOP_TABS,
 	HAS_PAID_RANDOM_ITEMS = false, -- Verified policy flag: ZERO paid random items
-	HAS_PAID_PROGRESSION_CURRENCY = false, -- Verified Phase 3 audit flag: Shards are 100% gameplay-only!
-	SHARED_EVENT_SERVER_COOLDOWN_SEC = 600, -- 10 min fair server cooldown (prevents VIP spam)
-	SHARED_EVENT_MAX_PER_PLAYER_PER_HOUR = 2, -- Max 2 paid shared triggers per player/hour
+	HAS_PAID_PROGRESSION_CURRENCY = false, -- Verified audit flag: Shards are 100% gameplay-only!
+	ALLOW_FAKE_DISCOUNTS = false, -- Strict ethical shop invariant
+	ALLOW_FAKE_COUNTDOWNS = false, -- Strict ethical shop invariant
+	SHARED_EVENT_SERVER_COOLDOWN_SEC = 600,
+	SHARED_EVENT_MAX_PER_PLAYER_PER_HOUR = 2,
 }
 
 function Monetization.IsConfiguredPass(key: string): boolean
@@ -4899,8 +5256,27 @@ function Monetization.IsConfiguredProduct(key: string): boolean
 	return def ~= nil and type(def.ProductId) == "number" and def.ProductId > 0
 end
 
+function Monetization.GetTotalCatalogCount(): number
+	return #GAME_PASS_ORDER + #DEV_PRODUCT_ORDER
+end
+
+function Monetization.GetConfiguredCount(): number
+	local n = 0
+	for _, k in ipairs(GAME_PASS_ORDER) do
+		if Monetization.IsConfiguredPass(k) then
+			n += 1
+		end
+	end
+	for _, k in ipairs(DEV_PRODUCT_ORDER) do
+		if Monetization.IsConfiguredProduct(k) then
+			n += 1
+		end
+	end
+	return n
+end
+
 function Monetization.FindProductById(productId: number): DevProductDef?
-	if type(productId) ~= "number" or productId <= 0 then
+	if type(productId) ~= "number" or productId <= 0 or productId ~= productId then
 		return nil
 	end
 	for _, def in pairs(DEV_PRODUCTS) do
@@ -4912,7 +5288,7 @@ function Monetization.FindProductById(productId: number): DevProductDef?
 end
 
 function Monetization.FindPassById(gamePassId: number): GamePassDef?
-	if type(gamePassId) ~= "number" or gamePassId <= 0 then
+	if type(gamePassId) ~= "number" or gamePassId <= 0 or gamePassId ~= gamePassId then
 		return nil
 	end
 	for _, def in pairs(GAME_PASSES) do
@@ -4927,7 +5303,7 @@ return table.freeze(Monetization)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000152448C923">
+				<Item class="ModuleScript" referent="RBX00000016CE0571A4">
 					<Properties>
 						<string name="Name">Quests</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5333,7 +5709,7 @@ return table.freeze(Quests)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000164657C181">
+				<Item class="ModuleScript" referent="RBX00000017F2D34949">
 					<Properties>
 						<string name="Name">Rarities</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5583,7 +5959,7 @@ return table.freeze(Rarities)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001711E801F2">
+				<Item class="ModuleScript" referent="RBX00000018466E9C1C">
 					<Properties>
 						<string name="Name">Seasons</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5690,7 +6066,7 @@ return table.freeze(Seasons)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000018421AFF07">
+				<Item class="ModuleScript" referent="RBX00000019F9F7576D">
 					<Properties>
 						<string name="Name">TutorialData</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6336,6 +6712,33 @@ local SYSTEMS: { SystemGuideEntry } = {
 		},
 		ColorRgb = { 132, 206, 255 },
 	},
+	{
+		Id = "fair_monetization_retention",
+		Icon = "🛍️",
+		Title = {
+			de = "Fairer Shop, Kosmetik & 7-Tage-Serie",
+			en = "Fair Shop, Cosmetics & 7-Day Streak",
+		},
+		Summary = {
+			de = "100 % kostenlos spielbar — alle Käufe sind rein kosmetisch oder geteilte Server-Events!",
+			en = "100% free-to-play — all optional purchases are cosmetic or shared server events!",
+		},
+		Bullets = {
+			{
+				de = "• Kein Pay-to-Win & keine bezahlten Zufalls-Lootboxen; regionale Roblox-Preise werden live angezeigt.",
+				en = "• Zero Pay-to-Win & zero paid random lootboxes; live regional Roblox pricing supported.",
+			},
+			{
+				de = "• VIP ist rein kosmetisch (Nametag, Emotes, VIP Social Lounge, Themes — kein Einkommens- oder PvP-Bonus).",
+				en = "• VIP is 100% cosmetic (nametag, emotes, VIP Social Lounge, themes — no income or PvP bonus).",
+			},
+			{
+				de = "• Faire 7-Tage-Login-Serie mit 1 Tag Schonfrist + 10-Minuten-Entdecker-Belohnung komplett gratis!",
+				en = "• Fair 7-day login streak with 1-day grace period + free 10-minute session milestone reward!",
+			},
+		},
+		ColorRgb = { 255, 214, 92 },
+	},
 }
 
 local FIRST_FIVE_MINUTES: {
@@ -6431,7 +6834,7 @@ return table.freeze(TutorialData)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000019434A6AF8">
+				<Item class="ModuleScript" referent="RBX0000001AA9968E79">
 					<Properties>
 						<string name="Name">Upgrades</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6667,6 +7070,95 @@ local THEMES: { [string]: ThemeDefinition } = {
 		RequiresVip = false,
 		RequiresPassKey = "SUPPORTER_BUNDLE",
 	},
+	-- v2.4.0-rc1: 8 Iconic Purely-Visual Base Themes (ZERO defense or income boost!)
+	cyberpunk_hq = {
+		Id = "cyberpunk_hq",
+		Name = "Cyberpunk Headquarters",
+		FloorColor = { 24, 28, 48 },
+		WallColor = { 42, 48, 78 },
+		NeonColor = { 54, 218, 244 },
+		SecondaryNeon = { 236, 78, 168 },
+		ShardCost = 160,
+		RequiresVip = false,
+		RequiresPassKey = nil,
+	},
+	golden_palace = {
+		Id = "golden_palace",
+		Name = "Golden Palace",
+		FloorColor = { 218, 206, 178 },
+		WallColor = { 188, 152, 82 },
+		NeonColor = { 248, 204, 68 },
+		SecondaryNeon = { 238, 224, 172 },
+		ShardCost = 200,
+		RequiresVip = true,
+		RequiresPassKey = "VIP",
+	},
+	crystal_fortress = {
+		Id = "crystal_fortress",
+		Name = "Crystal Fortress",
+		FloorColor = { 196, 224, 242 },
+		WallColor = { 116, 172, 214 },
+		NeonColor = { 88, 224, 246 },
+		SecondaryNeon = { 172, 198, 252 },
+		ShardCost = 150,
+		RequiresVip = false,
+		RequiresPassKey = nil,
+	},
+	ancient_temple = {
+		Id = "ancient_temple",
+		Name = "Ancient Temple",
+		FloorColor = { 198, 168, 118 },
+		WallColor = { 154, 126, 84 },
+		NeonColor = { 232, 178, 66 },
+		SecondaryNeon = { 92, 178, 116 },
+		ShardCost = 110,
+		RequiresVip = false,
+		RequiresPassKey = nil,
+	},
+	space_station = {
+		Id = "space_station",
+		Name = "Space Station",
+		FloorColor = { 214, 222, 234 },
+		WallColor = { 62, 74, 102 },
+		NeonColor = { 66, 194, 246 },
+		SecondaryNeon = { 244, 164, 62 },
+		ShardCost = 140,
+		RequiresVip = false,
+		RequiresPassKey = nil,
+	},
+	tropical_paradise = {
+		Id = "tropical_paradise",
+		Name = "Tropical Paradise",
+		FloorColor = { 226, 204, 148 },
+		WallColor = { 142, 102, 66 },
+		NeonColor = { 64, 212, 186 },
+		SecondaryNeon = { 88, 198, 104 },
+		ShardCost = 95,
+		RequiresVip = false,
+		RequiresPassKey = nil,
+	},
+	frozen_citadel = {
+		Id = "frozen_citadel",
+		Name = "Frozen Citadel",
+		FloorColor = { 218, 238, 250 },
+		WallColor = { 102, 152, 194 },
+		NeonColor = { 108, 226, 252 },
+		SecondaryNeon = { 232, 246, 255 },
+		ShardCost = 165,
+		RequiresVip = false,
+		RequiresPassKey = nil,
+	},
+	void_sanctuary = {
+		Id = "void_sanctuary",
+		Name = "Void Sanctuary",
+		FloorColor = { 34, 28, 52 },
+		WallColor = { 56, 42, 86 },
+		NeonColor = { 174, 84, 236 },
+		SecondaryNeon = { 228, 86, 134 },
+		ShardCost = 180,
+		RequiresVip = false,
+		RequiresPassKey = nil,
+	},
 }
 
 local DECORATIONS: { [string]: DecorationDefinition } = {
@@ -6811,7 +7303,7 @@ return table.freeze(Upgrades)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000001A44E70020">
+				<Item class="ModuleScript" referent="RBX0000001B7921E72B">
 					<Properties>
 						<string name="Name">Worlds</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7220,11 +7712,11 @@ return table.freeze(Worlds)
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001B65AD8419">
+			<Item class="Folder" referent="RBX0000001CF728FEBC">
 				<Properties>
 					<string name="Name">Net</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001C42AE2797">
+				<Item class="ModuleScript" referent="RBX0000001D1E87AF5D">
 					<Properties>
 						<string name="Name">Remotes</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -7357,11 +7849,11 @@ return Remotes
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001D21D53E37">
+			<Item class="Folder" referent="RBX0000001E97A39B18">
 				<Properties>
 					<string name="Name">Procedural</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000001E3C6DDE0C">
+				<Item class="ModuleScript" referent="RBX0000001FBF8E102E">
 					<Properties>
 						<string name="Name">CreatureModelBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -8942,11 +9434,11 @@ return CreatureModelBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000001F9C01751C">
+			<Item class="Folder" referent="RBX000000209420B1A7">
 				<Properties>
 					<string name="Name">Util</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000020A88CE42F">
+				<Item class="ModuleScript" referent="RBX00000021BC5379B5">
 					<Properties>
 						<string name="Name">BudgetTracker</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9306,7 +9798,7 @@ return BudgetTracker
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000021BFD5D8FE">
+				<Item class="ModuleScript" referent="RBX00000022ADD259B5">
 					<Properties>
 						<string name="Name">EconomyCalc</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9650,7 +10142,7 @@ return EconomyCalc
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000227E022435">
+				<Item class="ModuleScript" referent="RBX000000233C3A1964">
 					<Properties>
 						<string name="Name">MathUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9787,7 +10279,7 @@ return MathUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000238094D041">
+				<Item class="ModuleScript" referent="RBX00000024758690CE">
 					<Properties>
 						<string name="Name">ObjectPool</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -9928,7 +10420,7 @@ return ObjectPool
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000249700C317">
+				<Item class="ModuleScript" referent="RBX00000025277C9EA5">
 					<Properties>
 						<string name="Name">Resilience</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10394,7 +10886,7 @@ return Resilience
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000025BE5C2060">
+				<Item class="ModuleScript" referent="RBX00000026BCF9C69D">
 					<Properties>
 						<string name="Name">Sanitizer</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -10505,11 +10997,11 @@ return Sanitizer
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX000000260EE1E536">
+			<Item class="Folder" referent="RBX00000027E2AB6B78">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000027E27B043B">
+				<Item class="ModuleScript" referent="RBX00000028D5A3D2C4">
 					<Properties>
 						<string name="Name">Option</string>
 						<ProtectedString name="Source"><![CDATA[-- Option
@@ -11004,7 +11496,7 @@ return (Option :: any) :: {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000028C2DDAC3A">
+				<Item class="ModuleScript" referent="RBX000000298640AE18">
 					<Properties>
 						<string name="Name">PID</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -11205,7 +11697,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000290D02DA41">
+				<Item class="ModuleScript" referent="RBX0000002A64A3598C">
 					<Properties>
 						<string name="Name">Shake</string>
 						<ProtectedString name="Source"><![CDATA[--!native
@@ -11743,7 +12235,7 @@ return {
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002A85F26DAA">
+				<Item class="ModuleScript" referent="RBX0000002B5B38128E">
 					<Properties>
 						<string name="Name">Signal</string>
 						<ProtectedString name="Source"><![CDATA[-- -----------------------------------------------------------------------------
@@ -12181,7 +12673,7 @@ return table.freeze({
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002BCF8C43A2">
+				<Item class="ModuleScript" referent="RBX0000002CABC05A51">
 					<Properties>
 						<string name="Name">spr</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13025,7 +13517,7 @@ return table.freeze(spr)
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002CD50C1D65">
+				<Item class="ModuleScript" referent="RBX0000002D8168EAA9">
 					<Properties>
 						<string name="Name">Spring</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -13128,7 +13620,7 @@ return Spring
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002D27694CCD">
+				<Item class="ModuleScript" referent="RBX0000002E3CC8805D">
 					<Properties>
 						<string name="Name">TableUtil</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -14072,7 +14564,7 @@ return TableUtil
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002ECD16A568">
+				<Item class="ModuleScript" referent="RBX0000002F51192E62">
 					<Properties>
 						<string name="Name">TaskQueue</string>
 						<ProtectedString name="Source"><![CDATA[-- TaskQueue
@@ -14175,7 +14667,7 @@ return TaskQueue
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000002F6507F7F4">
+				<Item class="ModuleScript" referent="RBX000000307BB9C5B4">
 					<Properties>
 						<string name="Name">Trove</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -14969,7 +15461,7 @@ return {
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="ModuleScript" referent="RBX00000030C909652F">
+			<Item class="ModuleScript" referent="RBX00000031EE8E2244">
 				<Properties>
 					<string name="Name">Constants</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -14982,8 +15474,19 @@ return {
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "2.3.0-rc1",
+	GAME_VERSION = "2.4.0-rc1",
 	DATA_SCHEMA_VERSION = 4,
+
+	-- Official 2026 Roblox monetization reference constants (verified 2026-12-04; non-guaranteed rates!)
+	ROBLOX_MARKETPLACE_FEE_RATE = 0.30, -- 30% flat fee -> creator nets 70%
+	ROBLOX_CREATOR_NET_SHARE = 0.70,
+	DEVEX_MIN_EARNED_ROBUX = 30_000,
+	DEVEX_RATE_STANDARD_USD = 0.0038, -- Effective Sept 5, 2025 ($114 USD per 30k R$)
+	DEVEX_RATE_US18_USD = 0.0054, -- Effective June 8, 2026 (R15 required, age-checked 18+ US spend)
+	CREATOR_REWARDS_DAILY_ROBUX = 5, -- Active Spender 10+ min in top-3 daily experiences (60-day hold)
+	USD_TO_CHF_REF = 0.8533, -- Reference spot rate Dec 4, 2026 (Macrotrends)
+	RETENTION_SESSION_GOAL_SECONDS = 600, -- 10-minute natural discovery milestone
+	RETENTION_GRACE_PERIOD_SECONDS = 172_800, -- 48h window = 24h day + full 1-day ethical grace period!
 
 	-- RC4+ Visual Stability Defaults: clean, flicker-free baseline for Studio QA (re-enable individually later)
 	VISUAL_STABILITY_MODE = true,
@@ -15164,7 +15667,7 @@ return table.freeze(Constants)
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX00000031E87EBF1B">
+			<Item class="ModuleScript" referent="RBX00000032C9DEE4E6">
 				<Properties>
 					<string name="Name">Types</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -15516,11 +16019,11 @@ return {}
 				</Properties>
 			</Item>
 		</Item>
-		<Item class="Folder" referent="RBX00000032D188BCC6">
+		<Item class="Folder" referent="RBX000000334ADEE443">
 			<Properties>
 				<string name="Name">UI</string>
 			</Properties>
-			<Item class="ModuleScript" referent="RBX0000003326C9D138">
+			<Item class="ModuleScript" referent="RBX00000034F61D4862">
 				<Properties>
 					<string name="Name">Components</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -15912,11 +16415,215 @@ function Components.CreateGraphicsProfileStrip(
 	return strip
 end
 
+--- v2.4.0-rc1: Ethical Robux Shop Product Card (NO fake discounts, NO fake countdowns!)
+function Components.CreateShopProductCard(
+	parent: Instance,
+	spec: {
+		Key: string,
+		Title: string,
+		CategoryLabel: string,
+		Description: string,
+		PriceInRobux: number,
+		IsConfigured: boolean,
+		IsLiveRegionalPrice: boolean?,
+		IsOwned: boolean?,
+		IsTrial: boolean?,
+		BadgeTag: string?,
+		OnPreview: (() -> ())?,
+		OnBuy: (() -> ())?,
+	}
+): Frame
+	local card = Instance.new("Frame")
+	card.Name = `ShopCard_{spec.Key}`
+	card.Size = UDim2.new(1, 0, 0, 108)
+	card.BackgroundColor3 = Theme.Colors.Panel
+	card.BorderSizePixel = 0
+	card.Parent = parent
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = Theme.Radii.Medium
+	corner.Parent = card
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = if spec.IsOwned
+		then Theme.Colors.Green
+		elseif spec.BadgeTag then Theme.Colors.Gold
+		else Theme.Colors.Cyan
+	stroke.Thickness = 1.5
+	stroke.Parent = card
+
+	local title = Instance.new("TextLabel")
+	title.Name = "Title"
+	title.Size = UDim2.new(0.66, -16, 0, 26)
+	title.Position = UDim2.new(0, 12, 0, 10)
+	title.BackgroundTransparency = 1
+	title.Text = if spec.BadgeTag then `[{spec.BadgeTag}] {spec.Title}` else spec.Title
+	title.TextColor3 = Theme.Colors.TextPrimary
+	title.Font = Theme.Fonts.Title
+	title.TextSize = 15
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.Parent = card
+
+	local desc = Instance.new("TextLabel")
+	desc.Name = "Description"
+	desc.Size = UDim2.new(0.66, -16, 0, 40)
+	desc.Position = UDim2.new(0, 12, 0, 36)
+	desc.BackgroundTransparency = 1
+	desc.Text = `{spec.CategoryLabel} • {spec.Description}`
+	desc.TextColor3 = Theme.Colors.TextSecondary
+	desc.Font = Theme.Fonts.Body
+	desc.TextSize = 12
+	desc.TextWrapped = true
+	desc.TextXAlignment = Enum.TextXAlignment.Left
+	desc.Parent = card
+
+	local statusText = if spec.IsOwned
+		then "OWNED"
+		elseif spec.IsTrial then "FREE TRIAL"
+		elseif not spec.IsConfigured then `SETUP PENDING (Est. {spec.PriceInRobux} R$)`
+		elseif spec.IsLiveRegionalPrice then `{spec.PriceInRobux} R$ (Regional)`
+		else `{spec.PriceInRobux} R$`
+
+	local buyBtn = Instance.new("TextButton")
+	buyBtn.Name = "BuyButton"
+	buyBtn.Size = UDim2.new(0.30, -12, 0, Theme.MinTouchSize)
+	buyBtn.Position = UDim2.new(0.70, 4, 0, 12)
+	buyBtn.BackgroundColor3 = if spec.IsOwned
+		then Theme.Colors.Green
+		elseif spec.IsConfigured then Theme.Colors.Gold
+		else Theme.Colors.PanelLight
+	buyBtn.TextColor3 = if spec.IsOwned or spec.IsConfigured
+		then Color3.fromRGB(14, 18, 30)
+		else Theme.Colors.TextSecondary
+	buyBtn.Text = statusText
+	buyBtn.Font = Theme.Fonts.Bold
+	buyBtn.TextSize = 12
+	buyBtn.TextWrapped = true
+	buyBtn.BorderSizePixel = 0
+	buyBtn.Parent = card
+
+	local bc = Instance.new("UICorner")
+	bc.CornerRadius = Theme.Radii.Small
+	bc.Parent = buyBtn
+
+	if spec.OnBuy and not spec.IsOwned then
+		buyBtn.Activated:Connect(spec.OnBuy)
+	end
+
+	local prevBtn = Instance.new("TextButton")
+	prevBtn.Name = "PreviewButton"
+	prevBtn.Size = UDim2.new(0.30, -12, 0, 32)
+	prevBtn.Position = UDim2.new(0.70, 4, 0, 66)
+	prevBtn.BackgroundColor3 = Theme.Colors.PanelLight
+	prevBtn.TextColor3 = Theme.Colors.Cyan
+	prevBtn.Text = "PREVIEW"
+	prevBtn.Font = Theme.Fonts.Bold
+	prevBtn.TextSize = 11
+	prevBtn.BorderSizePixel = 0
+	prevBtn.Parent = card
+
+	local pc = Instance.new("UICorner")
+	pc.CornerRadius = Theme.Radii.Small
+	pc.Parent = prevBtn
+
+	if spec.OnPreview then
+		prevBtn.Activated:Connect(spec.OnPreview)
+	end
+
+	return card
+end
+
+--- v2.4.0-rc1: Explicit, Non-Aggressive Purchase Confirmation Modal (transparent pricing & disclosure)
+function Components.CreatePurchaseConfirmModal(
+	parent: Instance,
+	itemName: string,
+	priceInRobux: number,
+	isConfigured: boolean,
+	disclosureText: string,
+	onConfirm: (() -> ())?,
+	onCancel: (() -> ())?
+): Frame
+	local modal = Instance.new("Frame")
+	modal.Name = "PurchaseConfirmModal"
+	modal.Size = UDim2.new(0, 380, 0, 210)
+	modal.Position = UDim2.fromScale(0.5, 0.5)
+	modal.AnchorPoint = Vector2.new(0.5, 0.5)
+	modal.BackgroundColor3 = Theme.Colors.Panel
+	modal.BorderSizePixel = 0
+	modal.Parent = parent
+
+	local c = Instance.new("UICorner")
+	c.CornerRadius = Theme.Radii.Large
+	c.Parent = modal
+
+	local s = Instance.new("UIStroke")
+	s.Color = Theme.Colors.Gold
+	s.Thickness = 2
+	s.Parent = modal
+
+	local hdr = Instance.new("TextLabel")
+	hdr.Name = "Header"
+	hdr.Size = UDim2.new(1, -28, 0, 30)
+	hdr.Position = UDim2.new(0, 14, 0, 14)
+	hdr.BackgroundTransparency = 1
+	hdr.Text = "CONFIRM OPTIONAL PURCHASE"
+	hdr.TextColor3 = Theme.Colors.Gold
+	hdr.Font = Theme.Fonts.Title
+	hdr.TextSize = 17
+	hdr.Parent = modal
+
+	local body = Instance.new("TextLabel")
+	body.Name = "Summary"
+	body.Size = UDim2.new(1, -28, 0, 74)
+	body.Position = UDim2.new(0, 14, 0, 50)
+	body.BackgroundTransparency = 1
+	body.Text = if isConfigured
+		then `{itemName}\nPrice: {priceInRobux} Robux\n{disclosureText}`
+		else `{itemName}\nProposed: {priceInRobux} Robux (Disabled — Creator ID not yet linked)\n{disclosureText}`
+	body.TextColor3 = Theme.Colors.TextPrimary
+	body.Font = Theme.Fonts.Body
+	body.TextSize = 13
+	body.TextWrapped = true
+	body.Parent = modal
+
+	local cancelBtn = Instance.new("TextButton")
+	cancelBtn.Name = "CancelButton"
+	cancelBtn.Size = UDim2.new(0.45, 0, 0, Theme.MinTouchSize)
+	cancelBtn.Position = UDim2.new(0.04, 0, 1, -60)
+	cancelBtn.BackgroundColor3 = Theme.Colors.PanelLight
+	cancelBtn.TextColor3 = Theme.Colors.TextPrimary
+	cancelBtn.Text = "CANCEL"
+	cancelBtn.Font = Theme.Fonts.Bold
+	cancelBtn.TextSize = 14
+	cancelBtn.BorderSizePixel = 0
+	cancelBtn.Parent = modal
+
+	local confirmBtn = Instance.new("TextButton")
+	confirmBtn.Name = "ConfirmButton"
+	confirmBtn.Size = UDim2.new(0.45, 0, 0, Theme.MinTouchSize)
+	confirmBtn.Position = UDim2.new(0.51, 0, 1, -60)
+	confirmBtn.BackgroundColor3 = if isConfigured then Theme.Colors.Gold else Theme.Colors.PanelLight
+	confirmBtn.TextColor3 = if isConfigured then Color3.fromRGB(14, 18, 30) else Theme.Colors.TextSecondary
+	confirmBtn.Text = if isConfigured then `CONTINUE ({priceInRobux} R$)` else "UNAVAILABLE"
+	confirmBtn.Font = Theme.Fonts.Bold
+	confirmBtn.TextSize = 13
+	confirmBtn.BorderSizePixel = 0
+	confirmBtn.Parent = modal
+
+	if onCancel then
+		cancelBtn.Activated:Connect(onCancel)
+	end
+	if onConfirm and isConfigured then
+		confirmBtn.Activated:Connect(onConfirm)
+	end
+	return modal
+end
+
 return Components
 ]]></ProtectedString>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="RBX000000344570B8C7">
+			<Item class="ModuleScript" referent="RBX00000035D78F6643">
 				<Properties>
 					<string name="Name">Theme</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -16007,12 +16714,12 @@ return table.freeze(Theme)
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerScriptService" referent="RBX00000035BDFE779E">
+	<Item class="ServerScriptService" referent="RBX00000036953A93BD">
 		<Properties>
 			<string name="Name">ServerScriptService</string>
 			<bool name="LoadStringEnabled">false</bool>
 		</Properties>
-		<Item class="Script" referent="RBX00000036A05691F1">
+		<Item class="Script" referent="RBX0000003714099C9C">
 			<Properties>
 				<string name="Name">Server</string>
 				<ProtectedString name="Source"><![CDATA[--!strict
@@ -16046,6 +16753,8 @@ local Localization = require(Shared:WaitForChild("Config"):WaitForChild("Localiz
 
 local Services = script:WaitForChild("Services")
 local AuditLogService = require(Services:WaitForChild("AuditLogService"))
+local RevenueAnalyticsService = require(Services:WaitForChild("RevenueAnalyticsService"))
+local RetentionService = require(Services:WaitForChild("RetentionService"))
 local SecurityService = require(Services:WaitForChild("SecurityService"))
 local DataService = require(Services:WaitForChild("DataService"))
 local AnalyticsWrapper = require(Services:WaitForChild("AnalyticsServiceWrapper"))
@@ -17404,6 +18113,8 @@ local function onPlayerAdded(player: Player)
 	-- First-time player starter welcome creature? Let them grab their first creature in <10s,
 	-- OR gift a friendly starter Voltpup on Slot 1 so income visibly ticks immediately at second 1!
 	local isBrandNew = (#data.Creatures == 0 and data.Stats.TotalCreaturesCollected == 0)
+	RevenueAnalyticsService.RecordPlayerJoin(player.UserId, not isBrandNew)
+	RetentionService.OnPlayerJoin(player.UserId, data.LastSeenAt)
 	if isBrandNew then
 		CreatureService.GrantCreatureToPlayer(player, "volt_pup", 1, "Normal", true)
 	end
@@ -17491,6 +18202,8 @@ local function onPlayerRemoving(player: Player)
 	CreatureService.CleanupPlayer(uid)
 	BaseService.ReleasePlot(uid)
 	MonetizationService.CleanupPlayer(uid)
+	RevenueAnalyticsService.RecordPlayerLeave(uid)
+	RetentionService.CleanupPlayer(uid)
 	QuestService.CleanupPlayer(uid)
 	FeedbackService.CleanupPlayer(uid)
 	MatchmakingService.CleanupPlayer(uid)
@@ -17749,11 +18462,11 @@ print(
 ]]></ProtectedString>
 				<bool name="Disabled">false</bool>
 			</Properties>
-			<Item class="Folder" referent="RBX000000374A966614">
+			<Item class="Folder" referent="RBX00000038A8F6EE91">
 				<Properties>
 					<string name="Name">Services</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX00000038BCC63887">
+				<Item class="ModuleScript" referent="RBX0000003990697D3C">
 					<Properties>
 						<string name="Name">AnalyticsServiceWrapper</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -17915,7 +18628,7 @@ return AnalyticsWrapper
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000396CD4B342">
+				<Item class="ModuleScript" referent="RBX0000003ADC10E2EA">
 					<Properties>
 						<string name="Name">AuditLogService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -18080,7 +18793,7 @@ return AuditLogService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003A1CB23616">
+				<Item class="ModuleScript" referent="RBX0000003B67A1C090">
 					<Properties>
 						<string name="Name">BaseService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -19662,7 +20375,7 @@ return BaseService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003B1246AF9F">
+				<Item class="ModuleScript" referent="RBX0000003CB226B044">
 					<Properties>
 						<string name="Name">ClanService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -19929,7 +20642,7 @@ return ClanService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003C6CD86A1F">
+				<Item class="ModuleScript" referent="RBX0000003DA8C8D32F">
 					<Properties>
 						<string name="Name">CraftingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -20070,7 +20783,7 @@ return CraftingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003D917E4CE8">
+				<Item class="ModuleScript" referent="RBX0000003E191B710F">
 					<Properties>
 						<string name="Name">CreatureService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -21058,7 +21771,7 @@ return CreatureService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003E48023200">
+				<Item class="ModuleScript" referent="RBX0000003F63EC0C06">
 					<Properties>
 						<string name="Name">CrossServerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22273,7 +22986,7 @@ return CrossServerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000003F00ADA2DA">
+				<Item class="ModuleScript" referent="RBX00000040BCBE0261">
 					<Properties>
 						<string name="Name">DataService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -22985,6 +23698,24 @@ function DataService.RecordProcessedReceipt(data: Types.PlayerProfileData, purch
 	end
 end
 
+--- v2.4.0-rc1: Atomic rollback helper when profile:Save() fails inside ProcessReceipt.
+--- Prevents a failed DataStore write from falsely blocking Roblox's automatic retry!
+function DataService.UnrecordProcessedReceipt(data: Types.PlayerProfileData, purchaseId: string)
+	for i = #data.ProcessedReceipts, 1, -1 do
+		if data.ProcessedReceipts[i] == purchaseId then
+			table.remove(data.ProcessedReceipts, i)
+		end
+	end
+	if type(data.PurchaseHistory) == "table" then
+		for i = #data.PurchaseHistory, 1, -1 do
+			local row = data.PurchaseHistory[i]
+			if row and row.ReceiptId == purchaseId then
+				table.remove(data.PurchaseHistory, i)
+			end
+		end
+	end
+end
+
 function DataService.RecordPurchaseHistory(
 	data: Types.PlayerProfileData,
 	receiptId: string,
@@ -23355,7 +24086,7 @@ return DataService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000040E3DFDF7C">
+				<Item class="ModuleScript" referent="RBX00000041E3D07202">
 					<Properties>
 						<string name="Name">EconomyLedgerService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -23717,7 +24448,7 @@ return EconomyLedgerService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000418D343350">
+				<Item class="ModuleScript" referent="RBX00000042ED5ED858">
 					<Properties>
 						<string name="Name">EventService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24555,7 +25286,7 @@ return EventService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000042D76DE52E">
+				<Item class="ModuleScript" referent="RBX0000004361F1D534">
 					<Properties>
 						<string name="Name">FeedbackService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24659,7 +25390,7 @@ return FeedbackService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000043BA1BFE1F">
+				<Item class="ModuleScript" referent="RBX00000044CB67DCD3">
 					<Properties>
 						<string name="Name">LeaderstatsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -24832,7 +25563,7 @@ return LeaderstatsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000044876ED3A3">
+				<Item class="ModuleScript" referent="RBX0000004554769C4A">
 					<Properties>
 						<string name="Name">LiveOpsService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25187,7 +25918,7 @@ return LiveOpsService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000453526F95F">
+				<Item class="ModuleScript" referent="RBX000000462DF52EF9">
 					<Properties>
 						<string name="Name">MatchmakingService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25709,7 +26440,7 @@ return MatchmakingService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX000000464B198158">
+				<Item class="ModuleScript" referent="RBX000000471AA4765B">
 					<Properties>
 						<string name="Name">MonetizationService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -25743,6 +26474,8 @@ local EventService = require(script.Parent:WaitForChild("EventService"))
 local AnalyticsWrapper = require(script.Parent:WaitForChild("AnalyticsServiceWrapper"))
 local AuditLogService = require(script.Parent:WaitForChild("AuditLogService"))
 local LiveOpsService = require(script.Parent:WaitForChild("LiveOpsService"))
+local EconomyLedgerService = require(script.Parent:WaitForChild("EconomyLedgerService"))
+local RevenueAnalyticsService = require(script.Parent:WaitForChild("RevenueAnalyticsService"))
 
 export type ReceiptInfo = {
 	PurchaseId: string,
@@ -25914,6 +26647,11 @@ function MonetizationService.GrantGamePassEntitlement(player: Player, passKey: s
 	elseif passKey == "THEME_PACK" then
 		ensureInList(data.Cosmetics.UnlockedThemes, "void_mythic")
 		ensureInList(data.Cosmetics.UnlockedThemes, "aurora_citadel")
+	elseif passKey == "BASE_DECOR_PACK" then
+		ensureInList(data.Cosmetics.UnlockedDecorations, "holo_palm")
+		ensureInList(data.Cosmetics.UnlockedDecorations, "neon_fountain")
+		ensureInList(data.Cosmetics.UnlockedDecorations, "star_arch")
+		ensureInList(data.Cosmetics.UnlockedDecorations, "solar_obelisk")
 	elseif passKey == "EMOTES_TRAILS" then
 		ensureInList(data.Cosmetics.UnlockedTrails, "cyan_pulse")
 		ensureInList(data.Cosmetics.UnlockedTrails, "solar_ribbon")
@@ -26075,10 +26813,20 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 		warn(
 			`[Monetization] Unknown ProductId={tostring(receipt.ProductId)} for PurchaseId={receipt.PurchaseId}`
 		)
+		RevenueAnalyticsService.RecordPurchaseFailure("UnknownProduct")
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 
-	-- Apply deterministic reward inside pcall
+	-- Snapshot balances & lists BEFORE mutation so a failed DataStore save rolls back cleanly!
+	local prevPrisms = data.CosmeticPrisms or 0
+	local prevThemesLen = #data.Cosmetics.UnlockedThemes
+	local prevSkinsLen = #data.Cosmetics.UnlockedSkins
+	local prevTrailsLen = #data.Cosmetics.UnlockedTrails
+	local prevShieldsLen = #data.Cosmetics.UnlockedShieldSkins
+	local prevActiveShield = data.Cosmetics.ActiveShieldSkin
+	local ledgerPrismsAdded = 0
+
+	-- Apply deterministic reward inside pcall (ZERO random rewards, ZERO P2W!)
 	local grantOk, grantErr = pcall(function()
 		if productDef.RewardType == "GrantPrisms" then
 			local amt = tonumber(productDef.RewardValue) or 0
@@ -26086,6 +26834,7 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 				error("Invalid cosmetic prism reward amount")
 			end
 			data.CosmeticPrisms = MathUtil.SafeAdd(data.CosmeticPrisms or 0, amt)
+			ledgerPrismsAdded = amt
 			AnalyticsWrapper.LogEconomy(
 				player,
 				true,
@@ -26102,6 +26851,7 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 				error("Invalid prism conversion amount")
 			end
 			data.CosmeticPrisms = MathUtil.SafeAdd(data.CosmeticPrisms or 0, amt)
+			ledgerPrismsAdded = amt
 			AnalyticsWrapper.LogEconomy(
 				player,
 				true,
@@ -26111,6 +26861,37 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 				"IAP_LegacyConvert",
 				productDef.Key
 			)
+		elseif productDef.RewardType == "UnlockBaseTheme" then
+			local themeId = tostring(productDef.RewardValue)
+			local already = false
+			for _, tId in ipairs(data.Cosmetics.UnlockedThemes) do
+				if tId == themeId then
+					already = true
+					break
+				end
+			end
+			if already then
+				-- Fair duplicate protection: convert repeat unlock into 260 Cosmetic Prisms
+				data.CosmeticPrisms = MathUtil.SafeAdd(data.CosmeticPrisms or 0, 260)
+				ledgerPrismsAdded = 260
+			else
+				ensureInList(data.Cosmetics.UnlockedThemes, themeId)
+			end
+		elseif productDef.RewardType == "UnlockCreatureBundle" then
+			ensureInList(data.Cosmetics.UnlockedSkins, "col_astral_ink")
+			ensureInList(data.Cosmetics.UnlockedSkins, "wng_celestial_halo")
+			ensureInList(data.Cosmetics.UnlockedSkins, "crn_starlight_diadem")
+			ensureInList(data.Cosmetics.UnlockedSkins, "acc_star_ribbon")
+		elseif productDef.RewardType == "UnlockCelebrationPack" then
+			ensureInList(data.Cosmetics.UnlockedSkins, "cel_supernova_bloom")
+			ensureInList(data.Cosmetics.UnlockedSkins, "cel_prism_confetti")
+			ensureInList(data.Cosmetics.UnlockedSkins, "cel_star_pop")
+		elseif productDef.RewardType == "UnlockSeasonalBundle" then
+			ensureInList(data.Cosmetics.UnlockedThemes, "frozen_citadel")
+			ensureInList(data.Cosmetics.UnlockedSkins, "crn_frost_tiara")
+			ensureInList(data.Cosmetics.UnlockedTrails, "trl_aurora_ribbon")
+			data.CosmeticPrisms = MathUtil.SafeAdd(data.CosmeticPrisms or 0, 120)
+			ledgerPrismsAdded = 120
 		elseif productDef.RewardType == "UnlockShieldSkin" then
 			local skinKey = tostring(productDef.RewardValue)
 			ensureInList(data.Cosmetics.UnlockedShieldSkins, skinKey)
@@ -26127,43 +26908,79 @@ function MonetizationService.HandleReceipt(receipt: ReceiptInfo): Enum.ProductPu
 			local eventId = tostring(productDef.RewardValue)
 			local started = EventService.StartEvent(eventId, player.DisplayName or player.Name)
 			if not started then
-				-- If another event is already running, refuse gently so Roblox retries or queues safely
 				error("An event is already running on this server")
 			end
 			recordPaidServerEvent(player.UserId)
 		elseif productDef.RewardType == "TipOnly" then
 			-- Voluntary creator appreciation tip: transparently grants nothing in-game
-			AnalyticsWrapper.LogCustom(player, "CreatorTip", receipt.CurrencySpent or 25)
+			AnalyticsWrapper.LogCustom(player, "CreatorTip", receipt.CurrencySpent or productDef.SuggestedRobuxPrice)
 		else
 			error(`Unsupported RewardType: {productDef.RewardType}`)
 		end
 	end)
 
+	local function rollbackMemory()
+		data.CosmeticPrisms = prevPrisms
+		while #data.Cosmetics.UnlockedThemes > prevThemesLen do
+			table.remove(data.Cosmetics.UnlockedThemes)
+		end
+		while #data.Cosmetics.UnlockedSkins > prevSkinsLen do
+			table.remove(data.Cosmetics.UnlockedSkins)
+		end
+		while #data.Cosmetics.UnlockedTrails > prevTrailsLen do
+			table.remove(data.Cosmetics.UnlockedTrails)
+		end
+		while #data.Cosmetics.UnlockedShieldSkins > prevShieldsLen do
+			table.remove(data.Cosmetics.UnlockedShieldSkins)
+		end
+		data.Cosmetics.ActiveShieldSkin = prevActiveShield
+		DataService.UnrecordProcessedReceipt(data, receipt.PurchaseId)
+	end
+
 	if not grantOk then
+		rollbackMemory()
+		RevenueAnalyticsService.RecordPurchaseFailure("GrantError")
 		warn(`[Monetization] Grant failed for PurchaseId={receipt.PurchaseId}: {tostring(grantErr)}`)
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 
+	local robuxSpent = receipt.CurrencySpent or productDef.SuggestedRobuxPrice
+
 	-- Record receipt + audit history BEFORE saving so even an abrupt crash stays consistent
 	DataService.RecordProcessedReceipt(data, receipt.PurchaseId)
-	DataService.RecordPurchaseHistory(
-		data,
-		receipt.PurchaseId,
-		productDef.Key,
-		receipt.CurrencySpent or productDef.SuggestedRobuxPrice
-	)
+	DataService.RecordPurchaseHistory(data, receipt.PurchaseId, productDef.Key, robuxSpent)
+
+	local saved = profile:Save()
+	if not saved then
+		-- CRITICAL v2.4.0-rc1 security fix: roll back in-memory receipt & balance on save failure
+		-- so Roblox's automatic ProcessReceipt retry cleanly grants & saves later!
+		rollbackMemory()
+		RevenueAnalyticsService.RecordPurchaseFailure("SaveFailed")
+		warn(`[Monetization] Profile save failed — rolled back PurchaseId={receipt.PurchaseId} for safe retry.`)
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	if ledgerPrismsAdded > 0 then
+		pcall(function()
+			EconomyLedgerService.Record({
+				TxId = `rcpt_{receipt.PurchaseId}`,
+				UserId = player.UserId,
+				Currency = "CosmeticPrisms",
+				Direction = "SOURCE",
+				Amount = ledgerPrismsAdded,
+				Reason = `IAP_{productDef.Key}`,
+				BalanceAfter = data.CosmeticPrisms or 0,
+			})
+		end)
+	end
+	RevenueAnalyticsService.RecordVerifiedPurchase(player.UserId, productDef.Key, robuxSpent)
 	AuditLogService.Record(
 		"ECONOMY",
 		"INFO",
 		"RECEIPT_GRANTED",
 		player.UserId,
-		`key={productDef.Key} robux={receipt.CurrencySpent or productDef.SuggestedRobuxPrice} id={receipt.PurchaseId}`
+		`key={productDef.Key} robux={robuxSpent} id={receipt.PurchaseId}`
 	)
-	local saved = profile:Save()
-	if not saved then
-		warn(`[Monetization] Profile save failed after granting PurchaseId={receipt.PurchaseId}`)
-		return Enum.ProductPurchaseDecision.NotProcessedYet
-	end
 
 	if callbacks.OnSound then
 		callbacks.OnSound(player.UserId, "prestige_ascend")
@@ -26288,10 +27105,28 @@ function MonetizationService.RestorePlayerPurchases(player: Player): (number, st
 	-- 3. Re-query live Roblox MarketplaceService for any configured GamePassId > 0
 	MonetizationService.LoadPlayerEntitlementsAndPolicy(player)
 
-	-- 4. Replay permanent one-time DevProduct unlocks from PurchaseHistory (e.g. Shield Skin)
+	-- 4. Replay permanent one-time DevProduct unlocks from PurchaseHistory
 	for _, entry in ipairs(data.PurchaseHistory) do
 		if entry.ProductKey == "SHIELD_SKIN_AURORA" then
 			ensureInList(data.Cosmetics.UnlockedShieldSkins, "aurora_prism")
+			restored += 1
+		elseif entry.ProductKey == "BASE_THEME_UNLOCK" then
+			ensureInList(data.Cosmetics.UnlockedThemes, "cyberpunk_hq")
+			restored += 1
+		elseif entry.ProductKey == "CREATURE_APPEARANCE_BUNDLE" then
+			ensureInList(data.Cosmetics.UnlockedSkins, "col_astral_ink")
+			ensureInList(data.Cosmetics.UnlockedSkins, "wng_celestial_halo")
+			ensureInList(data.Cosmetics.UnlockedSkins, "crn_starlight_diadem")
+			ensureInList(data.Cosmetics.UnlockedSkins, "acc_star_ribbon")
+			restored += 1
+		elseif entry.ProductKey == "CELEBRATION_EFFECTS_PACK" then
+			ensureInList(data.Cosmetics.UnlockedSkins, "cel_supernova_bloom")
+			ensureInList(data.Cosmetics.UnlockedSkins, "cel_prism_confetti")
+			restored += 1
+		elseif entry.ProductKey == "SEASONAL_COSMETIC_BUNDLE" then
+			ensureInList(data.Cosmetics.UnlockedThemes, "frozen_citadel")
+			ensureInList(data.Cosmetics.UnlockedSkins, "crn_frost_tiara")
+			ensureInList(data.Cosmetics.UnlockedTrails, "trl_aurora_ribbon")
 			restored += 1
 		end
 	end
@@ -26306,6 +27141,135 @@ function MonetizationService.RestorePlayerPurchases(player: Player): (number, st
 			else "Checked all Game Passes & history — everything is up to date!"
 end
 
+-- v2.4.0-rc1: Live Regional Pricing lookup (TTL cached, honest ID==0 fallback!)
+local priceCache: { [string]: { Price: number, IsLive: boolean, CachedAt: number } } = {}
+local PRICE_CACHE_TTL_SEC = 300
+
+function MonetizationService.GetRegionalPriceInfo(
+	kind: "GamePass" | "DevProduct",
+	key: string
+): { Key: string, PriceInRobux: number, IsConfigured: boolean, IsLiveRegionalPrice: boolean, AvailableForPurchase: boolean }
+	local assetId = 0
+	local suggested = 0
+	local infoType = Enum.InfoType.Product
+	if kind == "GamePass" then
+		local def = MonetizationConfig.GamePasses[key]
+		if not def then
+			return { Key = key, PriceInRobux = 0, IsConfigured = false, IsLiveRegionalPrice = false, AvailableForPurchase = false }
+		end
+		assetId = def.GamePassId
+		suggested = def.SuggestedRobuxPrice
+		infoType = Enum.InfoType.GamePass
+	else
+		local def = MonetizationConfig.DevProducts[key]
+		if not def then
+			return { Key = key, PriceInRobux = 0, IsConfigured = false, IsLiveRegionalPrice = false, AvailableForPurchase = false }
+		end
+		assetId = def.ProductId
+		suggested = def.SuggestedRobuxPrice
+		infoType = Enum.InfoType.Product
+	end
+
+	-- Unconfigured ID == 0: purchases remain DISABLED and UI clearly shows proposed price!
+	if assetId <= 0 then
+		return {
+			Key = key,
+			PriceInRobux = suggested,
+			IsConfigured = false,
+			IsLiveRegionalPrice = false,
+			AvailableForPurchase = false,
+		}
+	end
+
+	local cacheKey = `{kind}:{assetId}`
+	local t = nowFn()
+	local hit = priceCache[cacheKey]
+	if hit and (t - hit.CachedAt) < PRICE_CACHE_TTL_SEC then
+		return {
+			Key = key,
+			PriceInRobux = hit.Price,
+			IsConfigured = true,
+			IsLiveRegionalPrice = hit.IsLive,
+			AvailableForPurchase = true,
+		}
+	end
+
+	local ok, info = pcall(function()
+		return MarketplaceService:GetProductInfo(assetId, infoType)
+	end)
+	if ok and type(info) == "table" and type(info.PriceInRobux) == "number" and info.PriceInRobux > 0 then
+		priceCache[cacheKey] = { Price = info.PriceInRobux, IsLive = true, CachedAt = t }
+		return {
+			Key = key,
+			PriceInRobux = info.PriceInRobux,
+			IsConfigured = true,
+			IsLiveRegionalPrice = true,
+			AvailableForPurchase = info.IsForSale ~= false,
+		}
+	end
+
+	return {
+		Key = key,
+		PriceInRobux = suggested,
+		IsConfigured = true,
+		IsLiveRegionalPrice = false,
+		AvailableForPurchase = false,
+	}
+end
+
+--- v2.4.0-rc1: 100% Pure-Cosmetic VIP descriptor (explicitly asserts ZERO gameplay advantage!).
+function MonetizationService.GetVipCosmeticBenefits(userId: number)
+	local hasVip, isTrial = MonetizationService.HasPassAccess(userId, "VIP")
+	local data = DataService.GetData(userId)
+	local owned = hasVip or (data ~= nil and data.HasVip == true)
+	return {
+		IsVip = owned,
+		IsTrial = isTrial,
+		NametagText = if owned then "[VIP]" else nil,
+		ProfileFrame = if owned then "gold_sovereign" else "default",
+		TrailId = if owned then "trl_vip_gold_halo" else nil,
+		SocialLoungeAccess = owned,
+		ExclusiveEmotes = if owned then { "vip_holo_bow", "vip_star_wave" } else {},
+		-- Strict Zero-Pay-to-Win invariants (verified by automated tests!):
+		IncomeMultiplier = 1.0,
+		PvpDamageMultiplier = 1.0,
+		ShieldBonusSeconds = 0,
+		RaidBypassAllowed = false,
+	}
+end
+
+--- v2.4.0-rc1: Consolidated server-verified entitlement & history summary for a player.
+function MonetizationService.GetEntitlementSummary(userId: number)
+	local data = DataService.GetData(userId)
+	local ownedList: { string } = {}
+	local cache = ownedPassesCache[userId]
+	if cache then
+		for k, v in pairs(cache) do
+			if v then
+				table.insert(ownedList, k)
+			end
+		end
+	end
+	table.sort(ownedList)
+	local totalRobux = 0
+	local historyCount = 0
+	if data and type(data.PurchaseHistory) == "table" then
+		historyCount = #data.PurchaseHistory
+		for _, row in ipairs(data.PurchaseHistory) do
+			totalRobux += tonumber(row.RobuxSpent) or 0
+		end
+	end
+	return {
+		OwnedPasses = ownedList,
+		PurchaseHistoryCount = historyCount,
+		TotalVerifiedRobuxSpent = totalRobux,
+		CosmeticPrisms = if data then (data.CosmeticPrisms or 0) else 0,
+		UnlockedThemesCount = if data and data.Cosmetics then #data.Cosmetics.UnlockedThemes else 0,
+		UnlockedSkinsCount = if data and data.Cosmetics then #data.Cosmetics.UnlockedSkins else 0,
+		IsVip = (data ~= nil and data.HasVip == true) or (cache ~= nil and cache.VIP == true),
+	}
+end
+
 function MonetizationService.CleanupPlayer(userId: number)
 	ownedPassesCache[userId] = nil
 	trialPassesCache[userId] = nil
@@ -26316,7 +27280,7 @@ return MonetizationService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000047D30537D2">
+				<Item class="ModuleScript" referent="RBX00000048D0D87914">
 					<Properties>
 						<string name="Name">QuestService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -26977,7 +27941,7 @@ return QuestService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000048093418A6">
+				<Item class="ModuleScript" referent="RBX00000049F6FE32CD">
 					<Properties>
 						<string name="Name">RaidService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -27715,7 +28679,478 @@ return RaidService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX00000049E8B36E9B">
+				<Item class="ModuleScript" referent="RBX0000004AD8672332">
+					<Properties>
+						<string name="Name">RetentionService</string>
+						<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	RetentionService.luau
+	STEAL & SURVIVE 2027 (v2.4.0-rc1 — ROBUX MONETIZATION & BUSINESS EMPIRE)
+	Sustainable, ethical, 100% Free-to-Play player retention engine.
+
+	DESIGNED WITHOUT DARK PATTERNS:
+	  • 7-Day Login Streak Calendar with a generous 1-DAY GRACE PERIOD (48h claim window!)
+	    so players are NEVER punished by harsh streak breaks or pressured into Robux streak repairs.
+	  • Day 7 unlocks a FREE permanent creature cosmetic (`acc_explorer_scarf`).
+	  • Natural 10-Minute Discovery Session Goal (`600 s`) — rewards engaged active play
+	    (ethically aligns with Roblox's 2025-2026 Creator Rewards 10-min engagement threshold!).
+	  • Gentle Returning-Player Welcome-Back Bonus (`>= 24h` absence, capped, server-authoritative).
+	  • Strictly anti-duplicate: server tracks claimed days, session claims & welcome claims.
+]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+local MathUtil = require(Shared:WaitForChild("Util"):WaitForChild("MathUtil"))
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+
+export type DailyRewardDef = {
+	Day: number,
+	Energy: number,
+	Shards: number,
+	FreeCosmeticId: string?,
+	Label: string,
+}
+
+export type RetentionState = {
+	StreakDay: number, -- 0..7
+	LastClaimAt: number,
+	SessionStartAt: number,
+	Session10MinClaimed: boolean,
+	WelcomeBackClaimedAt: number,
+	TotalDaysClaimed: number,
+}
+
+local DAILY_CALENDAR: { DailyRewardDef } = table.freeze({
+	{ Day = 1, Energy = 150, Shards = 5, FreeCosmeticId = nil, Label = "Day 1: Welcome Spark" },
+	{ Day = 2, Energy = 300, Shards = 8, FreeCosmeticId = nil, Label = "Day 2: Rift Momentum" },
+	{ Day = 3, Energy = 500, Shards = 12, FreeCosmeticId = nil, Label = "Day 3: Biome Explorer" },
+	{ Day = 4, Energy = 800, Shards = 16, FreeCosmeticId = nil, Label = "Day 4: Base Architect" },
+	{ Day = 5, Energy = 1200, Shards = 22, FreeCosmeticId = nil, Label = "Day 5: Creature Friend" },
+	{ Day = 6, Energy = 1800, Shards = 28, FreeCosmeticId = nil, Label = "Day 6: Starlight Keeper" },
+	{ Day = 7, Energy = 2600, Shards = 40, FreeCosmeticId = "acc_explorer_scarf", Label = "Day 7: Explorer Scarf (Free Cosmetic!)" },
+})
+
+local DAY_SECONDS = 86400
+local GRACE_WINDOW_SECONDS = Constants.RETENTION_GRACE_PERIOD_SECONDS -- 48h = 24h + 1 full day grace!
+local SESSION_GOAL_SEC = Constants.RETENTION_SESSION_GOAL_SECONDS -- 600s = 10 min
+
+local RetentionService = {}
+
+local nowFn: () -> number = os.time
+local states: { [number]: RetentionState } = {}
+
+function RetentionService.SetClockForTesting(fn: () -> number)
+	nowFn = fn
+end
+
+function RetentionService.ResetForTesting()
+	table.clear(states)
+	nowFn = os.time
+end
+
+function RetentionService.GetCalendar(): { DailyRewardDef }
+	return DAILY_CALENDAR
+end
+
+function RetentionService.HasPaidStreakRepair(): boolean
+	return false -- Ethical invariant: NEVER charge Robux to preserve a streak!
+end
+
+function RetentionService.EnsureState(userId: number): RetentionState
+	local st = states[userId]
+	if not st then
+		st = {
+			StreakDay = 0,
+			LastClaimAt = 0,
+			SessionStartAt = nowFn(),
+			Session10MinClaimed = false,
+			WelcomeBackClaimedAt = 0,
+			TotalDaysClaimed = 0,
+		}
+		states[userId] = st
+	end
+	return st
+end
+
+function RetentionService.OnPlayerJoin(userId: number, lastSeenTimestamp: number?): (boolean, number)
+	local t = nowFn()
+	local st = RetentionService.EnsureState(userId)
+	st.SessionStartAt = t
+	st.Session10MinClaimed = false
+
+	local awaySec = if type(lastSeenTimestamp) == "number" and lastSeenTimestamp > 0
+		then math.max(0, t - lastSeenTimestamp)
+		else 0
+	local eligibleWelcome = awaySec >= DAY_SECONDS and (t - st.WelcomeBackClaimedAt) >= DAY_SECONDS
+	return eligibleWelcome, awaySec
+end
+
+function RetentionService.ClaimDailyStreak(userId: number): (boolean, string, DailyRewardDef?)
+	local data = DataService.GetData(userId)
+	if not data then
+		return false, "Profile not loaded.", nil
+	end
+	local t = nowFn()
+	local st = RetentionService.EnsureState(userId)
+
+	if st.LastClaimAt > 0 then
+		local elapsed = t - st.LastClaimAt
+		if elapsed < DAY_SECONDS then
+			local remH = math.ceil((DAY_SECONDS - elapsed) / 3600)
+			return false, `Daily reward already claimed. Next free reward in ~{remH}h.`, nil
+		end
+		-- Generous 1-day grace period: within 48h (DAY_SECONDS..GRACE_WINDOW_SECONDS) keeps streak!
+		if elapsed > GRACE_WINDOW_SECONDS then
+			st.StreakDay = 0
+		end
+	end
+
+	local nextDay = (st.StreakDay % 7) + 1
+	local reward = DAILY_CALENDAR[nextDay]
+	st.StreakDay = nextDay
+	st.LastClaimAt = t
+	st.TotalDaysClaimed += 1
+
+	data.Energy = MathUtil.SafeAdd(data.Energy, reward.Energy)
+	data.Shards = MathUtil.SafeAdd(data.Shards, reward.Shards)
+	if reward.FreeCosmeticId and data.Cosmetics and type(data.Cosmetics.UnlockedSkins) == "table" then
+		local found = false
+		for _, k in ipairs(data.Cosmetics.UnlockedSkins) do
+			if k == reward.FreeCosmeticId then
+				found = true
+				break
+			end
+		end
+		if not found then
+			table.insert(data.Cosmetics.UnlockedSkins, reward.FreeCosmeticId)
+		end
+	end
+
+	return true, `Claimed {reward.Label}! (+{reward.Energy} Energy, +{reward.Shards} Shards)`, reward
+end
+
+function RetentionService.ClaimTenMinuteMilestone(userId: number): (boolean, string, number, number)
+	local data = DataService.GetData(userId)
+	if not data then
+		return false, "Profile not loaded.", 0, 0
+	end
+	local st = RetentionService.EnsureState(userId)
+	if st.Session10MinClaimed then
+		return false, "10-minute discovery reward already claimed this session.", 0, 0
+	end
+	local played = math.max(0, nowFn() - st.SessionStartAt)
+	if played < SESSION_GOAL_SEC then
+		local rem = math.ceil(SESSION_GOAL_SEC - played)
+		return false, `Play {rem}s more to unlock your free 10-minute Explorer Bonus!`, 0, 0
+	end
+	st.Session10MinClaimed = true
+	local energyBonus = 400
+	local shardBonus = 10
+	data.Energy = MathUtil.SafeAdd(data.Energy, energyBonus)
+	data.Shards = MathUtil.SafeAdd(data.Shards, shardBonus)
+	return true, `10-Minute Explorer Bonus claimed! (+{energyBonus} Energy, +{shardBonus} Shards)`, energyBonus, shardBonus
+end
+
+function RetentionService.ClaimWelcomeBackBonus(userId: number, lastSeenTimestamp: number): (boolean, string)
+	local data = DataService.GetData(userId)
+	if not data then
+		return false, "Profile not loaded."
+	end
+	local t = nowFn()
+	local st = RetentionService.EnsureState(userId)
+	if type(lastSeenTimestamp) ~= "number" or lastSeenTimestamp <= 0 or (t - lastSeenTimestamp) < DAY_SECONDS then
+		return false, "Welcome-back bonus unlocks after 24h away."
+	end
+	if (t - st.WelcomeBackClaimedAt) < DAY_SECONDS then
+		return false, "Welcome-back bonus already claimed."
+	end
+	st.WelcomeBackClaimedAt = t
+	data.Energy = MathUtil.SafeAdd(data.Energy, 350)
+	data.Shards = MathUtil.SafeAdd(data.Shards, 8)
+	return true, "Welcome back! (+350 Energy, +8 Shards)"
+end
+
+function RetentionService.CleanupPlayer(userId: number)
+	states[userId] = nil
+end
+
+return RetentionService
+]]></ProtectedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX0000004B375625AC">
+					<Properties>
+						<string name="Name">RevenueAnalyticsService</string>
+						<ProtectedString name="Source"><![CDATA[--!strict
+--[[
+	RevenueAnalyticsService.luau
+	STEAL & SURVIVE 2027 (v2.4.0-rc1 — ROBUX MONETIZATION & BUSINESS EMPIRE)
+	Privacy-conscious, zero-PII revenue, funnel & retention analytics service.
+
+	Tracks:
+	  • Daily Active Users (DAU) & Monthly Active Users (MAU) (hashed / numeric count only)
+	  • Returning players (D1 / multi-session cohort tracking)
+	  • Average session duration (seconds)
+	  • Tutorial completion count & rate
+	  • Shop visits (total & unique visitors)
+	  • Purchase attempts, verified completions & purchase failures (categorized by reason)
+	  • Purchase conversion rate, ARPPU (revenue/paying user), ARPDAU (revenue/active user)
+	  • Product popularity leaderboard (Gross Robux & 70% Net Creator-Earned Robux)
+	  • Explicit DataOrigin = "REAL_RUNTIME" tag (strictly separated from simulator output!)
+	  • Creator / Studio-gated export — never exposes internal revenue telemetry to players!
+]]
+
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Constants = require(Shared:WaitForChild("Constants"))
+
+export type ProductStat = {
+	Key: string,
+	Purchases: number,
+	GrossRobux: number,
+	NetCreatorRobux: number,
+}
+
+export type AnalyticsDashboard = {
+	DataOrigin: "REAL_RUNTIME",
+	UtcDayKey: string,
+	UtcMonthKey: string,
+	DAU: number,
+	MAU: number,
+	ReturningPlayers: number,
+	ReturnRate: number,
+	CompletedSessions: number,
+	AvgSessionDurationSec: number,
+	TutorialCompletions: number,
+	TutorialCompletionRate: number,
+	ShopVisitsTotal: number,
+	UniqueShopVisitors: number,
+	PurchaseAttempts: number,
+	VerifiedPurchases: number,
+	UniquePayingUsers: number,
+	PurchaseConversionRate: number,
+	GrossRobuxTotal: number,
+	NetCreatorRobuxTotal: number,
+	ARPPU_GrossRobux: number,
+	ARPDAU_GrossRobux: number,
+	EstimatedStandardDevExUSD: number,
+	FailureCounts: { [string]: number },
+	TopProducts: { ProductStat },
+}
+
+local RevenueAnalyticsService = {}
+
+local clockFn: () -> number = os.time
+local dauSet: { [string]: { [number]: boolean } } = {}
+local mauSet: { [string]: { [number]: boolean } } = {}
+local returningSet: { [number]: boolean } = {}
+local activeSessionStart: { [number]: number } = {}
+local completedSessions = 0
+local totalSessionSeconds = 0
+local tutorialCompletedSet: { [number]: boolean } = {}
+local shopVisitsTotal = 0
+local shopVisitorsSet: { [number]: boolean } = {}
+local purchaseAttempts = 0
+local verifiedPurchases = 0
+local payingUsersSet: { [number]: boolean } = {}
+local grossRobuxTotal = 0
+local productStats: { [string]: ProductStat } = {}
+local failureCounts: { [string]: number } = {}
+
+local function getUtcKeys(): (string, string)
+	local t = math.floor(clockFn())
+	local dayNum = math.floor(t / 86400)
+	local monthNum = math.floor(dayNum / 30)
+	return `day_{dayNum}`, `month_{monthNum}`
+end
+
+local function countSet(tbl: { [number]: boolean }?): number
+	if not tbl then
+		return 0
+	end
+	local n = 0
+	for _ in pairs(tbl) do
+		n += 1
+	end
+	return n
+end
+
+function RevenueAnalyticsService.SetClockForTesting(fn: () -> number)
+	clockFn = fn
+end
+
+function RevenueAnalyticsService.ResetForTesting()
+	table.clear(dauSet)
+	table.clear(mauSet)
+	table.clear(returningSet)
+	table.clear(activeSessionStart)
+	completedSessions = 0
+	totalSessionSeconds = 0
+	table.clear(tutorialCompletedSet)
+	shopVisitsTotal = 0
+	table.clear(shopVisitorsSet)
+	purchaseAttempts = 0
+	verifiedPurchases = 0
+	table.clear(payingUsersSet)
+	grossRobuxTotal = 0
+	table.clear(productStats)
+	table.clear(failureCounts)
+	clockFn = os.time
+end
+
+function RevenueAnalyticsService.IsAuthorized(requesterUserId: number?): boolean
+	if RunService:IsStudio() then
+		return true
+	end
+	if type(requesterUserId) == "number" and requesterUserId > 0 and game.CreatorId > 0 then
+		return requesterUserId == game.CreatorId
+	end
+	return false
+end
+
+function RevenueAnalyticsService.RecordPlayerJoin(userId: number, isReturning: boolean)
+	if type(userId) ~= "number" or userId <= 0 then
+		return
+	end
+	local dayKey, monthKey = getUtcKeys()
+	dauSet[dayKey] = dauSet[dayKey] or {}
+	dauSet[dayKey][userId] = true
+	mauSet[monthKey] = mauSet[monthKey] or {}
+	mauSet[monthKey][userId] = true
+	if isReturning then
+		returningSet[userId] = true
+	end
+	activeSessionStart[userId] = clockFn()
+end
+
+function RevenueAnalyticsService.RecordPlayerLeave(userId: number)
+	local startT = activeSessionStart[userId]
+	if startT then
+		local dur = math.max(0, clockFn() - startT)
+		totalSessionSeconds += math.min(dur, 43200) -- Clamp aberrant >12h timers
+		completedSessions += 1
+		activeSessionStart[userId] = nil
+	end
+end
+
+function RevenueAnalyticsService.RecordTutorialComplete(userId: number)
+	if type(userId) == "number" and userId > 0 then
+		tutorialCompletedSet[userId] = true
+	end
+end
+
+function RevenueAnalyticsService.RecordShopVisit(userId: number)
+	if type(userId) ~= "number" or userId <= 0 then
+		return
+	end
+	shopVisitsTotal += 1
+	shopVisitorsSet[userId] = true
+end
+
+function RevenueAnalyticsService.RecordPurchaseAttempt(userId: number, _productKey: string)
+	if type(userId) ~= "number" or userId <= 0 then
+		return
+	end
+	purchaseAttempts += 1
+end
+
+function RevenueAnalyticsService.RecordVerifiedPurchase(userId: number, productKey: string, grossRobux: number)
+	if type(userId) ~= "number" or userId <= 0 or type(grossRobux) ~= "number" or grossRobux < 0 then
+		return
+	end
+	local safeGross = math.floor(grossRobux)
+	local netCreator = math.floor(safeGross * Constants.ROBLOX_CREATOR_NET_SHARE)
+	verifiedPurchases += 1
+	payingUsersSet[userId] = true
+	grossRobuxTotal += safeGross
+
+	local st = productStats[productKey]
+	if not st then
+		st = { Key = productKey, Purchases = 0, GrossRobux = 0, NetCreatorRobux = 0 }
+		productStats[productKey] = st
+	end
+	st.Purchases += 1
+	st.GrossRobux += safeGross
+	st.NetCreatorRobux += netCreator
+end
+
+function RevenueAnalyticsService.RecordPurchaseFailure(reasonCode: string)
+	local key = if type(reasonCode) == "string" and #reasonCode > 0 then reasonCode else "Unknown"
+	failureCounts[key] = (failureCounts[key] or 0) + 1
+end
+
+function RevenueAnalyticsService.GetDashboardSnapshot(requesterUserId: number?): AnalyticsDashboard?
+	if requesterUserId ~= nil and not RevenueAnalyticsService.IsAuthorized(requesterUserId) then
+		return nil
+	end
+	local dayKey, monthKey = getUtcKeys()
+	local dau = countSet(dauSet[dayKey])
+	local mau = countSet(mauSet[monthKey])
+	local retCount = countSet(returningSet)
+	local tutCount = countSet(tutorialCompletedSet)
+	local shopUniq = countSet(shopVisitorsSet)
+	local payers = countSet(payingUsersSet)
+	local netTotal = math.floor(grossRobuxTotal * Constants.ROBLOX_CREATOR_NET_SHARE)
+
+	local top: { ProductStat } = {}
+	for _, st in pairs(productStats) do
+		table.insert(top, {
+			Key = st.Key,
+			Purchases = st.Purchases,
+			GrossRobux = st.GrossRobux,
+			NetCreatorRobux = st.NetCreatorRobux,
+		})
+	end
+	table.sort(top, function(a, b)
+		if a.GrossRobux ~= b.GrossRobux then
+			return a.GrossRobux > b.GrossRobux
+		end
+		return a.Purchases > b.Purchases
+	end)
+
+	local failsCopy: { [string]: number } = {}
+	for k, v in pairs(failureCounts) do
+		failsCopy[k] = v
+	end
+
+	return {
+		DataOrigin = "REAL_RUNTIME",
+		UtcDayKey = dayKey,
+		UtcMonthKey = monthKey,
+		DAU = dau,
+		MAU = mau,
+		ReturningPlayers = retCount,
+		ReturnRate = if dau > 0 then retCount / dau else 0,
+		CompletedSessions = completedSessions,
+		AvgSessionDurationSec = if completedSessions > 0 then totalSessionSeconds / completedSessions else 0,
+		TutorialCompletions = tutCount,
+		TutorialCompletionRate = if dau > 0 then tutCount / dau else 0,
+		ShopVisitsTotal = shopVisitsTotal,
+		UniqueShopVisitors = shopUniq,
+		PurchaseAttempts = purchaseAttempts,
+		VerifiedPurchases = verifiedPurchases,
+		UniquePayingUsers = payers,
+		PurchaseConversionRate = if dau > 0 then payers / dau else 0,
+		GrossRobuxTotal = grossRobuxTotal,
+		NetCreatorRobuxTotal = netTotal,
+		ARPPU_GrossRobux = if payers > 0 then grossRobuxTotal / payers else 0,
+		ARPDAU_GrossRobux = if dau > 0 then grossRobuxTotal / dau else 0,
+		EstimatedStandardDevExUSD = math.floor(netTotal * Constants.DEVEX_RATE_STANDARD_USD * 100 + 0.5) / 100,
+		FailureCounts = failsCopy,
+		TopProducts = top,
+	}
+end
+
+return RevenueAnalyticsService
+]]></ProtectedString>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX0000004C1E48176B">
 					<Properties>
 						<string name="Name">SecurityService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -28246,7 +29681,7 @@ return SecurityService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004AA6A66899">
+				<Item class="ModuleScript" referent="RBX0000004DC0F096A8">
 					<Properties>
 						<string name="Name">ServerHealthService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -28478,7 +29913,7 @@ return ServerHealthService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004BB972188A">
+				<Item class="ModuleScript" referent="RBX0000004E1BCF0F5F">
 					<Properties>
 						<string name="Name">SocialService</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -28816,7 +30251,7 @@ return SocialService
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004C942CF6D9">
+				<Item class="ModuleScript" referent="RBX0000004F716835B3">
 					<Properties>
 						<string name="Name">WorldBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -30725,7 +32160,7 @@ return WorldBuilder
 ]]></ProtectedString>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="RBX0000004D04A6E554">
+				<Item class="ModuleScript" referent="RBX000000500143958F">
 					<Properties>
 						<string name="Name">WorldLandmarkBuilder</string>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -31300,6 +32735,47 @@ local function buildElevatedTerrainAndSecrets(root: Folder)
 	end
 end
 
+-- =========================================================================
+-- 7) COSMETIC VIP SOCIAL LOUNGE PAVILION (67.5°, r = 138 — ZERO P2W!)
+-- =========================================================================
+local function buildVipSocialLounge(root: Folder)
+	local folder = Instance.new("Folder")
+	folder.Name = "VipSocialLounge"
+	folder.Parent = root
+
+	local cf = polarCF(67.5, 138, 0)
+	local marble = Color3.fromRGB(238, 232, 218)
+	local gold = Color3.fromRGB(238, 194, 72)
+	local slate = Color3.fromRGB(46, 52, 74)
+	local velvet = Color3.fromRGB(68, 152, 204)
+
+	-- Raised golden-marble terrace (topY = 0.64; strictly zero Neon/Glass/ForceField!)
+	stackBox(folder, "VipLoungeDeck", 22, 0.64, 18, cf, 0, 0, 0, marble, Enum.Material.Marble, true, false)
+	-- 4 sleek architectural canopy columns at deck corners
+	for _, sx in ipairs({ -8.6, 8.6 }) do
+		for _, sz in ipairs({ -6.6, 6.6 }) do
+			local tag = `{sx > 0 and "R" or "L"}_{sz > 0 and "B" or "F"}`
+			stackBox(folder, `VipPillarBase_{tag}`, 2.0, 0.8, 2.0, cf, sx, 0.64, sz, gold, Enum.Material.Metal, true, false)
+			stackBox(folder, `VipPillarShaft_{tag}`, 1.2, 6.2, 1.2, cf, sx, 1.44, sz, marble, Enum.Material.Marble, true, true)
+		end
+	end
+	-- Elevated open-air pergola roof beam frame cleanly resting on top of the 4 pillars (Y = 7.64)
+	local roof = stackBox(folder, "VipCanopyRoof", 20.4, 1.1, 16.0, cf, 0, 7.64, 0, slate, Enum.Material.Metal, true, true)
+	stackBox(folder, "VipCanopyCrown", 12.0, 0.72, 8.4, cf, 0, 8.74, 0, gold, Enum.Material.Metal, false, false)
+	addSignBoard(roof, Enum.NormalId.Front, "VIP SOCIAL LOUNGE", "100% COSMETIC • NO P2W", gold)
+
+	-- Center coffee table + star sculpture (strictly non-economic social hangout!)
+	stackBox(folder, "VipCenterTable", 4.6, 1.1, 3.2, cf, 0, 0.64, 0, slate, Enum.Material.Granite, true, false)
+	stackBox(folder, "VipTableEmblem", 1.8, 0.9, 1.8, cf, 0, 1.74, 0, gold, Enum.Material.Metal, false, false)
+
+	-- 2 facing social lounge sofas (left & right of center table)
+	for _, side in ipairs({ -5.2, 5.2 }) do
+		local tag = if side > 0 then "R" else "L"
+		stackBox(folder, `VipSofaBase_{tag}`, 2.2, 0.95, 6.2, cf, side, 0.64, 0, gold, Enum.Material.WoodPlanks, true, false)
+		stackBox(folder, `VipSofaCushion_{tag}`, 1.9, 0.55, 5.8, cf, side, 1.59, 0, velvet, Enum.Material.Fabric, true, false)
+	end
+end
+
 function WorldLandmarkBuilder.BuildAll(worldRoot: Folder): Folder
 	table.clear(secretSpots)
 	local existing = worldRoot:FindFirstChild("WorldLandmarks_v23")
@@ -31317,6 +32793,7 @@ function WorldLandmarkBuilder.BuildAll(worldRoot: Folder): Folder
 	buildBiomeExpansions(container)
 	buildPvpArenaUpgrade(container)
 	buildElevatedTerrainAndSecrets(container)
+	buildVipSocialLounge(container)
 
 	return container
 end
@@ -31330,11 +32807,11 @@ return WorldLandmarkBuilder
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="RBX0000004E4883F423">
+			<Item class="Folder" referent="RBX000000512472E152">
 				<Properties>
 					<string name="Name">Vendor</string>
 				</Properties>
-				<Item class="ModuleScript" referent="RBX0000004F9613839A">
+				<Item class="ModuleScript" referent="RBX0000005284845E88">
 					<Properties>
 						<string name="Name">ProfileStore</string>
 						<ProtectedString name="Source"><![CDATA[--[[
@@ -33585,29 +35062,29 @@ return ProfileStore]]></ProtectedString>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerStorage" referent="RBX000000505412420C">
+	<Item class="ServerStorage" referent="RBX00000053C1C4BBA1">
 		<Properties>
 			<string name="Name">ServerStorage</string>
 		</Properties>
-		<Item class="Folder" referent="RBX0000005128671483">
+		<Item class="Folder" referent="RBX0000005420B7314A">
 			<Properties>
 				<string name="Name">Templates</string>
 			</Properties>
 		</Item>
-		<Item class="Folder" referent="RBX000000528462BBBE">
+		<Item class="Folder" referent="RBX00000055F87F6D4C">
 			<Properties>
 				<string name="Name">BackupData</string>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="StarterGui" referent="RBX000000534C01955F">
+	<Item class="StarterGui" referent="RBX000000568A32B99A">
 		<Properties>
 			<string name="Name">StarterGui</string>
 			<bool name="ShowDevelopmentGui">true</bool>
 			<token name="ScreenOrientation">2</token>
 		</Properties>
 	</Item>
-	<Item class="StarterPlayer" referent="RBX00000054D21A46DC">
+	<Item class="StarterPlayer" referent="RBX000000578AE789A8">
 		<Properties>
 			<string name="Name">StarterPlayer</string>
 			<bool name="AutoJumpEnabled">true</bool>
@@ -33620,11 +35097,11 @@ return ProfileStore]]></ProtectedString>
 			<float name="CameraMinZoomDistance">6</float>
 			<bool name="UserEmotesEnabled">true</bool>
 		</Properties>
-		<Item class="StarterPlayerScripts" referent="RBX000000550A5FF25A">
+		<Item class="StarterPlayerScripts" referent="RBX000000584B5F159C">
 			<Properties>
 				<string name="Name">StarterPlayerScripts</string>
 			</Properties>
-			<Item class="LocalScript" referent="RBX00000056DE91CE16">
+			<Item class="LocalScript" referent="RBX000000590DC5426E">
 				<Properties>
 					<string name="Name">Client</string>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -34180,11 +35657,11 @@ print(
 ]]></ProtectedString>
 					<bool name="Disabled">false</bool>
 				</Properties>
-				<Item class="Folder" referent="RBX0000005727E1D81D">
+				<Item class="Folder" referent="RBX0000005A509F06A8">
 					<Properties>
 						<string name="Name">Controllers</string>
 					</Properties>
-					<Item class="ModuleScript" referent="RBX00000058E310D3CB">
+					<Item class="ModuleScript" referent="RBX0000005BA26C4F87">
 						<Properties>
 							<string name="Name">AnimationController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -34562,7 +36039,7 @@ return AnimationController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000059FD81A883">
+					<Item class="ModuleScript" referent="RBX0000005CB36EDC26">
 						<Properties>
 							<string name="Name">AtmosphereController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -34907,7 +36384,7 @@ return AtmosphereController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005A16AAFDD0">
+					<Item class="ModuleScript" referent="RBX0000005D21370EB5">
 						<Properties>
 							<string name="Name">CameraController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -35075,7 +36552,7 @@ return CameraController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005BE8A6CBC0">
+					<Item class="ModuleScript" referent="RBX0000005E5DD288F1">
 						<Properties>
 							<string name="Name">DevDiagnosticsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -35305,7 +36782,7 @@ return DevDiagnosticsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005C0CE6BB44">
+					<Item class="ModuleScript" referent="RBX0000005FA96BF169">
 						<Properties>
 							<string name="Name">ExpansionPanels</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -36689,7 +38166,7 @@ return ExpansionPanels
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005D55409EEC">
+					<Item class="ModuleScript" referent="RBX00000060861AE9EE">
 						<Properties>
 							<string name="Name">HudController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -37420,7 +38897,7 @@ return HudController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005ED2B25E7F">
+					<Item class="ModuleScript" referent="RBX00000061E4CD74B5">
 						<Properties>
 							<string name="Name">InputController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -37654,7 +39131,7 @@ return InputController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000005F56A7F6D7">
+					<Item class="ModuleScript" referent="RBX000000626F487043">
 						<Properties>
 							<string name="Name">PanelsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -38530,9 +40007,9 @@ local function renderShopPanel(snap: Types.ClientStateSnapshot)
 	fLay.Padding = UDim.new(0, 6)
 	fLay.Parent = filterBar
 	for _, cat in ipairs({
-		{ Id = "ALL", Label = "ALL (14)" },
-		{ Id = "PASSES", Label = "👑 PASSES (7)" },
-		{ Id = "PRISMS", Label = "💠 PRISMS (4)" },
+		{ Id = "ALL", Label = `ALL ({Monetization.GetTotalCatalogCount()})` },
+		{ Id = "PASSES", Label = `👑 PASSES ({#Monetization.GamePassOrder})` },
+		{ Id = "PRISMS", Label = `💠 COSMETICS ({#Monetization.DevProductOrder - 3})` },
 		{ Id = "EVENTS", Label = "🌟 EVENTS (3)" },
 	}) do
 		local act = (shopCategory == cat.Id)
@@ -39175,7 +40652,7 @@ return PanelsController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX0000006002255BFA">
+					<Item class="ModuleScript" referent="RBX000000637BD22A3C">
 						<Properties>
 							<string name="Name">SoundController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -39399,7 +40876,7 @@ return SoundController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000061E8FC2DC1">
+					<Item class="ModuleScript" referent="RBX00000064135B89A9">
 						<Properties>
 							<string name="Name">TutorialController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -40780,7 +42257,7 @@ return TutorialController
 ]]></ProtectedString>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="RBX00000062CA0D7705">
+					<Item class="ModuleScript" referent="RBX000000658E890CD4">
 						<Properties>
 							<string name="Name">VisualEffectsController</string>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -41441,7 +42918,7 @@ return VisualEffectsController
 			</Item>
 		</Item>
 	</Item>
-	<Item class="Lighting" referent="RBX0000006364A806D2">
+	<Item class="Lighting" referent="RBX00000066A7E6DBF1">
 		<Properties>
 			<string name="Name">Lighting</string>
 			<Color3 name="Ambient">
@@ -41474,14 +42951,14 @@ return VisualEffectsController
 			<token name="Technology">3</token>
 		</Properties>
 	</Item>
-	<Item class="SoundService" referent="RBX000000649708F373">
+	<Item class="SoundService" referent="RBX000000675C99891C">
 		<Properties>
 			<string name="Name">SoundService</string>
 			<bool name="RespectFilteringEnabled">true</bool>
 			<token name="AmbientReverb">0</token>
 		</Properties>
 	</Item>
-	<Item class="HttpService" referent="RBX00000065B0F77A52">
+	<Item class="HttpService" referent="RBX000000680AD8D14D">
 		<Properties>
 			<string name="Name">HttpService</string>
 			<bool name="HttpEnabled">false</bool>

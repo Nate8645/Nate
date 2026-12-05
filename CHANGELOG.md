@@ -1,5 +1,32 @@
 # CHANGELOG — STEAL & SURVIVE 2027
 
+## `[2.4.0-rc1]` — 2026-12-05 (`ROBUX MONETIZATION & BUSINESS EMPIRE` — 21 faire Produkte, Atomarer Receipt-Rollback, Regional Pricing, VIP Social Lounge, 24 Kreaturen-Kosmetiken, 15 Basis-Themes, Zero-PII-Analytics, Ethische Retention & DevEx-Simulator)
+
+> **Status:** Pre-Release / Release Candidate (`979 / 979 PASS` in Luau `0.748` CLI VM, `91/91` Compile, `12/12` Strict, `0` Security-Errors/Warnings). **Gates 10, 11 & 12 (echte Roblox Studio Visuell-/Multiplayer-/Testkauf-Verifikation)** sind **`PENDING STUDIO VERIFICATION`**. **Alle 21 Produkt-IDs stehen auf `0` (`TODO_CREATOR_HUB`).**
+
+### Kritischer Sicherheits-Fix
+- **`src/server/Services/MonetizationService.luau` + `DataService.luau`:** Behobener atomarer Rollback-Bug in `HandleReceipt`! Bei fehlgeschlagenem `profile:Save()` oder Grant-Fehler werden `CosmeticPrisms`, Kosmetik-Listen, `ProcessedReceipts` und `PurchaseHistory` (`DataService.UnrecordProcessedReceipt`) vollständig im RAM zurückgerollt, bevor `NotProcessedYet` zurückgegeben wird — verhindert falsches `PurchaseGranted` bei Same-Session-Retries.
+
+### Neue `--!strict` Module (`+3` Produktivmodule + `1` Test-Suite + `1` Python-Simulator → `91` `.luau`-Dateien, `78` eingebettete `.rbxlx`-Scripts)
+- **`src/shared/Config/CosmeticsCatalog.luau` (NEU, `luau-analyze --mode=strict` PASS):** Alle 8 Kreaturen-Kosmetik-Slots (`Color`, `Accessory`, `Armor`, `Wings`, `Crown`, `Trail`, `IdleAnim`, `Celebration`), `24` Items (mind. 1 gratis F2P pro Slot, inkl. Day-7-Schal `acc_explorer_scarf`), `ValidateNoGameplayStats()` erzwingt `StatModifier == 0`.
+- **`src/server/Services/RevenueAnalyticsService.luau` (NEU):** Zero-PII-Analytics (`DAU`, `MAU`, Returning Rate, Session-Dauer, Tutorial-Rate, Shop-Besuche, Conversion, `ARPPU`, `ARPDAU`, `70 %` Netto-Robux, Top-Produkte, Fehlergründe), getaggt als `DataOrigin = "REAL_RUNTIME"`, Studio/`CreatorId`-gated.
+- **`src/server/Services/RetentionService.luau` (NEU):** Ethische **7-Tage-Login-Serie** mit **1 Tag Schonfrist (`48 h`)** & gratis Day-7-Kosmetik (`acc_explorer_scarf`), `HasPaidStreakRepair() == false`, **10-Minuten-Entdecker-Meilenstein** (`600 s`, Creator-Rewards-kompatibel), Welcome-Back-Bonus (`>= 24 h`).
+- **`scripts/simulate-revenue.py` (NEU, `--json`):** Transparenter Szenario-Simulator (`100..1.000.000` DAU × Conservative/Base/Optimistic) mit offiziellen 2026-Roblox-Raten (`−30 %` Fee, `$0.0038` Std / `$0.0054` US-18+ `R15` DevEx, `30.000 R$` Min., Creator Rewards, `1 USD = 0.8533 CHF` Spot `2026-12-04`) und klarem Haftungsausschluss.
+- **`tests/run_v24_monetization_suite.luau` (NEU, `120` Tests):** Prüft Katalog, Rollback, neue Bundles, Regional Pricing, VIP-Invarianten, 3D-VIP-Lounge (RC4-08), 24 Kosmetiken, 15 Basis-Themes, Analytics, Retention, Shop-UI-Komponenten & Regressionen.
+
+### Erweiterte Systeme & Welt
+- **`src/shared/Config/Monetization.luau`:** Erweitert auf **`8` Game Passes + `13` Developer Products = `21` Items** (alle 14 bestehenden erhalten + `BASE_DECOR_PACK`, `PRISM_PACK_LARGE`, `BASE_THEME_UNLOCK`, `CREATURE_APPEARANCE_BUNDLE`, `CELEBRATION_EFFECTS_PACK`, `SEASONAL_COSMETIC_BUNDLE`, `ULTIMATE_SUPPORTER_TIP`), **`ProposedPricingAudit`** (14 Konzepte), `ShopTabs` (11 Tabs), `ALLOW_FAKE_DISCOUNTS = false`, `ALLOW_FAKE_COUNTDOWNS = false`.
+- **`src/server/Services/MonetizationService.luau`:** `GetRegionalPriceInfo` (`300 s` TTL-Cache), `GetVipCosmeticBenefits` (strikte `1.0×`-/`0`-Fair-Play-Garantie), `GetEntitlementSummary`, 4 neue deterministische Cosmetic-Bundles (`260 Prisms` Duplikat-Schutz bei `BASE_THEME_UNLOCK`), `EconomyLedgerService`- & `RevenueAnalyticsService`-Integration, erweiterte `RestorePlayerPurchases()`.
+- **`src/shared/Config/Upgrades.luau`:** **`+8` neue ikonische Basis-Themes** (`cyberpunk_hq`, `golden_palace`, `crystal_fortress`, `ancient_temple`, `space_station`, `tropical_paradise`, `frozen_citadel`, `void_sanctuary` → **`15` Themes gesamt**, `0` Gameplay-Boni).
+- **`src/server/Services/WorldLandmarkBuilder.luau`:** Neuer **3D VIP Social Lounge Pavilion** (`67.5°, r = 138`, Marmor/Gold/Fabric, `0` Neon/Glass/ForceField, `0` OBB-Kollisionen).
+- **`src/ui/Components.luau` & `PanelsController.luau`:** `CreateShopProductCard`, `CreatePurchaseConfirmModal` (`>= 48 px` Touch-Ziele, `OWNED`/`FREE TRIAL`/`SETUP PENDING`/`Regional`), aktualisierte Zähler-Pills (`12` Panels unverändert).
+- **`src/shared/Constants.luau`, `TutorialData.luau`, `init.server.luau`, `scripts/run-tests.sh`, `scripts/run-luau-tests.py`, `scripts/studio-multiplayer-qa.luau`:** Version `2.4.0-rc1`, 2026-DevEx-Konstanten, bilingualer Shop-/Retention-Guide, Join/Leave-Lifecycle-Anbindung, Gate-`[7/7]`-Revenue-Simulator.
+
+### Neue Dokumentation (5 Dokumente + 4 aktualisierte Kern-Docs)
+- `MONETIZATION-STRATEGY.md`, `REVENUE-FORECAST.md`, `COMPLIANCE-AND-SECURITY.md`, `ANALYTICS-AND-RETENTION.md`, `MONETIZATION-SETUP-GUIDE-DE.md`, aktualisierte `README.md`, `CHANGELOG.md`, `SECURITY-AUDIT.md`, `RELEASE-CHECKLIST.md`.
+
+---
+
 ## `[2.3.0-rc1]` — 2026-12-04 (`NEXT GENERATION VISUAL EXPERIENCE` — AAA-Welt, 4 Biome, 100 Kreaturen-Individualität, Evolutionen, 15-State-Animation, Kamera, Grafik-Profile & Branding)
 
 > **Status:** Pre-Release / Release Candidate (`852 / 852 PASS` in Luau `0.748` CLI VM, `0` Security-Errors/Warnings, `0` 3D-OBB-Überschneidungen). **Gate 10 (echte Roblox Studio visuelle Verifikation)** und **Gate 11 (echte Roblox Studio Multiplayer-Verifikation)** sind **`PENDING STUDIO VERIFICATION`**.

@@ -8,8 +8,19 @@
 
 local Constants = {
 	GAME_NAME = "STEAL & SURVIVE 2027",
-	GAME_VERSION = "2.3.0-rc1",
+	GAME_VERSION = "2.4.0-rc1",
 	DATA_SCHEMA_VERSION = 4,
+
+	-- Official 2026 Roblox monetization reference constants (verified 2026-12-04; non-guaranteed rates!)
+	ROBLOX_MARKETPLACE_FEE_RATE = 0.30, -- 30% flat fee -> creator nets 70%
+	ROBLOX_CREATOR_NET_SHARE = 0.70,
+	DEVEX_MIN_EARNED_ROBUX = 30_000,
+	DEVEX_RATE_STANDARD_USD = 0.0038, -- Effective Sept 5, 2025 ($114 USD per 30k R$)
+	DEVEX_RATE_US18_USD = 0.0054, -- Effective June 8, 2026 (R15 required, age-checked 18+ US spend)
+	CREATOR_REWARDS_DAILY_ROBUX = 5, -- Active Spender 10+ min in top-3 daily experiences (60-day hold)
+	USD_TO_CHF_REF = 0.8533, -- Reference spot rate Dec 4, 2026 (Macrotrends)
+	RETENTION_SESSION_GOAL_SECONDS = 600, -- 10-minute natural discovery milestone
+	RETENTION_GRACE_PERIOD_SECONDS = 172_800, -- 48h window = 24h day + full 1-day ethical grace period!
 
 	-- RC4+ Visual Stability Defaults: clean, flicker-free baseline for Studio QA (re-enable individually later)
 	VISUAL_STABILITY_MODE = true,

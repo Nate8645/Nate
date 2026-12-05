@@ -707,6 +707,24 @@ function DataService.RecordProcessedReceipt(data: Types.PlayerProfileData, purch
 	end
 end
 
+--- v2.4.0-rc1: Atomic rollback helper when profile:Save() fails inside ProcessReceipt.
+--- Prevents a failed DataStore write from falsely blocking Roblox's automatic retry!
+function DataService.UnrecordProcessedReceipt(data: Types.PlayerProfileData, purchaseId: string)
+	for i = #data.ProcessedReceipts, 1, -1 do
+		if data.ProcessedReceipts[i] == purchaseId then
+			table.remove(data.ProcessedReceipts, i)
+		end
+	end
+	if type(data.PurchaseHistory) == "table" then
+		for i = #data.PurchaseHistory, 1, -1 do
+			local row = data.PurchaseHistory[i]
+			if row and row.ReceiptId == purchaseId then
+				table.remove(data.PurchaseHistory, i)
+			end
+		end
+	end
+end
+
 function DataService.RecordPurchaseHistory(
 	data: Types.PlayerProfileData,
 	receiptId: string,

@@ -29,6 +29,8 @@ local Localization = require(Shared:WaitForChild("Config"):WaitForChild("Localiz
 
 local Services = script:WaitForChild("Services")
 local AuditLogService = require(Services:WaitForChild("AuditLogService"))
+local RevenueAnalyticsService = require(Services:WaitForChild("RevenueAnalyticsService"))
+local RetentionService = require(Services:WaitForChild("RetentionService"))
 local SecurityService = require(Services:WaitForChild("SecurityService"))
 local DataService = require(Services:WaitForChild("DataService"))
 local AnalyticsWrapper = require(Services:WaitForChild("AnalyticsServiceWrapper"))
@@ -1387,6 +1389,8 @@ local function onPlayerAdded(player: Player)
 	-- First-time player starter welcome creature? Let them grab their first creature in <10s,
 	-- OR gift a friendly starter Voltpup on Slot 1 so income visibly ticks immediately at second 1!
 	local isBrandNew = (#data.Creatures == 0 and data.Stats.TotalCreaturesCollected == 0)
+	RevenueAnalyticsService.RecordPlayerJoin(player.UserId, not isBrandNew)
+	RetentionService.OnPlayerJoin(player.UserId, data.LastSeenAt)
 	if isBrandNew then
 		CreatureService.GrantCreatureToPlayer(player, "volt_pup", 1, "Normal", true)
 	end
@@ -1474,6 +1478,8 @@ local function onPlayerRemoving(player: Player)
 	CreatureService.CleanupPlayer(uid)
 	BaseService.ReleasePlot(uid)
 	MonetizationService.CleanupPlayer(uid)
+	RevenueAnalyticsService.RecordPlayerLeave(uid)
+	RetentionService.CleanupPlayer(uid)
 	QuestService.CleanupPlayer(uid)
 	FeedbackService.CleanupPlayer(uid)
 	MatchmakingService.CleanupPlayer(uid)

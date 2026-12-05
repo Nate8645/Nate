@@ -570,6 +570,47 @@ local function buildElevatedTerrainAndSecrets(root: Folder)
 	end
 end
 
+-- =========================================================================
+-- 7) COSMETIC VIP SOCIAL LOUNGE PAVILION (67.5°, r = 138 — ZERO P2W!)
+-- =========================================================================
+local function buildVipSocialLounge(root: Folder)
+	local folder = Instance.new("Folder")
+	folder.Name = "VipSocialLounge"
+	folder.Parent = root
+
+	local cf = polarCF(67.5, 138, 0)
+	local marble = Color3.fromRGB(238, 232, 218)
+	local gold = Color3.fromRGB(238, 194, 72)
+	local slate = Color3.fromRGB(46, 52, 74)
+	local velvet = Color3.fromRGB(68, 152, 204)
+
+	-- Raised golden-marble terrace (topY = 0.64; strictly zero Neon/Glass/ForceField!)
+	stackBox(folder, "VipLoungeDeck", 22, 0.64, 18, cf, 0, 0, 0, marble, Enum.Material.Marble, true, false)
+	-- 4 sleek architectural canopy columns at deck corners
+	for _, sx in ipairs({ -8.6, 8.6 }) do
+		for _, sz in ipairs({ -6.6, 6.6 }) do
+			local tag = `{sx > 0 and "R" or "L"}_{sz > 0 and "B" or "F"}`
+			stackBox(folder, `VipPillarBase_{tag}`, 2.0, 0.8, 2.0, cf, sx, 0.64, sz, gold, Enum.Material.Metal, true, false)
+			stackBox(folder, `VipPillarShaft_{tag}`, 1.2, 6.2, 1.2, cf, sx, 1.44, sz, marble, Enum.Material.Marble, true, true)
+		end
+	end
+	-- Elevated open-air pergola roof beam frame cleanly resting on top of the 4 pillars (Y = 7.64)
+	local roof = stackBox(folder, "VipCanopyRoof", 20.4, 1.1, 16.0, cf, 0, 7.64, 0, slate, Enum.Material.Metal, true, true)
+	stackBox(folder, "VipCanopyCrown", 12.0, 0.72, 8.4, cf, 0, 8.74, 0, gold, Enum.Material.Metal, false, false)
+	addSignBoard(roof, Enum.NormalId.Front, "VIP SOCIAL LOUNGE", "100% COSMETIC • NO P2W", gold)
+
+	-- Center coffee table + star sculpture (strictly non-economic social hangout!)
+	stackBox(folder, "VipCenterTable", 4.6, 1.1, 3.2, cf, 0, 0.64, 0, slate, Enum.Material.Granite, true, false)
+	stackBox(folder, "VipTableEmblem", 1.8, 0.9, 1.8, cf, 0, 1.74, 0, gold, Enum.Material.Metal, false, false)
+
+	-- 2 facing social lounge sofas (left & right of center table)
+	for _, side in ipairs({ -5.2, 5.2 }) do
+		local tag = if side > 0 then "R" else "L"
+		stackBox(folder, `VipSofaBase_{tag}`, 2.2, 0.95, 6.2, cf, side, 0.64, 0, gold, Enum.Material.WoodPlanks, true, false)
+		stackBox(folder, `VipSofaCushion_{tag}`, 1.9, 0.55, 5.8, cf, side, 1.59, 0, velvet, Enum.Material.Fabric, true, false)
+	end
+end
+
 function WorldLandmarkBuilder.BuildAll(worldRoot: Folder): Folder
 	table.clear(secretSpots)
 	local existing = worldRoot:FindFirstChild("WorldLandmarks_v23")
@@ -587,6 +628,7 @@ function WorldLandmarkBuilder.BuildAll(worldRoot: Folder): Folder
 	buildBiomeExpansions(container)
 	buildPvpArenaUpgrade(container)
 	buildElevatedTerrainAndSecrets(container)
+	buildVipSocialLounge(container)
 
 	return container
 end

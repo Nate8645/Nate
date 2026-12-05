@@ -176,7 +176,7 @@ return function(MockRoblox, SourceBundle)
 	end)
 
 	test("01_Creatures", "Constants & Version bumped cleanly to 2.0.0-rc4 Schema v4", function()
-		assertEq(Constants.GAME_VERSION, "2.3.0-rc1")
+		assertEq(Constants.GAME_VERSION, "2.4.0-rc1")
 		assertEq(Constants.DATA_SCHEMA_VERSION, 4)
 		assertEq(Constants.MAX_INVENTORY_CREATURES, 200)
 		assertEq(Constants.MAX_PLAYERS_PER_SERVER, 8, "preserved 8-base Start Place safety")
@@ -1687,7 +1687,7 @@ return function(MockRoblox, SourceBundle)
 			assertEq(d.ProductId, 0, "no fake product ID")
 			assert(d.RewardType ~= "GrantShards", "no paid Fusion Shards!")
 			assert(d.RewardType ~= "RandomLoot", "no paid lootboxes!")
-			assert(d.SuggestedRobuxPrice >= 25 and d.SuggestedRobuxPrice <= 250)
+			assert(d.SuggestedRobuxPrice >= 25 and d.SuggestedRobuxPrice <= 999)
 		end)
 	end
 

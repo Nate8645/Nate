@@ -871,9 +871,9 @@ local function renderShopPanel(snap: Types.ClientStateSnapshot)
 	fLay.Padding = UDim.new(0, 6)
 	fLay.Parent = filterBar
 	for _, cat in ipairs({
-		{ Id = "ALL", Label = "ALL (14)" },
-		{ Id = "PASSES", Label = "👑 PASSES (7)" },
-		{ Id = "PRISMS", Label = "💠 PRISMS (4)" },
+		{ Id = "ALL", Label = `ALL ({Monetization.GetTotalCatalogCount()})` },
+		{ Id = "PASSES", Label = `👑 PASSES ({#Monetization.GamePassOrder})` },
+		{ Id = "PRISMS", Label = `💠 COSMETICS ({#Monetization.DevProductOrder - 3})` },
 		{ Id = "EVENTS", Label = "🌟 EVENTS (3)" },
 	}) do
 		local act = (shopCategory == cat.Id)

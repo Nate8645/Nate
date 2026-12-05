@@ -86,8 +86,8 @@ return function(MockRoblox: any, SourceBundle: { { path: string, className: stri
 	-- =====================================================================
 	-- SECTION A (01–12): Version, ArtPalette, Biome Palettes & Branding Specs
 	-- =====================================================================
-	test("V23-001: GAME_VERSION is 2.3.0-rc1", function()
-		assertEq(Constants.GAME_VERSION, "2.3.0-rc1")
+	test("V23-001: GAME_VERSION is 2.4.0-rc1", function()
+		assertEq(Constants.GAME_VERSION, "2.4.0-rc1")
 	end)
 
 	test("V23-002: ArtPalette declares Luminous Rift-Futurism 2027 theme", function()

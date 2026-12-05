@@ -568,10 +568,10 @@ return function(MockRoblox: any, SourceBundle: { any })
 
 	test(
 		"P4_07_Monetization",
-		"All 14 monetization items remain placeholder ID=0 & zero paid lootboxes",
+		"All 21 monetization items remain placeholder ID=0 & zero paid lootboxes",
 		function()
-			assertEq(#MonetizationConfig.GamePassOrder, 7)
-			assertEq(#MonetizationConfig.DevProductOrder, 7)
+			assertEq(#MonetizationConfig.GamePassOrder, 8)
+			assertEq(#MonetizationConfig.DevProductOrder, 13)
 			assertEq(MonetizationConfig.HAS_PAID_RANDOM_ITEMS, false)
 		end
 	)

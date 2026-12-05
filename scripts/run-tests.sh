@@ -37,8 +37,9 @@ luau-analyze --mode=strict \
   src/shared/Config/Quests.luau \
   src/shared/Config/Seasons.luau \
   src/shared/Config/TutorialData.luau \
-  src/shared/Config/ArtPalette.luau
-echo "  PASS: 11 pure strict modules passed luau-analyze (0 TypeErrors)."
+  src/shared/Config/ArtPalette.luau \
+  src/shared/Config/CosmeticsCatalog.luau
+echo "  PASS: 12 pure strict modules passed luau-analyze (0 TypeErrors)."
 
 echo "[4/7] Static security & anti-pattern audit..."
 python3 scripts/static-security-audit.py
@@ -53,7 +54,8 @@ echo "[7/7] Packaged .rbxlx XML forensic security audit + offline simulators..."
 python3 scripts/static-security-audit.py --audit-rbxlx
 python3 scripts/simulate-economy.py > /dev/null
 python3 scripts/simulate-scale.py > /dev/null
-echo "  PASS: Packaged XML clean; economy (5 archetypes x 90d) & scale (100..1M CCU) sims PASSED."
+python3 scripts/simulate-revenue.py > /dev/null
+echo "  PASS: Packaged XML clean; economy (90d), scale (1M CCU) & revenue (DevEx/USD/CHF) sims PASSED."
 
 echo "============================================================"
 echo "  ALL LOCAL VERIFICATION GATES PASSED!"

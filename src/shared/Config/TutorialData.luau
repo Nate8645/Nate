@@ -641,6 +641,33 @@ local SYSTEMS: { SystemGuideEntry } = {
 		},
 		ColorRgb = { 132, 206, 255 },
 	},
+	{
+		Id = "fair_monetization_retention",
+		Icon = "🛍️",
+		Title = {
+			de = "Fairer Shop, Kosmetik & 7-Tage-Serie",
+			en = "Fair Shop, Cosmetics & 7-Day Streak",
+		},
+		Summary = {
+			de = "100 % kostenlos spielbar — alle Käufe sind rein kosmetisch oder geteilte Server-Events!",
+			en = "100% free-to-play — all optional purchases are cosmetic or shared server events!",
+		},
+		Bullets = {
+			{
+				de = "• Kein Pay-to-Win & keine bezahlten Zufalls-Lootboxen; regionale Roblox-Preise werden live angezeigt.",
+				en = "• Zero Pay-to-Win & zero paid random lootboxes; live regional Roblox pricing supported.",
+			},
+			{
+				de = "• VIP ist rein kosmetisch (Nametag, Emotes, VIP Social Lounge, Themes — kein Einkommens- oder PvP-Bonus).",
+				en = "• VIP is 100% cosmetic (nametag, emotes, VIP Social Lounge, themes — no income or PvP bonus).",
+			},
+			{
+				de = "• Faire 7-Tage-Login-Serie mit 1 Tag Schonfrist + 10-Minuten-Entdecker-Belohnung komplett gratis!",
+				en = "• Fair 7-day login streak with 1-day grace period + free 10-minute session milestone reward!",
+			},
+		},
+		ColorRgb = { 255, 214, 92 },
+	},
 }
 
 local FIRST_FIVE_MINUTES: {

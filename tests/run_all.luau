@@ -1291,9 +1291,9 @@ return function(MockRoblox, SourceBundle)
 	suite("14. Phase 2 — Monetization 2.0, Prestige 2.0 & NextGoal")
 	-- ============================================================
 
-	test("Monetization 2.0 catalog: 7 passes + 7 dev products, zero IDs, zero P2W, zero random", function()
-		assertEq(#MonetizationConfig.GamePassOrder, 7, "7 game passes")
-		assertEq(#MonetizationConfig.DevProductOrder, 7, "7 dev products")
+	test("Monetization 2.0/4.0 catalog: 8 passes + 13 dev products, zero IDs, zero P2W, zero random", function()
+		assertEq(#MonetizationConfig.GamePassOrder, 8, "8 game passes")
+		assertEq(#MonetizationConfig.DevProductOrder, 13, "13 dev products")
 		for _, k in ipairs(MonetizationConfig.GamePassOrder) do
 			local gp = MonetizationConfig.GamePasses[k]
 			assertEq(gp.GamePassId, 0, `{k} ID must remain 0 until Creator Dashboard`)
@@ -1309,7 +1309,7 @@ return function(MockRoblox, SourceBundle)
 			assertEq(dp.ProductId, 0, `{k} ID must remain 0 until Creator Dashboard`)
 			assertEq(MonetizationConfig.IsConfiguredProduct(k), false)
 			assert(dp.Category ~= "Gacha" and dp.Category ~= "Lootbox")
-			assert(dp.SuggestedRobuxPrice >= 25 and dp.SuggestedRobuxPrice <= 299)
+			assert(dp.SuggestedRobuxPrice >= 25 and dp.SuggestedRobuxPrice <= 999)
 		end
 	end)
 
@@ -1356,7 +1356,7 @@ return function(MockRoblox, SourceBundle)
 				CurrencySpent = 129,
 			})
 			assertEq(r1, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
-			assertEq(d.CosmeticPrisms, beforePrisms + 180, "granted 180 pure cosmetic prisms")
+			assertEq(d.CosmeticPrisms, beforePrisms + 200, "granted 200 pure cosmetic prisms")
 			assertEq(d.Shards, beforeShards, "Shards untouched — zero progression advantage")
 			local r2 = MonetizationService.HandleReceipt({
 				PurchaseId = "rcp_med_1",
@@ -1365,7 +1365,7 @@ return function(MockRoblox, SourceBundle)
 				CurrencySpent = 129,
 			})
 			assertEq(r2, rbx.Enum.ProductPurchaseDecision.PurchaseGranted)
-			assertEq(d.CosmeticPrisms, beforePrisms + 180, "idempotent replay prevented double grant")
+			assertEq(d.CosmeticPrisms, beforePrisms + 200, "idempotent replay prevented double grant")
 
 			local r3 = MonetizationService.HandleReceipt({
 				PurchaseId = "rcp_portal_1",

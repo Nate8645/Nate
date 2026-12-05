@@ -1,40 +1,31 @@
-# STEAL & SURVIVE 2027 — `v2.3.0-rc1` (`NEXT GENERATION VISUAL EXPERIENCE`)
+# STEAL & SURVIVE 2027 — `v2.4.0-rc1` (`ROBUX MONETIZATION & BUSINESS EMPIRE`)
 
-> **Release Candidate Status:** **Pre-Release** · **`852 / 852` automatisierte Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: CHF 0**  
-> ⚠️ **Gate 10 (echte Roblox Studio visuelle Verifikation)** und **Gate 11 (echte Roblox Studio Multiplayer-Verifikation)** sind **PENDING** — eine Live-Veröffentlichung auf Roblox erfolgt erst nach manueller Prüfung in Roblox Studio (siehe `STUDIO-VISUAL-TEST-GUIDE-DE.md`).
-
----
-
-## Highlights in `v2.3.0-rc1` (Phase 7)
-
-- **Original Art Direction (`ART-DIRECTION.md`, `ArtPalette.luau`):** *Luminous Rift-Futurism 2027* — helle, kontraststarke Tageslicht-Paletten (`ClockTime = 14.0`), `0` Default-Bloom, `0` Neon/ForceField/Glass in Welt & Basen, **100 % RC4 Zero-Z-Fighting-konform** (`>= 0.14` Studs Trennung, `0` 3D-OBB-Überschneidungen).
-- **Grand Nexus Redesign (`WorldLandmarkBuilder.luau`):**
-  - **Grand Market District & Creature Exhibition Gallery (`67.5°`):** Marmor-Deck, 2 Marktstände mit `SurfaceGui`-Schildern, 3 Ausstellungs-Podeste mit stilisierten Kreaturen-Trophäen & Pflanzenkübeln.
-  - **Upgrade Lab, Evolution Lab, Leaderboard Tower & Live Event Stage (`112.5°`):** Forschungsgebäude, globale Ranglisten-Säule und 2-stufige Event-Bühne.
-  - **Interactive 3-Tier Fountain Garden & Social Amphitheater (`247.5°`):** 3-stufiger Brunnen, Holz-Sitzreihen & 4 Parkbäume.
-- **4 visuell eigenständige Biome (`r = 138`, keine Farb-Kopien!):**
-  - **Solar Spire (`337.5°`):** `Sandstone`-Terrasse, 5-stufige goldene Pyramide + begehbare Front-Rampe, Solar-Spiegel-Array, Oasen-Palmen.
-  - **Cryo Vault (`202.5°`):** `Snow`-Deck, Frozen Research Lab mit Radar, 4 Gletscher-Eisspitzen, Eis-Torbogen.
-  - **Verdant Dome (`22.5°`):** `Grass`-Deck, Wasserfall-Klippe mit Vorhang & Kiesel-Becken, 2 riesige 3-stufige Fantasie-Bäume, bemooster Stein-Ruinenbogen.
-  - **Void Caldera (`157.5°`):** `Basalt`-Deck, 3-stufiger Obsidian-Vulkan mit `CrackedLava`-Kern, Magma-Risse, 2 Rift-Obelisken, 3 schwebende Basalt-Inseln.
-- **Erhöhtes Gelände, Himmelsbrücken & geheime Relikte (`r = 178`):** 8 äußere Klippen-Plateaus mit 5-stufigen Rampen (`step <= 1.2` Studs), 8 `WoodPlanks`-Himmelsbrücken mit Geländern & **4 geheime Erkundungs-Relikte** (`SolarMesa`, `CryoRidge`, `VerdantBluff`, `VoidCrag`) inkl. DE/EN-Hinweisen.
-- **PvP-Arena-Stadion (`292.5°`):** 2 dreistufige Zuschauertribünen, sichere Vorbereitungszonen (`SAFE PREP A/B`), symmetrische Deckungspfeiler & Scoreboard (`OPT-IN • FAIR • NO P2W`).
-- **Sichtbare Basis-Progression (`BaseService.luau`):** Floor 1 (Starter HQ: Brüstungsfinnen) → Floor 2 (Advanced HQ: Energie-Bogen) → Floor 3 (Citadel HQ: goldene Krone + Sky-Beacon-Spire) über alle 8 Spieler-Plots.
-- **Alle 100 Kreaturen + Evolutionen (`CreatureModelBuilder.luau`):** 10 visuelle Archetypen, 100 einzigartige `VisualSignature`-Kombinationen (Wangen, Ohren/Hörner, Rückenkamm, Schwanz-Ornament), dramatische Evolution (`Mk.I → Mk.II → Mk.III`: Krone, Spitzen, Schulterpanzerung, Hörner, Flügelkämme, Orbital-Kristalle, Brustmedaillon).
-- **15-State Animations-Engine (`AnimationController.luau`):** `idle`, `walking`, `running`, `jumping`, `flying`, `sleeping`, `eating`, `happiness`, `surprise`, `collection`, `evolution`, `celebration`, `following`, `returning`, `rare_reveal` + **3-Band-Distanz-Drosselung** (`1× / 0.5× / 0.25× / 0×`).
-- **Komfort-Kamera (`CameraController.luau`):** Optionale Übergänge (`Inspect`, `Evolution`, `BaseShowcase`, `Intro`, `Victory`), garantiert immer Rückgabe an `Enum.CameraType.Custom`, `ReducedMotion`-konform.
-- **3 Grafik-Profile (`LOW` / `MEDIUM` / `HIGH`):** Adaptive FPS-Anpassung + manueller Override, gezielt optimiert für **Athlon 3000G / GT 1030 / 8 GB RAM / Low-End-Android**; kontrollierte Einmal-Partikelbudgets (`12 / 28 / 48`, `Rate = 0`).
-- **36 originale WAV-Dateien & 4-Kanal-Mixer (`SoundController.luau`):** 24 bestehende + 12 neue WAVs (4 Biom-Ambientes, 4 Kreaturen-Stimmungen, 4 Fanfaren), unabhängige Lautstärken für `Music`, `SFX`, `UI`, `Environment`. **Alle `AssetId = nil`** (keine erfundenen IDs!).
-- **Upload-fertiges 2026-Roblox-Branding (`assets/marketing/roblox_ready/`):** 4 neue originale Konzept-Artworks + exakt skalierte Exporte (`512×512` Icons, `1920×1080` JPGs **`< 550 KB`**, weit unter dem `3 MB`-Limit). *Hinweis: Konzept-/Promo-Artwork, keine In-Game-Screenshots.*
-- **100 % Erhalt aller Phase-6-Systeme:** 100 Kreaturen, 6 Tutorial-Kapitel (`[H]` + permanenter Button, First-5-Minutes-Blueprint), 12 UI-Panels, 14 faire Monetarisierungs-Produkte (`0` Fake-IDs, `0` P2W, `0` Gambling), DataStore-Härtung, Anti-Cheat, Raid-Locks, `EconomyLedgerService`, `SocialService`, `ServerHealthService` & `F8`-Dev-Overlay.
+> **Release Candidate Status:** **Pre-Release** · **`979 / 979` automatisierte Luau-`0.748`-Tests BESTANDEN (`0` Fehler)** · **`0` Security-Errors / `0` Warnings** · **Budget: CHF 0**  
+> ⚠️ **Gate 10 (Studio Visuell)**, **Gate 11 (Studio Multiplayer `2/4/8`)** und **Gate 12 (Studio Testkäufe nach realen Creator-Hub-IDs)** sind **PENDING** — eine Live-Veröffentlichung auf Roblox erfolgt **erst** nach manueller Prüfung (siehe `MONETIZATION-SETUP-GUIDE-DE.md` & `STUDIO-VISUAL-TEST-GUIDE-DE.md`).
 
 ---
 
-## Direkter Download (`v2.3.0-rc1`)
+## Highlights in `v2.4.0-rc1` (Phase 8 — Monetarisierung & Business)
 
-- **Roblox Studio Place (`.rbxlx`):** `https://github.com/Nate8645/Nate/raw/v2.3.0-rc1/releases/StealAndSurvive2027.rbxlx`
-- **Komplettes SourceKit (`.zip`):** `https://github.com/Nate8645/Nate/raw/v2.3.0-rc1/releases/StealAndSurvive2027-SourceKit.zip`
-- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v2.3.0-rc1`
+- **Vollständiger fairer Produktkatalog (`src/shared/Config/Monetization.luau`):** **`8` Game Passes + `13` Developer Products = `21` Items** (alle 14 bestehenden Produkte erhalten + 7 neue kosmetische/Supporter-Produkte), **`ProposedPricingAudit`** (alle 14 Konzeptpreise bewertet), **100 % `ID = 0` (`TODO_CREATOR_HUB`)**, **0 Pay-to-Win**, **0 bezahlte Zufalls-Lootboxes**, **0 falsche Rabatte/Countdowns**.
+- **Kritischer Kauf-Sicherheits-Fix (`MonetizationService.luau` + `DataService.luau`):** Atomarer **In-Memory-Rollback** (`rollbackMemory()` + `DataService.UnrecordProcessedReceipt()`) bei fehlgeschlagenem `profile:Save()` in `ProcessReceipt` — verhindert falsches `PurchaseGranted` bei DataStore-Störungen! Plus `EconomyLedgerService`-Anbindung, Duplikat-Schutz (`260 Prisms` bei erneutem Theme-Kauf) & erweiterte `RestorePlayerPurchases()`.
+- **Live Regional Pricing (`GetRegionalPriceInfo`):** TTL-Cache (`300 s`) über `MarketplaceService:GetProductInfo(id, InfoType).PriceInRobux` sobald echte IDs gesetzt sind; ehrlicher Fallback (`IsConfigured = false`, `AvailableForPurchase = false`) bei `ID = 0`.
+- **Rein kosmetisches VIP & 3D VIP Social Lounge (`WorldLandmarkBuilder.luau`):** `GetVipCosmeticBenefits()` erzwingt `IncomeMultiplier = 1.0`, `PvpDamageMultiplier = 1.0`, `ShieldBonusSeconds = 0`. Neuer **VIP Social Lounge Pavilion** bei **`67.5°, r = 138`** (Marmor/Gold/Fabric, **0 `Neon`/`Glass`/`ForceField`**, **0 3D-OBB-Überschneidungen**).
+- **Kreaturen-Kosmetik-Katalog (`src/shared/Config/CosmeticsCatalog.luau`, `--!strict`):** Alle **8** Kategorien (`Color`, `Accessory`, `Armor`, `Wings`, `Crown`, `Trail`, `IdleAnim`, `Celebration`), **`24` Items** (kostenlos erspielbar **+** premium), **`StatModifier = 0`** durch `ValidateNoGameplayStats()`.
+- **15 visuelle Basis-Themes (`src/shared/Config/Upgrades.luau`):** Alle 7 bestehenden + **8 neue ikonische Themes** (`Cyberpunk Headquarters`, `Golden Palace`, `Crystal Fortress`, `Ancient Temple`, `Space Station`, `Tropical Paradise`, `Frozen Citadel`, `Void Sanctuary`) — **0** Verteidigungs- oder Einkommensbonus.
+- **Privacy-bewusste Revenue-Analytics (`RevenueAnalyticsService.luau`):** Zero-PII-Tracking (`DAU`, `MAU`, Returning Rate, Session-Dauer, Tutorial-Rate, Shop-Besuche, Conversion, `ARPPU`, `ARPDAU`, `70 %` Creator-Netto-Robux, Top-Produkte, Kauf-Fehlergründe), explizit **`DataOrigin = "REAL_RUNTIME"`**, Zugriff auf Studio / `game.CreatorId` beschränkt.
+- **Ethische Player Retention (`RetentionService.luau`):** Kostenlose **7-Tage-Login-Serie** mit **1 Tag Schonfrist (`48 h`)** & gratis Day-7-Kosmetik (`acc_explorer_scarf`), **0 bezahlte Streak-Reparatur**, **10-Minuten-Entdecker-Meilenstein** (abgestimmt auf Roblox Creator Rewards), freundlicher Welcome-Back-Bonus (`>= 24 h`).
+- **Ethische Shop-UI (`Components.luau` + `PanelsController.luau`):** `CreateShopProductCard` (`OWNED` / `FREE TRIAL` / `SETUP PENDING` / `Regional`, `PREVIEW`, `>= 48 px` Touch-Ziele) & `CreatePurchaseConfirmModal`, weiterhin exakt **12 registrierte Panels**.
+- **Transparenter Revenue- & DevEx-Simulator (`scripts/simulate-revenue.py`):** `100` bis `1.000.000` DAU × 3 Szenarien mit offiziellen 2026-Roblox-Raten (`−30 %` Gebühr, **`$0.0038`** Standard / **`$0.0054`** US-18+ `R15` DevEx, `30.000 R$` Minimum, Creator Rewards, **`1 USD = 0.8533 CHF`** Stand 04.12.2026) — **ohne Einkommensgarantie!**
+- **100 % Erhalt aller Phase-1–7-Systeme:** 100 Kreaturen + Evolutionen, 4 Biome, 8 Spieler-Basen, AAA-Landmarks, RC4 Zero-Z-Fighting, 15-State-Animation, 36 originale WAVs, 9 Roblox-Ready-Branding-Exporte, Tutorial (`[H]` + neuer Monetarisierungs-Guide), Anti-Cheat & Multiplayer-Infrastruktur.
+
+---
+
+## Direkter Download (`v2.4.0-rc1`)
+
+- **Roblox Studio Place (`.rbxlx`):** `https://github.com/Nate8645/Nate/raw/v2.4.0-rc1/releases/StealAndSurvive2027.rbxlx`
+- **Komplettes SourceKit (`.zip`):** `https://github.com/Nate8645/Nate/raw/v2.4.0-rc1/releases/StealAndSurvive2027-SourceKit.zip`
+- **GitHub Pre-Release:** `https://github.com/Nate8645/Nate/releases/tag/v2.4.0-rc1`
 
 ---
 
@@ -42,31 +33,31 @@
 
 ```bash
 bash scripts/run-tests.sh
+python3 scripts/simulate-revenue.py
 ```
 
-| Gate | Prüfung | Ergebnis (`v2.3.0-rc1`) |
+| Gate | Prüfung | Ergebnis (`v2.4.0-rc1`) |
 |---|---|---|
 | `[1/7]` | StyLua Formatierung | Skip (nicht installiert) |
-| `[2/7]` | `luau-compile` (alle `.luau`) | **87 / 87 PASS** (`0` Syntaxfehler) |
-| `[3/7]` | `luau-analyze --mode=strict` | **11 / 11 PASS** (`0` TypeErrors) |
-| `[4/7]` | Statisches Security-Audit | **0 Errors, 0 Warnings** (`65` First-Party + `10` Vendor + `11` Client-Controller) |
-| `[5/7]` | Luau `0.748` VM Test-Suiten (8 Suiten) | **852 / 852 PASS** (`737` bestehend + `115` neu) |
-| `[6/7]` | `.rbxlx` + `SourceKit.zip` Build | **101 Instanzen, 75 Scripts** |
-| `[7/7]` | Gepacktes XML-Audit + Simulatoren | **0 Errors** · Economy (90d) & Scale (1M CCU) PASS |
+| `[2/7]` | `luau-compile` (alle `.luau`) | **91 / 91 PASS** (`0` Syntaxfehler) |
+| `[3/7]` | `luau-analyze --mode=strict` | **12 / 12 PASS** (`0` TypeErrors) |
+| `[4/7]` | Statisches Security-Audit | **0 Errors, 0 Warnings** (`68` First-Party + `10` Vendor + `11` Client-Controller) |
+| `[5/7]` | Luau `0.748` VM Test-Suiten (9 Suiten) | **979 / 979 PASS** (`859` bestehend + `120` neu) |
+| `[6/7]` | `.rbxlx` + `SourceKit.zip` Build | **104 Instanzen, 78 Scripts** |
+| `[7/7]` | Gepacktes XML-Audit + 3 Simulatoren | **0 Errors** · Economy (90d), Scale (1M CCU) & Revenue (DevEx/CHF) PASS |
 
 ---
 
-## Dokumentations-Übersicht (12 Kern-Dokumente)
+## Dokumentations-Übersicht
 
-1. `README.md` — Projektübersicht & Schnellstart
-2. `CHANGELOG.md` — Vollständige Versionshistorie
-3. `ART-DIRECTION.md` — Visuelle Identität, Paletten, Marktanalyse & 45 GitHub-Repos
-4. `WORLD-DESIGN.md` — Nexus, 4 Biome, Gelände, Brücken, PvP-Stadion & Basen
-5. `CREATURE-DESIGN.md` — 100 Arten, 10 Archetypen, Evolutionen & 15-State-Animationen
-6. `ASSET-MANIFEST.md` — Vollständiges Inventar (36 WAVs, 18 PNGs, 9 Roblox-Ready-Exporte) inkl. SHA-256
-7. `GRAPHICS-OPTIMIZATION.md` — Unified Lighting, 3 Grafik-Profile (`LOW/MEDIUM/HIGH`) & Budgets
-8. `UI-UX-GUIDELINES.md` — Designsystem, 12 Panels, Kamera, Barrierefreiheit & First-5-Min-UX
-9. `STUDIO-VISUAL-TEST-GUIDE-DE.md` — Schritt-für-Schritt-Testanleitung auf Deutsch (Gate 10 & 11)
-10. `SECURITY-AUDIT.md` — Quellcode- & `.rbxlx`-XML-Sicherheitsbericht
-11. `PERFORMANCE-REPORT.md` — Offline-Benchmarks vs. noch offene Hardware-Messungen
-12. `RELEASE-CHECKLIST.md` — Alle 11 Release-Abnahme-Gates (ehrlicher Status)
+### Phase 8 — Monetarisierung & Business (`v2.4.0-rc1`)
+- **`MONETIZATION-SETUP-GUIDE-DE.md`** — Schritt-für-Schritt-Einrichtung & Testanleitung auf Deutsch *(Creator Hub, Regional Pricing, Testkäufe, DevEx)*
+- **`MONETIZATION-STRATEGY.md`** — Produktkatalog (21 Items), Preis-Audit (14 Konzepte), 2026-Roblox-Regeln & **26** verifizierte GitHub-Repos
+- **`REVENUE-FORECAST.md`** — Transparente Umsatz- & DevEx-Projektionen (`100..1M` DAU, USD & CHF, ohne Garantie)
+- **`COMPLIANCE-AND-SECURITY.md`** — `HandleReceipt`-Rollback-Fix, 10 Sicherheitskontrollen, Paid-Random-Items- & Datenschutz-Compliance
+- **`ANALYTICS-AND-RETENTION.md`** — Zero-PII-Analytics (`REAL_RUNTIME`) & ethische 7-Tage-Retention (+1 Tag Schonfrist)
+
+### Kern- & Phase-7-Dokumentation (erhalten & aktualisiert)
+- `README.md`, `CHANGELOG.md`, `SECURITY-AUDIT.md`, `RELEASE-CHECKLIST.md`
+- `ART-DIRECTION.md`, `WORLD-DESIGN.md`, `CREATURE-DESIGN.md`, `ASSET-MANIFEST.md`, `GRAPHICS-OPTIMIZATION.md`, `UI-UX-GUIDELINES.md`, `STUDIO-VISUAL-TEST-GUIDE-DE.md`, `PERFORMANCE-REPORT.md`
+- `MULTIPLAYER-ARCHITECTURE.md`, `SCALABILITY-ROADMAP.md`, `STUDIO-TEST-GUIDE-DE.md`, `DATASTORE-RECOVERY.md`

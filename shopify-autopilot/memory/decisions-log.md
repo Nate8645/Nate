@@ -50,3 +50,9 @@
 - ◆ SEO-Keyword-Map (Volumina offen, kein Tool) → marketing/phase10-seo-keyword-map.md.
 - ◆ CEO-Koordination + QC (alle PASS) → ops/phase10.3-qc.md.
 - Queue: DONE 23 / BLOCKED 3 (winning-product, pricing, finance) / OPEN 4 (shopify-manager, conversion, meta-ads, support). Checkpoint phase10.3.
+
+## Phase 10.4 — Caelora Commerce Build (2026-12-05)
+- Aurora-Projektor als DRAFT in Shopify angelegt (ID gid://shopify/Product/11478905291095, Varianten 39.90/49.90 CHF, unitCost=null=UNKNOWN, tracked=false Dropship). Nicht veröffentlicht.
+- Deliverables: product-and-bundles, homepage-pdp, pricing-margin (Marge UNKNOWN bis CJ), meta-ads (vorbereitet, NICHT aktiv), tiktok-instagram-v2, customer-service, phase10.4-qc.
+- Queue 23/24/28/29 DONE; Checkpoint phase10.4 gesetzt.
+- BLOCKED bis CJ-Zugriff: echte Margen, Specs, Versandzeit, Bundle-Inhalte. BLOCKED bis Firmendaten: Rechtstexte. Separate Freigabe nötig: Werbe-Budget.

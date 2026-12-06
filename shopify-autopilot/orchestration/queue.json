@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05T22:13:32Z",
+  "updated": "2026-12-06T01:20:00Z",
   "tasks": [
     {
       "id": 1,
@@ -221,7 +221,8 @@
       "claimed_by": null,
       "result": "kein TikTok/Ads-Connector",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T21:06:49Z"
+      "updated": "2026-12-06T01:20:00Z",
+      "next_step": "BLOCKED: TikTok/Meta-Connector verbinden ODER Freigabe fuer oeffentliche Web-Recherche (Markt/Konkurrenz MagSafe-Powerbank CH)."
     },
     {
       "id": 18,
@@ -247,7 +248,8 @@
       "claimed_by": null,
       "result": "kein CJ-Zugriff",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T21:06:49Z"
+      "updated": "2026-12-06T01:20:00Z",
+      "next_step": "BLOCKED: CJ/DSers verbinden -> EK + Versand CH (und separat EU) live auslesen, Vergleichstabelle."
     },
     {
       "id": 20,
@@ -271,9 +273,10 @@
       "prio": 2,
       "status": "BLOCKED",
       "claimed_by": null,
-      "result": "haengt an CJ-Daten",
+      "result": "PARTIAL: DB vor Versand/Ads berechnet (Quelle: Shopify VK + historische DSers EK); Netto-Marge haengt an #19-Versanddaten.",
       "created": "2026-12-05T20:05:57Z",
-      "updated": "2026-12-05T21:06:49Z"
+      "updated": "2026-12-06T01:20:00Z",
+      "next_step": "PARTIAL: DB berechnet (5000mAh 23.98/53.4%, 10000mAh 32.04/58.4%); Netto-Marge final erst nach Versanddaten (#19)."
     },
     {
       "id": 22,

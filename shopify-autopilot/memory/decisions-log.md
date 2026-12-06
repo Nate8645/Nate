@@ -75,3 +75,9 @@
 - 3 Seiten erstellt: Über Caelora (unpub), FAQ (unpub), Versand (pub, UNKNOWN-Werte).
 - PDP-Template product-information bereit (6 Varianten/9 Bilder); PDP-Screenshot BLOCKED (Produkt DRAFT).
 - PARTIAL: Navigation/Footer/Hero-Bild/weitere Sections. Nichts veröffentlicht; keine erfundenen Daten.
+
+## 2026-12-06 — Phase 11.1 Final Store Polish (Option B)
+- Kopie-Theme 211323715927: caelora-menu im Header verdrahtet (Startseite/MagGo/Über Caelora/FAQ/Kontakt), Premium-Footer (Caelora + Service&Info-Links), Announcement auf Caelora. Theme-Commit 32aa800 (NICHT publish).
+- Eigenes Menü statt main-menu, damit Live-Theme unberührt bleibt.
+- "Mein Shop" = globaler Shop-Name, nicht theme-editierbar → bewusst nicht geändert (Nutzer-Aktion nötig).
+- Report: ops/phase11.1-final-polish.md. Nichts veröffentlicht, Produkt DRAFT.

@@ -68,3 +68,10 @@
 - BLOCKED (kein Tool/Session): DSers Versand+Lieferzeit, DSers Auto-Pricing-Schutz, Zertifikatsprüfung, echtes Videofootage.
 - PARTIAL: Netto-Marge nach Versand, PDP/Homepage-Theme, Checkout (nicht live getestet, keine Bestellungen).
 - Keine Veröffentlichung/Ads/Bestellung; keine anderen Produkte verändert; keine erfundenen Daten.
+
+## Phase 11 — Caelora MagGo Store Build (2026-12-06)
+- Arbeit im unveröffentlichten Theme „Kopie von Horizon" (211323715927); Live-Theme 211292848471 unberührt.
+- Homepage-Hero auf Caelora umgebaut (Theme-Commit 3dea2b5, nicht publiziert), Desktop+Mobile verifiziert.
+- 3 Seiten erstellt: Über Caelora (unpub), FAQ (unpub), Versand (pub, UNKNOWN-Werte).
+- PDP-Template product-information bereit (6 Varianten/9 Bilder); PDP-Screenshot BLOCKED (Produkt DRAFT).
+- PARTIAL: Navigation/Footer/Hero-Bild/weitere Sections. Nichts veröffentlicht; keine erfundenen Daten.

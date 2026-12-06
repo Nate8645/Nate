@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAND WORLD: UNITED</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#000; font-family:'Segoe UI',Arial,sans-serif; color:#fff; }
+  #game { position:fixed; inset:0; }
+  canvas.game-canvas { display:block; }
+
+  /* ---------- HUD ---------- */
+  #hud { position:fixed; inset:0; pointer-events:none; z-index:10; }
+  #top-right { position:absolute; top:14px; right:16px; text-align:right; }
+  #cash { font-size:30px; font-weight:900; color:#7dff8a; text-shadow:2px 2px 0 #000; letter-spacing:1px; }
+  #bank { font-size:14px; color:#cfe3ff; text-shadow:1px 1px 0 #000; }
+  #clock { font-size:16px; color:#fff; text-shadow:1px 1px 0 #000; }
+  #weather { font-size:12px; color:#9db8d8; text-transform:capitalize; }
+  #level { font-size:12px; color:#ffd76a; text-shadow:1px 1px 0 #000; }
+  #top-left { position:absolute; top:14px; left:16px; }
+  #wanted { font-size:26px; color:#ff5252; text-shadow:2px 2px 0 #000; letter-spacing:3px; }
+  #bars { margin-top:8px; width:220px; }
+  .bar { height:12px; background:rgba(0,0,0,.6); border:1px solid #000; margin-bottom:5px; border-radius:2px; overflow:hidden; }
+  .bar > div { height:100%; transition:width .2s; }
+  #health-fill { background:linear-gradient(90deg,#e74c3c,#ff7675); width:100%; }
+  #armor-fill { background:linear-gradient(90deg,#3498db,#74b9ff); width:50%; }
+  #objective { position:absolute; top:110px; left:16px; max-width:340px; background:rgba(0,0,0,.55); border-left:4px solid #f39c12; padding:8px 12px; font-size:14px; }
+  #notify { position:absolute; bottom:170px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,.75); padding:10px 22px; font-size:16px; border-radius:4px; opacity:0; transition:opacity .3s; max-width:80%; text-align:center; }
+  #notify.show { opacity:1; }
+  #notify.money { border:1px solid #7dff8a; color:#7dff8a; }
+  #notify.mission { border:1px solid #f39c12; color:#ffd76a; }
+  #notify.error { border:1px solid #ff5252; color:#ff8a8a; }
+  #speed { position:absolute; bottom:24px; right:24px; font-size:34px; font-weight:900; text-shadow:2px 2px 0 #000; display:none; }
+  #minimap { position:absolute; bottom:16px; left:16px; width:190px; height:190px; border:3px solid rgba(0,0,0,.8); border-radius:50%; background:#2e4a2a; }
+  #help { position:absolute; bottom:16px; left:220px; font-size:12px; color:#ddd; text-shadow:1px 1px 0 #000; background:rgba(0,0,0,.4); padding:6px 10px; border-radius:4px; line-height:1.5; }
+  #bust-overlay { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; z-index:40; font-size:42px; font-weight:900; letter-spacing:6px; color:#ff5252; }
+  #fade { position:fixed; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .5s; z-index:50; }
+
+  /* ---------- Panels ---------- */
+  .panel { position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:30; background:rgba(0,0,0,.55); }
+  .panel.open { display:flex; }
+  .card { background:linear-gradient(160deg,#14181f,#1d232e); border:1px solid #3a4452; border-radius:10px; padding:26px; width:min(560px,92vw); max-height:88vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.7); }
+  .card h2 { font-size:24px; letter-spacing:2px; margin-bottom:14px; color:#ffd76a; text-transform:uppercase; }
+  .card h3 { font-size:15px; color:#9db8d8; margin:14px 0 6px; text-transform:uppercase; letter-spacing:1px; }
+  .btn { display:inline-block; background:#f39c12; color:#111; font-weight:800; border:none; padding:10px 18px; border-radius:6px; cursor:pointer; margin:4px 4px 4px 0; font-size:14px; }
+  .btn:hover { background:#ffb84d; }
+  .btn.secondary { background:#2c3e50; color:#fff; }
+  .btn.danger { background:#c0392b; color:#fff; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:6px 0; }
+  .row label { font-size:13px; color:#cfe3ff; min-width:110px; }
+  select, input[type=text], input[type=number] { background:#0d1117; color:#fff; border:1px solid #3a4452; padding:8px 10px; border-radius:5px; font-size:14px; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+  .tabs button { background:#2c3e50; color:#fff; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; font-size:13px; }
+  .tabs button.active { background:#f39c12; color:#111; font-weight:800; }
+  .tabpage { display:none; } .tabpage.active { display:block; }
+  .list { font-size:14px; line-height:1.7; }
+  .list li { list-style:none; border-bottom:1px solid #2a323d; padding:4px 0; }
+  .small { font-size:12px; color:#9db8d8; }
+  .swatch { width:16px; height:16px; border-radius:50%; border:1px solid #555; cursor:pointer; margin:1px; vertical-align:middle; }
+  .swatch:hover { border-color:#fff; }
+  .paints { display:inline-flex; gap:2px; margin-left:6px; }
+  #worldmap canvas { width:min(640px,90vw); height:min(640px,90vw); background:#22331f; border-radius:8px; border:1px solid #3a4452; }
+  #chat-log { height:130px; overflow:auto; background:#0d1117; border:1px solid #3a4452; border-radius:5px; padding:8px; font-size:13px; margin-bottom:8px; }
+  #chat-log div { margin-bottom:3px; }
+  #mp-status { font-size:13px; padding:8px 10px; border-radius:5px; background:#0d1117; margin-bottom:10px; }
+  #mp-status.online { border:1px solid #7dff8a; color:#7dff8a; }
+  #mp-status.offline { border:1px solid #ff5252; color:#ff8a8a; }
+
+  /* ---------- Creator / loading ---------- */
+  #creator { position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center; background:radial-gradient(ellipse at center,#1d232e 0%,#05070a 100%); }
+  #creator.open { display:flex; }
+  #creator .card { width:min(620px,94vw); }
+  #loading { position:fixed; inset:0; z-index:70; background:#05070a; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+  #loading h1 { font-size:44px; letter-spacing:4px; color:#ffd76a; }
+  #loading p { color:#9db8d8; }
+  .spinner { width:44px; height:44px; border:5px solid #2c3e50; border-top-color:#f39c12; border-radius:50%; animation:spin 1s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .title-sub { font-size:15px; color:#00e5ff; letter-spacing:3px; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="top-left">
+    <div id="wanted">☆☆☆☆☆</div>
+    <div id="bars">
+      <div class="bar"><div id="health-fill"></div></div>
+      <div class="bar"><div id="armor-fill"></div></div>
+    </div>
+  </div>
+  <div id="objective"></div>
+  <div id="top-right">
+    <div id="cash">$0</div>
+    <div id="bank">BANK $0</div>
+    <div id="clock">10:00</div>
+    <div id="weather">clear</div>
+    <div id="level">LV 1</div>
+  </div>
+  <div id="notify"></div>
+  <div id="speed">0 km/h</div>
+  <canvas id="minimap" width="190" height="190"></canvas>
+  <div id="help">
+    <b>WASD</b> move · <b>Mouse drag</b> camera · <b>Shift</b> sprint · <b>Space</b> jump<br>
+    <b>F</b> enter/exit vehicle · <b>E</b> interact · <b>Tab</b> phone · <b>M</b> map · <b>I</b> inventory · <b>J</b> mute · <b>Esc</b> menu
+  </div>
+</div>
+<div id="bust-overlay">BUSTED</div>
+<div id="fade"></div>
+
+<!-- Phone -->
+<div class="panel" id="phone">
+  <div class="card">
+    <h2>📱 iFruit — United</h2>
+    <div class="tabs">
+      <button data-tab="jobs" class="active">Jobs</button>
+      <button data-tab="garage">Garage</button>
+      <button data-tab="props">Properties</button>
+      <button data-tab="bank">Bank</button>
+      <button data-tab="mp">Multiplayer</button>
+      <button data-tab="char">Character</button>
+    </div>
+    <div class="tabpage active" id="tab-jobs">
+      <p class="small">Start a job — follow the marker. Cross-world jobs require driving the bridge or flying between cities.</p>
+      <div class="row">
+        <button class="btn" data-mission="delivery">📦 Delivery</button>
+        <button class="btn" data-mission="taxi">🚕 Taxi</button>
+        <button class="btn" data-mission="race">🏁 Street Race</button>
+        <button class="btn" data-mission="heist">💰 Heist</button>
+        <button class="btn" data-mission="crossworld">✈️ Cross-World Run</button>
+        <button class="btn" data-mission="daily">⭐ Daily Challenge</button>
+        <button class="btn danger" id="cancel-mission">Cancel</button>
+      </div>
+      <p class="small">Tip: airports (flight pads) teleport you between West Coast and Leonida. The bridge connects both cities by road.</p>
+    </div>
+    <div class="tabpage" id="tab-garage">
+      <h3>Owned vehicles</h3>
+      <ul class="list" id="owned-list"></ul>
+      <h3>Dealership (visit a dealership zone, press E)</h3>
+      <div class="row" id="shop-row"></div>
+    </div>
+    <div class="tabpage" id="tab-props">
+      <h3>Your properties (passive income every 30s)</h3>
+      <ul class="list" id="props-list"></ul>
+      <p class="small">Buy more at green properties marked on the map (press E nearby).</p>
+    </div>
+    <div class="tabpage" id="tab-bank">
+      <p class="list" id="bank-info"></p>
+      <div class="row">
+        <input type="number" id="bank-amount" value="500" min="1" style="width:120px">
+        <button class="btn" id="deposit-btn">Deposit</button>
+        <button class="btn secondary" id="withdraw-btn">Withdraw</button>
+      </div>
+    </div>
+    <div class="tabpage" id="tab-mp">
+      <div id="mp-status" class="offline">Offline — single-player mode</div>
+      <div class="row">
+        <label>Server URL</label>
+        <input type="text" id="mp-url" value="ws://localhost:8080" style="flex:1">
+      </div>
+      <div class="row">
+        <label>Room (session)</label>
+        <input type="text" id="mp-room" value="public" style="width:140px">
+        <label>Crew</label>
+        <input type="text" id="mp-crew" placeholder="(none)" style="width:120px">
+      </div>
+      <div class="row">
+        <button class="btn" id="mp-connect">Connect</button>
+        <button class="btn secondary" id="mp-disconnect">Disconnect</button>
+      </div>
+      <h3>Cross-World Co-op Mission</h3>
+      <p class="small">Requires real players in BOTH cities — one in West Coast, one in Leonida. Each reaches their own checkpoint; rewards only pay out when the server confirms both.</p>
+      <div id="coop-status" class="small" style="margin:6px 0">No co-op mission running in this session.</div>
+      <div class="row">
+        <button class="btn" id="coop-start">Start Co-op ($5000)</button>
+        <button class="btn secondary" id="coop-join">Join Co-op</button>
+      </div>
+      <h3>Players in session (real connections only)</h3>
+      <ul class="list" id="mp-players"></ul>
+      <h3>Chat</h3>
+      <div id="chat-log"></div>
+      <div class="row">
+        <input type="text" id="chat-input" placeholder="Type message + Enter" style="flex:1">
+      </div>
+      <p class="small">Multiplayer needs the relay server running: <code>npm install &amp;&amp; npm run multiplayer</code> (see docs/MULTIPLAYER.md). Voice chat is not implemented (needs TURN) — text chat only.</p>
+    </div>
+    <div class="tabpage" id="tab-char">
+      <div class="row"><label>Name</label><input type="text" id="char-name"></div>
+      <div class="row"><label>Skin</label><select id="char-skin"></select></div>
+      <div class="row"><label>Shirt</label><select id="char-shirt"></select></div>
+      <div class="row"><label>Pants</label><select id="char-pants"></select></div>
+      <div class="row"><label>Hair color</label><select id="char-hair"></select></div>
+      <div class="row"><label>Hair style</label><select id="char-hairstyle"><option value="0">Short</option><option value="1">Long</option><option value="2">Bald</option></select></div>
+      <button class="btn" id="char-save">Apply</button>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn secondary" data-close>Close (Tab)</button></div>
+  </div>
+</div>
+
+<!-- World map -->
+<div class="panel" id="worldmap">
+  <div class="card" style="width:auto">
+    <h2>🗺️ United World Map</h2>
+    <canvas width="640" height="640"></canvas>
+    <div class="row"><button class="btn secondary" data-close>Close (M)</button></div>
+  </div>
+</div>
+
+<!-- Inventory -->
+<div class="panel" id="inventory">
+  <div class="card">
+    <h2>🎒 Inventory & Stats</h2>
+    <ul class="list" id="inv-list"></ul>
+    <div class="row"><button class="btn secondary" data-close>Close (I)</button></div>
+  </div>
+</div>
+
+<!-- Mission board -->
+<div class="panel" id="missionboard">
+  <div class="card">
+    <h2>📋 Mission Board</h2>
+    <p class="small">Available contracts in this city:</p>
+    <div class="row">
+      <button class="btn" data-mission="delivery">📦 Delivery — ~$800-1500</button>
+      <button class="btn" data-mission="taxi">🚕 Taxi — ~$600-1200</button>
+      <button class="btn" data-mission="race">🏁 Race — $1500</button>
+      <button class="btn" data-mission="heist">💰 Heist — $4000 (wanted!)</button>
+      <button class="btn" data-mission="crossworld">✈️ Cross-World — $2500</button>
+    </div>
+    <div class="row"><button class="btn secondary" data-close>Close</button></div>
+  </div>
+</div>
+
+<!-- Pause -->
+<div class="panel" id="pause">
+  <div class="card">
+    <h2>⏸️ Paused</h2>
+    <div class="row">
+      <button class="btn" id="resume-btn">Resume</button>
+      <button class="btn secondary" id="save-btn">Save now</button>
+      <button class="btn danger" id="wipe-btn">Delete save & restart</button>
+    </div>
+    <p class="small">Progress autosaves every 10s to this browser (localStorage). No cloud account is used.</p>
+  </div>
+</div>
+
+<!-- Character creator -->
+<div id="creator">
+  <div class="card">
+    <h2>👤 Create your character</h2>
+    <p class="small">Your character, money, vehicles and properties persist between sessions (local save).</p>
+    <div class="row"><label>Name</label><input type="text" id="c-name" value="Player" maxlength="24"></div>
+    <div class="row"><label>Skin</label><select id="c-skin"></select></div>
+    <div class="row"><label>Shirt</label><select id="c-shirt"></select></div>
+    <div class="row"><label>Pants</label><select id="c-pants"></select></div>
+    <div class="row"><label>Hair color</label><select id="c-hair"></select></div>
+    <div class="row"><label>Hair style</label><select id="c-hairstyle"><option value="0">Short</option><option value="1">Long</option><option value="2">Bald</option></select></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="c-start">Enter the United World</button>
+      <button class="btn secondary" id="c-continue" style="display:none">Continue as saved character</button>
+    </div>
+  </div>
+</div>
+
+<div id="loading">
+  <h1>GRAND WORLD</h1>
+  <div class="title-sub">UNITED</div>
+  <div class="spinner"></div>
+  <p id="loading-text">Building two cities…</p>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

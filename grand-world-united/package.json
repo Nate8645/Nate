@@ -1,0 +1,23 @@
+{
+  "name": "grand-world-united",
+  "version": "0.1.0",
+  "description": "GRAND WORLD: UNITED \u2014 playable 3D open-world prototype (West Coast + Leonida/Vice City connected world) with vehicles, NPC/police AI, missions, economy, persistence and a real WebSocket multiplayer relay server.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/static.js",
+    "multiplayer": "node server/server.js",
+    "check": "node --check src/main.js && node --check src/world.js && node --check src/player.js && node --check src/vehicles.js && node --check src/ai.js && node --check src/systems.js && node --check src/net.js && node --check src/audio.js && node --check server/server.js && node --check server/static.js && echo CHECKS-OK",
+    "test": "node test/sim.test.mjs",
+    "mp-test": "node test/mp.test.mjs",
+    "test:boot": "node --import ./test/register.mjs test/boot.test.mjs",
+    "test:all": "npm run check && npm run test && npm run test:boot && echo ALL-TESTS-OK"
+  },
+  "dependencies": {
+    "three": "^0.160.0",
+    "ws": "^8.17.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

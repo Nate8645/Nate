@@ -81,3 +81,11 @@
 - Eigenes Menü statt main-menu, damit Live-Theme unberührt bleibt.
 - "Mein Shop" = globaler Shop-Name, nicht theme-editierbar → bewusst nicht geändert (Nutzer-Aktion nötig).
 - Report: ops/phase11.1-final-polish.md. Nichts veröffentlicht, Produkt DRAFT.
+
+## 2026-12-06 — Phase 11.2 Store Completion (Kopie-Theme 211323715927)
+- TASK A BLOCKED: keine MagGo-Collection; product-list=all+alle DRAFT → Platzhalter. Produkt DRAFT → nicht sichtbar. Vorschlag erstellt, nichts angelegt (Freigabe nötig).
+- TASK B VERIFIED: Hero-Subheading ergänzt (templates/index.json), Theme-Commit 78b8399 (nicht publish).
+- TASK C VERIFIED: PDP-Daten vollständig (6 Varianten, Preise 44.90/54.90, 9 Bilder, SEO, Specs als Herstellerangabe). Standard-Horizon-PDP, keine Layoutfehler. Keine Produktdaten geändert.
+- TASK D PARTIAL: theme_screenshot liefert nur Desktop-Viewport; echte Mobile-QC (390x844) nicht möglich.
+- TASK E: JSON valide; theme-check-Binary fehlt. Broken-Link-Fix: Kontakt-Links (caelora-menu+footer) → /pages/contact (published). Über/FAQ unpublished → Go-Live-Publish braucht Freigabe.
+- Report: ops/phase11.2-store-completion.md. Live-Theme unchanged, nichts veröffentlicht.

@@ -1,0 +1,17 @@
+[
+ {"owner":"sa-product-research","task":"P10 Longlist 50 + Shortlist 12 bewerten","dod":"Scoring-Matrix in research/phase10-product-research.md","goal":"1 Hauptprodukt + 2 Alternativen","prio":1},
+ {"owner":"sa-winning-product-research","task":"P10 Hauptprodukt live validieren","dod":"Nachfrage/Saettigung belegt ODER BLOCKED mit Grund","goal":"Go/No-Go Signal","prio":1},
+ {"owner":"sa-competitor-intelligence","task":"P10 5 Wettbewerber-Shops + Ad-Angles","dod":"Tabelle Angles/Preise/Hooks","goal":"Differenzierung","prio":2},
+ {"owner":"sa-pricing","task":"P10 Lieferanten CJ/AliExpress/DSers Preise+Versand CH/EU","dod":"Vergleichstabelle","goal":"guenstigster zuverlaessiger Lieferant","prio":1},
+ {"owner":"sa-quality-control","task":"P10 Lieferantenqualitaet/Retouren/Ratings pruefen","dod":"Risikoeinschaetzung","goal":"Retourenrisiko < Schwelle","prio":2},
+ {"owner":"sa-finance","task":"P10 echte Marge nach Lieferantendaten","dod":"DB/Marge-Tabelle mit Quelle","goal":"Marge >= 50%","prio":2},
+ {"owner":"sa-store-designer","task":"P10 Markenidentitaet + Logo + Startseite (Entwurf)","dod":"Brand-Assets + homepage copy","goal":"Premium-Look","prio":3},
+ {"owner":"sa-shopify-manager","task":"P10 Hauptprodukt + Bundles als DRAFT anlegen","dod":"Produkte DRAFT in Shopify","goal":"kaufbar nach Freigabe","prio":3},
+ {"owner":"sa-conversion-optimization","task":"P10 PDP/Upsells/Checkout-Struktur","dod":"PDP-Vorlage + Upsell-Plan","goal":"CR-Optimierung","prio":3},
+ {"owner":"sa-seo","task":"P10 Keyword-Map + Meta","dod":"SEO-Doku","goal":"organische Sichtbarkeit","prio":4},
+ {"owner":"sa-tiktok","task":"P10 30 Ideen + 10 Skripte + Hooks + Kalender + Hashtags","dod":"marketing/phase10-tiktok.md","goal":"viral-faehiger Content","prio":3},
+ {"owner":"sa-marketing","task":"P10 Instagram-Reels-Adaption + organischer Plan","dod":"Reels-Plan","goal":"organisches Wachstum","prio":4},
+ {"owner":"sa-meta-ads","task":"P10 Zielgruppen/Creatives/Texte/Kampagnenstruktur/Testbudget","dod":"Ads-Plan (0 Spend)","goal":"startklar nach Freigabe","prio":4},
+ {"owner":"sa-customer-support","task":"P10 Support-Workflows + FAQ + Benachrichtigungen","dod":"Support-Doku","goal":"schnelle Antwortzeiten","prio":4},
+ {"owner":"sa-ceo","task":"P10 QC + Konsolidierung + Freigabe-Paket","dod":"Launch-Freigabe-Paket","goal":"Go-Live nach Freigabe","prio":2}
+]

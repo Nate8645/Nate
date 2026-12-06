@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Fauna Atelier Emblem">
+  <title>Fauna Atelier – Bildmarke</title>
+  <g transform="translate(60,60)">
+    <circle r="54" fill="#F4EEE2"/>
+    <circle r="54" fill="none" stroke="#22402F" stroke-width="3"/>
+    <g fill="#C56B4A" transform="translate(0,-28)">
+      <circle cx="0" cy="0" r="4.6"/>
+      <circle cx="-9.5" cy="3.5" r="3.4"/>
+      <circle cx="9.5" cy="3.5" r="3.4"/>
+      <path d="M0 6 C -7 6 -10 13 -7 18 C -4 22 4 22 7 18 C 10 13 7 6 0 6 Z"/>
+    </g>
+    <text x="0" y="24" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="48" fill="#22402F">FA</text>
+  </g>
+</svg>
